@@ -93,7 +93,7 @@ double znrm2_ref(int n, const double _Complex *x, int incx) {
 }
 
 /**
- * Fortran77 calling convention wrapper
+ * Fortran77 calling convention wrapper (with underscore)
  *
  * Fortran passes all arguments by reference.
  *
@@ -102,8 +102,15 @@ double znrm2_ref(int n, const double _Complex *x, int incx) {
  * @param incx_ptr  Pointer to stride for vector
  * @return          Euclidean norm ||x||_2
  */
-double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+double znrm2_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return znrm2_ref(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * Backward compatibility alias
+ */
+double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+    return znrm2_(n_ptr, x, incx_ptr);
 }
 
 /**

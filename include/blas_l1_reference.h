@@ -188,6 +188,11 @@ BLAS_L1_KERNEL float scasum_ref(int n, const float_complex *x, int incx);
 /* NRM2 operations */
 BLAS_L1_KERNEL float scnrm2_ref(int n, const float_complex *x, int incx);
 
+/* NRM2 wrappers - complex variants */
+float cnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr); /* Fortran */
+float cblas_cnrm2(int n, const float_complex *x, int incx); /* CBLAS */
+float scnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr); /* Fortran */
+
 /* SCAL operations */
 BLAS_L1_KERNEL void cscal_ref(int n, float_complex alpha, float_complex *x, int incx);
 BLAS_L1_KERNEL void csscal_ref(int n, float alpha, float_complex *x, int incx);
@@ -234,6 +239,10 @@ BLAS_L1_KERNEL double dzasum_ref(int n, const double_complex *x, int incx);
 
 /* NRM2 operations */
 BLAS_L1_KERNEL double dznrm2_ref(int n, const double_complex *x, int incx);
+BLAS_L1_KERNEL double znrm2_ref(int n, const double_complex *x, int incx);
+
+/* NRM2 wrappers - complex double variants */
+double znrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr); /* Fortran */
 
 /* SCAL operations */
 BLAS_L1_KERNEL void zscal_ref(int n, double_complex alpha, double_complex *x, int incx);

@@ -44,3 +44,16 @@ float cnrm2_ref(int n, const float_complex *x, int incx) {
     
     return scale * sqrtf(ssq);
 }
+/**
+ * Fortran-style wrapper for CNRM2
+ */
+float cnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr) {
+    return cnrm2_ref(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * CBLAS-style wrapper for CNRM2
+ */
+float cblas_cnrm2(int n, const float_complex *x, int incx) {
+    return cnrm2_ref(n, x, incx);
+}
