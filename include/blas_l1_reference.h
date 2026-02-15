@@ -181,6 +181,8 @@ BLAS_L1_KERNEL void ccopy_ref(int n, const float_complex *x, int incx, float_com
 /* DOT product operations */
 BLAS_L1_KERNEL float_complex cdotu_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
 BLAS_L1_KERNEL float_complex cdotc_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
+float_complex cdotu_(const int *n_ptr, const float_complex *x, const int *incx_ptr, const float_complex *y, const int *incy_ptr); /* Fortran */
+float_complex cdotc_(const int *n_ptr, const float_complex *x, const int *incx_ptr, const float_complex *y, const int *incy_ptr); /* Fortran */
 
 /* ASUM operations */
 BLAS_L1_KERNEL float scasum_ref(int n, const float_complex *x, int incx);
@@ -237,6 +239,8 @@ BLAS_L1_KERNEL void zcopy_ref(int n, const double_complex *x, int incx, double_c
 /* DOT product operations */
 BLAS_L1_KERNEL double_complex zdotu_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
 BLAS_L1_KERNEL double_complex zdotc_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
+double_complex zdotu_(const int *n_ptr, const double_complex *x, const int *incx_ptr, const double_complex *y, const int *incy_ptr); /* Fortran */
+double_complex zdotc_(const int *n_ptr, const double_complex *x, const int *incx_ptr, const double_complex *y, const int *incy_ptr); /* Fortran */
 
 /* ASUM operations */
 BLAS_L1_KERNEL double dzasum_ref(int n, const double_complex *x, int incx);

@@ -133,9 +133,15 @@ double _Complex zdotc_ref(int n, const double _Complex *x, int incx, const doubl
  * @param incy_ptr  Pointer to stride for y
  * @return          Dot product result
  */
+double _Complex zdotc_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, const double _Complex *y,
+                       const int *incy_ptr) {
+    return zdotc_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+}
+
+/* Backward compatibility alias */
 double _Complex zdotc(const int *n_ptr, const double _Complex *x, const int *incx_ptr, const double _Complex *y,
                       const int *incy_ptr) {
-    return zdotc_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    return zdotc_(n_ptr, x, incx_ptr, y, incy_ptr);
 }
 
 /**
