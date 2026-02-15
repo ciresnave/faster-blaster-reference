@@ -3,13 +3,14 @@
 #include <complex.h>
 #include <float.h>
 
-static inline float compute_magnitude_f(float _Complex z) {
-    /* Extract real and imaginary parts without crealf/cimagf to avoid Windows SDK issues */
-    float *parts = (float*)&z;
-    float real = parts[0];
-    float imag = parts[1];
-    return sqrtf(real*real + imag*imag);
-}
+/*
+ * NOTE: Complex magnitude computation
+ * We use __builtin_cabsf() instead of cabsf() from libm.
+ * This is essential on Windows: the Windows SDK defines cabsf() to accept
+ * _Fcomplex (a struct type), not C23's native _Complex float type.
+ * Clang's __builtin_cabsf() works directly with native _Complex float values,
+ * ensuring C23 compliance across all platforms without SDK interference.
+ */
 
 static inline void cranges_ref(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
     if (n <= 0) {
@@ -18,21 +19,21 @@ static inline void cranges_ref(int n, const float _Complex *x, int incx, float *
         *range = 0.0F;
         return;
     }
-    
-    float val0 = compute_magnitude_f(x[0]);
+
+    float val0 = __builtin_cabsf(x[0]);
     *minval = val0;
     *maxval = val0;
     
     if (incx == 1) {
         for (int i = 1; i < n; i++) {
-            float val = compute_magnitude_f(x[i]);
+            float val = __builtin_cabsf(x[i]);
             if (val < *minval) *minval = val;
             if (val > *maxval) *maxval = val;
         }
     } else {
         int ix = (incx > 0) ? incx : (1 - n) * incx;
         for (int i = 1; i < n; i++) {
-            float val = compute_magnitude_f(x[ix]);
+            float val = __builtin_cabsf(x[ix]);
             if (val < *minval) *minval = val;
             if (val > *maxval) *maxval = val;
             ix += incx;

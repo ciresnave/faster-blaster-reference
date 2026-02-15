@@ -1,0 +1,134 @@
+
+[*] BLAS Level 1 Interface Audit
+================================================================================
+Operation            _ref     Fortran    CBLAS      Complete  
+--------------------------------------------------------------------------------
+caxpy                Y        Y          Y          Y         
+cbatch               N        Y          N          N         
+ccopy                Y        Y          Y          Y         
+cdotc                N        N          N          N         
+cdotu                N        N          N          N         
+cmask                N        Y          N          N         
+cmax                 N        Y          N          N         
+cmin                 N        Y          N          N         
+cnrm2                Y        Y          Y          Y         
+cprod                N        Y          N          N         
+crange               N        Y          N          N         
+crot                 N        Y          N          N         
+crotg                Y        N          N          N         
+cscal                Y        Y          Y          Y         
+csrot                N        Y          N          N         
+csscal               Y        N          N          N         
+cstride              N        Y          N          N         
+csum                 N        Y          N          N         
+cswap                Y        Y          Y          Y         
+cvec_op              N        Y          N          N         
+dasum                Y        Y          Y          Y         
+daxpy                Y        Y          Y          Y         
+dbatch               N        Y          N          N         
+dcopy                Y        Y          Y          Y         
+ddot                 Y        Y          Y          Y         
+dmask                N        Y          N          N         
+dmax                 N        Y          N          N         
+dmin                 N        Y          N          N         
+dnrm2                Y        Y          Y          Y         
+dprod                N        Y          N          N         
+drange               N        Y          N          N         
+drot                 Y        Y          Y          Y         
+drotg                Y        Y          Y          Y         
+drotm                Y        Y          Y          Y         
+drotmg               Y        Y          Y          Y         
+dscal                Y        Y          Y          Y         
+dsdot                N        Y          N          N         
+dstride              N        Y          N          N         
+dsum                 N        Y          N          N         
+dswap                Y        Y          Y          Y         
+dvec_op              N        Y          N          N         
+dzasum               Y        Y          Y          Y         
+dznrm2               N        Y          N          N         
+icamax               Y        Y          Y          Y         
+idamax               Y        Y          Y          Y         
+isamax               Y        Y          Y          Y         
+izamax               Y        Y          Y          Y         
+sasum                Y        Y          Y          Y         
+saxpy                Y        Y          Y          Y         
+sbatch               N        Y          N          N         
+scasum               Y        Y          Y          Y         
+scnrm2               Y        Y          Y          Y         
+scopy                Y        Y          Y          Y         
+sdot                 Y        Y          Y          Y         
+sdsdot               N        Y          N          N         
+smask                N        Y          N          N         
+smax                 N        Y          N          N         
+smin                 N        Y          N          N         
+snrm2                Y        Y          Y          Y         
+sprod                N        Y          N          N         
+sranges              N        Y          N          N         
+srot                 Y        Y          Y          Y         
+srotg                Y        Y          Y          Y         
+srotm                Y        Y          Y          Y         
+srotmg               Y        Y          Y          Y         
+sscal                Y        Y          Y          Y         
+sstride              N        Y          N          N         
+ssum                 N        Y          N          N         
+sswap                Y        Y          Y          Y         
+svec_op              N        Y          N          N         
+zaxpy                Y        Y          Y          Y         
+zbatch               N        Y          N          N         
+zcopy                Y        Y          Y          Y         
+zdotc                N        N          N          N         
+zdotu                N        N          N          N         
+zdrot                N        Y          N          N         
+zdscal               Y        N          N          N         
+zmask                N        Y          N          N         
+zmax                 N        Y          N          N         
+zmin                 N        Y          N          N         
+znrm2                Y        Y          Y          Y         
+zprod                N        Y          N          N         
+zrange               N        Y          N          N         
+zrot                 N        Y          N          N         
+zrotg                Y        N          N          N         
+zscal                Y        Y          Y          Y         
+zstride              N        Y          N          N         
+zsum                 N        Y          N          N         
+zswap                Y        Y          Y          Y         
+zvec_op              N        Y          N          N         
+--------------------------------------------------------------------------------
+
+Summary: 39/90 operations complete
+
+[!] Missing _ref implementations (47):
+  - cbatch
+  - cdotc
+  - cdotu
+  - cmask
+  - cmax
+  - cmin
+  - cprod
+  - crange
+  - crot
+  - csrot
+  ... and 37 more
+
+[!] Missing Fortran wrappers (8):
+  - cdotc
+  - cdotu
+  - crotg
+  - csscal
+  - zdotc
+  - zdotu
+  - zdscal
+  - zrotg
+
+[!] Missing CBLAS wrappers (51):
+  - cbatch
+  - cdotc
+  - cdotu
+  - cmask
+  - cmax
+  - cmin
+  - cprod
+  - crange
+  - crot
+  - crotg
+  ... and 41 more

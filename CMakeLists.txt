@@ -96,6 +96,59 @@ if(MSVC)
 endif()
 
 # ============================================================================
+# C23 STANDARD ENFORCEMENT (GLOBAL - ALL BUILDS)
+# ============================================================================
+# This project REQUIRES C23 standard and complex arithmetic support.
+# These settings apply to every single source file compiled.
+set(CMAKE_C_STANDARD 23 CACHE STRING "C standard version" FORCE)
+set(CMAKE_C_STANDARD_REQUIRED ON CACHE BOOL "Require C standard" FORCE)
+set(CMAKE_C_EXTENSIONS OFF CACHE BOOL "Use only standard C, no extensions" FORCE)
+
+# Add -fcomplex-arithmetic flag to enable proper C23 complex arithmetic
+# This must be set BEFORE project() to apply globally
+string(APPEND CMAKE_C_FLAGS_INIT " -fcomplex-arithmetic")
+
+message(STATUS "🔷 C23 ENFORCED: CMAKE_C_STANDARD = ${CMAKE_C_STANDARD}")
+message(STATUS "🔷 Standard Required: CMAKE_C_STANDARD_REQUIRED = ${CMAKE_C_STANDARD_REQUIRED}")
+message(STATUS "🔷 Complex Arithmetic Flag: -fcomplex-arithmetic (added to CMAKE_C_FLAGS_INIT)")
+
+# ============================================================================
+# STANDARD C LIBRARY HEADER ISOLATION (CRITICAL FOR PURE C23)
+# ============================================================================
+# On Windows, clang defaults to including Windows SDK headers which contain
+# outdated/incompatible definitions for C99/C11 features (e.g., <complex.h>).
+# Force clang to use ONLY standard C library headers, not Windows SDK.
+#
+# This ensures:
+# - Standard C99/C11/C23 complex.h (NOT Windows SDK's outdated version)
+# - Standard math.h functions work with C23 _Complex types
+# - cabsf()/cabs() accept native float _Complex / double _Complex
+#
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    message(STATUS "🔒 HEADER ISOLATION: Forcing standard C library headers (isolating from Windows SDK)")
+    
+    # Get clang's built-in standard header path
+    # Clang stores standard C headers in: <clang-install>/lib/clang/<version>/include
+    execute_process(
+        COMMAND clang -print-resource-dir
+        OUTPUT_VARIABLE CLANG_RESOURCE_DIR
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    
+    if(EXISTS "${CLANG_RESOURCE_DIR}")
+        set(CLANG_STDLIB_INCLUDE "${CLANG_RESOURCE_DIR}/include")
+        message(STATUS "   Clang resource dir: ${CLANG_RESOURCE_DIR}")
+        message(STATUS "   Using standard headers from: ${CLANG_STDLIB_INCLUDE}")
+        
+        # -nostdinc: Don't search default system paths (blocks Windows SDK)
+        # -isystem <path>: Add path for system headers (standard C library only)
+        string(APPEND CMAKE_C_FLAGS_INIT " -nostdinc -isystem ${CLANG_STDLIB_INCLUDE}")
+    else()
+        message(WARNING "   Could not locate clang resource directory. Windows SDK headers may still be used.")
+    endif()
+endif()
+
+# ============================================================================
 # NOW call project() - all templates are set up BEFORE this
 # ============================================================================
 
@@ -260,6 +313,33 @@ target_include_directories(blas_lapack_reference PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
+
+# ============================================================================
+# APPLY HEADER ISOLATION TO TARGET (CRITICAL FOR PURE C23)
+# ============================================================================
+# On Windows, we need clang's C23 <complex.h> before Windows SDK's version.
+# Use -isystem with EXPLICIT priority to ensure clang headers are found first,
+# then allow standard POSIX math headers
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # Get clang's standard header location
+    execute_process(
+        COMMAND clang -print-resource-dir
+        OUTPUT_VARIABLE CLANG_RESOURCE_DIR
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    
+    if(EXISTS "${CLANG_RESOURCE_DIR}")
+        set(CLANG_STDLIB_INCLUDE "${CLANG_RESOURCE_DIR}/include")
+        
+        # Use -isystem with clang's headers BEFORE system headers
+        # This ensures clang's C23 <complex.h> is found before Windows SDK's
+        target_compile_options(blas_lapack_reference PRIVATE
+            -isystem${CLANG_STDLIB_INCLUDE}
+        )
+        
+        message(STATUS "🔒 [TARGET] Header priority: clang C23 headers loaded first")
+    endif()
+endif()
 
 # Platform-specific libraries
 if(UNIX)

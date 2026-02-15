@@ -3,13 +3,14 @@
 #include <complex.h>
 #include <float.h>
 
-static inline double compute_magnitude_d(double _Complex z) {
-    /* Extract real and imaginary parts without creal/cimag to avoid Windows SDK issues */
-    double *parts = (double*)&z;
-    double real = parts[0];
-    double imag = parts[1];
-    return sqrt(real*real + imag*imag);
-}
+/*
+ * NOTE: Complex magnitude computation
+ * We use __builtin_cabs() instead of cabs() from libm.
+ * This is essential on Windows: the Windows SDK defines cabs() to accept
+ * _Dcomplex (a struct type), not C23's native _Complex double type.
+ * Clang's __builtin_cabs() works directly with native _Complex double values,
+ * ensuring C23 compliance across all platforms without SDK interference.
+ */
 
 static inline void zranges_ref(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
     if (n <= 0) {
@@ -19,20 +20,20 @@ static inline void zranges_ref(int n, const double _Complex *x, int incx, double
         return;
     }
     
-    double val0 = compute_magnitude_d(x[0]);
+    double val0 = __builtin_cabs(x[0]);
     *minval = val0;
     *maxval = val0;
     
     if (incx == 1) {
         for (int i = 1; i < n; i++) {
-            double val = compute_magnitude_d(x[i]);
+            double val = __builtin_cabs(x[i]);
             if (val < *minval) *minval = val;
             if (val > *maxval) *maxval = val;
         }
     } else {
         int ix = (incx > 0) ? incx : (1 - n) * incx;
         for (int i = 1; i < n; i++) {
-            double val = compute_magnitude_d(x[ix]);
+            double val = __builtin_cabs(x[ix]);
             if (val < *minval) *minval = val;
             if (val > *maxval) *maxval = val;
             ix += incx;
