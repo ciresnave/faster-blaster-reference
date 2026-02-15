@@ -22,3 +22,13 @@ void csscal_ref(int n, float alpha, float_complex *x, int incx) {
         }
     }
 }
+
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+void csscal_(const int *n_ptr, const float *alpha_ptr, float_complex *x, const int *incx_ptr) {
+    csscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+void cblas_csscal(int n, float alpha, float_complex *x, int incx) {
+    csscal_ref(n, alpha, x, incx);
+}

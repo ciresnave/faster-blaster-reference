@@ -22,3 +22,13 @@ void zdscal_ref(int n, double alpha, double_complex *x, int incx) {
         }
     }
 }
+
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+void zdscal_(const int *n_ptr, const double *alpha_ptr, double_complex *x, const int *incx_ptr) {
+    zdscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+void cblas_zdscal(int n, double alpha, double_complex *x, int incx) {
+    zdscal_ref(n, alpha, x, incx);
+}

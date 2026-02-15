@@ -26,3 +26,13 @@ void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *
         *a = (double _Complex){sigma, 0.0};
     }
 }
+
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+void zrotg_(double_complex *a, double_complex *b, double *c, double_complex *s) {
+    zrotg_ref(a, b, c, s);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
+    zrotg_ref(a, b, c, s);
+}

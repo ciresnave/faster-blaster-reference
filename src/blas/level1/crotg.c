@@ -26,3 +26,13 @@ void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s) {
         *a = (float _Complex){sigma, 0.0f};
     }
 }
+
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+void crotg_(float_complex *a, float_complex *b, float *c, float_complex *s) {
+    crotg_ref(a, b, c, s);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s) {
+    crotg_ref(a, b, c, s);
+}
