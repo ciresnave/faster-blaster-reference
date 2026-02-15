@@ -73,6 +73,11 @@ BLAS_L1_KERNEL void sswap_ref(int n, float *x, int incx, float *y, int incy);
 BLAS_L1_KERNEL void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s);
 BLAS_L1_KERNEL void srotg_ref(float *a, float *b, float *c, float *s);
 BLAS_L1_KERNEL void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param);
+
+/* ROT wrappers */
+void srot_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
+           const float *c_ptr, const float *s_ptr); /* Fortran */
+void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s); /* CBLAS */
 BLAS_L1_KERNEL void srotmg_ref(float *d1, float *d2, float *b1, float b2, float *param);
 
 /* Extension operations */

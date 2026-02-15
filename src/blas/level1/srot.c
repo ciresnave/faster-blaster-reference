@@ -10,7 +10,7 @@
 #include <blas_reference.h>
 
 /**
- * Single precision apply plane rotation
+ * Single precision apply plane rotation (reference implementation)
  */
 BLAS_L1_KERNEL
 void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
@@ -35,3 +35,17 @@ void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
         }
     }
 }
+
+/**
+ * Fortran-style wrapper for SROT
+ */
+void srot_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
+          const float *c_ptr, const float *s_ptr) {
+    srot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
+}
+
+/**
+ * CBLAS-style wrapper for SROT
+ */
+void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s) {
+    srot_ref(n, x, incx, y, incy, c, s);}
