@@ -24,37 +24,29 @@ void ssyr_ref(char uplo, int n, float alpha, const float *x, int incx,
               float *A, int lda) {
     
     if (n <= 0) return;
-    if (alpha == 0.0f) return;
+    if (alpha == 0.0F) return;
     
     int is_lower = (uplo == 'L' || uplo == 'l');
     
     if (is_lower) {
-        /* Lower triangle: update A[i,j] for i >= j */
-        int jx = 0;
+        /* Lower triangle: A := alpha*x*x^T + A
+         * Store only A[i,j] for i >= j
+         */
         for (int j = 0; j < n; j++) {
-            float xj = alpha * x[jx];
-            
-            int ix = jx;
+            float xj = alpha * x[(size_t)j * (size_t)incx];
             for (int i = j; i < n; i++) {
-                A[i + j * lda] += x[ix] * xj;
-                ix += incx;
+                A[(size_t)i + (size_t)j * (size_t)lda] += x[(size_t)i * (size_t)incx] * xj;
             }
-            
-            jx += incx;
         }
     } else {
-        /* Upper triangle: update A[i,j] for i <= j */
-        int jx = 0;
+        /* Upper triangle: A := alpha*x*x^T + A
+         * Store only A[i,j] for i <= j
+         */
         for (int j = 0; j < n; j++) {
-            float xj = alpha * x[jx];
-            
-            int ix = 0;
+            float xj = alpha * x[(size_t)j * (size_t)incx];
             for (int i = 0; i <= j; i++) {
-                A[i + j * lda] += x[ix] * xj;
-                ix += incx;
+                A[(size_t)i + (size_t)j * (size_t)lda] += x[(size_t)i * (size_t)incx] * xj;
             }
-            
-            jx += incx;
         }
     }
 }

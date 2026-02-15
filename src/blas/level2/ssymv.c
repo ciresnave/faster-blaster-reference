@@ -26,16 +26,16 @@ void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda,
                const float *x, int incx, float beta, float *y, int incy) {
     
     if (n <= 0) return;
-    if (alpha == 0.0f && beta == 1.0f) return;
+    if (alpha == 0.0F && beta == 1.0F) return;
     
-    /* Scale y */
-    if (beta == 0.0f) {
+    /* Scale y by beta */
+    if (beta == 0.0F) {
         int iy = 0;
         for (int i = 0; i < n; i++) {
-            y[iy] = 0.0f;
+            y[iy] = 0.0F;
             iy += incy;
         }
-    } else if (beta != 1.0f) {
+    } else if (beta != 1.0F) {
         int iy = 0;
         for (int i = 0; i < n; i++) {
             y[iy] *= beta;
@@ -43,63 +43,49 @@ void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda,
         }
     }
     
-    if (alpha == 0.0f) return;
+    if (alpha == 0.0F) return;
     
     int is_lower = (uplo == 'L' || uplo == 'l');
     
     if (is_lower) {
-        /* Lower triangle: A[i,j] stored for i >= j */
-        int jx = 0;
-        int jy = 0;
-        for (int j = 0; j < n; j++) {
-            float xj = x[jx];
-            float temp = 0.0f;
+        /* Lower triangle: compute y = alpha*A*x + y
+         * A is stored as lower triangle: A[i,j] for i >= j
+         * For symmetric matrix, A[i,j] = A[j,i]
+         */
+        for (int i = 0; i < n; i++) {
+            float yi = 0.0F;
             
-            int iy = 0;
-            for (int i = j; i < n; i++) {
-                y[iy] += alpha * A[i + j * lda] * xj;
-                temp += A[i + j * lda] * x[iy];
-                iy += incy;
+            /* Diagonal and lower part: A[i,j] where j <= i */
+            for (int j = 0; j <= i; j++) {
+                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
             }
             
-            if (j > 0) {
-                int iy2 = 0;
-                for (int i = 0; i < j; i++) {
-                    y[iy2] += alpha * A[j + i * lda] * x[iy2];
-                    iy2 += incy;
-                }
+            /* Upper part via symmetry: A[i,j] = A[j,i] where j > i */
+            for (int j = i + 1; j < n; j++) {
+                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
             }
             
-            y[jy] += alpha * temp;
-            jx += incx;
-            jy += incy;
+            y[(size_t)i * (size_t)incy] += alpha * yi;
         }
     } else {
-        /* Upper triangle: A[i,j] stored for i <= j */
-        int jx = 0;
-        int jy = 0;
-        for (int j = 0; j < n; j++) {
-            float xj = x[jx];
-            float temp = 0.0f;
+        /* Upper triangle: compute y = alpha*A*x + y
+         * A is stored as upper triangle: A[i,j] for i <= j
+         * For symmetric matrix, A[i,j] = A[j,i]
+         */
+        for (int i = 0; i < n; i++) {
+            float yi = 0.0F;
             
-            int iy = 0;
-            for (int i = 0; i <= j; i++) {
-                y[iy] += alpha * A[i + j * lda] * xj;
-                temp += A[i + j * lda] * x[iy];
-                iy += incy;
+            /* Lower part via symmetry: A[i,j] = A[j,i] where j < i */
+            for (int j = 0; j < i; j++) {
+                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
             }
             
-            if (j < n - 1) {
-                int iy2 = (j + 1) * incy;
-                for (int i = j + 1; i < n; i++) {
-                    y[iy2] += alpha * A[j + i * lda] * x[iy2];
-                    iy2 += incy;
-                }
+            /* Diagonal and upper part: A[i,j] where j >= i */
+            for (int j = i; j < n; j++) {
+                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
             }
             
-            y[jy] += alpha * temp;
-            jx += incx;
-            jy += incy;
+            y[(size_t)i * (size_t)incy] += alpha * yi;
         }
     }
 }

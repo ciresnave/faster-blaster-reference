@@ -16,26 +16,24 @@ void dsyr_ref(char uplo, int n, double alpha, const double *x, int incx,
     int is_lower = (uplo == 'L' || uplo == 'l');
     
     if (is_lower) {
-        int jx = 0;
+        /* Lower triangle: A := alpha*x*x^T + A
+         * Store only A[i,j] for i >= j
+         */
         for (int j = 0; j < n; j++) {
-            double xj = alpha * x[jx];
-            int ix = jx;
+            double xj = alpha * x[(size_t)j * (size_t)incx];
             for (int i = j; i < n; i++) {
-                A[i + j * lda] += x[ix] * xj;
-                ix += incx;
+                A[(size_t)i + (size_t)j * (size_t)lda] += x[(size_t)i * (size_t)incx] * xj;
             }
-            jx += incx;
         }
     } else {
-        int jx = 0;
+        /* Upper triangle: A := alpha*x*x^T + A
+         * Store only A[i,j] for i <= j
+         */
         for (int j = 0; j < n; j++) {
-            double xj = alpha * x[jx];
-            int ix = 0;
+            double xj = alpha * x[(size_t)j * (size_t)incx];
             for (int i = 0; i <= j; i++) {
-                A[i + j * lda] += x[ix] * xj;
-                ix += incx;
+                A[(size_t)i + (size_t)j * (size_t)lda] += x[(size_t)i * (size_t)incx] * xj;
             }
-            jx += incx;
         }
     }
 }
