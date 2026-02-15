@@ -294,6 +294,110 @@ BLAS_L1_KERNEL void zvec_op_ref(int n, const double_complex *x, int incx, const 
                                 double_complex *z, int incz, double_complex (*op)(double_complex, double_complex));
 
 /* ====================================================================
+   Wrapper function declarations for extension operations
+   ==================================================================== */
+
+/* Reduction Operations - Sum */
+float ssum_(const int *n_ptr, const float *x, const int *incx_ptr);
+float cblas_ssum(int n, const float *x, int incx);
+double dsum_(const int *n_ptr, const double *x, const int *incx_ptr);
+double cblas_dsum(int n, const double *x, int incx);
+float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr);
+float _Complex cblas_csum(int n, const float _Complex *x, int incx);
+double _Complex zsum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr);
+double _Complex cblas_zsum(int n, const double _Complex *x, int incx);
+
+/* Reduction Operations - Max */
+float smax_(const int *n_ptr, const float *x, const int *incx_ptr);
+float cblas_smax(int n, const float *x, int incx);
+double dmax_(const int *n_ptr, const double *x, const int *incx_ptr);
+double cblas_dmax(int n, const double *x, int incx);
+float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr);
+float cblas_cmax(int n, const float _Complex *x, int incx);
+double zmax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr);
+double cblas_zmax(int n, const double _Complex *x, int incx);
+
+/* Reduction Operations - Min */
+float smin_(const int *n_ptr, const float *x, const int *incx_ptr);
+float cblas_smin(int n, const float *x, int incx);
+double dmin_(const int *n_ptr, const double *x, const int *incx_ptr);
+double cblas_dmin(int n, const double *x, int incx);
+float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr);
+float cblas_cmin(int n, const float _Complex *x, int incx);
+double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr);
+double cblas_zmin(int n, const double _Complex *x, int incx);
+
+/* Reduction Operations - Product */
+float sprod_(const int *n_ptr, const float *x, const int *incx_ptr);
+float cblas_sprod(int n, const float *x, int incx);
+double dprod_(const int *n_ptr, const double *x, const int *incx_ptr);
+double cblas_dprod(int n, const double *x, int incx);
+float _Complex cprod_(const int *n_ptr, const float _Complex *x, const int *incx_ptr);
+float _Complex cblas_cprod(int n, const float _Complex *x, int incx);
+double _Complex zprod_(const int *n_ptr, const double _Complex *x, const int *incx_ptr);
+double _Complex cblas_zprod(int n, const double _Complex *x, int incx);
+
+/* Batch Operations */
+void sbatch_(const int *n_ptr, const float *alpha_ptr, const float *x, const int *incx_ptr, float *y, const int *incy_ptr, const int *batch_count_ptr);
+void cblas_sbatch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count);
+void dbatch_(const int *n_ptr, const double *alpha_ptr, const double *x, const int *incx_ptr, double *y, const int *incy_ptr, const int *batch_count_ptr);
+void cblas_dbatch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count);
+void cbatch_(const int *n_ptr, const float _Complex *alpha_ptr, const float _Complex *x, const int *incx_ptr, float _Complex *y, const int *incy_ptr, const int *batch_count_ptr);
+void cblas_cbatch(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count);
+void zbatch_(const int *n_ptr, const double _Complex *alpha_ptr, const double _Complex *x, const int *incx_ptr, double _Complex *y, const int *incy_ptr, const int *batch_count_ptr);
+void cblas_zbatch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count);
+
+/* Mask Operations */
+void smask_(const int *n_ptr, const float *x, const int *incx_ptr, const int *mask, float *y, const int *incy_ptr);
+void cblas_smask(int n, const float *x, int incx, const int *mask, float *y, int incy);
+void dmask_(const int *n_ptr, const double *x, const int *incx_ptr, const int *mask, double *y, const int *incy_ptr);
+void cblas_dmask(int n, const double *x, int incx, const int *mask, double *y, int incy);
+void cmask_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, const int *mask, float _Complex *y, const int *incy_ptr);
+void cblas_cmask(int n, const float _Complex *x, int incx, const int *mask, float _Complex *y, int incy);
+void zmask_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, const int *mask, double _Complex *y, const int *incy_ptr);
+void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy);
+
+/* Range Operations */
+void srange_(const int *n_ptr, const float *start_ptr, const float *step_ptr, float *x);
+void cblas_srange(int n, float start, float step, float *x);
+void drange_(const int *n_ptr, const double *start_ptr, const double *step_ptr, double *x);
+void cblas_drange(int n, double start, double step, double *x);
+void crange_(const int *n_ptr, const float _Complex *start_ptr, const float _Complex *step_ptr, float _Complex *x);
+void cblas_crange(int n, float _Complex start, float _Complex step, float _Complex *x);
+void zrange_(const int *n_ptr, const double _Complex *start_ptr, const double _Complex *step_ptr, double _Complex *x);
+void cblas_zrange(int n, double _Complex start, double _Complex step, double _Complex *x);
+
+/* Range Statistics Operations */
+void sranges_(const int *n_ptr, const float *x, const int *incx_ptr, float *minval, float *maxval, float *range);
+void cblas_sranges(int n, const float *x, int incx, float *minval, float *maxval, float *range);
+void dranges_(const int *n_ptr, const double *x, const int *incx_ptr, double *minval, double *maxval, double *range);
+void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range);
+void cranges_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, float *minval, float *maxval, float *range);
+void cblas_cranges(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range);
+void zranges_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, double *minval, double *maxval, double *range);
+void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range);
+
+/* Stride Operations */
+void sstride_(const int *n_ptr, const float *alpha_ptr, const float *x, const int *incx_ptr, float *y, const int *incy_ptr, const int *stride_ptr);
+void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride);
+void dstride_(const int *n_ptr, const double *alpha_ptr, const double *x, const int *incx_ptr, double *y, const int *incy_ptr, const int *stride_ptr);
+void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride);
+void cstride_(const int *n_ptr, const float _Complex *alpha_ptr, const float _Complex *x, const int *incx_ptr, float _Complex *y, const int *incy_ptr, const int *stride_ptr);
+void cblas_cstride(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int stride);
+void zstride_(const int *n_ptr, const double _Complex *alpha_ptr, const double _Complex *x, const int *incx_ptr, double _Complex *y, const int *incy_ptr, const int *stride_ptr);
+void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride);
+
+/* Vector Operation Function Pointer */
+void svec_op_(const int *n_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr, float *z, const int *incz_ptr, float (*op)(float, float));
+void cblas_svec_op(int n, const float *x, int incx, const float *y, int incy, float *z, int incz, float (*op)(float, float));
+void dvec_op_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr, double *z, const int *incz_ptr, double (*op)(double, double));
+void cblas_dvec_op(int n, const double *x, int incx, const double *y, int incy, double *z, int incz, double (*op)(double, double));
+void cvec_op_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, const float _Complex *y, const int *incy_ptr, float _Complex *z, const int *incz_ptr, float _Complex (*op)(float _Complex, float _Complex));
+void cblas_cvec_op(int n, const float _Complex *x, int incx, const float _Complex *y, int incy, float _Complex *z, int incz, float _Complex (*op)(float _Complex, float _Complex));
+void zvec_op_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, const double _Complex *y, const int *incy_ptr, double _Complex *z, const int *incz_ptr, double _Complex (*op)(double _Complex, double _Complex));
+void cblas_zvec_op(int n, const double _Complex *x, int incx, const double _Complex *y, int incy, double _Complex *z, int incz, double _Complex (*op)(double _Complex, double _Complex));
+
+/* ====================================================================
    BLAS Level 1 - Index operations (return integer index)
    ==================================================================== */
 
