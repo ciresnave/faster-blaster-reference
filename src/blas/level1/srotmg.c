@@ -60,3 +60,16 @@ void srotmg_ref(float *d1, float *d2, float *x1, float y1, float *param) {
     param[3] = h12;
     param[4] = h22;
 }
+/**
+ * Fortran-style wrapper for SROTMG
+ */
+void srotmg_(float *d1, float *d2, float *x1, const float *y1_ptr, float *param) {
+    srotmg_ref(d1, d2, x1, *y1_ptr, param);
+}
+
+/**
+ * CBLAS-style wrapper for SROTMG
+ */
+void cblas_srotmg(float *d1, float *d2, float *x1, float y1, float *param) {
+    srotmg_ref(d1, d2, x1, y1, param);
+}

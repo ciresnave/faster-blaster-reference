@@ -84,12 +84,19 @@ void srotg_ref(float *a, float *b, float *c, float *s) {
 }
 
 /**
- * Single precision Givens rotation generator - Fortran77 wrapper
+ * Single precision Givens rotation generator - Fortran wrapper (with underscore)
  *
  * Fortran calling convention: all parameters by reference
  */
-void srotg(float *a, float *b, float *c, float *s) {
+void srotg_(float *a, float *b, float *c, float *s) {
     srotg_ref(a, b, c, s);
+}
+
+/**
+ * Single precision Givens rotation generator - Backward compatibility alias
+ */
+void srotg(float *a, float *b, float *c, float *s) {
+    srotg_(a, b, c, s);
 }
 
 /**

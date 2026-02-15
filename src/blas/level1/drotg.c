@@ -80,12 +80,19 @@ void drotg_ref(double *a, double *b, double *c, double *s) {
 }
 
 /**
- * Double precision Givens rotation generator - Fortran77 wrapper
+ * Double precision Givens rotation generator - Fortran wrapper (with underscore)
  *
  * Fortran calling convention: all parameters by reference
  */
-void drotg(double *a, double *b, double *c, double *s) {
+void drotg_(double *a, double *b, double *c, double *s) {
     drotg_ref(a, b, c, s);
+}
+
+/**
+ * Double precision Givens rotation generator - Backward compatibility alias
+ */
+void drotg(double *a, double *b, double *c, double *s) {
+    drotg_(a, b, c, s);
 }
 
 /**

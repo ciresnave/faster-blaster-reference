@@ -53,3 +53,16 @@ void drotmg_ref(double *d1, double *d2, double *x1, double y1, double *param) {
     param[3] = h12;
     param[4] = h22;
 }
+/**
+ * Fortran-style wrapper for DROTMG
+ */
+void drotmg_(double *d1, double *d2, double *x1, const double *y1_ptr, double *param) {
+    drotmg_ref(d1, d2, x1, *y1_ptr, param);
+}
+
+/**
+ * CBLAS-style wrapper for DROTMG
+ */
+void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param) {
+    drotmg_ref(d1, d2, x1, y1, param);
+}

@@ -73,12 +73,24 @@ BLAS_L1_KERNEL void sswap_ref(int n, float *x, int incx, float *y, int incy);
 BLAS_L1_KERNEL void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s);
 BLAS_L1_KERNEL void srotg_ref(float *a, float *b, float *c, float *s);
 BLAS_L1_KERNEL void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param);
+BLAS_L1_KERNEL void srotmg_ref(float *d1, float *d2, float *b1, float b2, float *param);
 
-/* ROT wrappers */
+/* ROT wrappers - SROT */
 void srot_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
            const float *c_ptr, const float *s_ptr); /* Fortran */
 void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s); /* CBLAS */
-BLAS_L1_KERNEL void srotmg_ref(float *d1, float *d2, float *b1, float b2, float *param);
+
+/* ROT wrappers - SROTG */
+void srotg_(float *a, float *b, float *c, float *s); /* Fortran */
+
+/* ROT wrappers - SROTM */
+void srotm_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
+           const float *param); /* Fortran */
+void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param); /* CBLAS */
+
+/* ROT wrappers - SROTMG */
+void srotmg_(float *d1, float *d2, float *x1, const float *y1_ptr, float *param); /* Fortran */
+void cblas_srotmg(float *d1, float *d2, float *x1, float y1, float *param); /* CBLAS */
 
 /* Extension operations */
 BLAS_L1_KERNEL void smask_ref(int n, const float *x, int incx, const int *mask, float *y, int incy);
@@ -124,11 +136,23 @@ BLAS_L1_KERNEL void drotg_ref(double *a, double *b, double *c, double *s);
 BLAS_L1_KERNEL void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *param);
 BLAS_L1_KERNEL void drotmg_ref(double *d1, double *d2, double *b1, double b2, double *param);
 
-/* ROT wrappers */
+/* ROT wrappers - DROT */
 void drot_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const int *incy_ptr,
            const double *c_ptr, const double *s_ptr); /* Fortran */
 void cblas_drot(int n, double *x, int incx, double *y, int incy,
                 double c, double s); /* CBLAS */
+
+/* ROT wrappers - DROTG */
+void drotg_(double *a, double *b, double *c, double *s); /* Fortran */
+
+/* ROT wrappers - DROTM */
+void drotm_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const int *incy_ptr,
+           const double *param); /* Fortran */
+void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param); /* CBLAS */
+
+/* ROT wrappers - DROTMG */
+void drotmg_(double *d1, double *d2, double *x1, const double *y1_ptr, double *param); /* Fortran */
+void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param); /* CBLAS */
 
 /* Extension operations */
 BLAS_L1_KERNEL void dmask_ref(int n, const double *x, int incx, const int *mask, double *y, int incy);
