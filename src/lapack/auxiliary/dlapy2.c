@@ -1,0 +1,33 @@
+/**
+ * DLAPY2 - Return sqrt(x^2 + y^2) avoiding overflow/underflow (double
+ * precision)
+ *
+ * PURPOSE:
+ * Returns sqrt(x**2+y**2), taking care not to cause unnecessary overflow.
+ */
+
+#include <math.h>
+#include <blas_reference.h>
+
+LAPACK_AUX double dlapy2_(double *x, double *y) {
+  double xabs = fabs(*x);
+  double yabs = fabs(*y);
+  double w, z;
+
+  if (xabs > yabs) {
+    w = xabs;
+    z = yabs;
+  } else {
+    w = yabs;
+    z = xabs;
+  }
+
+  if (z == 0.0) {
+    return w;
+  }
+
+  double ratio = z / w;
+  return w * sqrt(1.0 + ratio * ratio);
+}
+
+

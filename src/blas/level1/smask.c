@@ -1,0 +1,2 @@
+/* smask */
+void smask_() { }

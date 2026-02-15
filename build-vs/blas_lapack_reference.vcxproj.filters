@@ -1,0 +1,670 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_config.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_dispatch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_types.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cbatch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cmask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cmax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cmin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cprod.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\crange.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\csrot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cstride.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\csum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cswap.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cvec_op.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dasum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\daxpy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dbatch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dcopy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\ddot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dmask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dmax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dmin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dnrm2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dprod.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\drange.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\drot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\drotg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\drotm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\drotmg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dscal.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dsdot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dstride.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dsum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dswap.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\dvec_op.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\idamax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\isamax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sasum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\saxpy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sbatch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\scopy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sdot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sdsdot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\smask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\smax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\smin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\snrm2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sprod.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sranges.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\srot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\srotg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\srotm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\srotmg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sscal.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sstride.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\ssum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\sswap.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\svec_op.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zbatch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zdrot.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zmask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zmax.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zmin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zprod.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zrange.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zstride.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zsum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zswap.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\zvec_op.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cblas_cdotc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cblas_cdotu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cblas_zdotc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cblas_zdotu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cdotc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cdotu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cgemvc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cgemvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cgemvt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cgerm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\cgero.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\croth.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\csymv2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ctrmvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ctrsvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbbcsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbbsvd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbdqlf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbdqr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbdrqf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbdsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbdsvd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgemv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgemvc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgemvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgemvt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dger.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgerm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dgero.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dhbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dher.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dher2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dhpmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dsbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dspmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dspr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dspr2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dsymv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dsymv2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dsyr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dsyr2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtbsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtpml.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtpmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtprfb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtpsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtptrb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtrmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtrmvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtrsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\dtrsvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbbcsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbbsvd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbdqlf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbdqr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbdrqf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbdsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbdsvd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgemv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgemvc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgemvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgemvt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sger.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgerm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sgero.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\shbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sher.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sher2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\shpmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ssbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sspmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sspr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\sspr2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ssymv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ssymv2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ssyr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ssyr2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stbmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stbsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stpml.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stpmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stprfb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stpsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\stptrb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\strmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\strmvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\strsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\strsvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zdotc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zdotu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zgemvc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zgemvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zgemvt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zgerm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zgero.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zroth.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\zsymv2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ztrmvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\ztrsvm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\cgemmc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\cgemmt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\cgemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\chemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\cherkv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ctrmmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ctrsmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemm_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemmc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemmt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dgemv_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dhemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dherkv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dsymm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dsyr2k.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dsyrk.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dtrmm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dtrmmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dtrsm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dtrsm_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\dtrsmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemm_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemmc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemmt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sgemv_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\shemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\sherkv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ssymm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ssyr2k.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ssyrk.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\strmm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\strmmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\strsm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\strsm_batched.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\strsmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zgemmc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zgemmt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zgemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zhemmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zherkv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ztrmmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ztrsmv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{AB02D421-1F0A-367E-AD7E-1D59C57462E7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

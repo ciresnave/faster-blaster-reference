@@ -1,0 +1,9 @@
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/blas_lapack_reference.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/test_blas_level1.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/patch_ninja.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/test_blas_level1_extended.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/edit_cache.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rebuild_cache.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/list_install_components.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/install.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/install/local.dir

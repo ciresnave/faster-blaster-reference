@@ -1,0 +1,23 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build test_blas_level1_extended",
+			"type": "shell",
+			"command": "cd ${workspaceFolder}\\build && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && python3 -c \"import re; content=open('build.ninja').read(); content=re.sub(r'\\s*-Wl,--out-implib,[^\\s]+', '', content); open('build.ninja','w').write(content)\" && ninja test_blas_level1_extended",
+			"group": "build"
+		},
+		{
+			"label": "Clean Build BLAS Extended Tests",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}\\build\" && rmdir /s /q . /y 2>nul; mkdir . & cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release > cmake.log 2>&1 & ninja test_blas_level1_extended >> cmake.log 2>&1 & if exist test_blas_level1_extended.exe (echo SUCCESS) else (echo FAILED & type cmake.log)",
+			"group": "build"
+		},
+		{
+			"label": "Build & Run Extended BLAS Level 1 Tests",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}\\build-extended\" && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja test_blas_level1_extended && if exist test_blas_level1_extended.exe echo ✅ BUILD SUCCESS - Running tests & .\\test_blas_level1_extended.exe",
+			"group": "build"
+		}
+	]
+}

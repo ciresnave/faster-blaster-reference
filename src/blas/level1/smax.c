@@ -1,0 +1,2 @@
+/* smax */
+void smax_() { }

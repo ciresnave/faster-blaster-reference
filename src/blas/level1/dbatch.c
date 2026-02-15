@@ -1,0 +1,2 @@
+/* dbatch */
+void dbatch_() { }

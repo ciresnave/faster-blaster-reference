@@ -1,0 +1,2 @@
+/* sherkv */
+void sherkv_() { }

@@ -1,0 +1,2 @@
+/* ssyrk */
+void ssyrk_() { }

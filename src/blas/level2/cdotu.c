@@ -1,0 +1,2 @@
+/* cdotu */
+void cdotu_() { }

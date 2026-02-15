@@ -1,0 +1,2 @@
+/* dgemvc */
+void dgemvc_() { }

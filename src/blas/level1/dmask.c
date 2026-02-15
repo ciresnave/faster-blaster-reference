@@ -1,0 +1,2 @@
+/* dmask */
+void dmask_() { }

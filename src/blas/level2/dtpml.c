@@ -1,0 +1,2 @@
+/* dtpml */
+void dtpml_() { }

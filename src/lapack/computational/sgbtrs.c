@@ -1,0 +1,139 @@
+/* sgbtrs - Solve banded system using LU factorization (single precision) */
+#include <blas_reference.h>
+#include <math.h>
+
+LAPACK_KERNEL void sgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+             const int *nrhs, const float *AB, const int *ldab, const int *ipiv,
+             float *B, const int *ldb, int *info) {
+  int nn = *n, kl_val = *kl, ku_val = *ku, nrhs_val = *nrhs;
+  int ldab_val = *ldab, ldb_val = *ldb;
+  int i, j, k, kp;
+  float diag;
+  int is_notrans = (trans[0] == 'N' || trans[0] == 'n');
+
+  *info = 0;
+
+  /* Error checking */
+  if (nn < 0) {
+    *info = -2;
+    return;
+  }
+  if (kl_val < 0) {
+    *info = -3;
+    return;
+  }
+  if (ku_val < 0) {
+    *info = -4;
+    return;
+  }
+  if (nrhs_val < 0) {
+    *info = -5;
+    return;
+  }
+  if (ldab_val < (2 * kl_val + ku_val + 1)) {
+    *info = -7;
+    return;
+  }
+  if (ldb_val < (nn > 1 ? nn : 1)) {
+    *info = -10;
+    return;
+  }
+
+  if (nn == 0 || nrhs_val == 0)
+    return;
+
+  /* Apply row interchanges from factorization */
+  if (is_notrans) {
+    /* Forward interchanges for solving L*U*x = P*b */
+    for (i = 0; i < nn; i++) {
+      kp = ipiv[i] - 1; /* Convert to 0-based */
+      if (kp != i) {
+        for (j = 0; j < nrhs_val; j++) {
+          float tmp = B[i + j * ldb_val];
+          B[i + j * ldb_val] = B[kp + j * ldb_val];
+          B[kp + j * ldb_val] = tmp;
+        }
+      }
+    }
+  } else {
+    /* Backward interchanges for solving (L*U)^T*x = P^T*b */
+    for (i = nn - 1; i >= 0; i--) {
+      kp = ipiv[i] - 1;
+      if (kp != i) {
+        for (j = 0; j < nrhs_val; j++) {
+          float tmp = B[i + j * ldb_val];
+          B[i + j * ldb_val] = B[kp + j * ldb_val];
+          B[kp + j * ldb_val] = tmp;
+        }
+      }
+    }
+  }
+
+  if (is_notrans) {
+    /* Solve L*y = b (forward substitution) */
+    for (i = 0; i < nn; i++) {
+      int i_start = (i > kl_val) ? (i - kl_val) : 0;
+
+      for (j = 0; j < nrhs_val; j++) {
+        for (k = i_start; k < i; k++) {
+          int band_idx = kl_val + ku_val + k - i;
+          if (band_idx >= 0) {
+            B[i + j * ldb_val] -=
+                AB[band_idx + i * ldab_val] * B[k + j * ldb_val];
+          }
+        }
+      }
+    }
+
+    /* Solve U*x = y (backward substitution) */
+    for (i = nn - 1; i >= 0; i--) {
+      int i_end = (i + ku_val < nn) ? (i + ku_val) : (nn - 1);
+      diag = AB[kl_val + ku_val + i * ldab_val];
+
+      for (j = 0; j < nrhs_val; j++) {
+        for (k = i + 1; k <= i_end; k++) {
+          int band_idx = kl_val + ku_val + i - k;
+          if (band_idx >= 0) {
+            B[i + j * ldb_val] -=
+                AB[band_idx + k * ldab_val] * B[k + j * ldb_val];
+          }
+        }
+        B[i + j * ldb_val] /= diag;
+      }
+    }
+  } else {
+    /* Solve U^T*y = b (forward substitution) */
+    for (i = 0; i < nn; i++) {
+      int i_end = (i + ku_val < nn) ? (i + ku_val) : (nn - 1);
+      diag = AB[kl_val + ku_val + i * ldab_val];
+
+      for (j = 0; j < nrhs_val; j++) {
+        B[i + j * ldb_val] /= diag;
+
+        for (k = i + 1; k <= i_end; k++) {
+          int band_idx = kl_val + ku_val + i - k;
+          if (band_idx >= 0) {
+            B[k + j * ldb_val] -=
+                AB[band_idx + k * ldab_val] * B[i + j * ldb_val];
+          }
+        }
+      }
+    }
+
+    /* Solve L^T*x = y (backward substitution) */
+    for (i = nn - 1; i >= 0; i--) {
+      int i_start = (i > kl_val) ? (i - kl_val) : 0;
+
+      for (j = 0; j < nrhs_val; j++) {
+        for (k = i_start; k < i; k++) {
+          int band_idx = kl_val + ku_val + k - i;
+          if (band_idx >= 0) {
+            B[i + j * ldb_val] -=
+                AB[band_idx + i * ldab_val] * B[k + j * ldb_val];
+          }
+        }
+      }
+    }
+  }
+}
+

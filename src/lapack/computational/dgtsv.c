@@ -1,0 +1,2 @@
+/* dgtsv */
+void dgtsv_() { }

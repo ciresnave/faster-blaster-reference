@@ -1,0 +1,29 @@
+#include <math.h>
+#include <blas_reference.h>
+LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1, double *rt2, double *cs1, double *sn1) {
+    double sm = *a + *c;
+    double df = *a - *c;
+    double adf = fabsf(df);
+    double tb = *b + *b;
+    double ab = fabsf(tb);
+    double rt = sqrtf(df * df + tb * tb);
+
+    if (sm < 0.0) {
+        *rt1 = 0.5 * (sm - rt);
+        *rt2 = (*a / *rt1) * (*c) - (*b / *rt1) * (*b);
+    } else if (sm > 0.0) {
+        *rt1 = 0.5 * (sm + rt);
+        *rt2 = (*a / *rt1) * (*c) - (*b / *rt1) * (*b);
+    } else {
+        *rt1 = 0.5 * rt;
+        *rt2 = -0.5 * rt;
+    }
+
+    if (df >= 0.0) {
+        *cs1 = df + rt;
+        *sn1 = tb;
+    } else {
+        *cs1 = tb;
+        *sn1 = -df + rt;
+    }
+}

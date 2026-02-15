@@ -1,0 +1,2 @@
+/* cscal */
+void cscal_() { }

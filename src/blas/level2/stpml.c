@@ -1,0 +1,2 @@
+/* stpml */
+void stpml_() { }

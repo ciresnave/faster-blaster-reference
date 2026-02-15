@@ -1,0 +1,2 @@
+/* dbdqlf */
+void dbdqlf_() { }

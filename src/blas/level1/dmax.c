@@ -1,0 +1,2 @@
+/* dmax */
+void dmax_() { }

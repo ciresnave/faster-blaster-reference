@@ -1,0 +1,2 @@
+/* stprfb */
+void stprfb_() { }

@@ -1,0 +1,2 @@
+/* sscal */
+void sscal_() { }

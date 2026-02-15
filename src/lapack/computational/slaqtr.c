@@ -1,0 +1,2 @@
+/* slaqtr */
+void slaqtr_() { }

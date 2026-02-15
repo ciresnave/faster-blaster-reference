@@ -1,0 +1,2 @@
+/* sstride */
+void sstride_() { }

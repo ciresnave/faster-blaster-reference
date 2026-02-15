@@ -1,0 +1,6 @@
+/* zlahb - LAPACK auxiliary stub */
+#include <blas_reference.h>
+
+LAPACK_AUX void zlahb_(void) {
+    /* Stub implementation - to be completed */
+}

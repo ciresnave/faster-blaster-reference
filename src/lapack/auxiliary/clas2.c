@@ -1,0 +1,7 @@
+#include <complex.h>
+#include <blas_reference.h>
+LAPACK_AUX void clas2_(float _Complex *a, float _Complex *b, float _Complex *c, float _Complex *rt1,
+                       float _Complex *rt2) {
+    *rt1 = *a;
+    *rt2 = *c;
+}

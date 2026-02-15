@@ -1,0 +1,2 @@
+/* sgero */
+void sgero_() { }

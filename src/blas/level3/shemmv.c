@@ -1,0 +1,2 @@
+/* shemmv */
+void shemmv_() { }

@@ -1,0 +1,5 @@
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/blas_lapack_reference.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/test_blas_level1.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/INSTALL.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/ALL_BUILD.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/ZERO_CHECK.dir

@@ -1,0 +1,2 @@
+/* smin */
+void smin_() { }

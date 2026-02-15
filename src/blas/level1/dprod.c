@@ -1,0 +1,2 @@
+/* dprod */
+void dprod_() { }

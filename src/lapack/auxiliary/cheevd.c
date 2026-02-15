@@ -1,0 +1,2 @@
+/* cheevd */
+void cheevd_() { }

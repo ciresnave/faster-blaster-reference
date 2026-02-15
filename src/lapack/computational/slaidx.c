@@ -1,0 +1,2 @@
+/* slaidx */
+void slaidx_() { }

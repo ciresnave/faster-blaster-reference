@@ -1,0 +1,2 @@
+/* sprod */
+void sprod_() { }

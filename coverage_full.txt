@@ -1,0 +1,141 @@
+================================================================================
+CROSS-REFERENCE VERIFICATION
+BLAS_LAPACK_SUPERSET.md vs. blas-lapack-reference Implementation
+================================================================================
+
+Extracting operations from BLAS_LAPACK_SUPERSET.md...
+Scanning implementation directories...
+
+BLAS Level 1:
+--------------------------------------------------------------------------------
+  Expected: 54 operations
+  Found in correct directory: 54 operations
+  Found in other directories: 0 operations
+  Truly missing: 0 operations
+
+BLAS Level 2:
+--------------------------------------------------------------------------------
+  Expected: 90 operations
+  Found in correct directory: 90 operations
+  Found in other directories: 0 operations
+  Truly missing: 0 operations
+
+BLAS Level 3:
+--------------------------------------------------------------------------------
+  Expected: 30 operations
+  Found in correct directory: 30 operations
+  Found in other directories: 0 operations
+  Truly missing: 0 operations
+
+LAPACK Driver:
+--------------------------------------------------------------------------------
+  Expected: 246 operations
+  Found in correct directory: 223 operations
+  Found in other directories: 27 operations
+  Truly missing: 0 operations
+
+  Operations found in wrong directory:
+    - chegv: found at lapack\auxiliary\chegv.c
+    - chegvd: found at lapack\auxiliary\chegvd.c
+    - chegvx: found at lapack\auxiliary\chegvx.c
+    - dgeesx: found at lapack\computational\dgeesx.c
+    - dgeevx: found at lapack\computational\dgeevx.c
+    - dggesx: found at lapack\computational\dggesx.c
+    - dggev: found at lapack\computational\dggev.c
+    - dggevx: found at lapack\computational\dggevx.c
+    - dggsvd: found at lapack\computational\dggsvd.c
+    - dsteqr: found at lapack\computational\dsteqr.c
+    ... and 17 more
+
+LAPACK Computational:
+--------------------------------------------------------------------------------
+  Expected: 484 operations
+  Found in correct directory: 842 operations
+  Found in other directories: 0 operations
+  Truly missing: 0 operations
+
+LAPACK Auxiliary:
+--------------------------------------------------------------------------------
+  Expected: 378 operations
+  Found in correct directory: 744 operations
+  Found in other directories: 52 operations
+  Truly missing: 42 operations
+
+  Operations found in wrong directory:
+    - clahqr: found at lapack\computational\clahqr.c
+    - crot: found at blas\level1\crot.c
+    - cspmv: found at blas\level2\cspmv.c
+    - cspr: found at blas\level2\cspr.c
+    - csrot: found at blas\level1\csrot.c
+    - csymv: found at blas\level2\csymv.c
+    - dlaed0: found at lapack\computational\dlaed0.c
+    - dlaed1: found at lapack\computational\dlaed1.c
+    - dlaed2: found at lapack\computational\dlaed2.c
+    - dlaed3: found at lapack\computational\dlaed3.c
+    ... and 42 more
+
+  Truly missing operations:
+    - claein
+    - claesy
+    - claexc
+    - clags2
+    - clagv2
+    - claic1
+    - clangb
+    - clantb
+    - clantp
+    - claqhp
+    ... and 32 more
+
+================================================================================
+SUMMARY
+================================================================================
+
+Total operations in superset: 1288
+Operations found but misplaced: 79
+Operations truly missing: 42
+Coverage: 96.74%
+
+42 operations are completely missing:
+  [LAPACK Auxiliary] claein
+  [LAPACK Auxiliary] claesy
+  [LAPACK Auxiliary] claexc
+  [LAPACK Auxiliary] clags2
+  [LAPACK Auxiliary] clagv2
+  [LAPACK Auxiliary] claic1
+  [LAPACK Auxiliary] clangb
+  [LAPACK Auxiliary] clantb
+  [LAPACK Auxiliary] clantp
+  [LAPACK Auxiliary] claqhp
+  [LAPACK Auxiliary] claqsb
+  [LAPACK Auxiliary] claqsp
+  [LAPACK Auxiliary] clarfx
+  [LAPACK Auxiliary] clarz
+  [LAPACK Auxiliary] clarzb
+  [LAPACK Auxiliary] clarzt
+  [LAPACK Auxiliary] clatdf
+  [LAPACK Auxiliary] csrscl
+  [LAPACK Auxiliary] dlaqsb
+  [LAPACK Auxiliary] dlaqsp
+  [LAPACK Auxiliary] dlar2v
+  [LAPACK Auxiliary] slaqsb
+  [LAPACK Auxiliary] slaqsp
+  [LAPACK Auxiliary] slar2v
+  [LAPACK Auxiliary] zdrscl
+  [LAPACK Auxiliary] zlaein
+  [LAPACK Auxiliary] zlaesy
+  [LAPACK Auxiliary] zlaexc
+  [LAPACK Auxiliary] zlags2
+  [LAPACK Auxiliary] zlagv2
+  [LAPACK Auxiliary] zlaic1
+  [LAPACK Auxiliary] zlangb
+  [LAPACK Auxiliary] zlantb
+  [LAPACK Auxiliary] zlantp
+  [LAPACK Auxiliary] zlaqhp
+  [LAPACK Auxiliary] zlaqsb
+  [LAPACK Auxiliary] zlaqsp
+  [LAPACK Auxiliary] zlarfx
+  [LAPACK Auxiliary] zlarz
+  [LAPACK Auxiliary] zlarzb
+  [LAPACK Auxiliary] zlarzt
+  [LAPACK Auxiliary] zlatdf

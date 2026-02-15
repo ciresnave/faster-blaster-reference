@@ -1,0 +1,119 @@
+/* Estimator for matrix norm via random sampling */
+#include "blas_complex.h"
+#include <math.h>
+#include <stdlib.h>
+
+float magnitude_f(float_complex c) {
+  return sqrtf(__real__(c) * __real__(c) + __imag__(c) * __imag__(c));
+}
+double magnitude_d(double_complex c) {
+  return sqrt(__real__(c) * __real__(c) + __imag__(c) * __imag__(c));
+}
+LAPACK_AUX void clacon_(int *n, float_complex *v, float_complex *x,
+                           float *est, int *kase) {
+  // Simplified Lanczos-based norm estimation
+  // In full implementation would alternate iterations
+
+  static int itry = 0;
+
+  if (*kase == 0) {
+    *est = 0.0f;
+    for (int i = 0; i < *n; i++) {
+      x[i] = (float_complex){1.0f / sqrtf((float)*n), 0.0f};
+    }
+    *kase = 1;
+    itry = 0;
+  } else {
+    float nrm = 0.0f;
+    for (int i = 0; i < *n; i++) {
+      nrm += magnitude_f(v[i]) * magnitude_f(v[i]);
+    }
+    *est = sqrtf(nrm);
+
+    if (itry < 3) {
+      *kase = 2;
+      itry++;
+    } else {
+      *kase = 0;
+    }
+  }
+}
+LAPACK_AUX void zlacon_(int *n, double_complex *v, double_complex *x,
+                           double *est, int *kase) {
+  static int itry = 0;
+
+  if (*kase == 0) {
+    *est = 0.0;
+    for (int i = 0; i < *n; i++) {
+      x[i] = (double_complex){1.0 / sqrt((double)*n), 0.0};
+    }
+    *kase = 1;
+    itry = 0;
+  } else {
+    double nrm = 0.0;
+    for (int i = 0; i < *n; i++) {
+      nrm += magnitude_d(v[i]) * magnitude_d(v[i]);
+    }
+    *est = sqrt(nrm);
+
+    if (itry < 3) {
+      *kase = 2;
+      itry++;
+    } else {
+      *kase = 0;
+    }
+  }
+}
+LAPACK_AUX void slacon_(int *n, float *v, float *x, float *est, int *kase) {
+  static int itry = 0;
+
+  if (*kase == 0) {
+    *est = 0.0f;
+    for (int i = 0; i < *n; i++) {
+      x[i] = 1.0f / sqrtf((float)*n);
+    }
+    *kase = 1;
+    itry = 0;
+  } else {
+    float nrm = 0.0f;
+    for (int i = 0; i < *n; i++) {
+      nrm += v[i] * v[i];
+    }
+    *est = sqrtf(nrm);
+
+    if (itry < 3) {
+      *kase = 2;
+      itry++;
+    } else {
+      *kase = 0;
+    }
+  }
+}
+LAPACK_AUX void dlacon_(int *n, double *v, double *x, double *est,
+                           int *kase) {
+  static int itry = 0;
+
+  if (*kase == 0) {
+    *est = 0.0;
+    for (int i = 0; i < *n; i++) {
+      x[i] = 1.0 / sqrt((double)*n);
+    }
+    *kase = 1;
+    itry = 0;
+  } else {
+    double nrm = 0.0;
+    for (int i = 0; i < *n; i++) {
+      nrm += v[i] * v[i];
+    }
+    *est = sqrt(nrm);
+
+    if (itry < 3) {
+      *kase = 2;
+      itry++;
+    } else {
+      *kase = 0;
+    }
+  }
+}
+
+

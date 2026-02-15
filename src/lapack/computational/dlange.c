@@ -1,0 +1,2 @@
+/* dlange */
+void dlange_() { }

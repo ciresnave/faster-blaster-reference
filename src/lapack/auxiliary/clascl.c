@@ -1,0 +1,19 @@
+#include <complex.h>
+#include <blas_reference.h>
+#include <math.h>
+#include <string.h>
+LAPACK_AUX void clascl_(char *type, int *kl, int *ku, float _Complex *cfrom, float _Complex *cto, int *m, int *n,
+                        float _Complex *a, int *lda, int *info) {
+    *info = 0;
+    int mm = *m, nn = *n, ldav = *lda;
+    float mul = (*cto) / (*cfrom);
+
+    if (mm <= 0 || nn <= 0)
+        return;
+
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < mm; i++) {
+            a[i + j * ldav] *= mul;
+        }
+    }
+}

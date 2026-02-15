@@ -1,0 +1,2 @@
+/* dgemmt */
+void dgemmt_() { }

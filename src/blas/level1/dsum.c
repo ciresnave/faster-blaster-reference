@@ -1,0 +1,2 @@
+/* dsum */
+void dsum_() { }

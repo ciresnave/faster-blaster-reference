@@ -1,0 +1,2 @@
+/* sbdqlf */
+void sbdqlf_() { }

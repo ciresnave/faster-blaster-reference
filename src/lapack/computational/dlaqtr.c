@@ -1,0 +1,2 @@
+/* dlaqtr */
+void dlaqtr_() { }

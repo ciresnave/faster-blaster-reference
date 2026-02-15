@@ -1,0 +1,2 @@
+/* dgero */
+void dgero_() { }

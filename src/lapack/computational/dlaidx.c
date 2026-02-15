@@ -1,0 +1,2 @@
+/* dlaidx */
+void dlaidx_() { }

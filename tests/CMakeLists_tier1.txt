@@ -1,0 +1,158 @@
+# CMakeLists.txt for BLAS/LAPACK Test Suite
+# Purpose: Build and run all test executables with Unity test framework
+# Usage: cmake -B build && cmake --build build && ctest
+
+cmake_minimum_required(VERSION 3.15)
+project(faster_blaster_tests C)
+
+# Set C23 standard (required for faster-blaster compliance)
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+# Build output directory
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+# Add Unity test framework
+add_subdirectory(unity_framework)
+
+# Include paths
+include_directories(${PROJECT_SOURCE_DIR}/../include)
+include_directories(${PROJECT_SOURCE_DIR})
+
+# ===== Reference Implementation Library =====
+
+# Source files to test (link against reference implementations)
+# Add operations as they're implemented - start with empty list
+set(REFERENCE_SOURCES
+    # BLAS Level 1
+    ../src/blas/l1/saxpy.c
+    # ../src/blas/l1/daxpy.c      # Uncomment when DAXPY is implemented
+    # ../src/blas/l1/caxpy.c      # Uncomment when CAXPY is implemented
+    # ../src/blas/l1/zaxpy.c      # Uncomment when ZAXPY is implemented
+    
+    # Add other Level 1 operations as implemented
+    # ../src/blas/l1/sscal.c
+    # ../src/blas/l1/dscal.c
+    # ... etc
+    
+    # BLAS Level 2 (add when L1 complete)
+    # ../src/blas/l2/sgemv.c
+    # ../src/blas/l2/dgemv.c
+    # ... etc
+    
+    # BLAS Level 3 (add when L2 complete)
+    # ../src/blas/l3/sgemm.c
+    # ../src/blas/l3/dgemm.c
+    # ... etc
+    
+    # LAPACK (add when BLAS complete)
+    # ../src/lapack/drivers/sgesv.c
+    # ../src/lapack/computational/sgetrf.c
+    # ... etc
+)
+
+# Create library from reference implementations
+# Skip if no sources yet
+if(REFERENCE_SOURCES)
+    add_library(faster_blaster_ref STATIC ${REFERENCE_SOURCES})
+    target_compile_options(faster_blaster_ref PRIVATE
+        $<$<C_COMPILER_ID:MSVC>:/W4 /WX>
+        $<$<NOT:$<C_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror=unused-result>
+    )
+    target_compile_options(faster_blaster_ref PRIVATE
+        $<$<NOT:$<C_COMPILER_ID:MSVC>>:-Wno-unused-parameter>
+    )
+    set(HAS_REFERENCE_LIB TRUE)
+else()
+    message(WARNING "No reference implementations found. Add REFERENCE_SOURCES to CMakeLists.txt as operations are implemented.")
+    set(HAS_REFERENCE_LIB FALSE)
+endif()
+
+# ===== Test Executables =====
+
+# Helper function to add test executable
+function(add_blas_test test_name source_file)
+    if(HAS_REFERENCE_LIB)
+        add_executable(${test_name} ${source_file})
+        target_link_libraries(${test_name} faster_blaster_ref unity)
+        add_test(NAME ${test_name} COMMAND ${test_name})
+        message(STATUS "Added test: ${test_name}")
+    else()
+        message(STATUS "Skipping test (no reference lib): ${test_name}")
+    endif()
+endfunction()
+
+# BLAS Level 1 Tests
+if(HAS_REFERENCE_LIB)
+    add_blas_test(test_blas_l1_saxpy test_blas_l1_saxpy.c)
+    # add_blas_test(test_blas_l1_daxpy test_blas_l1_daxpy.c)  # Uncomment when ready
+    # add_blas_test(test_blas_l1_scal test_blas_l1_scal.c)
+    # add_blas_test(test_blas_l1_copy test_blas_l1_copy.c)
+    # add_blas_test(test_blas_l1_dot test_blas_l1_dot.c)
+endif()
+
+# BLAS Level 2 Tests (uncomment when L2 operations are implemented)
+# add_blas_test(test_blas_l2_gemv test_blas_l2_gemv.c)
+# add_blas_test(test_blas_l2_trmv test_blas_l2_trmv.c)
+
+# BLAS Level 3 Tests (uncomment when L3 operations are implemented)
+# add_blas_test(test_blas_l3_gemm test_blas_l3_gemm.c)
+
+# LAPACK Tests (uncomment when LAPACK operations are implemented)
+# add_blas_test(test_lapack_gesv test_lapack_gesv.c)
+# add_blas_test(test_lapack_posv test_lapack_posv.c)
+# add_blas_test(test_lapack_gels test_lapack_gels.c)
+
+# ===== Test Execution & Coverage =====
+
+# Enable CTest
+enable_testing()
+
+# Add custom target for running all tests with verbose output
+if(HAS_REFERENCE_LIB)
+    add_custom_target(run_all_tests
+        COMMAND ${CMAKE_CTEST_COMMAND} --verbose --output-on-failure
+        COMMENT "Running all faster-blaster test suite..."
+    )
+    
+    # Add custom target for generating test summary
+    add_custom_target(test_summary
+        COMMAND ${CMAKE_CTEST_COMMAND} --verbose --output-on-failure > test_results_${CMAKE_BUILD_TYPE}.txt 2>&1
+        COMMAND ${CMAKE_COMMAND} -E echo ""
+        COMMAND ${CMAKE_COMMAND} -E echo "✅ Test results saved to: test_results_${CMAKE_BUILD_TYPE}.txt"
+        COMMENT "Generating test summary..."
+    )
+endif()
+
+# Print configuration summary
+message(STATUS "")
+message(STATUS "╔════════════════════════════════════════════════════════════════╗")
+message(STATUS "║ FASTER-BLASTER TEST SUITE CONFIGURATION (TIER 1)              ║")
+message(STATUS "╠════════════════════════════════════════════════════════════════╣")
+message(STATUS "║ Project:                 faster_blaster_tests                 ║")
+message(STATUS "║ C Standard:              C23                                  ║")
+message(STATUS "║ Test Framework:          Unity Test Framework                 ║")
+message(STATUS "║ Test Executor:           CMake CTest                          ║")
+message(STATUS "║ Memory Checking:         Valgrind (optional)                  ║")
+message(STATUS "║ Code Coverage:           gcov/lcov (optional)                 ║")
+message(STATUS "╠════════════════════════════════════════════════════════════════╣")
+if(HAS_REFERENCE_LIB)
+    message(STATUS "║ Status:                  ✅ Ready (reference lib available)    ║")
+else()
+    message(STATUS "║ Status:                  ⏳ Waiting (add REFERENCE_SOURCES)    ║")
+endif()
+message(STATUS "╠════════════════════════════════════════════════════════════════╣")
+message(STATUS "║ Build Command:           cmake --build . -j4                  ║")
+message(STATUS "║ Run All Tests:           ctest --verbose --output-on-failure  ║")
+message(STATUS "║ Run Single Test:         ctest -R test_name -V               ║")
+message(STATUS "║ Generate Summary:        cmake --build . --target test_summary║")
+message(STATUS "║ Valgrind Check:          valgrind --leak-check=full ./bin/... ║")
+message(STATUS "╚════════════════════════════════════════════════════════════════╝")
+message(STATUS "")
+message(STATUS "Next Steps:")
+message(STATUS "  1. Implement BLAS Level 1 operations (saxpy, daxpy, caxpy, zaxpy, ...)")
+message(STATUS "  2. Add corresponding test files in tests/ directory")
+message(STATUS "  3. Uncomment REFERENCE_SOURCES in CMakeLists.txt as operations complete")
+message(STATUS "  4. Run: cmake -B build && cmake --build build && ctest --verbose")
+message(STATUS "")

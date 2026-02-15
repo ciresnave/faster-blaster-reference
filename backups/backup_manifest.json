@@ -1,0 +1,21 @@
+{
+  "CreatedAt": "2026-01-15T13:07:44.5424367-07:00",
+  "Backups": [
+    {
+      "Source": "src/blas",
+      "Backup": ".\\backups\\blas_backup_2026-01-15_130741"
+    },
+    {
+      "Source": "src/lapack/computational",
+      "Backup": ".\\backups\\computational_backup_2026-01-15_130741"
+    },
+    {
+      "Source": "src/lapack/auxiliary",
+      "Backup": ".\\backups\\auxiliary_backup_2026-01-15_130743"
+    },
+    {
+      "Source": "include",
+      "Backup": ".\\backups\\include_backup_2026-01-15_130744"
+    }
+  ]
+}

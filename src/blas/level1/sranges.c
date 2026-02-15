@@ -1,0 +1,2 @@
+/* sranges */
+void sranges_() { }

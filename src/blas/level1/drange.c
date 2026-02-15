@@ -1,0 +1,2 @@
+/* drange */
+void drange_() { }

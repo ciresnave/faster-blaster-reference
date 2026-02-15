@@ -1,0 +1,2 @@
+/* dtrmmv */
+void dtrmmv_() { }

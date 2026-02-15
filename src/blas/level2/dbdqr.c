@@ -1,0 +1,2 @@
+/* dbdqr */
+void dbdqr_() { }

@@ -1,0 +1,2 @@
+/* ssum */
+void ssum_() { }

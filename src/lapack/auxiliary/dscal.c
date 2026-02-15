@@ -1,0 +1,2 @@
+/* dscal */
+void dscal_() { }

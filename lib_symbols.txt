@@ -1,0 +1,15 @@
+
+blas_lapack_reference.dll:
+00000000 i .idata$2
+00000000 ? .idata$4
+00000000 ? .idata$5
+00000000 i .idata$6
+00000000 I __IMPORT_DESCRIPTOR_blas_lapack_reference
+         U __NULL_IMPORT_DESCRIPTOR
+         U blas_lapack_reference_NULL_THUNK_DATA
+
+blas_lapack_reference.dll:
+00000000 I __NULL_IMPORT_DESCRIPTOR
+
+blas_lapack_reference.dll:
+00000000 I blas_lapack_reference_NULL_THUNK_DATA

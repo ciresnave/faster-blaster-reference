@@ -1,0 +1,20 @@
+#include <blas_reference.h>
+#include <complex.h>
+#include <math.h>
+
+extern void zlartg_(double _Complex *, double _Complex *, double *, double _Complex *, double _Complex *);
+
+LAPACK_AUX void zlargv_(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy, double *c,
+                        double _Complex *s, int *incc) {
+    int nn = *n, ix = 0, iy = 0, ic = 0;
+    int incxv = *incx, incyv = *incy, inccv = *incc;
+
+    for (int i = 0; i < nn; i++) {
+        double _Complex r;
+        zlartg_(&x[ix], &y[iy], &c[ic], &s[ic], &r);
+        x[ix] = r;
+        ix += incxv;
+        iy += incyv;
+        ic += inccv;
+    }
+}

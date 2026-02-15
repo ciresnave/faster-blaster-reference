@@ -1,0 +1,2 @@
+/* zscal */
+void zscal_() { }

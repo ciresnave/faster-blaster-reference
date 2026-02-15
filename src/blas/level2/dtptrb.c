@@ -1,0 +1,2 @@
+/* dtptrb */
+void dtptrb_() { }

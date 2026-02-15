@@ -1,0 +1,8 @@
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/blas_lapack_reference.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/test_blas_level1.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/patch_ninja.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/edit_cache.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/rebuild_cache.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/list_install_components.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/install.dir
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/install/local.dir

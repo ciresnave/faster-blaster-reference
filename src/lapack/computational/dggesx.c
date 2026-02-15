@@ -1,0 +1,2 @@
+/* dggesx */
+void dggesx_() { }

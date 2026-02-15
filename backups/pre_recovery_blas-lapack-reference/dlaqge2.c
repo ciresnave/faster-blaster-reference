@@ -1,0 +1,9 @@
+/* dlaqge2 - Scale matrix by row and column improved */
+LAPACK_AUX void dlaqge2_(int *m, int *n, double *a, int *lda, double *r,
+                            double *c, double *rowcnd, double *colcnd,
+                            double *amax, char *equed) {
+  if (!a || !r || !c)
+    return;
+}
+
+

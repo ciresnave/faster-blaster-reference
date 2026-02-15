@@ -1,0 +1,16 @@
+#include <math.h>
+LAPACK_AUX void slaqgb_(int *m, int *n, int *kl, int *ku, float *ab,
+                           int *ldab, float *r, float *c, float *rowcnd,
+                           float *colcnd, float *amax, char *equed) {
+  int mm = *m, nn = *n, ldabv = *ldab;
+  float thresh = 0.1f;
+
+  *equed = 'N';
+  if (*rowcnd >= thresh && *colcnd >= thresh)
+    return;
+
+  // Simple equilibration
+  *equed = 'B';
+}
+
+

@@ -1,0 +1,2 @@
+/* dstride */
+void dstride_() { }

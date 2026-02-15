@@ -1,0 +1,2 @@
+/* slange */
+void slange_() { }

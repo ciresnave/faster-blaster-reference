@@ -1,0 +1,2 @@
+/* sgemmv */
+void sgemmv_() { }

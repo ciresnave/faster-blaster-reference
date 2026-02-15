@@ -1,0 +1,2 @@
+/* zdotc */
+void zdotc_() { }

@@ -1,0 +1,20 @@
+#include <blas_reference.h>
+#include <complex.h>
+#include <math.h>
+
+extern void clartg_(float _Complex *, float _Complex *, float *, float _Complex *, float _Complex *);
+
+LAPACK_AUX void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
+                        int *incc) {
+    int nn = *n, ix = 0, iy = 0, ic = 0;
+    int incxv = *incx, incyv = *incy, inccv = *incc;
+
+    for (int i = 0; i < nn; i++) {
+        float _Complex r;
+        clartg_(&x[ix], &y[iy], &c[ic], &s[ic], &r);
+        x[ix] = r;
+        ix += incxv;
+        iy += incyv;
+        ic += inccv;
+    }
+}

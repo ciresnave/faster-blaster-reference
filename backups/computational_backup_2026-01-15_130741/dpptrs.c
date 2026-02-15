@@ -1,0 +1,84 @@
+/* DPPTRS: Solve packed positive definite system (double) */
+#include <math.h>
+#include <string.h>
+
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+LAPACK_KERNEL void dpptrs_(const char *uplo, const int *n, const int *nrhs, const double *ap,
+             double *b, const int *ldb, int *info) {
+  int nn = *n;
+  int nrhs_val = *nrhs;
+  int ldbb = *ldb;
+  char uplo_val = *uplo;
+
+  *info = 0;
+
+  if (nn < 0) {
+    *info = -2;
+    return;
+  } else if (nrhs_val < 0) {
+    *info = -3;
+    return;
+  } else if (ldbb < MAX(1, nn)) {
+    *info = -6;
+    return;
+  }
+
+  if (nn == 0 || nrhs_val == 0)
+    return;
+
+  if (uplo_val == 'U' || uplo_val == 'u') {
+    for (int k = 0; k < nrhs_val; k++) {
+      for (int j = 0; j < nn; j++) {
+        int jj = j * (j + 1) / 2 + j;
+        double bjk = b[j + k * ldbb];
+
+        for (int i = 0; i < j; i++) {
+          int ji = j * (j + 1) / 2 + i;
+          bjk -= ap[ji] * b[i + k * ldbb];
+        }
+        b[j + k * ldbb] = bjk / ap[jj];
+      }
+    }
+
+    for (int k = 0; k < nrhs_val; k++) {
+      for (int j = nn - 1; j >= 0; j--) {
+        int jj = j * (j + 1) / 2 + j;
+        double bjk = b[j + k * ldbb] / ap[jj];
+        b[j + k * ldbb] = bjk;
+
+        for (int i = 0; i < j; i++) {
+          int ji = j * (j + 1) / 2 + i;
+          b[i + k * ldbb] -= ap[ji] * bjk;
+        }
+      }
+    }
+  } else {
+    for (int k = 0; k < nrhs_val; k++) {
+      int jj = 0;
+      for (int j = 0; j < nn; j++) {
+        double bjk = b[j + k * ldbb] / ap[jj];
+        b[j + k * ldbb] = bjk;
+
+        for (int i = j + 1; i < nn; i++) {
+          b[i + k * ldbb] -= ap[jj + i - j] * bjk;
+        }
+        jj += nn - j;
+      }
+    }
+
+    for (int k = 0; k < nrhs_val; k++) {
+      int jj = nn * (nn + 1) / 2 - 1;
+      for (int j = nn - 1; j >= 0; j--) {
+        jj -= nn - j;
+        double bjk = b[j + k * ldbb];
+
+        for (int i = j + 1; i < nn; i++) {
+          bjk -= ap[jj + i - j] * b[i + k * ldbb];
+        }
+        b[j + k * ldbb] = bjk / ap[jj];
+      }
+    }
+  }
+}
+

@@ -1,0 +1,2 @@
+/* sbbcsd */
+void sbbcsd_() { }

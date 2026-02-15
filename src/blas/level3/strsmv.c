@@ -1,0 +1,2 @@
+/* strsmv */
+void strsmv_() { }

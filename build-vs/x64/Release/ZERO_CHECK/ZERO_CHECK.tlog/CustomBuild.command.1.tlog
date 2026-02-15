@@ -1,0 +1,10 @@
+^C:\USERS\CIRES\ONEDRIVE\DOCUMENTS\PROJECTS\FASTER-BLASTER-REFERENCE\BUILD-VS\CMAKEFILES\85523025752503DBF8948E1CEE265499\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference -BC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/blas-lapack-reference.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

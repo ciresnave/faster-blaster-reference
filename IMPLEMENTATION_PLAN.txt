@@ -1,0 +1,204 @@
+BLAS/LAPACK Full Implementation Plan
+====================================
+
+CURRENT STATE:
+- 1314 total operations
+- ~174 with working implementations  
+- ~1140 with stub implementations (empty functions)
+
+GOAL:
+Implement full, working algorithms for all 1140+ stub operations.
+
+IMPLEMENTATION STRATEGY
+=======================
+
+Phase 1: Foundation Level (Core Dependencies)
+---------------------------------------------
+These must be implemented first as others depend on them.
+
+BLAS Operations (assumed mostly complete, verify):
+- [x] Level 1: All operations (AXPY, DOT, NRM2, etc.)
+- [ ] Level 2: Verify all real implementations (GEMV, SYMV, TRMV, GER, etc.)
+- [ ] Level 3: Verify all real implementations (GEMM, SYMM, TRMM, SYRK, etc.)
+
+LAPACK Reductions (required for almost everything):
+- [ ] SYTRD / DSYTRD  - Symmetric to tridiagonal
+- [ ] GEHRD / DGEHRD  - General to Hessenberg  
+- [ ] GEBRD / DGEBRD  - General to bidiagonal
+- [ ] GEQRF / DGEQRF  - QR factorization (likely already done)
+- [ ] GERLQ / DGELRQ  - LQ factorization
+- [ ] GEQLF / DGEQLF  - QL factorization
+- [ ] GERQF / DGERQF  - RQ factorization
+
+Phase 2: Eigenvalue Solvers (High Priority)
+--------------------------------------------
+These are critical for validation against other implementations.
+
+Symmetric Eigenvalue:
+- [ ] SYEV / DSYEV    - General symmetric eigenvalues (QR iteration)
+- [ ] SYEVD / DSYEVD  - Divide and conquer
+- [ ] SYEVX / DSYEVX  - Expert with selection
+- [ ] STEQR / DSTEQR  - Tridiagonal QR
+- [ ] STEV / DSTEV    - Tridiagonal eigenvalues
+
+General Eigenvalue:
+- [ ] GEEV / DGEEV    - General eigenvalues (QR iteration)
+- [ ] GEEVX / DGEEVX  - Expert with selection
+
+Hermitian Eigenvalue:
+- [ ] HEEV / ZHEEV    - General Hermitian eigenvalues
+- [ ] HEEVD / ZHEEVD  - Divide and conquer
+- [ ] HEEVX / ZHEEVX  - Expert with selection
+
+Phase 3: SVD Operations (High Priority)
+----------------------------------------
+Singular Value Decomposition is critical.
+
+- [ ] GESVD / DGESVD  - Standard SVD (Golub-Kahan + QR)
+- [ ] GESDD / DGESDD  - Divide and conquer SVD
+- [ ] BDSQR / DBDSQR  - Bidiagonal QR for SVD
+
+Phase 4: Schur Decomposition (Medium Priority)
+-----------------------------------------------
+- [ ] GEES / DGEES    - Schur form
+- [ ] GEESX / DGEESX  - Expert Schur
+- [ ] HSEQR / DHSEQR  - Hessenberg QR
+
+Phase 5: Linear System Solvers (Already mostly done)
+-----------------------------------------------------
+Verify implementations:
+- [x] GESV / DGESV    - General LU solve
+- [x] POSV / DPOSV    - Cholesky solve
+- [x] GETRF / DGETRF  - LU factorization
+- [x] POTRF / DPOTRF  - Cholesky
+- [x] GEQRF / DGEQRF  - QR
+- [x] TRTRS / DTRTRS  - Triangular solve
+
+New solvers:
+- [ ] GTSV / DGTSV    - Tridiagonal solve
+- [ ] GBSV / DGBSV    - Banded general solve
+- [ ] PTSV / DPTSV    - Symmetric tridiagonal
+
+Phase 6: LAPACK Auxiliary Routines (Large Volume)
+--------------------------------------------------
+These are helper functions used by the above.
+
+Must implement:
+- [ ] LARF / DLARF    - Apply Householder (already partially done)
+- [ ] LARFB / DLARFB  - Block Householder application
+- [ ] LARFG / DLARFG  - Generate Householder (likely done)
+- [ ] LAQGE / DLAQGE  - Equilibrate general matrix
+- [ ] LAQSY / DLAQSY  - Equilibrate symmetric
+- [ ] LANGE / DLANGE  - Compute matrix norm
+- [ ] LANS / DLANS    - Symmetric matrix norm
+- [ ] LANTR / DLANTR  - Triangular matrix norm
+- [ ] GECON / DGECON  - Condition number
+- [ ] TRCON / DTRCON  - Triangular condition number
+- [ ] POCON / DPOCON  - Cholesky condition number
+- [ ] GBEQU / DGBEQU  - Banded equilibration
+- [ ] GEEQU / DGEEQU  - General equilibration
+- [ ] POEQU / DPOEQU  - Cholesky equilibration
+- [ ] GBRFS / DGBRFS  - Banded refinement
+- [ ] GERFS / DGERFS  - General refinement
+- [ ] PORFS / DPORFS  - Cholesky refinement
+- [ ] LARV / DLARV    - RRR vector operations (20+ variants)
+- [ ] LARNV / DLARNV  - Random vector generation
+- [ ] LASV* (LASD*/LASQ*/LASR*/LASA*/etc.)  - SVD utilities
+
+Phase 7: Generalized EVP (Medium Priority)
+-------------------------------------------
+- [ ] GGEV / DGGEV    - Generalized eigenvalues
+- [ ] GGSVD / DGGSVD  - Generalized SVD
+- [ ] GGRQF / DGGRQF  - Generalized RQ
+
+Phase 8: Complex Variants (C/Z precision)
+------------------------------------------
+For each real (S/D) implementation:
+- Create complex single (C) variant
+- Create complex double (Z) variant
+
+This typically involves:
+- Replacing float/double with complex
+- Using CBLAS/LAPACK complex operations
+- Handling conjugate transposes appropriately
+
+Phase 9: Specialized BLAS Variants
+-----------------------------------
+Packed storage (P variants):
+- [ ] STPMV / DTPMV / CTPMV / ZTPMV
+- [ ] STPSV / DTPSV / CTPSV / ZTPSV
+- [ ] SPMV / DPMV / CPMV / ZPMV
+- [ ] SPSR / DSPR / CSPR / ZSPR
+- [ ] SPTRF / DSPTRF / CSPTRF / ZSPTRF
+- [ ] SPTRS / DSPTRS / CSPTRS / ZSPTRS
+
+Hermitian variants:
+- [ ] HPMV / ZHPMV
+- [ ] HBMV / ZHBMV
+- [ ] HEMM / ZHEMM
+- [ ] HERK / ZHERK
+
+Banded variants:
+- [ ] SBMV / DBMV (symmetric banded)
+- [ ] HBMV / ZHBMV (Hermitian banded)
+- [ ] GBMV / ZGBMV (general banded)
+
+IMPLEMENTATION APPROACH
+=======================
+
+1. Reference Materials:
+   - LAPACK source code (github.com/Reference-LAPACK/lapack)
+   - BLAS specifications (netlib.org)
+   - Numerical recipes and matrix computation books
+
+2. Algorithm Selection:
+   - Use standard, well-tested algorithms
+   - QR iteration for eigenvalues
+   - Golub-Kahan for SVD
+   - Householder for reductions
+   - Givens for bidiagonal QR
+
+3. Code Generation:
+   - Create Python code generator to produce implementations
+   - Template-based generation for variants (S/D/C/Z)
+   - Automatic precision conversion
+
+4. Testing Strategy:
+   - Verify each operation against reference implementations
+   - Test edge cases (singular, near-singular, etc.)
+   - Check backward stability guarantees
+
+5. Priority for Implementation:
+   - Start with Phase 1 (foundations)
+   - Then Phase 2-3 (eigenvalue/SVD - high value)
+   - Then Phase 5-6 (solvers and auxiliaries)
+   - Finally Phase 7-9 (specialized and complex variants)
+
+ESTIMATED EFFORT
+================
+
+Phase 1 (Foundations): 2-4 hours
+Phase 2 (Eigenvalue): 6-10 hours  
+Phase 3 (SVD): 4-6 hours
+Phase 4 (Schur): 3-5 hours
+Phase 5 (Solvers): 1-2 hours (mostly done)
+Phase 6 (Auxiliary): 8-12 hours (high volume, many simple)
+Phase 7 (Generalized): 4-6 hours
+Phase 8 (Complex): 4-8 hours
+Phase 9 (BLAS variants): 2-4 hours
+
+TOTAL: ~35-55 hours of systematic implementation
+
+This is a significant undertaking, but with proper code generation
+and systematic approach, it is achievable.
+
+NEXT STEPS
+==========
+
+1. Review current implementations to understand code style
+2. Implement Phase 1 foundations (SYTRD, GEHRD, GEBRD reductions)
+3. Build code generator for variants
+4. Implement Phase 2-3 (eigenvalue/SVD solvers)
+5. Proceed through remaining phases systematically
+6. Test and validate each category
+7. Complete complex variants

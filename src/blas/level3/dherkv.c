@@ -1,0 +1,2 @@
+/* dherkv */
+void dherkv_() { }
