@@ -56,6 +56,8 @@ BLAS_L1_KERNEL void scopy_ref(int n, const float *x, int incx, float *y, int inc
 /* DOT product operations */
 BLAS_L1_KERNEL float sdot_ref(int n, const float *x, int incx, const float *y, int incy);
 BLAS_L1_KERNEL float sdsdot_ref(int n, float b, const float *x, int incx, const float *y, int incy);
+float sdsdot_(const int *n_ptr, const float *b_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr); /* Fortran */
+float cblas_sdsdot(int n, float b, const float *x, int incx, const float *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL float sasum_ref(int n, const float *x, int incx);
@@ -117,6 +119,8 @@ BLAS_L1_KERNEL void dcopy_ref(int n, const double *x, int incx, double *y, int i
 /* DOT product operations */
 BLAS_L1_KERNEL double ddot_ref(int n, const double *x, int incx, const double *y, int incy);
 BLAS_L1_KERNEL double dsdot_ref(int n, double b, const double *x, int incx, const double *y, int incy);
+double dsdot_(const int *n_ptr, const double *b_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr); /* Fortran */
+double cblas_dsdot(int n, double b, const double *x, int incx, const double *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL double dasum_ref(int n, const double *x, int incx);
@@ -206,10 +210,14 @@ BLAS_L1_KERNEL void cswap_ref(int n, float_complex *x, int incx, float_complex *
 
 /* ROT operations */
 BLAS_L1_KERNEL void crot_ref(int n, float_complex *x, int incx, float_complex *y, int incy, float c, float_complex s);
+void crot_(const int *n_ptr, float_complex *x, const int *incx_ptr, float_complex *y, const int *incy_ptr, const float *c_ptr, const float_complex *s_ptr); /* Fortran */
+void cblas_crot(int n, float_complex *x, int incx, float_complex *y, int incy, float c, float_complex s); /* CBLAS */
 BLAS_L1_KERNEL void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s);
 void crotg_(float_complex *a, float_complex *b, float *c, float_complex *s); /* Fortran */
 void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s); /* CBLAS */
 BLAS_L1_KERNEL void csrot_ref(int n, float_complex *x, int incx, float_complex *y, int incy, float c, float s);
+void csrot_(const int *n_ptr, float_complex *x, const int *incx_ptr, float_complex *y, const int *incy_ptr, const float *c_ptr, const float *s_ptr); /* Fortran */
+void cblas_csrot(int n, float_complex *x, int incx, float_complex *y, int incy, float c, float s); /* CBLAS */
 
 /* Extension operations */
 BLAS_L1_KERNEL void cmask_ref(int n, const float_complex *x, int incx, const int *mask, float_complex *y, int incy);
@@ -247,6 +255,8 @@ BLAS_L1_KERNEL double dzasum_ref(int n, const double_complex *x, int incx);
 
 /* NRM2 operations */
 BLAS_L1_KERNEL double dznrm2_ref(int n, const double_complex *x, int incx);
+double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr); /* Fortran */
+double cblas_dznrm2(int n, const double_complex *x, int incx); /* CBLAS */
 BLAS_L1_KERNEL double znrm2_ref(int n, const double_complex *x, int incx);
 
 /* NRM2 wrappers - complex double variants */
@@ -264,10 +274,14 @@ BLAS_L1_KERNEL void zswap_ref(int n, double_complex *x, int incx, double_complex
 /* ROT operations */
 BLAS_L1_KERNEL void zrot_ref(int n, double_complex *x, int incx, double_complex *y, int incy, double c,
                              double_complex s);
+void zrot_(const int *n_ptr, double_complex *x, const int *incx_ptr, double_complex *y, const int *incy_ptr, const double *c_ptr, const double_complex *s_ptr); /* Fortran */
+void cblas_zrot(int n, double_complex *x, int incx, double_complex *y, int incy, double c, double_complex s); /* CBLAS */
 BLAS_L1_KERNEL void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *s);
 void zrotg_(double_complex *a, double_complex *b, double *c, double_complex *s); /* Fortran */
 void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s); /* CBLAS */
 BLAS_L1_KERNEL void zdrot_ref(int n, double_complex *x, int incx, double_complex *y, int incy, double c, double s);
+void zdrot_(const int *n_ptr, double_complex *x, const int *incx_ptr, double_complex *y, const int *incy_ptr, const double *c_ptr, const double *s_ptr); /* Fortran */
+void cblas_zdrot(int n, double_complex *x, int incx, double_complex *y, int incy, double c, double s); /* CBLAS */
 
 /* Extension operations */
 BLAS_L1_KERNEL void zmask_ref(int n, const double_complex *x, int incx, const int *mask, double_complex *y, int incy);
