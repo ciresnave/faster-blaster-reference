@@ -19,14 +19,18 @@ def check_operation(filepath):
     basename = Path(filepath).stem
     
     # Check for the three interfaces
+    # Pattern matches C return types: void, int, float, double, float _Complex, double _Complex, etc.
+    # Allows uppercase letters, underscores, spaces, and pointers (*)
+    return_pattern = r"[a-zA-Z_][a-zA-Z0-9_\s\*]*"
+    
     # _ref: look for function definition
-    has_ref = re.search(rf"^[a-z_]*\s+{basename}_ref\s*\(", content, re.MULTILINE) is not None
+    has_ref = re.search(rf"^{return_pattern}\s+{basename}_ref\s*\(", content, re.MULTILINE) is not None
     
     # Fortran wrapper: look for {basename}_ function
-    has_fortran = re.search(rf"^[a-z_]*\s+{basename}_\s*\(", content, re.MULTILINE) is not None
+    has_fortran = re.search(rf"^{return_pattern}\s+{basename}_\s*\(", content, re.MULTILINE) is not None
     
     # CBLAS wrapper: look for cblas_{basename} function
-    has_cblas = re.search(rf"^[a-z_]*\s+cblas_{basename}\s*\(", content, re.MULTILINE) is not None
+    has_cblas = re.search(rf"^{return_pattern}\s+cblas_{basename}\s*\(", content, re.MULTILINE) is not None
     
     return {
         'file': basename,
