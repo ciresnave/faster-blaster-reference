@@ -7,14 +7,15 @@
 
 #include <blas_reference.h>
 
-void dsyr_ref(char uplo, int n, double alpha, const double *x, int incx,
-              double *A, int lda) {
-    
-    if (n <= 0) return;
-    if (alpha == 0.0) return;
-    
+void dsyr_ref(char uplo, int n, double alpha, const double *x, int incx, double *A, int lda) {
+
+    if (n <= 0)
+        return;
+    if (alpha == 0.0)
+        return;
+
     int is_lower = (uplo == 'L' || uplo == 'l');
-    
+
     if (is_lower) {
         /* Lower triangle: A := alpha*x*x^T + A
          * Store only A[i,j] for i >= j

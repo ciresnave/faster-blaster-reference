@@ -20,14 +20,15 @@
  * @param A Symmetric matrix (n x n, column-major)
  * @param lda Leading dimension
  */
-void ssyr_ref(char uplo, int n, float alpha, const float *x, int incx,
-              float *A, int lda) {
-    
-    if (n <= 0) return;
-    if (alpha == 0.0F) return;
-    
+void ssyr_ref(char uplo, int n, float alpha, const float *x, int incx, float *A, int lda) {
+
+    if (n <= 0)
+        return;
+    if (alpha == 0.0F)
+        return;
+
     int is_lower = (uplo == 'L' || uplo == 'l');
-    
+
     if (is_lower) {
         /* Lower triangle: A := alpha*x*x^T + A
          * Store only A[i,j] for i >= j
