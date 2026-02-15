@@ -12,12 +12,12 @@
 
 ## 📊 Current Implementation Status
 
-| Category | Target | Implemented | Status |
-|----------|--------|-------------|--------|
-| **BLAS L1** | 56 ops | ~45 ops | ✅ 80% Complete |
-| **BLAS L2** | 90 ops | 0 ops | ❌ 0% (All stubs) |
-| **BLAS L3** | 30 ops | 0 ops | ❌ 0% (All stubs) |
-| **LAPACK** | 1,486 ops | 0 ops | ❌ 0% (All stubs) |
+| Category              | Target        | Implemented | Status            |
+| --------------------- | ------------- | ----------- | ----------------- |
+| **BLAS L1**           | 56 ops        | ~45 ops     | ✅ 80% Complete    |
+| **BLAS L2**           | 90 ops        | 0 ops       | ❌ 0% (All stubs)  |
+| **BLAS L3**           | 30 ops        | 0 ops       | ❌ 0% (All stubs)  |
+| **LAPACK**            | 1,486 ops     | 0 ops       | ❌ 0% (All stubs)  |
 | **TOTAL BLAS/LAPACK** | **1,662 ops** | **~45 ops** | **2.7% Complete** |
 
 ---
@@ -186,15 +186,15 @@ Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 
 ### BLAS L2 Implementation Progress
 
-| Operation | Single | Double | Complex Single | Complex Double | Status | Notes |
-|-----------|--------|--------|-----------------|----------------|--------|-------|
-| GEMV | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 4 variants to implement |
-| GER | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 6 variants (GERU, GERC) |
-| SYMV | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 4 variants |
-| SYR | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 4 variants |
-| TRMV | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 4 variants |
-| TRSV | ⏳ | ⏳ | ⏳ | ⏳ | Planning | 4 variants |
-| ... | ... | ... | ... | ... | ... | ... |
+| Operation | Single | Double | Complex Single | Complex Double | Status   | Notes                   |
+| --------- | ------ | ------ | -------------- | -------------- | -------- | ----------------------- |
+| GEMV      | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 4 variants to implement |
+| GER       | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 6 variants (GERU, GERC) |
+| SYMV      | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 4 variants              |
+| SYR       | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 4 variants              |
+| TRMV      | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 4 variants              |
+| TRSV      | ⏳      | ⏳      | ⏳              | ⏳              | Planning | 4 variants              |
+| ...       | ...    | ...    | ...            | ...            | ...      | ...                     |
 
 ---
 

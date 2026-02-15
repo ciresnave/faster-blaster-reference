@@ -32,6 +32,11 @@ add_executable(test_blas_level1 test_blas_level1.c)
 target_link_libraries(test_blas_level1 PRIVATE test_common faster_blaster_reference)
 add_test(NAME BLAS_Level1 COMMAND test_blas_level1)
 
+# DROT test (validates dual-convention wrappers)
+add_executable(test_drot test_drot.c)
+target_link_libraries(test_drot PRIVATE test_common faster_blaster_reference)
+add_test(NAME DROT_DualConvention COMMAND test_drot)
+
 # BLAS Level 2 tests
 add_executable(test_blas_level2 test_blas_level2.c)
 target_link_libraries(test_blas_level2 PRIVATE test_common faster_blaster_reference)

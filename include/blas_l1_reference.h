@@ -119,6 +119,12 @@ BLAS_L1_KERNEL void drotg_ref(double *a, double *b, double *c, double *s);
 BLAS_L1_KERNEL void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *param);
 BLAS_L1_KERNEL void drotmg_ref(double *d1, double *d2, double *b1, double b2, double *param);
 
+/* ROT wrappers */
+void drot_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const int *incy_ptr,
+           const double *c_ptr, const double *s_ptr); /* Fortran */
+void cblas_drot(int n, double *x, int incx, double *y, int incy,
+                double c, double s); /* CBLAS */
+
 /* Extension operations */
 BLAS_L1_KERNEL void dmask_ref(int n, const double *x, int incx, const int *mask, double *y, int incy);
 BLAS_L1_KERNEL double dmax_ref(int n, const double *x, int incx);

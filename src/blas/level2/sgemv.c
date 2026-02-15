@@ -26,16 +26,17 @@
  * @param y Output vector (m elements if trans='N', n if trans='T'/'C')
  * @param incy Stride for y
  */
-__attribute__((noinline))
-void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda,
-               const float *x, int incx, float beta, float *y, int incy) {
-    
-    if (m <= 0 || n <= 0) return;
-    if (alpha == 0.0f && beta == 1.0f) return;
-    
+__attribute__((noinline)) void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda, const float *x,
+                                         int incx, float beta, float *y, int incy) {
+
+    if (m <= 0 || n <= 0)
+        return;
+    if (alpha == 0.0f && beta == 1.0f)
+        return;
+
     if (trans == 'N' || trans == 'n') {
         /* y := alpha*A*x + beta*y */
-        
+
         /* Scale y by beta */
         if (beta == 0.0f) {
             int iy = 0;
@@ -50,9 +51,10 @@ void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda,
                 iy += incy;
             }
         }
-        
-        if (alpha == 0.0f) return;
-        
+
+        if (alpha == 0.0f)
+            return;
+
         /* Compute alpha*A*x */
         if (incx == 1) {
             for (int i = 0; i < m; i++) {
@@ -75,7 +77,7 @@ void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda,
         }
     } else {
         /* y := alpha*A^T*x + beta*y (or A^H for complex) */
-        
+
         /* Scale y by beta */
         if (beta == 0.0f) {
             int jy = 0;
@@ -90,9 +92,10 @@ void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda,
                 jy += incy;
             }
         }
-        
-        if (alpha == 0.0f) return;
-        
+
+        if (alpha == 0.0f)
+            return;
+
         /* Compute alpha*A^T*x */
         if (incx == 1) {
             int jy = 0;

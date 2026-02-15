@@ -559,6 +559,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\blas_l2_fortran_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\blas_l2_fortran_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/blas_l2_fortran_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_fortran_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\cblas_cdotc.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\cblas_cdotc.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/cblas_cdotc.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotc.c.obj"
