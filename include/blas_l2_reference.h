@@ -234,6 +234,22 @@ BLAS_L2_KERNEL void chpr_ref(char uplo, int n, float alpha, const float_complex 
 BLAS_L2_KERNEL void chpr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
                               const float_complex *y, int incy, float_complex *ap);
 
+/* SYMV operations */
+BLAS_L2_KERNEL void csymv_ref(char uplo, int n, float_complex alpha, const float_complex *a, int lda,
+                              const float_complex *x, int incx, float_complex beta, float_complex *y, int incy);
+
+/* SYR operations */
+BLAS_L2_KERNEL void csyr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
+                             float_complex *a, int lda);
+
+/* SYR2 operations */
+BLAS_L2_KERNEL void csyr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
+                              const float_complex *y, int incy, float_complex *a, int lda);
+
+/* SPMV operations */
+BLAS_L2_KERNEL void cspmv_ref(char uplo, int n, float_complex alpha, const float_complex *ap, const float_complex *x,
+                              int incx, float_complex beta, float_complex *y, int incy);
+
 /* ====================================================================
    BLAS Level 2 - Complex Double Precision (Z prefix)
    ==================================================================== */
@@ -304,6 +320,22 @@ BLAS_L2_KERNEL void zhpr_ref(char uplo, int n, double alpha, const double_comple
 BLAS_L2_KERNEL void zhpr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
                               const double_complex *y, int incy, double_complex *ap);
 
+/* SYMV operations */
+BLAS_L2_KERNEL void zsymv_ref(char uplo, int n, double_complex alpha, const double_complex *a, int lda,
+                              const double_complex *x, int incx, double_complex beta, double_complex *y, int incy);
+
+/* SYR operations */
+BLAS_L2_KERNEL void zsyr_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
+                             double_complex *a, int lda);
+
+/* SYR2 operations */
+BLAS_L2_KERNEL void zsyr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
+                              const double_complex *y, int incy, double_complex *a, int lda);
+
+/* SPMV operations */
+BLAS_L2_KERNEL void zspmv_ref(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x,
+                              int incx, double_complex beta, double_complex *y, int incy);
+
 /* ====================================================================
    CBLAS C99-Compatible Wrappers for BLAS Level 2
    ==================================================================== */
@@ -371,6 +403,28 @@ void cblas_ctrsv(char uplo, char trans, char diag, int n, const float_complex *a
                  int incx);
 void cblas_ztrsv(char uplo, char trans, char diag, int n, const double_complex *a, int lda, double_complex *x,
                  int incx);
+
+/* CSYMV/ZSYMV: Complex Symmetric Matrix-Vector Multiply (C/Z precisions only) */
+void cblas_csymv(char uplo, int n, float_complex alpha, const float_complex *a, int lda, const float_complex *x,
+                 int incx, float_complex beta, float_complex *y, int incy);
+void cblas_zsymv(char uplo, int n, double_complex alpha, const double_complex *a, int lda, const double_complex *x,
+                 int incx, double_complex beta, double_complex *y, int incy);
+
+/* CSYR/ZSYR: Complex Symmetric Rank-1 Update (C/Z precisions only) */
+void cblas_csyr(char uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *a, int lda);
+void cblas_zsyr(char uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *a, int lda);
+
+/* CSYR2/ZSYR2: Complex Symmetric Rank-2 Update (C/Z precisions only) */
+void cblas_csyr2(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
+                 int incy, float_complex *a, int lda);
+void cblas_zsyr2(char uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y,
+                 int incy, double_complex *a, int lda);
+
+/* CSPMV/ZSPMV: Complex Symmetric Packed Matrix-Vector Multiply (C/Z precisions only) */
+void cblas_cspmv(char uplo, int n, float_complex alpha, const float_complex *ap, const float_complex *x, int incx,
+                 float_complex beta, float_complex *y, int incy);
+void cblas_zspmv(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x, int incx,
+                 double_complex beta, double_complex *y, int incy);
 
 #ifdef __cplusplus
 }

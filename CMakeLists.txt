@@ -986,6 +986,105 @@ endif()
 message(STATUS "✅ test_blas_level2: Ready to test BLAS Level 2 operations")
 
 # ============================================================================
+# TEST: test_blas_level2_extended (BLAS Level 2 Extended Tests)
+# ============================================================================
+# Comprehensive test suite for BLAS Level 2 operations with all calling
+# conventions: Reference (_ref), Fortran (_), and CBLAS (cblas_)
+# Tests 6 operation families: GEMV, GBMV, SYMV/HEMV, GER variants, SYR/HER, TRMV/TRSV
+# With all 4 precision variants: S (float), D (double), C (complex float), Z (complex double)
+
+add_executable(test_blas_level2_extended)
+
+target_sources(test_blas_level2_extended PRIVATE
+    tests/test_blas_level2_extended.c
+)
+
+set_source_files_properties(
+    tests/test_blas_level2_extended.c
+    PROPERTIES 
+    LANGUAGE C
+)
+
+# Mark as WIN32 OFF to prevent Windows subsystem designation
+set_target_properties(test_blas_level2_extended PROPERTIES
+    WIN32_EXECUTABLE OFF
+    FOLDER "tests"
+    LINKER_LANGUAGE C
+    C_STANDARD 23
+    C_STANDARD_REQUIRED ON
+    WINDOWS_EXPORT_ALL_SYMBOLS OFF
+    PREFIX ""
+    SUFFIX ".exe"
+)
+
+# CRITICAL: Disable all DLL-related flags
+set_property(TARGET test_blas_level2_extended PROPERTY ENABLE_EXPORTS OFF)
+
+# Compiler settings for test executable
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    target_compile_options(test_blas_level2_extended PRIVATE "-x" "c")
+    message(STATUS "✅ test_blas_level2_extended: Added Clang flag '-x c' for C compilation")
+elseif(NOT MSVC)
+    target_compile_options(test_blas_level2_extended PRIVATE -std=c23)
+    target_compile_options(test_blas_level2_extended PRIVATE -Wall -Wextra -Wpedantic)
+    message(STATUS "✅ test_blas_level2_extended: Added -std=c23 flag for GCC/Clang")
+endif()
+target_compile_options(test_blas_level2_extended PRIVATE -Wno-unused-parameter)
+
+# Include directories
+target_include_directories(test_blas_level2_extended PRIVATE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/tests>
+)
+
+# Link directories - help linker find the static library
+target_link_directories(test_blas_level2_extended PRIVATE 
+    ${CMAKE_BINARY_DIR}
+)
+
+# CRITICAL: Override default Windows SDK linking
+set_target_properties(test_blas_level2_extended PROPERTIES
+    VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
+)
+
+# Link libraries - use FULL absolute path to ensure linker can find library
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    target_link_libraries(test_blas_level2_extended PRIVATE 
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+    )
+elseif(CMAKE_GENERATOR STREQUAL "Ninja")
+    target_link_libraries(test_blas_level2_extended PRIVATE 
+        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+    )
+else()
+    target_link_libraries(test_blas_level2_extended PRIVATE 
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+    )
+endif()
+
+# Platform-specific libraries - ONLY add on non-Visual Studio
+if(UNIX)
+    target_link_libraries(test_blas_level2_extended PRIVATE m)
+elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
+    target_link_options(test_blas_level2_extended PRIVATE -rtlib=compiler-rt)
+    target_link_libraries(test_blas_level2_extended PRIVATE clang_rt.builtins-x86_64)
+endif()
+
+# CRITICAL INSIGHT: For Windows/Ninja, add patch_ninja as explicit FIRST dependency before any linking
+if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
+    add_dependencies(test_blas_level2_extended patch_ninja)
+    message(STATUS "🔧 test_blas_level2_extended: patch_ninja dependency added (will run before linking)")
+else()
+    message(STATUS "ℹ️  test_blas_level2_extended: No patch_ninja on non-Ninja or non-Windows")
+endif()
+
+message(STATUS "✅ test_blas_level2_extended: Ready to test BLAS Level 2 operations with complex types")
+
+# ============================================================================
 # Test: Fortran ABI Wrapper Functions
 # ============================================================================
 # This test verifies that the Fortran-style ABI wrapper functions
@@ -1095,3 +1194,8 @@ file(WRITE \"\${CMAKE_BINARY_DIR}/build.ninja\" \"\${NINJA_CONTENT}\")
     message(STATUS "📝 Run: cmake -P ${NINJA_PATCH_SCRIPT} [BEFORE running ninja]")
     message(STATUS "📝 Or: ninja -t clean && ninja [after running the patch]")
 endif()
+
+# ============================================================================
+# Include Tests Subdirectory
+# ============================================================================
+add_subdirectory(tests)

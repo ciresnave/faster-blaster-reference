@@ -228,10 +228,124 @@ void dtrsv_(char *uplo, char *transa, char *diag, int *n, double *a, int *lda, d
 }
 
 // ============================================================================
+// COMPLEX SYMMETRIC MATRIX-VECTOR (CSYMV/ZSYMV) - 2 operations
+// ============================================================================
+
+extern void csymv_ref(char uplo, int n, float _Complex alpha, const float _Complex *a, int lda,
+                      const float _Complex *x, int incx, float _Complex beta, float _Complex *y, int incy);
+extern void zsymv_ref(char uplo, int n, double _Complex alpha, const double _Complex *a, int lda,
+                      const double _Complex *x, int incx, double _Complex beta, double _Complex *y, int incy);
+
+/**
+ * CSYMV - Complex single precision symmetric matrix-vector multiply (Fortran wrapper)
+ */
+void csymv_(char *uplo, int *n, float _Complex *alpha, float _Complex *a, int *lda, float _Complex *x, int *incx,
+            float _Complex *beta, float _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    csymv_ref(*uplo, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy);
+}
+
+/**
+ * ZSYMV - Complex double precision symmetric matrix-vector multiply (Fortran wrapper)
+ */
+void zsymv_(char *uplo, int *n, double _Complex *alpha, double _Complex *a, int *lda, double _Complex *x, int *incx,
+            double _Complex *beta, double _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    zsymv_ref(*uplo, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy);
+}
+
+// ============================================================================
+// COMPLEX SYMMETRIC RANK-1 UPDATE (CSYR/ZSYR) - 2 operations
+// ============================================================================
+
+extern void csyr_ref(char uplo, int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *a,
+                     int lda);
+extern void zsyr_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *a,
+                     int lda);
+
+/**
+ * CSYR - Complex single precision symmetric rank-1 update (Fortran wrapper)
+ */
+void csyr_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *a, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !a || !lda)
+        return;
+    csyr_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
+}
+
+/**
+ * ZSYR - Complex double precision symmetric rank-1 update (Fortran wrapper)
+ */
+void zsyr_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *a, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !a || !lda)
+        return;
+    zsyr_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
+}
+
+// ============================================================================
+// COMPLEX SYMMETRIC RANK-2 UPDATE (CSYR2/ZSYR2) - 2 operations
+// ============================================================================
+
+extern void csyr2_ref(char uplo, int n, float _Complex alpha, const float _Complex *x, int incx,
+                      const float _Complex *y, int incy, float _Complex *a, int lda);
+extern void zsyr2_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx,
+                      const double _Complex *y, int incy, double _Complex *a, int lda);
+
+/**
+ * CSYR2 - Complex single precision symmetric rank-2 update (Fortran wrapper)
+ */
+void csyr2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *y, int *incy,
+            float _Complex *a, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
+        return;
+    csyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+}
+
+/**
+ * ZSYR2 - Complex double precision symmetric rank-2 update (Fortran wrapper)
+ */
+void zsyr2_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *y, int *incy,
+            double _Complex *a, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
+        return;
+    zsyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+}
+
+// ============================================================================
+// COMPLEX SYMMETRIC PACKED MATRIX-VECTOR (CSPMV/ZSPMV) - 2 operations
+// ============================================================================
+
+extern void cspmv_ref(char uplo, int n, float _Complex alpha, const float _Complex *ap, const float _Complex *x,
+                      int incx, float _Complex beta, float _Complex *y, int incy);
+extern void zspmv_ref(char uplo, int n, double _Complex alpha, const double _Complex *ap, const double _Complex *x,
+                      int incx, double _Complex beta, double _Complex *y, int incy);
+
+/**
+ * CSPMV - Complex single precision symmetric packed matrix-vector multiply (Fortran wrapper)
+ */
+void cspmv_(char *uplo, int *n, float _Complex *alpha, float _Complex *ap, float _Complex *x, int *incx,
+            float _Complex *beta, float _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !ap || !x || !incx || !beta || !y || !incy)
+        return;
+    cspmv_ref(*uplo, *n, *alpha, ap, x, *incx, *beta, y, *incy);
+}
+
+/**
+ * ZSPMV - Complex double precision symmetric packed matrix-vector multiply (Fortran wrapper)
+ */
+void zspmv_(char *uplo, int *n, double _Complex *alpha, double _Complex *ap, double _Complex *x, int *incx,
+            double _Complex *beta, double _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !ap || !x || !incx || !beta || !y || !incy)
+        return;
+    zspmv_ref(*uplo, *n, *alpha, ap, x, *incx, *beta, y, *incy);
+}
+
+// ============================================================================
 // NOTE: Additional BLAS L2 operations (SBMV, SPMV, SPR, SPR2, TBMV, TBSV, 
-//       TPMV, TPSV) already have implementations in the codebase (ssbmv.c, 
-//       sspmv.c, etc.) but lack _ref C implementations. They are callable via
-//       Fortran but not exposed in the C testing layer without additional
-//       wrapper abstraction. These will be addressed in a future batch when
-//       the reference implementation layer is restructured.
+//       TPMV, TPSV) and complex operations (CGEMV, CGBMV, CHEMV, CHBMV, 
+//       CHPMV, CTRMV, CTBMV, CTPMV, CTRSV, CTBSV, CTPSV, CGERU, CGERC,
+//       CHER, CHER2, CHPR, CHPR2, and Z-precision variants) have been
+//       added to the header declarations. Full Fortran wrapper coverage
+//       for all complex operations will be addressed in the next batch.
 // ============================================================================
