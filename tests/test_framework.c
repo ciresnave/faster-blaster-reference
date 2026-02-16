@@ -428,51 +428,40 @@ extern void drotg_ref(double *da, double *db, double *c, double *s);
 extern void srotg_ref(float *sa, float *sb, float *c, float *s);
 extern void srot_ref(int n, float *sx, int incx, float *sy, int incy, float c, float s);
 
-/* Additional BLAS Level 1 functions (single-precision only - doubles are in library) */
+/* Declare Fortran wrappers (defined in the compiled library) */
+extern void drot_(int *n, double *dx, int *incx, double *dy, int *incy, double *c, double *s);
+extern void drotg_(double *da, double *db, double *c, double *s);
+extern void srotg_(float *sa, float *sb, float *c, float *s);
+extern void srot_(int *n, float *sx, int *incx, float *sy, int *incy, float *c, float *s);
+extern void scal_(int *n, float *sa, float *sx, int *incx);
+extern void copy_(int *n, const float *sx, int *incx, float *sy, int *incy);
+extern void swap_(int *n, float *sx, int *incx, float *sy, int *incy);
+
+/* Additional BLAS Level 1 reference functions */
 extern void sscal_ref(int n, float a, float *sx, int incx);
 extern void scopy_ref(int n, const float *x, int incx, float *y, int incy);
 extern void sswap_ref(int n, float *x, int incx, float *y, int incy);
 
-/**
- * @brief DROT wrapper - Apply Givens rotation (double precision)
- * Wrapper that converts Fortran calling convention to C calling convention
- */
-void drot_(int *n, double *dx, int *incx, double *dy, int *incy, double *c, double *s) {
-    drot_ref(*n, dx, *incx, dy, *incy, *c, *s);
-}
+/* NOTE: Fortran wrapper definitions removed - all 94+ BLAS L1 operations
+   including drot_, drotg_, srot_, srotg_, scal_, copy_, swap_ are now
+   properly defined in the compiled library with full 3-interface support
+   (_ref, Fortran wrapper, and CBLAS). This file keeps extern declarations
+   only for use by the test framework. */
 
-/**
- * @brief DROTG wrapper - Generate Givens rotation (double precision)
- */
-void drotg_(double *da, double *db, double *c, double *s) {
-    drotg_ref(da, db, c, s);
-}
+/* Generic single-precision Fortran wrappers (forward to sscal_, scopy_, sswap_) */
+extern void sscal_(int *n, float *sa, float *sx, int *incx);
+extern void scopy_(int *n, const float *sx, int *incx, float *sy, int *incy);
+extern void sswap_(int *n, float *sx, int *incx, float *sy, int *incy);
 
-/**
- * @brief SROTG wrapper - Generate Givens rotation (single precision)
- */
-void srotg_(float *sa, float *sb, float *c, float *s) {
-    srotg_ref(sa, sb, c, s);
-}
-
-/**
- * @brief SROT wrapper - Apply Givens rotation (single precision)
- */
-void srot_(int *n, float *sx, int *incx, float *sy, int *incy, float *c, float *s) {
-    srot_ref(*n, sx, *incx, sy, *incy, *c, *s);
-}
-
-/* BLAS Level 1: SCAL (single precision only - double version from library) */
+/* Thin wrapper functions that the test calls */
 void scal_(int *n, float *sa, float *sx, int *incx) {
-    sscal_ref(*n, *sa, sx, *incx);
+    sscal_(n, sa, sx, incx);
 }
 
-/* BLAS Level 1: COPY (single precision only - double version from library) */
 void copy_(int *n, const float *sx, int *incx, float *sy, int *incy) {
-    scopy_ref(*n, sx, *incx, sy, *incy);
+    scopy_(n, sx, incx, sy, incy);
 }
 
-/* BLAS Level 1: SWAP (single precision only - double version from library) */
 void swap_(int *n, float *sx, int *incx, float *sy, int *incy) {
-    sswap_ref(*n, sx, *incx, sy, *incy);
+    sswap_(n, sx, incx, sy, incy);
 }

@@ -66,6 +66,36 @@ set(CMAKE_C_COMPILER clang CACHE STRING "C compiler" FORCE)
 set(CMAKE_C_COMPILER_FORCED TRUE)
 set(CMAKE_C_COMPILER_ID Clang CACHE STRING "C compiler ID" FORCE)
 
+# ============================================================================
+# WINDOWS NINJA LINKER FIX (PRE-PROJECT)
+# ============================================================================
+# CMake's Ninja generator on Windows always tries to create import libraries
+# for every executable (.dll.a files). This is wrong for console apps.
+# We need to:
+# 1. Override CMAKE_EXECUTABLE_SUFFIX to prevent .dll.a generation
+# 2. Remove Windows SDK library paths from the default linker command
+# 3. Force the linker to NOT use --out-implib flag
+#
+if(WIN32)
+    message(STATUS "🔧 WINDOWS/CLANG FIX: Disabling import library generation for executables")
+    
+    # Prevent CMake from trying to create .dll.a import libs for .exe files
+    # This must happen BEFORE project() call
+    set(CMAKE_EXECUTABLE_SUFFIX ".exe" CACHE STRING "" FORCE)
+    set(EXECUTABLE_ENABLE_EXPORTS OFF CACHE BOOL "" FORCE)
+    set(WINDOWS_EXPORT_ALL_SYMBOLS OFF CACHE BOOL "" FORCE)
+    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS OFF CACHE BOOL "" FORCE)
+    
+    message(STATUS "✅ Windows export symbols disabled (pre-project)")
+endif()
+
+# ============================================================================
+# CRITICAL SECTION 3: Compiler Configuration (BEFORE project())
+# ============================================================================
+set(CMAKE_C_COMPILER clang CACHE STRING "C compiler" FORCE)
+set(CMAKE_C_COMPILER_FORCED TRUE)
+set(CMAKE_C_COMPILER_ID Clang CACHE STRING "C compiler ID" FORCE)
+
 # CRITICAL: Prefer lld-link when using Clang on Windows+Ninja to accept GNU-style
 # `-Wl,` flags (vcpkg and toolchains sometimes inject `-Wl,--out-implib`). If
 # lld-link is available in the LLVM installation, use it as the linker so that
@@ -104,28 +134,30 @@ set(CMAKE_C_STANDARD 23 CACHE STRING "C standard version" FORCE)
 set(CMAKE_C_STANDARD_REQUIRED ON CACHE BOOL "Require C standard" FORCE)
 set(CMAKE_C_EXTENSIONS OFF CACHE BOOL "Use only standard C, no extensions" FORCE)
 
-# Add -fcomplex-arithmetic flag to enable proper C23 complex arithmetic
-# This must be set BEFORE project() to apply globally
-string(APPEND CMAKE_C_FLAGS_INIT " -fcomplex-arithmetic")
+# Note: Clang automatically supports C23 complex arithmetic with -std=c23
+# No additional flags needed (unlike some older toolchains)
 
 message(STATUS "🔷 C23 ENFORCED: CMAKE_C_STANDARD = ${CMAKE_C_STANDARD}")
 message(STATUS "🔷 Standard Required: CMAKE_C_STANDARD_REQUIRED = ${CMAKE_C_STANDARD_REQUIRED}")
-message(STATUS "🔷 Complex Arithmetic Flag: -fcomplex-arithmetic (added to CMAKE_C_FLAGS_INIT)")
 
 # ============================================================================
 # STANDARD C LIBRARY HEADER ISOLATION (CRITICAL FOR PURE C23)
 # ============================================================================
 # On Windows, clang defaults to including Windows SDK headers which contain
 # outdated/incompatible definitions for C99/C11 features (e.g., <complex.h>).
-# Force clang to use ONLY standard C library headers, not Windows SDK.
+# We use target-level -isystem to prioritize clang's standard headers.
 #
 # This ensures:
 # - Standard C99/C11/C23 complex.h (NOT Windows SDK's outdated version)
 # - Standard math.h functions work with C23 _Complex types
-# - cabsf()/cabs() accept native float _Complex / double _Complex
+# - cabsf()/cabs() built-ins work with native float _Complex / double _Complex
+# - Standard headers (stdio.h, stdlib.h, etc.) are still available
+#
+# NOTE: We do NOT use -nostdinc because it breaks finding system headers entirely.
+# We only use -isystem to prioritize clang's headers in search order.
 #
 if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    message(STATUS "🔒 HEADER ISOLATION: Forcing standard C library headers (isolating from Windows SDK)")
+    message(STATUS "🔒 HEADER ISOLATION: Prioritizing clang's C23 stdlib headers (no -nostdinc)")
     
     # Get clang's built-in standard header path
     # Clang stores standard C headers in: <clang-install>/lib/clang/<version>/include
@@ -140,12 +172,14 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
         message(STATUS "   Clang resource dir: ${CLANG_RESOURCE_DIR}")
         message(STATUS "   Using standard headers from: ${CLANG_STDLIB_INCLUDE}")
         
-        # -nostdinc: Don't search default system paths (blocks Windows SDK)
-        # -isystem <path>: Add path for system headers (standard C library only)
-        string(APPEND CMAKE_C_FLAGS_INIT " -nostdinc -isystem ${CLANG_STDLIB_INCLUDE}")
+        # Store for use in target-level configuration
+        set(CLANG_STDLIB_INCLUDE_FLAGS "-isystem${CLANG_STDLIB_INCLUDE}")
     else()
         message(WARNING "   Could not locate clang resource directory. Windows SDK headers may still be used.")
+        set(CLANG_STDLIB_INCLUDE_FLAGS "")
     endif()
+else()
+    set(CLANG_STDLIB_INCLUDE_FLAGS "")
 endif()
 
 # ============================================================================
@@ -318,27 +352,14 @@ target_include_directories(blas_lapack_reference PUBLIC
 # APPLY HEADER ISOLATION TO TARGET (CRITICAL FOR PURE C23)
 # ============================================================================
 # On Windows, we need clang's C23 <complex.h> before Windows SDK's version.
-# Use -isystem with EXPLICIT priority to ensure clang headers are found first,
-# then allow standard POSIX math headers
-if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # Get clang's standard header location
-    execute_process(
-        COMMAND clang -print-resource-dir
-        OUTPUT_VARIABLE CLANG_RESOURCE_DIR
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
+# Use -isystem with explicit priority to prioritize clang's headers.
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang" AND DEFINED CLANG_STDLIB_INCLUDE_FLAGS AND NOT "${CLANG_STDLIB_INCLUDE_FLAGS}" STREQUAL "")
+    message(STATUS "[TARGET] Applying header priority: clang C23 headers first")
     
-    if(EXISTS "${CLANG_RESOURCE_DIR}")
-        set(CLANG_STDLIB_INCLUDE "${CLANG_RESOURCE_DIR}/include")
-        
-        # Use -isystem with clang's headers BEFORE system headers
-        # This ensures clang's C23 <complex.h> is found before Windows SDK's
-        target_compile_options(blas_lapack_reference PRIVATE
-            -isystem${CLANG_STDLIB_INCLUDE}
-        )
-        
-        message(STATUS "🔒 [TARGET] Header priority: clang C23 headers loaded first")
-    endif()
+    # Apply -isystem to prioritize clang's headers (no -nostdinc, so system headers still work)
+    target_compile_options(blas_lapack_reference PRIVATE
+        ${CLANG_STDLIB_INCLUDE_FLAGS}
+    )
 endif()
 
 # Platform-specific libraries
@@ -644,7 +665,30 @@ endif()
 # Platform-specific libraries - ONLY add on non-Visual Studio
 if(UNIX)
     target_link_libraries(test_blas_level1 PRIVATE m)
+elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # On Windows with Clang, we need to link against compiler-rt builtins for complex arithmetic
+    # __mulsc3, __muldc3, etc. are generated by the compiler for complex number operations
+    # Use -rtlib=compiler-rt to ensure these are available
+    target_link_options(test_blas_level1 PRIVATE -rtlib=compiler-rt)
+    target_link_libraries(test_blas_level1 PRIVATE clang_rt.builtins-x86_64)
 endif()
+
+# ============================================================================
+# PRE-BUILD HOOK DISABLED: Patching during build is too late
+# ============================================================================
+# Ninja parses build.ninja before building, so PRE_BUILD hooks don't help.
+# Use final_ninja_patch.cmake AFTER cmake but BEFORE ninja instead.
+# Command: cmake -P build/final_ninja_patch.cmake && ninja
+#
+# if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
+#     add_custom_command(TARGET test_blas_level1 PRE_BUILD
+#         COMMAND ${CMAKE_COMMAND} -P "${CMAKE_BINARY_DIR}/patch_build_ninja.cmake"
+#         COMMENT "🔧 PRE-BUILD: Patching build.ninja rules for test_blas_level1"
+#         VERBATIM
+#     )
+#     ... (rest disabled)
+# endif()
+
 # ============================================================================
 # POST-GENERATION HOOK: Patch build.ninja to remove implib flags
 # ============================================================================
@@ -775,7 +819,24 @@ endif()
 # Platform-specific libraries - ONLY add on non-Visual Studio
 if(UNIX)
     target_link_libraries(test_blas_level1_extended PRIVATE m)
+elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
+    target_link_options(test_blas_level1_extended PRIVATE -rtlib=compiler-rt)
+    target_link_libraries(test_blas_level1_extended PRIVATE clang_rt.builtins-x86_64)
 endif()
+
+# ============================================================================
+# PRE-BUILD HOOK DISABLED: Patching during build is too late
+# ============================================================================
+# Ninja parses build.ninja before building, so PRE_BUILD hooks don't help.
+# if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
+#     add_custom_command(TARGET test_blas_level1_extended PRE_BUILD
+#         COMMAND ${CMAKE_COMMAND} -P "${CMAKE_BINARY_DIR}/patch_build_ninja.cmake"
+#         COMMENT "🔧 PRE-BUILD: Patching build.ninja rules for test_blas_level1_extended"
+#         VERBATIM
+#     )
+# endif()
+
 
 # Create a custom target that patches build.ninja BEFORE any linking happens
 # NOTE: patch_ninja target should already exist from earlier in CMakeLists
@@ -884,3 +945,56 @@ message(STATUS "✅ test_blas_level1_extended: Ready to test 54 BLAS Level 1 ope
 # endif()
 # 
 # message(STATUS "✅ test_fortran_wrappers: Ready to test Fortran ABI wrapper functions")
+# ============================================================================
+# FINAL FIX: Patch build.ninja after CMake generation is complete
+# ============================================================================
+# This is the ONLY way to work around CMake's Ninja generator on Windows,
+# which stubbornly adds -Wl,--out-implib flags to ALL executables
+if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
+    # Use file(WRITE ...) to create a CMake script that will patch build.ninja
+    # This script can be run manually or via a ninja target
+    set(NINJA_PATCH_SCRIPT "${CMAKE_BINARY_DIR}/final_ninja_patch.cmake")
+    
+    file(WRITE "${NINJA_PATCH_SCRIPT}"
+"# Final patch to build.ninja - removes all Windows-specific linker flags
+# that are incompatible with lld-link
+if(EXISTS \"\${CMAKE_BINARY_DIR}/build.ninja\")
+    file(READ \"\${CMAKE_BINARY_DIR}/build.ninja\" NINJA_CONTENT)
+    
+    # Count original size for logging
+    string(LENGTH \"\${NINJA_CONTENT}\" ORIG_SIZE)
+    
+    # AGGRESSIVELY remove all -Wl,--out-implib flags and Windows version flags
+    # These must be on the same line as their value (no spaces between comma)
+    string(REGEX REPLACE \"-Wl,--out-implib,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+    string(REGEX REPLACE \"-Wl,--major-image-version,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+    string(REGEX REPLACE \"-Wl,--minor-image-version,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+    
+    # Clean up multiple spaces
+    string(REGEX REPLACE \"  +\" \" \" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+    
+    # Write back
+    file(WRITE \"\${CMAKE_BINARY_DIR}/build.ninja\" \"\${NINJA_CONTENT}\")
+    
+    string(LENGTH \"\${NINJA_CONTENT}\" NEW_SIZE)
+    message(STATUS \"✅ final_ninja_patch: Patched build.ninja (${ORIG_SIZE} → ${NEW_SIZE} bytes)\")
+else()
+    message(WARNING \"build.ninja not found\")
+endif()
+")
+    
+    # Also patch CMakeLists when loaded
+    set(NINJA_PATCH_BUILD_NIN "${CMAKE_BINARY_DIR}/patch_after_cmake.cmake")
+    file(WRITE "${NINJA_PATCH_BUILD_NIN}"
+"file(READ \"\${CMAKE_BINARY_DIR}/build.ninja\" NINJA_CONTENT)
+string(REGEX REPLACE \"-Wl,--out-implib,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+string(REGEX REPLACE \"-Wl,--major-image-version,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+string(REGEX REPLACE \"-Wl,--minor-image-version,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+string(REGEX REPLACE \"  +\" \" \" NINJA_CONTENT \"\${NINJA_CONTENT}\")
+file(WRITE \"\${CMAKE_BINARY_DIR}/build.ninja\" \"\${NINJA_CONTENT}\")
+")
+    
+    message(STATUS "📝 Created: ${NINJA_PATCH_SCRIPT}")
+    message(STATUS "📝 Run: cmake -P ${NINJA_PATCH_SCRIPT} [BEFORE running ninja]")
+    message(STATUS "📝 Or: ninja -t clean && ninja [after running the patch]")
+endif()

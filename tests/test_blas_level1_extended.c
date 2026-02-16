@@ -106,10 +106,11 @@ extern void zcopy_(int *n, void *zx, int *incx, void *zy, int *incy);
 extern void cswap_(int *n, void *cx, int *incx, void *cy, int *incy);
 extern void zswap_(int *n, void *zx, int *incx, void *zy, int *incy);
 
-extern void cdotu_(void *result, int *n, void *cx, int *incx, void *cy, int *incy);
-extern void zdotu_(void *result, int *n, void *zx, int *incx, void *zy, int *incy);
-extern void cdotc_(void *result, int *n, void *cx, int *incx, void *cy, int *incy);
-extern void zdotc_(void *result, int *n, void *zx, int *incx, void *zy, int *incy);
+/* Complex dot products return complex values directly, not via output parameter */
+extern float _Complex cdotu_(const int *n, const float _Complex *cx, const int *incx, const float _Complex *cy, const int *incy);
+extern double _Complex zdotu_(const int *n, const double _Complex *zx, const int *incx, const double _Complex *zy, const int *incy);
+extern float _Complex cdotc_(const int *n, const float _Complex *cx, const int *incx, const float _Complex *cy, const int *incy);
+extern double _Complex zdotc_(const int *n, const double _Complex *zx, const int *incx, const double _Complex *zy, const int *incy);
 
 extern void csrot_(int *n, void *cx, int *incx, void *cy, int *incy, float *c, float *s);
 extern void zdrot_(int *n, void *zx, int *incx, void *zy, int *incy, double *c, double *s);
@@ -328,12 +329,14 @@ static void test_dot_operations(void) {
     TEST_CASE("CDOTU: Complex single dot product (unconjugated)");
     {
         int n = 2, incx = 1, incy = 1;
+        /* Using struct notation for compatibility */
         scomplex x[] = {MAKE_SCOMPLEX(1.0f, 0.0f), MAKE_SCOMPLEX(2.0f, 0.0f)};
         scomplex y[] = {MAKE_SCOMPLEX(2.0f, 0.0f), MAKE_SCOMPLEX(3.0f, 0.0f)};
-        scomplex result;
         scomplex expected = MAKE_SCOMPLEX(8.0f, 0.0f); /* 1*2 + 2*3 = 8 */
 
-        cdotu_(&result, &n, (void *)x, &incx, (void *)y, &incy);
+        /* Call returns float _Complex, store in union for compatibility */
+        float _Complex result_native = cdotu_(&n, (float _Complex *)x, &incx, (float _Complex *)y, &incy);
+        scomplex result = {__real__ result_native, __imag__ result_native};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTU result");
     }
 
@@ -343,12 +346,12 @@ static void test_dot_operations(void) {
         int n = 2, incx = 1, incy = 1;
         scomplex x[] = {MAKE_SCOMPLEX(1.0f, 1.0f), MAKE_SCOMPLEX(2.0f, 0.0f)};
         scomplex y[] = {MAKE_SCOMPLEX(1.0f, 0.0f), MAKE_SCOMPLEX(1.0f, 1.0f)};
-        scomplex result;
         /* CDOTC: conj(x[0])*y[0] + conj(x[1])*y[1]
-           = (1-i)*1 + (2)*（1+i) = 1 - i + 2 + 2i = 3 + i */
+           = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         scomplex expected = MAKE_SCOMPLEX(3.0f, 1.0f);
 
-        cdotc_(&result, &n, (void *)x, &incx, (void *)y, &incy);
+        float _Complex result_native = cdotc_(&n, (float _Complex *)x, &incx, (float _Complex *)y, &incy);
+        scomplex result = {__real__ result_native, __imag__ result_native};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTC result");
     }
 
@@ -358,10 +361,10 @@ static void test_dot_operations(void) {
         int n = 2, incx = 1, incy = 1;
         dcomplex x[] = {MAKE_DCOMPLEX(1.0, 0.0), MAKE_DCOMPLEX(2.0, 0.0)};
         dcomplex y[] = {MAKE_DCOMPLEX(2.0, 0.0), MAKE_DCOMPLEX(3.0, 0.0)};
-        dcomplex result;
         dcomplex expected = MAKE_DCOMPLEX(8.0, 0.0); /* 1*2 + 2*3 = 8 */
 
-        zdotu_(&result, &n, (void *)x, &incx, (void *)y, &incy);
+        double _Complex result_native = zdotu_(&n, (double _Complex *)x, &incx, (double _Complex *)y, &incy);
+        dcomplex result = {__real__ result_native, __imag__ result_native};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTU result");
     }
 
@@ -371,12 +374,12 @@ static void test_dot_operations(void) {
         int n = 2, incx = 1, incy = 1;
         dcomplex x[] = {MAKE_DCOMPLEX(1.0, 1.0), MAKE_DCOMPLEX(2.0, 0.0)};
         dcomplex y[] = {MAKE_DCOMPLEX(1.0, 0.0), MAKE_DCOMPLEX(1.0, 1.0)};
-        dcomplex result;
         /* ZDOTC: conj(x[0])*y[0] + conj(x[1])*y[1]
            = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         dcomplex expected = MAKE_DCOMPLEX(3.0, 1.0);
 
-        zdotc_(&result, &n, (void *)x, &incx, (void *)y, &incy);
+        double _Complex result_native = zdotc_(&n, (double _Complex *)x, &incx, (double _Complex *)y, &incy);
+        dcomplex result = {__real__ result_native, __imag__ result_native};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTC result");
     }
 }
@@ -649,8 +652,9 @@ static void test_rot_operations(void) {
         scomplex y[] = {MAKE_SCOMPLEX(0.0f, 1.0f)};
         float c = 0.6f;
         float s = 0.8f;
-        scomplex exp_x[] = {MAKE_SCOMPLEX(0.6f, 0.0f)};
-        scomplex exp_y[] = {MAKE_SCOMPLEX(0.0f, -0.8f)};
+        /* Givens rotation: x' = c*x + s*y, y' = -s*x + c*y */
+        scomplex exp_x[] = {MAKE_SCOMPLEX(0.6f, 0.8f)};
+        scomplex exp_y[] = {MAKE_SCOMPLEX(-0.8f, 0.6f)};
 
         csrot_(&n, (void *)x, &incx, (void *)y, &incy, &c, &s);
         ASSERT_TRUE(compare_scomplex(x[0], exp_x[0], 1e-5f), "CSROT x result");
@@ -665,8 +669,9 @@ static void test_rot_operations(void) {
         dcomplex y[] = {MAKE_DCOMPLEX(0.0, 1.0)};
         double c = 0.6;
         double s = 0.8;
-        dcomplex exp_x[] = {MAKE_DCOMPLEX(0.6, 0.0)};
-        dcomplex exp_y[] = {MAKE_DCOMPLEX(0.0, -0.8)};
+        /* Givens rotation: x' = c*x + s*y, y' = -s*x + c*y */
+        dcomplex exp_x[] = {MAKE_DCOMPLEX(0.6, 0.8)};
+        dcomplex exp_y[] = {MAKE_DCOMPLEX(-0.8, 0.6)};
 
         zdrot_(&n, x, &incx, y, &incy, &c, &s);
         ASSERT_TRUE(compare_dcomplex(x[0], exp_x[0], 1e-14), "ZDROT x result");

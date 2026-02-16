@@ -30,6 +30,7 @@ endif()
 # BLAS Level 1 tests
 add_executable(test_blas_level1 test_blas_level1.c)
 target_link_libraries(test_blas_level1 PRIVATE test_common faster_blaster_reference)
+set_target_properties(test_blas_level1 PROPERTIES ENABLE_EXPORTS OFF)
 add_test(NAME BLAS_Level1 COMMAND test_blas_level1)
 
 # DROT test (validates dual-convention wrappers)

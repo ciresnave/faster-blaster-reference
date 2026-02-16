@@ -13,17 +13,19 @@ static inline double cabs_z(double_complex z) {
 }
 BLAS_L1_KERNEL
 void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *s) {
-    double rho = cabs_z(*a);
-    if (rho == 0.0) {
-        *c = 0.0;
-        *s = (double _Complex){1.0, 0.0};
-        *a = *b;
+    double a_abs = cabs_z(*a);
+    double b_abs = cabs_z(*b);
+    
+    if (a_abs == 0.0 && b_abs == 0.0) {
+        *c = 1.0;
+        *s = (double _Complex){0.0, 0.0};
+        *a = (double _Complex){0.0, 0.0};
     } else {
-        double_complex a_scaled = (*a) / rho;
-        *c = rho;
-        double sigma = rho + cabs_z(*b);
-        *s = (*b) / sigma;
-        *a = (double _Complex){sigma, 0.0};
+        // Compute r = sqrt(|a|^2 + |b|^2)
+        double r = sqrt(a_abs * a_abs + b_abs * b_abs);
+        *c = a_abs / r;
+        *s = (*b) / r;
+        *a = (double _Complex){r, 0.0};
     }
 }
 

@@ -13,17 +13,19 @@ static inline float cabsf_c(float_complex z) {
 }
 BLAS_L1_KERNEL
 void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s) {
-    float rho = cabsf_c(*a);
-    if (rho == 0.0f) {
-        *c = 0.0f;
-        *s = (float _Complex){1.0f, 0.0f};
-        *a = *b;
+    float a_abs = cabsf_c(*a);
+    float b_abs = cabsf_c(*b);
+    
+    if (a_abs == 0.0f && b_abs == 0.0f) {
+        *c = 1.0f;
+        *s = (float _Complex){0.0f, 0.0f};
+        *a = (float _Complex){0.0f, 0.0f};
     } else {
-        float_complex a_scaled = (*a) / rho;
-        *c = rho;
-        float sigma = rho + cabsf_c(*b);
-        *s = (*b) / sigma;
-        *a = (float _Complex){sigma, 0.0f};
+        // Compute r = sqrt(|a|^2 + |b|^2)
+        float r = sqrtf(a_abs * a_abs + b_abs * b_abs);
+        *c = a_abs / r;
+        *s = (*b) / r;
+        *a = (float _Complex){r, 0.0f};
     }
 }
 
