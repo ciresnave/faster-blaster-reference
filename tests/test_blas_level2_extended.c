@@ -234,7 +234,7 @@ void test_trmv_trsv_extended(void) {
 
     /* DTRMV */
     TEST_CASE("DTRMV: Lower triangular double");
-    double L_t[] = {1, 0, 0, 2, 3, 0, 4, 5, 6};
+    double L_t[] = {2, 2, 4, 0, 3, 5, 0, 0, 6};  // Actual lower triangular: [[2,0,0],[2,3,0],[4,5,6]]
     double x_dt[] = {1, 2, 3};
     dtrmv_ref('L', 'N', 'N', n, L_t, n, x_dt, 1);
     ASSERT_TRUE(x_dt[0] != 1, "DTRMV modified");
