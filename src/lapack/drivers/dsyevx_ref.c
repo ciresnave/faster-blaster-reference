@@ -1,0 +1,105 @@
+#include <math.h>
+
+/* Forward declarations */
+int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
+               double *c, int ldc, double *work, int lwork, int *info);
+
+/* DSYEVX - Selective eigenvalue decomposition (double precision) */
+int dsyevx_ref(char jobz, char range, char uplo, int n, double *a, int lda, double vl, double vu, int il, int iu,
+               double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork, int *iwork, int *ifail, int *info)
+{
+    int i, j, k;
+    double *e = NULL;
+    double *tau = NULL;
+    double *z_temp = NULL;
+    double *tau_work = NULL;
+    int iwork2;
+    int status;
+    int n_eigs = 0;
+
+    *info = 0;
+    *m = 0;
+
+    /* Validate input */
+    if ((jobz != 'N' && jobz != 'V') || (range != 'A' && range != 'V' && range != 'I') || 
+        (uplo != 'U' && uplo != 'L')) {
+        *info = -1;
+        return *info;
+    }
+
+    if (lwork < n) {
+        *info = -7;
+        return *info;
+    }
+
+    /* Allocate workspace */
+    e = work;
+    tau = work + n;
+    if (jobz == 'V' || jobz == 'v') {
+        z_temp = a;
+        tau_work = work + 2*n;
+    } else {
+        z_temp = NULL;
+        tau_work = work + n;
+    }
+
+    /* Step 1: Reduce to tridiagonal form using DSYTRD */
+    status = dsytrd_ref(uplo, n, a, lda, w, e, tau, tau_work, lwork - 2*n, &iwork2);
+    if (status != 0) {
+        *info = status;
+        return *info;
+    }
+
+    /* Step 2: Solve tridiagonal problem using DTEQR */
+    if (jobz == 'V' || jobz == 'v') {
+        status = dteqr_ref('V', n, w, e, a, lda, tau_work, &iwork2);
+    } else {
+        status = dteqr_ref('N', n, w, e, a, lda, tau_work, &iwork2);
+    }
+    if (status != 0) {
+        *info = status;
+        return *info;
+    }
+
+    /* Step 3: Select eigenvalues based on range */
+    for (i = 0; i < n; i++) {
+        int select = 0;
+        if (range == 'A' || range == 'a') {
+            select = 1;
+        } else if (range == 'V' || range == 'v') {
+            if (w[i] >= vl && w[i] <= vu) {
+                select = 1;
+            }
+        } else if (range == 'I' || range == 'i') {
+            if (i >= il - 1 && i < iu) {
+                select = 1;
+            }
+        }
+        
+        if (select) {
+            if (jobz == 'V' || jobz == 'v') {
+                for (j = 0; j < n; j++) {
+                    z[j + n_eigs * ldz] = a[j + i * lda];
+                }
+            }
+            w[n_eigs] = w[i];
+            ifail[n_eigs] = 0;
+            n_eigs++;
+        }
+    }
+
+    *m = n_eigs;
+
+    /* Step 4: Back transform selected eigenvectors using DORMTR */
+    if ((jobz == 'V' || jobz == 'v') && n_eigs > 0) {
+        status = dormtr_ref('L', uplo, 'N', n, n_eigs, a, lda, tau, z, ldz, tau_work, lwork - 2*n, &iwork2);
+        if (status != 0) {
+            *info = status;
+            return *info;
+        }
+    }
+
+    return 0;
+}
