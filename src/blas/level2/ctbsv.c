@@ -72,4 +72,10 @@ void ctbsv_ref(char uplo, char trans, char diag, int n, int k, const float_compl
     }
 }
 
-
+/* Fortran wrapper */
+BLAS_L2_KERNEL void ctbsv_(char *uplo, char *trans, char *diag, int *n, int *k, float_complex *a, int *lda,
+                           float_complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx)
+        return;
+    ctbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
+}

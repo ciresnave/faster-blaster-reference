@@ -337,6 +337,20 @@ void cblas_dsbmv(char uplo, int n, int k, double alpha, const double *a, int lda
 }
 
 /* ============================================================================
+   SBMV: Symmetric Banded Matrix-Vector Multiply (C/Z precisions - Complex symmetric)
+   ============================================================================ */
+
+void cblas_csbmv(char uplo, int n, int k, float_complex alpha, const float_complex *a, int lda, const float_complex *x,
+                 int incx, float_complex beta, float_complex *y, int incy) {
+    csbmv_ref(uplo, n, k, alpha, a, lda, x, incx, beta, y, incy);
+}
+
+void cblas_zsbmv(char uplo, int n, int k, double_complex alpha, const double_complex *a, int lda,
+                 const double_complex *x, int incx, double_complex beta, double_complex *y, int incy) {
+    zsbmv_ref(uplo, n, k, alpha, a, lda, x, incx, beta, y, incy);
+}
+
+/* ============================================================================
    HBMV: Hermitian Banded Matrix-Vector Multiply (C/Z precisions - Complex only)
    ============================================================================ */
 

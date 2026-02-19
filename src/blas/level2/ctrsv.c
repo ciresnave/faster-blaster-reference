@@ -1,80 +1,103 @@
 #include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 #include <complex.h>
-/* ctrsv - Triangular system solve (complex single) */
-BLAS_L2_KERNEL void ctrsv_(char *uplo, char *trans, char *diag, int *n, float_complex *a, int *lda, float_complex *x,
-                           int *incx) {
-    int i, j, ix, jx;
-    float_complex temp;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-    int do_conj = (*trans == 'C' || *trans == 'c');
-    int do_trans = (*trans == 'T' || *trans == 't' || do_conj);
-    int nounit = (*diag == 'N' || *diag == 'n');
-    if (*n == 0)
+
+/* Helper function for complex conjugation */
+static inline float_complex conj_c(float_complex a) {
+    return (float_complex){__real__(a), -__imag__(a)};
+}
+
+/* Complex single precision triangular system solve (C calling convention) */
+__attribute__((noinline)) void ctrsv_ref(char uplo, char trans, char diag, int n, const float_complex *A, int lda,
+                                         float_complex *x, int incx) {
+    if (n <= 0)
         return;
+
+    int upper = (uplo == 'U' || uplo == 'u');
+    int do_conj = (trans == 'C' || trans == 'c');
+    int do_trans = (trans == 'T' || trans == 't' || do_conj);
+    int nounit = (diag == 'N' || diag == 'n');
+
     if (!do_trans) {
+        /* Non-transpose case: A*x=b, solve for x (update in place) */
         if (upper) {
-            jx = (*incx > 0) ? (*n - 1) * (*incx) : 0;
-            for (j = *n - 1; j >= 0; j--) {
-                if (nounit)
-                    x[jx] /= a[j + j * (*lda)];
-                temp = x[jx];
-                ix = jx;
-                for (i = j - 1; i >= 0; i--) {
-                    ix -= *incx;
-                    x[ix] -= temp * a[i + j * (*lda)];
+            int jx = (incx > 0) ? (n - 1) * incx : 0;
+            for (int j = n - 1; j >= 0; j--) {
+                float_complex xj = x[jx];
+                if (nounit) {
+                    xj /= A[j + j * lda];
                 }
-                jx -= *incx;
+                int ix = jx;
+                for (int i = j - 1; i >= 0; i--) {
+                    ix -= incx;
+                    x[ix] -= xj * A[i + j * lda];
+                }
+                x[jx] = xj;
+                jx -= incx;
             }
         } else {
-            jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-            for (j = 0; j < *n; j++) {
-                if (nounit)
-                    x[jx] /= a[j + j * (*lda)];
-                temp = x[jx];
-                ix = jx + *incx;
-                for (i = j + 1; i < *n; i++) {
-                    x[ix] -= temp * a[i + j * (*lda)];
-                    ix += *incx;
+            int jx = (incx > 0) ? 0 : (1 - n) * incx;
+            for (int j = 0; j < n; j++) {
+                float_complex xj = x[jx];
+                if (nounit) {
+                    xj /= A[j + j * lda];
                 }
-                jx += *incx;
+                int ix = jx + incx;
+                for (int i = j + 1; i < n; i++) {
+                    x[ix] -= xj * A[i + j * lda];
+                    ix += incx;
+                }
+                x[jx] = xj;
+                jx += incx;
             }
         }
     } else {
+        /* Transpose or conjugate transpose case: A^T*x=b or A^H*x=b */
         if (upper) {
-            jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-            for (j = 0; j < *n; j++) {
-                temp = x[jx];
-                ix = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-                for (i = 0; i < j; i++) {
-                    temp -= (do_conj ? (__real__(a[i + j * (*lda)]) - __imag__(a[i + j * (*lda)]) * 1.0fi)
-                                     : a[i + j * (*lda)]) *
-                            x[ix];
-                    ix += *incx;
+            int jx = (incx > 0) ? 0 : (1 - n) * incx;
+            for (int j = 0; j < n; j++) {
+                float_complex temp = x[jx];
+                int ix = (incx > 0) ? 0 : (1 - n) * incx;
+                for (int i = 0; i < j; i++) {
+                    float_complex aji = do_conj ? conj_c(A[i + j * lda]) : A[i + j * lda];
+                    temp -= aji * x[ix];
+                    ix += incx;
                 }
-                if (nounit)
-                    temp /= do_conj ? (__real__(a[j + j * (*lda)]) - __imag__(a[j + j * (*lda)]) * 1.0fi)
-                                    : a[j + j * (*lda)];
+                if (nounit) {
+                    float_complex ajj = do_conj ? conj_c(A[j + j * lda]) : A[j + j * lda];
+                    temp /= ajj;
+                }
                 x[jx] = temp;
-                jx += *incx;
+                jx += incx;
             }
         } else {
-            jx = (*incx > 0) ? (*n - 1) * (*incx) : 0;
-            for (j = *n - 1; j >= 0; j--) {
-                temp = x[jx];
-                ix = jx;
-                for (i = *n - 1; i > j; i--) {
-                    temp -= (do_conj ? (__real__(a[i + j * (*lda)]) - __imag__(a[i + j * (*lda)]) * 1.0fi)
-                                     : a[i + j * (*lda)]) *
-                            x[ix];
-                    ix -= *incx;
+            int jx = (incx > 0) ? (n - 1) * incx : 0;
+            for (int j = n - 1; j >= 0; j--) {
+                float_complex temp = x[jx];
+                int ix = (incx > 0) ? (n - 1) * incx : 0;
+                for (int i = n - 1; i > j; i--) {
+                    float_complex aji = do_conj ? conj_c(A[i + j * lda]) : A[i + j * lda];
+                    temp -= aji * x[ix];
+                    if (incx > 0)
+                        ix -= incx;
+                    else
+                        ix += (-incx);
                 }
-                if (nounit)
-                    temp /= do_conj ? (__real__(a[j + j * (*lda)]) - __imag__(a[j + j * (*lda)]) * 1.0fi)
-                                    : a[j + j * (*lda)];
+                if (nounit) {
+                    float_complex ajj = do_conj ? conj_c(A[j + j * lda]) : A[j + j * lda];
+                    temp /= ajj;
+                }
                 x[jx] = temp;
-                jx -= *incx;
+                jx -= incx;
             }
         }
     }
+}
+
+/* Fortran wrapper (pass-by-reference convention) */
+BLAS_L2_KERNEL void ctrsv_(char *uplo, char *trans, char *diag, int *n, float_complex *a, int *lda, float_complex *x,
+                           int *incx) {
+    if (!uplo || !trans || !diag || !n || !a || !lda || !x || !incx)
+        return;
+    ctrsv_ref(*uplo, *trans, *diag, *n, a, *lda, x, *incx);
 }

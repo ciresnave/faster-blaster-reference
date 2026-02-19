@@ -299,8 +299,7 @@ list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "level2/(cscal|csscal|zscal|dscal|ssca
 # ✅ PHASE 2: Complex BLAS Level 2 now supported - removed exclusions to enable C/Z operations
 
 list(FILTER BLAS_L3_SOURCES EXCLUDE REGEX "placeholder")
-# Exclude complex BLAS L3
-list(FILTER BLAS_L3_SOURCES EXCLUDE REGEX "(cgemm|chemm|cher2k|cherk|csymm|csyr2k|csyrk|ctrmm|ctrsm|zgemm|zhemm|zher2k|zherk|zsymm|zsyr2k|zsyrk|ztrmm|ztrsm)\\.c$")
+# ✅ PHASE 2b: Complex BLAS Level 3 now enabled - cgemm, chemm, herk, her2k, symm, syrk, syr2k, trmm, trsm with C/Z variants
 
 list(FILTER LAPACK_DRIVER_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX "placeholder")
@@ -1083,6 +1082,108 @@ else()
 endif()
 
 message(STATUS "✅ test_blas_level2_extended: Ready to test BLAS Level 2 operations with complex types")
+
+# ============================================================================
+# TEST: test_blas_level3_extended (BLAS Level 3 Extended Tests)
+# ============================================================================
+# Comprehensive test suite for BLAS Level 3 operations with complex types
+# Tests 9 operation families: GEMM, HEMM, HERK, HER2K, SYMM, SYRK, SYR2K, TRMM, TRSM
+# With 2 precision variants: C (complex float), Z (complex double)
+
+add_executable(test_blas_level3_extended)
+
+target_sources(test_blas_level3_extended PRIVATE
+    tests/test_blas_level3_extended.c
+)
+
+set_source_files_properties(
+    tests/test_blas_level3_extended.c
+    PROPERTIES 
+    LANGUAGE C
+)
+
+# Mark as WIN32 OFF to prevent Windows subsystem designation
+set_target_properties(test_blas_level3_extended PROPERTIES
+    WIN32_EXECUTABLE OFF
+    FOLDER "tests"
+    LINKER_LANGUAGE C
+    C_STANDARD 23
+    C_STANDARD_REQUIRED ON
+    WINDOWS_EXPORT_ALL_SYMBOLS OFF
+    PREFIX ""
+    SUFFIX ".exe"
+)
+
+# CRITICAL: Disable all DLL-related flags
+set_property(TARGET test_blas_level3_extended PROPERTY ENABLE_EXPORTS OFF)
+
+# Compiler settings for test executable
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    target_compile_options(test_blas_level3_extended PRIVATE "-x" "c")
+    message(STATUS "✅ test_blas_level3_extended: Added Clang flag '-x c' for C compilation")
+elseif(NOT MSVC)
+    target_compile_options(test_blas_level3_extended PRIVATE -std=c23)
+    target_compile_options(test_blas_level3_extended PRIVATE -Wall -Wextra -Wpedantic)
+    message(STATUS "✅ test_blas_level3_extended: Added -std=c23 flag for GCC/Clang")
+endif()
+target_compile_options(test_blas_level3_extended PRIVATE -Wno-unused-parameter)
+
+# Include directories
+target_include_directories(test_blas_level3_extended PRIVATE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/tests>
+)
+
+# Link directories - help linker find the static library
+target_link_directories(test_blas_level3_extended PRIVATE 
+    ${CMAKE_BINARY_DIR}
+)
+
+# CRITICAL: Override default Windows SDK linking
+set_target_properties(test_blas_level3_extended PROPERTIES
+    VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
+)
+
+# Link libraries - use FULL absolute path to ensure linker can find library
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    target_link_libraries(test_blas_level3_extended PRIVATE 
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+    )
+elseif(CMAKE_GENERATOR STREQUAL "Ninja")
+    target_link_libraries(test_blas_level3_extended PRIVATE 
+        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+    )
+else()
+    target_link_libraries(test_blas_level3_extended PRIVATE 
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+    )
+endif()
+
+# Platform-specific libraries - ONLY add on non-Visual Studio
+if(UNIX)
+    target_link_libraries(test_blas_level3_extended PRIVATE m)
+elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
+    target_link_options(test_blas_level3_extended PRIVATE -rtlib=compiler-rt)
+    target_link_libraries(test_blas_level3_extended PRIVATE clang_rt.builtins-x86_64)
+    # CRITICAL: Remove Windows DLL import library flags for this executable
+    if(CMAKE_GENERATOR STREQUAL "Ninja")
+        target_link_options(test_blas_level3_extended PRIVATE LINKER:-fno-ident)
+    endif()
+endif()
+
+# CRITICAL INSIGHT: For Windows/Ninja, add patch_ninja as explicit FIRST dependency before any linking
+if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
+    add_dependencies(test_blas_level3_extended patch_ninja)
+    message(STATUS "🔧 test_blas_level3_extended: patch_ninja dependency added (will run before linking)")
+else()
+    message(STATUS "ℹ️  test_blas_level3_extended: No patch_ninja on non-Ninja or non-Windows")
+endif()
+
+message(STATUS "✅ test_blas_level3_extended: Ready to test BLAS Level 3 operations with complex types")
 
 # ============================================================================
 # Test: Fortran ABI Wrapper Functions

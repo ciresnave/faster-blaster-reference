@@ -22,12 +22,12 @@ void zsyr_ref(char uplo, int n, double_complex alpha, const double_complex *x, i
     if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) return;
     
     if (uplo == 'U' || uplo == 'u') {
-        /* Upper triangle */
+        /* Upper triangle: i <= j */
         int ix = 0;
         for (int i = 0; i < n; i++) {
             double_complex xi = x[ix];
-            int jx = 0;
-            for (int j = 0; j <= i; j++) {
+            int jx = ix;
+            for (int j = i; j < n; j++) {
                 double_complex prod = cmul_d(alpha, cmul_d(xi, x[jx]));
                 __real__(A[i + j * lda]) += __real__(prod);
                 __imag__(A[i + j * lda]) += __imag__(prod);
@@ -36,12 +36,12 @@ void zsyr_ref(char uplo, int n, double_complex alpha, const double_complex *x, i
             ix += incx;
         }
     } else {
-        /* Lower triangle */
+        /* Lower triangle: i >= j */
         int ix = 0;
         for (int i = 0; i < n; i++) {
             double_complex xi = x[ix];
-            int jx = ix;
-            for (int j = i; j < n; j++) {
+            int jx = 0;
+            for (int j = 0; j <= i; j++) {
                 double_complex prod = cmul_d(alpha, cmul_d(xi, x[jx]));
                 __real__(A[i + j * lda]) += __real__(prod);
                 __imag__(A[i + j * lda]) += __imag__(prod);

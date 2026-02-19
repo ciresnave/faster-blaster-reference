@@ -189,6 +189,10 @@ BLAS_L2_KERNEL void chbmv_ref(char uplo, int n, int k, float_complex alpha, cons
 BLAS_L2_KERNEL void chpmv_ref(char uplo, int n, float_complex alpha, const float_complex *ap, const float_complex *x,
                               int incx, float_complex beta, float_complex *y, int incy);
 
+/* SBMV operations - Symmetric Banded (Complex) */
+BLAS_L2_KERNEL void csbmv_ref(char uplo, int n, int k, float_complex alpha, const float_complex *a, int lda,
+                              const float_complex *x, int incx, float_complex beta, float_complex *y, int incy);
+
 /* TRMV operations */
 BLAS_L2_KERNEL void ctrmv_ref(char uplo, char trans, char diag, int n, const float_complex *a, int lda,
                               float_complex *x, int incx);
@@ -274,6 +278,10 @@ BLAS_L2_KERNEL void zhbmv_ref(char uplo, int n, int k, double_complex alpha, con
 /* HPMV operations */
 BLAS_L2_KERNEL void zhpmv_ref(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x,
                               int incx, double_complex beta, double_complex *y, int incy);
+
+/* SBMV operations - Symmetric Banded (Complex) */
+BLAS_L2_KERNEL void zsbmv_ref(char uplo, int n, int k, double_complex alpha, const double_complex *a, int lda,
+                              const double_complex *x, int incx, double_complex beta, double_complex *y, int incy);
 
 /* TRMV operations */
 BLAS_L2_KERNEL void ztrmv_ref(char uplo, char trans, char diag, int n, const double_complex *a, int lda,

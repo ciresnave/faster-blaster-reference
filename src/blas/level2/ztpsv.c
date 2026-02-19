@@ -70,4 +70,10 @@ void ztpsv_ref(char uplo, char trans, char diag, int n, const double_complex *AP
     }
 }
 
-
+/* Fortran wrapper */
+BLAS_L2_KERNEL void ztpsv_(char *uplo, char *trans, char *diag, int *n, double_complex *ap, double_complex *x,
+                           int *incx) {
+    if (!uplo || !trans || !diag || !n || !ap || !x || !incx)
+        return;
+    ztpsv_ref(*uplo, *trans, *diag, *n, ap, x, *incx);
+}

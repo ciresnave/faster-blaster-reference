@@ -6,37 +6,51 @@
 
 #include <blas_reference.h>
 
-void dspr_(const char *uplo, const int *n, const double *alpha,
-             const double *x, const int *incx, double *ap)
-{
-    if (*n <= 0 || *alpha == 0.0) return;
-    
-    int upper = (*uplo == 'U' || *uplo == 'u');
-    int ix = (*incx > 0) ? 0 : (*n - 1) * (-*incx);
-    
+/**
+ * Double precision symmetric packed rank-1 update
+ */
+__attribute__((noinline)) void dspr_ref(char uplo, int n, double alpha, const double *x, int incx, double *ap) {
+    if (n <= 0 || alpha == 0.0)
+        return;
+
+    int upper = (uplo == 'U' || uplo == 'u');
+    int kx = (incx > 0) ? 0 : (n - 1) * (-incx);
+    int ix = kx;
+
     if (upper) {
         // Upper packed storage
         int kk = 0;
-        for (int j = 0; j < *n; j++) {
-            double temp = *alpha * x[ix + j * (*incx)];
+        for (int j = 0; j < n; j++) {
+            double temp = alpha * x[ix];
             int k = kk;
             for (int i = 0; i <= j; i++) {
-                ap[k] += x[ix + i * (*incx)] * temp;
+                ap[k] += x[kx + (i * incx)] * temp;
                 k++;
             }
-            kk += j + 1;
+            kk += (j + 1);
+            ix += incx;
         }
     } else {
         // Lower packed storage
         int kk = 0;
-        for (int j = 0; j < *n; j++) {
-            double temp = *alpha * x[ix + j * (*incx)];
+        for (int j = 0; j < n; j++) {
+            double temp = alpha * x[ix];
             int k = kk;
-            for (int i = j; i < *n; i++) {
-                ap[k] += x[ix + i * (*incx)] * temp;
+            for (int i = j; i < n; i++) {
+                ap[k] += x[kx + (i * incx)] * temp;
                 k++;
             }
-            kk += *n - j;
+            kk += (n - j);
+            ix += incx;
         }
     }
+}
+
+/**
+ * Double precision symmetric packed rank-1 update (Fortran wrapper)
+ */
+void dspr_(const char *uplo, const int *n, const double *alpha, const double *x, const int *incx, double *ap) {
+    if (!uplo || !n || !alpha || !x || !incx || !ap)
+        return;
+    dspr_ref(*uplo, *n, *alpha, x, *incx, ap);
 }

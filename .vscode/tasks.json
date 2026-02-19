@@ -18,6 +18,82 @@
 			"type": "shell",
 			"command": "cd \"${workspaceFolder}\\build-extended\" && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja test_blas_level1_extended && if exist test_blas_level1_extended.exe echo ✅ BUILD SUCCESS - Running tests & .\\test_blas_level1_extended.exe",
 			"group": "build"
+		},
+		{
+			"label": "Build L3 Tests",
+			"type": "shell",
+			"command": "cd \"c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\" && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release > nul 2>&1 && ninja test_blas_level3_extended 2>&1 | Select-String \"test_blas_level3|error|Linking\" || echo Build complete"
+		},
+		{
+			"label": "Build Test",
+			"type": "shell",
+			"command": "cd /d \"c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\" && ninja.exe test_blas_level3_extended 2>&1 | head -40"
+		},
+		{
+			"label": "Ninja Build L3",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ;  ninja.exe test_blas_level3_extended 2>&1 | Select-Object -First 40"
+		},
+		{
+			"label": "List BUILD Exes",
+			"type": "shell",
+			"command": "Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' -Filter '*.exe' | Select-Object -ExpandProperty Name"
+		},
+		{
+			"label": "Direct Ninja Build",
+			"type": "shell",
+			"command": "pushd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; ninja.exe test_blas_level3_extended ; popd",
+			"group": "build"
+		},
+		{
+			"label": "Run L3 Extended Tests",
+			"type": "shell",
+			"command": "'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\\test_blas_level3_extended.exe'"
+		},
+		{
+			"label": "Run Tests to File",
+			"type": "shell",
+			"command": "'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\\test_blas_level3_extended.exe' > 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\test_output.txt' 2>&1 ; Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\test_output.txt' | Select-Object -ExpandProperty Length"
+		},
+		{
+			"label": "Direct Exe Run",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; ./test_blas_level3_extended.exe 2>&1"
+		},
+		{
+			"label": "Git Status",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status --short 2>&1 | Select-Object -First 30"
+		},
+		{
+			"label": "Git Source Changes",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status --short 2>&1 | Select-String 'src/blas'"
+		},
+		{
+			"label": "Git Modified Source Files",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff --name-only 2>&1 | Select-String '.c$' | Select-Object -First 20"
+		},
+		{
+			"label": "Git Level3 Changes",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff --name-only 2>&1 | Select-String 'level3.*\\.c$'"
+		},
+		{
+			"label": "Check Chemm Cherk Diff",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff src/blas/level3/chemm.c src/blas/level3/cherk.c 2>&1 | head -20"
+		},
+		{
+			"label": "Git Status L3",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status | Select-String 'level3'"
+		},
+		{
+			"label": "Git Add All Changes",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git add -A ; git diff --cached --name-only | Select-String '\\.c$|\\.md$|\\.h$' | Select-Object -First 40"
 		}
 	]
 }

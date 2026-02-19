@@ -72,4 +72,10 @@ void ztbsv_ref(char uplo, char trans, char diag, int n, int k, const double_comp
     }
 }
 
-
+/* Fortran wrapper */
+BLAS_L2_KERNEL void ztbsv_(char *uplo, char *trans, char *diag, int *n, int *k, double_complex *a, int *lda,
+                           double_complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx)
+        return;
+    ztbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
+}

@@ -2,54 +2,85 @@
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
-/* zhpr2 - Hermitian packed rank-2 update (complex double) */
-BLAS_L2_KERNEL
-void zhpr2_(char *uplo, int *n, double_complex *alpha, double_complex *x, int *incx, double_complex *y, int *incy,
-            double_complex *ap) {
-    int i, j, ix, iy, jx, jy, kk;
-    double_complex temp1, temp2;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-    if (*n == 0)
+/* Helper functions for complex arithmetic */
+static inline double_complex conj_z(double_complex a) {
+    return (double_complex){__real__(a), -__imag__(a)};
+}
+static inline double_complex cmul_z(double_complex a, double_complex b) {
+    return (double_complex){__real__(a) * __real__(b) - __imag__(a) * __imag__(b),
+                            __real__(a) * __imag__(b) + __imag__(a) * __real__(b)};
+}
+static inline double_complex cadd_z(double_complex a, double_complex b) {
+    return (double_complex){__real__(a) + __real__(b), __imag__(a) + __imag__(b)};
+}
+
+/* Complex double precision Hermitian packed rank-2 update (C calling convention) */
+__attribute__((noinline)) void zhpr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
+                                         const double_complex *y, int incy, double_complex *ap) {
+    if (n <= 0)
         return;
-    if (__real__(*alpha) == 0.0 && __imag__(*alpha) == 0.0)
+    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)
         return;
-    if (upper) {
-        jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-        jy = (*incy > 0) ? 0 : (1 - *n) * (*incy);
-        kk = 0;
-        for (j = 0; j < *n; j++) {
-            temp1 = (*alpha) * (__real__(y[jy]) - __imag__(y[jy]) * 1.0i);
-            temp2 = (__real__(*alpha) - __imag__(*alpha) * 1.0i) * (__real__(x[jx]) - __imag__(x[jx]) * 1.0i);
-            ix = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-            iy = (*incy > 0) ? 0 : (1 - *n) * (*incy);
-            for (i = 0; i <= j; i++) {
-                ap[kk + i] += x[ix] * temp1 + y[iy] * temp2;
-                ix += *incx;
-                iy += *incy;
+
+    double_complex conj_alpha = conj_z(alpha);
+
+    if (uplo == 'U' || uplo == 'u') {
+        /* Upper triangle packed */
+        int kk = 0;
+        int ix = 0, iy = 0;
+        for (int i = 0; i < n; i++) {
+            double_complex xi = x[ix];
+            double_complex yi = y[iy];
+
+            int jx = 0, jy = 0;
+            for (int j = 0; j <= i; j++) {
+                double_complex term1 = cmul_z(alpha, cmul_z(xi, y[jy]));
+                double_complex term2 = cmul_z(conj_alpha, cmul_z(yi, x[jx]));
+                ap[kk] = cadd_z(ap[kk], cadd_z(term1, term2));
+
+                /* Diagonal element must be real */
+                if (i == j) {
+                    ap[kk] = (double_complex){__real__(ap[kk]), 0.0};
+                }
+                kk++;
+                jx += incx;
+                jy += incy;
             }
-            ap[kk + j] = __real__(ap[kk + j]) + 0.0 * 1.0i;
-            jx += *incx;
-            jy += *incy;
-            kk += j + 1;
+            ix += incx;
+            iy += incy;
         }
     } else {
-        jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-        jy = (*incy > 0) ? 0 : (1 - *n) * (*incy);
-        kk = 0;
-        for (j = 0; j < *n; j++) {
-            temp1 = (*alpha) * (__real__(y[jy]) - __imag__(y[jy]) * 1.0i);
-            temp2 = (__real__(*alpha) - __imag__(*alpha) * 1.0i) * (__real__(x[jx]) - __imag__(x[jx]) * 1.0i);
-            ap[kk] = __real__(ap[kk] + x[jx] * temp1 + y[jy] * temp2) + 0.0 * 1.0i;
-            ix = jx + *incx;
-            iy = jy + *incy;
-            for (i = j + 1; i < *n; i++) {
-                ap[kk + i - j] += x[ix] * temp1 + y[iy] * temp2;
-                ix += *incx;
-                iy += *incy;
+        /* Lower triangle packed */
+        int kk = 0;
+        int ix = 0, iy = 0;
+        for (int i = 0; i < n; i++) {
+            double_complex xi = x[ix];
+            double_complex yi = y[iy];
+
+            int jx = ix, jy = iy;
+            for (int j = i; j < n; j++) {
+                double_complex term1 = cmul_z(alpha, cmul_z(xi, y[jy]));
+                double_complex term2 = cmul_z(conj_alpha, cmul_z(yi, x[jx]));
+                ap[kk] = cadd_z(ap[kk], cadd_z(term1, term2));
+
+                /* Diagonal element must be real */
+                if (i == j) {
+                    ap[kk] = (double_complex){__real__(ap[kk]), 0.0};
+                }
+                kk++;
+                jx += incx;
+                jy += incy;
             }
-            jx += *incx;
-            jy += *incy;
-            kk += *n - j;
+            ix += incx;
+            iy += incy;
         }
     }
+}
+
+/* Fortran wrapper (pass-by-reference convention) */
+void zhpr2_(const char *uplo, const int *n, const double_complex *alpha, const double_complex *x, const int *incx,
+            const double_complex *y, const int *incy, double_complex *ap) {
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !ap)
+        return;
+    zhpr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, ap);
 }

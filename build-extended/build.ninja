@@ -2308,6 +2308,15 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsvm.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level2
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/cgemm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\cgemm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmc.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/cgemmc.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\cgemmc.c.obj.d
@@ -2335,9 +2344,36 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmv.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/chemm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/chemm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\chemm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/chemmv.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/chemmv.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\chemmv.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cher2k.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/cher2k.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\cher2k.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cherk.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/cherk.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\cherk.c.obj.d
  FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
  INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
  OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
@@ -2353,9 +2389,54 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cherkv.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csymm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/csymm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\csymm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csyr2k.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/csyr2k.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\csyr2k.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csyrk.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/csyrk.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\csyrk.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrmm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ctrmm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ctrmm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrmmv.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ctrmmv.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ctrmmv.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrsm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ctrsm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ctrsm.c.obj.d
  FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
  INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
  OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
@@ -2659,6 +2740,15 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsmv.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zgemm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zgemm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmc.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zgemmc.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zgemmc.c.obj.d
@@ -2686,9 +2776,36 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmv.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zhemm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zhemm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zhemm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zhemmv.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zhemmv.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zhemmv.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zher2k.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zher2k.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zher2k.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zherk.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zherk.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zherk.c.obj.d
  FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
  INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
  OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
@@ -2704,9 +2821,54 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zherkv.c.obj: C_COMPI
  OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
  TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
 
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsymm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zsymm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zsymm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsyr2k.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zsyr2k.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zsyr2k.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsyrk.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/zsyrk.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\zsyrk.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrmm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ztrmm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ztrmm.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
 build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrmmv.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ztrmmv.c || cmake_object_order_depends_target_blas_lapack_reference
  CONFIG = Release
  DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ztrmmv.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
+ OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
+ OBJECT_FILE_DIR = CMakeFiles\blas_lapack_reference.dir\src\blas\level3
+ TARGET_SUPPORT_DIR = CMakeFiles\blas_lapack_reference.dir
+
+build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrsm.c.obj: C_COMPILER__blas_lapack_reference_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/ztrsm.c || cmake_object_order_depends_target_blas_lapack_reference
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\blas_lapack_reference.dir\src\blas\level3\ztrsm.c.obj.d
  FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include"
  INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include
  OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
@@ -2730,7 +2892,7 @@ build CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrsmv.c.obj: C_COMPI
 #############################################
 # Link the static library libblas_lapack_reference.a
 
-build libblas_lapack_reference.a: C_STATIC_LIBRARY_LINKER__blas_lapack_reference_Release CMakeFiles/blas_lapack_reference.dir/src/precision/precision_config.c.obj CMakeFiles/blas_lapack_reference.dir/src/precision/precision_dispatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/precision/precision_types.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/caxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ccopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/daxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dcopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ddot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotmg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dsdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dsum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dzasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dznrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/icamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/idamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/isamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/izamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/saxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sdsdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/snrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotmg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ssum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/svec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zaxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zcopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/znrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zsum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_cblas_wrappers.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_fortran_wrappers.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgerc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgeru.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/croth.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbbcsd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbbsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdqlf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdqr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdrqf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dger.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dhbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dhpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpml.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtprfb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtptrb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbbcsd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbbsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdqlf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdqr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdrqf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sger.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/shbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/shpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpml.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stprfb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stptrb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgerc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgeru.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zroth.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/chemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemv_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dhemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemv_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/shemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zhemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrsmv.c.obj
+build libblas_lapack_reference.a: C_STATIC_LIBRARY_LINKER__blas_lapack_reference_Release CMakeFiles/blas_lapack_reference.dir/src/precision/precision_config.c.obj CMakeFiles/blas_lapack_reference.dir/src/precision/precision_dispatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/precision/precision_types.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/caxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ccopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/crotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/csum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/cvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/daxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dcopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ddot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/drotmg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dsdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dsum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dzasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/dznrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/icamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/idamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/isamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/izamax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/saxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scasum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scnrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/scopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sdsdot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/smin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/snrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/srotmg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/ssum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/sswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/svec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zaxpy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zbatch.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zcopy.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zdscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmask.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmax.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zmin.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/znrm2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zprod.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrange.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zranges.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrot.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zrotg.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zscal.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zstride.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zsum.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zswap.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level1/zvec_op.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_cblas_wrappers.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_fortran_wrappers.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgerc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cgeru.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/chpr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/croth.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbbcsd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbbsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdqlf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdqr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdrqf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbdsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dger.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dhbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dhpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dsyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpml.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtprfb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtptrb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/dtrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbbcsd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbbsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdqlf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdqr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdrqf.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbdsvd.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sger.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/shbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/shpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/sspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ssyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpml.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stprfb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/stptrb.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/strsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zdotc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zdotu.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgemvt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgerc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgerm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgero.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zgeru.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhemv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zher.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zher2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zhpr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zroth.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zspr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsymv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsymv2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsyr.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsyr2.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztbmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztbsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrmvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsvm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/chemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/chemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cher2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cherk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/cherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/csyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ctrsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dgemv_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dhemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dsyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/dtrsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sgemv_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/shemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/sherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ssyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsm_batched.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/strsmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmc.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmt.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zgemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zhemm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zhemmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zher2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zherk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zherkv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsymm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsyr2k.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/zsyrk.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrmm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrmmv.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrsm.c.obj CMakeFiles/blas_lapack_reference.dir/src/blas/level3/ztrsmv.c.obj
  CONFIG = Release
  LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
  OBJECT_DIR = CMakeFiles\blas_lapack_reference.dir
@@ -2788,7 +2950,7 @@ build CMakeFiles/test_blas_level1.dir/tests/test_common.c.obj: C_COMPILER__test_
 build test_blas_level1.exe: C_EXECUTABLE_LINKER__test_blas_level1_Release CMakeFiles/test_blas_level1.dir/tests/test_blas_level1.c.obj CMakeFiles/test_blas_level1.dir/tests/test_framework.c.obj CMakeFiles/test_blas_level1.dir/tests/test_common.c.obj | libblas_lapack_reference.a || patch_ninja
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
  LINK_LIBRARIES = libblas_lapack_reference.a -lclang_rt.builtins-x86_64 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  LINK_PATH = -LC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
  OBJECT_DIR = CMakeFiles\test_blas_level1.dir
@@ -2852,7 +3014,7 @@ build CMakeFiles/test_blas_level1_extended.dir/tests/test_common.c.obj: C_COMPIL
 build test_blas_level1_extended.exe: C_EXECUTABLE_LINKER__test_blas_level1_extended_Release CMakeFiles/test_blas_level1_extended.dir/tests/test_blas_level1_extended.c.obj CMakeFiles/test_blas_level1_extended.dir/tests/test_framework.c.obj CMakeFiles/test_blas_level1_extended.dir/tests/test_common.c.obj | libblas_lapack_reference.a || patch_ninja
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
  LINK_LIBRARIES = libblas_lapack_reference.a -lclang_rt.builtins-x86_64 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  LINK_PATH = -LC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
  OBJECT_DIR = CMakeFiles\test_blas_level1_extended.dir
@@ -2910,7 +3072,7 @@ build CMakeFiles/test_blas_level2.dir/tests/test_common.c.obj: C_COMPILER__test_
 build test_blas_level2.exe: C_EXECUTABLE_LINKER__test_blas_level2_Release CMakeFiles/test_blas_level2.dir/tests/test_blas_level2.c.obj CMakeFiles/test_blas_level2.dir/tests/test_framework.c.obj CMakeFiles/test_blas_level2.dir/tests/test_common.c.obj | libblas_lapack_reference.a || patch_ninja
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
  LINK_LIBRARIES = libblas_lapack_reference.a -lclang_rt.builtins-x86_64 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  LINK_PATH = -LC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
  OBJECT_DIR = CMakeFiles\test_blas_level2.dir
@@ -2950,7 +3112,7 @@ build CMakeFiles/test_blas_level2_extended.dir/tests/test_blas_level2_extended.c
 build test_blas_level2_extended.exe: C_EXECUTABLE_LINKER__test_blas_level2_extended_Release CMakeFiles/test_blas_level2_extended.dir/tests/test_blas_level2_extended.c.obj | libblas_lapack_reference.a || patch_ninja
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt
  LINK_LIBRARIES = libblas_lapack_reference.a -lclang_rt.builtins-x86_64 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  LINK_PATH = -LC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
  OBJECT_DIR = CMakeFiles\test_blas_level2_extended.dir
@@ -2960,6 +3122,46 @@ build test_blas_level2_extended.exe: C_EXECUTABLE_LINKER__test_blas_level2_exten
  TARGET_IMPLIB = libtest_blas_level2_extended.dll.a
  TARGET_PDB = test_blas_level2_extended.exe.dbg
  TARGET_SUPPORT_DIR = CMakeFiles\test_blas_level2_extended.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target test_blas_level3_extended
+
+
+#############################################
+# Order-only phony target for test_blas_level3_extended
+
+build cmake_object_order_depends_target_test_blas_level3_extended: phony || patch_ninja
+
+build CMakeFiles/test_blas_level3_extended.dir/tests/test_blas_level3_extended.c.obj: C_COMPILER__test_blas_level3_extended_unscanned_Release C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_blas_level3_extended.c || cmake_object_order_depends_target_test_blas_level3_extended
+ CONFIG = Release
+ DEP_FILE = CMakeFiles\test_blas_level3_extended.dir\tests\test_blas_level3_extended.c.obj.d
+ FLAGS = -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter
+ INCLUDES = -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests
+ OBJECT_DIR = CMakeFiles\test_blas_level3_extended.dir
+ OBJECT_FILE_DIR = CMakeFiles\test_blas_level3_extended.dir\tests
+ TARGET_SUPPORT_DIR = CMakeFiles\test_blas_level3_extended.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target test_blas_level3_extended
+
+
+#############################################
+# Link the executable test_blas_level3_extended.exe
+
+build test_blas_level3_extended.exe: C_EXECUTABLE_LINKER__test_blas_level3_extended_Release CMakeFiles/test_blas_level3_extended.dir/tests/test_blas_level3_extended.c.obj | libblas_lapack_reference.a || patch_ninja
+ CONFIG = Release
+ FLAGS = -O3 -DNDEBUG
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -rtlib=compiler-rt -Xlinker -fno-ident
+ LINK_LIBRARIES = libblas_lapack_reference.a -lclang_rt.builtins-x86_64 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+ LINK_PATH = -LC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+ OBJECT_DIR = CMakeFiles\test_blas_level3_extended.dir
+ POST_BUILD = cd .
+ PRE_LINK = cd .
+ TARGET_FILE = test_blas_level3_extended.exe
+ TARGET_IMPLIB = libtest_blas_level3_extended.dll.a
+ TARGET_PDB = test_blas_level3_extended.exe.dbg
+ TARGET_SUPPORT_DIR = CMakeFiles\test_blas_level3_extended.dir
 
 
 #############################################
@@ -3110,7 +3312,7 @@ build tests/CMakeFiles/test_blas_level3.dir/test_blas_level3.c.obj: C_COMPILER__
 build tests/test_blas_level3.exe: C_EXECUTABLE_LINKER__test_blas_level3_Release tests/CMakeFiles/test_blas_level3.dir/test_blas_level3.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_blas_level3.dir
  POST_BUILD = cd .
@@ -3152,7 +3354,7 @@ build tests/CMakeFiles/test_lapack_drivers.dir/test_lapack_drivers.c.obj: C_COMP
 build tests/test_lapack_drivers.exe: C_EXECUTABLE_LINKER__test_lapack_drivers_Release tests/CMakeFiles/test_lapack_drivers.dir/test_lapack_drivers.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_lapack_drivers.dir
  POST_BUILD = cd .
@@ -3194,7 +3396,7 @@ build tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c
 build tests/test_lapack_computational.exe: C_EXECUTABLE_LINKER__test_lapack_computational_Release tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_lapack_computational.dir
  POST_BUILD = cd .
@@ -3236,7 +3438,7 @@ build tests/CMakeFiles/test_lapack_auxiliary.dir/test_lapack_auxiliary.c.obj: C_
 build tests/test_lapack_auxiliary.exe: C_EXECUTABLE_LINKER__test_lapack_auxiliary_Release tests/CMakeFiles/test_lapack_auxiliary.dir/test_lapack_auxiliary.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_lapack_auxiliary.dir
  POST_BUILD = cd .
@@ -3278,7 +3480,7 @@ build tests/CMakeFiles/test_cgbmv_basic.dir/blas_l2/test_cgbmv_basic.c.obj: C_CO
 build tests/test_cgbmv_basic.exe: C_EXECUTABLE_LINKER__test_cgbmv_basic_Release tests/CMakeFiles/test_cgbmv_basic.dir/blas_l2/test_cgbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cgbmv_basic.dir
  POST_BUILD = cd .
@@ -3320,7 +3522,7 @@ build tests/CMakeFiles/test_cgemv_basic.dir/blas_l2/test_cgemv_basic.c.obj: C_CO
 build tests/test_cgemv_basic.exe: C_EXECUTABLE_LINKER__test_cgemv_basic_Release tests/CMakeFiles/test_cgemv_basic.dir/blas_l2/test_cgemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cgemv_basic.dir
  POST_BUILD = cd .
@@ -3362,7 +3564,7 @@ build tests/CMakeFiles/test_cgerc_basic.dir/blas_l2/test_cgerc_basic.c.obj: C_CO
 build tests/test_cgerc_basic.exe: C_EXECUTABLE_LINKER__test_cgerc_basic_Release tests/CMakeFiles/test_cgerc_basic.dir/blas_l2/test_cgerc_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cgerc_basic.dir
  POST_BUILD = cd .
@@ -3404,7 +3606,7 @@ build tests/CMakeFiles/test_cgeru_basic.dir/blas_l2/test_cgeru_basic.c.obj: C_CO
 build tests/test_cgeru_basic.exe: C_EXECUTABLE_LINKER__test_cgeru_basic_Release tests/CMakeFiles/test_cgeru_basic.dir/blas_l2/test_cgeru_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cgeru_basic.dir
  POST_BUILD = cd .
@@ -3446,7 +3648,7 @@ build tests/CMakeFiles/test_chbmv_basic.dir/blas_l2/test_chbmv_basic.c.obj: C_CO
 build tests/test_chbmv_basic.exe: C_EXECUTABLE_LINKER__test_chbmv_basic_Release tests/CMakeFiles/test_chbmv_basic.dir/blas_l2/test_chbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chbmv_basic.dir
  POST_BUILD = cd .
@@ -3488,7 +3690,7 @@ build tests/CMakeFiles/test_chemv_basic.dir/blas_l2/test_chemv_basic.c.obj: C_CO
 build tests/test_chemv_basic.exe: C_EXECUTABLE_LINKER__test_chemv_basic_Release tests/CMakeFiles/test_chemv_basic.dir/blas_l2/test_chemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chemv_basic.dir
  POST_BUILD = cd .
@@ -3530,7 +3732,7 @@ build tests/CMakeFiles/test_cher2_basic.dir/blas_l2/test_cher2_basic.c.obj: C_CO
 build tests/test_cher2_basic.exe: C_EXECUTABLE_LINKER__test_cher2_basic_Release tests/CMakeFiles/test_cher2_basic.dir/blas_l2/test_cher2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cher2_basic.dir
  POST_BUILD = cd .
@@ -3572,7 +3774,7 @@ build tests/CMakeFiles/test_cher_basic.dir/blas_l2/test_cher_basic.c.obj: C_COMP
 build tests/test_cher_basic.exe: C_EXECUTABLE_LINKER__test_cher_basic_Release tests/CMakeFiles/test_cher_basic.dir/blas_l2/test_cher_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cher_basic.dir
  POST_BUILD = cd .
@@ -3614,7 +3816,7 @@ build tests/CMakeFiles/test_chpmv_basic.dir/blas_l2/test_chpmv_basic.c.obj: C_CO
 build tests/test_chpmv_basic.exe: C_EXECUTABLE_LINKER__test_chpmv_basic_Release tests/CMakeFiles/test_chpmv_basic.dir/blas_l2/test_chpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chpmv_basic.dir
  POST_BUILD = cd .
@@ -3656,7 +3858,7 @@ build tests/CMakeFiles/test_chpr2_basic.dir/blas_l2/test_chpr2_basic.c.obj: C_CO
 build tests/test_chpr2_basic.exe: C_EXECUTABLE_LINKER__test_chpr2_basic_Release tests/CMakeFiles/test_chpr2_basic.dir/blas_l2/test_chpr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chpr2_basic.dir
  POST_BUILD = cd .
@@ -3698,7 +3900,7 @@ build tests/CMakeFiles/test_chpr_basic.dir/blas_l2/test_chpr_basic.c.obj: C_COMP
 build tests/test_chpr_basic.exe: C_EXECUTABLE_LINKER__test_chpr_basic_Release tests/CMakeFiles/test_chpr_basic.dir/blas_l2/test_chpr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chpr_basic.dir
  POST_BUILD = cd .
@@ -3740,7 +3942,7 @@ build tests/CMakeFiles/test_csbmv_basic.dir/blas_l2/test_csbmv_basic.c.obj: C_CO
 build tests/test_csbmv_basic.exe: C_EXECUTABLE_LINKER__test_csbmv_basic_Release tests/CMakeFiles/test_csbmv_basic.dir/blas_l2/test_csbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csbmv_basic.dir
  POST_BUILD = cd .
@@ -3782,7 +3984,7 @@ build tests/CMakeFiles/test_cspmv_basic.dir/blas_l2/test_cspmv_basic.c.obj: C_CO
 build tests/test_cspmv_basic.exe: C_EXECUTABLE_LINKER__test_cspmv_basic_Release tests/CMakeFiles/test_cspmv_basic.dir/blas_l2/test_cspmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cspmv_basic.dir
  POST_BUILD = cd .
@@ -3824,7 +4026,7 @@ build tests/CMakeFiles/test_cspr2_basic.dir/blas_l2/test_cspr2_basic.c.obj: C_CO
 build tests/test_cspr2_basic.exe: C_EXECUTABLE_LINKER__test_cspr2_basic_Release tests/CMakeFiles/test_cspr2_basic.dir/blas_l2/test_cspr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cspr2_basic.dir
  POST_BUILD = cd .
@@ -3866,7 +4068,7 @@ build tests/CMakeFiles/test_cspr_basic.dir/blas_l2/test_cspr_basic.c.obj: C_COMP
 build tests/test_cspr_basic.exe: C_EXECUTABLE_LINKER__test_cspr_basic_Release tests/CMakeFiles/test_cspr_basic.dir/blas_l2/test_cspr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cspr_basic.dir
  POST_BUILD = cd .
@@ -3908,7 +4110,7 @@ build tests/CMakeFiles/test_csymv_basic.dir/blas_l2/test_csymv_basic.c.obj: C_CO
 build tests/test_csymv_basic.exe: C_EXECUTABLE_LINKER__test_csymv_basic_Release tests/CMakeFiles/test_csymv_basic.dir/blas_l2/test_csymv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csymv_basic.dir
  POST_BUILD = cd .
@@ -3950,7 +4152,7 @@ build tests/CMakeFiles/test_csyr2_basic.dir/blas_l2/test_csyr2_basic.c.obj: C_CO
 build tests/test_csyr2_basic.exe: C_EXECUTABLE_LINKER__test_csyr2_basic_Release tests/CMakeFiles/test_csyr2_basic.dir/blas_l2/test_csyr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csyr2_basic.dir
  POST_BUILD = cd .
@@ -3992,7 +4194,7 @@ build tests/CMakeFiles/test_csyr_basic.dir/blas_l2/test_csyr_basic.c.obj: C_COMP
 build tests/test_csyr_basic.exe: C_EXECUTABLE_LINKER__test_csyr_basic_Release tests/CMakeFiles/test_csyr_basic.dir/blas_l2/test_csyr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csyr_basic.dir
  POST_BUILD = cd .
@@ -4034,7 +4236,7 @@ build tests/CMakeFiles/test_ctbmv_basic.dir/blas_l2/test_ctbmv_basic.c.obj: C_CO
 build tests/test_ctbmv_basic.exe: C_EXECUTABLE_LINKER__test_ctbmv_basic_Release tests/CMakeFiles/test_ctbmv_basic.dir/blas_l2/test_ctbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctbmv_basic.dir
  POST_BUILD = cd .
@@ -4076,7 +4278,7 @@ build tests/CMakeFiles/test_ctbsv_basic.dir/blas_l2/test_ctbsv_basic.c.obj: C_CO
 build tests/test_ctbsv_basic.exe: C_EXECUTABLE_LINKER__test_ctbsv_basic_Release tests/CMakeFiles/test_ctbsv_basic.dir/blas_l2/test_ctbsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctbsv_basic.dir
  POST_BUILD = cd .
@@ -4118,7 +4320,7 @@ build tests/CMakeFiles/test_ctpmv_basic.dir/blas_l2/test_ctpmv_basic.c.obj: C_CO
 build tests/test_ctpmv_basic.exe: C_EXECUTABLE_LINKER__test_ctpmv_basic_Release tests/CMakeFiles/test_ctpmv_basic.dir/blas_l2/test_ctpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctpmv_basic.dir
  POST_BUILD = cd .
@@ -4160,7 +4362,7 @@ build tests/CMakeFiles/test_ctpsv_basic.dir/blas_l2/test_ctpsv_basic.c.obj: C_CO
 build tests/test_ctpsv_basic.exe: C_EXECUTABLE_LINKER__test_ctpsv_basic_Release tests/CMakeFiles/test_ctpsv_basic.dir/blas_l2/test_ctpsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctpsv_basic.dir
  POST_BUILD = cd .
@@ -4202,7 +4404,7 @@ build tests/CMakeFiles/test_ctrmv_basic.dir/blas_l2/test_ctrmv_basic.c.obj: C_CO
 build tests/test_ctrmv_basic.exe: C_EXECUTABLE_LINKER__test_ctrmv_basic_Release tests/CMakeFiles/test_ctrmv_basic.dir/blas_l2/test_ctrmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctrmv_basic.dir
  POST_BUILD = cd .
@@ -4244,7 +4446,7 @@ build tests/CMakeFiles/test_ctrsv_basic.dir/blas_l2/test_ctrsv_basic.c.obj: C_CO
 build tests/test_ctrsv_basic.exe: C_EXECUTABLE_LINKER__test_ctrsv_basic_Release tests/CMakeFiles/test_ctrsv_basic.dir/blas_l2/test_ctrsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctrsv_basic.dir
  POST_BUILD = cd .
@@ -4286,7 +4488,7 @@ build tests/CMakeFiles/test_dbmv_basic.dir/blas_l2/test_dbmv_basic.c.obj: C_COMP
 build tests/test_dbmv_basic.exe: C_EXECUTABLE_LINKER__test_dbmv_basic_Release tests/CMakeFiles/test_dbmv_basic.dir/blas_l2/test_dbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dbmv_basic.dir
  POST_BUILD = cd .
@@ -4328,7 +4530,7 @@ build tests/CMakeFiles/test_dgbmv_basic.dir/blas_l2/test_dgbmv_basic.c.obj: C_CO
 build tests/test_dgbmv_basic.exe: C_EXECUTABLE_LINKER__test_dgbmv_basic_Release tests/CMakeFiles/test_dgbmv_basic.dir/blas_l2/test_dgbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgbmv_basic.dir
  POST_BUILD = cd .
@@ -4370,7 +4572,7 @@ build tests/CMakeFiles/test_dgemv_basic.dir/blas_l2/test_dgemv_basic.c.obj: C_CO
 build tests/test_dgemv_basic.exe: C_EXECUTABLE_LINKER__test_dgemv_basic_Release tests/CMakeFiles/test_dgemv_basic.dir/blas_l2/test_dgemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgemv_basic.dir
  POST_BUILD = cd .
@@ -4412,7 +4614,7 @@ build tests/CMakeFiles/test_dger_basic.dir/blas_l2/test_dger_basic.c.obj: C_COMP
 build tests/test_dger_basic.exe: C_EXECUTABLE_LINKER__test_dger_basic_Release tests/CMakeFiles/test_dger_basic.dir/blas_l2/test_dger_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dger_basic.dir
  POST_BUILD = cd .
@@ -4454,7 +4656,7 @@ build tests/CMakeFiles/test_dhbmv_basic.dir/blas_l2/test_dhbmv_basic.c.obj: C_CO
 build tests/test_dhbmv_basic.exe: C_EXECUTABLE_LINKER__test_dhbmv_basic_Release tests/CMakeFiles/test_dhbmv_basic.dir/blas_l2/test_dhbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dhbmv_basic.dir
  POST_BUILD = cd .
@@ -4496,7 +4698,7 @@ build tests/CMakeFiles/test_dher2_basic.dir/blas_l2/test_dher2_basic.c.obj: C_CO
 build tests/test_dher2_basic.exe: C_EXECUTABLE_LINKER__test_dher2_basic_Release tests/CMakeFiles/test_dher2_basic.dir/blas_l2/test_dher2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dher2_basic.dir
  POST_BUILD = cd .
@@ -4538,7 +4740,7 @@ build tests/CMakeFiles/test_dher_basic.dir/blas_l2/test_dher_basic.c.obj: C_COMP
 build tests/test_dher_basic.exe: C_EXECUTABLE_LINKER__test_dher_basic_Release tests/CMakeFiles/test_dher_basic.dir/blas_l2/test_dher_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dher_basic.dir
  POST_BUILD = cd .
@@ -4580,7 +4782,7 @@ build tests/CMakeFiles/test_dhpmv_basic.dir/blas_l2/test_dhpmv_basic.c.obj: C_CO
 build tests/test_dhpmv_basic.exe: C_EXECUTABLE_LINKER__test_dhpmv_basic_Release tests/CMakeFiles/test_dhpmv_basic.dir/blas_l2/test_dhpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dhpmv_basic.dir
  POST_BUILD = cd .
@@ -4622,7 +4824,7 @@ build tests/CMakeFiles/test_dsbmv_basic.dir/blas_l2/test_dsbmv_basic.c.obj: C_CO
 build tests/test_dsbmv_basic.exe: C_EXECUTABLE_LINKER__test_dsbmv_basic_Release tests/CMakeFiles/test_dsbmv_basic.dir/blas_l2/test_dsbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsbmv_basic.dir
  POST_BUILD = cd .
@@ -4664,7 +4866,7 @@ build tests/CMakeFiles/test_dspmv_basic.dir/blas_l2/test_dspmv_basic.c.obj: C_CO
 build tests/test_dspmv_basic.exe: C_EXECUTABLE_LINKER__test_dspmv_basic_Release tests/CMakeFiles/test_dspmv_basic.dir/blas_l2/test_dspmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dspmv_basic.dir
  POST_BUILD = cd .
@@ -4706,7 +4908,7 @@ build tests/CMakeFiles/test_dspr2_basic.dir/blas_l2/test_dspr2_basic.c.obj: C_CO
 build tests/test_dspr2_basic.exe: C_EXECUTABLE_LINKER__test_dspr2_basic_Release tests/CMakeFiles/test_dspr2_basic.dir/blas_l2/test_dspr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dspr2_basic.dir
  POST_BUILD = cd .
@@ -4748,7 +4950,7 @@ build tests/CMakeFiles/test_dspr_basic.dir/blas_l2/test_dspr_basic.c.obj: C_COMP
 build tests/test_dspr_basic.exe: C_EXECUTABLE_LINKER__test_dspr_basic_Release tests/CMakeFiles/test_dspr_basic.dir/blas_l2/test_dspr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dspr_basic.dir
  POST_BUILD = cd .
@@ -4790,7 +4992,7 @@ build tests/CMakeFiles/test_dsymv_basic.dir/blas_l2/test_dsymv_basic.c.obj: C_CO
 build tests/test_dsymv_basic.exe: C_EXECUTABLE_LINKER__test_dsymv_basic_Release tests/CMakeFiles/test_dsymv_basic.dir/blas_l2/test_dsymv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsymv_basic.dir
  POST_BUILD = cd .
@@ -4832,7 +5034,7 @@ build tests/CMakeFiles/test_dsyr2_basic.dir/blas_l2/test_dsyr2_basic.c.obj: C_CO
 build tests/test_dsyr2_basic.exe: C_EXECUTABLE_LINKER__test_dsyr2_basic_Release tests/CMakeFiles/test_dsyr2_basic.dir/blas_l2/test_dsyr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsyr2_basic.dir
  POST_BUILD = cd .
@@ -4874,7 +5076,7 @@ build tests/CMakeFiles/test_dsyr_basic.dir/blas_l2/test_dsyr_basic.c.obj: C_COMP
 build tests/test_dsyr_basic.exe: C_EXECUTABLE_LINKER__test_dsyr_basic_Release tests/CMakeFiles/test_dsyr_basic.dir/blas_l2/test_dsyr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsyr_basic.dir
  POST_BUILD = cd .
@@ -4916,7 +5118,7 @@ build tests/CMakeFiles/test_dtbmv_basic.dir/blas_l2/test_dtbmv_basic.c.obj: C_CO
 build tests/test_dtbmv_basic.exe: C_EXECUTABLE_LINKER__test_dtbmv_basic_Release tests/CMakeFiles/test_dtbmv_basic.dir/blas_l2/test_dtbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtbmv_basic.dir
  POST_BUILD = cd .
@@ -4958,7 +5160,7 @@ build tests/CMakeFiles/test_dtbsv_basic.dir/blas_l2/test_dtbsv_basic.c.obj: C_CO
 build tests/test_dtbsv_basic.exe: C_EXECUTABLE_LINKER__test_dtbsv_basic_Release tests/CMakeFiles/test_dtbsv_basic.dir/blas_l2/test_dtbsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtbsv_basic.dir
  POST_BUILD = cd .
@@ -5000,7 +5202,7 @@ build tests/CMakeFiles/test_dtpmv_basic.dir/blas_l2/test_dtpmv_basic.c.obj: C_CO
 build tests/test_dtpmv_basic.exe: C_EXECUTABLE_LINKER__test_dtpmv_basic_Release tests/CMakeFiles/test_dtpmv_basic.dir/blas_l2/test_dtpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtpmv_basic.dir
  POST_BUILD = cd .
@@ -5042,7 +5244,7 @@ build tests/CMakeFiles/test_dtpsv_basic.dir/blas_l2/test_dtpsv_basic.c.obj: C_CO
 build tests/test_dtpsv_basic.exe: C_EXECUTABLE_LINKER__test_dtpsv_basic_Release tests/CMakeFiles/test_dtpsv_basic.dir/blas_l2/test_dtpsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtpsv_basic.dir
  POST_BUILD = cd .
@@ -5084,7 +5286,7 @@ build tests/CMakeFiles/test_dtrmv_basic.dir/blas_l2/test_dtrmv_basic.c.obj: C_CO
 build tests/test_dtrmv_basic.exe: C_EXECUTABLE_LINKER__test_dtrmv_basic_Release tests/CMakeFiles/test_dtrmv_basic.dir/blas_l2/test_dtrmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtrmv_basic.dir
  POST_BUILD = cd .
@@ -5126,7 +5328,7 @@ build tests/CMakeFiles/test_dtrsv_basic.dir/blas_l2/test_dtrsv_basic.c.obj: C_CO
 build tests/test_dtrsv_basic.exe: C_EXECUTABLE_LINKER__test_dtrsv_basic_Release tests/CMakeFiles/test_dtrsv_basic.dir/blas_l2/test_dtrsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtrsv_basic.dir
  POST_BUILD = cd .
@@ -5168,7 +5370,7 @@ build tests/CMakeFiles/test_sbmv_basic.dir/blas_l2/test_sbmv_basic.c.obj: C_COMP
 build tests/test_sbmv_basic.exe: C_EXECUTABLE_LINKER__test_sbmv_basic_Release tests/CMakeFiles/test_sbmv_basic.dir/blas_l2/test_sbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sbmv_basic.dir
  POST_BUILD = cd .
@@ -5210,7 +5412,7 @@ build tests/CMakeFiles/test_sgbmv_basic.dir/blas_l2/test_sgbmv_basic.c.obj: C_CO
 build tests/test_sgbmv_basic.exe: C_EXECUTABLE_LINKER__test_sgbmv_basic_Release tests/CMakeFiles/test_sgbmv_basic.dir/blas_l2/test_sgbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgbmv_basic.dir
  POST_BUILD = cd .
@@ -5252,7 +5454,7 @@ build tests/CMakeFiles/test_sgemv_basic.dir/blas_l2/test_sgemv_basic.c.obj: C_CO
 build tests/test_sgemv_basic.exe: C_EXECUTABLE_LINKER__test_sgemv_basic_Release tests/CMakeFiles/test_sgemv_basic.dir/blas_l2/test_sgemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgemv_basic.dir
  POST_BUILD = cd .
@@ -5294,7 +5496,7 @@ build tests/CMakeFiles/test_sger_basic.dir/blas_l2/test_sger_basic.c.obj: C_COMP
 build tests/test_sger_basic.exe: C_EXECUTABLE_LINKER__test_sger_basic_Release tests/CMakeFiles/test_sger_basic.dir/blas_l2/test_sger_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sger_basic.dir
  POST_BUILD = cd .
@@ -5336,7 +5538,7 @@ build tests/CMakeFiles/test_shbmv_basic.dir/blas_l2/test_shbmv_basic.c.obj: C_CO
 build tests/test_shbmv_basic.exe: C_EXECUTABLE_LINKER__test_shbmv_basic_Release tests/CMakeFiles/test_shbmv_basic.dir/blas_l2/test_shbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_shbmv_basic.dir
  POST_BUILD = cd .
@@ -5378,7 +5580,7 @@ build tests/CMakeFiles/test_sher2_basic.dir/blas_l2/test_sher2_basic.c.obj: C_CO
 build tests/test_sher2_basic.exe: C_EXECUTABLE_LINKER__test_sher2_basic_Release tests/CMakeFiles/test_sher2_basic.dir/blas_l2/test_sher2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sher2_basic.dir
  POST_BUILD = cd .
@@ -5420,7 +5622,7 @@ build tests/CMakeFiles/test_sher_basic.dir/blas_l2/test_sher_basic.c.obj: C_COMP
 build tests/test_sher_basic.exe: C_EXECUTABLE_LINKER__test_sher_basic_Release tests/CMakeFiles/test_sher_basic.dir/blas_l2/test_sher_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sher_basic.dir
  POST_BUILD = cd .
@@ -5462,7 +5664,7 @@ build tests/CMakeFiles/test_shpmv_basic.dir/blas_l2/test_shpmv_basic.c.obj: C_CO
 build tests/test_shpmv_basic.exe: C_EXECUTABLE_LINKER__test_shpmv_basic_Release tests/CMakeFiles/test_shpmv_basic.dir/blas_l2/test_shpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_shpmv_basic.dir
  POST_BUILD = cd .
@@ -5504,7 +5706,7 @@ build tests/CMakeFiles/test_ssbmv_basic.dir/blas_l2/test_ssbmv_basic.c.obj: C_CO
 build tests/test_ssbmv_basic.exe: C_EXECUTABLE_LINKER__test_ssbmv_basic_Release tests/CMakeFiles/test_ssbmv_basic.dir/blas_l2/test_ssbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssbmv_basic.dir
  POST_BUILD = cd .
@@ -5546,7 +5748,7 @@ build tests/CMakeFiles/test_sspmv_basic.dir/blas_l2/test_sspmv_basic.c.obj: C_CO
 build tests/test_sspmv_basic.exe: C_EXECUTABLE_LINKER__test_sspmv_basic_Release tests/CMakeFiles/test_sspmv_basic.dir/blas_l2/test_sspmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sspmv_basic.dir
  POST_BUILD = cd .
@@ -5588,7 +5790,7 @@ build tests/CMakeFiles/test_sspr2_basic.dir/blas_l2/test_sspr2_basic.c.obj: C_CO
 build tests/test_sspr2_basic.exe: C_EXECUTABLE_LINKER__test_sspr2_basic_Release tests/CMakeFiles/test_sspr2_basic.dir/blas_l2/test_sspr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sspr2_basic.dir
  POST_BUILD = cd .
@@ -5630,7 +5832,7 @@ build tests/CMakeFiles/test_sspr_basic.dir/blas_l2/test_sspr_basic.c.obj: C_COMP
 build tests/test_sspr_basic.exe: C_EXECUTABLE_LINKER__test_sspr_basic_Release tests/CMakeFiles/test_sspr_basic.dir/blas_l2/test_sspr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sspr_basic.dir
  POST_BUILD = cd .
@@ -5672,7 +5874,7 @@ build tests/CMakeFiles/test_ssymv_basic.dir/blas_l2/test_ssymv_basic.c.obj: C_CO
 build tests/test_ssymv_basic.exe: C_EXECUTABLE_LINKER__test_ssymv_basic_Release tests/CMakeFiles/test_ssymv_basic.dir/blas_l2/test_ssymv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssymv_basic.dir
  POST_BUILD = cd .
@@ -5714,7 +5916,7 @@ build tests/CMakeFiles/test_ssyr2_basic.dir/blas_l2/test_ssyr2_basic.c.obj: C_CO
 build tests/test_ssyr2_basic.exe: C_EXECUTABLE_LINKER__test_ssyr2_basic_Release tests/CMakeFiles/test_ssyr2_basic.dir/blas_l2/test_ssyr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssyr2_basic.dir
  POST_BUILD = cd .
@@ -5756,7 +5958,7 @@ build tests/CMakeFiles/test_ssyr_basic.dir/blas_l2/test_ssyr_basic.c.obj: C_COMP
 build tests/test_ssyr_basic.exe: C_EXECUTABLE_LINKER__test_ssyr_basic_Release tests/CMakeFiles/test_ssyr_basic.dir/blas_l2/test_ssyr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssyr_basic.dir
  POST_BUILD = cd .
@@ -5798,7 +6000,7 @@ build tests/CMakeFiles/test_stbmv_basic.dir/blas_l2/test_stbmv_basic.c.obj: C_CO
 build tests/test_stbmv_basic.exe: C_EXECUTABLE_LINKER__test_stbmv_basic_Release tests/CMakeFiles/test_stbmv_basic.dir/blas_l2/test_stbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_stbmv_basic.dir
  POST_BUILD = cd .
@@ -5840,7 +6042,7 @@ build tests/CMakeFiles/test_stbsv_basic.dir/blas_l2/test_stbsv_basic.c.obj: C_CO
 build tests/test_stbsv_basic.exe: C_EXECUTABLE_LINKER__test_stbsv_basic_Release tests/CMakeFiles/test_stbsv_basic.dir/blas_l2/test_stbsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_stbsv_basic.dir
  POST_BUILD = cd .
@@ -5882,7 +6084,7 @@ build tests/CMakeFiles/test_stpmv_basic.dir/blas_l2/test_stpmv_basic.c.obj: C_CO
 build tests/test_stpmv_basic.exe: C_EXECUTABLE_LINKER__test_stpmv_basic_Release tests/CMakeFiles/test_stpmv_basic.dir/blas_l2/test_stpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_stpmv_basic.dir
  POST_BUILD = cd .
@@ -5924,7 +6126,7 @@ build tests/CMakeFiles/test_stpsv_basic.dir/blas_l2/test_stpsv_basic.c.obj: C_CO
 build tests/test_stpsv_basic.exe: C_EXECUTABLE_LINKER__test_stpsv_basic_Release tests/CMakeFiles/test_stpsv_basic.dir/blas_l2/test_stpsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_stpsv_basic.dir
  POST_BUILD = cd .
@@ -5966,7 +6168,7 @@ build tests/CMakeFiles/test_strmv_basic.dir/blas_l2/test_strmv_basic.c.obj: C_CO
 build tests/test_strmv_basic.exe: C_EXECUTABLE_LINKER__test_strmv_basic_Release tests/CMakeFiles/test_strmv_basic.dir/blas_l2/test_strmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_strmv_basic.dir
  POST_BUILD = cd .
@@ -6008,7 +6210,7 @@ build tests/CMakeFiles/test_strsv_basic.dir/blas_l2/test_strsv_basic.c.obj: C_CO
 build tests/test_strsv_basic.exe: C_EXECUTABLE_LINKER__test_strsv_basic_Release tests/CMakeFiles/test_strsv_basic.dir/blas_l2/test_strsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_strsv_basic.dir
  POST_BUILD = cd .
@@ -6050,7 +6252,7 @@ build tests/CMakeFiles/test_zgbmv_basic.dir/blas_l2/test_zgbmv_basic.c.obj: C_CO
 build tests/test_zgbmv_basic.exe: C_EXECUTABLE_LINKER__test_zgbmv_basic_Release tests/CMakeFiles/test_zgbmv_basic.dir/blas_l2/test_zgbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zgbmv_basic.dir
  POST_BUILD = cd .
@@ -6092,7 +6294,7 @@ build tests/CMakeFiles/test_zgemv_basic.dir/blas_l2/test_zgemv_basic.c.obj: C_CO
 build tests/test_zgemv_basic.exe: C_EXECUTABLE_LINKER__test_zgemv_basic_Release tests/CMakeFiles/test_zgemv_basic.dir/blas_l2/test_zgemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zgemv_basic.dir
  POST_BUILD = cd .
@@ -6134,7 +6336,7 @@ build tests/CMakeFiles/test_zgerc_basic.dir/blas_l2/test_zgerc_basic.c.obj: C_CO
 build tests/test_zgerc_basic.exe: C_EXECUTABLE_LINKER__test_zgerc_basic_Release tests/CMakeFiles/test_zgerc_basic.dir/blas_l2/test_zgerc_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zgerc_basic.dir
  POST_BUILD = cd .
@@ -6176,7 +6378,7 @@ build tests/CMakeFiles/test_zgeru_basic.dir/blas_l2/test_zgeru_basic.c.obj: C_CO
 build tests/test_zgeru_basic.exe: C_EXECUTABLE_LINKER__test_zgeru_basic_Release tests/CMakeFiles/test_zgeru_basic.dir/blas_l2/test_zgeru_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zgeru_basic.dir
  POST_BUILD = cd .
@@ -6218,7 +6420,7 @@ build tests/CMakeFiles/test_zhbmv_basic.dir/blas_l2/test_zhbmv_basic.c.obj: C_CO
 build tests/test_zhbmv_basic.exe: C_EXECUTABLE_LINKER__test_zhbmv_basic_Release tests/CMakeFiles/test_zhbmv_basic.dir/blas_l2/test_zhbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhbmv_basic.dir
  POST_BUILD = cd .
@@ -6260,7 +6462,7 @@ build tests/CMakeFiles/test_zhemv_basic.dir/blas_l2/test_zhemv_basic.c.obj: C_CO
 build tests/test_zhemv_basic.exe: C_EXECUTABLE_LINKER__test_zhemv_basic_Release tests/CMakeFiles/test_zhemv_basic.dir/blas_l2/test_zhemv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhemv_basic.dir
  POST_BUILD = cd .
@@ -6302,7 +6504,7 @@ build tests/CMakeFiles/test_zher2_basic.dir/blas_l2/test_zher2_basic.c.obj: C_CO
 build tests/test_zher2_basic.exe: C_EXECUTABLE_LINKER__test_zher2_basic_Release tests/CMakeFiles/test_zher2_basic.dir/blas_l2/test_zher2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zher2_basic.dir
  POST_BUILD = cd .
@@ -6344,7 +6546,7 @@ build tests/CMakeFiles/test_zher_basic.dir/blas_l2/test_zher_basic.c.obj: C_COMP
 build tests/test_zher_basic.exe: C_EXECUTABLE_LINKER__test_zher_basic_Release tests/CMakeFiles/test_zher_basic.dir/blas_l2/test_zher_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zher_basic.dir
  POST_BUILD = cd .
@@ -6386,7 +6588,7 @@ build tests/CMakeFiles/test_zhpmv_basic.dir/blas_l2/test_zhpmv_basic.c.obj: C_CO
 build tests/test_zhpmv_basic.exe: C_EXECUTABLE_LINKER__test_zhpmv_basic_Release tests/CMakeFiles/test_zhpmv_basic.dir/blas_l2/test_zhpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhpmv_basic.dir
  POST_BUILD = cd .
@@ -6428,7 +6630,7 @@ build tests/CMakeFiles/test_zhpr2_basic.dir/blas_l2/test_zhpr2_basic.c.obj: C_CO
 build tests/test_zhpr2_basic.exe: C_EXECUTABLE_LINKER__test_zhpr2_basic_Release tests/CMakeFiles/test_zhpr2_basic.dir/blas_l2/test_zhpr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhpr2_basic.dir
  POST_BUILD = cd .
@@ -6470,7 +6672,7 @@ build tests/CMakeFiles/test_zhpr_basic.dir/blas_l2/test_zhpr_basic.c.obj: C_COMP
 build tests/test_zhpr_basic.exe: C_EXECUTABLE_LINKER__test_zhpr_basic_Release tests/CMakeFiles/test_zhpr_basic.dir/blas_l2/test_zhpr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhpr_basic.dir
  POST_BUILD = cd .
@@ -6512,7 +6714,7 @@ build tests/CMakeFiles/test_zsbmv_basic.dir/blas_l2/test_zsbmv_basic.c.obj: C_CO
 build tests/test_zsbmv_basic.exe: C_EXECUTABLE_LINKER__test_zsbmv_basic_Release tests/CMakeFiles/test_zsbmv_basic.dir/blas_l2/test_zsbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsbmv_basic.dir
  POST_BUILD = cd .
@@ -6554,7 +6756,7 @@ build tests/CMakeFiles/test_zspmv_basic.dir/blas_l2/test_zspmv_basic.c.obj: C_CO
 build tests/test_zspmv_basic.exe: C_EXECUTABLE_LINKER__test_zspmv_basic_Release tests/CMakeFiles/test_zspmv_basic.dir/blas_l2/test_zspmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zspmv_basic.dir
  POST_BUILD = cd .
@@ -6596,7 +6798,7 @@ build tests/CMakeFiles/test_zspr2_basic.dir/blas_l2/test_zspr2_basic.c.obj: C_CO
 build tests/test_zspr2_basic.exe: C_EXECUTABLE_LINKER__test_zspr2_basic_Release tests/CMakeFiles/test_zspr2_basic.dir/blas_l2/test_zspr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zspr2_basic.dir
  POST_BUILD = cd .
@@ -6638,7 +6840,7 @@ build tests/CMakeFiles/test_zspr_basic.dir/blas_l2/test_zspr_basic.c.obj: C_COMP
 build tests/test_zspr_basic.exe: C_EXECUTABLE_LINKER__test_zspr_basic_Release tests/CMakeFiles/test_zspr_basic.dir/blas_l2/test_zspr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zspr_basic.dir
  POST_BUILD = cd .
@@ -6680,7 +6882,7 @@ build tests/CMakeFiles/test_zsymv_basic.dir/blas_l2/test_zsymv_basic.c.obj: C_CO
 build tests/test_zsymv_basic.exe: C_EXECUTABLE_LINKER__test_zsymv_basic_Release tests/CMakeFiles/test_zsymv_basic.dir/blas_l2/test_zsymv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsymv_basic.dir
  POST_BUILD = cd .
@@ -6722,7 +6924,7 @@ build tests/CMakeFiles/test_zsyr2_basic.dir/blas_l2/test_zsyr2_basic.c.obj: C_CO
 build tests/test_zsyr2_basic.exe: C_EXECUTABLE_LINKER__test_zsyr2_basic_Release tests/CMakeFiles/test_zsyr2_basic.dir/blas_l2/test_zsyr2_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsyr2_basic.dir
  POST_BUILD = cd .
@@ -6764,7 +6966,7 @@ build tests/CMakeFiles/test_zsyr_basic.dir/blas_l2/test_zsyr_basic.c.obj: C_COMP
 build tests/test_zsyr_basic.exe: C_EXECUTABLE_LINKER__test_zsyr_basic_Release tests/CMakeFiles/test_zsyr_basic.dir/blas_l2/test_zsyr_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsyr_basic.dir
  POST_BUILD = cd .
@@ -6806,7 +7008,7 @@ build tests/CMakeFiles/test_ztbmv_basic.dir/blas_l2/test_ztbmv_basic.c.obj: C_CO
 build tests/test_ztbmv_basic.exe: C_EXECUTABLE_LINKER__test_ztbmv_basic_Release tests/CMakeFiles/test_ztbmv_basic.dir/blas_l2/test_ztbmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztbmv_basic.dir
  POST_BUILD = cd .
@@ -6848,7 +7050,7 @@ build tests/CMakeFiles/test_ztbsv_basic.dir/blas_l2/test_ztbsv_basic.c.obj: C_CO
 build tests/test_ztbsv_basic.exe: C_EXECUTABLE_LINKER__test_ztbsv_basic_Release tests/CMakeFiles/test_ztbsv_basic.dir/blas_l2/test_ztbsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztbsv_basic.dir
  POST_BUILD = cd .
@@ -6890,7 +7092,7 @@ build tests/CMakeFiles/test_ztpmv_basic.dir/blas_l2/test_ztpmv_basic.c.obj: C_CO
 build tests/test_ztpmv_basic.exe: C_EXECUTABLE_LINKER__test_ztpmv_basic_Release tests/CMakeFiles/test_ztpmv_basic.dir/blas_l2/test_ztpmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztpmv_basic.dir
  POST_BUILD = cd .
@@ -6932,7 +7134,7 @@ build tests/CMakeFiles/test_ztpsv_basic.dir/blas_l2/test_ztpsv_basic.c.obj: C_CO
 build tests/test_ztpsv_basic.exe: C_EXECUTABLE_LINKER__test_ztpsv_basic_Release tests/CMakeFiles/test_ztpsv_basic.dir/blas_l2/test_ztpsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztpsv_basic.dir
  POST_BUILD = cd .
@@ -6974,7 +7176,7 @@ build tests/CMakeFiles/test_ztrmv_basic.dir/blas_l2/test_ztrmv_basic.c.obj: C_CO
 build tests/test_ztrmv_basic.exe: C_EXECUTABLE_LINKER__test_ztrmv_basic_Release tests/CMakeFiles/test_ztrmv_basic.dir/blas_l2/test_ztrmv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztrmv_basic.dir
  POST_BUILD = cd .
@@ -7016,7 +7218,7 @@ build tests/CMakeFiles/test_ztrsv_basic.dir/blas_l2/test_ztrsv_basic.c.obj: C_CO
 build tests/test_ztrsv_basic.exe: C_EXECUTABLE_LINKER__test_ztrsv_basic_Release tests/CMakeFiles/test_ztrsv_basic.dir/blas_l2/test_ztrsv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztrsv_basic.dir
  POST_BUILD = cd .
@@ -7058,7 +7260,7 @@ build tests/CMakeFiles/test_cgemm_basic.dir/blas_l3/test_cgemm_basic.c.obj: C_CO
 build tests/test_cgemm_basic.exe: C_EXECUTABLE_LINKER__test_cgemm_basic_Release tests/CMakeFiles/test_cgemm_basic.dir/blas_l3/test_cgemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cgemm_basic.dir
  POST_BUILD = cd .
@@ -7100,7 +7302,7 @@ build tests/CMakeFiles/test_chemm_basic.dir/blas_l3/test_chemm_basic.c.obj: C_CO
 build tests/test_chemm_basic.exe: C_EXECUTABLE_LINKER__test_chemm_basic_Release tests/CMakeFiles/test_chemm_basic.dir/blas_l3/test_chemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_chemm_basic.dir
  POST_BUILD = cd .
@@ -7142,7 +7344,7 @@ build tests/CMakeFiles/test_cher2k_basic.dir/blas_l3/test_cher2k_basic.c.obj: C_
 build tests/test_cher2k_basic.exe: C_EXECUTABLE_LINKER__test_cher2k_basic_Release tests/CMakeFiles/test_cher2k_basic.dir/blas_l3/test_cher2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cher2k_basic.dir
  POST_BUILD = cd .
@@ -7184,7 +7386,7 @@ build tests/CMakeFiles/test_cherk_basic.dir/blas_l3/test_cherk_basic.c.obj: C_CO
 build tests/test_cherk_basic.exe: C_EXECUTABLE_LINKER__test_cherk_basic_Release tests/CMakeFiles/test_cherk_basic.dir/blas_l3/test_cherk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_cherk_basic.dir
  POST_BUILD = cd .
@@ -7226,7 +7428,7 @@ build tests/CMakeFiles/test_csymm_basic.dir/blas_l3/test_csymm_basic.c.obj: C_CO
 build tests/test_csymm_basic.exe: C_EXECUTABLE_LINKER__test_csymm_basic_Release tests/CMakeFiles/test_csymm_basic.dir/blas_l3/test_csymm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csymm_basic.dir
  POST_BUILD = cd .
@@ -7268,7 +7470,7 @@ build tests/CMakeFiles/test_csyr2k_basic.dir/blas_l3/test_csyr2k_basic.c.obj: C_
 build tests/test_csyr2k_basic.exe: C_EXECUTABLE_LINKER__test_csyr2k_basic_Release tests/CMakeFiles/test_csyr2k_basic.dir/blas_l3/test_csyr2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csyr2k_basic.dir
  POST_BUILD = cd .
@@ -7310,7 +7512,7 @@ build tests/CMakeFiles/test_csyrk_basic.dir/blas_l3/test_csyrk_basic.c.obj: C_CO
 build tests/test_csyrk_basic.exe: C_EXECUTABLE_LINKER__test_csyrk_basic_Release tests/CMakeFiles/test_csyrk_basic.dir/blas_l3/test_csyrk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_csyrk_basic.dir
  POST_BUILD = cd .
@@ -7352,7 +7554,7 @@ build tests/CMakeFiles/test_ctrmm_basic.dir/blas_l3/test_ctrmm_basic.c.obj: C_CO
 build tests/test_ctrmm_basic.exe: C_EXECUTABLE_LINKER__test_ctrmm_basic_Release tests/CMakeFiles/test_ctrmm_basic.dir/blas_l3/test_ctrmm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctrmm_basic.dir
  POST_BUILD = cd .
@@ -7394,7 +7596,7 @@ build tests/CMakeFiles/test_ctrsm_basic.dir/blas_l3/test_ctrsm_basic.c.obj: C_CO
 build tests/test_ctrsm_basic.exe: C_EXECUTABLE_LINKER__test_ctrsm_basic_Release tests/CMakeFiles/test_ctrsm_basic.dir/blas_l3/test_ctrsm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ctrsm_basic.dir
  POST_BUILD = cd .
@@ -7436,7 +7638,7 @@ build tests/CMakeFiles/test_dgemm_basic.dir/blas_l3/test_dgemm_basic.c.obj: C_CO
 build tests/test_dgemm_basic.exe: C_EXECUTABLE_LINKER__test_dgemm_basic_Release tests/CMakeFiles/test_dgemm_basic.dir/blas_l3/test_dgemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgemm_basic.dir
  POST_BUILD = cd .
@@ -7478,7 +7680,7 @@ build tests/CMakeFiles/test_dsymm_basic.dir/blas_l3/test_dsymm_basic.c.obj: C_CO
 build tests/test_dsymm_basic.exe: C_EXECUTABLE_LINKER__test_dsymm_basic_Release tests/CMakeFiles/test_dsymm_basic.dir/blas_l3/test_dsymm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsymm_basic.dir
  POST_BUILD = cd .
@@ -7520,7 +7722,7 @@ build tests/CMakeFiles/test_dsyr2k_basic.dir/blas_l3/test_dsyr2k_basic.c.obj: C_
 build tests/test_dsyr2k_basic.exe: C_EXECUTABLE_LINKER__test_dsyr2k_basic_Release tests/CMakeFiles/test_dsyr2k_basic.dir/blas_l3/test_dsyr2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsyr2k_basic.dir
  POST_BUILD = cd .
@@ -7562,7 +7764,7 @@ build tests/CMakeFiles/test_dsyrk_basic.dir/blas_l3/test_dsyrk_basic.c.obj: C_CO
 build tests/test_dsyrk_basic.exe: C_EXECUTABLE_LINKER__test_dsyrk_basic_Release tests/CMakeFiles/test_dsyrk_basic.dir/blas_l3/test_dsyrk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dsyrk_basic.dir
  POST_BUILD = cd .
@@ -7604,7 +7806,7 @@ build tests/CMakeFiles/test_dtrmm_basic.dir/blas_l3/test_dtrmm_basic.c.obj: C_CO
 build tests/test_dtrmm_basic.exe: C_EXECUTABLE_LINKER__test_dtrmm_basic_Release tests/CMakeFiles/test_dtrmm_basic.dir/blas_l3/test_dtrmm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtrmm_basic.dir
  POST_BUILD = cd .
@@ -7646,7 +7848,7 @@ build tests/CMakeFiles/test_dtrsm_basic.dir/blas_l3/test_dtrsm_basic.c.obj: C_CO
 build tests/test_dtrsm_basic.exe: C_EXECUTABLE_LINKER__test_dtrsm_basic_Release tests/CMakeFiles/test_dtrsm_basic.dir/blas_l3/test_dtrsm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dtrsm_basic.dir
  POST_BUILD = cd .
@@ -7688,7 +7890,7 @@ build tests/CMakeFiles/test_sgemm_basic.dir/blas_l3/test_sgemm_basic.c.obj: C_CO
 build tests/test_sgemm_basic.exe: C_EXECUTABLE_LINKER__test_sgemm_basic_Release tests/CMakeFiles/test_sgemm_basic.dir/blas_l3/test_sgemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgemm_basic.dir
  POST_BUILD = cd .
@@ -7730,7 +7932,7 @@ build tests/CMakeFiles/test_ssymm_basic.dir/blas_l3/test_ssymm_basic.c.obj: C_CO
 build tests/test_ssymm_basic.exe: C_EXECUTABLE_LINKER__test_ssymm_basic_Release tests/CMakeFiles/test_ssymm_basic.dir/blas_l3/test_ssymm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssymm_basic.dir
  POST_BUILD = cd .
@@ -7772,7 +7974,7 @@ build tests/CMakeFiles/test_ssyr2k_basic.dir/blas_l3/test_ssyr2k_basic.c.obj: C_
 build tests/test_ssyr2k_basic.exe: C_EXECUTABLE_LINKER__test_ssyr2k_basic_Release tests/CMakeFiles/test_ssyr2k_basic.dir/blas_l3/test_ssyr2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssyr2k_basic.dir
  POST_BUILD = cd .
@@ -7814,7 +8016,7 @@ build tests/CMakeFiles/test_ssyrk_basic.dir/blas_l3/test_ssyrk_basic.c.obj: C_CO
 build tests/test_ssyrk_basic.exe: C_EXECUTABLE_LINKER__test_ssyrk_basic_Release tests/CMakeFiles/test_ssyrk_basic.dir/blas_l3/test_ssyrk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ssyrk_basic.dir
  POST_BUILD = cd .
@@ -7856,7 +8058,7 @@ build tests/CMakeFiles/test_strmm_basic.dir/blas_l3/test_strmm_basic.c.obj: C_CO
 build tests/test_strmm_basic.exe: C_EXECUTABLE_LINKER__test_strmm_basic_Release tests/CMakeFiles/test_strmm_basic.dir/blas_l3/test_strmm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_strmm_basic.dir
  POST_BUILD = cd .
@@ -7898,7 +8100,7 @@ build tests/CMakeFiles/test_strsm_basic.dir/blas_l3/test_strsm_basic.c.obj: C_CO
 build tests/test_strsm_basic.exe: C_EXECUTABLE_LINKER__test_strsm_basic_Release tests/CMakeFiles/test_strsm_basic.dir/blas_l3/test_strsm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_strsm_basic.dir
  POST_BUILD = cd .
@@ -7940,7 +8142,7 @@ build tests/CMakeFiles/test_zgemm_basic.dir/blas_l3/test_zgemm_basic.c.obj: C_CO
 build tests/test_zgemm_basic.exe: C_EXECUTABLE_LINKER__test_zgemm_basic_Release tests/CMakeFiles/test_zgemm_basic.dir/blas_l3/test_zgemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zgemm_basic.dir
  POST_BUILD = cd .
@@ -7982,7 +8184,7 @@ build tests/CMakeFiles/test_zhemm_basic.dir/blas_l3/test_zhemm_basic.c.obj: C_CO
 build tests/test_zhemm_basic.exe: C_EXECUTABLE_LINKER__test_zhemm_basic_Release tests/CMakeFiles/test_zhemm_basic.dir/blas_l3/test_zhemm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zhemm_basic.dir
  POST_BUILD = cd .
@@ -8024,7 +8226,7 @@ build tests/CMakeFiles/test_zher2k_basic.dir/blas_l3/test_zher2k_basic.c.obj: C_
 build tests/test_zher2k_basic.exe: C_EXECUTABLE_LINKER__test_zher2k_basic_Release tests/CMakeFiles/test_zher2k_basic.dir/blas_l3/test_zher2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zher2k_basic.dir
  POST_BUILD = cd .
@@ -8066,7 +8268,7 @@ build tests/CMakeFiles/test_zherk_basic.dir/blas_l3/test_zherk_basic.c.obj: C_CO
 build tests/test_zherk_basic.exe: C_EXECUTABLE_LINKER__test_zherk_basic_Release tests/CMakeFiles/test_zherk_basic.dir/blas_l3/test_zherk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zherk_basic.dir
  POST_BUILD = cd .
@@ -8108,7 +8310,7 @@ build tests/CMakeFiles/test_zsymm_basic.dir/blas_l3/test_zsymm_basic.c.obj: C_CO
 build tests/test_zsymm_basic.exe: C_EXECUTABLE_LINKER__test_zsymm_basic_Release tests/CMakeFiles/test_zsymm_basic.dir/blas_l3/test_zsymm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsymm_basic.dir
  POST_BUILD = cd .
@@ -8150,7 +8352,7 @@ build tests/CMakeFiles/test_zsyr2k_basic.dir/blas_l3/test_zsyr2k_basic.c.obj: C_
 build tests/test_zsyr2k_basic.exe: C_EXECUTABLE_LINKER__test_zsyr2k_basic_Release tests/CMakeFiles/test_zsyr2k_basic.dir/blas_l3/test_zsyr2k_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsyr2k_basic.dir
  POST_BUILD = cd .
@@ -8192,7 +8394,7 @@ build tests/CMakeFiles/test_zsyrk_basic.dir/blas_l3/test_zsyrk_basic.c.obj: C_CO
 build tests/test_zsyrk_basic.exe: C_EXECUTABLE_LINKER__test_zsyrk_basic_Release tests/CMakeFiles/test_zsyrk_basic.dir/blas_l3/test_zsyrk_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_zsyrk_basic.dir
  POST_BUILD = cd .
@@ -8234,7 +8436,7 @@ build tests/CMakeFiles/test_ztrmm_basic.dir/blas_l3/test_ztrmm_basic.c.obj: C_CO
 build tests/test_ztrmm_basic.exe: C_EXECUTABLE_LINKER__test_ztrmm_basic_Release tests/CMakeFiles/test_ztrmm_basic.dir/blas_l3/test_ztrmm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztrmm_basic.dir
  POST_BUILD = cd .
@@ -8276,7 +8478,7 @@ build tests/CMakeFiles/test_ztrsm_basic.dir/blas_l3/test_ztrsm_basic.c.obj: C_CO
 build tests/test_ztrsm_basic.exe: C_EXECUTABLE_LINKER__test_ztrsm_basic_Release tests/CMakeFiles/test_ztrsm_basic.dir/blas_l3/test_ztrsm_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_ztrsm_basic.dir
  POST_BUILD = cd .
@@ -8318,7 +8520,7 @@ build tests/CMakeFiles/test_dgeev_basic.dir/lapack_tier1/test_dgeev_basic.c.obj:
 build tests/test_dgeev_basic.exe: C_EXECUTABLE_LINKER__test_dgeev_basic_Release tests/CMakeFiles/test_dgeev_basic.dir/lapack_tier1/test_dgeev_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgeev_basic.dir
  POST_BUILD = cd .
@@ -8360,7 +8562,7 @@ build tests/CMakeFiles/test_dgels_basic.dir/lapack_tier1/test_dgels_basic.c.obj:
 build tests/test_dgels_basic.exe: C_EXECUTABLE_LINKER__test_dgels_basic_Release tests/CMakeFiles/test_dgels_basic.dir/lapack_tier1/test_dgels_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgels_basic.dir
  POST_BUILD = cd .
@@ -8402,7 +8604,7 @@ build tests/CMakeFiles/test_dgesv_basic.dir/lapack_tier1/test_dgesv_basic.c.obj:
 build tests/test_dgesv_basic.exe: C_EXECUTABLE_LINKER__test_dgesv_basic_Release tests/CMakeFiles/test_dgesv_basic.dir/lapack_tier1/test_dgesv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgesv_basic.dir
  POST_BUILD = cd .
@@ -8444,7 +8646,7 @@ build tests/CMakeFiles/test_dgesvd_basic.dir/lapack_tier1/test_dgesvd_basic.c.ob
 build tests/test_dgesvd_basic.exe: C_EXECUTABLE_LINKER__test_dgesvd_basic_Release tests/CMakeFiles/test_dgesvd_basic.dir/lapack_tier1/test_dgesvd_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dgesvd_basic.dir
  POST_BUILD = cd .
@@ -8486,7 +8688,7 @@ build tests/CMakeFiles/test_dposv_basic.dir/lapack_tier1/test_dposv_basic.c.obj:
 build tests/test_dposv_basic.exe: C_EXECUTABLE_LINKER__test_dposv_basic_Release tests/CMakeFiles/test_dposv_basic.dir/lapack_tier1/test_dposv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_dposv_basic.dir
  POST_BUILD = cd .
@@ -8528,7 +8730,7 @@ build tests/CMakeFiles/test_sgeev_basic.dir/lapack_tier1/test_sgeev_basic.c.obj:
 build tests/test_sgeev_basic.exe: C_EXECUTABLE_LINKER__test_sgeev_basic_Release tests/CMakeFiles/test_sgeev_basic.dir/lapack_tier1/test_sgeev_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgeev_basic.dir
  POST_BUILD = cd .
@@ -8570,7 +8772,7 @@ build tests/CMakeFiles/test_sgels_basic.dir/lapack_tier1/test_sgels_basic.c.obj:
 build tests/test_sgels_basic.exe: C_EXECUTABLE_LINKER__test_sgels_basic_Release tests/CMakeFiles/test_sgels_basic.dir/lapack_tier1/test_sgels_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgels_basic.dir
  POST_BUILD = cd .
@@ -8612,7 +8814,7 @@ build tests/CMakeFiles/test_sgesv_basic.dir/lapack_tier1/test_sgesv_basic.c.obj:
 build tests/test_sgesv_basic.exe: C_EXECUTABLE_LINKER__test_sgesv_basic_Release tests/CMakeFiles/test_sgesv_basic.dir/lapack_tier1/test_sgesv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgesv_basic.dir
  POST_BUILD = cd .
@@ -8654,7 +8856,7 @@ build tests/CMakeFiles/test_sgesvd_basic.dir/lapack_tier1/test_sgesvd_basic.c.ob
 build tests/test_sgesvd_basic.exe: C_EXECUTABLE_LINKER__test_sgesvd_basic_Release tests/CMakeFiles/test_sgesvd_basic.dir/lapack_tier1/test_sgesvd_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sgesvd_basic.dir
  POST_BUILD = cd .
@@ -8696,7 +8898,7 @@ build tests/CMakeFiles/test_sposv_basic.dir/lapack_tier1/test_sposv_basic.c.obj:
 build tests/test_sposv_basic.exe: C_EXECUTABLE_LINKER__test_sposv_basic_Release tests/CMakeFiles/test_sposv_basic.dir/lapack_tier1/test_sposv_basic.c.obj | tests/libtest_common.a libblas_lapack_reference.a || libblas_lapack_reference.a tests/libtest_common.a
  CONFIG = Release
  FLAGS = -O3 -DNDEBUG
- LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+ LINK_FLAGS = -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
  LINK_LIBRARIES = tests/libtest_common.a libblas_lapack_reference.a -lm -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
  OBJECT_DIR = tests\CMakeFiles\test_sposv_basic.dir
  POST_BUILD = cd .
@@ -8791,6 +8993,8 @@ build test_blas_level2_extended: phony test_blas_level2_extended.exe
 build test_blas_level3: phony tests/test_blas_level3.exe
 
 build test_blas_level3.exe: phony tests/test_blas_level3.exe
+
+build test_blas_level3_extended: phony test_blas_level3_extended.exe
 
 build test_cgbmv_basic: phony tests/test_cgbmv_basic.exe
 
@@ -9334,7 +9538,7 @@ build test_ztrsv_basic.exe: phony tests/test_ztrsv_basic.exe
 #############################################
 # Folder: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
 
-build all: phony libblas_lapack_reference.a test_blas_level1.exe test_blas_level1_extended.exe test_blas_level2.exe test_blas_level2_extended.exe tests/all
+build all: phony libblas_lapack_reference.a test_blas_level1.exe test_blas_level1_extended.exe test_blas_level2.exe test_blas_level2_extended.exe test_blas_level3_extended.exe tests/all
 
 # =============================================================================
 
@@ -9350,14 +9554,14 @@ build tests/all: phony tests/libtest_common.a tests/test_blas_level3.exe tests/t
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/cmake_install.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/cmake_install.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/CTestTestfile.cmake: RERUN_CMAKE | C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompiler.cmake.in C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDependentOption.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-CXXImportStd.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-FeatureTests.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-TestableFeatures.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-FindBinUtils.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Determine-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeLists.txt C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/CMakeLists.txt C$:/libraries/vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCCompiler.cmake CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeRCCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake
+build build.ninja C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/cmake_install.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/cmake_install.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/CTestTestfile.cmake: RERUN_CMAKE | C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDependentOption.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeLists.txt C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/CMakeLists.txt C$:/libraries/vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCCompiler.cmake CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeRCCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake
  pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompiler.cmake.in C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDependentOption.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-CXXImportStd.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-FeatureTests.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX-TestableFeatures.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-FindBinUtils.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Determine-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeLists.txt C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/CMakeLists.txt C$:/libraries/vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCCompiler.cmake CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeRCCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake: phony
+build C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeDependentOption.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Linker/MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-LLD.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Linker/Windows-MSVC.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-C.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang-CXX.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Clang.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/CMake/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeLists.txt C$:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/CMakeLists.txt C$:/libraries/vcpkg/scripts/buildsystems/vcpkg.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCCompiler.cmake CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeRCCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake: phony
 
 
 #############################################

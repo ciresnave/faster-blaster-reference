@@ -22,12 +22,12 @@ void csyr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int
     if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
     
     if (uplo == 'U' || uplo == 'u') {
-        /* Upper triangle */
+        /* Upper triangle: i <= j */
         int ix = 0;
         for (int i = 0; i < n; i++) {
             float_complex xi = x[ix];
-            int jx = 0;
-            for (int j = 0; j <= i; j++) {
+            int jx = ix;
+            for (int j = i; j < n; j++) {
                 float_complex prod = cmul_f(alpha, cmul_f(xi, x[jx]));
                 __real__(A[i + j * lda]) += __real__(prod);
                 __imag__(A[i + j * lda]) += __imag__(prod);
@@ -36,12 +36,12 @@ void csyr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int
             ix += incx;
         }
     } else {
-        /* Lower triangle */
+        /* Lower triangle: i >= j */
         int ix = 0;
         for (int i = 0; i < n; i++) {
             float_complex xi = x[ix];
-            int jx = ix;
-            for (int j = i; j < n; j++) {
+            int jx = 0;
+            for (int j = 0; j <= i; j++) {
                 float_complex prod = cmul_f(alpha, cmul_f(xi, x[jx]));
                 __real__(A[i + j * lda]) += __real__(prod);
                 __imag__(A[i + j * lda]) += __imag__(prod);

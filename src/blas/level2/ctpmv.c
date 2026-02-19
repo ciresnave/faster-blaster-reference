@@ -55,4 +55,10 @@ void ctpmv_ref(char uplo, char trans, char diag, int n, const float_complex *AP,
     }
 }
 
-
+/* Fortran wrapper */
+BLAS_L2_KERNEL void ctpmv_(char *uplo, char *trans, char *diag, int *n, float_complex *ap, float_complex *x,
+                           int *incx) {
+    if (!uplo || !trans || !diag || !n || !ap || !x || !incx)
+        return;
+    ctpmv_ref(*uplo, *trans, *diag, *n, ap, x, *incx);
+}
