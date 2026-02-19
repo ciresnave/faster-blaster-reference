@@ -306,16 +306,16 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "auxiliary/(dscal|sscal|zscal|daxpy|saxpy|dswap|sswap|ddot|sdot|daxpy|dnrm2|snrm2|dasum|sasum|isamax|idamax)\\.c$")  # Level1 duplicates
 
-# Combine all sources - currently building BLAS only to avoid LAPACK dependencies
+# Combine all sources - include LAPACK auxiliary for LANGE and other operations
 set(ALL_SOURCES
     ${PRECISION_SOURCES}
     ${BLAS_L1_SOURCES}
     ${BLAS_L2_SOURCES}
     ${BLAS_L3_SOURCES}
-    # LAPACK disabled for now - focus on BLAS operations
+    # LAPACK enabled for auxiliary operations (LANGE, LARFG, LARTG, etc.)
     # ${LAPACK_DRIVER_SOURCES}
     # ${LAPACK_COMP_SOURCES}
-    # ${LAPACK_AUX_SOURCES}
+    ${LAPACK_AUX_SOURCES}
 )
 
 # Count and display

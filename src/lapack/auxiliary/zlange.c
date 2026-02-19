@@ -1,94 +1,110 @@
-/* zlange - Compute norm of complex general matrix */
-#include "blas_complex.h"
-#include <blas_reference.h>
+#include <complex.h>
 #include <math.h>
-LAPACK_AUX double zlange_(char *norm, int *m, int *n, double *a, int *lda, double *work) {
-  if (!norm || !m || !n || !a || !lda)
-    return 0.0;
+#include <stdlib.h>
 
-  int mm = *m, nn = *n, ld = *lda;
-  char ntype = *norm;
-  double value = 0.0;
 
-  if (ntype == 'M' || ntype == 'm') {
-    // Max absolute value
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        int idx = 2 * (i + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        double mag = sqrt(re * re + im * im);
-        if (mag > value)
-          value = mag;
-      }
+/**
+ * ZLANGE - Compute norm of a general complex matrix (double precision)
+ *
+ * Computes the value of the one norm, Frobenius norm, infinity norm, or
+ * the largest absolute value of any matrix element of a general complex matrix A.
+ */
+double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda) {
+    if (m <= 0 || n <= 0) {
+        return 0.0;
     }
-  } else if (ntype == 'O' || ntype == 'o' || ntype == '1') {
-    // 1-norm (max column sum)
-    for (int j = 0; j < nn; j++) {
-      double sum = 0.0;
-      for (int i = 0; i < mm; i++) {
-        int idx = 2 * (i + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        sum += sqrt(re * re + im * im);
-      }
-      if (sum > value)
-        value = sum;
+
+    /* Convert to uppercase */
+    if (norm >= 'a' && norm <= 'z') {
+        norm = (char)(norm - 32);
     }
-  } else if (ntype == 'I' || ntype == 'i') {
-    // Infinity norm (max row sum)
-    if (work) {
-      for (int i = 0; i < mm; i++)
-        work[i] = 0.0;
-    }
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        int idx = 2 * (i + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        double mag = sqrt(re * re + im * im);
-        if (work)
-          work[i] += mag;
-      }
-    }
-    if (work) {
-      for (int i = 0; i < mm; i++) {
-        if (work[i] > value)
-          value = work[i];
-      }
-    }
-  } else if (ntype == 'F' || ntype == 'f' || ntype == 'E' || ntype == 'e') {
-    // Frobenius norm
-    double scale = 0.0, ssq = 1.0;
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        int idx = 2 * (i + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        if (re != 0.0) {
-          double abs_re = fabs(re);
-          if (scale < abs_re) {
-            double ratio = scale / abs_re;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_re;
-          } else {
-            double ratio = abs_re / scale;
-            ssq += ratio * ratio;
-          }
+
+    if (norm == 'M') {
+        /* Max norm: maximum absolute value */
+        double maxval = 0.0;
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < m; i++) {
+                double _Complex z = A[i + (j * lda)];
+                /* Extract real and imaginary parts using pointer cast */
+                const double *components = (const double *)(void *)&z;
+                double re = components[0];
+                double im = components[1];
+                double val = sqrt((re * re) + (im * im));
+                if (val > maxval) {
+                    maxval = val;
+                }
+            }
         }
-        if (im != 0.0) {
-          double abs_im = fabs(im);
-          if (scale < abs_im) {
-            double ratio = scale / abs_im;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_im;
-          } else {
-            double ratio = abs_im / scale;
-            ssq += ratio * ratio;
-          }
-        }
-      }
+        return maxval;
     }
-    value = scale * sqrt(ssq);
-  }
+    if (norm == 'F') {
+        /* Frobenius norm: sqrt(sum of squares) */
+        double scale = 0.0;
+        double sumsq = 0.0;
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < m; i++) {
+                double _Complex z = A[i + (j * lda)];
+                const double *components = (const double *)(void *)&z;
+                double re = components[0];
+                double im = components[1];
+                double val = sqrt((re * re) + (im * im));
+                if (scale < val) {
+                    double temp = scale / val;
+                    sumsq = 1.0 + (sumsq * temp * temp);
+                    scale = val;
+                } else {
+                    double temp = val / scale;
+                    sumsq = sumsq + (temp * temp);
+                }
+            }
+        }
+        return scale * sqrt(sumsq);
+    }
+    if (norm == 'O') {
+        /* One norm: max column sum */
+        double maxsum = 0.0;
+        for (int j = 0; j < n; j++) {
+            double colsum = 0.0;
+            for (int i = 0; i < m; i++) {
+                double _Complex z = A[i + (j * lda)];
+                const double *components = (const double *)(void *)&z;
+                double re = components[0];
+                double im = components[1];
+                colsum += sqrt((re * re) + (im * im));
+            }
+            if (colsum > maxsum) {
+                maxsum = colsum;
+            }
+        }
+        return maxsum;
+    }
+    if (norm == 'I') {
+        /* Infinity norm: max row sum */
+        double *rowsums = (double *)calloc((size_t)m, sizeof(double));
+        if (!rowsums) {
+            return -1.0;
+        }
 
-  return value;
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < m; i++) {
+                double _Complex z = A[i + (j * lda)];
+                const double *components = (const double *)(void *)&z;
+                double re = components[0];
+                double im = components[1];
+                rowsums[i] += sqrt((re * re) + (im * im));
+            }
+        }
+
+        double maxsum = 0.0;
+        for (int i = 0; i < m; i++) {
+            if (rowsums[i] > maxsum) {
+                maxsum = rowsums[i];
+            }
+        }
+        free(rowsums);
+        return maxsum;
+    }
+
+    /* Invalid norm character */
+    return -1.0;
 }
-
-

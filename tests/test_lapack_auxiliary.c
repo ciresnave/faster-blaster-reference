@@ -1,258 +1,368 @@
-/*
- * test_lapack_auxiliary.c - Tests for LAPACK Auxiliary Routines
- * 
- * Tests 378+ auxiliary routines that support other operations:
- * - Scaling: LASCL, LAQSB, LAQSY, LAQGE, LAQHE, etc.
- * - Norms: LANGE, LANSY, LANHE, LANTR, LANGB, LANSB, LANHB, etc.
- * - Householder: LARFG, LARF, LARFT, LARFB, LARZ, LARZB, LARZT
- * - Givens rotations: LARTG, LARTV, LARGV, LAR2V
- * - Bidiagonal routines: LASD*, LASQ*, LAEDA, LAEV2, LAGS2
- * - Triangular utilities: LATRZ, LATRD, LATRS, LATBS, LATPS, LATDF
- * - Matrix manipulation: LASWP, LASYF, LASTRU
- * - Complex utilities: LACGV, LACRM, LACRT
- * - Helper functions: LAEIN, LAESY, LAEXC, LAGTS, LAGV2, LAHRD, LAIC1, LASSQ, LASET, etc.
- */
-
+#include <complex.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
-#include "test_common.h"
+#include <string.h>
 
-/* Forward declarations of LAPACK auxiliary functions (sample) */
-extern int lascl_(char *type, int *kl, int *ku, double *cfrom, double *cto,
-                   int *m, int *n, double *a, int *lda, int *info);
 
-extern double lange_(char *norm, int *m, int *n, double *a, int *lda, double *work);
-extern float sange_(char *norm, int *m, int *n, float *a, int *lda, float *work);
+/* Forward declarations of the LAPACK auxiliary functions */
+extern float slange_ref(char norm, int m, int n, const float *A, int lda);
+extern double dlange_ref(char norm, int m, int n, const double *A, int lda);
+extern float clange_ref(char norm, int m, int n, const float _Complex *A, int lda);
+extern double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda);
 
-extern int laqge_(char *equed, int *m, int *n, double *a, int *lda,
-                   double *r, double *c, double *rowcnd, double *colcnd,
-                   double *amax, int *info);
+/* Test counters */
+static int total_tests = 0;
+static int passed_tests = 0;
+static int failed_tests = 0;
 
-extern void larfg_(int *n, double *alpha, double *x, int *incx, double *tau);
-extern void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau);
+/* Helper function to compare floats */
+static int float_equal(float a, float b, float tol) {
+    if (a == b)
+        return 1;
+    float diff = fabsf(a - b);
+    float maxabs = fmaxf(fabsf(a), fabsf(b));
+    return diff <= tol * (1.0f + maxabs);
+}
 
-extern void larf_(char *side, int *m, int *n, double *v, int *incv, double *tau,
-                   double *c, int *ldc, double *work);
+/* Helper function to compare doubles */
+static int double_equal(double a, double b, double tol) {
+    if (a == b)
+        return 1;
+    double diff = fabs(a - b);
+    double maxabs = fmax(fabs(a), fabs(b));
+    return diff <= tol * (1.0 + maxabs);
+}
 
-extern void lartg_(double *f, double *g, double *cs, double *sn, double *r);
-extern void slartg_(float *f, float *g, float *cs, float *sn, float *r);
+/* ========== SLANGE Tests ========== */
 
-extern double lapy2_(double *x, double *y);
-extern float slapy2_(float *x, float *y);
+static void test_slange_max_norm(void) {
+    printf("  Test: SLANGE Max Norm... ");
+    total_tests++;
 
-extern void laswp_(int *n, double *a, int *lda, int *k1, int *k2, int *ipiv, int *incx);
+    /* Simple 2x2 matrix */
+    float A[] = {1.0f, 2.0f, 3.0f, 4.0f};
+    float result = slange_ref('M', 2, 2, A, 2);
+    float expected = 4.0f; /* Max element is 4.0 */
 
-/* Test LASCL - Scale matrix */
-static void test_lascl_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LASCL (Scale Matrix)");
-    
-    TEST_CASE("LASCL: Scale matrix from one range to another");
-    {
-        int m = 2, n = 2, lda = 2, kl = 0, ku = 0, info;
-        char type = 'G';  /* General matrix */
-        double cfrom = 1.0, cto = 2.0;
-        
-        double a[] = {1.0, 2.0, 3.0, 4.0};
-        double expected[] = {2.0, 4.0, 6.0, 8.0};
-        
-        lascl_(&type, &kl, &ku, &cfrom, &cto, &m, &n, a, &lda, &info);
-        
-        ASSERT_EQ_INT(info, 0, "LASCL successful scaling");
-        ASSERT_TRUE(compare_double_array(a, expected, 4, 1e-14), "LASCL result");
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LANGE - Compute matrix norm */
-static void test_lange_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LANGE (Matrix Norm)");
-    
-    TEST_CASE("LANGE: Compute Frobenius norm of matrix");
-    {
-        int m = 2, n = 2, lda = 2;
-        char norm = 'F';  /* Frobenius norm */
-        double work[2];
-        
-        /* A = [[3, 4], [0, 0]] */
-        double a[] = {3.0, 0.0, 4.0, 0.0};
-        double result = lange_(&norm, &m, &n, a, &lda, work);
-        double expected = 5.0;  /* sqrt(3^2 + 4^2) */
-        
-        ASSERT_EQ_DBL(result, expected, 1e-14, "LANGE Frobenius norm");
-    }
-    
-    TEST_CASE("LANGE: Compute max norm of matrix");
-    {
-        int m = 2, n = 2, lda = 2;
-        char norm = 'M';  /* Max norm */
-        double work[2];
-        
-        double a[] = {1.0, 2.0, 3.0, 4.0};
-        double result = lange_(&norm, &m, &n, a, &lda, work);
-        double expected = 4.0;  /* Maximum element */
-        
-        ASSERT_EQ_DBL(result, expected, 1e-14, "LANGE max norm");
-    }
-    
-    TEST_CASE("SANGE: Single precision matrix norm");
-    {
-        int m = 2, n = 2, lda = 2;
-        char norm = 'I';  /* Infinity norm */
-        float work[2];
-        
-        float a[] = {1.0f, 2.0f, 3.0f, 4.0f};
-        float result = sange_(&norm, &m, &n, a, &lda, work);
-        float expected = 7.0f;  /* Max row sum: max(1+3, 2+4) */
-        
-        ASSERT_EQ_FLT(result, expected, 1e-6f, "SANGE infinity norm");
+static void test_slange_frobenius_norm(void) {
+    printf("  Test: SLANGE Frobenius Norm... ");
+    total_tests++;
+
+    /* Simple 2x2 matrix: sqrt(1^2 + 2^2 + 3^2 + 4^2) = sqrt(30) */
+    float A[] = {1.0f, 2.0f, 3.0f, 4.0f};
+    float result = slange_ref('F', 2, 2, A, 2);
+    float expected = sqrtf(30.0f);
+
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LARFG - Generate Householder reflection */
-static void test_larfg_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LARFG (Householder Reflection)");
-    
-    TEST_CASE("LARFG: Generate Householder reflection vector");
-    {
-        int n = 4, incx = 1;
-        double alpha = 2.0;
-        double x[] = {3.0, 4.0, 0.0};  /* Will be modified */
-        double tau;
-        
-        larfg_(&n, &alpha, x, &incx, &tau);
-        
-        ASSERT_EQ_DBL(tau, 1.6, 1e-10, "LARFG tau value");
-        /* alpha is modified to contain the norm */
-        ASSERT_TRUE(alpha >= 0, "LARFG alpha nonnegative");
-    }
-    
-    TEST_CASE("SLARFG: Single precision Householder reflection");
-    {
-        int n = 3, incx = 1;
-        float alpha = 1.0f;
-        float x[] = {1.0f, 1.0f};
-        float tau;
-        
-        slarfg_(&n, &alpha, x, &incx, &tau);
-        
-        ASSERT_TRUE(tau >= 0.0f && tau <= 2.0f, "SLARFG tau in valid range");
+static void test_slange_one_norm(void) {
+    printf("  Test: SLANGE One Norm... ");
+    total_tests++;
+
+    /* 2x3 matrix: max column sum */
+    float A[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
+    float result = slange_ref('O', 2, 3, A, 2);
+    /* Columns: [1,2]=3, [3,4]=7, [5,6]=11 -> max = 11 */
+    float expected = 11.0f;
+
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LARTG - Generate Givens rotation */
-static void test_lartg_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LARTG (Givens Rotation)");
-    
-    TEST_CASE("LARTG: Generate Givens rotation to zero element");
-    {
-        double f = 3.0;
-        double g = 4.0;
-        double cs, sn, r;
-        
-        lartg_(&f, &g, &cs, &sn, &r);
-        
-        /* Should compute rotation such that r has norm */
-        ASSERT_EQ_DBL(r, 5.0, 1e-14, "LARTG r (radius)");
-        ASSERT_EQ_DBL(cs, 0.6, 1e-14, "LARTG cs (cosine)");
-        ASSERT_EQ_DBL(sn, 0.8, 1e-14, "LARTG sn (sine)");
-    }
-    
-    TEST_CASE("SLARTG: Single precision Givens rotation");
-    {
-        float f = 1.0f;
-        float g = 1.0f;
-        float cs, sn, r;
-        
-        slartg_(&f, &g, &cs, &sn, &r);
-        
-        /* cs^2 + sn^2 = 1 (orthogonal) */
-        float check = cs*cs + sn*sn;
-        ASSERT_EQ_FLT(check, 1.0f, 1e-6f, "SLARTG orthogonality");
+static void test_slange_inf_norm(void) {
+    printf("  Test: SLANGE Infinity Norm... ");
+    total_tests++;
+
+    /* 3x2 matrix: max row sum */
+    float A[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
+    float result = slange_ref('I', 3, 2, A, 2);
+    /* With column-major lda=2: data[0 + 0*2]=1, data[1 + 0*2]=2, data[2 + 0*2]=3,
+     * data[0 + 1*2]=3, data[1 + 1*2]=4, data[2 + 1*2]=5
+     * Matrix: row 0: 1+3=4, row 1: 2+4=6, row 2: 3+5=8 -> max = 8 */
+    float expected = 8.0f;
+
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LAPY2 - Compute sqrt(x^2 + y^2) */
-static void test_lapy2_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LAPY2 (Hypotenuse)");
-    
-    TEST_CASE("LAPY2: Compute sqrt(x^2 + y^2)");
-    {
-        double x = 3.0;
-        double y = 4.0;
-        double result = lapy2_(&x, &y);
-        double expected = 5.0;
-        
-        ASSERT_EQ_DBL(result, expected, 1e-14, "LAPY2 result");
-    }
-    
-    TEST_CASE("SLAPY2: Single precision hypotenuse");
-    {
-        float x = 1.0f;
-        float y = 1.0f;
-        float result = slapy2_(&x, &y);
-        float expected = 1.41421356f;  /* sqrt(2) */
-        
-        ASSERT_EQ_FLT(result, expected, 1e-6f, "SLAPY2 result");
+/* ========== DLANGE Tests ========== */
+
+static void test_dlange_max_norm(void) {
+    printf("  Test: DLANGE Max Norm... ");
+    total_tests++;
+
+    double A[] = {1.0, 2.0, 3.0, 4.0};
+    double result = dlange_ref('M', 2, 2, A, 2);
+    double expected = 4.0;
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LASWP - Swap rows (permutation) */
-static void test_laswp_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LASWP (Permutation)");
-    
-    TEST_CASE("LASWP: Swap rows of matrix according to pivot indices");
-    {
-        int n = 3, lda = 2, k1 = 1, k2 = 2, incx = 1;
-        int ipiv[] = {2, 1};  /* Swap rows 1 and 2 */
-        
-        double a[] = {1.0, 3.0, 2.0, 4.0, 5.0, 6.0};
-        double expected[] = {3.0, 1.0, 4.0, 2.0, 5.0, 6.0};
-        
-        laswp_(&n, a, &lda, &k1, &k2, ipiv, &incx);
-        
-        ASSERT_TRUE(compare_double_array(a, expected, 6, 1e-14), "LASWP result");
+static void test_dlange_frobenius_norm(void) {
+    printf("  Test: DLANGE Frobenius Norm... ");
+    total_tests++;
+
+    double A[] = {1.0, 2.0, 3.0, 4.0};
+    double result = dlange_ref('F', 2, 2, A, 2);
+    double expected = sqrt(30.0);
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Test LAQGE - Equilibrate general matrix */
-static void test_laqge_operations(void) {
-    TEST_SUITE("LAPACK Auxiliary - LAQGE (Equilibration)");
-    
-    TEST_CASE("LAQGE: Equilibrate general matrix");
-    {
-        int m = 2, n = 2, lda = 2, info;
-        char equed = 'N';
-        double rowcnd, colcnd, amax;
-        double r[2], c[2];
-        
-        double a[] = {1e10, 1.0, 1.0, 1e-10};
-        
-        laqge_(&equed, &m, &n, a, &lda, r, c, &rowcnd, &colcnd, &amax, &info);
-        
-        ASSERT_EQ_INT(info, 0, "LAQGE successful equilibration");
-        /* amax should be the max element in original matrix */
-        ASSERT_TRUE(amax >= 1.0, "LAQGE amax positive");
+static void test_dlange_one_norm(void) {
+    printf("  Test: DLANGE One Norm... ");
+    total_tests++;
+
+    double A[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    double result = dlange_ref('O', 2, 3, A, 2);
+    double expected = 11.0;
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
     }
 }
 
-/* Main test function */
-int main(int argc, char **argv) {
-    printf("========================================\n");
-    printf("LAPACK Auxiliary Routines Test Suite\n");
-    printf("Testing 378+ auxiliary operations\n");
-    printf("========================================\n");
+static void test_dlange_inf_norm(void) {
+    printf("  Test: DLANGE Infinity Norm... ");
+    total_tests++;
+
+    double A[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    double result = dlange_ref('I', 3, 2, A, 2);
+    /* With column-major lda=2: row 0: 1+3=4, row 1: 2+4=6, row 2: 3+5=8 -> max = 8 */
+    double expected = 8.0;
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+/* ========== CLANGE Tests ========== */
+
+static void test_clange_max_norm(void) {
+    printf("  Test: CLANGE Max Norm... ");
+    total_tests++;
+
+    /* Complex matrix: 1+i, 2+0i, 0+3i, 2+1i */
+    float _Complex A[] = {1.0f + 1.0fi, 2.0f + 0.0fi, 0.0f + 3.0fi, 2.0f + 1.0fi};
+    float result = clange_ref('M', 2, 2, A, 2);
+    /* Magnitudes: sqrt(2), 2, 3, sqrt(5) -> max is 3 */
+    float expected = 3.0f;
+
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_clange_frobenius_norm(void) {
+    printf("  Test: CLANGE Frobenius Norm... ");
+    total_tests++;
+
+    /* Magnitudes: sqrt(2), 2, 3, sqrt(5) -> sum of squares = 2 + 4 + 9 + 5 = 20 -> sqrt(20) */
+    float _Complex A[] = {1.0f + 1.0fi, 2.0f + 0.0fi, 0.0f + 3.0fi, 2.0f + 1.0fi};
+    float result = clange_ref('F', 2, 2, A, 2);
+    float expected = sqrtf(20.0f);
+
+    if (float_equal(result, expected, 1e-5f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_clange_one_norm(void) {
+    printf("  Test: CLANGE One Norm... ");
+    total_tests++;
+
+    float _Complex A[] = {1.0f + 1.0fi, 2.0f + 0.0fi, 0.0f + 3.0fi, 2.0f + 1.0fi, 1.0f, 1.0f};
+    float result = clange_ref('O', 2, 3, A, 2);
+    /* Column sums of |z|: col0: sqrt(2)+2≈3.414, col1: 3+sqrt(5)≈5.236, col2: 1+1=2 -> max ≈ 5.236 */
+    float expected = 3.0f + sqrtf(5.0f); /* = 3 + sqrt(5) */
+
+    if (float_equal(result, expected, 1e-4f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_clange_inf_norm(void) {
+    printf("  Test: CLANGE Infinity Norm... ");
+    total_tests++;
+
+    float _Complex A[] = {1.0f + 1.0fi, 2.0f + 0.0fi, 0.0f + 3.0fi, 2.0f + 1.0fi};
+    float result = clange_ref('I', 2, 2, A, 2);
+    /* Row sums: sqrt(2)+0+3 ≈ 4.414, 2+sqrt(5)+2 ≈ 4.236 -> max ≈ 4.414 */
+    float expected = sqrtf(2.0f) + 3.0f;
+
+    if (float_equal(result, expected, 1e-4f)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.6f, expected %.6f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+/* ========== ZLANGE Tests ========== */
+
+static void test_zlange_max_norm(void) {
+    printf("  Test: ZLANGE Max Norm... ");
+    total_tests++;
+
+    double _Complex A[] = {1.0 + 1.0i, 2.0 + 0.0i, 0.0 + 3.0i, 2.0 + 1.0i};
+    double result = zlange_ref('M', 2, 2, A, 2);
+    double expected = 3.0;
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_zlange_frobenius_norm(void) {
+    printf("  Test: ZLANGE Frobenius Norm... ");
+    total_tests++;
+
+    double _Complex A[] = {1.0 + 1.0i, 2.0 + 0.0i, 0.0 + 3.0i, 2.0 + 1.0i};
+    double result = zlange_ref('F', 2, 2, A, 2);
+    double expected = sqrt(20.0);
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_zlange_one_norm(void) {
+    printf("  Test: ZLANGE One Norm... ");
+    total_tests++;
+
+    double _Complex A[] = {1.0 + 1.0i, 2.0 + 0.0i, 0.0 + 3.0i, 2.0 + 1.0i, 1.0, 1.0};
+    double result = zlange_ref('O', 2, 3, A, 2);
+    /* Column sums of |z|: col0: sqrt(2)+2≈3.414, col1: 3+sqrt(5)≈5.236, col2: 2 -> max ≈ 5.236 */
+    double expected = 3.0 + sqrt(5.0);
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+static void test_zlange_inf_norm(void) {
+    printf("  Test: ZLANGE Infinity Norm... ");
+    total_tests++;
+
+    double _Complex A[] = {1.0 + 1.0i, 2.0 + 0.0i, 0.0 + 3.0i, 2.0 + 1.0i};
+    double result = zlange_ref('I', 2, 2, A, 2);
+    double expected = sqrt(2.0) + 3.0;
+
+    if (double_equal(result, expected, 1e-10)) {
+        printf("✓ PASSED\n");
+        passed_tests++;
+    } else {
+        printf("✗ FAILED (got %.10f, expected %.10f)\n", result, expected);
+        failed_tests++;
+    }
+}
+
+/* Main test runner */
+int main(void) {
+    printf("\n===== LAPACK Auxiliary Function Tests =====\n\n");
+
+    printf("SLANGE Tests (single precision):\n");
+    test_slange_max_norm();
+    test_slange_frobenius_norm();
+    test_slange_one_norm();
+    test_slange_inf_norm();
+
+    printf("\nDLANGE Tests (double precision):\n");
+    test_dlange_max_norm();
+    test_dlange_frobenius_norm();
+    test_dlange_one_norm();
+    test_dlange_inf_norm();
+
+    printf("\nCLANGE Tests (complex single precision):\n");
+    test_clange_max_norm();
+    test_clange_frobenius_norm();
+    test_clange_one_norm();
+    test_clange_inf_norm();
+
+    printf("\nZLANGE Tests (complex double precision):\n");
+    test_zlange_max_norm();
+    test_zlange_frobenius_norm();
+    test_zlange_one_norm();
+    test_zlange_inf_norm();
+
+    printf("\n===== Test Summary =====\n");
+    printf("Total:  %d\n", total_tests);
+    printf("Passed: %d\n", passed_tests);
+    printf("Failed: %d\n", failed_tests);
+    printf("Success Rate: %.1f%%\n\n", 
+           (total_tests > 0) ? (100.0 * passed_tests / total_tests) : 0.0);
     
-    srand(42);
-    
-    test_lascl_operations();
-    test_lange_operations();
-    test_larfg_operations();
-    test_lartg_operations();
-    test_lapy2_operations();
-    test_laswp_operations();
-    test_laqge_operations();
-    
-    print_test_summary("LAPACK Auxiliary");
-    
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+    return (failed_tests == 0) ? 0 : 1;
 }

@@ -94,6 +94,56 @@
 			"label": "Git Add All Changes",
 			"type": "shell",
 			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git add -A ; git diff --cached --name-only | Select-String '\\.c$|\\.md$|\\.h$' | Select-Object -First 40"
+		},
+		{
+			"label": "Git Commit L3 Work",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git commit -m 'Phase 2b: Convert 16 L3 complex BLAS operations from Fortran-style to C-style _ref implementations (CHERK, ZHERK, CHER2K, ZHER2K, CSYRK, ZSYRK, CSYR2K, ZSYR2K, CTRMM, ZTRMM, CTRSM, ZTRSM, CHEMM, ZHEMM, CSYMM, ZSYMM) - All 18 L3 extended tests passing (100%)' 2>&1 | Select-Object -First 30"
+		},
+		{
+			"label": "Git Log Last 5",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git log --oneline -5"
+		},
+		{
+			"label": "Configure CMake",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 | Select-String 'Configuring done|error:' | Select-Object -First 5"
+		},
+		{
+			"label": "Build Core Library",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && ninja libblas_lapack_reference.a 2>&1 | Select-String 'error|warning' | Select-Object -First 20"
+		},
+		{
+			"label": "Run All BLAS Tests",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && (@('test_blas_level1_extended', 'test_blas_level2_extended', 'test_blas_level3_extended') | ForEach-Object {Write-Host \\\"Running $_...\\\"; .\\\\\\\"$_.exe\\\" 2>&1 | Select-String 'Total:|Passed:|Failed:|Success Rate' })"
+		},
+		{
+			"label": "Test L1 Results",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; .\\test_blas_level1_extended.exe 2>&1 | Select-String 'Total:|Passed:|Failed:|Success|--'"
+		},
+		{
+			"label": "List Test Exes",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && Get-ChildItem -Filter '*test*.exe' | Select-Object Name"
+		},
+		{
+			"label": "Commit Phase 2 Summary",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' && git add PHASE_2_COMPLETION_SUMMARY.md && git commit -m 'Document Phase 2 & 2b completion: All 125 BLAS operations implemented and tested with 100% pass rate' 2>&1 | Select-String 'Phase_2|1 file|commit'"
+		},
+		{
+			"label": "Commit Phase 3 Plan",
+			"type": "shell",
+			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' && git add PHASE_3_IMPLEMENTATION_PLAN.md && git commit -m 'Create Phase 3 implementation plan: LAPACK operations with strategic focus on 250 core operations' 2>&1 | Select-String 'create|commit|insertion'"
+		},
+		{
+			"label": "Check LAPACK Aux Files",
+			"type": "shell",
+			"command": "Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\' -Filter 'dlas2*' | Select-Object Name"
 		}
 	]
 }
