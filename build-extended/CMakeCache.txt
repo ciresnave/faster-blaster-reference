@@ -58,7 +58,7 @@ CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 CMAKE_CXX_STANDARD_LIBRARIES:STRING=-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
 
 //C compiler
-CMAKE_C_COMPILER:STRING=clang
+CMAKE_C_COMPILER:STRING=C:/Program Files/LLVM/bin/clang.exe
 
 //LLVM archiver
 CMAKE_C_COMPILER_AR:FILEPATH=C:/Program Files/LLVM/bin/llvm-ar.exe
@@ -107,7 +107,7 @@ CMAKE_EXECUTABLE_ENABLE_EXPORTS:BOOL=OFF
 CMAKE_EXECUTABLE_SUFFIX:STRING=.exe
 
 //Executable linker flags
-CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld
+CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
