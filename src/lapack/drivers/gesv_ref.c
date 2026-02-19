@@ -1,0 +1,375 @@
+/*
+ * gesv_ref.c - General Linear System Solve - Reference Implementation
+ * 
+ * Solves general linear system A*X = B using LU factorization with partial pivoting
+ * Part of Batch 13: SGESV/DGESV (2 operations, stubs for C/Z variants + expert variants)
+ */
+
+#include "../../../include/lapack_reference.h"
+#include <math.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define SAFE_MIN 1e-15f
+#define SAFE_MIN_DOUBLE 1e-308
+
+/* ========================================================================= */
+/* SGESV - LAPACK: General Linear System Solve (Single Precision)           */
+/* ========================================================================= */
+
+void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
+            float *b, int *ldb, int *info)
+{
+    int i, j, k;
+    float amax, temp;
+    int kpiv;
+    
+    /* Validate inputs */
+    *info = 0;
+    if (*n < 0) {
+        *info = -1;
+    } else if (*nrhs < 0) {
+        *info = -2;
+    } else if (*lda < 1 || *lda < *n) {
+        *info = -4;
+    } else if (*ldb < 1 || *ldb < *n) {
+        *info = -7;
+    }
+    
+    if (*info != 0) {
+        return;
+    }
+    
+    /* Quick return for n=0 or nrhs=0 */
+    if (*n == 0 || *nrhs == 0) {
+        return;
+    }
+    
+    /* LU factorization with partial pivoting */
+    for (k = 0; k < *n; k++) {
+        /* Find pivot element - max |a[i, k]| for i >= k */
+        amax = fabsf(a[k + k * (*lda)]);
+        kpiv = k;
+        
+        for (i = k + 1; i < *n; i++) {
+            temp = fabsf(a[i + k * (*lda)]);
+            if (temp > amax) {
+                amax = temp;
+                kpiv = i;
+            }
+        }
+        
+        /* Store pivot index (1-based for Fortran compatibility) */
+        ipiv[k] = kpiv + 1;
+        
+        /* Check for singularity */
+        if (fabsf(a[kpiv + k * (*lda)]) <= SAFE_MIN) {
+            *info = k + 1;
+            return;
+        }
+        
+        /* Swap rows k and kpiv if needed */
+        if (kpiv != k) {
+            for (j = 0; j < *n; j++) {
+                temp = a[k + j * (*lda)];
+                a[k + j * (*lda)] = a[kpiv + j * (*lda)];
+                a[kpiv + j * (*lda)] = temp;
+            }
+            /* Also swap in RHS */
+            for (j = 0; j < *nrhs; j++) {
+                temp = b[k + j * (*ldb)];
+                b[k + j * (*ldb)] = b[kpiv + j * (*ldb)];
+                b[kpiv + j * (*ldb)] = temp;
+            }
+        }
+        
+        /* Scale column k by pivot */
+        float pivot = a[k + k * (*lda)];
+        for (i = k + 1; i < *n; i++) {
+            a[i + k * (*lda)] /= pivot;
+        }
+        
+        /* Eliminate column k in rows k+1 to n-1 */
+        for (j = k + 1; j < *n; j++) {
+            float akj = a[k + j * (*lda)];
+            if (fabsf(akj) > SAFE_MIN) {
+                for (i = k + 1; i < *n; i++) {
+                    a[i + j * (*lda)] -= a[i + k * (*lda)] * akj;
+                }
+            }
+        }
+    }
+    
+    /* Solve L*U*X = B using forward/backward substitution */
+    
+    /* Forward substitution: L*Y = B */
+    for (j = 0; j < *nrhs; j++) {
+        for (i = 0; i < *n; i++) {
+            float sum = b[i + j * (*ldb)];
+            for (k = 0; k < i; k++) {
+                sum -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            }
+            b[i + j * (*ldb)] = sum;
+        }
+    }
+    
+    /* Backward substitution: U*X = Y */
+    for (j = 0; j < *nrhs; j++) {
+        for (i = *n - 1; i >= 0; i--) {
+            float sum = b[i + j * (*ldb)];
+            for (k = i + 1; k < *n; k++) {
+                sum -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            }
+            
+            float aii = a[i + i * (*lda)];
+            if (fabsf(aii) <= SAFE_MIN) {
+                *info = i + 1;
+                return;
+            }
+            
+            b[i + j * (*ldb)] = sum / aii;
+        }
+    }
+    
+    *info = 0;
+}
+
+void cblas_sgesv(int n, int nrhs, float *a, int lda, int *ipiv,
+                 float *b, int ldb, int *info)
+{
+    sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+
+/* ========================================================================= */
+/* DGESV - LAPACK: General Linear System Solve (Double Precision)           */
+/* ========================================================================= */
+
+void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
+            double *b, int *ldb, int *info)
+{
+    int i, j, k;
+    double amax, temp;
+    int kpiv;
+    
+    /* Validate inputs */
+    *info = 0;
+    if (*n < 0) {
+        *info = -1;
+    } else if (*nrhs < 0) {
+        *info = -2;
+    } else if (*lda < 1 || *lda < *n) {
+        *info = -4;
+    } else if (*ldb < 1 || *ldb < *n) {
+        *info = -7;
+    }
+    
+    if (*info != 0) {
+        return;
+    }
+    
+    /* Quick return for n=0 or nrhs=0 */
+    if (*n == 0 || *nrhs == 0) {
+        return;
+    }
+    
+    /* LU factorization with partial pivoting */
+    for (k = 0; k < *n; k++) {
+        /* Find pivot element - max |a[i, k]| for i >= k */
+        amax = fabs(a[k + k * (*lda)]);
+        kpiv = k;
+        
+        for (i = k + 1; i < *n; i++) {
+            temp = fabs(a[i + k * (*lda)]);
+            if (temp > amax) {
+                amax = temp;
+                kpiv = i;
+            }
+        }
+        
+        /* Store pivot index (1-based for Fortran compatibility) */
+        ipiv[k] = kpiv + 1;
+        
+        /* Check for singularity */
+        if (fabs(a[kpiv + k * (*lda)]) <= SAFE_MIN_DOUBLE) {
+            *info = k + 1;
+            return;
+        }
+        
+        /* Swap rows k and kpiv if needed */
+        if (kpiv != k) {
+            for (j = 0; j < *n; j++) {
+                temp = a[k + j * (*lda)];
+                a[k + j * (*lda)] = a[kpiv + j * (*lda)];
+                a[kpiv + j * (*lda)] = temp;
+            }
+            /* Also swap in RHS */
+            for (j = 0; j < *nrhs; j++) {
+                temp = b[k + j * (*ldb)];
+                b[k + j * (*ldb)] = b[kpiv + j * (*ldb)];
+                b[kpiv + j * (*ldb)] = temp;
+            }
+        }
+        
+        /* Scale column k by pivot */
+        double pivot = a[k + k * (*lda)];
+        for (i = k + 1; i < *n; i++) {
+            a[i + k * (*lda)] /= pivot;
+        }
+        
+        /* Eliminate column k in rows k+1 to n-1 */
+        for (j = k + 1; j < *n; j++) {
+            double akj = a[k + j * (*lda)];
+            if (fabs(akj) > SAFE_MIN_DOUBLE) {
+                for (i = k + 1; i < *n; i++) {
+                    a[i + j * (*lda)] -= a[i + k * (*lda)] * akj;
+                }
+            }
+        }
+    }
+    
+    /* Solve L*U*X = B using forward/backward substitution */
+    
+    /* Forward substitution: L*Y = B */
+    for (j = 0; j < *nrhs; j++) {
+        for (i = 0; i < *n; i++) {
+            double sum = b[i + j * (*ldb)];
+            for (k = 0; k < i; k++) {
+                sum -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            }
+            b[i + j * (*ldb)] = sum;
+        }
+    }
+    
+    /* Backward substitution: U*X = Y */
+    for (j = 0; j < *nrhs; j++) {
+        for (i = *n - 1; i >= 0; i--) {
+            double sum = b[i + j * (*ldb)];
+            for (k = i + 1; k < *n; k++) {
+                sum -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            }
+            
+            double aii = a[i + i * (*lda)];
+            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                *info = i + 1;
+                return;
+            }
+            
+            b[i + j * (*ldb)] = sum / aii;
+        }
+    }
+    
+    *info = 0;
+}
+
+void cblas_dgesv(int n, int nrhs, double *a, int lda, int *ipiv,
+                 double *b, int ldb, int *info)
+{
+    dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+
+/* ========================================================================= */
+/* CGESV - LAPACK: General Linear System Solve (Complex Single) - Phase 5b  */
+/* ========================================================================= */
+
+void cgesv_(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv,
+            _Complex float *b, int *ldb, int *info)
+{
+    /* Phase 5b: Complex general linear system solver
+     * Requires: Complex arithmetic, LU factorization with complex numbers
+     * Deferred to Phase 5b
+     */
+}
+
+void cblas_cgesv(int n, int nrhs, _Complex float *a, int lda, int *ipiv,
+                 _Complex float *b, int ldb, int *info)
+{
+    /* Phase 5b stub */
+}
+
+/* ========================================================================= */
+/* ZGESV - LAPACK: General Linear System Solve (Complex Double) - Phase 5b  */
+/* ========================================================================= */
+
+void zgesv_(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv,
+            _Complex double *b, int *ldb, int *info)
+{
+    /* Phase 5b: Complex general linear system solver
+     * Requires: Complex arithmetic, LU factorization with complex numbers
+     * Deferred to Phase 5b
+     */
+}
+
+void cblas_zgesv(int n, int nrhs, _Complex double *a, int lda, int *ipiv,
+                 _Complex double *b, int ldb, int *info)
+{
+    /* Phase 5b stub */
+}
+
+/* ========================================================================= */
+/* SGESVX - LAPACK: General Expert Solve - Phase 5b                         */
+/* ========================================================================= */
+
+void sgesvx_(char *fact, char *trans, int *n, int *nrhs,
+             float *a, int *lda, float *af, int *ldaf, int *ipiv,
+             char *equed, float *r, float *c,
+             float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *info)
+{
+    /* Phase 5b: Expert general solver with equilibration and error bounds
+     * Requires: Full LU factorization, iterative refinement, condition number
+     * Deferred to Phase 5b
+     */
+}
+
+/* ========================================================================= */
+/* DGESVX - LAPACK: General Expert Solve - Phase 5b                         */
+/* ========================================================================= */
+
+void dgesvx_(char *fact, char *trans, int *n, int *nrhs,
+             double *a, int *lda, double *af, int *ldaf, int *ipiv,
+             char *equed, double *r, double *c,
+             double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *info)
+{
+    /* Phase 5b: Expert general solver with equilibration and error bounds
+     * Requires: Full LU factorization, iterative refinement, condition number
+     * Deferred to Phase 5b
+     */
+}
+
+/* ========================================================================= */
+/* Iterative Refinement Variants - Phase 5b                                 */
+/* ========================================================================= */
+
+void sgesv_ref_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
+                float *b, int *ldb, float *x, int *ldx,
+                int *iter, int *info)
+{
+    /* Phase 5b: LAPACK-extended refinement version
+     * Deferred to Phase 5b
+     */
+}
+
+void dgesv_ref_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
+                double *b, int *ldb, double *x, int *ldx,
+                int *iter, int *info)
+{
+    /* Phase 5b: LAPACK-extended refinement version
+     * Deferred to Phase 5b
+     */
+}
+
+/* ========================================================================= */
+/* Mixed-Precision Variants - Phase 5b                                      */
+/* ========================================================================= */
+
+void sgesv_mixed_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
+                  float *b, int *ldb, float *x, int *ldx,
+                  int *iter, int *info)
+{
+    /* Phase 5b: Mixed-precision (double internal computation, float I/O)
+     * Deferred to Phase 5b
+     */
+}
