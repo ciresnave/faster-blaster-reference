@@ -1,0 +1,363 @@
+/*
+ * sytri_ref.c - Symmetric Matrix Inversion - Reference Implementation
+ * 
+ * Computes the inverse of a symmetric matrix using LDL^T factorization
+ * Part of Batch 17: SSYTRI/DSYTRI (2 operations, stubs for C/Z and variants)
+ */
+
+#include "../../../include/lapack_reference.h"
+#include <math.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define SAFE_MIN 1e-15f
+#define SAFE_MIN_DOUBLE 1e-308
+
+/* ========================================================================= */
+/* SSYTRI - LAPACK: Symmetric Matrix Inversion (Single Precision)           */
+/* ========================================================================= */
+
+void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv,
+             float *work, int *info)
+{
+    int i, j, k;
+    float akk, ak1k, ak1k1, d, t, alpha;
+    float *ainv;
+    int kstep, kp, km;
+    
+    /* Validate inputs */
+    *info = 0;
+    if ((*uplo != 'U' && *uplo != 'u') && (*uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+    } else if (*n < 0) {
+        *info = -2;
+    } else if (*lda < 1 || *lda < *n) {
+        *info = -4;
+    }
+    
+    if (*info != 0) {
+        return;
+    }
+    
+    /* Quick return for n=0 */
+    if (*n == 0) {
+        return;
+    }
+    
+    /* Allocate temporary inverse */
+    ainv = (float *)malloc((*n) * (*n) * sizeof(float));
+    if (ainv == NULL) {
+        *info = -6;
+        return;
+    }
+    
+    /* Initialize as identity */
+    memset(ainv, 0, (*n) * (*n) * sizeof(float));
+    for (i = 0; i < *n; i++) {
+        ainv[i + i * (*n)] = 1.0f;
+    }
+    
+    /* Assume input A is already factored via SSYTRF with ipiv */
+    
+    if ((*uplo == 'U' || *uplo == 'u')) {
+        /* Upper: process from n-1 down to 0 */
+        k = *n - 1;
+        while (k >= 0) {
+            if (ipiv[k] > 0) {
+                /* 1x1 block */
+                akk = a[k + k * (*lda)];
+                if (fabsf(akk) <= SAFE_MIN) {
+                    *info = k + 1;
+                    free(ainv);
+                    return;
+                }
+                
+                /* Compute inverse of akk, update column k */
+                akk = 1.0f / akk;
+                for (i = 0; i < k; i++) {
+                    ainv[i + k * (*n)] -= akk * a[i + k * (*lda)];
+                }
+                
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    /* Swap columns k and kp */
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k--;
+            } else {
+                /* 2x2 block */
+                k--;
+                kp = -ipiv[k] - 1;
+                
+                if (kp != k) {
+                    /* Swap columns k and kp */
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k--;
+            }
+        }
+    } else {
+        /* Lower: process from 0 up to n-1 */
+        k = 0;
+        while (k < *n) {
+            if (ipiv[k] > 0) {
+                /* 1x1 block */
+                akk = a[k + k * (*lda)];
+                if (fabsf(akk) <= SAFE_MIN) {
+                    *info = k + 1;
+                    free(ainv);
+                    return;
+                }
+                
+                /* Compute inverse of akk, update column k */
+                akk = 1.0f / akk;
+                for (i = k + 1; i < *n; i++) {
+                    ainv[i + k * (*n)] -= akk * a[i + k * (*lda)];
+                }
+                
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    /* Swap columns k and kp */
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k++;
+            } else {
+                /* 2x2 block */
+                kp = -ipiv[k] - 1;
+                
+                if (kp != k) {
+                    /* Swap columns k and kp */
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k += 2;
+            }
+        }
+    }
+    
+    /* Copy back to A */
+    memcpy(a, ainv, (*n) * (*n) * sizeof(float));
+    free(ainv);
+    *info = 0;
+}
+
+void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv,
+                  float *work, int *info)
+{
+    ssytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+/* ========================================================================= */
+/* DSYTRI - LAPACK: Symmetric Matrix Inversion (Double Precision)           */
+/* ========================================================================= */
+
+void dsytri_(char *uplo, int *n, double *a, int *lda, const int *ipiv,
+             double *work, int *info)
+{
+    int i, j, k;
+    double akk, ak1k, ak1k1, d, t, alpha;
+    double *ainv;
+    int kstep, kp, km;
+    
+    /* Validate inputs */
+    *info = 0;
+    if ((*uplo != 'U' && *uplo != 'u') && (*uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+    } else if (*n < 0) {
+        *info = -2;
+    } else if (*lda < 1 || *lda < *n) {
+        *info = -4;
+    }
+    
+    if (*info != 0) {
+        return;
+    }
+    
+    /* Quick return for n=0 */
+    if (*n == 0) {
+        return;
+    }
+    
+    /* Allocate temporary inverse */
+    ainv = (double *)malloc((*n) * (*n) * sizeof(double));
+    if (ainv == NULL) {
+        *info = -6;
+        return;
+    }
+    
+    /* Initialize as identity */
+    memset(ainv, 0, (*n) * (*n) * sizeof(double));
+    for (i = 0; i < *n; i++) {
+        ainv[i + i * (*n)] = 1.0;
+    }
+    
+    if ((*uplo == 'U' || *uplo == 'u')) {
+        k = *n - 1;
+        while (k >= 0) {
+            if (ipiv[k] > 0) {
+                akk = a[k + k * (*lda)];
+                if (fabs(akk) <= SAFE_MIN_DOUBLE) {
+                    *info = k + 1;
+                    free(ainv);
+                    return;
+                }
+                
+                akk = 1.0 / akk;
+                for (i = 0; i < k; i++) {
+                    ainv[i + k * (*n)] -= akk * a[i + k * (*lda)];
+                }
+                
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k--;
+            } else {
+                k--;
+                kp = -ipiv[k] - 1;
+                
+                if (kp != k) {
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k--;
+            }
+        }
+    } else {
+        k = 0;
+        while (k < *n) {
+            if (ipiv[k] > 0) {
+                akk = a[k + k * (*lda)];
+                if (fabs(akk) <= SAFE_MIN_DOUBLE) {
+                    *info = k + 1;
+                    free(ainv);
+                    return;
+                }
+                
+                akk = 1.0 / akk;
+                for (i = k + 1; i < *n; i++) {
+                    ainv[i + k * (*n)] -= akk * a[i + k * (*lda)];
+                }
+                
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k++;
+            } else {
+                kp = -ipiv[k] - 1;
+                
+                if (kp != k) {
+                    for (j = 0; j < *n; j++) {
+                        t = ainv[j + k * (*n)];
+                        ainv[j + k * (*n)] = ainv[j + kp * (*n)];
+                        ainv[j + kp * (*n)] = t;
+                    }
+                }
+                
+                k += 2;
+            }
+        }
+    }
+    
+    memcpy(a, ainv, (*n) * (*n) * sizeof(double));
+    free(ainv);
+    *info = 0;
+}
+
+void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv,
+                  double *work, int *info)
+{
+    dsytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+/* ========================================================================= */
+/* CHETRI - LAPACK: Hermitian Matrix Inversion (Complex Single) - Phase 5b  */
+/* ========================================================================= */
+
+void chetri_(char *uplo, int *n, _Complex float *a, int *lda, const int *ipiv,
+             _Complex float *work, int *info)
+{
+    /* Phase 5b: Hermitian matrix inversion
+     * Requires: Complex arithmetic, conjugate transpose
+     * Deferred to Phase 5b
+     */
+}
+
+void cblas_chetri(char uplo, int n, _Complex float *a, int lda, const int *ipiv,
+                  _Complex float *work, int *info)
+{
+    /* Phase 5b stub */
+}
+
+/* ========================================================================= */
+/* ZHETRI - LAPACK: Hermitian Matrix Inversion (Complex Double) - Phase 5b  */
+/* ========================================================================= */
+
+void zhetri_(char *uplo, int *n, _Complex double *a, int *lda, const int *ipiv,
+             _Complex double *work, int *info)
+{
+    /* Phase 5b: Hermitian matrix inversion
+     * Requires: Complex arithmetic, conjugate transpose
+     * Deferred to Phase 5b
+     */
+}
+
+void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, const int *ipiv,
+                  _Complex double *work, int *info)
+{
+    /* Phase 5b stub */
+}
+
+/* ========================================================================= */
+/* Packed Variants - Phase 5b                                               */
+/* ========================================================================= */
+
+void ssptri_(char *uplo, int *n, float *ap, const int *ipiv,
+             float *work, int *info)
+{
+    /* Phase 5b: Packed symmetric inversion
+     * Deferred to Phase 5b
+     */
+}
+
+void dsptri_(char *uplo, int *n, double *ap, const int *ipiv,
+             double *work, int *info)
+{
+    /* Phase 5b: Packed symmetric inversion
+     * Deferred to Phase 5b
+     */
+}
