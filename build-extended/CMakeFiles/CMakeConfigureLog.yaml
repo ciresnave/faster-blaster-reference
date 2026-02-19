@@ -3690,7 +3690,7 @@ events:
     message: |
       Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
       Compiler: C:/Program Files/LLVM/bin/clang.exe 
-      Build flags: -O3;-DNDEBUG;-std=c23
+      Build flags: 
       Id flags:  
       
       The output was:
@@ -36832,8 +36832,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-6e1rcf"
-      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-6e1rcf"
+      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-fyxsva"
+      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-fyxsva"
     cmakeVariables:
       CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
       CMAKE_CXX_FLAGS: ""
@@ -36850,17 +36850,17 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-6e1rcf'
+        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-fyxsva'
         
-        Run Build Command(s): C:/bin/ninja.exe -v cmTC_f4f4e
-        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -v -MD -MT CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles\\cmTC_f4f4e.dir\\CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -c "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"
+        Run Build Command(s): C:/bin/ninja.exe -v cmTC_a21cd
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -v -MD -MT CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles\\cmTC_a21cd.dir\\CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -c "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"
         clang version 18.1.8
         Target: x86_64-pc-windows-msvc
         Thread model: posix
         InstalledDir: C:\\PROGRA~1\\LLVM\\bin
         Found HIP installation: C:\\Program Files\\AMD\\ROCm\\6.4\\, version 6.4.50101
          (in-process)
-         "C:\\\\Program Files\\\\LLVM\\\\bin\\\\clang++.exe" -cc1 -triple x86_64-pc-windows-msvc19.29.30159 -emit-obj -mrelax-all -mincremental-linker-compatible -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -gno-column-info -gcodeview -debug-info-kind=constructor "-fdebug-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf" "-object-file-name=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf\\\\CMakeFiles\\\\cmTC_f4f4e.dir\\\\CMakeCXXCompilerABI.cpp.obj" -v "-fcoverage-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf" -resource-dir "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18" -dependency-file "CMakeFiles\\\\cmTC_f4f4e.dir\\\\CMakeCXXCompilerABI.cpp.obj.d" -MT CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -D _MBCS -D _DEBUG -D _DLL -D _MT -internal-isystem "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\ATLMFC\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\include\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\ucrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\shared" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\winrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\cppwinrt" -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fms-extensions -fms-compatibility -fms-compatibility-version=19.29.30159 -std=c++14 -fskip-odr-check-in-gmf -fdelayed-template-parsing -fcxx-exceptions -fexceptions --dependent-lib=msvcrtd -gcodeview -faddrsig -o CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -x c++ "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"
+         "C:\\\\Program Files\\\\LLVM\\\\bin\\\\clang++.exe" -cc1 -triple x86_64-pc-windows-msvc19.29.30159 -emit-obj -mrelax-all -mincremental-linker-compatible -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -gno-column-info -gcodeview -debug-info-kind=constructor "-fdebug-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva" "-object-file-name=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva\\\\CMakeFiles\\\\cmTC_a21cd.dir\\\\CMakeCXXCompilerABI.cpp.obj" -v "-fcoverage-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva" -resource-dir "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18" -dependency-file "CMakeFiles\\\\cmTC_a21cd.dir\\\\CMakeCXXCompilerABI.cpp.obj.d" -MT CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -D _MBCS -D _DEBUG -D _DLL -D _MT -internal-isystem "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\ATLMFC\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\include\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\ucrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\shared" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\winrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\cppwinrt" -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fms-extensions -fms-compatibility -fms-compatibility-version=19.29.30159 -std=c++14 -fskip-odr-check-in-gmf -fdelayed-template-parsing -fcxx-exceptions -fexceptions --dependent-lib=msvcrtd -gcodeview -faddrsig -o CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -x c++ "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"
         clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-windows-msvc
         #include "..." search starts here:
         #include <...> search starts here:
@@ -36874,13 +36874,13 @@ events:
          C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\winrt
          C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\cppwinrt
         End of search list.
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -v -Wl,-v -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_f4f4e.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_f4f4e.lib -Xlinker /pdb:cmTC_f4f4e.pdb -Xlinker /version:0.0     && cd ."
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -v -Wl,-v -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_a21cd.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_a21cd.lib -Xlinker /pdb:cmTC_a21cd.pdb -Xlinker /version:0.0     && cd ."
         clang version 18.1.8
         Target: x86_64-pc-windows-msvc
         Thread model: posix
         InstalledDir: C:\\PROGRA~1\\LLVM\\bin
         Found HIP installation: C:\\Program Files\\AMD\\ROCm\\6.4\\, version 6.4.50101
-         "C:\\\\PROGRA~1\\\\LLVM\\\\bin\\\\lld-link" -out:cmTC_f4f4e.exe "-libpath:C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows" -nologo -debug -v /subsystem:console CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj /MANIFEST:EMBED /implib:cmTC_f4f4e.lib /pdb:cmTC_f4f4e.pdb /version:0.0
+         "C:\\\\PROGRA~1\\\\LLVM\\\\bin\\\\lld-link" -out:cmTC_a21cd.exe "-libpath:C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows" -nologo -debug -v /subsystem:console CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj /MANIFEST:EMBED /implib:cmTC_a21cd.lib /pdb:cmTC_a21cd.pdb /version:0.0
         lld-link: warning: ignoring unknown argument '-v'
         
       exitCode: 0
@@ -36926,17 +36926,17 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        ignore line: [Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-6e1rcf']
+        ignore line: [Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-fyxsva']
         ignore line: []
-        ignore line: [Run Build Command(s): C:/bin/ninja.exe -v cmTC_f4f4e]
-        ignore line: [[1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -v -MD -MT CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles\\cmTC_f4f4e.dir\\CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -c "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"]
+        ignore line: [Run Build Command(s): C:/bin/ninja.exe -v cmTC_a21cd]
+        ignore line: [[1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -v -MD -MT CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -MF CMakeFiles\\cmTC_a21cd.dir\\CMakeCXXCompilerABI.cpp.obj.d -o CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -c "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"]
         ignore line: [clang version 18.1.8]
         ignore line: [Target: x86_64-pc-windows-msvc]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: C:\\PROGRA~1\\LLVM\\bin]
         ignore line: [Found HIP installation: C:\\Program Files\\AMD\\ROCm\\6.4\\  version 6.4.50101]
         ignore line: [ (in-process)]
-        ignore line: [ "C:\\\\Program Files\\\\LLVM\\\\bin\\\\clang++.exe" -cc1 -triple x86_64-pc-windows-msvc19.29.30159 -emit-obj -mrelax-all -mincremental-linker-compatible -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -gno-column-info -gcodeview -debug-info-kind=constructor "-fdebug-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf" "-object-file-name=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf\\\\CMakeFiles\\\\cmTC_f4f4e.dir\\\\CMakeCXXCompilerABI.cpp.obj" -v "-fcoverage-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-6e1rcf" -resource-dir "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18" -dependency-file "CMakeFiles\\\\cmTC_f4f4e.dir\\\\CMakeCXXCompilerABI.cpp.obj.d" -MT CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -D _MBCS -D _DEBUG -D _DLL -D _MT -internal-isystem "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\ATLMFC\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\include\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\ucrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\shared" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\winrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\cppwinrt" -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fms-extensions -fms-compatibility -fms-compatibility-version=19.29.30159 -std=c++14 -fskip-odr-check-in-gmf -fdelayed-template-parsing -fcxx-exceptions -fexceptions --dependent-lib=msvcrtd -gcodeview -faddrsig -o CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -x c++ "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"]
+        ignore line: [ "C:\\\\Program Files\\\\LLVM\\\\bin\\\\clang++.exe" -cc1 -triple x86_64-pc-windows-msvc19.29.30159 -emit-obj -mrelax-all -mincremental-linker-compatible -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=none -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -gno-column-info -gcodeview -debug-info-kind=constructor "-fdebug-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva" "-object-file-name=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva\\\\CMakeFiles\\\\cmTC_a21cd.dir\\\\CMakeCXXCompilerABI.cpp.obj" -v "-fcoverage-compilation-dir=C:\\\\Users\\\\cires\\\\OneDrive\\\\Documents\\\\projects\\\\faster-blaster-reference\\\\build-extended\\\\CMakeFiles\\\\CMakeScratch\\\\TryCompile-fyxsva" -resource-dir "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18" -dependency-file "CMakeFiles\\\\cmTC_a21cd.dir\\\\CMakeCXXCompilerABI.cpp.obj.d" -MT CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -sys-header-deps -D _MBCS -D _DEBUG -D _DLL -D _MT -internal-isystem "C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\ATLMFC\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2019\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.29.30133\\\\include" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\include\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\ucrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\shared" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\um" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\winrt" -internal-isystem "C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\include\\\\10.0.26100.0\\\\cppwinrt" -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fms-extensions -fms-compatibility -fms-compatibility-version=19.29.30159 -std=c++14 -fskip-odr-check-in-gmf -fdelayed-template-parsing -fcxx-exceptions -fexceptions --dependent-lib=msvcrtd -gcodeview -faddrsig -o CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -x c++ "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp"]
         ignore line: [clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-windows-msvc]
         ignore line: [#include "..." search starts here:]
         ignore line: [#include <...> search starts here:]
@@ -36950,24 +36950,24 @@ events:
         ignore line: [ C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\winrt]
         ignore line: [ C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\cppwinrt]
         ignore line: [End of search list.]
-        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -v -Wl,-v -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_f4f4e.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_f4f4e.lib -Xlinker /pdb:cmTC_f4f4e.pdb -Xlinker /version:0.0     && cd ."]
+        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -v -Wl,-v -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_a21cd.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_a21cd.lib -Xlinker /pdb:cmTC_a21cd.pdb -Xlinker /version:0.0     && cd ."]
         ignore line: [clang version 18.1.8]
         ignore line: [Target: x86_64-pc-windows-msvc]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: C:\\PROGRA~1\\LLVM\\bin]
         ignore line: [Found HIP installation: C:\\Program Files\\AMD\\ROCm\\6.4\\  version 6.4.50101]
-        link line: [ "C:\\\\PROGRA~1\\\\LLVM\\\\bin\\\\lld-link" -out:cmTC_f4f4e.exe "-libpath:C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows" -nologo -debug -v /subsystem:console CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj /MANIFEST:EMBED /implib:cmTC_f4f4e.lib /pdb:cmTC_f4f4e.pdb /version:0.0]
+        link line: [ "C:\\\\PROGRA~1\\\\LLVM\\\\bin\\\\lld-link" -out:cmTC_a21cd.exe "-libpath:C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows" -nologo -debug -v /subsystem:console CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj /MANIFEST:EMBED /implib:cmTC_a21cd.lib /pdb:cmTC_a21cd.pdb /version:0.0]
           arg [C:\\\\PROGRA~1\\\\LLVM\\\\bin\\\\lld-link] ==> ignore
-          arg [-out:cmTC_f4f4e.exe] ==> ignore
+          arg [-out:cmTC_a21cd.exe] ==> ignore
           arg [-libpath:C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows] ==> dir [C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows]
           arg [-nologo] ==> ignore
           arg [-debug] ==> ignore
           arg [-v] ==> ignore
           arg [/subsystem:console] ==> ignore
-          arg [CMakeFiles/cmTC_f4f4e.dir/CMakeCXXCompilerABI.cpp.obj] ==> ignore
+          arg [CMakeFiles/cmTC_a21cd.dir/CMakeCXXCompilerABI.cpp.obj] ==> ignore
           arg [/MANIFEST:EMBED] ==> ignore
-          arg [/implib:cmTC_f4f4e.lib] ==> ignore MSVC link option
-          arg [/pdb:cmTC_f4f4e.pdb] ==> ignore
+          arg [/implib:cmTC_a21cd.lib] ==> ignore MSVC link option
+          arg [/pdb:cmTC_a21cd.pdb] ==> ignore
           arg [/version:0.0] ==> ignore
         linker tool for 'CXX': C:/PROGRA~1/LLVM/bin/lld-link
         collapse library dir [C:\\\\Program Files\\\\LLVM\\\\lib\\\\clang\\\\18\\\\lib\\\\windows] ==> [C:/Program Files/LLVM/lib/clang/18/lib/windows]
@@ -37021,8 +37021,8 @@ events:
     checks:
       - "Detecting CXX compile features"
     directories:
-      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-mbh7d1"
-      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-mbh7d1"
+      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-ygs1y0"
+      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-ygs1y0"
     cmakeVariables:
       CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
       CMAKE_CXX_FLAGS: ""
@@ -37038,11 +37038,11 @@ events:
       variable: "CMAKE_CXX_FEATURE_TEST"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-mbh7d1'
+        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-ygs1y0'
         
-        Run Build Command(s): C:/bin/ninja.exe -v cmTC_82e5e
-        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -std=c++14 -MD -MT CMakeFiles/cmTC_82e5e.dir/feature_tests.cxx.obj -MF CMakeFiles\\cmTC_82e5e.dir\\feature_tests.cxx.obj.d -o CMakeFiles/cmTC_82e5e.dir/feature_tests.cxx.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-mbh7d1/feature_tests.cxx
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_82e5e.dir/feature_tests.cxx.obj -o cmTC_82e5e.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_82e5e.lib -Xlinker /pdb:cmTC_82e5e.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        Run Build Command(s): C:/bin/ninja.exe -v cmTC_b51e9
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -std=c++14 -MD -MT CMakeFiles/cmTC_b51e9.dir/feature_tests.cxx.obj -MF CMakeFiles\\cmTC_b51e9.dir\\feature_tests.cxx.obj.d -o CMakeFiles/cmTC_b51e9.dir/feature_tests.cxx.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-ygs1y0/feature_tests.cxx
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_b51e9.dir/feature_tests.cxx.obj -o cmTC_b51e9.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_b51e9.lib -Xlinker /pdb:cmTC_b51e9.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
         
       exitCode: 0
   -
@@ -37057,8 +37057,8 @@ events:
     checks:
       - "Detecting CXX compile features"
     directories:
-      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-qx52ss"
-      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-qx52ss"
+      source: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-nycv8s"
+      binary: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-nycv8s"
     cmakeVariables:
       CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
       CMAKE_CXX_FLAGS: ""
@@ -37074,11 +37074,11 @@ events:
       variable: "CMAKE_CXX_FEATURE_TEST"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-qx52ss'
+        Change Dir: 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-nycv8s'
         
-        Run Build Command(s): C:/bin/ninja.exe -v cmTC_46eea
-        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -std=c++14 -MD -MT CMakeFiles/cmTC_46eea.dir/feature_tests.cxx.obj -MF CMakeFiles\\cmTC_46eea.dir\\feature_tests.cxx.obj.d -o CMakeFiles/cmTC_46eea.dir/feature_tests.cxx.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-qx52ss/feature_tests.cxx
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_46eea.dir/feature_tests.cxx.obj -o cmTC_46eea.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_46eea.lib -Xlinker /pdb:cmTC_46eea.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        Run Build Command(s): C:/bin/ninja.exe -v cmTC_fd718
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -D_MBCS  -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview   -std=c++14 -MD -MT CMakeFiles/cmTC_fd718.dir/feature_tests.cxx.obj -MF CMakeFiles\\cmTC_fd718.dir\\feature_tests.cxx.obj.d -o CMakeFiles/cmTC_fd718.dir/feature_tests.cxx.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/CMakeScratch/TryCompile-nycv8s/feature_tests.cxx
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE -nostartfiles -nostdlib -g -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -g -Xclang -gcodeview -fuse-ld=lld -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_fd718.dir/feature_tests.cxx.obj -o cmTC_fd718.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_fd718.lib -Xlinker /pdb:cmTC_fd718.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
         
       exitCode: 0
 ...
