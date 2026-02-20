@@ -1,5 +1,4 @@
 #include <math.h>
-#include <complex.h>
 
 /* SLANTR - Single-precision triangular matrix norm */
 float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, int lda, float *work)

@@ -1,5 +1,4 @@
 #include <math.h>
-#include <complex.h>
 
 /* CLANGE - Complex single-precision general matrix norm */
 float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, float *work) {

@@ -1,5 +1,4 @@
 #include <math.h>
-#include <complex.h>
 
 /* ZLANGE - Complex double-precision general matrix norm */
 double zlange_ref(char norm, int m, int n, const double _Complex *a, int lda, double *work) {
