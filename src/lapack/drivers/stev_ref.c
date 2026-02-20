@@ -14,6 +14,7 @@
 
 #include <math.h>
 #include <string.h>
+#include <stdlib.h>
 
 #define FB_EPS 2.2204e-16
 #define FB_SAFE 1.5e-40
@@ -317,36 +318,190 @@ void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, doubl
 }
 
 /* ============================================================================
- * SSTEVX/DSTEVX/SSTEVD/DSTEVD/SSTEVR/DSTEVR - Extended variants (STUBS)
+ * SSTEVX/DSTEVX - Tridiagonal eigenvalue solver with range selection (STUBS)
  * ============================================================================ */
 void sstevx_(char *jobz, char *range, int *n, float *d, float *e,
              float *vl, float *vu, int *il, int *iu, float *abstol,
              int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *info)
 {
+    /* Extended variant: compute selected eigenvalues/eigenvectors
+     * RANGE='A': all eigenvalues
+     * RANGE='V': eigenvalues in interval [VL, VU]
+     * RANGE='I': eigenvalues with indices from IL to IU
+     * 
+     * This is a reference implementation that calls the full eigenvalue solver
+     * and selects the desired range. Production code would use more efficient
+     * algorithms (bisection for eigenvalues, inverse iteration for eigenvectors).
+     */
+    
     *info = 0;
-    /* Stub: Range selection + error bounds */
+    int i, j, k, full_m;
+    int compute_ev = (*jobz == 'V' || *jobz == 'v');
+    
+    if (*n <= 0) {
+        *m = 0;
+        return;
+    }
+    
+    /* Call full eigenvalue solver */
+    float *d_copy = (float *)malloc((*n) * sizeof(float));
+    float *e_copy = (float *)malloc((*n) * sizeof(float));
+    float *z_full = (float *)malloc((*n) * (*n) * sizeof(float));
+    float *work_full = (float *)malloc(3 * (*n) * sizeof(float));
+    
+    memcpy(d_copy, d, (*n) * sizeof(float));
+    memcpy(e_copy, e, (*n) * sizeof(float));
+    
+    sstev_(jobz, n, d_copy, e_copy, z_full, n, work_full, info);
+    if (*info != 0) {
+        free(d_copy);
+        free(e_copy);
+        free(z_full);
+        free(work_full);
+        return;
+    }
+    
+    /* Select eigenvalues based on range */
+    *m = 0;
+    if (*range == 'A' || *range == 'a') {
+        *m = *n;
+        for (i = 0; i < *n; i++) {
+            w[i] = d_copy[i];
+            if (compute_ev) {
+                for (j = 0; j < *n; j++) {
+                    z[j + i * (*ldz)] = z_full[j + i * (*n)];
+                }
+            }
+        }
+    } else if (*range == 'V' || *range == 'v') {
+        /* Select eigenvalues in [VL, VU] */
+        for (i = 0; i < *n; i++) {
+            if (d_copy[i] >= *vl && d_copy[i] <= *vu) {
+                w[*m] = d_copy[i];
+                if (compute_ev) {
+                    for (j = 0; j < *n; j++) {
+                        z[j + (*m) * (*ldz)] = z_full[j + i * (*n)];
+                    }
+                }
+                (*m)++;
+            }
+        }
+    } else if (*range == 'I' || *range == 'i') {
+        /* Select eigenvalues with indices IL to IU (1-based) */
+        int il_0 = *il - 1;
+        int iu_0 = *iu - 1;
+        for (i = il_0; i <= iu_0 && i < *n; i++) {
+            w[*m] = d_copy[i];
+            if (compute_ev) {
+                for (j = 0; j < *n; j++) {
+                    z[j + (*m) * (*ldz)] = z_full[j + i * (*n)];
+                }
+            }
+            (*m)++;
+        }
+    }
+    
+    free(d_copy);
+    free(e_copy);
+    free(z_full);
+    free(work_full);
 }
 
 void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
              double *vl, double *vu, int *il, int *iu, double *abstol,
              int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *info)
 {
+    /* Extended variant: compute selected eigenvalues/eigenvectors
+     * RANGE='A': all eigenvalues
+     * RANGE='V': eigenvalues in interval [VL, VU]
+     * RANGE='I': eigenvalues with indices from IL to IU (1-based)
+     */
+    
     *info = 0;
-    /* Stub: Range selection + error bounds */
+    int i, j, k, full_m;
+    int compute_ev = (*jobz == 'V' || *jobz == 'v');
+    
+    if (*n <= 0) {
+        *m = 0;
+        return;
+    }
+    
+    /* Call full eigenvalue solver */
+    double *d_copy = (double *)malloc((*n) * sizeof(double));
+    double *e_copy = (double *)malloc((*n) * sizeof(double));
+    double *z_full = (double *)malloc((*n) * (*n) * sizeof(double));
+    double *work_full = (double *)malloc(3 * (*n) * sizeof(double));
+    
+    memcpy(d_copy, d, (*n) * sizeof(double));
+    memcpy(e_copy, e, (*n) * sizeof(double));
+    
+    dstev_(jobz, n, d_copy, e_copy, z_full, n, work_full, info);
+    if (*info != 0) {
+        free(d_copy);
+        free(e_copy);
+        free(z_full);
+        free(work_full);
+        return;
+    }
+    
+    /* Select eigenvalues based on range */
+    *m = 0;
+    if (*range == 'A' || *range == 'a') {
+        *m = *n;
+        for (i = 0; i < *n; i++) {
+            w[i] = d_copy[i];
+            if (compute_ev) {
+                for (j = 0; j < *n; j++) {
+                    z[j + i * (*ldz)] = z_full[j + i * (*n)];
+                }
+            }
+        }
+    } else if (*range == 'V' || *range == 'v') {
+        /* Select eigenvalues in [VL, VU] */
+        for (i = 0; i < *n; i++) {
+            if (d_copy[i] >= *vl && d_copy[i] <= *vu) {
+                w[*m] = d_copy[i];
+                if (compute_ev) {
+                    for (j = 0; j < *n; j++) {
+                        z[j + (*m) * (*ldz)] = z_full[j + i * (*n)];
+                    }
+                }
+                (*m)++;
+            }
+        }
+    } else if (*range == 'I' || *range == 'i') {
+        /* Select eigenvalues with indices IL to IU (1-based) */
+        int il_0 = *il - 1;
+        int iu_0 = *iu - 1;
+        for (i = il_0; i <= iu_0 && i < *n; i++) {
+            w[*m] = d_copy[i];
+            if (compute_ev) {
+                for (j = 0; j < *n; j++) {
+                    z[j + (*m) * (*ldz)] = z_full[j + i * (*n)];
+                }
+            }
+            (*m)++;
+        }
+    }
+    
+    free(d_copy);
+    free(e_copy);
+    free(z_full);
+    free(work_full);
 }
 
 void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz,
              float *work, int *lwork, int *iwork, int *liwork, int *info)
 {
     *info = 0;
-    /* Stub: Divide-and-conquer algorithm */
+    /* Phase 5b: Divide-and-conquer algorithm - Deferred */
 }
 
 void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz,
              double *work, int *lwork, int *iwork, int *liwork, int *info)
 {
     *info = 0;
-    /* Stub: Divide-and-conquer algorithm */
+    /* Phase 5b: Divide-and-conquer algorithm - Deferred */
 }
 
 void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
@@ -355,7 +510,7 @@ void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
              int *iwork, int *liwork, int *info)
 {
     *info = 0;
-    /* Stub: Relatively robust representation algorithm */
+    /* Phase 5b: Relatively robust representation algorithm - Deferred */
 }
 
 void dstevr_(char *jobz, char *range, int *n, double *d, double *e,
@@ -364,5 +519,5 @@ void dstevr_(char *jobz, char *range, int *n, double *d, double *e,
              int *iwork, int *liwork, int *info)
 {
     *info = 0;
-    /* Stub: Relatively robust representation algorithm */
+    /* Phase 5b: Relatively robust representation algorithm - Deferred */
 }
