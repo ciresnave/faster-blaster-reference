@@ -1,6 +1,7 @@
 /* zbserr - Report BLAS/LAPACK error */
 #include <stdio.h>
 #include <blas_reference.h>
+#include <math.h>
 
 LAPACK_AUX void zbserr_(char *srname, int *info) {
   if (!srname || !info)

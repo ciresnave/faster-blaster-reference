@@ -1,5 +1,6 @@
 #include <blas_reference.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
+#include <math.h>
 
 /* zsyr2kx - double_complex symmetric rank-2k update */
 LAPACK_AUX

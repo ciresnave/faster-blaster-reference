@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
-#include <complex.h>
 /* * * @file ctrsm.c * @brief CTRSM - Complex Triangular Solve with Multiple
  * Right-Hand Sides * * Solves op(A)*X = alpha*B or X*op(A) = alpha*B * where
  * op(A) = A, A**T, or A**H */

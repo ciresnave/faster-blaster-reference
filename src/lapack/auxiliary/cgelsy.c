@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void cgelsy_(int *m, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *jpvt,
                         float _Complex *rcond, int *rank, float _Complex *work, int *lwork, int *info) {
     *info = 0;

@@ -1,6 +1,6 @@
 /* LU factorization of banded matrix with partial pivoting */
 #include <blas_reference.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <math.h>
 
 void cgbtrf_(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,

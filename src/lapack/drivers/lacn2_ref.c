@@ -1,6 +1,8 @@
-#include <stdlib.h>
+#include "../../../include/complex_math_builtins.h"
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
+
 
 /* SLACN2 - Estimate single-precision matrix norm using Hager's algorithm */
 int slacn2_ref(int n, float *v, float *x, int *isgn, float *est, int *kase, int *iseed)

@@ -1,6 +1,7 @@
 /* ctpmv2 - Triangular packed matrix-vector multiply (improved) */
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void ctpmv2_(char *uplo, char *trans, char *diag, int *n,
                            float *ap, float *x, int *incx) {
   if (!uplo || !trans || !diag || !n || !ap || !x || !incx)

@@ -4,6 +4,7 @@
  */
 
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zcon3_(int *n, double *a, int *lda, double *anorm,
                           double *rcond, int *info) {
   *info = 0;

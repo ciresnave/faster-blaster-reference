@@ -1,6 +1,7 @@
 /* zherkx - Hermitian rank-k update (extended) */
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zherkx_(char *uplo, char *trans, int *n, int *k,
                            double *alpha, double *a, int *lda, double *beta,
                            double *c, int *ldc) {

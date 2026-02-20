@@ -5,7 +5,6 @@
  *
  * CSPR2: AP := AP + alpha*x*y^T + conj(alpha)*y*x^T (Symmetric packed rank-2 update)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex conj_f(float_complex a) {

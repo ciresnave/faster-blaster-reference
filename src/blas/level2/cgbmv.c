@@ -3,7 +3,6 @@
  * @file cgbmv.c
  * @brief CGBMV: y := alpha*A*x + beta*y (general banded)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex cmul_f(float_complex a, float_complex b) {

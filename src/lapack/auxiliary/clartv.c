@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void clartv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
                         int *incc) {
     int nn = *n, ix = 0, iy = 0, ic = 0;

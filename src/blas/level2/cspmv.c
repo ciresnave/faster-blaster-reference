@@ -5,7 +5,6 @@
  *
  * CSPMV: y := alpha*A*x + beta*y where A is symmetric packed
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex cmul_f(float_complex a, float_complex b) {

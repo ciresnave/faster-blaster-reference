@@ -18,7 +18,6 @@ Matrix-Matrix multiply)
  * Double precision provides ~15-17 decimal digits of accuracy for each
 component.
  */
-#include <complex.h>
 #include <blas_reference.h>
 #include <math.h>
 #include <string.h>

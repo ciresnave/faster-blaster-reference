@@ -3,7 +3,6 @@
  * @file zgbmv.c
  * @brief ZGBMV: y := alpha*A*x + beta*y (general banded)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex cmul_d(double_complex a, double_complex b) {

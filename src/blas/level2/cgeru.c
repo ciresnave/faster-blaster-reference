@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* cgeru - Rank-1 update unconjugated (complex single) */
 BLAS_L2_KERNEL

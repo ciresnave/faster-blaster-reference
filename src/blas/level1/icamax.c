@@ -7,7 +7,6 @@
  * Returns 1-based index for BLAS compatibility.
  */
 #include <blas_reference.h>
-#include <complex.h>
 
 /**
  * Complex single precision index of maximum absolute value (1-based indexing)

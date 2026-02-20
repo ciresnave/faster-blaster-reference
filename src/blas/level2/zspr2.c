@@ -5,7 +5,6 @@
  *
  * ZSPR2: AP := AP + alpha*x*y^T + conj(alpha)*y*x^T (Symmetric packed rank-2 update)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex conj_d(double_complex a) {

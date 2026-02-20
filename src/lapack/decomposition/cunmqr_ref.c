@@ -1,5 +1,5 @@
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /**
  * CUNMQR - Apply unitary matrix Q from QR factorization (complex single precision)

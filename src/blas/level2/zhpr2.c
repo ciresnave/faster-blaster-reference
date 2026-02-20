@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* Helper functions for complex arithmetic */
 static inline double_complex conj_z(double_complex a) {

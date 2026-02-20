@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* ZROT - Apply plane rotation to a pair of double-complex vectors
    zx := c*zx + s*zy

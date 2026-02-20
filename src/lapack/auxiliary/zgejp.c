@@ -1,5 +1,6 @@
 /* zgejp - Apply Jacobi pivot permutation */
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zgejp_(int *m, int *n, double *a, int *lda, int *ipiv,
                           int *info) {
   if (!m || !n || !a || !lda || !ipiv || !info) {

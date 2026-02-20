@@ -15,7 +15,6 @@ Matrix-Matrix multiply)
  * 3. SIMPLICITY - Clear, understandable code
  * 4. NOT PERFORMANCE - intentionally simple (no SIMD, no blocking)
  */
-#include <complex.h>
 #include <blas_reference.h>
 #include <math.h>
 #include <string.h>

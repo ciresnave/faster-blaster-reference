@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /**
  * @file zherk.c

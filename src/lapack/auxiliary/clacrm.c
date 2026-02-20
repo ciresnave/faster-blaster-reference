@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void clacrm_(int *m, int *n, float _Complex *a, int *lda, float *b, int *ldb, float _Complex *c, int *ldc) {
     int mm = *m, nn = *n, ldav = *lda, ldbv = *ldb, ldcv = *ldc;
 

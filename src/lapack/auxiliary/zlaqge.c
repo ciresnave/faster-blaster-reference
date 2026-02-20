@@ -1,4 +1,4 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <math.h>
 LAPACK_AUX void zlaqge_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c, double *rowcnd,

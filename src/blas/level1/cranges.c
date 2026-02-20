@@ -1,6 +1,5 @@
 /* cranges - Complex single precision range statistics (min, max, range by magnitude) */
 #include <math.h>
-#include <complex.h>
 #include <float.h>
 
 /*

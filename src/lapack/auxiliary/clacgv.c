@@ -1,6 +1,7 @@
 /* clacgv - Conjugate complex vector */
 #include <blas_reference.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
+#include <math.h>
 
 LAPACK_AUX void clacgv_(int *n, float _Complex *x, int *incx) {
     int nn = n ? *n : 0;

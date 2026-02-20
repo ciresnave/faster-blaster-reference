@@ -1,5 +1,6 @@
 /* ZPPEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
+#include <math.h>
 void zppequ_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */

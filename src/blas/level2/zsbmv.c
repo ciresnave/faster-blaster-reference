@@ -6,7 +6,6 @@
 
 #include <blas_complex.h>
 #include <blas_reference.h>
-#include <complex.h>
 
 
 /**

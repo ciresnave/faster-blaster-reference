@@ -4,7 +4,6 @@
  * @brief CROTG: compute complex Givens rotation
  */
 #include <blas_reference.h>
-#include <complex.h>
 #include <math.h>
 
 

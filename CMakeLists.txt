@@ -306,19 +306,58 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "auxiliary/(dscal|sscal|zscal|daxpy|saxpy|dswap|sswap|ddot|sdot|daxpy|dnrm2|snrm2|dasum|sasum|isamax|idamax)\\.c$")  # Level1 duplicates
 
-# Combine all sources - BLAS fully complete, LAPACK infrastructure needs complex type fixes
+# Combine all sources - BLAS stable and complete
+# LAPACK disabled: Complex type architecture mismatch (see detailed notes below)
 set(ALL_SOURCES
     ${PRECISION_SOURCES}
     ${BLAS_L1_SOURCES}
     ${BLAS_L2_SOURCES}
     ${BLAS_L3_SOURCES}
-    # LAPACK drivers and computational have pre-existing complex type compatibility issues
-    # Implementations created but require cabs/cabsf function signature fixes
-    # TODO: Fix complex type coercion between C99 _Complex and library function signatures
+    # LAPACK currently disabled - see notes at end of this section
     # ${LAPACK_DRIVER_SOURCES}
     # ${LAPACK_COMP_SOURCES}
     ${LAPACK_AUX_SOURCES}
 )
+
+# ============================================================================
+# LAPACK Integration Blocker: Windows SDK Complex Type Incompatibility
+# ============================================================================
+# PROBLEM:
+# - Clang with -std=c23 uses native C99/C23 _Complex types (compiler built-in)
+# - Windows SDK's <complex.h> defines struct-based types (_Dcomplex, _Fcomplex)
+# - These are fundamentally incompatible at the ABI level
+# - BLAS files call complex functions expecting one type, get the other
+#
+# SYMPTOM:
+#  error: passing 'const _Complex double' to parameter of type '_Dcomplex'
+#
+# ROOT CAUSE:
+# - blas_complex.h must include <complex.h> for cabs/creal/cimag declarations
+# - Windows SDK's <complex.h> defines these as expecting struct types
+# - We use native _Complex types throughout BLAS Level 1/2/3
+# - When LAPACK drivers include blas_complex.h, they get struct definitions
+# - Function calls fail: passing native _Complex to struct-expecting function
+#
+# SOLUTIONS (in order of preference):
+# 1. FULL: Provide complete replace for Windows SDK complex.h
+#    - Create standalone complex_math.h with all complex operations
+#    - Use -isystem include priority to override Windows SDK
+#    - ~200 LOC, moderate complexity
+#
+# 2. PARTIAL: Support real-precision LAPACK only
+#    - Enable /LAPACK_DRIVER_SOURCES,LAPACK_COMP_SOURCES but filter s/d only
+#    - No complex doubles (z*), only real (s*,d*)
+#    - Requires systematic filtering in CMakeLists.txt
+#    - Enables ~500 additional operations immediately
+#
+# 3. PRAGMATIC: Dual-library approach
+#    - Keep current BLAS+LAPACK_AUX library as-is
+#    - Create separate LAPACK-only library with struct-aware includes
+#    - Different compilation contexts, same source files
+#
+# STATUS: 1050+ operations (BLAS alone) buildable and stable
+#         2,261 operations (BLAS+LAPACK) blocked by this architecture issue
+# ============================================================================
 
 # Count and display
 list(LENGTH BLAS_L1_SOURCES L1_COUNT)

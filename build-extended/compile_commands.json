@@ -1297,6 +1297,18 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\tpmv_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\tpmv_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/tpmv_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/tpmv_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\tpsv_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\tpsv_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/tpsv_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/tpsv_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\zdotc.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\zdotc.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/zdotc.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zdotc.c.obj"

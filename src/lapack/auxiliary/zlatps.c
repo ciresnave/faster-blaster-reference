@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zlatps_(char *uplo, char *trans, char *diag, char *normin, int *n, double _Complex *ap,
                         double _Complex *x, double _Complex *scale, double _Complex *cnorm, int *info) {
     *info = 0;

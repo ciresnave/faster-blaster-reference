@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void clatrd_(char *uplo, int *n, int *nb, float _Complex *a, int *lda, float _Complex *e,
                         float _Complex *tau, float _Complex *w, int *ldw) {
     int nn = *n, nbb = *nb;

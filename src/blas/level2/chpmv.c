@@ -5,7 +5,6 @@
  *
  * CHPMV: y := alpha*A*x + beta*y where A is Hermitian packed
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex conj_f(float_complex a) { return (float_complex){__real__(a), -__imag__(a)}; }

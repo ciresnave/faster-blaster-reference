@@ -5,7 +5,6 @@
  *
  * ZHER: A := A + alpha*x*conj(x)^T (Hermitian rank-1 update)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex conj_d(double_complex a) {

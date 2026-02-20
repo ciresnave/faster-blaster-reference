@@ -1,6 +1,6 @@
 /* clarfg - Generate Householder reflection (complex single precision) */
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /**
  * CLARFG - Generate an elementary reflector (Householder reflection) - complex single precision

@@ -5,7 +5,6 @@
  *
  * ZHER2: A := A + alpha*x*conj(y)^T + conj(alpha)*y*conj(x)^T
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex conj_d(double_complex a) {

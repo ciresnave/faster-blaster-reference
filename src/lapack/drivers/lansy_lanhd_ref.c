@@ -1,5 +1,6 @@
+#include "../../../include/complex_math_builtins.h"
 #include <math.h>
-#include <complex.h>
+
 
 /* SLANSY - Single-precision symmetric matrix norm */
 float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work)

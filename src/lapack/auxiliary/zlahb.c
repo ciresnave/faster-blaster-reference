@@ -1,5 +1,6 @@
 #include "blas_attributes.h"
 #include "blas_complex.h"
+#include <math.h>
 /* zlahb - Prepare Hermitian band matrix (double_complex) */
 
 LAPACK_AUX

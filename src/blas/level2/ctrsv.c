@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
-#include <complex.h>
 
 /* Helper function for complex conjugation */
 static inline float_complex conj_c(float_complex a) {

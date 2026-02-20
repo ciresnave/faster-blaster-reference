@@ -1,7 +1,8 @@
 /* zgbmvx - Extended band matrix-vector multiply */
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
+#include <math.h>
 LAPACK_AUX void zgbmvx_(char *trans, int *m, int *n, int *kl, int *ku,
                            float *alpha, float *ab, int *ldab, float *x,
                            int *incx, float *beta, float *y, int *incy) {

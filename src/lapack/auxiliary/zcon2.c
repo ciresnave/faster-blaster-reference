@@ -3,6 +3,7 @@
  * @brief ZCON2 - Complex condition estimate (double)
  */
 #include <blas_reference.h>
+#include <math.h>
 
 LAPACK_AUX void zcon2_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info) {
     *info = 0;

@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <math.h>
 
 extern void zlartg_(double _Complex *, double _Complex *, double *, double _Complex *, double _Complex *);

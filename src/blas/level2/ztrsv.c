@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
-#include <complex.h>
 
 /* Helper: Complex conjugation for double precision */
 static inline double_complex conj_z(double_complex a) {

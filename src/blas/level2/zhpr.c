@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* zhpr - Hermitian packed rank-1 update (complex double) */
 BLAS_L2_KERNEL

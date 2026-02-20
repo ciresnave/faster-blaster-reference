@@ -5,6 +5,7 @@
  */
 
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
                            double *a, int *lda) {
   if (!a || !alpha_re || !alpha_im)

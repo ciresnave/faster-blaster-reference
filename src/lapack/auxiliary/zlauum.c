@@ -1,5 +1,6 @@
 #include <blas_reference.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
+#include <math.h>
 
 extern void zlauu2_(char *, int *, double _Complex *, int *, int *);
 

@@ -1,5 +1,5 @@
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZTRTRI - Compute inverse of triangular matrix (complex double precision)

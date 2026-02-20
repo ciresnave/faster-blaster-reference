@@ -1,5 +1,6 @@
 /* ZUNGRQ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
+#include <math.h>
 void zungrq_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */

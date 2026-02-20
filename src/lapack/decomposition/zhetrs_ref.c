@@ -1,5 +1,5 @@
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZHETRS - Solve Hermitian matrix system A*X=B (complex double precision)

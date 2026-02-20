@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /**
  * CLARF - Apply an elementary reflector H to a general matrix C (complex single precision)

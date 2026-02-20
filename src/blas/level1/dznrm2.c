@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 #include <math.h>
 
 /* dznrm2 - Euclidean norm of complex double vector */

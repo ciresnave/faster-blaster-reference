@@ -6,6 +6,7 @@
  */
 
 #include <string.h>
+#include <math.h>
 
 void sgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond, float *work, int *iwork, int *info)
 {

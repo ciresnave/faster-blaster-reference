@@ -2,6 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <string.h>
+#include <math.h>
 
 LAPACK_AUX void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
     if (*uplo == 'U' || *uplo == 'u') {

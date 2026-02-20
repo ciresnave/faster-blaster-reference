@@ -5,7 +5,6 @@
  *
  * ZHBMV: y := alpha*A*x + beta*y where A is Hermitian banded
  */
-#include <complex.h>
 #include <blas_reference.h>
 #include <math.h>
 

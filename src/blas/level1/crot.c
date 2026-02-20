@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* crot - Apply plane rotation (complex single) */
 BLAS_L1_KERNEL

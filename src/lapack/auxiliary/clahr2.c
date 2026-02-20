@@ -1,5 +1,5 @@
 /* clahr2 - Reduce first nb columns to upper Hessenberg form (blocked) */
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
 #include <math.h>

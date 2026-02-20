@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <complex.h>
 
 /* zgerc - Rank-1 update conjugated (complex double) */
 BLAS_L2_KERNEL

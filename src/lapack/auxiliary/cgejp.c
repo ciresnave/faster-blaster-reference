@@ -1,6 +1,7 @@
 /* cgejp - Apply Jacobi pivot permutation (single complex) */
 #include "blas_complex.h"
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void cgejp_(int *m, int *n, float *a, int *lda, int *ipiv,
                           int *info) {
   if (!m || !n || !a || !lda || !ipiv || !info) {

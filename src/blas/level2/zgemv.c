@@ -1,6 +1,5 @@
 #include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
-#include <complex.h>
 /* zgemv - General matrix-vector multiply (complex double) */
 BLAS_L2_KERNEL
 void zgemv_(char *trans, int *m, int *n, double_complex *alpha, double_complex *a, int *lda, double_complex *x,

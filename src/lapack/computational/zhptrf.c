@@ -1,5 +1,6 @@
 /* ZHPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
+#include <math.h>
 void zhptrf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */

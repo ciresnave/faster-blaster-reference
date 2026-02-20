@@ -1,5 +1,6 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
+#include <math.h>
 /* zberb - Complex BLAS error bound (backward)  *   * Purpose:  * Returns the
  * backward error bound for double_complex BLAS operations  * This is the
  * machine epsilon (DBL_EPSILON) for double precision  *   * Parameters:  * berr

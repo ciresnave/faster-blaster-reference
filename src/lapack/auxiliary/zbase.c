@@ -5,6 +5,7 @@
  */
 
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zbase_(int *n, double *a, int *lda, int *info) {
   *info = 0;
   if (!a) {

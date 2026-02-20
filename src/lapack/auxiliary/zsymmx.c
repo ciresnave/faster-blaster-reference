@@ -2,6 +2,7 @@
 #include "blas_complex.h"
 LAPACK_AUX
 #include <blas_reference.h>
+#include <math.h>
 /* zsymmx - double_complex symmetric matrix multiply C := alpha*A*B + beta*C    * or C := alpha*B*A + beta*C */                                                #include<ctype.h> void zsymmx_(char *side, char *uplo, int *m, int *n, double *alpha, double *a, int *lda, double *b,   int *ldb, double *beta, double *c, int *ldc){    if (!a || !b || !c) return;                                                 int mm = *m, nn = *n, ldaa = *lda, ldbb = *ldb, ldcc = *ldc;                char sd = toupper(*side); char up = toupper(*uplo);                         double alpha_r = alpha[0], alpha_i = alpha[1];                              double beta_r = beta[0], beta_i = beta[1];                                  if (mm <= 0 ||                                                              nn <= 0) return; // Scale C by beta     for (int j = 0; j < nn; j++) {
                          // for (int i = 0; i < mm; i++) {             int idx =
                          // 2*(i + j*ldcc);             double cr = c[idx], ci =

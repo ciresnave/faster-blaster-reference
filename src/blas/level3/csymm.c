@@ -3,7 +3,6 @@
  * @file csymm.c
  * @brief CSYMM: C := alpha*A*B + beta*C (symmetric)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex cmul_f(float_complex a, float_complex b) {

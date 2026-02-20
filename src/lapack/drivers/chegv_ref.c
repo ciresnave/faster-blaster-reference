@@ -1,5 +1,5 @@
 #include <math.h>
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 
 /* Forward declarations */
 int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);

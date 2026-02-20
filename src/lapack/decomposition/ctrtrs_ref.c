@@ -1,5 +1,6 @@
-#include <complex.h>
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
+#include <math.h>
 
 /**
  * CTRTRS - Solve triangular system T*X = B (single complex)

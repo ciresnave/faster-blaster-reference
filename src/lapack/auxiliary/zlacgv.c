@@ -1,4 +1,5 @@
 #include <blas_reference.h>
+#include <math.h>
 
 /**
  * @file zlacgv.c

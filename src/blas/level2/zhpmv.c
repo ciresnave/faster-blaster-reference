@@ -5,7 +5,6 @@
  *
  * ZHPMV: y := alpha*A*x + beta*y where A is Hermitian packed
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex conj_d(double_complex a) { return (double_complex){__real__(a), -__imag__(a)}; }

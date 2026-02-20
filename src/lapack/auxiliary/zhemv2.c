@@ -1,5 +1,6 @@
 /* zhemv2 - Hermitian matrix-vector multiply (variant) */
 #include <blas_reference.h>
+#include <math.h>
 LAPACK_AUX void zhemv2_(char *uplo, int *n, double *alpha, double *a,
                            int *lda, double *x, int *incx, double *beta,
                            double *y, int *incy) {

@@ -5,7 +5,6 @@
  *
  * CHER: A := A + alpha*x*conj(x)^T (Hermitian rank-1 update)
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline float_complex conj_f(float_complex a) {

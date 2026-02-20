@@ -5,7 +5,6 @@
  *
  * ZSPMV: y := alpha*A*x + beta*y where A is symmetric packed
  */
-#include <complex.h>
 #include <blas_reference.h>
 
 static inline double_complex cmul_d(double_complex a, double_complex b) {
