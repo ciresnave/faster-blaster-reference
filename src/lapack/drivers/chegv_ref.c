@@ -1,4 +1,5 @@
 #include <math.h>
+#include <complex.h>
 
 /* Forward declarations */
 int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
@@ -19,8 +20,8 @@ int chegv_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int lda
     float _Complex *work_temp = NULL;
     int iwork;
     int status;
-    float _Complex alpha = 1.0 + 0.0*I;
-    float _Complex beta = -0.5 + 0.0*I;
+    float _Complex alpha = (float _Complex){1.0f, 0.0f};
+    float _Complex beta = (float _Complex){-0.5f, 0.0f};
 
     *info = 0;
 
