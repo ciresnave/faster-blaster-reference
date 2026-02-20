@@ -307,15 +307,15 @@ list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "auxiliary/(dscal|sscal|zscal|daxpy|saxpy|dswap|sswap|ddot|sdot|daxpy|dnrm2|snrm2|dasum|sasum|isamax|idamax)\\.c$")  # Level1 duplicates
 
 # Combine all sources - BLAS stable and complete
-# LAPACK disabled: Complex type architecture mismatch (see detailed notes below)
+# LAPACK enabled: Custom complex math library in place
 set(ALL_SOURCES
     ${PRECISION_SOURCES}
     ${BLAS_L1_SOURCES}
     ${BLAS_L2_SOURCES}
     ${BLAS_L3_SOURCES}
-    # LAPACK currently disabled - see notes at end of this section
-    # ${LAPACK_DRIVER_SOURCES}
-    # ${LAPACK_COMP_SOURCES}
+    # LAPACK re-enabled: A1 custom complex library implementation complete
+    ${LAPACK_DRIVER_SOURCES}
+    ${LAPACK_COMP_SOURCES}
     ${LAPACK_AUX_SOURCES}
 )
 

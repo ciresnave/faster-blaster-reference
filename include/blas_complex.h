@@ -16,17 +16,6 @@ extern "C" {
 typedef float _Complex float_complex;
 typedef double _Complex double_complex;
 
-/* Clang compiler built-in complex math intrinsics
- * These are part of Clang's built-in library for C99/C23 native _Complex types.
- * We declare them here so files can call them without "undeclared function" warnings.
- */
-double cabs(double _Complex x);
-float cabsf(float _Complex x);
-double creal(double _Complex x);
-float crealf(float _Complex x);
-double cimag(double _Complex x);
-float cimagf(float _Complex x);
-
 /* C23 feature detection */
 #ifdef __STDC_IEC_60559_COMPLEX__
 #define BLAS_HAS_C23_COMPLEX 1

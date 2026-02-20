@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\blas_l2\test_dspr_basic.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6FE4943E-6B92-3E6A-BEEE-88C9BE929828}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended\CMakeFiles\2e6e2c7b540136b053e9866bda9ce3b1\patch_ninja.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended\CMakeFiles\patch_ninja" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{7A717FC1-B322-31DB-A838-A43F149F97D3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
