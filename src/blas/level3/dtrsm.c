@@ -1,100 +1,189 @@
-/**
- * @file dtrsm.c
- * @brief Reference implementation of DTRSM (Double precision triangular solve with matrix RHS)
- *
- * DTRSM: B := alpha*A^(-1)*B (double precision)
+/*
+ * dtrsm_ref.c - Triangular Solve with Multiple RHS (Double Precision) 
+ * Solves A*X=B or X*A=B where A is triangular
  */
 
 #include <blas_reference.h>
+#include <math.h>
 
-/**
- * Double precision triangular solve with matrix RHS
- */
+#define SAFE_MIN_DOUBLE 1e-308
+
 BLAS_L3_KERNEL
 void dtrsm_ref(char side, char uplo, char trans, char diag, int m, int n, double alpha,
-               const double *A, int lda, double *B, int ldb) {
+               const double *A, int lda, double *B, int ldb)
+{
+    int i, j, k;
+    double sum, aii;
+    int nounit = (diag == 'N' || diag == 'n');
+    int left = (side == 'L' || side == 'l');
+    int upper = (uplo == 'U' || uplo == 'u');
+    int notrans = (trans == 'N' || trans == 'n');
     
-    if (m <= 0 || n <= 0) return;
+    if (m <= 0 || n <= 0) {
+        return;
+    }
     
     if (alpha != 1.0) {
-        for (int j = 0; j < n; j++) {
-            for (int i = 0; i < m; i++) {
+        for (j = 0; j < n; ++j) {
+            for (i = 0; i < m; ++i) {
                 B[i + j * ldb] *= alpha;
             }
         }
     }
     
-    int is_left = (side == 'L' || side == 'l');
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_unit = (diag == 'U' || diag == 'u');
-    
-    if (is_left) {
-        for (int j = 0; j < n; j++) {
-            if (is_lower) {
-                for (int i = 0; i < m; i++) {
-                    double sum = B[i + j * ldb];
-                    
-                    for (int k = 0; k < i; k++) {
-                        sum -= A[i + k * lda] * B[k + j * ldb];
+    if (left) {
+        if (upper) {
+            if (notrans) {
+                for (j = 0; j < n; ++j) {
+                    for (i = m - 1; i >= 0; --i) {
+                        sum = B[i + j * ldb];
+                        for (k = i + 1; k < m; ++k) {
+                            sum -= A[i + k * lda] * B[k + j * ldb];
+                        }
+                        if (nounit) {
+                            aii = A[i + i * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    if (!is_unit) {
-                        double aii = A[i + i * lda];
-                        if (aii != 0.0) sum /= aii;
-                    }
-                    
-                    B[i + j * ldb] = sum;
                 }
             } else {
-                for (int i = m - 1; i >= 0; i--) {
-                    double sum = B[i + j * ldb];
-                    
-                    for (int k = i + 1; k < m; k++) {
-                        sum -= A[i + k * lda] * B[k + j * ldb];
+                for (j = 0; j < n; ++j) {
+                    for (i = 0; i < m; ++i) {
+                        sum = B[i + j * ldb];
+                        for (k = 0; k < i; ++k) {
+                            sum -= A[k + i * lda] * B[k + j * ldb];
+                        }
+                        if (nounit) {
+                            aii = A[i + i * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    if (!is_unit) {
-                        double aii = A[i + i * lda];
-                        if (aii != 0.0) sum /= aii;
+                }
+            }
+        } else {
+            if (notrans) {
+                for (j = 0; j < n; ++j) {
+                    for (i = 0; i < m; ++i) {
+                        sum = B[i + j * ldb];
+                        for (k = 0; k < i; ++k) {
+                            sum -= A[i + k * lda] * B[k + j * ldb];
+                        }
+                        if (nounit) {
+                            aii = A[i + i * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    B[i + j * ldb] = sum;
+                }
+            } else {
+                for (j = 0; j < n; ++j) {
+                    for (i = m - 1; i >= 0; --i) {
+                        sum = B[i + j * ldb];
+                        for (k = i + 1; k < m; ++k) {
+                            sum -= A[k + i * lda] * B[k + j * ldb];
+                        }
+                        if (nounit) {
+                            aii = A[i + i * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
+                    }
                 }
             }
         }
     } else {
-        if (is_lower) {
-            for (int j = n - 1; j >= 0; j--) {
-                for (int i = 0; i < m; i++) {
-                    double sum = B[i + j * ldb];
-                    
-                    for (int k = j + 1; k < n; k++) {
-                        sum -= B[i + k * ldb] * A[j + k * lda];
+        if (upper) {
+            if (notrans) {
+                for (i = 0; i < m; ++i) {
+                    for (j = 0; j < n; ++j) {
+                        sum = B[i + j * ldb];
+                        for (k = 0; k < j; ++k) {
+                            sum -= B[i + k * ldb] * A[k + j * lda];
+                        }
+                        if (nounit) {
+                            aii = A[j + j * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    if (!is_unit) {
-                        double ajj = A[j + j * lda];
-                        if (ajj != 0.0) sum /= ajj;
+                }
+            } else {
+                for (i = 0; i < m; ++i) {
+                    for (j = n - 1; j >= 0; --j) {
+                        sum = B[i + j * ldb];
+                        for (k = j + 1; k < n; ++k) {
+                            sum -= B[i + k * ldb] * A[j + k * lda];
+                        }
+                        if (nounit) {
+                            aii = A[j + j * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    B[i + j * ldb] = sum;
                 }
             }
         } else {
-            for (int j = 0; j < n; j++) {
-                for (int i = 0; i < m; i++) {
-                    double sum = B[i + j * ldb];
-                    
-                    for (int k = 0; k < j; k++) {
-                        sum -= B[i + k * ldb] * A[k + j * lda];
+            if (notrans) {
+                for (i = 0; i < m; ++i) {
+                    for (j = n - 1; j >= 0; --j) {
+                        sum = B[i + j * ldb];
+                        for (k = j + 1; k < n; ++k) {
+                            sum -= B[i + k * ldb] * A[k + j * lda];
+                        }
+                        if (nounit) {
+                            aii = A[j + j * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    if (!is_unit) {
-                        double ajj = A[j + j * lda];
-                        if (ajj != 0.0) sum /= ajj;
+                }
+            } else {
+                for (i = 0; i < m; ++i) {
+                    for (j = 0; j < n; ++j) {
+                        sum = B[i + j * ldb];
+                        for (k = 0; k < j; ++k) {
+                            sum -= B[i + k * ldb] * A[j + k * lda];
+                        }
+                        if (nounit) {
+                            aii = A[j + j * lda];
+                            if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+                                return;
+                            }
+                            B[i + j * ldb] = sum / aii;
+                        } else {
+                            B[i + j * ldb] = sum;
+                        }
                     }
-                    
-                    B[i + j * ldb] = sum;
                 }
             }
         }
