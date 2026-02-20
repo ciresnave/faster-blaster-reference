@@ -1,9 +1,13 @@
 #ifndef LAPACK_FORWARD_DECLS_H
 #define LAPACK_FORWARD_DECLS_H
 
-#include <complex.h>
-
-/* Forward declarations for LAPACK computational routines called by drivers */
+/* Forward declarations for LAPACK computational routines called by drivers
+   
+   NOTE: Do NOT include <complex.h> - C99/C23 native _Complex and _Imaginary
+   are compiler built-ins in Clang and don't require <complex.h>.
+   The Windows SDK <complex.h> would define struct types incompatible with
+   our C23 native complex math library.
+*/
 
 /* QR factorization */
 void dgeqrf_(int *m, int *n, double *a, int *lda, double *tau, double *work, int *lwork, int *info);

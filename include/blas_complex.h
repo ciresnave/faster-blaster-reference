@@ -7,6 +7,7 @@
  */
 
 #include <stddef.h>
+#include "complex_math_builtins.h"  /* Custom complex math library (cabs, creal, cimag, etc.) */
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,4 +27,5 @@ typedef double _Complex double_complex;
 #endif
 
 #endif /* BLAS_COMPLEX_H */
+
 
