@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Restore corrupted auxiliary files with minimal valid C stub implementations
@@ -66,3 +66,4 @@ Write-Host ""
 Write-Host "Note: Full implementations still required for each function"
 Write-Host "      Stubs provide correct signatures and decorator placement"
 Write-Host ""
+

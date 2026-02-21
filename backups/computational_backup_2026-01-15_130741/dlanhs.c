@@ -1,5 +1,4 @@
-/* Hessenberg norm */
-#include <math.h>
+﻿/* Hessenberg norm */
 LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work,
              double *result) {
   int n_val = *n;
@@ -32,4 +31,5 @@ LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double
     *result = max_val;
   }
 }
+
 

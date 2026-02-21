@@ -1,6 +1,5 @@
-/* CPPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CPPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cpptrf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cpptrf_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dpertb.c
  * @brief DPERTB - Perturbation bound (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dpertb_(int *n, double *d, double *e, double *sep,
                            double *bound) {
@@ -26,5 +25,6 @@ LAPACK_AUX void dpertb_(int *n, double *d, double *e, double *sep,
 
   *bound = eps * tnorm / ((*sep > eps) ? *sep : eps);
 }
+
 
 

@@ -1,8 +1,7 @@
-#ifndef BLAS_COMPLEX_H
+﻿#ifndef BLAS_COMPLEX_H
 #define BLAS_COMPLEX_H
 
 #include <stddef.h>
-#include <math.h>
 #include <complex.h>  /* C23 enhanced complex number support with IEEE 754-2008 compliance */
 
 #ifdef __cplusplus
@@ -42,3 +41,4 @@ typedef double _Complex double_complex;
 #endif
 
 #endif /* BLAS_COMPLEX_H */
+

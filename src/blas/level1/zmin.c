@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZMIN - Minimum magnitude element (complex double) */
 
@@ -37,3 +36,4 @@ double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
 double cblas_zmin(int n, const double _Complex *x, int incx) {
     return zmin_ref(n, x, incx);
 }
+

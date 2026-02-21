@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 LAPACK_AUX void dlascl_(char *type, int *kl, int *ku, double *cfrom,
                            double *cto, int *m, int *n, double *a, int *lda,
                            int *info) {
@@ -16,5 +15,6 @@ LAPACK_AUX void dlascl_(char *type, int *kl, int *ku, double *cfrom,
     }
   }
 }
+
 
 

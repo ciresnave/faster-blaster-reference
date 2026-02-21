@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Build script for extended BLAS Level 1 tests
 Handles clean build with proper ninja patching
@@ -94,3 +94,4 @@ else:
     else:
         print("  ✗ Executable not created!")
         sys.exit(1)
+

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zsyr2kx - double_complex symmetric rank-2k update */ void
 LAPACK_AUX
 zsyr2kx_(char *uplo, char *trans, int *n, int *k, float *alpha, float *a,
@@ -35,5 +35,6 @@ zsyr2kx_(char *uplo, char *trans, int *n, int *k, float *alpha, float *a,
             // int idx = 2*(i + j*ldcc);                 c[idx] += alpha_r*sum_r
             // - alpha_i*sum_i;                 c[idx+1] += alpha_r*sum_i +
             // alpha_i*sum_r;             }         }     } }
+
 
 

@@ -1,10 +1,9 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cconst.c
  * @brief Complex constants
  */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX
 float_complex cconst_ref(char name) {
@@ -27,5 +26,6 @@ float_complex cconst_ref(char name) {
   }
   return result;
 }
+
 
 

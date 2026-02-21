@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 # Simple verification script for BLAS Level 1 Expanded Test Suite
 
 Write-Host ""
@@ -112,3 +112,4 @@ Write-Host "  - PATH_A_COMPLETION_SUMMARY.md (300+ lines)" -ForegroundColor Whit
 Write-Host ""
 Write-Host "Ready for integration into faster-blaster!" -ForegroundColor Green
 Write-Host ""
+

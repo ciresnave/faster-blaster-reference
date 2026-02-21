@@ -1,4 +1,4 @@
-# BLAS Level 1 & 2: Comprehensive Implementation Audit
+﻿# BLAS Level 1 & 2: Comprehensive Implementation Audit
 
 ## BLAS Level 1: 56 Operations
 
@@ -191,4 +191,5 @@ Each operation MUST have:
 | L2 Triangular | 24 | TBD | TBD |
 | **L2 Total** | **90** | **TBD** | **TBD** |
 | **TOTAL** | **146** | **TBD** | **TBD** |
+
 

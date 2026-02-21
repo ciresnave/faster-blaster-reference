@@ -1,5 +1,4 @@
-#include "blas_complex.h"
-#include <math.h>
+﻿#include "blas_complex.h"
 
 double zlanhb_(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
@@ -18,3 +17,4 @@ double zlanhb_(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int 
     
     return value;
 }
+

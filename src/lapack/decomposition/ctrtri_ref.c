@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -104,3 +104,5 @@ int ctrtri_ref(const char *uplo, const char *diag, int n, float _Complex *a, int
     
     return 0;
 }
+
+

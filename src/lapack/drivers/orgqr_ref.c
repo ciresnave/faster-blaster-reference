@@ -1,4 +1,4 @@
-/*
+﻿/*
  * orgqr_ref.c - Explicit Q Generation from QR - Reference Implementation
  * 
  * Generates the orthogonal/unitary matrix Q from QR factorization
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -335,3 +334,4 @@ void dorgqr_batch_(int *m, int *n, int *k, double *a, int *lda, const double *ta
      * Deferred to Phase 5b
      */
 }
+

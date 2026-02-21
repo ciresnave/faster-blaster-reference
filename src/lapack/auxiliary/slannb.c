@@ -1,5 +1,4 @@
-/* slannb - Norm of symmetric banded matrix */
-#include <math.h>
+﻿/* slannb - Norm of symmetric banded matrix */
 #include <blas_reference.h>
 LAPACK_AUX void slannb_(char *norm, int *n, int *k, float *ab, int *ldab,
                            float *work) {
@@ -12,5 +11,6 @@ LAPACK_AUX void slannb_(char *norm, int *n, int *k, float *ab, int *ldab,
     }
   }
 }
+
 
 

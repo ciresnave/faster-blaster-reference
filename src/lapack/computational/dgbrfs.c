@@ -1,7 +1,6 @@
-/* dgbrfs */
+﻿/* dgbrfs */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, double *ab,
              int *ldab, double *afb, int *ldafb, int *ipiv, double *b, int *ldb,
              double *x, int *ldx, double *ferr, double *berr, double *work,
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrh
     berr[i] = 1.0e-16;
   }
 }
+
 

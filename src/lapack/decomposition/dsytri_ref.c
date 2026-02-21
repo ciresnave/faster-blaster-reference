@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DSYTRI - Compute inverse of symmetric matrix (double precision)
  * Uses pivoting from DGETRF or Cholesky factorization
@@ -98,3 +97,5 @@ int dsytri_ref(const char *uplo, int n, double *a, int lda, const int *ipiv, dou
     
     return 0;
 }
+
+

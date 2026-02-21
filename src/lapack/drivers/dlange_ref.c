@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* DLANGE - Double-precision general matrix norm */
 double dlange_ref(char norm, int m, int n, const double *a, int lda, double *work) {
     int i, j;
@@ -56,3 +55,5 @@ double dlange_ref(char norm, int m, int n, const double *a, int lda, double *wor
     }
     return 0.0;
 }
+
+

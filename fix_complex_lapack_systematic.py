@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Systematic fix for all complex-precision LAPACK files:
 - Replace #include <complex.h> with #include "../../../include/complex_math_builtins.h"
-- Ensure #include <math.h> is present
+- Ensure # is present
 - Handle relative path depth based on file location
 """
 
@@ -33,9 +33,9 @@ def fix_file(file_path):
                      f'#include "{get_correct_include_path(file_path)}"', 
                      content)
     
-    # Ensure #include <math.h> is present (check first few lines)
+    # Ensure # is present (check first few lines)
     lines = content.split('\n')
-    has_math_h = any('#include <math.h>' in line for line in lines[:20])
+    has_math_h = any('#' in line for line in lines[:20])
     
     if not has_math_h:
         # Find insertion point (after other includes)
@@ -44,9 +44,9 @@ def fix_file(file_path):
             if line.startswith('#include'):
                 insert_pos = i + 1
         
-        # Insert #include <math.h> after last include
+        # Insert # after last include
         if insert_pos > 0:
-            lines.insert(insert_pos, '#include <math.h>')
+            lines.insert(insert_pos, '#')
             content = '\n'.join(lines)
     
     # Write back if changed
@@ -100,3 +100,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

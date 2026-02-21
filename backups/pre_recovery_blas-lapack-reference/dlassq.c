@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale,
+﻿LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale,
                            double *sumsq) {
   int nn = *n, inc = *incx;
   if (nn <= 0 || inc <= 0)
@@ -22,5 +21,6 @@ LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale,
   *scale = scl;
   *sumsq = ssq;
 }
+
 
 

@@ -1,4 +1,4 @@
-Computing installation plan...
+﻿Computing installation plan...
 The following packages are already installed:
     gmp:x64-windows@6.3.0#3
     mpfr:x64-windows@4.2.2
@@ -23,3 +23,4 @@ The package mpfr can be imported via CMake FindPkgConfig module:
     target_link_libraries(main PRIVATE PkgConfig::mpfr)
 
 All requested installations completed successfully in: 5.11 ms
+

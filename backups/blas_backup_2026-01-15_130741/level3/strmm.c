@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strmm.c
  * @brief Reference implementation of STRMM (Single precision triangular matrix multiply)
  *
@@ -99,3 +99,4 @@ void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
         }
     }
 }
+

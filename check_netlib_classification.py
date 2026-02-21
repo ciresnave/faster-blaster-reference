@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Check if Netlib LAPACK's classification of driver vs computational operations
 matches the blas-lapack-reference directory structure.
@@ -208,3 +208,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

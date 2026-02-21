@@ -1,4 +1,4 @@
-/* Cholesky Factorization (POTRF family)
+﻿/* Cholesky Factorization (POTRF family)
  *
  * POTRF/DPOTRF: Compute Cholesky factorization of SPD matrix
  *               A = L*L^T (lower) or A = U^T*U (upper)
@@ -13,8 +13,8 @@
  *   - INFO: 0 if success, k if not positive definite at step k
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SPOTRF - Single precision Cholesky factorization

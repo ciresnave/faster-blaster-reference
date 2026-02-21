@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zcon3.c
  * @brief ZCON3 - Complex infinity-norm condition estimate
@@ -27,5 +27,6 @@ LAPACK_AUX void zcon3_(int *n, double *a, int *lda, double *anorm,
   ainvnm = 1.0 / (*anorm);
   *rcond = (ainvnm > safmin) ? (1.0 / ((*anorm) * ainvnm)) : 0.0;
 }
+
 
 

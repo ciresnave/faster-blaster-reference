@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include "include/blas_l1_reference.h"
 
 int main() {
@@ -14,3 +14,4 @@ int main() {
     
     return 0;
 }
+

@@ -1,6 +1,5 @@
-/* Symmetric subset */
+﻿/* Symmetric subset */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dsyevx_(const char *jobz, const char *range, const char *uplo,
@@ -72,4 +71,5 @@ LAPACK_KERNEL void dsyevx_(const char *jobz, const char *range, const char *uplo
     }
   }
 }
+
 

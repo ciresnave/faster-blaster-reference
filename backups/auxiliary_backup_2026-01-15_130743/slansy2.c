@@ -1,4 +1,4 @@
-/* slansy2 */
+﻿/* slansy2 */
 LAPACK_AUX void slansy2_(char *norm, char *uplo, int *n, float *a, int *lda,
                             float *work) {
   if (!a)
@@ -8,5 +8,6 @@ LAPACK_AUX void slansy2_(char *norm, char *uplo, int *n, float *a, int *lda,
     result += a[i * *lda + i] * a[i * *lda + i];
   }
 }
+
 
 

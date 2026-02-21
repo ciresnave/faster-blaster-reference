@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Identify corrupted files by checking for syntax errors."""
 
 from pathlib import Path
@@ -35,3 +35,4 @@ print(f"\nFound {len(corrupted)} corrupted files")
 print("Corrupted files to exclude:")
 for f in sorted(corrupted):
     print(f"  - {f}")
+

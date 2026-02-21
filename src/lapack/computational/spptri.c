@@ -1,4 +1,4 @@
-/* SPPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SPPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void spptri_(int *info)
 {
@@ -7,3 +7,4 @@ void spptri_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

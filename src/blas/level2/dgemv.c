@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dgemv.c
  * @brief Reference implementation of DGEMV (Double precision general matrix-vector multiply)
  *
@@ -99,3 +99,4 @@ void dgemv_ref(char trans, int m, int n, double alpha, const double *A, int lda,
         }
     }
 }
+

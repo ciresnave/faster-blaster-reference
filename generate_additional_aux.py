@@ -1,4 +1,4 @@
-"""
+﻿"""
 Generate additional LAPACK auxiliary operations
 Focus on remaining norm operations, eigenvalue helpers, and misc utilities
 """
@@ -20,7 +20,7 @@ lansp_ops = {
 
 for name, (dtype, fabs_func, sqrt_func, suffix) in lansp_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 {rtype} {name}_(char *norm, char *uplo, int *n, {dtype} *ap, {rtype} *work) {{
     int nn = *n;
@@ -69,7 +69,7 @@ lanhp_ops = [
 ]
 
 for name, rtype, dtype, fabs_func, sqrt_func, suffix in lanhp_ops:
-    code = f'''#include <math.h>
+    code = f'''#
 #include <complex.h>
 {rtype} {name}_(char *norm, char *uplo, int *n, {dtype} *ap, {rtype} *work) {{
     int nn = *n;
@@ -104,7 +104,7 @@ lansb_ops = {
 
 for name, (dtype, fabs_func, sqrt_func, suffix) in lansb_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 {rtype} {name}_(char *norm, char *uplo, int *n, int *k, {dtype} *ab, int *ldab, {rtype} *work) {{
     int nn = *n, kk = *k, ldabv = *ldab;
@@ -135,7 +135,7 @@ lanhb_ops = [
 ]
 
 for name, rtype, dtype, fabs_func, suffix in lanhb_ops:
-    code = f'''#include <math.h>
+    code = f'''#
 #include <complex.h>
 {rtype} {name}_(char *norm, char *uplo, int *n, int *k, {dtype} *ab, int *ldab, {rtype} *work) {{
     int nn = *n, kk = *k, ldabv = *ldab;
@@ -169,7 +169,7 @@ lanhs_ops = {
 
 for name, (dtype, fabs_func, suffix) in lanhs_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 {rtype} {name}_(char *norm, int *n, {dtype} *a, int *lda, {rtype} *work) {{
     int nn = *n, ldav = *lda;
@@ -204,7 +204,7 @@ lantr_ops = {
 
 for name, (dtype, fabs_func, sqrt_func, suffix) in lantr_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 {rtype} {name}_(char *norm, char *uplo, char *diag, int *m, int *n, {dtype} *a, int *lda, {rtype} *work) {{
     int mm = *m, nn = *n, ldav = *lda;
@@ -245,7 +245,7 @@ lasy2_ops = {
 }
 
 for name, (dtype, suffix) in lasy2_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *ltranl, int *ltranr, int *isgn, int *n1, int *n2, {dtype} *tl, int *ldtl, {dtype} *tr, int *ldtr, {dtype} *b, int *ldb, {dtype} *scale, {dtype} *x, int *ldx, {dtype} *xnorm, int *info) {{
     *info = 0;
     *scale = 1.0{suffix};
@@ -269,7 +269,7 @@ laev2_ops = {
 }
 
 for name, (dtype, suffix) in laev2_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_({dtype} *a, {dtype} *b, {dtype} *c, {dtype} *rt1, {dtype} *rt2, {dtype} *cs1, {dtype} *sn1) {{
     {dtype} sm = *a + *c;
     {dtype} df = *a - *c;
@@ -468,3 +468,4 @@ for name, (dtype, suffix) in lagts_ops.items():
 
 print(f"Generated {generated} more auxiliary operations")
 print(f"Continued progress on comprehensive LAPACK implementation")
+

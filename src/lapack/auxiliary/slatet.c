@@ -1,5 +1,4 @@
-/* slatet - Tridiagonal test with superdiagonal */
-#include <math.h>
+﻿/* slatet - Tridiagonal test with superdiagonal */
 #include <blas_reference.h>
 LAPACK_AUX void slatet_(char *uplo, int *n, float *a, int *lda) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void slatet_(char *uplo, int *n, float *a, int *lda) {
     }
   }
 }
+
 
 

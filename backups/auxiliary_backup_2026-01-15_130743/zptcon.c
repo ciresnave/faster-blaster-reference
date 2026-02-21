@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zptcon - double_complex tridiagonal condition number */ #include<           \
 LAPACK_AUX
     math.h> void                                                               \
@@ -20,5 +20,6 @@ zptcon_(int *n, float *d, float *e, float *anorm, float *rcond, float *work,   \
                              // sqrt(er*er + ei*ei);                 if (emag >
                              // 0.0) { ainvnorm += emag / (di * di); } } } }
                              // *rcond = (float)(1.0 / (an * ainvnorm)); }
+
 
 

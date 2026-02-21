@@ -1,11 +1,10 @@
-/**
+﻿/**
  * ILADLR - Find last non-zero row (double precision)
  *
  * PURPOSE:
  * Scans A for its last non-zero row.
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX int iladlr_(int *m, int *n, double *a, int *lda) {
@@ -25,5 +24,6 @@ LAPACK_AUX int iladlr_(int *m, int *n, double *a, int *lda) {
 
   return 0;
 }
+
 
 

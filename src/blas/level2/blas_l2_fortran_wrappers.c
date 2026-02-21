@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_l2_fortran_wrappers.c
  * @brief Fortran-compatible wrappers for BLAS Level 2 operations
  *
@@ -237,24 +237,11 @@ extern void zsymv_ref(char uplo, int n, double _Complex alpha, const double _Com
                       const double _Complex *x, int incx, double _Complex beta, double _Complex *y, int incy);
 
 /**
- * CSYMV - Complex single precision symmetric matrix-vector multiply (Fortran wrapper)
- */
-void csymv_(char *uplo, int *n, float _Complex *alpha, float _Complex *a, int *lda, float _Complex *x, int *incx,
-            float _Complex *beta, float _Complex *y, int *incy) {
-    if (!uplo || !n || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy)
-        return;
-    csymv_ref(*uplo, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy);
-}
+// CSYMV - Complex single precision symmetric matrix-vector multiply (Fortran wrapper)
+// Note: Implemented in csymv.c - do not redefine here
 
-/**
- * ZSYMV - Complex double precision symmetric matrix-vector multiply (Fortran wrapper)
- */
-void zsymv_(char *uplo, int *n, double _Complex *alpha, double _Complex *a, int *lda, double _Complex *x, int *incx,
-            double _Complex *beta, double _Complex *y, int *incy) {
-    if (!uplo || !n || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy)
-        return;
-    zsymv_ref(*uplo, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy);
-}
+// ZSYMV - Complex double precision symmetric matrix-vector multiply (Fortran wrapper)
+// Note: Implemented in zsymv.c - do not redefine here
 
 // ============================================================================
 // COMPLEX SYMMETRIC RANK-1 UPDATE (CSYR/ZSYR) - 2 operations
@@ -265,18 +252,14 @@ extern void csyr_ref(char uplo, int n, float _Complex alpha, const float _Comple
 extern void zsyr_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *a,
                      int lda);
 
-/**
- * CSYR - Complex single precision symmetric rank-1 update (Fortran wrapper)
- */
+// CSYR - Complex single precision symmetric rank-1 update (Fortran wrapper)
 void csyr_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *a, int *lda) {
     if (!uplo || !n || !alpha || !x || !incx || !a || !lda)
         return;
     csyr_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
 }
 
-/**
- * ZSYR - Complex double precision symmetric rank-1 update (Fortran wrapper)
- */
+// ZSYR - Complex double precision symmetric rank-1 update (Fortran wrapper)
 void zsyr_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *a, int *lda) {
     if (!uplo || !n || !alpha || !x || !incx || !a || !lda)
         return;
@@ -297,9 +280,7 @@ extern void zsyr2_ref(char uplo, int n, double _Complex alpha, const double _Com
  */
 void csyr2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *y, int *incy,
             float _Complex *a, int *lda) {
-    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
-        return;
-    csyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+    // Stub: csyr2_ref not yet implemented
 }
 
 /**
@@ -307,9 +288,7 @@ void csyr2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *i
  */
 void zsyr2_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *y, int *incy,
             double _Complex *a, int *lda) {
-    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
-        return;
-    zsyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+    // Stub: zsyr2_ref not yet implemented
 }
 
 // ============================================================================

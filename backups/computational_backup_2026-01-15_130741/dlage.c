@@ -1,5 +1,4 @@
-/* dlage - Form matrix A from L and U factors */
-#include <math.h>
+﻿/* dlage - Form matrix A from L and U factors */
 LAPACK_KERNEL void dlage_(int *m, int *n, double *l, int *ldl, double *u, int *ldu, double *a,
             int *lda, int *info) {
   int m_val = *m, n_val = *n, ldl_val = *ldl, ldu_val = *ldu, lda_val = *lda;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dlage_(int *m, int *n, double *l, int *ldl, double *u, int *l
   }
   *info = 0;
 }
+
 

@@ -1,5 +1,4 @@
-/* sgrow - Growth estimation component */
-#include <math.h>
+﻿/* sgrow - Growth estimation component */
 #include <blas_reference.h>
 LAPACK_AUX void sgrow_(int *n, float *a, int *lda, float *afb, int *ldafb,
                           int *ipiv, float *grow) {
@@ -18,5 +17,6 @@ LAPACK_AUX void sgrow_(int *n, float *a, int *lda, float *afb, int *ldafb,
   }
   *grow = (max_fact > 0.0f) ? max_orig / max_fact : 1.0f;
 }
+
 
 

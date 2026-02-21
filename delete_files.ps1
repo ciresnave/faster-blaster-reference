@@ -1,4 +1,4 @@
-Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clacgv.c.obj .c' -Force -ErrorAction SilentlyContinue
+﻿Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clacgv.c.obj .c' -Force -ErrorAction SilentlyContinue
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clanhs.c.obj .c' -Force -ErrorAction SilentlyContinue
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clarfg.c.obj .c' -Force -ErrorAction SilentlyContinue
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clanhp.c.obj .c' -Force -ErrorAction SilentlyContinue
@@ -8,3 +8,4 @@ Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\sr
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clantr.c.obj .c' -Force -ErrorAction SilentlyContinue
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clartg.c.obj .c' -Force -ErrorAction SilentlyContinue
 Remove-Item 'C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\auxiliary\FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lapack/auxiliary/clangt.c.obj .c' -Force -ErrorAction SilentlyContinue
+

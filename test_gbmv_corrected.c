@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_gbmv_corrected.c
  * @brief Corrected tests for GBMV operations with proper band storage
  *
@@ -10,7 +10,6 @@
  * - Constraint: i-j must be in range [-KU, KL] to be in the band
  */
 
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -283,3 +282,4 @@ int main(void) {
 
     return 0;
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_dispatch.h
  * @brief Dispatcher function pointers for precision-aware operations
  *
@@ -151,3 +151,4 @@ int fb_dispatcher_operation_not_supported(const char *precision_name, const char
 #endif
 
 #endif // BLAS_REFERENCE_PRECISION_DISPATCH_H
+

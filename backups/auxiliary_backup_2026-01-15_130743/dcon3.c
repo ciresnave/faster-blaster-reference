@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dcon3.c
  * @brief DCON3 - Estimate reciprocal of infinity-norm condition number (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dcon3_(int *n, double *a, int *lda, double *anorm,
                           double *rcond, int *info) {
@@ -26,5 +25,6 @@ LAPACK_AUX void dcon3_(int *n, double *a, int *lda, double *anorm,
   if (*rcond < smlnum)
     *rcond = 0.0;
 }
+
 
 

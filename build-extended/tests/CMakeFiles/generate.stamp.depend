@@ -1,4 +1,4 @@
-# CMake generation dependency list for this directory.
+﻿# CMake generation dependency list for this directory.
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompiler.cmake.in
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXInformation.cmake
@@ -74,3 +74,4 @@ C:/Program Files/CMake/share/cmake-4.2/Modules/Platform/Windows-MSVC-CXX.cmake
 C:/Program Files/CMake/share/cmake-4.2/Modules/Platform/Windows-MSVC.cmake
 C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/4.2.1/CMakeCXXCompiler.cmake
 C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/CMakeLists.txt
+

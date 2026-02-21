@@ -1,7 +1,6 @@
-/* sstev_order - Compute symmetric tridiagonal eigenvalues in sorted order
+﻿/* sstev_order - Compute symmetric tridiagonal eigenvalues in sorted order
  * Wraps SSTEV and sorts eigenvalues/vectors by magnitude */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 extern void sstev_(char *, int *, float *, float *, float *, int *, float *,
@@ -53,4 +52,5 @@ LAPACK_KERNEL void sstev_order_(char *jobz, int *n, float *d, float *e, float *z
     }
   }
 }
+
 

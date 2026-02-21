@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dspmv.c
  * @brief DSPMV - Double Symmetric Packed Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is symmetric stored in packed format
@@ -88,3 +88,4 @@ void dspmv_(const char *uplo, const int *n, const double *alpha, const double *a
         return;
     dspmv_ref(*uplo, *n, *alpha, ap, x, *incx, *beta, y, *incy);
 }
+

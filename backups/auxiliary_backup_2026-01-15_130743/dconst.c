@@ -1,4 +1,4 @@
-/* dconst - Fill double precision matrix with constant value */
+﻿/* dconst - Fill double precision matrix with constant value */
 LAPACK_AUX void dconst_(int *n, double *val, double *a, int *lda) {
   int nn = *n, lda_val = *lda;
   double value = *val;
@@ -12,5 +12,6 @@ LAPACK_AUX void dconst_(int *n, double *val, double *a, int *lda) {
     }
   }
 }
+
 
 

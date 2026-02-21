@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_attributes.h
  * @brief C23 Function Attributes for Optimization Hints
  *
@@ -264,3 +264,4 @@
 #define LAPACK_AUX [[gnu::nothrow]]
 
 #endif /* BLAS_ATTRIBUTES_H */
+

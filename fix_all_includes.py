@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Comprehensive compilation fix:
 1. Add missing #include <blas_reference.h> for LAPACK_KERNEL
@@ -107,3 +107,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

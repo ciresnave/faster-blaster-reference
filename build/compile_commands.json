@@ -595,6 +595,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\blas_l2_ref_missing.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\blas_l2_ref_missing.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/blas_l2_ref_missing.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/blas_l2_ref_missing.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\cblas_cdotc.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\cblas_cdotc.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/cblas_cdotc.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/cblas_cdotc.c.obj"
@@ -769,6 +775,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\csymv_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\csymv_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/csymv_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csymv_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\csyr.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\csyr.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/csyr.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/csyr.c.obj"
@@ -790,18 +802,6 @@
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ctbsv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ctbsv.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ctbsv.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctbsv.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ctpmv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ctpmv.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ctpmv.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpmv.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ctpsv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ctpsv.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ctpsv.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ctpsv.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -1459,6 +1459,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\zsymv_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\zsymv_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/zsymv_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsymv_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\zsyr.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\zsyr.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/zsyr.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/zsyr.c.obj"
@@ -1483,18 +1489,6 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ztpmv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ztpmv.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ztpmv.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpmv.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ztpsv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ztpsv.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ztpsv.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztpsv.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ztrmv.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ztrmv.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ztrmv.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrmv.c.obj"
@@ -1516,6 +1510,12 @@
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level2\\ztrsvm.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level2\\ztrsvm.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level2/ztrsvm.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level2/ztrsvm.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\blas\\level3\\blas_l3_fortran_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\blas\\level3\\blas_l3_fortran_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level3/blas_l3_fortran_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/blas/level3/blas_l3_fortran_wrappers.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -5143,12 +5143,6 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dgemm.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgemm.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgemm.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dgemm.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dgemqrt.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgemqrt.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgemqrt.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dgemqrt.c.obj"
@@ -6397,21 +6391,9 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dsyr2k.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dsyr2k.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyr2k.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dsyr2k.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dsyrfs.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dsyrfs.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfs.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dsyrfs.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dsyrk.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dsyrk.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrk.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dsyrk.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -6580,12 +6562,6 @@
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dtrfs.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dtrfs.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dtrfs.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dtrfs.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\dtrmm.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dtrmm.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dtrmm.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dtrmm.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -6856,12 +6832,6 @@
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\sgelqf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgelqf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgelqf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/sgelqf.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\sgemm.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgemm.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgemm.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/sgemm.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -8131,21 +8101,9 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\ssyr2k.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\ssyr2k.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/ssyr2k.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ssyr2k.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\ssyrfs.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\ssyrfs.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/ssyrfs.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ssyrfs.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\ssyrk.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\ssyrk.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/ssyrk.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ssyrk.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -8320,12 +8278,6 @@
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\strfs.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\strfs.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/strfs.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/strfs.c.obj"
-},
-{
-  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
-  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 \"-isystemC:\\Program Files\\LLVM\\lib\\clang\\18/include\" -o CMakeFiles\\blas_lapack_reference.dir\\src\\lapack\\computational\\strmm.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\strmm.c",
-  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/strmm.c",
-  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/strmm.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
@@ -13627,9 +13579,33 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter -o CMakeFiles\\test_blas_level2_extended.dir\\tests\\test_framework.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_framework.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_framework.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/test_blas_level2_extended.dir/tests/test_framework.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter -o CMakeFiles\\test_blas_level2_extended.dir\\tests\\test_common.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_common.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_common.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/test_blas_level2_extended.dir/tests/test_common.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter -o CMakeFiles\\test_blas_level3_extended.dir\\tests\\test_blas_level3_extended.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_blas_level3_extended.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_blas_level3_extended.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/test_blas_level3_extended.dir/tests/test_blas_level3_extended.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter -o CMakeFiles\\test_blas_level3_extended.dir\\tests\\test_framework.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_framework.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_framework.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/test_blas_level3_extended.dir/tests/test_framework.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -Wno-unused-parameter -o CMakeFiles\\test_blas_level3_extended.dir\\tests\\test_common.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_common.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_common.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/test_blas_level3_extended.dir/tests/test_common.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",

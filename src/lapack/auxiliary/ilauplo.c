@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ilauplo.c
  * @brief ILAUPLO - Convert UPLO character to integer
  * Returns: 0='U' (upper), 1='L' (lower)
@@ -14,5 +14,6 @@ LAPACK_AUX int ilauplo_(const char *uplo) {
   }
   return -1; // Invalid
 }
+
 
 

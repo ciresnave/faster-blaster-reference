@@ -1,7 +1,6 @@
-/* dlaed7 - D&C subproblem solution */
+﻿/* dlaed7 - D&C subproblem solution */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
              int *curpbm, double *d, double *q, int *ldq, int *indxq,
              double *rho, int *cutpnt, double *qstore, int *qptr, int *prmptr,
@@ -26,4 +25,5 @@ LAPACK_KERNEL void dlaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curl
   }
   *info = 0;
 }
+
 

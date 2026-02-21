@@ -1,5 +1,4 @@
-/* slaccl - Column scaling (absolute values) */
-#include <math.h>
+﻿/* slaccl - Column scaling (absolute values) */
 LAPACK_AUX void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
   int lda_val = *lda;
   for (int j = 0; j < *n; j++) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
     }
   }
 }
+
 
 

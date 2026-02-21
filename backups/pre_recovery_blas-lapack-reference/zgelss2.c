@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void zgelss2_(int *m, int *n, int *nrhs, double_complex *a,
                             int *lda, double_complex *b, int *ldb,
                             double_complex *s, double_complex *rcond, int *rank,
@@ -6,5 +6,6 @@ LAPACK_AUX void zgelss2_(int *m, int *n, int *nrhs, double_complex *a,
   *info = 0;
   *rank = 0;
 }
+
 
 

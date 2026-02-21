@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SSYTRS - Solve symmetric matrix system A*X=B (single precision)
  * Assumes A is symmetric and has been factorized via SGETRF or SSYTRF
@@ -91,3 +90,5 @@ int ssytrs_ref(const char *uplo, int n, int nrhs, const float *a, int lda, const
     
     return 0;
 }
+
+

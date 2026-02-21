@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void dpotrf_(char *uplo, int *n, double *A, int *lda,
              int *info) {
@@ -71,4 +70,5 @@ LAPACK_KERNEL void dpotrf_(char *uplo, int *n, double *A, int *lda,
     }
   }
 }
+
 

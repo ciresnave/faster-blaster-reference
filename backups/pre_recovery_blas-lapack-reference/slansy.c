@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * SLANSY - Compute norm of a symmetric matrix (single precision)
  *
@@ -133,5 +132,6 @@ float slansy_(const char *norm, const char *uplo, const int *n, const float *A,
 
   return result;
 }
+
 
 

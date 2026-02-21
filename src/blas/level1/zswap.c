@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file zswap.c
  * @brief Reference implementation of ZSWAP (Complex double precision swap vectors)
  *
@@ -33,3 +33,4 @@ void zswap_(const int *n_ptr, double _Complex *x, const int *incx_ptr, double _C
 void cblas_zswap(int n, double _Complex *x, int incx, double _Complex *y, int incy) {
     zswap_ref(n, x, incx, y, incy);
 }
+

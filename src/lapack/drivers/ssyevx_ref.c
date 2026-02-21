@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
 int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
@@ -103,3 +102,5 @@ int ssyevx_ref(char jobz, char range, char uplo, int n, float *a, int lda, float
 
     return 0;
 }
+
+

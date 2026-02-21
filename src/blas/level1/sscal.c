@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sscal.c
  * @brief Reference implementation of SSCAL (Single precision scale vector)
  *
@@ -95,3 +95,4 @@ void sscal_(const int *n_ptr, const float *alpha_ptr, float *x, const int *incx_
 void cblas_sscal(int n, float alpha, float *x, int incx) {
     sscal_ref(n, alpha, x, incx);
 }
+

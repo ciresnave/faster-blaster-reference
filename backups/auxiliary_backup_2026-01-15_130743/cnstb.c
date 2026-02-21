@@ -1,6 +1,5 @@
-/* Generate random non-symmetric banded matrix */
+﻿/* Generate random non-symmetric banded matrix */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX void cnstb_(int *n, int *kl, int *ku, float_complex *ab,
                           int *ldab, unsigned int *iseed, float_complex *work,
@@ -37,5 +36,6 @@ LAPACK_AUX void znstb_(int *n, int *kl, int *ku, double_complex *ab,
     }
   }
 }
+
 
 

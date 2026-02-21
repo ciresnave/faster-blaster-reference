@@ -1,5 +1,4 @@
-/* slaebz - Eigenvalue bounds via interval bisection */
-#include <math.h>
+﻿/* slaebz - Eigenvalue bounds via interval bisection */
 LAPACK_AUX void slaebz_(int *ijob, int *n, float *d, float *e, float *e2,
                            int *m, float *w, int *iblock, int *isplit,
                            float *work, int *iwork, int *info) {
@@ -16,5 +15,6 @@ LAPACK_AUX void slaebz_(int *ijob, int *n, float *d, float *e, float *e2,
   }
   *info = 0;
 }
+
 
 

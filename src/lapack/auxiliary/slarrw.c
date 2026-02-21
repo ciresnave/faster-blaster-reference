@@ -1,6 +1,5 @@
-/* slarrw - Compute error bounds for eigenvalue window (single precision)
+﻿/* slarrw - Compute error bounds for eigenvalue window (single precision)
  * Estimates error bounds from tridiagonal structure */
-#include <math.h>
 #include <blas_reference.h>
 LAPACK_AUX void slarrw_(int *n, float *d, float *l, float *ld2, int *m,
                            float *w, float *werr, int *info) {
@@ -26,5 +25,6 @@ LAPACK_AUX void slarrw_(int *n, float *d, float *l, float *ld2, int *m,
     werr[i] = err * 1e-7f;
   }
 }
+
 
 

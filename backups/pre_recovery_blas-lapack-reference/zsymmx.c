@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zsymmx - double_complex symmetric matrix multiply C := alpha*A*B + beta*C   \
  * or C := alpha*B*A + beta*C */                                               \
 #include<ctype.h> void zsymmx_(char *side, char *uplo, int *m, int *n,         \
@@ -70,5 +70,6 @@ LAPACK_AUX
                          // - alpha_i*sum_i;                 c[idx_c+1] +=
                          // alpha_r*sum_i + alpha_i*sum_r;             } }     }
                          // }
+
 
 

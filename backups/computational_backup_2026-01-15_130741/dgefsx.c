@@ -1,5 +1,4 @@
-/* dgefsx - General linear system with expert error bounds */
-#include <math.h>
+﻿/* dgefsx - General linear system with expert error bounds */
 LAPACK_KERNEL void dgefsx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
              double *af, int *ldaf, int *ipiv, char *equed, double *r,
              double *c, double *b, int *ldb, double *x, int *ldx, double *rcond,
@@ -40,4 +39,5 @@ LAPACK_KERNEL void dgefsx_(char *fact, char *trans, int *n, int *nrhs, double *a
   *rcond = 1.0;
   *info = 0;
 }
+
 

@@ -1,8 +1,7 @@
-/* ccon3 - Estimate reciprocal condition number using 3-norm for complex
+﻿/* ccon3 - Estimate reciprocal condition number using 3-norm for complex
  * matrices */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void ccon3_(int *n, float *a, int *lda, float *anorm,
                           float *rcond, int *info) {
   int nn = *n, lda_val = *lda;
@@ -53,5 +52,6 @@ LAPACK_AUX void ccon3_(int *n, float *a, int *lda, float *anorm,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

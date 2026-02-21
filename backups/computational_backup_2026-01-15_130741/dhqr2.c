@@ -1,8 +1,7 @@
-/* dhqr2 - Hessenberg QR reduction (double, variant with 2x2 blocks)
+﻿/* dhqr2 - Hessenberg QR reduction (double, variant with 2x2 blocks)
  * Computes QR factorization of upper Hessenberg matrix using blocked algorithm
  */
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 extern void dlarfg_(int *, double *, double *, int *, double *);
@@ -54,4 +53,5 @@ LAPACK_KERNEL void dhqr2_(int *m, int *n, double *a, int *lda, double *tau, doub
     }
   }
 }
+
 

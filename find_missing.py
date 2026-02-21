@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Find missing operations compared to BLAS_LAPACK_SUPERSET.md"""
 
 import csv
@@ -78,3 +78,4 @@ print(f"Missing BLAS L2: {len(missing_l2)}")
 print(f"  {', '.join(missing_l2)}\n")
 
 print(f"Total missing BLAS: {len(missing_l1) + len(missing_l2)}")
+

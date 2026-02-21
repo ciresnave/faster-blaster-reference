@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zhpmv.c
  * @brief Reference implementation of ZHPMV (Complex double Hermitian packed MV)
@@ -49,5 +49,6 @@ void zhpmv_ref(char uplo, int n, double_complex alpha, const double_complex *AP,
         }
     }
 }
+
 
 

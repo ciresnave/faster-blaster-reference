@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate comprehensive LAPACK Computational operation stubs.
 Creates stub implementations with proper function signatures and parameter validation.
@@ -191,7 +191,6 @@ def generate_stub(op_name):
     sig, description = get_signature(op_name)
     
     code = f"""/* {description} - LAPACK Computational Routine */
-#include <math.h>
 
 void {lower_op}_({sig})
 {{
@@ -223,3 +222,4 @@ for op_name in operations:
 
 print(f"Generated {created_count} comprehensive stub implementations")
 print(f"Total operations processed: {len(operations)}")
+

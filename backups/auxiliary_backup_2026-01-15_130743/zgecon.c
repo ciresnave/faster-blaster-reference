@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgecon - double_complex general matrix condition number */ #include<        \
 LAPACK_AUX
     math.h> void                                                               \
@@ -17,5 +17,6 @@ zgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond,    \
                        // double mag = sqrt(ar*ar + ai*ai);         if (mag >
                        // 0.0) ainvnorm += 1.0 / mag;     }          *rcond =
                        // (float)(1.0 / (an * ainvnorm)); }
+
 
 

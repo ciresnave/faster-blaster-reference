@@ -1,6 +1,5 @@
-/* ZTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ztgsna_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ztgsna_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

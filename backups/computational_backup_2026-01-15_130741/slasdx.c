@@ -1,5 +1,4 @@
-/* slasdx - Intermediate singular values (D&C merge) */
-#include <math.h>
+﻿/* slasdx - Intermediate singular values (D&C merge) */
 LAPACK_KERNEL void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *z,
              float *deltak, float *delta, float *rho, int *nk, float *z2,
              float *work, int *info) {
@@ -27,4 +26,5 @@ LAPACK_KERNEL void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, f
   }
   *info = 0;
 }
+
 

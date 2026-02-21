@@ -1,4 +1,4 @@
-# LAPACK Precision Requirements & Characteristics
+﻿# LAPACK Precision Requirements & Characteristics
 
 **Document Type**: Technical Reference  
 **Status**: Phase 0 Day 2 Foundation  
@@ -447,3 +447,4 @@ typedef struct {
 ---
 
 **Next Step**: Use this framework to guide Tier 1 operation selection for Phase 0 Day 2
+

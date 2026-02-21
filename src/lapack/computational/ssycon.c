@@ -1,4 +1,4 @@
-/* SSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void ssycon_(int *info)
 {
@@ -7,3 +7,4 @@ void ssycon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

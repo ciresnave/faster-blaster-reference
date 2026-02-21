@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dsyrk.c
  * @brief Reference implementation of DSYRK (Double precision symmetric rank-k update)
  */
@@ -54,3 +54,4 @@ void dsyrk_ref(char uplo, char trans, int n, int k, double alpha,
         }
     }
 }
+

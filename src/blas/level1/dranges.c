@@ -1,7 +1,5 @@
+#include <blas_reference.h>
 /* dranges - Double precision range statistics (min, max, range) */
-#include <math.h>
-#include <float.h>
-
 static inline void dranges_ref(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
     if (n <= 0) {
         *minval = DBL_MAX;
@@ -39,3 +37,4 @@ void dranges_(const int *n_ptr, const double *x, const int *incx_ptr, double *mi
 void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
     dranges_ref(n, x, incx, minval, maxval, range);
 }
+

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zlahb - Prepare Hermitian band matrix (double_complex) */ void
 LAPACK_AUX
 zlahb_(int *n, int *kd, double *ab, int *ldab) {
@@ -9,5 +9,6 @@ zlahb_(int *n, int *kd, double *ab, int *ldab) {
                   // < nn; j++) {         int idx_diag = 2 * (bandwidth + j *
                   // ld);         ab[idx_diag+1] = 0.0;  // Imaginary part = 0
                   // } }
+
 
 

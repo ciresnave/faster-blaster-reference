@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int cggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float _Complex *a, int lda, float _Complex *b, int ldb,
                float *alpha, float *beta, float _Complex *u, int ldu, float _Complex *v, int ldv, float _Complex *q, int ldq, 
@@ -22,3 +21,5 @@ int cggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int
     
     return *info;
 }
+
+

@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r,
+﻿LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r,
                            float *c, float *rowcnd, float *colcnd, float *amax,
                            char *equed) {
   int mm = *m, nn = *n, ldav = *lda;
@@ -32,5 +31,6 @@ LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r,
     }
   }
 }
+
 
 

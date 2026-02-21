@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file lapack_computational_reference.h
  * @brief LAPACK Computational Routines (Reference Implementation Headers)
  *
@@ -207,3 +207,4 @@ extern "C" {
 #endif
 
 #endif /* LAPACK_COMPUTATIONAL_REFERENCE_H */
+

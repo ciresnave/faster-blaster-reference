@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file slara.c
  * @brief SLARA - Apply elementary reflector from both sides
  */
 
-#include <math.h>
 
 LAPACK_AUX void slara_(int *itype, int *n, float *a, int *lda, float *b,
                           float *tau, float *c, float *vjp, float *work,
@@ -43,5 +42,6 @@ LAPACK_AUX void slara_(int *itype, int *n, float *a, int *lda, float *b,
     }
   }
 }
+
 
 

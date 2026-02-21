@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * STREVC - Compute some or all of the right and/or left eigenvectors of an
  * upper quasi-triangular matrix T (single precision)
@@ -17,7 +17,6 @@
  * - Anderson et al., "LAPACK Users' Guide"
  * - Golub & Van Loan, "Matrix Computations"
  */
-#include <math.h>
 #include <string.h>
 LAPACK_KERNEL void strevc_(const char *side, const char *howmny, const int *select,
              const int *n, const float *t, const int *ldt, float *vl,
@@ -231,4 +230,5 @@ LAPACK_KERNEL void strevc_(const char *side, const char *howmny, const int *sele
 
   *m = count;
 }
+
 

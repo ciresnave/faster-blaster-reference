@@ -1,4 +1,4 @@
-/* QR Factorization (GEQRF family)
+﻿/* QR Factorization (GEQRF family)
  *
  * GEQRF/DGEQRF: Compute QR factorization of general rectangular matrices
  *               A = Q*R, where Q is orthogonal/unitary, R is upper triangular
@@ -13,8 +13,9 @@
  *   - TAU: Scalar factors for elementary reflectors
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
+
 
 /* ============================================================================
  * SGEQRF - Single precision QR factorization

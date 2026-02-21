@@ -4,9 +4,7 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dlasv3_(double *f, double *g, double *h, double *sv1, double *sv2,
              double *ssmin, double *ssmax, double *snr, double *thr,
@@ -67,4 +65,5 @@ LAPACK_KERNEL void dlasv3_(double *f, double *g, double *h, double *sv1, double 
     *ssmin = 0.0;
   }
 }
+
 

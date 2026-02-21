@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file cdotu.c
  * @brief Reference implementation of CDOTU (Complex single precision DOT Unconjugated)
  *
@@ -14,7 +14,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex single precision unconjugated dot product with Kahan summation
@@ -139,3 +138,4 @@ float _Complex cdotu(const int *n_ptr, const float _Complex *x, const int *incx_
 float _Complex cblas_cdotu(int n, const float _Complex *x, int incx, const float _Complex *y, int incy) {
     return cdotu_ref(n, x, incx, y, incy);
 }
+

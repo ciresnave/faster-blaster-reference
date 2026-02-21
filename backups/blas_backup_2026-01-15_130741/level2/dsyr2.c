@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dsyr2.c
  * @brief Reference implementation of DSYR2 (Double precision symmetric rank-2 update)
  */
@@ -46,3 +46,4 @@ void dsyr2_ref(char uplo, int n, double alpha, const double *x, int incx,
         }
     }
 }
+

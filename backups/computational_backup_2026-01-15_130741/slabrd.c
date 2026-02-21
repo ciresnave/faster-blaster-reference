@@ -1,5 +1,4 @@
-/* SLABRD: Reduce first NB rows/columns to bidiagonal form (single) */
-#include <math.h>
+﻿/* SLABRD: Reduce first NB rows/columns to bidiagonal form (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -123,4 +122,5 @@ LAPACK_KERNEL void slabrd_(const int *m, const int *n, const int *nb, float *a,
     }
   }
 }
+
 

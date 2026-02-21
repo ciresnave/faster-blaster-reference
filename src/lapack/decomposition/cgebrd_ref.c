@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* CGEBRD_REF: Complex single precision bidiagonal reduction */
 
 int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e,
@@ -168,3 +167,5 @@ int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e,
 
     return 0;
 }
+
+

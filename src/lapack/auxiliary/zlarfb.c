@@ -1,7 +1,6 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-#include <math.h>
 LAPACK_AUX void zlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double _Complex *v,
                         int *ldv, double _Complex *t, int *ldt, double _Complex *c, int *ldc, double _Complex *work,
                         int *ldwork) {
@@ -10,3 +9,4 @@ LAPACK_AUX void zlarfb_(char *side, char *trans, char *direct, char *storev, int
     if (kk == 0)
         return;
 }
+

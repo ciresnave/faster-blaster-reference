@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* DPROD - Product of vector elements (double precision) */
 
@@ -33,3 +32,4 @@ double dprod_(const int *n_ptr, const double *x, const int *incx_ptr) {
 double cblas_dprod(int n, const double *x, int incx) {
     return dprod_ref(n, x, incx);
 }
+

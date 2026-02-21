@@ -1,5 +1,4 @@
-/* slahq - Householder transformation applied */
-#include <math.h>
+﻿/* slahq - Householder transformation applied */
 LAPACK_AUX void slahq_(int *n, float *tau, float *cs, float *work,
                           int *info) {
   if (*n < 0) {
@@ -13,5 +12,6 @@ LAPACK_AUX void slahq_(int *n, float *tau, float *cs, float *work,
   }
   *info = 0;
 }
+
 
 

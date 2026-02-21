@@ -1,5 +1,4 @@
-/* dlaln2 - Solve 2×2 linear system */
-#include <math.h>
+﻿/* dlaln2 - Solve 2×2 linear system */
 LAPACK_KERNEL void dlaln2_(int *ltrans, int *na, int *nw, double *smin, double *ca, double *a,
              int *lda, double *d1, double *d2, double *b, int *ldb, double *wl,
              double *wr, double *x, int *ldx, double *scale, double *xnorm,
@@ -36,4 +35,5 @@ LAPACK_KERNEL void dlaln2_(int *ltrans, int *na, int *nw, double *smin, double *
   *xnorm = 0.0;
   *info = 0;
 }
+
 

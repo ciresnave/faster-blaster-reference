@@ -1,5 +1,4 @@
-/* slarnd - Generate random number from distribution */
-#include <math.h>
+﻿/* slarnd - Generate random number from distribution */
 #include <blas_reference.h>
 LAPACK_AUX void slarnd_(int *idist, int *iseed, float *x) {
   if (*idist == 1) {
@@ -14,5 +13,6 @@ LAPACK_AUX void slarnd_(int *idist, int *iseed, float *x) {
     *x = 0.0f;
   }
 }
+
 
 

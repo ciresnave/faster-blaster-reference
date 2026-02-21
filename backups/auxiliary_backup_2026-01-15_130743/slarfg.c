@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX void slarfg_(int *n, float *alpha, float *x, int *incx,
                            float *tau) {
   int nn = *n;
@@ -33,5 +32,6 @@ LAPACK_AUX void slarfg_(int *n, float *alpha, float *x, int *incx,
     *tau = tau_val;
   }
 }
+
 
 

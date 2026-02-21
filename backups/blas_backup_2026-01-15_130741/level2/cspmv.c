@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cspmv.c
  * @brief Reference implementation of CSPMV (Complex single Symmetric packed MV)
@@ -45,5 +45,6 @@ void cspmv_ref(char uplo, int n, float_complex alpha, const float_complex *AP, c
         }
     }
 }
+
 
 

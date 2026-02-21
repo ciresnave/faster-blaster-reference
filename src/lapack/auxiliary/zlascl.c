@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 LAPACK_AUX void zlascl_(char *type, int *kl, int *ku, double _Complex *cfrom, double _Complex *cto, int *m, int *n,
                         double _Complex *a, int *lda, int *info) {
@@ -17,3 +16,4 @@ LAPACK_AUX void zlascl_(char *type, int *kl, int *ku, double _Complex *cfrom, do
         }
     }
 }
+

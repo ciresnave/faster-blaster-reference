@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * Forward declarations of BLAS operations
  */
@@ -126,3 +125,5 @@ int sgetrs_ref(char trans, int n, int nrhs, const float *a, int lda,
     
     return 0;
 }
+
+

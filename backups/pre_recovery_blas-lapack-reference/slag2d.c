@@ -1,4 +1,4 @@
-/* slag2d */
+﻿/* slag2d */
 LAPACK_AUX void slag2d_(int *m, int *n, float *sa, int *ldsa, double *a,
                            int *lda, int *info) {
   if (!sa || !a) {
@@ -12,5 +12,6 @@ LAPACK_AUX void slag2d_(int *m, int *n, float *sa, int *ldsa, double *a,
     }
   }
 }
+
 
 

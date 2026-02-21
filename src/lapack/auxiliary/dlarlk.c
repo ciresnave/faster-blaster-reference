@@ -1,5 +1,4 @@
-/* dlarlk - Complete LU factorization with rank-k update: A := A - L*U */
-#include <math.h>
+﻿/* dlarlk - Complete LU factorization with rank-k update: A := A - L*U */
 #include <blas_reference.h>
 LAPACK_AUX void dlarlk_(int *n, int *k, double *a, int *lda, double *l,
                            int *ldl, double *u, int *ldu, double *tau,
@@ -22,5 +21,6 @@ LAPACK_AUX void dlarlk_(int *n, int *k, double *a, int *lda, double *l,
     }
   }
 }
+
 
 

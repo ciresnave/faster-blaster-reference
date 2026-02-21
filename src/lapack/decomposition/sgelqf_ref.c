@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SGELQF - LQ factorization of rectangular matrix (single precision)
  * Computes A = L*Q where L is lower trapezoidal and Q is orthogonal
@@ -66,3 +65,5 @@ int sgelqf_ref(int m, int n, float *a, int lda, float *tau, float *work, int lwo
     
     return 0;
 }
+
+

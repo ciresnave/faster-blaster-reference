@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DPOTRF - Compute Cholesky factorization of symmetric positive-definite matrix (double precision)
  *
@@ -101,3 +100,5 @@ int dpotrf_ref(char uplo, int n, double *a, int lda) {
     
     return 0;
 }
+
+

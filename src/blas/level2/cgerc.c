@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* cgerc - Rank-1 update conjugated (complex single) */
@@ -24,3 +24,4 @@ void cgerc_(int *m, int *n, float_complex *alpha, float_complex *x, int *incx, f
         jy += *incy;
     }
 }
+

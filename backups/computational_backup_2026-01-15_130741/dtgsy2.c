@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTGSY2 - Solve generalized Sylvester equation (level 2)
  *
  * PURPOSE:
@@ -6,7 +6,6 @@
  *
  * NOTE: Simplified implementation - leaves matrices unchanged
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgsy2_(const int *trans, const int *ijob, const int *m, const int *n,
              const double *a, const int *lda, const double *b, const int *ldb,
@@ -66,4 +65,5 @@ LAPACK_KERNEL void dtgsy2_(const int *trans, const int *ijob, const int *m, cons
   *rdsum = 0.0;
   *rdscal = 1.0;
 }
+
 

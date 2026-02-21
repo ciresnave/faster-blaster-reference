@@ -1,6 +1,5 @@
-/* dpotfb */
+﻿/* dpotfb */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Blocked Cholesky factorization */
@@ -24,4 +23,5 @@ LAPACK_KERNEL void dpotfb_(const char *uplo, const int *n, const int *nb, double
       return;
   }
 }
+
 

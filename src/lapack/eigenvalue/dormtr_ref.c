@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* DORMTR - Apply orthogonal transformation from reduction (double precision) */
 int dormtr_ref(char side, char uplo, char trans, int m, int n, double *a, int lda, const double *tau,
                double *c, int ldc, double *work, int lwork, int *info)
@@ -126,3 +125,5 @@ int dormtr_ref(char side, char uplo, char trans, int m, int n, double *a, int ld
 
     return 0;
 }
+
+

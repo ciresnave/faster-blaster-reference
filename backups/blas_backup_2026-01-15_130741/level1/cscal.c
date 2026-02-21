@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cscal.c
  * @brief Reference implementation of CSCAL (Complex single precision scale vector)
@@ -35,3 +35,4 @@ void cscal_ref(int n, float_complex alpha, float_complex *x, int incx) {
         }
     }
 }
+

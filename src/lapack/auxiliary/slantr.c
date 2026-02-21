@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int *lda, float *work) {
     int mm = *m, nn = *n, ldav = *lda;
     float value = 0.0f;
@@ -27,3 +26,5 @@ float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int 
     
     return value;
 }
+
+

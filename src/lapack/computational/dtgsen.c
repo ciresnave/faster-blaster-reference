@@ -1,4 +1,4 @@
-/* DTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtgsen_(int *info)
 {
@@ -7,3 +7,4 @@ void dtgsen_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,9 +1,8 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file ztoleq.c
  * @brief ZTOLEQ - Complex equality test (double)
  */
-#include <math.h>
 LAPACK_AUX void ztoleq_(double *a_re, double *a_im, double *b_re,
                            double *b_im, double *eps, int *result) {
   if (!a_re || !a_im || !b_re || !b_im || !eps || !result)
@@ -15,5 +14,6 @@ LAPACK_AUX void ztoleq_(double *a_re, double *a_im, double *b_re,
 
   *result = (diff_mag < *eps) ? 1 : 0;
 }
+
 
 

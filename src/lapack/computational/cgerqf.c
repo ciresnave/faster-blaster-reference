@@ -1,6 +1,5 @@
-/* CGERQF: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGERQF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgerqf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgerqf_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

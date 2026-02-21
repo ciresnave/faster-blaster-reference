@@ -1,4 +1,4 @@
-#ifndef BLAS_LAPACK_REFERENCE_H
+﻿#ifndef BLAS_LAPACK_REFERENCE_H
 #define BLAS_LAPACK_REFERENCE_H
 
 #include "blas_attributes.h"      /* C23 compiler optimization hints */
@@ -119,3 +119,4 @@ extern "C" {
 #endif
 
 #endif /* BLAS_LAPACK_REFERENCE_H */
+

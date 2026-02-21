@@ -1,6 +1,5 @@
-/* CUNMLQ: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CUNMLQ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cunmlq_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cunmlq_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

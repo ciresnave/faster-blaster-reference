@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DPTCON - Estimate reciprocal condition number of real positive definite
  * tridiagonal matrix
  *
@@ -8,7 +8,6 @@
  * DPTTRF.
  */
 
-#include <math.h>
 
 LAPACK_KERNEL void dptcon_(const int *n, const double *d, const double *e,
              const double *anorm, double *rcond, double *work, int *info) {
@@ -53,4 +52,5 @@ LAPACK_KERNEL void dptcon_(const int *n, const double *d, const double *e,
     *rcond = (1.0 / ainvnm) / (*anorm);
   }
 }
+
 

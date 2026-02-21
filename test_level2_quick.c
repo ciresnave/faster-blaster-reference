@@ -1,11 +1,10 @@
-/*
+﻿/*
  * test_level2_quick.c
  * Session 6 Quick Start - BLAS Level 2 Operations Test
  *
  * Tests 3 core Level 2 operations to verify build and linking
  */
 
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -252,3 +251,4 @@ int main(void) {
 
     return 0;
 }
+

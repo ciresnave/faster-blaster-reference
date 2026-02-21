@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* SSTRIDE - AXPY operation with stride offset (single precision) */
 
@@ -39,3 +38,4 @@ void sstride_(const int *n_ptr, const float *alpha_ptr, const float *x, const in
 void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
     sstride_ref(n, alpha, x, incx, y, incy, stride);
 }
+

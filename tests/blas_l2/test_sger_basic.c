@@ -1,4 +1,4 @@
-
+﻿
 /* Auto-generated test for sger (GER rank-1 update) */
 #include "../test_common.h"
 #include <stdio.h>
@@ -59,3 +59,4 @@ int main(void) {
     print_test_summary("sger");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

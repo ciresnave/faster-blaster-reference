@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level3.c - Tests for BLAS Level 3 operations (matrix-matrix)
  * 
  * Tests all 27 BLAS Level 3 operations:
@@ -13,10 +13,10 @@
  * - TRSM: Triangular solve with multiple right-hand sides (4 variants)
  */
 
+#include "test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
-#include "test_common.h"
+
 
 /* Forward declarations of BLAS Level 3 functions */
 extern void dgemm_(char *transa, char *transb, int *m, int *n, int *k,
@@ -86,8 +86,9 @@ static void test_gemm_operations(void) {
         float a[] = {1.0f, 2.0f, 3.0f, 4.0f};
         float b[] = {5.0f, 6.0f, 7.0f, 8.0f};
         float c[4];
-        float expected[] = {19.0f, 22.0f, 43.0f, 50.0f};
-        
+        /* col-major A=[[1,3],[2,4]], B=[[5,7],[6,8]]  =>  A*B=[[23,31],[34,46]] col-major {23,34,31,46} */
+        float expected[] = {23.0f, 34.0f, 31.0f, 46.0f};
+
         sgemm_(&transa, &transb, &m, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
         ASSERT_TRUE(compare_float_array(c, expected, 4, 1e-6f), "SGEMM result");
     }
@@ -97,11 +98,11 @@ static void test_gemm_operations(void) {
         int m = 2, n = 2, k = 2, lda = 2, ldb = 2, ldc = 2;
         char transa = 'T', transb = 'N';
         double alpha = 1.0, beta = 0.0;
-        
-        double a[] = {1.0, 3.0, 2.0, 4.0};  /* Will be transposed */
-        double b[] = {1.0, 3.0, 2.0, 4.0};
+
+        double a[] = {1.0, 2.0, 3.0, 4.0}; /* col-major A=[[1,3],[2,4]], A^T=[[1,2],[3,4]] */
+        double b[] = {1.0, 3.0, 2.0, 4.0}; /* col-major B=[[1,2],[3,4]] */
         double c[4];
-        /* A^T * B = [[1, 2], [3, 4]] * [[1, 2], [3, 4]] = [[7, 10], [15, 22]] */
+        /* A^T * B = [[1,2],[3,4]] * [[1,2],[3,4]] = [[7,10],[15,22]], col-major {7,15,10,22} */
         double expected[] = {7.0, 15.0, 10.0, 22.0};
         
         dgemm_(&transa, &transb, &m, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
@@ -134,13 +135,14 @@ static void test_symm_operations(void) {
         int m = 2, n = 2, lda = 2, ldb = 2, ldc = 2;
         char side = 'L', uplo = 'U';
         double alpha = 1.0, beta = 0.0;
-        
-        /* Symmetric A = [[1, 2], [2, 3]] */
-        double a[] = {1.0, 2.0, 3.0};
-        double b[] = {1.0, 2.0, 3.0, 4.0};
+
+        /* Symmetric A = [[1, 2], [2, 3]] stored col-major (both triangles filled for full matrix) */
+        double a[] = {1.0, 2.0, 2.0, 3.0};
+        double b[] = {1.0, 3.0, 2.0, 4.0}; /* col-major B = [[1,2],[3,4]] */
         double c[4];
-        double expected[] = {7.0, 10.0, 11.0, 16.0};
-        
+        /* C = A*B = [[7,10],[11,16]], col-major {7,11,10,16} */
+        double expected[] = {7.0, 11.0, 10.0, 16.0};
+
         dsymm_(&side, &uplo, &m, &n, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
         ASSERT_TRUE(compare_double_array(c, expected, 4, 1e-14), "DSYMM result");
     }
@@ -155,17 +157,16 @@ static void test_syrk_operations(void) {
         int n = 2, k = 2, lda = 2, ldc = 2;
         char uplo = 'U', trans = 'N';
         double alpha = 1.0, beta = 0.0;
-        
-        /* A = [[1, 2], [3, 4]] */
+
+        /* A = [[1, 2], [3, 4]] stored col-major {1,3,2,4} */
         double a[] = {1.0, 3.0, 2.0, 4.0};
-        double c[4];
-        /* C = A*A^T = [[5, 11], [11, 25]] */
-        double expected[] = {5.0, 11.0, 25.0};  /* Upper triangular storage */
-        
+        double c[4] = {0.0, 0.0, 0.0, 0.0};
+        /* C = A*A^T, uplo='U': C(0,0)=5, C(0,1)=11, C(1,1)=25; C(1,0)=0 (not set) */
+        /* col-major storage: {5,0,11,25} */
+        double expected[] = {5.0, 0.0, 11.0, 25.0};
+
         dsyrk_(&uplo, &trans, &n, &k, &alpha, a, &lda, &beta, c, &ldc);
-        /* Note: Only upper triangle matters */
-        ASSERT_EQ_DBL(c[0], expected[0], 1e-14, "DSYRK c[0]");
-        ASSERT_EQ_DBL(c[2], expected[2], 1e-14, "DSYRK c[2]");
+        ASSERT_TRUE(compare_double_array(c, expected, 4, 1e-14), "DSYRK result");
     }
 }
 
@@ -178,13 +179,13 @@ static void test_trmm_operations(void) {
         int m = 2, n = 2, lda = 2, ldb = 2;
         char side = 'L', uplo = 'U', transa = 'N', diag = 'N';
         double alpha = 1.0;
-        
-        /* Upper triangular A = [[1, 2], [0, 3]] */
+
+        /* Upper triangular A = [[1, 2], [0, 3]] stored col-major */
         double a[] = {1.0, 0.0, 2.0, 3.0};
         double b[] = {1.0, 2.0, 3.0, 4.0};
-        /* B = A*B = [[7, 10], [9, 12]] */
-        double expected[] = {7.0, 9.0, 10.0, 12.0};
-        
+        /* col-major A=[[1,2],[0,3]], B=[[1,3],[2,4]], A*B=[[5,11],[6,12]], col-major {5,6,11,12} */
+        double expected[] = {5.0, 6.0, 11.0, 12.0};
+
         dtrmm_(&side, &uplo, &transa, &diag, &m, &n, &alpha, a, &lda, b, &ldb);
         ASSERT_TRUE(compare_double_array(b, expected, 4, 1e-14), "DTRMM result");
     }

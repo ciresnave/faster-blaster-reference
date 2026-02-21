@@ -1,5 +1,4 @@
-/* SGEBAL: Balance general matrix (single) */
-#include <math.h>
+﻿/* SGEBAL: Balance general matrix (single) */
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -135,4 +134,5 @@ LAPACK_KERNEL void sgebal_(const char *job, const int *n, float *a, const int *l
   *ilo += 1;
   *ihi += 1;
 }
+
 

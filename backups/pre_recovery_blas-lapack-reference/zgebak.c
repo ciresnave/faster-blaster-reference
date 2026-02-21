@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgebak - Reverse balancing transformation for double_complex eigenvectors   \
  */                                                                            \
 #include<ctype.h> void zgebak_(char *job, char *side, int *n, int *ilo,        \
@@ -45,5 +45,6 @@ LAPACK_AUX
             double tmp_re = v[idx1], tmp_im = v[idx1 + 1]; v[idx1] = v[idx2];  \
             v[idx1 + 1] = v[idx2 + 1]; v[idx2] = tmp_re;                       \
             v[idx2 + 1] = tmp_im;}}}}}
+
 
 

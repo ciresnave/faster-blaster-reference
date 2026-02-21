@@ -1,4 +1,4 @@
-/* STGSY2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STGSY2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void stgsy2_(int *info)
 {
@@ -7,3 +7,4 @@ void stgsy2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

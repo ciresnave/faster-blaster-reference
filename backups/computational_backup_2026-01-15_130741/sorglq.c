@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * SORGLQ - Generate m-by-n matrix Q with orthonormal rows (single precision)
@@ -78,4 +77,5 @@ LAPACK_KERNEL void sorglq_(const int *m, const int *n, const int *k, float *A, c
     A[l + l * *lda] = aii;
   }
 }
+
 

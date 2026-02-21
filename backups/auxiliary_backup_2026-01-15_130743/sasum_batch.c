@@ -1,5 +1,4 @@
-/* sasum_batch - Batch absolute sum */
-#include <math.h>
+﻿/* sasum_batch - Batch absolute sum */
 
 LAPACK_AUX void sasum_batch_(int *n, float *x, int *incx, int *batch_size,
                                 float *sums) {
@@ -20,5 +19,6 @@ LAPACK_AUX void sasum_batch_(int *n, float *x, int *incx, int *batch_size,
     sums[b] = sum;
   }
 }
+
 
 

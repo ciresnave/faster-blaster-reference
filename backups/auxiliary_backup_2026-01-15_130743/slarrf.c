@@ -1,5 +1,4 @@
-/* slarrf - Newton refinement of eigenvalues */
-#include <math.h>
+﻿/* slarrf - Newton refinement of eigenvalues */
 LAPACK_AUX void slarrf_(int *n, float *d, float *l, float *ld2, int *clstrt,
                            int *clend, float *w, float *wgap, float *werr,
                            float *tol, float *sigma, float *dplus, float *lplus,
@@ -11,5 +10,6 @@ LAPACK_AUX void slarrf_(int *n, float *d, float *l, float *ld2, int *clstrt,
   }
   *info = 0;
 }
+
 
 

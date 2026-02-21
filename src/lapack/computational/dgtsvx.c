@@ -1,4 +1,4 @@
-/* dgtsvx - Tridiagonal system solve with factorization */
+﻿/* dgtsvx - Tridiagonal system solve with factorization */
 #include <stddef.h>
 #include <blas_reference.h>
 
@@ -10,3 +10,4 @@ LAPACK_KERNEL void dgtsvx_(char *fact, char *trans, int *n, int *nrhs, double *D
         *info = -999;  /* Not yet implemented */
     }
 }
+

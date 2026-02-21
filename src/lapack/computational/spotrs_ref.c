@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SPOTRS - Solve system using Cholesky factorization (single precision)
  *
@@ -94,3 +93,5 @@ int spotrs_ref(char uplo, int n, const float *a, int lda, float *b, int ldb, int
     
     return 0;
 }
+
+

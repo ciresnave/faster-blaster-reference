@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clatrs_(char *uplo, char *trans, char *diag, char *normin,
                            int *n, float_complex *a, int *lda, float_complex *x,
                            float_complex *scale, float_complex *cnorm,
@@ -12,5 +12,6 @@ LAPACK_AUX void clatrs_(char *uplo, char *trans, char *diag, char *normin,
     x[i] = x[i] / *scale;
   }
 }
+
 
 

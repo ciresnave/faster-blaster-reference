@@ -1,4 +1,4 @@
-/* slals0 - Solve SVD problem single precision */
+﻿/* slals0 - Solve SVD problem single precision */
 
 /**
  * SLALS0 - Apply Givens rotations to solve least squares after SVD
@@ -10,7 +10,6 @@
  * Algorithm: Apply stored Givens rotations to right-hand side vectors.
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void sgemv_(char *, int *, int *, float *, float *, int *, float *,
@@ -100,4 +99,5 @@ LAPACK_KERNEL void slals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, 
     }
   }
 }
+
 

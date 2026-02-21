@@ -1,7 +1,6 @@
-/* zher2kx - Hermitian rank-2k update (extended) */
+﻿/* zher2kx - Hermitian rank-2k update (extended) */
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zher2kx_(char *uplo, char *trans, int *n, int *k,
                             double *alpha, double *a, int *lda, double *b,
                             int *ldb, double *beta, double *c, int *ldc) {
@@ -97,5 +96,6 @@ LAPACK_AUX void zher2kx_(char *uplo, char *trans, int *n, int *k,
     }
   }
 }
+
 
 

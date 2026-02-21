@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strsv.c
  * @brief Reference implementation of STRSV (Single precision triangular solve)
  *
@@ -114,3 +114,4 @@ void strsv_ref(char uplo, char trans, char diag, int n, const float *A, int lda,
         }
     }
 }
+

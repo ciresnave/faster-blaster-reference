@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int zpotrf_ref(char uplo, int n, double _Complex *a, int lda, int *info);
 int ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda,
@@ -98,3 +97,5 @@ int zhegv_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int ld
 
     return 0;
 }
+
+

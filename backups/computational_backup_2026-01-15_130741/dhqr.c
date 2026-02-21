@@ -1,5 +1,4 @@
-/* dhqr - Double precision Householder QR */
-#include <math.h>
+﻿/* dhqr - Double precision Householder QR */
 LAPACK_KERNEL void dhqr_(int *m, int *n, double *h, int *ldh, double *tau, int *info) {
   int m_val = *m, n_val = *n, ldh_val = *ldh;
   if (*m < 0) {
@@ -22,4 +21,5 @@ LAPACK_KERNEL void dhqr_(int *m, int *n, double *h, int *ldh, double *tau, int *
   }
   *info = 0;
 }
+
 

@@ -1,5 +1,4 @@
-/* dgrow - Double precision growth estimation */
-#include <math.h>
+﻿/* dgrow - Double precision growth estimation */
 LAPACK_AUX void dgrow_(int *n, double *a, int *lda, double *afb, int *ldafb,
                           int *ipiv, double *grow) {
   if (*n < 0)
@@ -17,5 +16,6 @@ LAPACK_AUX void dgrow_(int *n, double *a, int *lda, double *afb, int *ldafb,
   }
   *grow = (max_fact > 0.0) ? max_orig / max_fact : 1.0;
 }
+
 
 

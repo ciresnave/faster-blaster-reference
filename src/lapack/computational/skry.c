@@ -1,6 +1,5 @@
-/* skry - Generate Krylov matrix from A and x */
+﻿/* skry - Generate Krylov matrix from A and x */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void skry_(int *n, float *a, int *lda, float *x, int *incx, float *y, int *incy,
            int *k, float *aky, int *ldaky, float *rcond, float *work,
            int *info) {
@@ -25,4 +24,5 @@ LAPACK_KERNEL void skry_(int *n, float *a, int *lda, float *x, int *incx, float 
   *rcond = 1.0f;
   *info = 0;
 }
+
 

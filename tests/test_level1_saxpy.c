@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Test suite for SAXPY (single-precision y := α*x + y)
  *
  * Test cases:
@@ -11,7 +11,6 @@
  */
 
 #include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -267,3 +266,4 @@ int main(void) {
 
     return (test_passed == test_count) ? 0 : 1;
 }
+

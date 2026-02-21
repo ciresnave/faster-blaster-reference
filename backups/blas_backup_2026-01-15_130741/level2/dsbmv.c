@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file dsbmv.c
  * @brief DSBMV - Double Symmetric Banded Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is symmetric banded
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 void dsbmv_(char* uplo, int* n, int* k, double* alpha, double* a, int* lda, 
             double* x, int* incx, double* beta, double* y, int* incy)
@@ -76,3 +75,4 @@ void dsbmv_(char* uplo, int* n, int* k, double* alpha, double* a, int* lda,
         }
     }
 }
+

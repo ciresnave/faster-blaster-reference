@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTBTRS - Solve triangular banded system of equations
  *
  * PURPOSE:
@@ -6,7 +6,6 @@
  * where A is a triangular band matrix of order N with KD super-diagonals or
  * sub-diagonals.
  */
-#include <math.h>
 
 extern void dtbsv_(const char *uplo, const char *trans, const char *diag,
                    const int *n, const int *k, const double *a, const int *lda,
@@ -50,4 +49,5 @@ LAPACK_KERNEL void dtbtrs_(const char *uplo, const char *trans, const char *diag
     dtbsv_(uplo, trans, diag, n, kd, ab, ldab, &b[i * ldbv], &inc);
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* slakx - Eigenvalue bounds with spectral shift */
-#include <math.h>
+﻿/* slakx - Eigenvalue bounds with spectral shift */
 LAPACK_AUX void slakx_(int *n, float *d, float *e, int *k, float *c,
                           float *s, float *xmin, float *xmax) {
   if (*n < 1) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slakx_(int *n, float *d, float *e, int *k, float *c,
   *xmin = *c - radius;
   *xmax = *c + radius;
 }
+
 
 

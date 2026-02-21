@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strsm.c
  * @brief Reference implementation of STRSM (Single precision triangular solve with matrix RHS)
  *
@@ -119,3 +119,4 @@ void strsm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
         }
     }
 }
+

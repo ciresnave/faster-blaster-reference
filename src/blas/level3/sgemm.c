@@ -15,7 +15,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /**
@@ -59,20 +58,21 @@ void sgemm_ref(
     if (!A || !B || !C) {
         return;  // Invalid pointers
     }
-    
+
     // Step 1: Scale C by beta (or zero if beta=0)
+    // C is column-major: element (i,j) is at C[i + j*ldc]
     if (beta == 0.0f) {
         // C := 0
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                C[i * ldc + j] = 0.0f;
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < m; i++) {
+                C[i + (j * ldc)] = 0.0f;
             }
         }
     } else if (beta != 1.0f) {
         // C := beta * C
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                C[i * ldc + j] *= beta;
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < m; i++) {
+                C[i + (j * ldc)] *= beta;
             }
         }
     }
@@ -81,39 +81,39 @@ void sgemm_ref(
     if (alpha == 0.0f) {
         return;  // Only scaling needed
     }
-    
-    // Step 2: Compute A*B contribution using Kahan summation
-    // Iterate over result matrix C (m x n)
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            // Compute dot product: A[i,:] · B[:,j]
+
+    // Step 2: Compute op(A)*op(B) contribution using Kahan summation
+    // Column-major storage: A(i,l) = A[i + l*lda], B(l,j) = B[l + j*ldb]
+    for (int j = 0; j < n; j++) {
+        for (int i = 0; i < m; i++) {
+            // Compute dot product: op(A)[i,:] · op(B)[:,j]
             // Using Kahan summation for improved accuracy
-            
+
             float sum = 0.0f;
             float correction = 0.0f;  // Kahan summation correction term
             
             for (int l = 0; l < k; l++) {
-                // Get matrix elements, handling transposes
+                // Get matrix elements, handling transposes (column-major)
                 float a_il, b_lj;
                 
                 if (trans_a == 'N' || trans_a == 'n') {
-                    a_il = A[i * lda + l];  // A[i][l]
+                    a_il = A[i + (l * lda)]; // A(i,l) col-major
                 } else if (trans_a == 'T' || trans_a == 't') {
-                    a_il = A[l * lda + i];  // A[l][i] (transposed)
+                    a_il = A[l + (i * lda)]; // A^T(i,l) = A(l,i) col-major
                 } else if (trans_a == 'C' || trans_a == 'c') {
                     // Conjugate transpose - for real floats, same as transpose
-                    a_il = A[l * lda + i];
+                    a_il = A[l + (i * lda)];
                 } else {
                     return;  // Invalid trans_a
                 }
                 
                 if (trans_b == 'N' || trans_b == 'n') {
-                    b_lj = B[l * ldb + j];  // B[l][j]
+                    b_lj = B[l + (j * ldb)]; // B(l,j) col-major
                 } else if (trans_b == 'T' || trans_b == 't') {
-                    b_lj = B[j * ldb + l];  // B[j][l] (transposed)
+                    b_lj = B[j + (l * ldb)]; // B^T(l,j) = B(j,l) col-major
                 } else if (trans_b == 'C' || trans_b == 'c') {
                     // Conjugate transpose - for real floats, same as transpose
-                    b_lj = B[j * ldb + l];
+                    b_lj = B[j + (l * ldb)];
                 } else {
                     return;  // Invalid trans_b
                 }
@@ -125,12 +125,12 @@ void sgemm_ref(
                 correction = (t - sum) - y;               // Update correction
                 sum = t;                                  // Update sum
             }
-            
-            // Add contribution: C[i][j] += alpha * sum
+
+            // Add contribution: C(i,j) += alpha * sum  [col-major]
             float contribution = alpha * sum;
             float y = contribution - correction;
-            float t = C[i * ldc + j] + y;
-            C[i * ldc + j] = t;
+            float t = C[i + (j * ldc)] + y;
+            C[i + (j * ldc)] = t;
         }
     }
 }

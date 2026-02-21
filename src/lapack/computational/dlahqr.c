@@ -1,7 +1,6 @@
-/* Hessenberg QR via explicit shift */
+﻿/* Hessenberg QR via explicit shift */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, double *h,
              int *ldh, double *wr, double *wi, int *iloz, int *ihiz, double *z,
              int *ldz, int *info) {
@@ -36,4 +35,5 @@ LAPACK_KERNEL void dlahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, d
   }
   *info = 0;
 }
+
 

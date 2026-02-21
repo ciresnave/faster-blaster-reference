@@ -1,5 +1,4 @@
-/* STZRZF: RZ factorization wrapper using RQ factorization */
-#include <math.h>
+﻿/* STZRZF: RZ factorization wrapper using RQ factorization */
 #include <string.h>
 
 extern void sgerqf_(const int *m, const int *n, float *a, const int *lda,
@@ -29,4 +28,5 @@ LAPACK_KERNEL void stzrzf_(const int *m, const int *n, float *a, const int *lda,
   int lw = (lwork_val > 0) ? lwork_val : mm;
   sgerqf_(&mm, &nn, a, &lda_val, tau, work, &lw, info);
 }
+
 

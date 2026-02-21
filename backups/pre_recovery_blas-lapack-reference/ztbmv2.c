@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* ztbmv2 - double_complex triangular band matrix-vector multiply y := A*x or  \
  * A**T*x or A**H*x */                                                         \
 #include<string.h> #include<ctype.h> void ztbmv2_(                             \
@@ -62,5 +62,6 @@ LAPACK_AUX
             // y[jy+1] += xi;                         } else { y[jy] += ar*xr -
             // ai*xi;                             y[jy+1] += ar*xi + ai*xr; } }
             // }             }         }     } }
+
 
 

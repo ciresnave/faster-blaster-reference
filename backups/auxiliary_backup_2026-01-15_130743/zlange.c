@@ -1,6 +1,5 @@
-/* zlange - Compute norm of complex general matrix */
+﻿/* zlange - Compute norm of complex general matrix */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX
 double zlange_(char *norm, int *m, int *n, double *a, int *lda, double *work) {
   if (!norm || !m || !n || !a || !lda)
@@ -90,5 +89,6 @@ double zlange_(char *norm, int *m, int *n, double *a, int *lda, double *work) {
 
   return value;
 }
+
 
 

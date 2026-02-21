@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dhpmv.c
  * @brief DHPMV - Double Hermitian Packed Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is hermitian in packed storage
@@ -76,3 +76,4 @@ void dhpmv_(char* uplo, int* n, double* alpha, double* ap, double* x, int* incx,
         }
     }
 }
+

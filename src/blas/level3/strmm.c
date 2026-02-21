@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strmm.c
  * @brief Reference implementation of STRMM (Single precision triangular matrix multiply)
  *
@@ -45,26 +45,26 @@ void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
     if (is_left) {
         /* B := alpha*A*B (A is m x m) */
         if (is_notrans) {
+            /* Upper tri: process TOP to BOTTOM; Lower tri: process BOTTOM to TOP */
             for (int j = 0; j < n; j++) {
-                for (int i = m - 1; i >= 0; i--) {
-                    float sum = alpha * B[i + j * ldb];
-                    
-                    if (is_lower) {
+                if (!is_lower) {
+                    /* Upper triangular */
+                    for (int i = 0; i < m; i++) {
+                        float temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
                         for (int k = i + 1; k < m; k++) {
-                            sum += A[i + k * lda] * B[k + j * ldb];
+                            temp += A[i + k * lda] * B[k + j * ldb];
                         }
-                    } else {
+                        B[i + j * ldb] = alpha * temp;
+                    }
+                } else {
+                    /* Lower triangular */
+                    for (int i = m - 1; i >= 0; i--) {
+                        float temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
                         for (int k = 0; k < i; k++) {
-                            sum += A[i + k * lda] * B[k + j * ldb];
+                            temp += A[i + k * lda] * B[k + j * ldb];
                         }
+                        B[i + j * ldb] = alpha * temp;
                     }
-                    
-                    if (!is_unit) {
-                        float aii = A[i + i * lda];
-                        if (aii != 0.0f) sum /= aii;
-                    }
-                    
-                    B[i + j * ldb] = sum;
                 }
             }
         }
@@ -99,3 +99,4 @@ void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
         }
     }
 }
+

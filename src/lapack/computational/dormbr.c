@@ -1,4 +1,4 @@
-/* dormbr - Multiply by orthogonal matrix from bidiagonal reduction
+﻿/* dormbr - Multiply by orthogonal matrix from bidiagonal reduction
  * Applies Q or P^T from bidiagonal reduction to another matrix */
 
 /**
@@ -11,7 +11,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 extern void dormqr_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
@@ -36,3 +35,4 @@ LAPACK_KERNEL void dormbr_(const int *m, const int *n, double *A, const int *lda
     // Simplified: Identity operation (A unchanged)
     // Full version would apply stored Householder reflections
 }
+

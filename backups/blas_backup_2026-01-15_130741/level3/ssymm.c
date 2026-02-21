@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssymm.c
  * @brief Reference implementation of SSYMM (Single precision symmetric matrix multiply)
  *
@@ -72,3 +72,4 @@ void ssymm_ref(char side, char uplo, int m, int n, float alpha,
         }
     }
 }
+

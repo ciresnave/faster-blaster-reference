@@ -1,5 +1,4 @@
-/* slacnv - Condition number via norm */
-#include <math.h>
+﻿/* slacnv - Condition number via norm */
 LAPACK_AUX void slacnv_(int *n, float *v, float *w, float *cond) {
   float vnorm = 0.0f, wnorm = 0.0f;
   for (int i = 0; i < *n; i++) {
@@ -10,5 +9,6 @@ LAPACK_AUX void slacnv_(int *n, float *v, float *w, float *cond) {
   wnorm = sqrt(wnorm);
   *cond = (wnorm > 0.0f && vnorm > 0.0f) ? wnorm / vnorm : 1.0f;
 }
+
 
 

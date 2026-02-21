@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 #include <blas_reference.h>
 
 /**
@@ -111,3 +111,4 @@ BLAS_L2_KERNEL void csymv_(char *uplo, int *n, float_complex *alpha, float_compl
         }
     }
 }
+

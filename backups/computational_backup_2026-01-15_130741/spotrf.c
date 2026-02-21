@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void spotrf_(const char *uplo, const int *n, float *A, const int *lda,
              int *info) {
   int i, j, k;
@@ -70,4 +69,5 @@ LAPACK_KERNEL void spotrf_(const char *uplo, const int *n, float *A, const int *
     }
   }
 }
+
 

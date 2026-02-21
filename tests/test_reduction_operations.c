@@ -1,5 +1,4 @@
-/* Tests for BLAS Level 1 Reduction Operations (sum, max, min, product) */
-#include <math.h>
+﻿/* Tests for BLAS Level 1 Reduction Operations (sum, max, min, product) */
 #include <complex.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -74,3 +73,4 @@ int main() {
     
     return (tests_run == tests_passed) ? 0 : 1;
 }
+

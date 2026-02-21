@@ -1,5 +1,4 @@
-/* slalsd - SVD via bisection and QR */
-#include <math.h>
+﻿/* slalsd - SVD via bisection and QR */
 LAPACK_KERNEL void slalsd_(char *uplo, int *smlsiz, int *n, int *nrhs, float *d, float *e,
              float *b, int *ldb, float *rcond, int *rank, float *work,
              int *lwork, int *iwork, int *info) {
@@ -30,4 +29,5 @@ LAPACK_KERNEL void slalsd_(char *uplo, int *smlsiz, int *n, int *nrhs, float *d,
   *rcond = 1.0f;
   *info = 0;
 }
+
 

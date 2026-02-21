@@ -1,4 +1,4 @@
-/* DTPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtptrs_(int *info)
 {
@@ -7,3 +7,4 @@ void dtptrs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

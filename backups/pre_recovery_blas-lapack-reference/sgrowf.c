@@ -1,5 +1,4 @@
-/* sgrowf - Growth factor calculation float */
-#include <math.h>
+﻿/* sgrowf - Growth factor calculation float */
 LAPACK_AUX void sgrowf_(int *n, float *x, int *incx, float *y, int *incy,
                            float *growth) {
   if (*n <= 0) {
@@ -17,5 +16,6 @@ LAPACK_AUX void sgrowf_(int *n, float *x, int *incx, float *y, int *incy,
   }
   *growth = (norm_x > 0.0f) ? norm_y / norm_x : 1.0f;
 }
+
 
 

@@ -1,4 +1,4 @@
-/* cherkx - Hermitian rank-k update extended */
+﻿/* cherkx - Hermitian rank-k update extended */
 LAPACK_AUX void cherkx_(char *uplo, char *trans, int *n, int *k,
                            float *alpha, float *a, int *lda, float *b, int *ldb,
                            float *beta, float *c, int *ldc) {
@@ -10,5 +10,6 @@ LAPACK_AUX void cherkx_(char *uplo, char *trans, int *n, int *k,
     }
   }
 }
+
 
 

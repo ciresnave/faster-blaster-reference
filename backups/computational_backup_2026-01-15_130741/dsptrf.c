@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Helper: index for packed upper triangle (column-major, i <= j) */
 static inline int packed_idx_upper(int i, int j) { return j * (j + 1) / 2 + i; }
 
@@ -141,4 +140,5 @@ LAPACK_KERNEL void dsptrf_(const char *uplo, const int *n, double *ap, int *ipiv
     }
   }
 }
+
 

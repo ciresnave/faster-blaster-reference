@@ -1,4 +1,4 @@
-/* SPTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SPTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void spteqr_(int *info)
 {
@@ -7,3 +7,4 @@ void spteqr_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

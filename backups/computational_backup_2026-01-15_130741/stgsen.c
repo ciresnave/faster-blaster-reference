@@ -1,4 +1,4 @@
-/*
+﻿/*
 #include "blas_complex.h"
  * STGSEN - Reorder generalized Schur form and compute condition numbers (single
 precision)
@@ -6,7 +6,6 @@ precision)
  * Uses TGEXC to swap eigenvalue pairs and computes reciprocal condition
 numbers.
  */
-#include <math.h>
 LAPACK_KERNEL void stgsen_(const int *ijob, const int *wantq, const int *wantz,
              const int *select, const int *n, float *s, const int *lds,
              float *t, const int *ldt, float *alphar, float *alphai,
@@ -130,4 +129,5 @@ LAPACK_KERNEL void stgsen_(const int *ijob, const int *wantq, const int *wantz,
       dif[1] = 1.0f;
   }
 }
+
 

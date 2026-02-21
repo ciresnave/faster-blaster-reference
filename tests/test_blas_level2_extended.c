@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level2_extended.c - Extended BLAS Level 2 Tests
  *
  * Comprehensive test suite for all BLAS Level 2 operations:
@@ -9,15 +9,10 @@
 
 #include "test_common.h"
 #include <blas_complex.h>
-#include <complex.h>
-#include <math.h>
 
 /* C23 complex number construction macros */
 #define MAKE_CFLOAT(r, i)  (__builtin_complex((float)(r), (float)(i)))
 #define MAKE_CDOUBLE(r, i) (__builtin_complex((double)(r), (double)(i)))
-
-/* Global test statistics */
-test_stats_t global_stats = {0, 0, 0, 0};
 
 /* Forward declarations - all 90 BLAS L2 reference implementations */
 extern void sgemv_ref(char t, int m, int n, float a, const float *A, int lda, const float *x, int incx,
@@ -618,3 +613,4 @@ int main(void) {
 
     return (global_stats.failed_tests == 0) ? 0 : 1;
 }
+

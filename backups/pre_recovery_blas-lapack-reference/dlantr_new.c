@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * DLANTR - Compute norm of a triangular matrix (double precision)
  */
@@ -100,5 +99,6 @@ double dlantr_(const char *norm, const char *uplo, const char *diag,
 
   return result;
 }
+
 
 

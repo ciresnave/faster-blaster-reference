@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Add necessary includes to computational files that need them."""
 
 from pathlib import Path
@@ -17,13 +17,13 @@ for c_file in sorted(comp_dir.glob('*.c')):
         continue
     
     # Check what's already included
-    has_math = '#include <math.h>' in content
+    has_math = '#' in content
     has_stdlib = '#include <stdlib.h>' in content
     has_string = '#include <string.h>' in content
     
     includes_to_add = []
     if needs_math and not has_math:
-        includes_to_add.append('#include <math.h>')
+        includes_to_add.append('#')
     if needs_stdlib and not has_stdlib:
         includes_to_add.append('#include <stdlib.h>')
     if needs_string and not has_string:
@@ -55,3 +55,4 @@ for c_file in sorted(comp_dir.glob('*.c')):
         print(f"Fixed: {c_file.name}")
 
 print("\nDone!")
+

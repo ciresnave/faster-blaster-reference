@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level3_extended.c - Extended tests for BLAS Level 3 complex operations
  *
  * Tests all complex-valued BLAS Level 3 operations:
@@ -15,22 +15,8 @@
  * Total: 18 complex Level 3 operations with comprehensive functional tests
  */
 
-#include "blas_complex.h"
-#include <complex.h>
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-
-/* Test infrastructure macros */
-#define TEST_SUITE(name) printf("\n%s\n", name)
-#define TEST_CASE(name) printf("  %s\n", name)
-#define ASSERT_TRUE(cond, msg)                                                                                         \
-    do {                                                                                                               \
-        if (!(cond))                                                                                                   \
-            printf("  FAIL: %s\n", msg);                                                                               \
-    } while (0)
+#include "test_common.h"
+#include <blas_complex.h>
 
 /* Helper: Create complex single precision */
 #define MAKE_CFLOAT(r, i) __builtin_complex((float)(r), (float)(i))
@@ -83,13 +69,6 @@ extern void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n
                       const float_complex *a, int lda, float_complex *b, int ldb);
 extern void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double_complex alpha,
                       const double_complex *a, int lda, double_complex *b, int ldb);
-
-/* Global test statistics */
-struct {
-    int total_tests;
-    int passed_tests;
-    int failed_tests;
-} global_stats = {0, 0, 0};
 
 /* Test function implementations */
 void test_gemm_complex_extended(void) {
@@ -332,3 +311,4 @@ int main(void) {
 
     return (global_stats.failed_tests == 0) ? 0 : 1;
 }
+

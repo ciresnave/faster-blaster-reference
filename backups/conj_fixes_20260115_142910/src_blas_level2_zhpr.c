@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -44,3 +44,4 @@ void zhpr_(char *uplo, int *n, double *alpha, double_complex *x, int *incx, doub
         }
     }
 }
+

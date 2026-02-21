@@ -1,7 +1,6 @@
-/* zlagge - Generate complex general test matrix */
+﻿/* zlagge - Generate complex general test matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 LAPACK_AUX void zlagge_(int *m, int *n, int *kl, int *ku, double *d,
                            double *a, int *lda, int *iseed, double *work,
@@ -49,5 +48,6 @@ LAPACK_AUX void zlagge_(int *m, int *n, int *kl, int *ku, double *d,
     }
   }
 }
+
 
 

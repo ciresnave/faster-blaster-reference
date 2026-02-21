@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SORMBR - Apply orthogonal matrix from SGEBRD (bidiagonal reduction)
  *
  * Applies Q or P**T from the bidiagonal reduction SGEBRD:
@@ -7,7 +7,6 @@
  * Algorithm: Use SORMQR or SORMLQ depending on whether applying Q or P.
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void sormqr_(const char *, const char *, const int *, const int *,
@@ -79,4 +78,5 @@ LAPACK_KERNEL void sormbr_(const char *vect, const char *side, const char *trans
     sormlq_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
   }
 }
+
 

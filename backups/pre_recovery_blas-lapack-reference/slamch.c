@@ -1,4 +1,4 @@
-/* slamch - machine parameters (single precision) */
+﻿/* slamch - machine parameters (single precision) */
 LAPACK_AUX
 float slamch_(const char *cmach) {
   char cmach_val = *cmach;
@@ -29,5 +29,6 @@ float slamch_(const char *cmach) {
     return 0.0f;
   }
 }
+
 
 

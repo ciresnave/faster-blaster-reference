@@ -1,5 +1,4 @@
-/* slacsf - Scaling factors for symmetric equilibration */
-#include <math.h>
+﻿/* slacsf - Scaling factors for symmetric equilibration */
 #include <blas_reference.h>
 LAPACK_AUX void slacsf_(int *n, float *d, float *s, int *info) {
   if (*n < 0) {
@@ -12,5 +11,6 @@ LAPACK_AUX void slacsf_(int *n, float *d, float *s, int *info) {
   }
   *info = 0;
 }
+
 
 

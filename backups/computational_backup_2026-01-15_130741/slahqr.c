@@ -1,5 +1,4 @@
-/* Hessenberg QR via explicit shift */
-#include <math.h>
+﻿/* Hessenberg QR via explicit shift */
 LAPACK_KERNEL void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
              int *ldh, float *wr, float *wi, int *iloz, int *ihiz, float *z,
              int *ldz, int *info) {
@@ -34,4 +33,5 @@ LAPACK_KERNEL void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, f
   }
   *info = 0;
 }
+
 

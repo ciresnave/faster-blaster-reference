@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix broken dereference patterns from failed regex conversions.
 Replace patterns like *(__imag__ and *(__real__ with correct accessor syntax.
@@ -49,3 +49,4 @@ if failed_files:
     print(f"⚠️  Failed on {len(failed_files)} files:")
     for fname, err in failed_files:
         print(f"  {fname}: {err}")
+

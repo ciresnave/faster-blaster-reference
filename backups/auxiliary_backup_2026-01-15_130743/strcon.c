@@ -1,4 +1,4 @@
-/* strcon - estimate condition number of triangular matrix (single precision) */
+﻿/* strcon - estimate condition number of triangular matrix (single precision) */
 LAPACK_AUX void strcon_(const char *norm, const char *uplo, const char *diag,
                            const int *n, const float *A, const int *lda,
                            float *rcond, float *work, int *iwork, int *info) {
@@ -84,5 +84,6 @@ LAPACK_AUX void strcon_(const char *norm, const char *uplo, const char *diag,
     }
   }
 }
+
 
 

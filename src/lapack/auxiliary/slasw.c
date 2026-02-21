@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slasw.c
  * @brief SLASW - Swap rows or columns of matrix
  * Swaps rows i1 and i2 of matrix A
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void slasw_(int *n, float *a, int *lda, int *k1, int *k2) {
@@ -21,5 +20,6 @@ LAPACK_AUX void slasw_(int *n, float *a, int *lda, int *k1, int *k2) {
     a[i2 + j * (*lda)] = temp;
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* Apply Givens */
+﻿/* Apply Givens */
 
-#include <math.h>
 
 /* SLASR - Apply sequence of plane rotations to matrix
    SIDE: 'L' apply from left, 'R' apply from right
@@ -94,4 +93,5 @@ LAPACK_KERNEL void slasr_(const char *side, const char *pivot, const char *direc
     }
   }
 }
+
 

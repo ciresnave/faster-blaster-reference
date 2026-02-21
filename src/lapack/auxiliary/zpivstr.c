@@ -1,6 +1,5 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 /**  * @file zpivstr.c  * @brief ZPIVSTR - Complex pivot structure (double
  * precision)  * Analyzes pivot structure for double_complex matrices  */
 LAPACK_AUX void zpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
@@ -28,4 +27,5 @@ LAPACK_AUX void zpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
     }
   }
 }
+
 

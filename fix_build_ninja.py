@@ -1,4 +1,4 @@
-import re
+﻿import re
 import os
 
 os.chdir(r"c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended")
@@ -21,3 +21,4 @@ with open('build.ninja', 'w') as f:
     f.write(content)
 
 print(f"✅ Fixed build.ninja - removed DLL/import lib references ({original_size} → {len(content)} bytes)")
+

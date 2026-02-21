@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlatrd_(char *uplo, int *n, int *nb, double *a, int *lda, double *e, double *tau, double *w, int *ldw) {
     int nn = *n, nbb = *nb;
 
@@ -12,3 +12,4 @@ LAPACK_AUX void dlatrd_(char *uplo, int *n, int *nb, double *a, int *lda, double
         }
     }
 }
+

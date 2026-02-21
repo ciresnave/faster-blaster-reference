@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slasum.c
  * @brief SLASUM - Sum absolute values of vector elements
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX float slasum_(const int *n, const float *x, const int *incx) {
   if (*n <= 0 || *incx <= 0)
@@ -20,5 +19,6 @@ LAPACK_AUX float slasum_(const int *n, const float *x, const int *incx) {
 
   return sum;
 }
+
 
 

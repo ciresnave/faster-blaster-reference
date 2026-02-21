@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Auto-fix missing #include <complex.h> in LAPACK driver files."""
 
 import os
@@ -75,3 +75,4 @@ def fix_complex_includes():
 if __name__ == '__main__':
     os.chdir("c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference")
     fix_complex_includes()
+

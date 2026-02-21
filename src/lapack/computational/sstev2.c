@@ -1,7 +1,6 @@
-/* sstev2 - Direct 2x2 tridiagonal eigenvalue solver */
+﻿/* sstev2 - Direct 2x2 tridiagonal eigenvalue solver */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* SSTEV2 - Compute eigenvalues and eigenvector of 2x2 tridiagonal matrix
    For tridiagonal matrix T = [[a, b], [b, c]]
@@ -57,4 +56,5 @@ LAPACK_KERNEL void sstev2_(const float *a, const float *b, const float *c, float
     *sn1 = 0.0f;
   }
 }
+
 

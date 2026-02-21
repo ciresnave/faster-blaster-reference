@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -27,3 +27,4 @@ void crot_(int *n, float_complex *cx, int *incx, float_complex *cy, int *incy, f
         }
     }
 }
+

@@ -1,4 +1,4 @@
-Path,Filename,Category,Status,Size,Lines
+﻿Path,Filename,Category,Status,Size,Lines
 blas\level1,caxpy.c,BLAS L1,COMPLETE,1381,51
 blas\level1,ccopy.c,BLAS L1,COMPLETE,984,42
 blas\level1,cdotc.c,BLAS L1,COMPLETE,2029,73
@@ -1366,3 +1366,4 @@ lapack\drivers,zsysv.c,LAPACK Driver,COMPLETE,1548,49
 utils,constants.c,Utils,COMPLETE,1572,39
 utils,ieee754.c,Utils,COMPLETE,1395,67
 utils,quad_precision.c,Utils,COMPLETE,2729,114
+

@@ -1,6 +1,5 @@
-/* Find position of largest diagonal element in triangular matrix */
+﻿/* Find position of largest diagonal element in triangular matrix */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clarrl_(int *n, float *d, int *dld, int *index, float *wl, float *wu, int *iblock, int *isplit, int *m,
                         float *w, float *werr, float *wgap, int *ienv, float *pivmin, float *wiggle, float *mingap,
                         float *scale, float *atoli, int *ioff, int *gers, float *sdiam) {
@@ -52,3 +51,4 @@ LAPACK_AUX void dlarrl_(int *n, double *d, int *dld, int *index, double *wl, dou
 
     *index = imax + 1;
 }
+

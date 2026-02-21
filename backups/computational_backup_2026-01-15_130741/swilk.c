@@ -1,8 +1,7 @@
-/* swilk - Compute Wilkinson shift for real single precision matrix
+﻿/* swilk - Compute Wilkinson shift for real single precision matrix
 #include "blas_complex.h"
  * Computes the eigenvalue of trailing 2x2 block closest to corner element */
 #include <float.h>
-#include <math.h>
 LAPACK_KERNEL void swilk_(char *side, char *uvs, int *m, int *n, float *c, float *v,
             float *pivot, int *info) {
   *info = 0;
@@ -57,4 +56,5 @@ LAPACK_KERNEL void swilk_(char *side, char *uvs, int *m, int *n, float *c, float
     pivot[0] = shift;
   }
 }
+
 

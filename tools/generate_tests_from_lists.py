@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate BLAS Level-2 / Level-3 and small LAPACK driver tests from op lists.
 
@@ -298,3 +298,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+

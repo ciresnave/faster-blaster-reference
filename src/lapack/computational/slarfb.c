@@ -1,4 +1,4 @@
-/* slarfb - Apply block Householder reflector (stub) */
+﻿/* slarfb - Apply block Householder reflector (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -21,3 +21,4 @@ LAPACK_KERNEL void slarfb_(char *side, char *trans, char *direct, char *storev, 
     (void)ldwork;
     /* Stub implementation - algorithm not yet available */
 }
+

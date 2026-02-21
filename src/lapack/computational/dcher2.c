@@ -1,4 +1,4 @@
-/* dcher2 - Hermitian rank-2 update double */
+﻿/* dcher2 - Hermitian rank-2 update double */
 #include <blas_reference.h>
 #include "blas_complex.h"
 /**
@@ -11,7 +11,6 @@
  * Algorithm: Symmetry-preserving rank-2 update.
  */
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 extern void zher2_(char *, int *, double *, double *, int *, double *, int *,
                    double *, int *);
 LAPACK_KERNEL void dcher2_(char *uplo, int *n, double *alpha, double *x, int *incx, double *y,
@@ -26,4 +25,5 @@ LAPACK_KERNEL void dcher2_(char *uplo, int *n, double *alpha, double *x, int *in
 
   zher2_(uplo, n, alpha, x, incx, y, incy, a, lda);
 }
+
 

@@ -1,4 +1,4 @@
-/* slayri - Layer index computation for recursive algorithms */
+﻿/* slayri - Layer index computation for recursive algorithms */
 #include <blas_reference.h>
 LAPACK_AUX void slayri_(int *m, int *n, int *k, float *a, int *lda) {
   if (!m || !n || !k || !a || !lda)
@@ -27,5 +27,6 @@ LAPACK_AUX void slayri_(int *m, int *n, int *k, float *a, int *lda) {
     }
   }
 }
+
 
 

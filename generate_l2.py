@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Rapid BLAS/LAPACK reference implementation generator.
 Generates all remaining operations from templates.
@@ -17,7 +17,7 @@ def gen_level2_her2():
         ("zher2", "double _Complex", "double", "conj", "creal", "creal", "conj"),
     ]
     
-    code_template = '''#include <math.h>
+    code_template = '''#
 #include <blas_reference.h>
 
 void {name}_(const char *uplo, const int *n, const {complex_type} *alpha,
@@ -96,7 +96,7 @@ def gen_level2_geru_gerc():
         ("zgerc", "double _Complex", "conj"),
     ]
     
-    code_template = '''#include <math.h>
+    code_template = '''#
 #include <blas_reference.h>
 
 void {name}_(const int *m, const int *n, const {complex_type} *alpha,
@@ -142,7 +142,7 @@ def gen_level2_hemv():
         ("zhemv", "double _Complex", "conj", "creal"),
     ]
     
-    code_template = '''#include <math.h>
+    code_template = '''#
 #include <blas_reference.h>
 
 void {name}_(const char *uplo, const int *n, const {complex_type} *alpha,
@@ -234,3 +234,4 @@ if __name__ == "__main__":
     gen_level2_hemv()
     
     print(f"\nGenerated {10} Level 2 operations")
+

@@ -1,4 +1,4 @@
-/* sormtr - Apply orthogonal matrix from tridiagonal (stub) */
+﻿/* sormtr - Apply orthogonal matrix from tridiagonal (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -10,3 +10,4 @@ LAPACK_KERNEL void sormtr_(char *side, char *uplo, char *trans,
     (void)tau; (void)c; (void)ldc; (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

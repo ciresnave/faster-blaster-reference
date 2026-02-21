@@ -1,4 +1,4 @@
-# LAPACK Computational Implementation Tracker
+﻿# LAPACK Computational Implementation Tracker
 
 ## Status: 0/322 Complete
 
@@ -412,3 +412,4 @@
 - Implementations should follow LAPACK conventions
 - Test each batch before moving to the next
 - Update this file after completing each operation
+

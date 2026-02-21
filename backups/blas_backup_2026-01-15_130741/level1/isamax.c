@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file isamax.c
  * @brief Reference implementation of ISAMAX (Single precision index of maximum absolute value)
  *
@@ -8,7 +8,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision index of maximum absolute value (1-based indexing)
@@ -32,3 +31,4 @@ int isamax_ref(int n, const float *x, int incx) {
     
     return max_idx;
 }
+

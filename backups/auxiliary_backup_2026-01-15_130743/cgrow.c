@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cgrow.c
  * @brief CGROW - Apply row scaling to complex matrix
@@ -35,5 +35,6 @@ LAPACK_AUX void cgrow_(char *side, int *m, int *n, float *a, int *lda,
     }
   }
 }
+
 
 

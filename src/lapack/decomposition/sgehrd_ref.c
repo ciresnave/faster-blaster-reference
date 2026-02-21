@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* SGEHRD_REF: Single precision general matrix to Hessenberg form
  *
  * Reduces general matrix A to upper Hessenberg form using Householder reflections
@@ -93,3 +92,5 @@ int sgehrd_ref(int n, int ilo, int ihi, float *a, int lda, float *tau) {
 
     return 0;
 }
+
+

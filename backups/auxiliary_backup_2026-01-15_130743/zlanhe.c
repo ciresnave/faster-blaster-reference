@@ -1,6 +1,5 @@
-/* zlanhe - Compute norm of complex Hermitian matrix */
+﻿/* zlanhe - Compute norm of complex Hermitian matrix */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX
 double zlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
                double *work) {
@@ -188,5 +187,6 @@ double zlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
 
   return value;
 }
+
 
 

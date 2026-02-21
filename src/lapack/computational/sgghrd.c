@@ -1,4 +1,4 @@
-/* SGGHRD: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SGGHRD: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sgghrd_(int *info)
 {
@@ -7,3 +7,4 @@ void sgghrd_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

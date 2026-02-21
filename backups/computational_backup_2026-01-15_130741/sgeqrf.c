@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* sgeqrf - QR factorization using Householder reflections (single precision) */
 LAPACK_KERNEL void sgeqrf_(const int *m, const int *n, float *a, const int *lda, float *tau,
              float *work, const int *lwork, int *info) {
@@ -112,4 +111,5 @@ for (j = k + 1; j < *n; j++) {
 }
 }
 }
+
 

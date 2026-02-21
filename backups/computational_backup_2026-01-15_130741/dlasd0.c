@@ -1,9 +1,8 @@
-/**
+﻿/**
  * DLASD0 - Divide-and-conquer SVD initialization (double precision)
  * Same algorithm as SLASD0 but with double precision arithmetic.
  */
 
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -85,4 +84,5 @@ LAPACK_KERNEL void dlasd0_(const int *n, const int *sqre, double *d, const doubl
   dlasd1_(&nl, &nr, &sqreval, d, &alpha, &beta, u, ldu, vt, ldvt, iwork,
           &iwork[nval], work, info);
 }
+
 

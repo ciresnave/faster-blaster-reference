@@ -1,4 +1,4 @@
-/* DPPEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DPPEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dppequ_(int *info)
 {
@@ -7,3 +7,4 @@ void dppequ_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

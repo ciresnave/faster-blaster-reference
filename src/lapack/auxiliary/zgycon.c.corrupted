@@ -1,6 +1,7 @@
-/* zgycon - LAPACK auxiliary stub */
+﻿/* zgycon - LAPACK auxiliary stub */
 #include <blas_reference.h>
 
 LAPACK_AUX void zgycon_(void) {
     /* Stub implementation - to be completed */
 }
+

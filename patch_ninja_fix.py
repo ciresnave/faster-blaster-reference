@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Patch build.ninja to remove Ninja-injected incompatible linker flags.
 Handles the --out-implib flag that Windows link.exe rejects.
@@ -33,3 +33,4 @@ try:
 except Exception as e:
     print(f"✗ Error patching build.ninja: {e}")
     sys.exit(1)
+

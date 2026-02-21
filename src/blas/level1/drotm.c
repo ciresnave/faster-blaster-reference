@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drotm.c
  * @brief Reference implementation of DROTM (Double precision modified Givens rotation)
  *

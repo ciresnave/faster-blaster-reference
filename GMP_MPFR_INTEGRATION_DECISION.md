@@ -1,4 +1,4 @@
-# GMP/MPFR Integration Decision
+﻿# GMP/MPFR Integration Decision
 
 **Date**: January 2026  
 **Status**: ✅ APPROVED  
@@ -358,3 +358,4 @@ A: GMP at 1000+ bits has essentially zero rounding error for double-precision pr
 **Approved**: [User Decision]  
 **Implementation Start**: Upon approval  
 **Expected Completion**: 3-4 weeks
+

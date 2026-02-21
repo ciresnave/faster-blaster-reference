@@ -1,4 +1,4 @@
-"""Create stub implementations for corrupted files"""
+﻿"""Create stub implementations for corrupted files"""
 import os
 
 stubs = {
@@ -69,3 +69,4 @@ for filename, content in stubs.items():
     print(f"Created stub: {filename}")
 
 print(f"\nStubbed {len(stubs)} corrupted files")
+

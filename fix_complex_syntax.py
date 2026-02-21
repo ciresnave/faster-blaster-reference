@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix complex number syntax in LAPACK files to use correct C99 __real__/__imag__ operators.
 
@@ -98,3 +98,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

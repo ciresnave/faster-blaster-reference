@@ -1,10 +1,9 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file crotg.c
  * @brief CROTG: compute complex Givens rotation
  */
 #include <blas_reference.h>
-#include <math.h>
 
 static inline float cabsf_c(float_complex z) {
     return sqrtf(__real__(z)*__real__(z) + __imag__(z)*__imag__(z));
@@ -24,3 +23,4 @@ void crotg_ref(float_complex *a, float_complex b, float *c, float_complex *s) {
         *a = (float _Complex){sigma, 0.0f};
     }
 }
+

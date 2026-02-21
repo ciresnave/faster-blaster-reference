@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Tridiagonal factorization with partial pivoting */
@@ -41,4 +40,5 @@ LAPACK_KERNEL void sgttrf_(const int *n, float *dl, float *d, float *du, float *
     }
   }
 }
+
 

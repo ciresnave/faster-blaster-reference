@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <string.h>
 
 /**
@@ -152,4 +151,5 @@ LAPACK_KERNEL void dbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
     }
   }
 }
+
 

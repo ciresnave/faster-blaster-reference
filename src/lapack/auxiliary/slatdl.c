@@ -1,5 +1,4 @@
-/* slatdl - Tridiagonal LU factorization without pivoting */
-#include <math.h>
+﻿/* slatdl - Tridiagonal LU factorization without pivoting */
 #include <blas_reference.h>
 LAPACK_AUX void slatdl_(int *n, float *a, float *b, float *c, float *d,
                            float *e, float *f, int *info) {
@@ -51,5 +50,6 @@ LAPACK_AUX void slatdl_(int *n, float *a, float *b, float *c, float *d,
     }
   }
 }
+
 
 

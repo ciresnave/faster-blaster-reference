@@ -1,4 +1,4 @@
-# Clang Setup Guide for BLAS/LAPACK Reference Implementation
+﻿# Clang Setup Guide for BLAS/LAPACK Reference Implementation
 
 This guide explains how to use Clang with Visual Studio 2022 to compile this BLAS/LAPACK reference library with full C99 support, including complex number operations.
 
@@ -234,3 +234,4 @@ After successful build, verify all functions compiled:
 ---
 
 **Summary**: With Clang, all 2040 BLAS/LAPACK functions compile successfully with zero errors due to full C23 complex number support and modern features.
+

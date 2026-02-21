@@ -1,7 +1,6 @@
-/* slarrv - Compute eigenvectors using RRR method (single precision)
+﻿/* slarrv - Compute eigenvectors using RRR method (single precision)
  * Computes eigenvectors of symmetric tridiagonal using relatively robust
  * representations */
-#include <math.h>
 #include <blas_reference.h>
 #include <string.h>
 LAPACK_AUX void slarrv_(int *n, float *vl, float *vu, float *d, float *l,
@@ -66,5 +65,6 @@ LAPACK_AUX void slarrv_(int *n, float *vl, float *vu, float *d, float *l,
     }
   }
 }
+
 
 

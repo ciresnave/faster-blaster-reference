@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file cscal.c
  * @brief Reference implementation of CSCAL (Complex single precision scale vector)
  *
@@ -29,3 +29,4 @@ void cscal_(const int *n_ptr, const float _Complex *alpha_ptr, float _Complex *x
 void cblas_cscal(int n, const float _Complex *alpha, float _Complex *x, int incx) {
     cscal_ref(n, *alpha, x, incx);
 }
+

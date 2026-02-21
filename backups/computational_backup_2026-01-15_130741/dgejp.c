@@ -1,4 +1,4 @@
-/* GE with pivot */
+﻿/* GE with pivot */
 
 /**
  * DGEJP - General matrix with column pivoting
@@ -9,7 +9,6 @@
  * Algorithm: Column norm-based pivoting strategy.
  */
 
-#include <math.h>
 #include <stdlib.h>
 
 extern void dswap_(int *, double *, int *, double *, int *);
@@ -83,4 +82,5 @@ LAPACK_KERNEL void dgejp_(int *m, int *n, double *a, int *lda, int *piv, int *in
 
   free(norms);
 }
+
 

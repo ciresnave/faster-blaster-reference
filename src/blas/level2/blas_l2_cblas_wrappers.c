@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_l2_cblas_wrappers.c
  * @brief CBLAS C23-compliant wrappers for BLAS Level 2 operations
  *
@@ -534,3 +534,4 @@ void cblas_dhpmv(char uplo, int n, double alpha, const double *ap, const double 
                  int incy) {
     dspmv_ref(uplo, n, alpha, ap, x, incx, beta, y, incy);
 }
+

@@ -1,8 +1,7 @@
-/* cpcon - Estimate reciprocal condition number of complex symmetric packed
+﻿/* cpcon - Estimate reciprocal condition number of complex symmetric packed
  * matrix */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void cpcon_(char *uplo, int *n, float *ap, int *ipiv,
                           float *anorm, float *rcond, float *work, int *info) {
   int nn = *n;
@@ -53,5 +52,6 @@ LAPACK_AUX void cpcon_(char *uplo, int *n, float *ap, int *ipiv,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

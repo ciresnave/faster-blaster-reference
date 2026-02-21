@@ -1,4 +1,4 @@
-/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\banded_linear_drivers_ref.c - Phase 4 LAPACK Stubs
+﻿/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\banded_linear_drivers_ref.c - Phase 4 LAPACK Stubs
  * 
  * This file contains stub implementations of LAPACK operations.
  * All operations return SUCCESS (info=0) with minimal/placeholder behavior.
@@ -86,4 +86,5 @@ void zptsvx_(char *fact, int *n, int *nrhs, double _Complex *d, double _Complex 
 {
     *info = 0;
 }
+
 

@@ -1,7 +1,6 @@
-/* dlarfx */
+﻿/* dlarfx */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlarfx_(const char *side, int *m, int *n, double *v, double *tau,
              double *c, int *ldc, double *work, int *info) {
   int m_val = *m;
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dlarfx_(const char *side, int *m, int *n, double *v, double *
     }
   }
 }
+
 

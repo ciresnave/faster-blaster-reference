@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file ccon2.c
  * @brief CCON2 - Complex 2-norm condition number estimate
@@ -30,5 +30,6 @@ LAPACK_AUX void ccon2_(int *n, float *a, int *lda, float *anorm,
   ainvnm = 1.0f / (*anorm);
   *rcond = (ainvnm > safmin) ? (1.0f / ((*anorm) * ainvnm)) : 0.0f;
 }
+
 
 

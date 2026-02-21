@@ -1,4 +1,4 @@
-/* Packed Symmetric/Hermitian Solvers (SPSV family)
+﻿/* Packed Symmetric/Hermitian Solvers (SPSV family)
  *
  * SSPSV/DSPSV: Solve A*X = B where A is symmetric packed storage
  * CSPSV/ZSPSV: Solve A*X = B where A is Hermitian packed storage
@@ -11,7 +11,6 @@
  *   Lower: A[0], A[1:2], A[3:5], ... (column-wise lower triangle)
  */
 
-#include <math.h>
 #include <string.h>
 
 
@@ -218,3 +217,4 @@ void zhpsvx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *ap, dou
     *info = 0;
     /* Stub: Expert variant - Phase 5b */
 }
+

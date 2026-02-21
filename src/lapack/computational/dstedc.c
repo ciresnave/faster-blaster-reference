@@ -1,8 +1,6 @@
 /* DSTEDC - Divide and conquer eigenvalue decomposition for tridiagonal matrices
  */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -137,4 +135,5 @@ LAPACK_KERNEL void dstedc_(const char *compz, const int *n, double *d, double *e
     }
   }
 }
+
 

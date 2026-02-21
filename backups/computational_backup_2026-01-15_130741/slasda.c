@@ -1,5 +1,4 @@
-/* SVD divide-conquer */
-#include <math.h>
+﻿/* SVD divide-conquer */
 LAPACK_KERNEL void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e,
              float *u, int *ldu, float *vt, int *ldvt, int *k, float *difl,
              float *difr, float *z, float *zw, float *work, int *iwork,
@@ -34,4 +33,5 @@ LAPACK_KERNEL void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d
     *k = mid;
   }
 }
+
 

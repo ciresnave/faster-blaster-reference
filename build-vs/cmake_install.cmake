@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+﻿# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -70,3 +70,4 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   file(WRITE "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
+

@@ -15,10 +15,10 @@ static void test_dsymm_basic(void) {
         char ta = 'N', tb = 'N';
         double alpha = (double)1.0, beta = (double)0.0;
 
-        double a[] = {double(1), double(3), double(2), double(4)}; /* 2x2 col-major */
-        double b[] = {double(5), double(7), double(6), double(8)};
-        double c[4] = {double(0), double(0), double(0), double(0)};
-        double expected[] = {double(17), double(39), double(23), double(53)}; /* A*B */
+        double a[] = {1, 3, 2, 4}; /* 2x2 col-major */
+        double b[] = {5, 6, 7, 8};
+        double c[4] = {0, 0, 0, 0};
+        double expected[] = {17, 39, 23, 53}; /* A*B */
 
         dgemm_(&ta, &tb, &m, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
         ASSERT_TRUE(compare_double_array(c, expected, 4, (double)1e-6), "dsymm result");
@@ -31,3 +31,4 @@ int main(void) {
     print_test_summary("dsymm");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

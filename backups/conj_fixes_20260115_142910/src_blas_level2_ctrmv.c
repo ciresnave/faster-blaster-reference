@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* ctrmv - Triangular matrix-vector multiply (complex single) */
 BLAS_L2_KERNEL void ctrmv_(char *uplo, char *trans, char *diag, int *n, float_complex *a,
             int *lda, float_complex *x, int *incx) {
@@ -74,4 +74,5 @@ BLAS_L2_KERNEL void ctrmv_(char *uplo, char *trans, char *diag, int *n, float_co
     }
   }
 }
+
 

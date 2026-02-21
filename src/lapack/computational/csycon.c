@@ -1,6 +1,5 @@
-/* CSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void csycon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void csycon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

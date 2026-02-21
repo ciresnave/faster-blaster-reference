@@ -1,5 +1,4 @@
-/* sbserr - Band system error correction */
-#include <math.h>
+﻿/* sbserr - Band system error correction */
 #include <blas_reference.h>
 LAPACK_AUX void sbserr_(int *n, int *nrhs, float *ab, int *ldab, float *afb,
                            int *ldafb, float *ipiv, float *x, int *ldx,
@@ -19,5 +18,6 @@ LAPACK_AUX void sbserr_(int *n, int *nrhs, float *ab, int *ldab, float *afb,
   }
   *info = 0;
 }
+
 
 

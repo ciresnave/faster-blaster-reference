@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cspr2.c
  * @brief Reference implementation of CSPR2 (Complex single precision Symmetric packed rank-2)
@@ -71,5 +71,6 @@ void cspr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, in
         }
     }
 }
+
 
 

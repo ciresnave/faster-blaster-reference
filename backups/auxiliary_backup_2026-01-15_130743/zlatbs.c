@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void zlatbs_(char *uplo, char *trans, char *diag, char *normin,
                            int *n, int *kd, double_complex *ab, int *ldab,
                            double_complex *x, double_complex *scale,
@@ -9,5 +9,6 @@ LAPACK_AUX void zlatbs_(char *uplo, char *trans, char *diag, char *normin,
   if (nn == 0)
     return;
 }
+
 
 

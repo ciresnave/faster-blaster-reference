@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /**  * zlangt - Return norm of tridiagonal matrix (complex double)  */                \
 #include<math.h> double zlangt_(char *norm, int *n, double_complex *dl,               \
 LAPACK_AUX
@@ -65,5 +65,6 @@ LAPACK_AUX
                 scale = absval;} else {sum += (absval / scale) *                      \
                                               (absval / scale);}}} value =            \
             scale * sqrt(sum);} return value;}
+
 
 

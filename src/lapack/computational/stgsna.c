@@ -1,4 +1,4 @@
-/* STGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void stgsna_(int *info)
 {
@@ -7,3 +7,4 @@ void stgsna_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

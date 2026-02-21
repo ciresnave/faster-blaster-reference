@@ -1,5 +1,4 @@
-/* slaccl - Column scaling (absolute values) */
-#include <math.h>
+﻿/* slaccl - Column scaling (absolute values) */
 #include <blas_reference.h>
 LAPACK_AUX void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
   int lda_val = *lda;
@@ -12,5 +11,6 @@ LAPACK_AUX void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
     }
   }
 }
+
 
 

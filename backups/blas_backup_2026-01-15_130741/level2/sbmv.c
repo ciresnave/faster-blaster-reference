@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sbmv.c
  * @brief Reference implementation of SBMV (Symmetric banded matrix-vector)
  *
@@ -72,3 +72,4 @@ void sbmv_ref(char uplo, int n, int k, float alpha, const float *A, int lda,
         }
     }
 }
+

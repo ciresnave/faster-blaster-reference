@@ -1,5 +1,4 @@
-/* sbdqri - Bidiagonal QR iteration (expert) */
-#include <math.h>
+﻿/* sbdqri - Bidiagonal QR iteration (expert) */
 LAPACK_KERNEL void sbdqri_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
              float *work, int *info) {
   int n_val = *n, ldu_val = *ldu, ldv_val = *ldv;
@@ -23,4 +22,5 @@ LAPACK_KERNEL void sbdqri_(int *n, float *d, float *e, float *u, int *ldu, float
   }
   *info = 0;
 }
+
 

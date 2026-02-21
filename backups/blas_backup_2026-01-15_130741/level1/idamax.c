@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file idamax.c
  * @brief Reference implementation of IDAMAX (Double precision index of maximum absolute value)
  *
@@ -8,7 +8,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision index of maximum absolute value (1-based indexing)
@@ -32,3 +31,4 @@ int idamax_ref(int n, const double *x, int incx) {
     
     return max_idx;
 }
+

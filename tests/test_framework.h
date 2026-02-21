@@ -1,7 +1,9 @@
-#ifndef TEST_FRAMEWORK_H
+﻿#ifndef TEST_FRAMEWORK_H
 #define TEST_FRAMEWORK_H
 
-#include <math.h>
+/* Include complex_math_builtins FIRST for forward declarations of math functions */
+#include "../include/complex_math_builtins.h"
+
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -342,3 +344,4 @@ void run_test_case(const test_case_t *tc, test_result_t *result);
 test_suite_t *run_test_cases(const test_case_t *cases, int32_t count);
 
 #endif /* TEST_FRAMEWORK_H */
+

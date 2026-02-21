@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * CPOTRI - Compute matrix inverse from Cholesky factorization (single complex)
@@ -148,3 +147,4 @@ int cpotri_ref(char uplo, int n, float _Complex *a, int lda) {
     
     return 0;
 }
+

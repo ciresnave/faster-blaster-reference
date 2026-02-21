@@ -1,6 +1,5 @@
-/* dladiv - Double precision safe complex division */
+﻿/* dladiv - Double precision safe complex division */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX void dladiv_(double *a, double *b, double *c, double *d,
                            double *p, double *q) {
   double abscd = fabs(*c) + fabs(*d);
@@ -13,5 +12,6 @@ LAPACK_AUX void dladiv_(double *a, double *b, double *c, double *d,
   *p = ((*a) * (*c) + (*b) * (*d)) / denom;
   *q = ((*b) * (*c) - (*a) * (*d)) / denom;
 }
+
 
 

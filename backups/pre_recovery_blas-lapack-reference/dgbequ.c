@@ -1,4 +1,4 @@
-/* dgbequ - compute scaling factors for banded matrix (double precision) */
+﻿/* dgbequ - compute scaling factors for banded matrix (double precision) */
 LAPACK_AUX void dgbequ_(const int *m, const int *n, const int *kl,
                            const int *ku, const double *AB, const int *ldab,
                            double *r, double *c, double *rowcnd, double *colcnd,
@@ -79,5 +79,6 @@ LAPACK_AUX void dgbequ_(const int *m, const int *n, const int *kl,
   }
   *colcnd = (cmin > 0.0) ? cmin / cmax : 0.0;
 }
+
 
 

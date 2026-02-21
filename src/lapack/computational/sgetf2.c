@@ -1,7 +1,6 @@
-/* sgetf2 - LU factorization without pivoting (level 2, single precision)
+﻿/* sgetf2 - LU factorization without pivoting (level 2, single precision)
  * Computes LU factorization of m-by-n matrix A = L * U */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void sgetf2_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
@@ -38,4 +37,5 @@ LAPACK_KERNEL void sgetf2_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

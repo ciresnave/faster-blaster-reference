@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dspr2.c
  * @brief DSPR2 - Double Symmetric Packed Rank-2 Update
  * A := alpha*x*y**T + alpha*y*x**T + A
@@ -52,3 +52,4 @@ void dspr2_(const char *uplo, const int *n, const double *alpha, const double *x
         return;
     dspr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, ap);
 }
+

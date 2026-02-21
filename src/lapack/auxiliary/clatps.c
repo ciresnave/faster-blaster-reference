@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clatps_(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *ap,
                         float _Complex *x, float _Complex *scale, float _Complex *cnorm, int *info) {
     *info = 0;
@@ -14,3 +13,4 @@ LAPACK_AUX void clatps_(char *uplo, char *trans, char *diag, char *normin, int *
         x[i] = x[i] / *scale;
     }
 }
+

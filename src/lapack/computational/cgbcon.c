@@ -1,6 +1,5 @@
-/* CGBCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGBCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgbcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgbcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

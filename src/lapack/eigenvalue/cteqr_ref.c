@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* CTEQR - Compute eigenvalues/eigenvectors of a tridiagonal matrix (complex single precision) */
 void cteqr_ref(char compz, int n, float *d, float *e, float _Complex *z, int ldz, float _Complex *work, int *info) {
     int i, j, k, m, l, jtot, nmaxit;
@@ -181,3 +180,5 @@ void cteqr_ref(char compz, int n, float *d, float *e, float _Complex *z, int ldz
         }
     }
 }
+
+

@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* SSUM - Sum of vector elements (single precision) */
 
@@ -33,3 +32,4 @@ float ssum_(const int *n_ptr, const float *x, const int *incx_ptr) {
 float cblas_ssum(int n, const float *x, int incx) {
     return ssum_ref(n, x, incx);
 }
+

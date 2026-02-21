@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clacrt_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, float _Complex *c,
                         float _Complex *s) {
     int nn = *n, ix = 0, iy = 0;
@@ -14,3 +13,4 @@ LAPACK_AUX void clacrt_(int *n, float _Complex *cx, int *incx, float _Complex *c
         iy += incyv;
     }
 }
+

@@ -1,4 +1,4 @@
-/* dlarf2 - Apply Householder reflector H = I - tau*v*v**T with improved
+﻿/* dlarf2 - Apply Householder reflector H = I - tau*v*v**T with improved
  * stability */
 #include <ctype.h>
 
@@ -54,5 +54,6 @@ LAPACK_AUX void dlarf2_(char *side, int *m, int *n, double *v, int *incv,
     }
   }
 }
+
 
 

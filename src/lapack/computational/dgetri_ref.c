@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DGETRI - Compute inverse of an LU-factorized matrix (double precision)
  *
@@ -65,3 +64,5 @@ int dgetri_ref(int n, double *a, int lda, const int *ipiv) {
     
     return info;
 }
+
+

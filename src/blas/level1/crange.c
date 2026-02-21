@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CRANGE - Generate arithmetic sequence in vector (complex single) */
 
@@ -20,3 +19,4 @@ void crange_(const int *n_ptr, const float _Complex *start_ptr, const float _Com
 void cblas_crange(int n, float _Complex start, float _Complex step, float _Complex *x) {
     crange_ref(n, start, step, x);
 }
+

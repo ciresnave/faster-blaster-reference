@@ -1,5 +1,4 @@
-/* slater - Generate Lehmer test matrix */
-#include <math.h>
+﻿/* slater - Generate Lehmer test matrix */
 LAPACK_AUX void slater_(int *n, float *a, int *lda) {
   if (*n < 0 || *lda < *n)
     return;
@@ -9,5 +8,6 @@ LAPACK_AUX void slater_(int *n, float *a, int *lda) {
     }
   }
 }
+
 
 

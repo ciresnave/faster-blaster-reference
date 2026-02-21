@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * STRTRI - Compute inverse of triangular matrix (single precision)
  *
@@ -72,3 +71,5 @@ int strtri_ref(const char *uplo, const char *diag, int n, float *a, int lda) {
     
     return 0;
 }
+
+

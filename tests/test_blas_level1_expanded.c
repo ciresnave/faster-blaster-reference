@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level1_expanded.c - Complete 54 BLAS Level 1 Test Suite
  *
  * Extended test suite for all 54 BLAS Level 1 operations:
@@ -12,7 +12,6 @@
  * Compiled with: clang-cl /Fe"test_blas_expanded.exe" tests/test_blas_level1_expanded.c /W0 /O2
  */
 
-#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -889,3 +888,4 @@ int main(void) {
         return 1;
     }
 }
+

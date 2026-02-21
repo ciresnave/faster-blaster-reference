@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_quad_precision.h
  * @brief Quad-Precision Floating-Point Support for BLAS/LAPACK Reference
  *
@@ -28,7 +28,6 @@
 #ifndef BLAS_QUAD_PRECISION_H
 #define BLAS_QUAD_PRECISION_H
 
-#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -273,3 +272,4 @@ static inline double quad_ddot(const double *x, const double *y, size_t n) {
 #endif
 
 #endif /* BLAS_QUAD_PRECISION_H */
+

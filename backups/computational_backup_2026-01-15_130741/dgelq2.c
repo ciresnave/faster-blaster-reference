@@ -1,5 +1,4 @@
-/* DGELQ2: LQ factorization unblocked (double) */
-#include <math.h>
+﻿/* DGELQ2: LQ factorization unblocked (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -61,4 +60,5 @@ LAPACK_KERNEL void dgelq2_(const int *m, const int *n, double *a, const int *lda
     }
   }
 }
+
 

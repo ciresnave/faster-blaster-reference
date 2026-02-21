@@ -2,9 +2,6 @@
  * solver Computes eigenvalues from secular equation: f(lambda) = rho +
  * sum(z[i]^2 / (d[i] - lambda)) = 0 */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
-
 extern void slaed4_(int *, int *, float *, float *, float *, float *, float *,
                     int *);
 
@@ -72,4 +69,5 @@ LAPACK_KERNEL void slaed9_(int *k, int *kstart, int *kstop, int *n, float *d, fl
     }
   }
 }
+
 

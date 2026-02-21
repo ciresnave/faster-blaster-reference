@@ -1,6 +1,5 @@
-/* sptrfs */
+﻿/* sptrfs */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Packed triangular matrix refinement */
@@ -21,4 +20,5 @@ LAPACK_KERNEL void sptrfs_(const char *uplo, const char *trans, const char *diag
     berr[j] = 1e-15f;
   }
 }
+
 

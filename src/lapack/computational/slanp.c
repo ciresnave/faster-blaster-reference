@@ -1,6 +1,5 @@
-/* Packed norm */
+﻿/* Packed norm */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slanp_(const char *norm, const char *uplo, int *n, float *ap, float *work,
             float *result) {
   int n_val = *n;
@@ -29,4 +28,5 @@ LAPACK_KERNEL void slanp_(const char *norm, const char *uplo, int *n, float *ap,
     *result = max_val;
   }
 }
+
 

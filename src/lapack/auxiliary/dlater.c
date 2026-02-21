@@ -1,5 +1,4 @@
-/* dlater - Double precision Lehmer test matrix */
-#include <math.h>
+﻿/* dlater - Double precision Lehmer test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlater_(int *n, double *a, int *lda) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlater_(int *n, double *a, int *lda) {
     }
   }
 }
+
 
 

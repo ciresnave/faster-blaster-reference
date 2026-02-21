@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlaexc_(int *wantq, int *n, double *t, int *ldt, double *q, int *ldq, int *j1, int *n1, int *n2,
                         double *work, int *info) {
     *info = 0;
@@ -8,3 +8,4 @@ LAPACK_AUX void dlaexc_(int *wantq, int *n, double *t, int *ldt, double *q, int 
         return;
     }
 }
+

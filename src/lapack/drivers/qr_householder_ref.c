@@ -1,4 +1,4 @@
-/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\qr_householder_ref.c - Phase 4 LAPACK Stubs
+﻿/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\qr_householder_ref.c - Phase 4 LAPACK Stubs
  * 
  * This file contains stub implementations of LAPACK operations.
  * All operations return SUCCESS (info=0) with minimal/placeholder behavior.
@@ -66,4 +66,5 @@ void zungqr_(int *n, double _Complex *a, int *lda, int *info)
 {
     *info = 0;
 }
+
 

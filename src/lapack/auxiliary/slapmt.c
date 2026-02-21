@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
@@ -15,3 +15,4 @@ LAPACK_AUX void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k)
         }
     }
 }
+

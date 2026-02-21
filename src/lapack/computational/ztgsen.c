@@ -1,6 +1,5 @@
-/* ZTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ztgsen_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ztgsen_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

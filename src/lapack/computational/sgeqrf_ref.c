@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * Forward declare LARFG reference implementation
  * Generate Householder reflection from vector
@@ -59,3 +58,5 @@ int sgeqrf_ref(int m, int n, float *a, int lda, float *tau) {
     
     return 0;  /* Success */
 }
+
+

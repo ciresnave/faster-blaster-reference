@@ -1,7 +1,5 @@
+#include <blas_reference.h>
 /* cranges - Complex single precision range statistics (min, max, range by magnitude) */
-#include <math.h>
-#include <float.h>
-
 /*
  * NOTE: Complex magnitude computation
  * We use __builtin_cabsf() instead of cabsf() from libm.
@@ -49,3 +47,4 @@ void cranges_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, fl
 void cblas_cranges(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
     cranges_ref(n, x, incx, minval, maxval, range);
 }
+

@@ -1,6 +1,5 @@
-/* CSPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CSPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void csptri_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void csptri_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

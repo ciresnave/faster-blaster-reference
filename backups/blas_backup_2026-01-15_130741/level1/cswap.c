@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cswap.c
  * @brief Reference implementation of CSWAP (Complex single precision swap vectors)
@@ -33,3 +33,4 @@ void cswap_ref(int n, float_complex *x, int incx, float_complex *y, int incy) {
         }
     }
 }
+

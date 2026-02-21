@@ -1,9 +1,8 @@
-/* dgeqpf - QR factorization with column pivoting (double, deprecated)
+﻿/* dgeqpf - QR factorization with column pivoting (double, deprecated)
  * Wrapper to dgeqp3 for backward compatibility
  * DEPRECATED: Use dgeqp3 instead for better performance */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgeqp3_(const int *m, const int *n, double *A, const int *lda, int *jpvt,
              double *tau, double *work, const int *lwork, int *info);
@@ -29,4 +28,5 @@ LAPACK_KERNEL void dgeqpf_(const int *m, const int *n, double *a, const int *lda
   int lw = (*n > 0) ? (3 * (*n) + 1) : 1;
   dgeqp3_(m, n, a, lda, jpvt, tau, work, &lw, info);
 }
+
 

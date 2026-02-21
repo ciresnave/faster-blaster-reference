@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sspr2.c
  * @brief SSPR2 - Single Symmetric Packed Rank-2 Update
  * A := alpha*x*y**T + alpha*y*x**T + A
@@ -42,3 +42,4 @@ void sspr2_(const char *uplo, const int *n, const float *alpha,
         }
     }
 }
+

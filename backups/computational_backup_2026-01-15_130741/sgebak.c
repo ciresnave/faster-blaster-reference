@@ -1,5 +1,4 @@
-/* SGEBAK: Transform eigenvectors back after balancing (single) */
-#include <math.h>
+﻿/* SGEBAK: Transform eigenvectors back after balancing (single) */
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -110,4 +109,5 @@ LAPACK_KERNEL void sgebak_(const char *job, const char *side, const int *n, cons
     }
   }
 }
+
 

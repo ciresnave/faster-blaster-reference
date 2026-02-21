@@ -1,5 +1,4 @@
-/* sgbsv - banded linear system solver driver (single precision) */
-#include <math.h>
+﻿/* sgbsv - banded linear system solver driver (single precision) */
 LAPACK_KERNEL void sgbsv_(const int *n, const int *kl, const int *ku, const int *nrhs,
             float *AB, const int *ldab, int *ipiv, float *B, const int *ldb,
             int *info) {
@@ -20,4 +19,5 @@ LAPACK_KERNEL void sgbsv_(const int *n, const int *kl, const int *ku, const int 
             &ldb_val, info);
   }
 }
+
 

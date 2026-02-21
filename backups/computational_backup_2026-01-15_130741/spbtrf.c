@@ -1,5 +1,4 @@
-/* SPBTRF: Cholesky factorization of banded positive definite matrix (single) */
-#include <math.h>
+﻿/* SPBTRF: Cholesky factorization of banded positive definite matrix (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -103,4 +102,5 @@ LAPACK_KERNEL void spbtrf_(const char *uplo, const int *n, const int *kd, float 
     }
   }
 }
+
 

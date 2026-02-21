@@ -1,4 +1,4 @@
-"""
+﻿"""
 Generate critical auxiliary LAPACK operations in bulk
 """
 
@@ -279,3 +279,4 @@ for ops_dict in [lacgv_code, laset_code, laswp_code]:
         print(f"Generated {name}.c")
 
 print(f"\nTotal: {count} critical operations generated")
+

@@ -1,4 +1,4 @@
-C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_config.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\precision_config.obj
+﻿C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_config.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\precision_config.obj
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_dispatch.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\precision_dispatch.obj
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\precision\precision_types.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\precision_types.obj
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level1\cbatch.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\cbatch.obj
@@ -217,3 +217,4 @@ C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\lev
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\zherkv.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\zherkv.obj
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ztrmmv.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\ztrmmv.obj
 C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level3\ztrsmv.c;C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-vs\blas_lapack_reference.dir\Release\ztrsmv.obj
+

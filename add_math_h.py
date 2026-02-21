@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Add necessary includes (#include <math.h>, <stdlib.h>, <string.h>) to computational files."""
+﻿#!/usr/bin/env python3
+"""Add necessary includes (#, <stdlib.h>, <string.h>) to computational files."""
 
 from pathlib import Path
 import re
@@ -30,13 +30,14 @@ for c_file in comp_dir.glob('*.c'):
                     break
                 insert_pos += 1
             # Insert math.h
-            new_content = content[:insert_pos] + '#include <math.h>\n' + content[insert_pos:]
+            new_content = content[:insert_pos] + '#\n' + content[insert_pos:]
             c_file.write_text(new_content, encoding='utf-8')
             print(f"Fixed: {c_file.name}")
     else:
         # Add at the very top
-        new_content = '#include <math.h>\n' + content
+        new_content = '#\n' + content
         c_file.write_text(new_content, encoding='utf-8')
         print(f"Fixed: {c_file.name}")
 
 print("Done!")
+

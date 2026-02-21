@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file lapack_drivers_reference.h
  * @brief LAPACK Driver Routines (Reference Implementation Headers)
  *
@@ -110,3 +110,4 @@ extern "C" {
 #endif
 
 #endif /* LAPACK_DRIVERS_REFERENCE_H */
+

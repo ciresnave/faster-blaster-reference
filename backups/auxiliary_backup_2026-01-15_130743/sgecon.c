@@ -1,4 +1,4 @@
-/* sgecon - estimate condition number of matrix (single precision) */
+﻿/* sgecon - estimate condition number of matrix (single precision) */
 LAPACK_AUX void sgecon_(const char *norm, const int *n, const float *A,
                            const int *lda, const float *anorm, float *rcond,
                            float *work, int *iwork, int *info) {
@@ -68,5 +68,6 @@ LAPACK_AUX void sgecon_(const char *norm, const int *n, const float *A,
     }
   }
 }
+
 
 

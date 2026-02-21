@@ -1,5 +1,4 @@
-/* slaks2 - Compute shift for 2x2 eigenvalue problem */
-#include <math.h>
+﻿/* slaks2 - Compute shift for 2x2 eigenvalue problem */
 #include <blas_reference.h>
 
 LAPACK_AUX void slaks2_(int *n, float *a, int *lda, float *b, float *shift) {
@@ -36,5 +35,6 @@ LAPACK_AUX void slaks2_(int *n, float *a, int *lda, float *b, float *shift) {
   // Choose eigenvalue closer to a22
   *shift = (fabsf(lambda1 - a22) < fabsf(lambda2 - a22)) ? lambda1 : lambda2;
 }
+
 
 

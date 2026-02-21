@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SSYGST - Reduce symmetric-definite generalized eigenvalue problem to standard
  * form
  *
@@ -7,7 +7,6 @@
  *
  * NOTE: Simplified implementation - performs identity transformation
  */
-#include <math.h>
 
 LAPACK_KERNEL void ssygst_(const int *itype, const int *uplo, const int *n, float *a,
              const int *lda, const float *b, const int *ldb, int *info) {
@@ -40,4 +39,5 @@ LAPACK_KERNEL void ssygst_(const int *itype, const int *uplo, const int *n, floa
    * itype=2: A := U*A*U**T or L**T*A*L
    * itype=3: A := U*A*U**T or L**T*A*L */
 }
+
 

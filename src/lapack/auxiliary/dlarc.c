@@ -1,5 +1,4 @@
-/* Reciprocal condition */
-#include <math.h>
+﻿/* Reciprocal condition */
 #include <blas_reference.h>
 LAPACK_AUX void dlarc_(char *type, int *n, double *a, double *b, double *c,
                           double *s) {
@@ -12,5 +11,6 @@ LAPACK_AUX void dlarc_(char *type, int *n, double *a, double *b, double *c,
     *s = 0.0;
   }
 }
+
 
 

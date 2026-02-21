@@ -1,10 +1,9 @@
-/* Priority 11: Bidiagonal Reduction (GEBRD)
+﻿/* Priority 11: Bidiagonal Reduction (GEBRD)
  *
  * Reduces general matrix to bidiagonal form A = U * B * V^T
  * Householder vectors stored in matrix and tau arrays
  */
 
-#include <math.h>
 #include <string.h>
 
 int sgebrd_ref(int m, int n, float *a, int lda, float *d, float *e,
@@ -137,3 +136,4 @@ int sgebrd_ref(int m, int n, float *a, int lda, float *d, float *e,
 
     return 0;
 }
+

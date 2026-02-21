@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /**
@@ -83,3 +83,4 @@ void zsyrk_ref(char uplo, char trans, int n, int k, double_complex alpha, double
         }
     }
 }
+

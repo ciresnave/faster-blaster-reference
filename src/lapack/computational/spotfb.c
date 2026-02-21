@@ -1,6 +1,5 @@
-/* spotfb */
+﻿/* spotfb */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Blocked Cholesky factorization */
@@ -24,4 +23,5 @@ LAPACK_KERNEL void spotfb_(const char *uplo, const int *n, const int *nb, float 
       return;
   }
 }
+
 

@@ -1,6 +1,5 @@
-/* strtf2 - Triangular factorization (level 2 unblocked version) */
+﻿/* strtf2 - Triangular factorization (level 2 unblocked version) */
 #include "blas_complex.h"
-#include <math.h>
 /* STRTF2 - Compute RFP format representation of triangular matrix
    For lower triangular: T is stored in the rectangular full packed (RFP) format
    TRANSR: 'N' normal, 'T' transposed
@@ -61,4 +60,5 @@ LAPACK_KERNEL void strtf2_(const char *transr, const char *uplo, const char *dia
     }
   }
 }
+
 

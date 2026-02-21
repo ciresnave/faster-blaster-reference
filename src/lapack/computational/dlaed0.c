@@ -1,7 +1,6 @@
-/* dlaed0 - D&C eigenvalue decomposition wrapper */
+﻿/* dlaed0 - D&C eigenvalue decomposition wrapper */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlaed0_(int *icompq, int *qsiz, int *n, double *d, double *e, double *q,
              int *ldq, double *qstore, int *ldqs, double *work, int *lwork,
              int *iwork, int *info) {
@@ -24,4 +23,5 @@ LAPACK_KERNEL void dlaed0_(int *icompq, int *qsiz, int *n, double *d, double *e,
   }
   *info = 0;
 }
+
 

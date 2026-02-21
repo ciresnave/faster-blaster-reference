@@ -1,4 +1,4 @@
-/* Positive Definite Condition Number Estimation (POCON family)
+﻿/* Positive Definite Condition Number Estimation (POCON family)
  *
  * POCON/DPOCON: Estimate condition number of SPD matrix
  * Uses Cholesky factorization from POTRF
@@ -16,8 +16,9 @@
  *   - RCOND: Reciprocal condition number
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
+
 
 /* ============================================================================
  * SPOCON - Single precision SPD condition number estimation

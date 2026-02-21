@@ -1,6 +1,5 @@
-/* Generate random matrix via right Householder transformations */
+﻿/* Generate random matrix via right Householder transformations */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX void cmlr_(int *m, int *n, float_complex *a, int *lda,
                          float_complex *tau, unsigned int *iseed,
@@ -50,5 +49,6 @@ LAPACK_AUX void zmlr_(int *m, int *n, double_complex *a, int *lda,
     tau[i] = (double_complex){norm, 0.0};
   }
 }
+
 
 

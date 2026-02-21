@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /* dportr - Generate orthogonal matrix from POTRF factorization */
 LAPACK_KERNEL void dportr_(const int *m, const int *n, const int *k, double *A,
@@ -25,4 +24,5 @@ LAPACK_KERNEL void dportr_(const int *m, const int *n, const int *k, double *A,
     }
   }
 }
+
 

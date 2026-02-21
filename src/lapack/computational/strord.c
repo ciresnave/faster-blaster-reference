@@ -1,4 +1,4 @@
-/* strord - Reorder Schur factorization (stub) */
+﻿/* strord - Reorder Schur factorization (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -9,3 +9,4 @@ LAPACK_KERNEL void strord_(char *compq, int *select, int *n, float *t, int *ldt,
     (void)q; (void)ldq; (void)wr; (void)wi; (void)m; (void)work;
     if (info != NULL) *info = -999;
 }
+

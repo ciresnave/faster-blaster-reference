@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
 int ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda,
@@ -84,3 +83,5 @@ int chegvx_ref(int itype, char jobz, char range, char uplo, int n, float _Comple
 
     return 0;
 }
+
+

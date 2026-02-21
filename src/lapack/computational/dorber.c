@@ -1,8 +1,6 @@
 /* dorber - Orthogonal iterative solver (double, GMRES-like method)
  * Solves Ax=b using orthogonal basis generation and least squares */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -85,4 +83,5 @@ LAPACK_KERNEL void dorber_(int *m, int *n, double *a, int *lda, double *b, doubl
   *residual = dnrm2_(m, r, &inc);
   free(r);
 }
+
 

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zmlm - double_complex matrix multiply C := A*B */ void
 LAPACK_AUX
 zmlm_(int *m, int *n, int *k, double *a, int *lda, double *b, int *ldb,
@@ -19,5 +19,6 @@ zmlm_(int *m, int *n, int *k, double *a, int *lda, double *b, int *ldb,
                    // - ai*bi;                 sum_i += ar*bi + ai*br; } int
                    // idx_c = 2*(i + j*ldcc);             c[idx_c] = sum_r;
                    // c[idx_c+1] = sum_i;         }     } }
+
 
 

@@ -1,4 +1,4 @@
-# Phase 2 Status Report
+﻿# Phase 2 Status Report
 
 ## Summary
 
@@ -163,3 +163,4 @@ Checked `src/lapack/computational/dgees.c`:
 5. **Real-precision BLAS** successfully demonstrates the decorator approach works
 
 The Phase 1 success proves the C23 modernization strategy is sound. Phase 2's blocker is a pre-existing code quality issue, not a problem with the decorator approach itself.
+

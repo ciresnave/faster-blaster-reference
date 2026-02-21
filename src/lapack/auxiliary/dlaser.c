@@ -1,5 +1,4 @@
-/* dlaser - Blocked Householder transformation for Hessenberg reduction */
-#include <math.h>
+﻿/* dlaser - Blocked Householder transformation for Hessenberg reduction */
 #include <blas_reference.h>
 LAPACK_AUX void dlaser_(int *m, int *n, int *nb, int *j1, double *alpha,
                            double *beta, double *y, int *ldy, double *lh,
@@ -43,5 +42,6 @@ LAPACK_AUX void dlaser_(int *m, int *n, int *nb, int *j1, double *alpha,
     }
   }
 }
+
 
 

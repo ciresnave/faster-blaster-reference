@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <stdlib.h>
 
 /**
@@ -73,3 +73,5 @@ void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
     /* Set alpha to beta */
     *alpha = beta;
 }
+
+

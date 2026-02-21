@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include <lapack_forward_decls.h>
-#include <math.h>
 #include <string.h>
 
 /**
@@ -106,4 +105,5 @@ LAPACK_KERNEL void dgebrd_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

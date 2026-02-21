@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 #include <stdlib.h>
 
 
@@ -108,3 +107,4 @@ float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
     /* Invalid norm character */
     return -1.0F;
 }
+

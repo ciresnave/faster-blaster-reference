@@ -1,4 +1,4 @@
-/* dgemm_batch - Batch matrix multiply double */
+﻿/* dgemm_batch - Batch matrix multiply double */
 LAPACK_AUX void dgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, double *alpha, double *a, int *lda,
                                 int *stride_a, double *b, int *ldb,
@@ -11,5 +11,6 @@ LAPACK_AUX void dgemm_batch_(char *transa, char *transb, int *m, int *n,
   }
   *info = 0;
 }
+
 
 

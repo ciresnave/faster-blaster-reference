@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cpivstr.c
  * @brief CPIVSTR - Complex pivot structure analysis
@@ -34,5 +34,6 @@ LAPACK_AUX void cpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
     }
   }
 }
+
 
 

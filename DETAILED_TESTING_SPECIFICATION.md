@@ -1,4 +1,4 @@
-# Detailed Testing Specification for faster-blaster
+﻿# Detailed Testing Specification for faster-blaster
 
 **Purpose**: Complete specification for creating comprehensive test suite  
 **Format**: Actionable test templates and checklist  
@@ -15,7 +15,6 @@
 ```c
 // tests/[level]/test_[operation].c
 #include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include "../common/test_helpers.h"
 
@@ -569,7 +568,6 @@ void test_sgemm_unified_vs_direct() {
 #ifndef TEST_HELPERS_H
 #define TEST_HELPERS_H
 
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -742,4 +740,5 @@ python3 ../tools/profile_report.py
 - ✅ 0 test failures
 - ✅ Cross-backend consistency verified
 - ✅ Performance within 80% of reference (if applicable)
+
 

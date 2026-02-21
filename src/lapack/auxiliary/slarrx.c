@@ -1,6 +1,5 @@
-/* slarrx - Extra eigenvalue refinement via bisection (single precision)
+﻿/* slarrx - Extra eigenvalue refinement via bisection (single precision)
  * Refines eigenvalue approximation using additional bisection */
-#include <math.h>
 #include <blas_reference.h>
 LAPACK_AUX void slarrx_(float *d0, float *d1, float *d2, float *e0,
                            float *e1, float *pivmin, float *atol, float *btol,
@@ -39,5 +38,6 @@ LAPACK_AUX void slarrx_(float *d0, float *d1, float *d2, float *e0,
   *iter = max_iter;
   *werr = (upper - lower) * 0.5f;
 }
+
 
 

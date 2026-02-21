@@ -1,4 +1,4 @@
-/* sgtsvx - Tridiagonal system solver with refinement (stub) */
+﻿/* sgtsvx - Tridiagonal system solver with refinement (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -14,3 +14,4 @@ LAPACK_KERNEL void sgtsvx_(char *fact, char *trans, int *n, int *nrhs,
     (void)berr; (void)work; (void)iwork;
     if (info != NULL) *info = -999;  /* Not yet implemented */
 }
+

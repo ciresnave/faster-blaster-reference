@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SGETRF - Compute LU factorization (single precision)
  *
@@ -90,3 +89,5 @@ int sgetrf_ref(int m, int n, float *a, int lda, int *ipiv) {
     
     return info;
 }
+
+

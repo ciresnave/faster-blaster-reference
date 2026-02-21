@@ -1,5 +1,4 @@
-/* dlarz - Double precision zero-fill reflector */
-#include <math.h>
+﻿/* dlarz - Double precision zero-fill reflector */
 LAPACK_AUX void dlarz_(char *side, int *m, int *n, int *l, double *v,
                           int *incv, double *tau, double *c, int *ldc,
                           double *work) {
@@ -12,5 +11,6 @@ LAPACK_AUX void dlarz_(char *side, int *m, int *n, int *l, double *v,
     c[i] = 0.0;
   }
 }
+
 
 

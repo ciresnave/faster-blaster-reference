@@ -1,7 +1,6 @@
-/* General norm */
+﻿/* General norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlangs_(const char *norm, int *m, int *n, double *a, int *lda,
              double *work, double *result) {
   int m_val = *m;
@@ -35,4 +34,5 @@ LAPACK_KERNEL void dlangs_(const char *norm, int *m, int *n, double *a, int *lda
     *result = max_val;
   }
 }
+
 

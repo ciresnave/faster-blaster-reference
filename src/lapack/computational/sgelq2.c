@@ -1,4 +1,4 @@
-/* SGELQ2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SGELQ2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sgelq2_(int *info)
 {
@@ -7,3 +7,4 @@ void sgelq2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

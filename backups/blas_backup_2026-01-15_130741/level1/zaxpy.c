@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zaxpy.c
  * @brief Reference implementation of ZAXPY (Complex double precision AXPy)
@@ -44,3 +44,4 @@ void zaxpy_ref(int n, double_complex alpha, const double_complex *x, int incx, d
         }
     }
 }
+

@@ -1,5 +1,4 @@
-/* Triangular norm */
-#include <math.h>
+﻿/* Triangular norm */
 LAPACK_KERNEL void dlant_(const char *norm, const char *uplo, const char *diag, int *n,
             double *a, int *lda, double *work, double *result) {
   int n_val = *n;
@@ -32,4 +31,5 @@ LAPACK_KERNEL void dlant_(const char *norm, const char *uplo, const char *diag, 
     *result = max_val;
   }
 }
+
 

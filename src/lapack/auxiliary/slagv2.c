@@ -1,3 +1,4 @@
-void slagv2_(int *n, float *x, float *y, float *z, int *info) {
+﻿void slagv2_(int *n, float *x, float *y, float *z, int *info) {
     *info = 0;
 }
+

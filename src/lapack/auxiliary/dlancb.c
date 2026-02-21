@@ -1,5 +1,4 @@
-/* dlancb - Double precision banded matrix norm */
-#include <math.h>
+﻿/* dlancb - Double precision banded matrix norm */
 #include <blas_reference.h>
 LAPACK_AUX void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
                            int *ldab, double *work) {
@@ -15,5 +14,6 @@ LAPACK_AUX void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
     }
   }
 }
+
 
 

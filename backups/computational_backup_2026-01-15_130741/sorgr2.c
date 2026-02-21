@@ -1,5 +1,4 @@
-/* SORGR2: Generate Q from RQ factorization (single) */
-#include <math.h>
+﻿/* SORGR2: Generate Q from RQ factorization (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -72,4 +71,5 @@ LAPACK_KERNEL void sorgr2_(const int *m, const int *n, const int *k, float *a, c
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srotg.c
  * @brief Reference implementation of SROTG (Single precision Givens rotation generator)
  *
@@ -12,7 +12,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision Givens rotation generator
@@ -42,3 +41,4 @@ void srotg_ref(float *a, float *b, float *c, float *s) {
     
     *a = h;
 }
+

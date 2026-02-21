@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* DSUM - Sum of vector elements (double precision) */
 
@@ -33,3 +32,4 @@ double dsum_(const int *n_ptr, const double *x, const int *incx_ptr) {
 double cblas_dsum(int n, const double *x, int incx) {
     return dsum_ref(n, x, incx);
 }
+

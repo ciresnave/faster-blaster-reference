@@ -1,7 +1,6 @@
-/* dpotrc */
+﻿/* dpotrc */
 #include <blas_reference.h>
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 /* Cholesky solve with rcond estimation */
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dpotrc_(const char *uplo, const int *n, double *A, const int 
     *rcond = dmin / dmax;
   }
 }
+
 

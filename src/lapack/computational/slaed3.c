@@ -1,6 +1,5 @@
-/* slaed3 - Update eigenvectors */
+﻿/* slaed3 - Update eigenvectors */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slaed3_(int *k, int *n, int *n1, int *n2, float *d, float *q, int *ldq,
              float *rho, float *dlamda, float *q2, int *ldq2, int *indx,
              int *ctot, float *w, float *s, int *info) {
@@ -29,4 +28,5 @@ LAPACK_KERNEL void slaed3_(int *k, int *n, int *n1, int *n2, float *d, float *q,
   }
   *info = 0;
 }
+
 

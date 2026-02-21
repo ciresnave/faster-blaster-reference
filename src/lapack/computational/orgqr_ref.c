@@ -1,4 +1,4 @@
-/*
+﻿/*
  * orgqr_ref.c - Generate orthogonal/unitary matrix Q from QR factorization
  * SORGQR/DORGQR - Single/Double precision
  *
@@ -8,7 +8,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SORGQR - Generate Q from QR (Single Precision)
@@ -150,3 +149,4 @@ void zungqr_(int *m, int *n, int *k,
 {
     /* Phase 5b: Complex orthogonal/unitary matrix generation - Deferred */
 }
+

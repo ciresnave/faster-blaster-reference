@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cher2.c
  * @brief Reference implementation of CHER2 (Complex single precision Hermitian rank-2)
@@ -68,5 +68,6 @@ void cher2_ref(char uplo, int n, float_complex alpha, const float_complex *x, in
         }
     }
 }
+
 
 

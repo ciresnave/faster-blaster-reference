@@ -1,4 +1,4 @@
-/* dsprfs - Refine solution for packed symmetric system (stub) */
+﻿/* dsprfs - Refine solution for packed symmetric system (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -11,3 +11,4 @@ LAPACK_KERNEL void dsprfs_(char *uplo, int *n, int *nrhs, double *ap,
     (void)work; (void)iwork;
     if (info != NULL) *info = -999;  /* Not yet implemented */
 }
+

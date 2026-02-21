@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dlaqsy2.c
  * @brief DLAQSY2 - Symmetric equilibration (double)
  */
@@ -37,5 +37,6 @@ LAPACK_AUX void dlaqsy2_(char *uplo, int *n, double *a, int *lda, double *s,
     }
   }
 }
+
 
 

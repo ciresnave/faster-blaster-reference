@@ -1,5 +1,4 @@
-#include <stdlib.h>
-#include <math.h>
+﻿#include <stdlib.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -128,4 +127,5 @@ void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int
         free(w);
     }
 }
+
 

@@ -1,8 +1,7 @@
-/* dwilk - Compute Wilkinson shift for real double precision matrix
+﻿/* dwilk - Compute Wilkinson shift for real double precision matrix
 #include "blas_complex.h"
  * Computes the eigenvalue of trailing 2x2 block closest to corner element */
 #include <float.h>
-#include <math.h>
 LAPACK_KERNEL void dwilk_(char *side, char *uvs, int *m, int *n, double *c, double *v,
             double *pivot, int *info) {
   *info = 0;
@@ -57,4 +56,5 @@ LAPACK_KERNEL void dwilk_(char *side, char *uvs, int *m, int *n, double *c, doub
     pivot[0] = shift;
   }
 }
+
 

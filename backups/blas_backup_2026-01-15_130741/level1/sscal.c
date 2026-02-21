@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sscal.c
  * @brief Reference implementation of SSCAL (Single precision scale vector)
  *
@@ -25,3 +25,4 @@ void sscal_ref(int n, float alpha, float *x, int incx) {
         }
     }
 }
+

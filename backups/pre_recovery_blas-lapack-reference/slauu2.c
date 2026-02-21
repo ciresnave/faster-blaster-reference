@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
   *info = 0;
@@ -34,5 +34,6 @@ LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
     }
   }
 }
+
 
 

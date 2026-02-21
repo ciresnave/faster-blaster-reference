@@ -1,5 +1,4 @@
-/* slarfx */
-#include <math.h>
+﻿/* slarfx */
 LAPACK_KERNEL void slarfx_(const char *side, int *m, int *n, float *v, float *tau, float *c,
              int *ldc, float *work, int *info) {
   int m_val = *m;
@@ -26,4 +25,5 @@ LAPACK_KERNEL void slarfx_(const char *side, int *m, int *n, float *v, float *ta
     }
   }
 }
+
 

@@ -1,10 +1,9 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zrotg.c
  * @brief ZROTG: compute complex Givens rotation
  */
 #include <blas_reference.h>
-#include <math.h>
 
 
 static inline double cabs_z(double_complex z) {
@@ -37,3 +36,4 @@ void zrotg_(double_complex *a, double_complex *b, double *c, double_complex *s) 
 void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
     zrotg_ref(a, b, c, s);
 }
+

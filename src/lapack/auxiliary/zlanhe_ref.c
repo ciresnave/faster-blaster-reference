@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZLANHE - Compute norm of Hermitian matrix (double complex)
@@ -172,3 +171,4 @@ double zlanhe_ref(const char *norm, const char *uplo, int n, const double _Compl
     
     return result;
 }
+

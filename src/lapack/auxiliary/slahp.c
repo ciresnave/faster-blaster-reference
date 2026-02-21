@@ -1,5 +1,4 @@
-/* slahp - Householder panel reflection */
-#include <math.h>
+﻿/* slahp - Householder panel reflection */
 #include <blas_reference.h>
 LAPACK_AUX void slahp_(int *n, int *k, float *a, int *lda, float *tau,
                           float *y, int *ldy, int *info) {
@@ -22,5 +21,6 @@ LAPACK_AUX void slahp_(int *n, int *k, float *a, int *lda, float *tau,
   }
   *info = 0;
 }
+
 
 

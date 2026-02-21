@@ -1,8 +1,7 @@
-/*
+﻿/*
  * DTGSEN - Reorder generalized Schur form and compute condition numbers (double
  * precision)
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgsen_(const int *ijob, const int *wantq, const int *wantz,
              const int *select, const int *n, double *s, const int *lds,
@@ -103,4 +102,5 @@ LAPACK_KERNEL void dtgsen_(const int *ijob, const int *wantq, const int *wantz,
       dif[1] = 1.0;
   }
 }
+
 

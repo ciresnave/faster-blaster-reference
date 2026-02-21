@@ -1,5 +1,4 @@
-/* sbase - Compute base representation */
-#include <math.h>
+﻿/* sbase - Compute base representation */
 #include <blas_reference.h>
 LAPACK_AUX void sbase_(float *x, int *ibase, float *fbase) {
   *ibase = 2;
@@ -10,5 +9,6 @@ LAPACK_AUX void sbase_(float *x, int *ibase, float *fbase) {
     *fbase = absval / powf(2.0f, (float)exp);
   }
 }
+
 
 

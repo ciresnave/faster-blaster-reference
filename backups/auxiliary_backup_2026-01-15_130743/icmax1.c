@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /**  * ICMAX1 - Find index of element with maximum absolute value (complex)  * \
  * * PURPOSE:  * Finds the index of the element whose real part has maximum    \
  * absolute value.  */                                                         \
@@ -14,5 +14,6 @@ LAPACK_AUX
             float temp = fabsf(__real__(cx[ix]));                              \
             if (temp > smax){imax = i + 1; smax = temp;} ix +=                 \
             inc;}} return imax;}
+
 
 

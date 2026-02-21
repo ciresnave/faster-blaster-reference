@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_types.c
  * @brief Implementation of precision type queries and utilities
  *
@@ -73,3 +73,4 @@ fb_precision_t fb_precision_base(fb_precision_t prec) {
         return prec;
     }
 }
+

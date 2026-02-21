@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Scan BLAS Level 2 implementations to identify real code vs stubs.
 """
@@ -80,3 +80,4 @@ else:
     print("  (Check file list above for available implementations)")
 
 print()
+

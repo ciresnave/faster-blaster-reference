@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 LAPACK_AUX void slarft_(char *direct, char *storev, int *n, int *k, float *v,
                            int *ldv, float *tau, float *t, int *ldt) {
@@ -14,5 +14,6 @@ LAPACK_AUX void slarft_(char *direct, char *storev, int *n, int *k, float *v,
     t[i + i * ldtt] = tau[i];
   }
 }
+
 
 

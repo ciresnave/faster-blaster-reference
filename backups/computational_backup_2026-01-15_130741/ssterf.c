@@ -1,7 +1,6 @@
-/* QR no eigenvectors */
+﻿/* QR no eigenvectors */
 
 #include <float.h>
-#include <math.h>
 
 /* SSTERF - Compute all eigenvalues of tridiagonal matrix via QR iteration
    N: Matrix size
@@ -124,4 +123,5 @@ LAPACK_KERNEL void ssterf_(const int *n, float *d, float *e, int *info) {
     }
   }
 }
+
 

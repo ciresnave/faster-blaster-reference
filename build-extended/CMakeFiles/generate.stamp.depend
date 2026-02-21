@@ -1,4 +1,4 @@
-# CMake generation dependency list for this directory.
+﻿# CMake generation dependency list for this directory.
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCCompiler.cmake.in
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCInformation.cmake
 C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake
@@ -88,3 +88,4 @@ C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extend
 C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/4.2.1/CMakeRCCompiler.cmake
 C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/4.2.1/CMakeSystem.cmake
 C:/libraries/vcpkg/scripts/buildsystems/vcpkg.cmake
+

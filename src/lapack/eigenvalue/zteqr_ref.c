@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* ZTEQR - Compute eigenvalues/eigenvectors of a tridiagonal matrix (complex double precision) */
 void zteqr_ref(char compz, int n, double *d, double *e, double _Complex *z, int ldz, double _Complex *work, int *info) {
     int i, j, k, m, l, jtot, nmaxit;
@@ -181,3 +180,5 @@ void zteqr_ref(char compz, int n, double *d, double *e, double _Complex *z, int 
         }
     }
 }
+
+

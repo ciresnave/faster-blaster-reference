@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_sgesv_basic.c - Basic SGESV driver test (solve Ax = b)
  */
 
@@ -33,3 +33,4 @@ int main(void) {
     print_test_summary("SGESV Basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

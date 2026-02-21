@@ -1,4 +1,4 @@
-/* DSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dstegr_(int *info)
 {
@@ -7,3 +7,4 @@ void dstegr_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

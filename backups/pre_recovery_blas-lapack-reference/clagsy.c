@@ -1,6 +1,5 @@
-/* Generate random symmetric/Hermitian matrix */
+﻿/* Generate random symmetric/Hermitian matrix */
 #include "blas_complex.h"
-#include <math.h>
 #include <stdlib.h>
 
 static float random_f() { return ((float)rand()) / (float)RAND_MAX; }
@@ -64,5 +63,6 @@ LAPACK_AUX void zlagsy_(int *n, int *k, double *d, double_complex *a,
     }
   }
 }
+
 
 

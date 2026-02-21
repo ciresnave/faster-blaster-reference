@@ -1,6 +1,5 @@
-/* ZTBCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZTBCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ztbcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ztbcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

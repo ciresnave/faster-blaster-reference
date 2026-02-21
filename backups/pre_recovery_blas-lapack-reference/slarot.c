@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slarot.c
  * @brief SLAROT - Apply plane rotation to vectors
  * Applies Givens rotation to vectors stored in rows/columns
  */
 
-#include <math.h>
 
 LAPACK_AUX void slarot_(int *lplr, int *lpmtr, int *nrot, int *lda, float *a,
                            int *xl, int *xr, float *c, float *s) {
@@ -40,5 +39,6 @@ LAPACK_AUX void slarot_(int *lplr, int *lpmtr, int *nrot, int *lda, float *a,
     a[n - 1] = temp;
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup, double *work, int lwork, int *info);
 int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, double *c, int ldc,
@@ -67,3 +66,5 @@ int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *
 
     return 0;
 }
+
+

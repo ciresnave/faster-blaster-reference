@@ -1,5 +1,4 @@
-/* dgbtrs - Solve banded system using LU factorization (double precision) */
-#include <math.h>
+﻿/* dgbtrs - Solve banded system using LU factorization (double precision) */
 
 LAPACK_KERNEL void dgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
              const int *nrhs, const double *AB, const int *ldab,
@@ -135,4 +134,5 @@ LAPACK_KERNEL void dgbtrs_(const char *trans, const int *n, const int *kl, const
     }
   }
 }
+
 

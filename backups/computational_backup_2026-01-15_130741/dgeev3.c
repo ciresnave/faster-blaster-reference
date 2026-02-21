@@ -1,6 +1,5 @@
-/* dgeev3 - Eigenvalues and eigenvectors via QR with aggressive early deflation
+﻿/* dgeev3 - Eigenvalues and eigenvectors via QR with aggressive early deflation
  */
-#include <math.h>
 LAPACK_KERNEL void dgeev3_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *wr,
              double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
              double *work, int *lwork, int *info) {
@@ -51,4 +50,5 @@ LAPACK_KERNEL void dgeev3_(char *jobvl, char *jobvr, int *n, double *a, int *lda
   }
   *info = 0;
 }
+
 

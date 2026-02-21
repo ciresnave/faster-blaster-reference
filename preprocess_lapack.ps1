@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Preprocess LAPACK computational/auxiliary operations and add C23 decorators
@@ -81,3 +81,4 @@ foreach ($file in $files) {
 
 Write-Host ""
 Write-Host "=== Preprocessing Complete ===" -ForegroundColor Cyan
+

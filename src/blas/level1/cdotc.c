@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file cdotc.c
  * @brief Reference implementation of CDOTC (Complex single precision DOT Conjugated)
  *
@@ -14,7 +14,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex single precision conjugated dot product with Kahan summation
@@ -146,3 +145,4 @@ float _Complex cdotc(const int *n_ptr, const float _Complex *x, const int *incx_
 float _Complex cblas_cdotc(int n, const float _Complex *x, int incx, const float _Complex *y, int incy) {
     return cdotc_ref(n, x, incx, y, incy);
 }
+

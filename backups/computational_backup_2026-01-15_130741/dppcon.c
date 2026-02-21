@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough rcond estimate for SPD packed factor */
 LAPACK_KERNEL void dppcon_(const char *uplo, const int *n, const double *ap,
              const double *anorm, double *rcond, double *work, int *iwork,
@@ -55,4 +54,5 @@ LAPACK_KERNEL void dppcon_(const char *uplo, const int *n, const double *ap,
     est = 1.0;
   *rcond = est;
 }
+
 

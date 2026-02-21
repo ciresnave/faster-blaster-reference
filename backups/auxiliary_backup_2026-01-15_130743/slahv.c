@@ -1,5 +1,4 @@
-/* slahv - Householder vector generation */
-#include <math.h>
+﻿/* slahv - Householder vector generation */
 LAPACK_AUX void slahv_(int *n, float *x, float *tau, float *c, float *s) {
   if (*n <= 0)
     return;
@@ -20,5 +19,6 @@ LAPACK_AUX void slahv_(int *n, float *x, float *tau, float *c, float *s) {
     *tau = (*s) / (1.0f + *c);
   }
 }
+
 
 

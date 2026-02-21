@@ -1,4 +1,4 @@
-/* ddgmm - Double precision diagonal general matrix multiply */
+﻿/* ddgmm - Double precision diagonal general matrix multiply */
 #include <ctype.h>
 
 LAPACK_AUX void ddgmm_(char *side, int *m, int *n, double *a, int *lda,
@@ -48,5 +48,6 @@ LAPACK_AUX void ddgmm_(char *side, int *m, int *n, double *a, int *lda,
     }
   }
 }
+
 
 

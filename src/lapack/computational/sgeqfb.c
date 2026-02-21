@@ -1,7 +1,6 @@
-/* sgeqfb - Blocked QR factorization (float)
+﻿/* sgeqfb - Blocked QR factorization (float)
  * Computes QR using blocked algorithm with explicit T factor storage */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 extern void sgeqr2_(int *, int *, float *, int *, float *, float *, int *);
@@ -79,4 +78,5 @@ LAPACK_KERNEL void sgeqfb_(int *m, int *n, float *a, int *lda, float *t, int *ld
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* scher1 - Hermitian rank-1 update (single precision): A := alpha*x*x^T + A */
-#include <math.h>
+﻿/* scher1 - Hermitian rank-1 update (single precision): A := alpha*x*x^T + A */
 
 LAPACK_KERNEL void scher1_(char *uplo, int *n, float *alpha, float *x, int *incx, float *a,
              int *lda) {
@@ -29,4 +28,5 @@ LAPACK_KERNEL void scher1_(char *uplo, int *n, float *alpha, float *x, int *incx
     }
   }
 }
+
 

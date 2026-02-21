@@ -1,4 +1,4 @@
-/*
+﻿/*
  * trtri_ref.c - Triangular Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a triangular matrix
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 
 #define SAFE_MIN 1e-15f
@@ -297,3 +296,4 @@ void dtrtri2_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
      * Deferred to Phase 5b
      */
 }
+

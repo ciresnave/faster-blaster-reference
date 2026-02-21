@@ -1,6 +1,5 @@
-/* CTGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CTGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ctgsja_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ctgsja_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

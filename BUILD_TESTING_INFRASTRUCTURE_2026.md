@@ -1,4 +1,4 @@
-# BUILD & TESTING INFRASTRUCTURE FOR CORRECTNESS ORACLE
+﻿# BUILD & TESTING INFRASTRUCTURE FOR CORRECTNESS ORACLE
 ## faster-blaster-reference: Validation Framework
 
 ---
@@ -68,7 +68,6 @@ cd build && make -j$(nproc) && ctest --output-on-failure
 // tests/unit/blas/test_saxpy.c - Example unit test
 
 #include <criterion/criterion.h>  // Testing framework (or Unity)
-#include <math.h>
 #include "../../../include/blas_attributes.h"
 
 /* Test basic saxpy: y := a*x + y */
@@ -222,7 +221,6 @@ BLAS L3 Tests (Per operation):
 #include <criterion/criterion.h>
 #include <lapack.h>
 #include <blas.h>
-#include <math.h>
 #include <complex.h>
 
 /* Test GEEV (eigenvalues + eigenvectors) */
@@ -321,7 +319,6 @@ Test(geev, companion_matrix) {
 // tests/validation/compare_reference.c - External comparison
 
 #include <stdio.h>
-#include <math.h>
 #include <complex.h>
 
 extern double dgemm_fb(/* ... */);  // faster-blaster implementation
@@ -372,7 +369,6 @@ void test_gemm_vs_reference() {
 // tests/precision/test_kahan_benefit.c
 
 #include <stdio.h>
-#include <math.h>
 
 extern double dsdot_standard(int n, float *x, int incx, float *y, int incy);
 extern double dsdot_kahan(int n, float *x, int incx, float *y, int incy);
@@ -684,7 +680,6 @@ Once Phase 9 complete, faster-blaster-reference becomes the oracle for validatin
 #include <blas.h>
 #include <lapack.h>
 #include <stdio.h>
-#include <math.h>
 
 typedef struct {
     int operation_id;
@@ -773,4 +768,5 @@ void generate_validation_report(const char *backend_name) {
 7. ✅ Automated correctness oracle (validates all other backends)
 
 **This ensures faster-blaster-reference becomes the definitive "voice of truth" for BLAS+LAPACK correctness.**
+
 

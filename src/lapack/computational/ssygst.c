@@ -1,4 +1,4 @@
-/* SSYGST: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SSYGST: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void ssygst_(int *info)
 {
@@ -7,3 +7,4 @@ void ssygst_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

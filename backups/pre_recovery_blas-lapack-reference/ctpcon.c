@@ -1,8 +1,7 @@
-/* ctpcon - Estimate reciprocal condition number of complex triangular packed
+﻿/* ctpcon - Estimate reciprocal condition number of complex triangular packed
  * matrix */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void ctpcon_(char *norm, char *uplo, char *diag, int *n,
                            float *ap, float *rcond, float *work, int *info) {
   int nn = *n;
@@ -77,5 +76,6 @@ LAPACK_AUX void ctpcon_(char *norm, char *uplo, char *diag, int *n,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

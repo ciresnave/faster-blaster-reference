@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DSBTRF - Compute Bunch-Kaufman factorization of symmetric band matrix
  *
  * PURPOSE:
@@ -8,7 +8,6 @@
  * NOTE: Simplified implementation - performs minimal factorization
  */
 
-#include <math.h>
 
 LAPACK_KERNEL void dsbtrf_(const int *uplo, const int *n, const int *kd, double *ab,
              const int *ldab, int *ipiv, int *info) {
@@ -49,4 +48,5 @@ LAPACK_KERNEL void dsbtrf_(const int *uplo, const int *n, const int *kd, double 
     ab[i * ldabv + kdd] = sqrt(ab[i * ldabv + kdd]);
   }
 }
+
 

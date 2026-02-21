@@ -1,4 +1,4 @@
-# BLAS/LAPACK Reference C23 Modernization - Project Status
+﻿# BLAS/LAPACK Reference C23 Modernization - Project Status
 
 **Date**: January 15, 2026  
 **Project**: Faster-Blaster Reference Implementation  
@@ -350,3 +350,4 @@ blas-lapack-reference/
 ---
 
 **Overall Status**: Phase 1 Complete ✅ | Moving to Phase 2 🚀
+

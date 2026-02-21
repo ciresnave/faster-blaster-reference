@@ -1,6 +1,5 @@
-/* slarrl - Compute eigenvalue lower bound using representation shift (single
+﻿/* slarrl - Compute eigenvalue lower bound using representation shift (single
  * precision) Returns lower bound for eigenvalue cluster */
-#include <math.h>
 LAPACK_AUX void slarrl_(int *n, float *d, float *l, float *ld2,
                            float *pivmin, float *sigma, float *reltol,
                            float *w) {
@@ -29,5 +28,6 @@ LAPACK_AUX void slarrl_(int *n, float *d, float *l, float *ld2,
 
   *w = sig + bound;
 }
+
 
 

@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* SGEBRD: Reduce general matrix to bidiagonal form (single precision) */
@@ -439,3 +439,5 @@ void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
     /* Phase 5b: Deferred - requires complex Householder infrastructure */
     *info = -1;
 }
+
+

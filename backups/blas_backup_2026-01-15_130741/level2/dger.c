@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dger.c
  * @brief Reference implementation of DGER (Double precision outer product)
  *
@@ -27,3 +27,4 @@ void dger_ref(int m, int n, double alpha, const double *x, int incx, const doubl
         jy += incy;
     }
 }
+

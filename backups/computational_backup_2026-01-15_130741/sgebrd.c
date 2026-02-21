@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -105,4 +104,5 @@ LAPACK_KERNEL void sgebrd_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

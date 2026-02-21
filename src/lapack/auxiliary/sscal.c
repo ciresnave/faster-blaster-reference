@@ -1,2 +1,3 @@
-/* sscal */
+﻿/* sscal */
 void sscal_() { }
+

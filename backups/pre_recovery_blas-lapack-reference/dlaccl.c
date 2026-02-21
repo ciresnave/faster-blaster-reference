@@ -1,4 +1,4 @@
-/* dlaccl - Double precision column scaling */
+﻿/* dlaccl - Double precision column scaling */
 LAPACK_AUX void dlaccl_(int *m, int *n, double *a, int *lda, double *c) {
   int mm = *m, nn = *n, lda_val = *lda;
 
@@ -9,5 +9,6 @@ LAPACK_AUX void dlaccl_(int *m, int *n, double *a, int *lda, double *c) {
     }
   }
 }
+
 
 

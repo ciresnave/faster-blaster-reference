@@ -1,6 +1,5 @@
-/* dgtcon */
+﻿/* dgtcon */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dgtcon_(const char *norm, const int *n, const double *dl, const double *d,
@@ -45,4 +44,5 @@ LAPACK_KERNEL void dgtcon_(const char *norm, const int *n, const double *dl, con
     *rcond = 1e-15;
   }
 }
+
 

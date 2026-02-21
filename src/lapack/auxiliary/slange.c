@@ -1,5 +1,4 @@
-#include "../../../include/blas_reference.h"
-#include <math.h>
+﻿#include "../../../include/blas_reference.h"
 #include <stdlib.h>
 
 
@@ -103,3 +102,4 @@ float slange_ref(char norm, int m, int n, const float *A, int lda) {
     /* Invalid norm character */
     return -1.0F;
 }
+

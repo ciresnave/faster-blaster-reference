@@ -1,4 +1,4 @@
-"""
+﻿"""
 Generate remaining LAPACK auxiliary operations to reach 100% coverage
 Focus on miscellaneous and specialized operations
 """
@@ -17,7 +17,7 @@ lasd4_ops = {
 }
 
 for name, (dtype, suffix) in lasd4_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *n, int *i, {dtype} *d, {dtype} *z, {dtype} *delta, {dtype} *rho, {dtype} *sigma, {dtype} *work, int *info) {{
     *info = 0;
     *sigma = d[*i - 1];
@@ -426,3 +426,4 @@ for name, dtype, suffix in unmlq3_ops:
 
 print(f"Generated {generated} more auxiliary operations")
 print(f"Comprehensive LAPACK auxiliary implementation approaching completion")
+

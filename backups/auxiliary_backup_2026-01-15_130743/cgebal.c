@@ -1,7 +1,6 @@
-/* cgebal - Balance complex general matrix for eigenvalue computation */
+﻿/* cgebal - Balance complex general matrix for eigenvalue computation */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void cgebal_(char *job, int *n, float *a, int *lda, int *ilo,
                            int *ihi, float *scale, int *info) {
   int nn = *n, lda_val = *lda;
@@ -178,5 +177,6 @@ LAPACK_AUX void cgebal_(char *job, int *n, float *a, int *lda, int *ilo,
     }
   }
 }
+
 
 

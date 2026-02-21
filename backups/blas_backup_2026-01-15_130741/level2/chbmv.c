@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file chbmv.c
  * @brief Reference implementation of CHBMV (Complex single precision Hermitian banded matrix-vector)
@@ -6,7 +6,6 @@
  * CHBMV: y := alpha*A*x + beta*y where A is Hermitian banded
  */
 #include <blas_reference.h>
-#include <math.h>
 
 static inline float_complex conj_f(float_complex a) {
     return (float_complex){__real__(a), -__imag__(a)};
@@ -85,5 +84,6 @@ void chbmv_ref(char uplo, int n, int k, float_complex alpha, const float_complex
         }
     }
 }
+
 
 

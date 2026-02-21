@@ -1,4 +1,4 @@
-# 🎯 Phase 0 Day 3 Getting Started - SAXPY Implementation Guide
+﻿# 🎯 Phase 0 Day 3 Getting Started - SAXPY Implementation Guide
 
 **Objective**: Implement SAXPY (Single Precision A·X Plus Y) as the first BLAS Level 1 operation  
 **Time**: ~45 minutes  
@@ -40,7 +40,6 @@ Result: y = [2*1+1, 2*2+2, 2*3+3] = [3.0, 6.0, 9.0]
 ```c
 #include <stdio.h>
 #include <stddef.h>
-#include <math.h>
 
 /**
  * @file saxpy.c
@@ -156,7 +155,6 @@ void cblas_daxpy(
 ```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include <assert.h>
 
 /* Forward declarations */
@@ -583,3 +581,4 @@ You now have:
 - `PHASE_0_DAY_3_PLAN.md` for overall plan
 - `PHASE_0_DAY_3_IMPLEMENTATION_CHECKLIST.md` for task status
 - `.github/copilot-instructions.md` for architecture details
+

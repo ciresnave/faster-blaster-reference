@@ -1,4 +1,4 @@
-# GMP/MPFR Phase 0 Day 1 Quick Start Checklist
+﻿# GMP/MPFR Phase 0 Day 1 Quick Start Checklist
 
 **Objective**: Get GMP/MPFR working in faster-blaster-reference build system  
 **Duration**: 3-4 hours  
@@ -295,12 +295,10 @@ gcc -o test_gmp_basic.exe src/test_gmp_basic.c -lgmp -lmpfr -lquadmath
 #   0.1 + 0.2 = 0.30000000000000004441...
 #   0.3       = 0.29999999999999998890...
 #   Equal? NO
-#
 # GMP/MPFR 256-bit precision:
 #   0.1 + 0.2 = 0.300000000000000000000...
 #   0.3       = 0.300000000000000000000...
 #   Equal? YES
-#
 # ✅ GMP/MPFR test successful!
 ```
 
@@ -429,3 +427,4 @@ cmake -B build -S . 2>&1 | grep -i "gmp\|mpfr"
 **Status**: ✅ Ready for Phase 0, Day 1 execution  
 **Estimated Duration**: 3-4 hours  
 **Success Criteria**: All checklist items completed ✓
+

@@ -1,7 +1,6 @@
-/* ctrcon - Estimate reciprocal condition number of complex triangular matrix */
+﻿/* ctrcon - Estimate reciprocal condition number of complex triangular matrix */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void ctrcon_(char *norm, char *uplo, char *diag, int *n, float *a,
                            int *lda, float *rcond, float *work, int *info) {
   int nn = *n, lda_val = *lda;
@@ -78,5 +77,6 @@ LAPACK_AUX void ctrcon_(char *norm, char *uplo, char *diag, int *n, float *a,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

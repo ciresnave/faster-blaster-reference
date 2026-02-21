@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough condition estimator for triangular packed matrix */
 LAPACK_KERNEL void stpcon_(const char *norm, const char *uplo, const char *diag, const int *n,
              const float *ap, float *rcond, float *work, int *iwork,
@@ -88,4 +87,5 @@ LAPACK_KERNEL void stpcon_(const char *norm, const char *uplo, const char *diag,
     est = 1.0f;
   *rcond = est;
 }
+
 

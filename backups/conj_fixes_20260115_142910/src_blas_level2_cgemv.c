@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* cgemv - General matrix-vector multiply (complex single) */
 BLAS_L2_KERNEL void cgemv_(char *trans, int *m, int *n, float_complex *alpha, float_complex *a,
             int *lda, float_complex *x, int *incx, float_complex *beta,
@@ -50,4 +50,5 @@ BLAS_L2_KERNEL void cgemv_(char *trans, int *m, int *n, float_complex *alpha, fl
     }
   }
 }
+
 

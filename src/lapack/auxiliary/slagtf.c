@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void slagtf_(int *n, float *a, float *lambda, float *b, float *c, float *tol, float *d, int *in, int *info) {
     *info = 0;
     int nn = *n;
@@ -12,3 +12,4 @@ LAPACK_AUX void slagtf_(int *n, float *a, float *lambda, float *b, float *c, flo
         b[k + 1] -= a[k] * d[k];
     }
 }
+

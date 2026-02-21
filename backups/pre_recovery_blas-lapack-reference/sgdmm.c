@@ -1,5 +1,4 @@
-/* sgdmm - General diagonal matrix multiplication */
-#include <math.h>
+﻿/* sgdmm - General diagonal matrix multiplication */
 LAPACK_AUX void sgdmm_(int *m, int *n, float *d, float *a, int *lda,
                           float *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
@@ -26,5 +25,6 @@ LAPACK_AUX void sgdmm_(int *m, int *n, float *d, float *a, int *lda,
   }
   *info = 0;
 }
+
 
 

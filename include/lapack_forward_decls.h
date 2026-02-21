@@ -1,4 +1,4 @@
-#ifndef LAPACK_FORWARD_DECLS_H
+﻿#ifndef LAPACK_FORWARD_DECLS_H
 #define LAPACK_FORWARD_DECLS_H
 
 /* Forward declarations for LAPACK computational routines called by drivers
@@ -101,3 +101,4 @@ void zlacgv_(int *n, double _Complex *x, int *incx);
 void clacgv_(int *n, float _Complex *x, int *incx);
 
 #endif /* LAPACK_FORWARD_DECLS_H */
+

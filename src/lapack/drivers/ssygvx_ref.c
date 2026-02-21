@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int slanhe_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
 int slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
@@ -81,3 +80,5 @@ int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int
 
     return 0;
 }
+
+

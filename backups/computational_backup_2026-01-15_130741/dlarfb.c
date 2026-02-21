@@ -1,6 +1,5 @@
-/* Block Householder */
+﻿/* Block Householder */
 
-#include <math.h>
 #include <string.h>
 
 /* DLARFB - Apply block Householder reflection (double precision)
@@ -64,4 +63,5 @@ LAPACK_KERNEL void dlarfb_(const char *side, const char *trans, const char *dire
     }
   }
 }
+
 

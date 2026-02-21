@@ -1,7 +1,6 @@
-/* dlaed - Merge eigenvalues in D&C SVD */
+﻿/* dlaed - Merge eigenvalues in D&C SVD */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlaed_(int *icompq, int *qsiz, int *n, double *d, double *e, double *q,
             int *ldq, double *indxq, double *rho, int *cutpnt, double *z,
             double *dlamda, double *w, int *indx, int *indxp, int *coltyp,
@@ -23,4 +22,5 @@ LAPACK_KERNEL void dlaed_(int *icompq, int *qsiz, int *n, double *d, double *e, 
   *rho = 0.0;
   *info = 0;
 }
+
 

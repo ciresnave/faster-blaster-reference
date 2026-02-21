@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cnrm2.c
  * @brief Reference implementation of CNRM2 (Complex single precision Euclidean norm)
@@ -8,7 +8,6 @@
  * Uses scaled accumulation.
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex single precision Euclidean norm
@@ -44,3 +43,4 @@ float cnrm2_ref(int n, const float_complex *x, int incx) {
     
     return scale * sqrtf(ssq);
 }
+

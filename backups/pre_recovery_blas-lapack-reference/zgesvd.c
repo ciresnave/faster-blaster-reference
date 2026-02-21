@@ -1,5 +1,4 @@
-/* zgesvd - Standard SVD algorithm */
-#include <math.h>
+﻿/* zgesvd - Standard SVD algorithm */
 LAPACK_AUX void zgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a,
                            int *lda, float *s, float *u, int *ldu, float *vt,
                            int *ldvt, float *work, int *lwork, float *rwork,
@@ -39,5 +38,6 @@ LAPACK_AUX void zgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a,
     }
   }
 }
+
 
 

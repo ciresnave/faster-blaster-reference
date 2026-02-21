@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* ZGEBRD_REF: Complex double precision bidiagonal reduction */
 
 int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d,
@@ -160,3 +159,5 @@ int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d,
     }
 
     return 0;
+
+

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate Level 3 Hermitian BLAS operations"""
 
 import os
@@ -63,7 +63,7 @@ void {name}_(const char *side, const char *uplo, const int *m, const int *n,
 '''
     
     # HERK: Hermitian rank-k update
-    herk_code = '''#include <math.h>
+    herk_code = '''#
 #include <blas_reference.h>
 
 void {name}_(const char *uplo, const char *trans, const int *n, const int *k,
@@ -123,7 +123,7 @@ void {name}_(const char *uplo, const char *trans, const int *n, const int *k,
 '''
 
     # HER2K: Hermitian rank-2k update
-    her2k_code = '''#include <math.h>
+    her2k_code = '''#
 #include <blas_reference.h>
 
 void {name}_(const char *uplo, const char *trans, const int *n, const int *k,
@@ -211,3 +211,4 @@ if __name__ == "__main__":
     print("Generating missing BLAS Level 3 operations...\n")
     count = gen_level3_hermitian()
     print(f"\nGenerated {count} Level 3 operations")
+

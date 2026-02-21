@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssyr2.c
  * @brief Reference implementation of SSYR2 (Symmetric rank-2 update)
  *
@@ -50,3 +50,4 @@ void ssyr2_ref(char uplo, int n, float alpha, const float *x, int incx,
         }
     }
 }
+

@@ -1,8 +1,6 @@
 #include "blas_attributes.h"
 #include "blas_complex.h"
-#include <ctype.h>
 #include <string.h>
-#include <math.h>
 
 /* ztbmv2 - double_complex triangular band matrix-vector multiply y := A*x or A**T*x or A**H*x */
 
@@ -72,3 +70,4 @@ void ztbmv2_(char *uplo, char *trans, char *diag, int *n, int *k, double *a, int
                    // ai*xi;                             y[jy+1] += ar*xi + ai*xr; } }
                    // }             }         }     } }
 }
+

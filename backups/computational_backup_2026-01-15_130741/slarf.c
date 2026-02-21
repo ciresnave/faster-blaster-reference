@@ -1,6 +1,5 @@
-/* Apply Householder */
+﻿/* Apply Householder */
 
-#include <math.h>
 
 /* SLARF - Apply Householder reflection to rows/columns of matrix
    SIDE: 'L' apply from left, 'R' apply from right
@@ -71,4 +70,5 @@ LAPACK_KERNEL void slarf_(const char *side, const int *m, const int *n, const fl
     }
   }
 }
+
 

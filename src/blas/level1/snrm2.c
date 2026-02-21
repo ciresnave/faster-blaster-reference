@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file snrm2.c
  * @brief Reference implementation of SNRM2 (Single precision Euclidean norm)
  *
@@ -16,7 +16,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision Euclidean norm
@@ -93,3 +92,4 @@ float snrm2_(const int *n_ptr, const float *x, const int *incx_ptr) {
 float cblas_snrm2(int n, const float *x, int incx) {
     return snrm2_ref(n, x, incx);
 }
+

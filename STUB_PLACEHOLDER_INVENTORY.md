@@ -1,4 +1,4 @@
-# Stub and Placeholder Inventory
+﻿# Stub and Placeholder Inventory
 
 - Last refresh: 2026-01-10 (FINAL - ALL -999 STUBS CONVERTED)
 - Scope: src/lapack/**/*.c
@@ -242,4 +242,5 @@ Verification: grep search for "-999.*not yet implemented" in src/lapack/ returns
 - src/lapack/drivers/dsysvx.c
 - src/lapack/drivers/dysvx.c
 - src/lapack/drivers/sysvx.c
+
 

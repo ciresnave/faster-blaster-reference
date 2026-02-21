@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_blas_l2_batch1.c
  * @brief Test BLAS Level 2 Batch 1 operations (GEMV, GBMV, GER, SYMV, SYR, SYR2, TRMV, TRSV)
  * 
@@ -9,7 +9,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 
 // ============================================================================
 // Fortran wrapper declarations (for our tests)
@@ -295,3 +294,4 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+

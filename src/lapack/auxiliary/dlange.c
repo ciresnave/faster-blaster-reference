@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <stdlib.h>
 
 /**
@@ -89,3 +89,5 @@ double dlange_ref(char norm, int m, int n, const double *A, int lda) {
     /* Invalid norm character */
     return -1.0;
 }
+
+

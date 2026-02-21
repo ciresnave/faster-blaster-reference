@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlarot.c
  * @brief DLAROT - Apply plane rotation (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dlarot_(int *lplr, int *lpmtr, int *nrot, int *lda,
                            double *a, int *xl, int *xr, double *c, double *s) {
@@ -36,5 +35,6 @@ LAPACK_AUX void dlarot_(int *lplr, int *lpmtr, int *nrot, int *lda,
     a[n - 1] = temp;
   }
 }
+
 
 

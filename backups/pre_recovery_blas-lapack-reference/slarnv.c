@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slarnv.c
  * @brief SLARNV - Generate random vector with specified distribution
  * idist: 1 = uniform (0,1), 2 = uniform (-1,1), 3 = normal (0,1)
  */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_AUX void slarnv_(int *idist, int *iseed, int *n, float *x) {
@@ -41,5 +40,6 @@ LAPACK_AUX void slarnv_(int *idist, int *iseed, int *n, float *x) {
     }
   }
 }
+
 
 

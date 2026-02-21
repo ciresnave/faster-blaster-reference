@@ -1,6 +1,5 @@
-/* cgbequ - Compute row and column scaling for general band matrix equilibration
+﻿/* cgbequ - Compute row and column scaling for general band matrix equilibration
  */
-#include <math.h>
 
 LAPACK_AUX void cgbequ_(int *m, int *n, int *kl, int *ku, float *ab,
                            int *ldab, float *r, float *c, float *rowcnd,
@@ -116,5 +115,6 @@ LAPACK_AUX void cgbequ_(int *m, int *n, int *kl, int *ku, float *ab,
     c[j] = 1.0f / c[j];
   *colcnd = rcmin / rcmax;
 }
+
 
 

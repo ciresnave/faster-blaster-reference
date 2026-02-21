@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file zmlr.c
  * @brief ZMLR - Complex multiply from right
  * C := C * H for complex matrices
  */
 
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zmlr_(int *m, int *n, double *tau_re, double *tau_im,
                          double *v, int *ldv, double *c, int *ldc) {
   if (!tau_re || !tau_im || !v || !c)
@@ -46,5 +45,6 @@ LAPACK_AUX void zmlr_(int *m, int *n, double *tau_re, double *tau_im,
     }
   }
 }
+
 
 

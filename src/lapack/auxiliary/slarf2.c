@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file slarf2.c
  * @brief SLARF2 - Apply Householder reflection (variant with stride)
  * Similar to SLARF but allows non-unit stride in vector v
@@ -49,5 +49,6 @@ LAPACK_AUX void slarf2_(char *side, int *m, int *n, float *v, int *incv,
     }
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* Triangular norm */
+﻿/* Triangular norm */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slant_(const char *norm, const char *uplo, const char *diag, int *n,
             float *a, int *lda, float *work, float *result) {
   int n_val = *n;
@@ -33,4 +32,5 @@ LAPACK_KERNEL void slant_(const char *norm, const char *uplo, const char *diag, 
     *result = max_val;
   }
 }
+
 

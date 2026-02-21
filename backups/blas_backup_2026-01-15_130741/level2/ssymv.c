@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssymv.c
  * @brief Reference implementation of SSYMV (Single precision symmetric matrix-vector multiply)
  *
@@ -103,3 +103,4 @@ void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda,
         }
     }
 }
+

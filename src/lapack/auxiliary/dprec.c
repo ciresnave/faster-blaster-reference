@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dprec.c
  * @brief DPREC - Precision computation (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void dprec_(double *anorm, double *bnorm, double *xnorm,
@@ -17,5 +16,6 @@ LAPACK_AUX void dprec_(double *anorm, double *bnorm, double *xnorm,
     *prec = (*bnorm > 0.0) ? (num / *bnorm) : eps;
   }
 }
+
 
 

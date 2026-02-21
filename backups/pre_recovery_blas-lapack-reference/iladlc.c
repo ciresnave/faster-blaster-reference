@@ -1,11 +1,10 @@
-/**
+﻿/**
  * ILADLC - Find last non-zero column (double precision)
  *
  * PURPOSE:
  * Scans A for its last non-zero column.
  */
 
-#include <math.h>
 
 LAPACK_AUX
 int iladlc_(int *m, int *n, double *a, int *lda) {
@@ -25,5 +24,6 @@ int iladlc_(int *m, int *n, double *a, int *lda) {
 
   return 0;
 }
+
 
 

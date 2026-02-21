@@ -1,7 +1,6 @@
-/* Hessenberg norm */
+﻿/* Hessenberg norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work,
              double *result) {
   int n_val = *n;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double
     *result = max_val;
   }
 }
+
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Comprehensive converter from Fortran-style scalar pointers to C-style value parameters.
 Handles: CHEMM, ZHEMM, CHERK, ZHERK, CHER2K, ZHER2K, CSYMM, ZSYMM, CSYRK, ZSYRK, CSYR2K, ZSYR2K, CTRMM, ZTRMM, CTRSM, ZTRSM
@@ -122,3 +122,4 @@ for filename, old_func, new_func in files_to_convert:
 
 print("\n✅ All conversions complete!")
 print("Note: Some lint warnings about imaginary constants and pointer styles are expected and safe to ignore.")
+

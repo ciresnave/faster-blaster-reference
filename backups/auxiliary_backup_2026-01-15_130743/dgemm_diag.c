@@ -1,4 +1,4 @@
-/* dgemm_diag - Matrix multiply with diagonal scaling */
+﻿/* dgemm_diag - Matrix multiply with diagonal scaling */
 LAPACK_AUX void dgemm_diag_(char *transa, char *transb, int *m, int *n,
                                int *k, double *alpha, double *a, int *lda,
                                double *b, int *ldb, double *beta, double *c,
@@ -11,5 +11,6 @@ LAPACK_AUX void dgemm_diag_(char *transa, char *transb, int *m, int *n,
     }
   }
 }
+
 
 

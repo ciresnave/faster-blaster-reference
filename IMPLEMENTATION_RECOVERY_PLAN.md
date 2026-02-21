@@ -1,4 +1,4 @@
-# Implementation Recovery Plan: faster-blaster-reference
+﻿# Implementation Recovery Plan: faster-blaster-reference
 
 **Status**: POST-MORTEM RECOVERY - Systematic 1-op-at-a-time rebuild with test+commit safeguards
 
@@ -87,7 +87,6 @@ llvm-nm libblas_lapack_reference.a | Select-String "sgemv_ref"
 Create `tests/test_sgemv_basic.c`:
 ```c
 #include <stdio.h>
-#include <math.h>
 #include <blas_reference.h>
 
 void test_sgemv_basic() {
@@ -240,4 +239,5 @@ Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 ---
 
 **Next Action**: Begin implementing SGEMV (first of BLAS L2)
+
 

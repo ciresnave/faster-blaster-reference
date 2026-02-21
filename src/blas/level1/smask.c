@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* SMASK - Filter vector elements by mask (single precision) */
 
@@ -32,3 +31,4 @@ void smask_(const int *n_ptr, const float *x, const int *incx_ptr, const int *ma
 void cblas_smask(int n, const float *x, int incx, const int *mask, float *y, int incy) {
     smask_ref(n, x, incx, mask, y, incy);
 }
+

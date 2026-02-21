@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zspmv.c
  * @brief Reference implementation of ZSPMV (Complex double Symmetric packed MV)
@@ -45,5 +45,6 @@ void zspmv_ref(char uplo, int n, double_complex alpha, const double_complex *AP,
         }
     }
 }
+
 
 

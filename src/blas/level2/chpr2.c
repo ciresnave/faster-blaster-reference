@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* Helper functions for complex arithmetic */
@@ -83,3 +83,4 @@ void chpr2_(const char *uplo, const int *n, const float_complex *alpha, const fl
         return;
     chpr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, ap);
 }
+

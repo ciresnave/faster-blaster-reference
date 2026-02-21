@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tauq, double _Complex *taup, 
                double _Complex *work, int lwork, int *info);
@@ -68,3 +67,5 @@ int zgesvd_ref(char jobu, char jobvt, int m, int n, double _Complex *a, int lda,
 
     return 0;
 }
+
+

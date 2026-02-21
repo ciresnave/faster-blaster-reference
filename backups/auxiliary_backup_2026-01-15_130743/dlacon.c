@@ -1,5 +1,4 @@
-/* dlacon - Estimate 1-norm of double precision matrix (simplified interface) */
-#include <math.h>
+﻿/* dlacon - Estimate 1-norm of double precision matrix (simplified interface) */
 
 LAPACK_AUX void dlacon_(int *n, double *v, double *x, int *isgn, double *est,
                            int *kase) {
@@ -88,5 +87,6 @@ LAPACK_AUX void dlacon_(int *n, double *v, double *x, int *isgn, double *est,
 }
 }
 }
+
 
 

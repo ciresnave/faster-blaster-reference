@@ -1,5 +1,4 @@
-/* DTPTRI: Invert packed triangular matrix (double) */
-#include <math.h>
+﻿/* DTPTRI: Invert packed triangular matrix (double) */
 #include <string.h>
 
 LAPACK_KERNEL void dtptri_(const char *uplo, const char *diag, const int *n, double *ap,
@@ -75,4 +74,5 @@ LAPACK_KERNEL void dtptri_(const char *uplo, const char *diag, const int *n, dou
     }
   }
 }
+
 

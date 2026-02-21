@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void ztgsy2_(char *trans, int *ijob, int *m, int *n,
                            double_complex *a, int *lda, double_complex *b,
                            int *ldb, double_complex *c, int *ldc,
@@ -9,5 +9,6 @@ LAPACK_AUX void ztgsy2_(char *trans, int *ijob, int *m, int *n,
                            int *info) {
   *info = 0;
 }
+
 
 

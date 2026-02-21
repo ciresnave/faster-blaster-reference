@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssyr2k.c
  * @brief Reference implementation of SSYR2K (Symmetric rank-2k update)
  *
@@ -63,3 +63,4 @@ void ssyr2k_ref(char uplo, char trans, int n, int k, float alpha,
         }
     }
 }
+

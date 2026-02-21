@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZMAX - Maximum magnitude element (complex double) */
 
@@ -37,3 +36,4 @@ double zmax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
 double cblas_zmax(int n, const double _Complex *x, int incx) {
     return zmax_ref(n, x, incx);
 }
+

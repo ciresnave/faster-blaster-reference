@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlatdf_(int *ijob, int *n, double *z, int *ldz, double *rhs, double *rdsum, double *rdscal, int *ipiv,
                         int *jpiv) {
     int nn = *n, ldzv = *ldz;
@@ -11,3 +11,4 @@ LAPACK_AUX void dlatdf_(int *ijob, int *n, double *z, int *ldz, double *rhs, dou
         jpiv[i] = i + 1;
     }
 }
+

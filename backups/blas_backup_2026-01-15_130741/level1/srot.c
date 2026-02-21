@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srot.c
  * @brief Reference implementation of SROT (Single precision Givens rotation)
  *
@@ -35,3 +35,4 @@ void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
         }
     }
 }
+

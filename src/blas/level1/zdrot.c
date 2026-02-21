@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* zdrot - Apply real plane rotation to complex vectors (double) */
@@ -37,3 +37,4 @@ void zdrot_(const int *n_ptr, double_complex *zx, const int *incx_ptr, double_co
 void cblas_zdrot(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
     zdrot_ref(n, zx, incx, zy, incy, c, s);
 }
+

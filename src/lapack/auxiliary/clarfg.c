@@ -1,5 +1,4 @@
-/* clarfg - Generate Householder reflection (complex single precision) */
-#include <math.h>
+﻿/* clarfg - Generate Householder reflection (complex single precision) */
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -90,3 +89,4 @@ void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float
     /* Set alpha to beta */
     *alpha = beta;
 }
+

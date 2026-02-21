@@ -1,5 +1,4 @@
-/* ddbsequ - Double precision database scale */
-#include <math.h>
+﻿/* ddbsequ - Double precision database scale */
 LAPACK_AUX void ddbsequ_(int *n, double *ab, int *ldab, double *r, double *c,
                             double *rowcnd, double *colcnd, double *amax,
                             int *info) {
@@ -20,5 +19,6 @@ LAPACK_AUX void ddbsequ_(int *n, double *ab, int *ldab, double *r, double *c,
   *amax = 1.0;
   *info = 0;
 }
+
 
 

@@ -1,8 +1,6 @@
 /* dtrsm_ex - Extended triangular solve B := alpha*inv(A)*B or B :=
  * alpha*B*inv(A) */
-#include <ctype.h>
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag,
                              int *m, int *n, double *alpha, double *a, int *lda,
@@ -97,5 +95,6 @@ LAPACK_AUX void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag,
     }
   }
 }
+
 
 

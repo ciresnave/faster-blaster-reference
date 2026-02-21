@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate minimal working stubs for all corrupted complex LAPACK functions.
 These won't be optimized, but they will compile and be callable.
@@ -60,7 +60,6 @@ def generate_minimal_stub(c_filename):
  * Uses C23 complex number support with IEEE 754-2008 compliance
  */
 
-#include <math.h>
 #include <string.h>
 #include <complex.h>
 #include "../../../include/blas_reference.h"
@@ -153,3 +152,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

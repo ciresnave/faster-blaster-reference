@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* ztrcon - double_complex triangular condition number */ #include<            \
 LAPACK_AUX
     math.h> void                                                               \
@@ -17,5 +17,6 @@ ztrcon_(char *norm, char *uplo, char *diag, int *n, float *a, int *lda,        \
                        // 'U') ? 1.0 : sqrt(ar*ar + ai*ai);         if (mag >
                        // 0.0) ainvnorm += 1.0 / mag;     }          *rcond =
                        // (float)(1.0 / (an * ainvnorm)); }
+
 
 

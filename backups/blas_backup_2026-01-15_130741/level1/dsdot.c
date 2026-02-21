@@ -1,4 +1,4 @@
-/* dsdot - Double precision dot with single inputs */
+﻿/* dsdot - Double precision dot with single inputs */
 
 double dsdot_(int *n, float *sx, int *incx, float *sy, int *incy) {
     int i, ix, iy;
@@ -21,3 +21,4 @@ double dsdot_(int *n, float *sx, int *incx, float *sy, int *incy) {
     }
     return sum;
 }
+

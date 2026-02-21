@@ -4,9 +4,7 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dlaed6_(int *kniter, int *orgati, double *rho, double *d, double *z,
              double *finit, double *tau, int *info) {
@@ -70,4 +68,5 @@ LAPACK_KERNEL void dlaed6_(int *kniter, int *orgati, double *rho, double *d, dou
   *info = 1;
   *tau = lambda;
 }
+
 

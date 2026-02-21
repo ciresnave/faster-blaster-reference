@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zdotu.c
  * @brief Reference implementation of ZDOTU (Complex double precision dot product, unconjugated)
@@ -65,3 +65,4 @@ double_complex zdotu_ref(int n, const double_complex *x, int incx, const double_
     
     return sum;
 }
+

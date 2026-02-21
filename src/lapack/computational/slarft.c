@@ -1,6 +1,5 @@
-/* Triangular H */
+﻿/* Triangular H */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slarft_(const char *direct, const char *storev, int *n, int *k, float *v,
              int *ldv, float *tau, float *t, int *ldt, int *info) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void slarft_(const char *direct, const char *storev, int *n, int *
     }
   }
 }
+
 

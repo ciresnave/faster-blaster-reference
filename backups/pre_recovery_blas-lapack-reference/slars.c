@@ -1,6 +1,5 @@
-/* slars - Apply sequence of plane rotations for bidiagonal reduction */
+﻿/* slars - Apply sequence of plane rotations for bidiagonal reduction */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void slars_(char *side, int *pivot, int *direct, int *m, int *n,
                           int *k, float *a, int *lda, int *ipiv, float *work) {
@@ -27,5 +26,6 @@ LAPACK_AUX void slars_(char *side, int *pivot, int *direct, int *m, int *n,
     }
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-/* slarlk - Complete LU factorization with rank-k update: A := A - L*U */
-#include <math.h>
+﻿/* slarlk - Complete LU factorization with rank-k update: A := A - L*U */
 LAPACK_AUX void slarlk_(int *n, int *k, float *a, int *lda, float *l,
                            int *ldl, float *u, int *ldu, float *tau, float *c,
                            float *s, float *work) {
@@ -21,5 +20,6 @@ LAPACK_AUX void slarlk_(int *n, int *k, float *a, int *lda, float *l,
     }
   }
 }
+
 
 

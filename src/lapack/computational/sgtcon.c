@@ -1,7 +1,6 @@
-/* sgtcon */
+﻿/* sgtcon */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void sgtcon_(const char *norm, const int *n, const float *dl, const float *d,
@@ -46,4 +45,5 @@ LAPACK_KERNEL void sgtcon_(const char *norm, const int *n, const float *dl, cons
     *rcond = 1e-10f;
   }
 }
+
 

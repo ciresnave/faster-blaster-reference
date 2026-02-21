@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtrmm.c
  * @brief Reference implementation of DTRMM (Double precision triangular matrix multiply)
  *
@@ -84,3 +84,4 @@ void dtrmm_ref(char side, char uplo, char trans, char diag, int m, int n, double
         }
     }
 }
+

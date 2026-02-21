@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slarto.c
  * @brief SLARTO - Apply orthogonal transformation to matrix
  * Apply Givens rotation to rows or columns
  */
 
-#include <math.h>
 
 LAPACK_AUX void slarto_(int *dir, int *m, int *n, float *a, int *lda,
                            float *c, float *s) {
@@ -36,5 +35,6 @@ LAPACK_AUX void slarto_(int *dir, int *m, int *n, float *a, int *lda,
     }
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* Symmetric norm */
+﻿/* Symmetric norm */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slans_(const char *norm, const char *uplo, int *n, float *a, int *lda,
             float *work, float *result) {
   int n_val = *n;
@@ -33,4 +32,5 @@ LAPACK_KERNEL void slans_(const char *norm, const char *uplo, int *n, float *a, 
     *result = max_val;
   }
 }
+
 

@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * ZGETRF - Compute LU factorization (complex double precision)
@@ -116,3 +115,4 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
     
     return info;
 }
+

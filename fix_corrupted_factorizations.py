@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix corrupted factorization files by replacing with working implementations.
 These files had syntax errors from previous editing attempts.
@@ -82,3 +82,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

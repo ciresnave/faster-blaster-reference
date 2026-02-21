@@ -1,9 +1,6 @@
 /* sarno - Arnoldi process norm computation (float)
  * Computes matrix norm for Arnoldi iteration convergence testing */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
-
 extern float slange_(char *, int *, int *, float *, int *, float *);
 
 LAPACK_KERNEL void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm, int *info) {
@@ -52,4 +49,5 @@ LAPACK_KERNEL void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm,
     arn[0] = *arnorm;
   }
 }
+
 

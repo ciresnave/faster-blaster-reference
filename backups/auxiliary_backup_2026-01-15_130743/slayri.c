@@ -1,4 +1,4 @@
-/* slayri - Layer index computation for recursive algorithms */
+﻿/* slayri - Layer index computation for recursive algorithms */
 LAPACK_AUX void slayri_(int *m, int *n, int *k, float *a, int *lda) {
   if (!m || !n || !k || !a || !lda)
     return;
@@ -26,5 +26,6 @@ LAPACK_AUX void slayri_(int *m, int *n, int *k, float *a, int *lda) {
     }
   }
 }
+
 
 

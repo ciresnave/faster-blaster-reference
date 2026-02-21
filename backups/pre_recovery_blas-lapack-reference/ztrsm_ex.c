@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* ztrsm_ex - Extended triangular solve for double_complex */ #include<        \
 LAPACK_AUX
     math.h> void                                                               \
@@ -74,5 +74,6 @@ ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n,    \
                                         // (float)(alpha_r*tmp_i +
                                         // alpha_i*tmp_r);                 } }
                                         // }     } }
+
 
 

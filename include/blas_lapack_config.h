@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_lapack_config.h
  * @brief Build-Time Configuration for BLAS/LAPACK Reference Implementation
  *
@@ -356,3 +356,4 @@
 #endif
 
 #endif /* BLAS_LAPACK_CONFIG_H */
+

@@ -1,5 +1,4 @@
-/* slafex - Find index of maximum element */
-#include <math.h>
+﻿/* slafex - Find index of maximum element */
 LAPACK_AUX void slafex_(int *n, float *a, int *lda, int *idx) {
   int max_idx = 0;
   float max_val = 0.0f;
@@ -14,5 +13,6 @@ LAPACK_AUX void slafex_(int *n, float *a, int *lda, int *idx) {
   }
   *idx = max_idx + 1;
 }
+
 
 

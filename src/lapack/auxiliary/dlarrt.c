@@ -1,6 +1,5 @@
-/* dlarrt - Eigenvalue thresholding and root computation
+﻿/* dlarrt - Eigenvalue thresholding and root computation
  * Applies tolerance thresholds to eigenvalue roots */
-#include <math.h>
 #include <blas_reference.h>
 LAPACK_AUX void dlarrt_(int *n, double *d, double *e, double *rtol1,
                            double *rtol2, int *offset, int *cnt, int *nval,
@@ -37,5 +36,6 @@ LAPACK_AUX void dlarrt_(int *n, double *d, double *e, double *rtol1,
   *cnt = count;
   *nval = count;
 }
+
 
 

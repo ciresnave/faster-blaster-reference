@@ -1,4 +1,4 @@
-"""
+﻿"""
 Apply LAPACK_AUX decorator to all auxiliary files that need it.
 """
 
@@ -121,3 +121,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

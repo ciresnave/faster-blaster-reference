@@ -1,5 +1,4 @@
-/* dmatpow - Double precision matrix power */
-#include <math.h>
+﻿/* dmatpow - Double precision matrix power */
 LAPACK_KERNEL void dmatpow_(int *n, double *a, int *lda, double *p, double *result,
               int *ldresult, int *info) {
   int n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
@@ -22,4 +21,5 @@ LAPACK_KERNEL void dmatpow_(int *n, double *a, int *lda, double *p, double *resu
   }
   *info = 0;
 }
+
 

@@ -1,8 +1,7 @@
-/*
+﻿/*
  * STGEVC - Generalized Schur eigenvectors (single precision)
  * Solves (S - lambda*P) x = 0 using backsubstitution
  */
-#include <math.h>
 
 LAPACK_KERNEL void stgevc_(const char *side, const char *howmny, const int *select,
              const int *n, const float *s, const int *lds, const float *p,
@@ -115,4 +114,5 @@ LAPACK_KERNEL void stgevc_(const char *side, const char *howmny, const int *sele
 
   *m = cnt;
 }
+
 

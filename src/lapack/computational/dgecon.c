@@ -1,4 +1,4 @@
-/* DGECON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DGECON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dgecon_(int *info)
 {
@@ -7,3 +7,4 @@ void dgecon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

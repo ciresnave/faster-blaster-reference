@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void slatbs_(char *uplo, char *trans, char *diag, char *normin, int *n, int *kd, float *ab, int *ldab,
                         float *x, float *scale, float *cnorm, int *info) {
     *info = 0;
@@ -8,3 +8,4 @@ LAPACK_AUX void slatbs_(char *uplo, char *trans, char *diag, char *normin, int *
     if (nn == 0)
         return;
 }
+

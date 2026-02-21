@@ -1,4 +1,4 @@
-/* sormhr - Apply orthogonal matrix from Hessenberg (stub) */
+﻿/* sormhr - Apply orthogonal matrix from Hessenberg (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -10,3 +10,4 @@ LAPACK_KERNEL void sormhr_(char *side, char *trans, int *m, int *n,
     (void)a; (void)lda; (void)tau; (void)c; (void)ldc; (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

@@ -1,7 +1,6 @@
-/* Band norm */
+﻿/* Band norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dlanb_(const char *norm, int *n, int *k, double *ab, int *ldab,
             double *work, double *result) {
@@ -37,4 +36,5 @@ LAPACK_KERNEL void dlanb_(const char *norm, int *n, int *k, double *ab, int *lda
     *result = max_val;
   }
 }
+
 

@@ -1,6 +1,5 @@
-/* slarri - Compute eigenvalue via inverse iteration (single precision)
+﻿/* slarri - Compute eigenvalue via inverse iteration (single precision)
  * Uses inverse iteration to compute selected eigenvalues */
-#include <math.h>
 LAPACK_AUX void slarri_(int *n, float *d, float *l, float *ld2, int *ifirst,
                            int *ilast, float *w, float *wgap, float *werr,
                            float *tol, int *nsplit, int *isplit, int *m,
@@ -47,5 +46,6 @@ LAPACK_AUX void slarri_(int *n, float *d, float *l, float *ld2, int *ifirst,
 
   *m = count;
 }
+
 
 

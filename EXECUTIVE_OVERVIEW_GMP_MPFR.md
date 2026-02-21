@@ -1,4 +1,4 @@
-# Executive Overview: GMP/MPFR Integration Decision
+﻿# Executive Overview: GMP/MPFR Integration Decision
 
 **Status**: ✅ **DECISION FINALIZED**  
 **Date**: January 2026  
@@ -213,3 +213,4 @@ Before proceeding to Phase 0 implementation:
 ---
 
 For questions or clarifications, refer to the detailed decision documents linked above.
+

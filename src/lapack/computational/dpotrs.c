@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, const double *A,
              const int *lda, double *B, const int *ldb, int *info) {
@@ -65,4 +64,5 @@ LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, cons
     }
   }
 }
+
 

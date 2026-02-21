@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlaein_(int *rightv, int *noinit, int *n, double *d, double *e, double *e2, int *m, double *w,
                         double *z, int *ldz, double *b, double *bwk, int *info) {
     *info = 0;
@@ -9,3 +9,4 @@ LAPACK_AUX void dlaein_(int *rightv, int *noinit, int *n, double *d, double *e, 
     }
     z[0] = 1.0;
 }
+

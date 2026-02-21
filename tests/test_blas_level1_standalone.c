@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level1_standalone.c - BLAS Level 1 Test Suite (No External Dependencies)
  *
  * Standalone test suite for 54 BLAS Level 1 operations that validates:
@@ -13,7 +13,6 @@
  * Compiled with: clang-cl /Fe"test.exe" test_blas_level1_standalone.c /W0 /O2
  */
 
-#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -467,3 +466,4 @@ int main(void) {
         return 1;
     }
 }
+

@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* STEQR - Compute eigenvalues/eigenvectors of a tridiagonal matrix (single precision) */
@@ -170,3 +170,5 @@ void steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *
         }
     }
 }
+
+

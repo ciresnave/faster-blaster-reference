@@ -1,5 +1,4 @@
-#include "blas_reference.h"
-#include <math.h>
+﻿#include "blas_reference.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -248,3 +247,4 @@ int main(void) {
         return 1;
     }
 }
+

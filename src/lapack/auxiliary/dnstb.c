@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dnstb.c
  * @brief DNSTB - Tridiagonal norm (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void dnstb_(int *n, int *kd, double *ab, int *ldab,
@@ -31,5 +30,6 @@ LAPACK_AUX void dnstb_(int *n, int *kd, double *ab, int *ldab,
       *norm = sum;
   }
 }
+
 
 

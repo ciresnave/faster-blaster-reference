@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* CUNMTR - Apply unitary transformation from reduction (complex single precision) */
 int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info)
@@ -252,3 +251,5 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
 
     return 0;
 }
+
+

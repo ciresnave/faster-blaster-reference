@@ -1,4 +1,4 @@
-/* dgecon - estimate condition number of matrix (double precision) */
+﻿/* dgecon - estimate condition number of matrix (double precision) */
 LAPACK_AUX void dgecon_(const char *norm, const int *n, const double *A,
                            const int *lda, const double *anorm, double *rcond,
                            double *work, int *iwork, int *info) {
@@ -68,5 +68,6 @@ LAPACK_AUX void dgecon_(const char *norm, const int *n, const double *A,
     }
   }
 }
+
 
 

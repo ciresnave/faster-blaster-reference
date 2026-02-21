@@ -1,8 +1,6 @@
 /* Eigenvalue bisection for tridiagonal matrices */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
 #include <stdlib.h>
 
 /* SSTEBZ - Eigenvalue bisection computation
@@ -96,4 +94,5 @@ LAPACK_KERNEL void sstebz_(const char *range, const char *order, const int *n,
 
   isplit[0] = n_val;
 }
+
 

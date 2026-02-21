@@ -1,7 +1,6 @@
-/* strsen */
+﻿/* strsen */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void strsen_(const char *compq, const char *select, const int *n, float *t,
@@ -52,4 +51,5 @@ LAPACK_KERNEL void strsen_(const char *compq, const char *select, const int *n, 
     }
   }
 }
+
 

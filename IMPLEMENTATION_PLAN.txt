@@ -1,4 +1,4 @@
-BLAS/LAPACK Full Implementation Plan
+﻿BLAS/LAPACK Full Implementation Plan
 ====================================
 
 CURRENT STATE:
@@ -202,3 +202,4 @@ NEXT STEPS
 5. Proceed through remaining phases systematically
 6. Test and validate each category
 7. Complete complex variants
+

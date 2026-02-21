@@ -1,5 +1,4 @@
-/* DGEBAL: Balance general matrix (double) */
-#include <math.h>
+﻿/* DGEBAL: Balance general matrix (double) */
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -126,4 +125,5 @@ LAPACK_KERNEL void dgebal_(const char *job, const int *n, double *a, const int *
   *ilo += 1;
   *ihi += 1;
 }
+
 

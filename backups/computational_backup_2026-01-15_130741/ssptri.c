@@ -1,7 +1,6 @@
-/* ssptri - Symmetric inversion from packed factorization (single precision)
+﻿/* ssptri - Symmetric inversion from packed factorization (single precision)
  * Computes A^{-1} from packed symmetric factorization */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void ssptri_(const char *uplo, const int *n, float *ap, const int *ipiv,
@@ -30,4 +29,5 @@ LAPACK_KERNEL void ssptri_(const char *uplo, const int *n, float *ap, const int 
     ap[idx] = 1.0f / ap[idx];
   }
 }
+
 

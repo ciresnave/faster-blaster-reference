@@ -1,4 +1,4 @@
-/* dsytf2 - Symmetric factorization unblocked (double precision) */
+﻿/* dsytf2 - Symmetric factorization unblocked (double precision) */
 
 /**
  * DSYTF2 - Symmetric indefinite factorization (unblocked)
@@ -10,7 +10,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 extern void dswap_(int *, double *, int *, double *, int *);
@@ -51,4 +50,5 @@ LAPACK_KERNEL void dsytf2_(const char *uplo, const int *n, double *A, const int 
     }
   }
 }
+
 

@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * ZGETRI - Compute inverse of an LU-factorized matrix (complex double precision)
@@ -86,3 +85,4 @@ int zgetri_ref(int n, double _Complex *a, int lda, const int *ipiv) {
     
     return info;
 }
+

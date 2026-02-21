@@ -1,8 +1,8 @@
-/**
+﻿/**
  * dlangt - Return norm of tridiagonal matrix (double precision)
  */
 
-#include <math.h>
+#include "../../../include/complex_math_builtins.h"
 
 double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
     int nn = *n;

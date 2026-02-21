@@ -1,5 +1,4 @@
-/* slactx - Symmetric scaling transformation */
-#include <math.h>
+﻿/* slactx - Symmetric scaling transformation */
 LAPACK_AUX void slactx_(int *n, float *a, int *lda, float *d, float *b,
                            int *ldb, int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
@@ -23,5 +22,6 @@ LAPACK_AUX void slactx_(int *n, float *a, int *lda, float *d, float *b,
   }
   *info = 0;
 }
+
 
 

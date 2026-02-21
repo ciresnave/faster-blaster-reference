@@ -1,6 +1,5 @@
-/* zlacon - Complex 1-norm estimation (simplified variant) */
+﻿/* zlacon - Complex 1-norm estimation (simplified variant) */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX void zlacon_(int *n, double *v, double *x, double *est,
                            int *kase) {
   if (!n || !v || !x || !est || !kase)
@@ -57,5 +56,6 @@ LAPACK_AUX void zlacon_(int *n, double *v, double *x, double *est,
 
   *kase = 0;
 }
+
 
 

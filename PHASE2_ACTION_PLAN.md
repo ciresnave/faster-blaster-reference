@@ -1,4 +1,4 @@
-# Phase 2 Action Plan - Complete BLAS Modernization
+﻿# Phase 2 Action Plan - Complete BLAS Modernization
 
 **Date**: January 15, 2026  
 **Status**: Ready to Execute  
@@ -235,3 +235,4 @@ Go to: `src/blas/level2/gemv/` and find `cgemv.c`
 Add `BLAS_L2_KERNEL` before the function declaration and test the pattern.
 
 Let me know when you've updated a few files and I can help with the rest.
+

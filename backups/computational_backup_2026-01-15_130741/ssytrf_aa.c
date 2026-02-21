@@ -1,6 +1,5 @@
-/* SSYTRF_AA - Bunch-Kaufman factorization symmetric with Aasen's algorithm
+﻿/* SSYTRF_AA - Bunch-Kaufman factorization symmetric with Aasen's algorithm
  * (single) */
-#include <math.h>
 #include <string.h>
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
@@ -142,4 +141,5 @@ LAPACK_KERNEL void ssytrf_aa_(const char *uplo, const int *n, float *a, const in
     }
   }
 }
+
 

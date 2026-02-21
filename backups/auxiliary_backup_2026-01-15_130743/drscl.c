@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file drscl.c
  * @brief DRSCL - Rescale vector: x := (1/alpha) * x (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void drscl_(int *n, double *alpha, double *x, int *incx) {
   if (*n <= 0)
@@ -33,5 +32,6 @@ LAPACK_AUX void drscl_(int *n, double *alpha, double *x, int *incx) {
     }
   }
 }
+
 
 

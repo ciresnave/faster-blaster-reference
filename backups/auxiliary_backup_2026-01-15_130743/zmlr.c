@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zmlr.c
  * @brief ZMLR - Complex multiply from right
@@ -44,5 +44,6 @@ LAPACK_AUX void zmlr_(int *m, int *n, double *tau_re, double *tau_im,
     }
   }
 }
+
 
 

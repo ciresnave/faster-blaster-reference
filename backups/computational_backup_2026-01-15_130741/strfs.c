@@ -1,5 +1,4 @@
-/* strfs */
-#include <math.h>
+﻿/* strfs */
 LAPACK_KERNEL void strfs_(const char *uplo, const char *trans, const char *diag, int *n,
             int *nrhs, float *a, int *lda, float *b, int *ldb, float *x,
             int *ldx, float *ferr, float *berr, float *work, int *iwork,
@@ -29,4 +28,5 @@ LAPACK_KERNEL void strfs_(const char *uplo, const char *trans, const char *diag,
     berr[i] = 1.0e-7f; /* Backward error estimate */
   }
 }
+
 

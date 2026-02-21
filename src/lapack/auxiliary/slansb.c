@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
     float value = 0.0f;
@@ -17,3 +16,5 @@ float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, floa
     
     return value;
 }
+
+

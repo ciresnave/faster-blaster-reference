@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtpmv.c
  * @brief DTPMV - Double Triangular Packed Matrix-Vector Multiply
  * x := A*x or x := A**T*x where A is triangular in packed storage
@@ -74,3 +74,4 @@ void dtpmv_(const char *uplo, const char *trans, const char *diag,
         }
     }
 }
+

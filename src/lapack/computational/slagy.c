@@ -1,6 +1,5 @@
-/* slagy */
+﻿/* slagy */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slagy_(const char *uplo, int *n, float *a, int *lda, int *kd, float *af,
             int *ldaf, int *ipiv, float *w, float *b, int *ldb, int *info) {
   int n_val = *n;
@@ -29,4 +28,5 @@ LAPACK_KERNEL void slagy_(const char *uplo, int *n, float *a, int *lda, int *kd,
     ipiv[j] = j + 1;
   }
 }
+
 

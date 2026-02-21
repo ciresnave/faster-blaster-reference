@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sdot.c
  * @brief Reference implementation of SDOT (Single precision dot product)
  *
@@ -51,3 +51,4 @@ float sdot_ref(int n, const float *x, int incx, const float *y, int incy) {
     
     return sum;
 }
+

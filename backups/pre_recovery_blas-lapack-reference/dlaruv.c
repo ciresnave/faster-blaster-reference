@@ -1,5 +1,4 @@
-/* dlaruv - Double precision multiple uniform */
-#include <math.h>
+﻿/* dlaruv - Double precision multiple uniform */
 LAPACK_AUX void dlaruv_(int *iseed, int *n, double *x) {
   if (*n <= 0)
     return;
@@ -10,5 +9,6 @@ LAPACK_AUX void dlaruv_(int *iseed, int *n, double *x) {
     x[i] = iseed[0] / 2147483647.0;
   }
 }
+
 
 

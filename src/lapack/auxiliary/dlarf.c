@@ -1,4 +1,4 @@
-#include <stdlib.h>
+﻿#include <stdlib.h>
 
 /**
  * DLARF - Apply an elementary reflector H to a general matrix C (double precision)
@@ -68,3 +68,4 @@ void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv,
         free(w);
     }
 }
+

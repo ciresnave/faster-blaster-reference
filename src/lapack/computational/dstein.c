@@ -1,7 +1,6 @@
-/* dstein */
+﻿/* dstein */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* DSTEIN - Compute selected eigenvectors of tridiagonal matrix (double
    precision) N: Matrix size D: Diagonal elements E: Subdiagonal elements M:
@@ -101,4 +100,5 @@ LAPACK_KERNEL void dstein_(const int *n, const double *d, const double *e, const
     ifail[j] = 0; /* Success */
   }
 }
+
 

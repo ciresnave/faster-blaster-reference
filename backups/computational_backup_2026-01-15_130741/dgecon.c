@@ -1,5 +1,4 @@
-/* DGECON: Estimate condition number of general matrix (double) */
-#include <math.h>
+﻿/* DGECON: Estimate condition number of general matrix (double) */
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -91,4 +90,5 @@ LAPACK_KERNEL void dgecon_(const char *norm, const int *n, const double *a, cons
     *rcond = (1.0 / ainvnm) / (*anorm);
   }
 }
+
 

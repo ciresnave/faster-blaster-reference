@@ -1,4 +1,4 @@
-/*
+﻿/*
  * sysv_ref.c - Symmetric Indefinite Solve - Reference Implementation
  * 
  * Solves symmetric linear system A*X = B using LDL^T factorization
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -408,3 +407,4 @@ void dsysv_rk_(char *uplo, int *n, int *nrhs, double *a, int *lda,
      * Deferred to Phase 5b
      */
 }
+

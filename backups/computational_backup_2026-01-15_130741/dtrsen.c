@@ -1,6 +1,5 @@
-/* dtrsen */
+﻿/* dtrsen */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dtrsen_(const char *compq, const char *select, const int *n, double *t,
@@ -51,4 +50,5 @@ LAPACK_KERNEL void dtrsen_(const char *compq, const char *select, const int *n, 
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-#include "blas_complex.h"
-#include <math.h>
+﻿#include "blas_complex.h"
 
 double zlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
     int mm = *m, nn = *n, ldav = *lda;
@@ -28,3 +27,4 @@ double zlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double _Compl
     
     return value;
 }
+

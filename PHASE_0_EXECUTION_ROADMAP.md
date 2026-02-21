@@ -1,4 +1,4 @@
-# 🚀 PHASE 0 EXECUTION ROADMAP
+﻿# 🚀 PHASE 0 EXECUTION ROADMAP
 ## Foundation Infrastructure Setup - Ready to Start
 
 **Status**: ✅ All Planning Complete → Ready for Execution  
@@ -239,7 +239,6 @@ struct expansion_t {
 ```c
 /* IEEE 754 Special Value Handling */
 
-#include <math.h>
 #include <float.h>
 
 /* Signed Zero: Maintain sign during operations */
@@ -563,4 +562,5 @@ Decision: [ ] APPROVED  [ ] APPROVED with modifications  [ ] DEFER
 
 **Questions?** All reference documentation is in the faster-blaster-reference root directory.  
 **Ready to start?** Open PHASE_0_DAY1_CHECKLIST.md next.
+
 

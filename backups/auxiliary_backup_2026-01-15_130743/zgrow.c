@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file zgrow.c
  * @brief ZGROW - Compute row growth factor
  * Measures stability of factorization via growth factor
  */
 
-#include <math.h>
 
 LAPACK_AUX void zgrow_(int *n, double *a, int *lda, double *anorm,
                           double *unorm, double *growth, int *info) {
@@ -21,5 +20,6 @@ LAPACK_AUX void zgrow_(int *n, double *a, int *lda, double *anorm,
     *growth = 0.0;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Fix immediate compilation issues:
 1. Add missing #include <stddef.h> for NULL
 2. Fix void* pointer usage in complex operations
@@ -113,3 +113,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

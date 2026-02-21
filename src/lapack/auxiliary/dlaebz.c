@@ -1,5 +1,4 @@
-/* dlaebz - Double precision eigenvalue bounds */
-#include <math.h>
+﻿/* dlaebz - Double precision eigenvalue bounds */
 #include <blas_reference.h>
 LAPACK_AUX void dlaebz_(int *ijob, int *n, double *d, double *e, double *e2,
                            int *m, double *w, int *iblock, int *isplit,
@@ -17,5 +16,6 @@ LAPACK_AUX void dlaebz_(int *ijob, int *n, double *d, double *e, double *e2,
   }
   *info = 0;
 }
+
 
 

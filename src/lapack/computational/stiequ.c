@@ -1,6 +1,5 @@
-/* Equilibrate tridiagonal matrix */
+﻿/* Equilibrate tridiagonal matrix */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void stiequ_(int *n, float *d, float *e, float *s, float *scond, float *amax,
              int *info) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void stiequ_(int *n, float *d, float *e, float *s, float *scond, f
   *scond = 1.0f;
   *info = 0;
 }
+
 

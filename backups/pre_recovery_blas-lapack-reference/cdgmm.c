@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cdgmm.c
  * @brief CDGMM - Complex diagonal multiply (single precision)
@@ -47,5 +47,6 @@ LAPACK_AUX void cdgmm_(char *side, int *m, int *n, float *a, int *lda,
     }
   }
 }
+
 
 

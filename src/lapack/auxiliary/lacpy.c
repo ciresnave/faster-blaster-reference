@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 LAPACK_AUX void slacpy_(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B,
@@ -54,3 +54,4 @@ LAPACK_AUX void dlacpy_(const char *uplo, const int *m, const int *n, const doub
         }
     }
 }
+

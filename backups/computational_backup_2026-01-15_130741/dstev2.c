@@ -1,6 +1,5 @@
-/* dstev2 - Direct 2x2 tridiagonal eigenvalue solver */
+﻿/* dstev2 - Direct 2x2 tridiagonal eigenvalue solver */
 
-#include <math.h>
 
 /* DSTEV2 - Compute eigenvalues and eigenvector of 2x2 tridiagonal matrix
    (double precision) For tridiagonal matrix T = [[a, b], [b, c]] Returns
@@ -56,4 +55,5 @@ LAPACK_KERNEL void dstev2_(const double *a, const double *b, const double *c, do
     *sn1 = 0.0;
   }
 }
+
 

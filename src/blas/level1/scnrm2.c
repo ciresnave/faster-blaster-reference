@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file scnrm2.c
  * @brief Reference implementation of SCNRM2 (Single precision Complex Euclidean norm)
  *
@@ -17,7 +17,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision complex Euclidean norm

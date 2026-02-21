@@ -1,6 +1,5 @@
-#include <ctype.h>
+﻿#include <ctype.h>
 #include <float.h>
-#include <math.h>
 
 /* Symmetric positive definite band equilibration */
 LAPACK_KERNEL void spbequ_(const char *uplo, const int *n, const int *kd, const float *ab,
@@ -50,4 +49,5 @@ LAPACK_KERNEL void spbequ_(const char *uplo, const int *n, const int *kd, const 
 
   *scond = smin / smax;
 }
+
 

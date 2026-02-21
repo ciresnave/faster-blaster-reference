@@ -1,6 +1,5 @@
-/* dggrqf - Generalized RQ factorization (double)
+﻿/* dggrqf - Generalized RQ factorization (double)
  * Computes RQ factorization of matrix pair (A, B): A = R*Q, B = Z*T*Q */
-#include <math.h>
 #include <stdlib.h>
 
 extern void dgerqf_(int *, int *, double *, int *, double *, double *, int *,
@@ -70,4 +69,5 @@ LAPACK_KERNEL void dggrqf_(const int *m, const int *p, const int *n, double *a,
   lwork_rq = *lwork;
   dgerqf_((int *)p, (int *)n, b, (int *)ldb, taub, work, &lwork_rq, info);
 }
+
 

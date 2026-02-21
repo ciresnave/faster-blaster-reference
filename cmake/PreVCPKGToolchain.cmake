@@ -1,4 +1,4 @@
-# Pre-VCPKG Toolchain - loads BEFORE vcpkg.cmake to intercept flag injection
+﻿# Pre-VCPKG Toolchain - loads BEFORE vcpkg.cmake to intercept flag injection
 # This script runs before vcpkg.cmake, allowing us to set defaults that vcpkg respects
 
 # Detect if we're using Clang (MinGW64 build)
@@ -22,3 +22,4 @@ function(remove_dll_flags_from_rules)
         message(STATUS "Cleaned CMAKE_EXE_LINKER_FLAGS = '${CMAKE_EXE_LINKER_FLAGS}'")
     endif()
 endfunction()
+

@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * Forward declare LARF reference implementation
@@ -74,3 +73,4 @@ int cungqr_ref(int m, int n, int k, float _Complex *a, int lda, const float _Com
     
     return 0;  /* Success */
 }
+

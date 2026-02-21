@@ -1,5 +1,4 @@
-/* slll - Low-rank approximation via truncation */
-#include <math.h>
+﻿/* slll - Low-rank approximation via truncation */
 LAPACK_KERNEL void slll_(int *m, int *n, float *a, int *lda, int *r, float *s, float *u,
            int *ldu, float *v, int *ldv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldu_val = *ldu, ldv_val = *ldv;
@@ -24,4 +23,5 @@ LAPACK_KERNEL void slll_(int *m, int *n, float *a, int *lda, int *r, float *s, f
   }
   *info = 0;
 }
+
 

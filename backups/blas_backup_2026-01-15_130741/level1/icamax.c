@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file icamax.c
  * @brief Reference implementation of ICAMAX (Complex single precision index of maximum absolute value)
@@ -8,7 +8,6 @@
  * Returns 1-based index for BLAS compatibility.
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex single precision index of maximum absolute value (1-based indexing)
@@ -32,4 +31,5 @@ int icamax_ref(int n, const float_complex *x, int incx) {
     
     return max_idx;
 }
+
 

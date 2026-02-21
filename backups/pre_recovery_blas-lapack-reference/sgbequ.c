@@ -1,4 +1,4 @@
-/* sgbequ - compute scaling factors for banded matrix (single precision) */
+﻿/* sgbequ - compute scaling factors for banded matrix (single precision) */
 LAPACK_AUX void sgbequ_(const int *m, const int *n, const int *kl,
                            const int *ku, const float *AB, const int *ldab,
                            float *r, float *c, float *rowcnd, float *colcnd,
@@ -79,5 +79,6 @@ LAPACK_AUX void sgbequ_(const int *m, const int *n, const int *kl,
   }
   *colcnd = (cmin > 0.0f) ? cmin / cmax : 0.0f;
 }
+
 
 

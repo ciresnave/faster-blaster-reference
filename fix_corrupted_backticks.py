@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Fix corrupted ` + __real__ and ` + __imag__ patterns."""
 
 import re
@@ -69,3 +69,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

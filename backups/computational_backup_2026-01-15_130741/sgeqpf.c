@@ -1,7 +1,6 @@
-/* sgeqpf - QR factorization with column pivoting (float, deprecated)
+﻿/* sgeqpf - QR factorization with column pivoting (float, deprecated)
  * Wrapper to sgeqp3 for backward compatibility
  * DEPRECATED: Use sgeqp3 instead for better performance */
-#include <math.h>
 
 LAPACK_KERNEL void sgeqp3_(const int *m, const int *n, float *A, const int *lda, int *jpvt,
              float *tau, float *work, const int *lwork, int *info);
@@ -27,4 +26,5 @@ LAPACK_KERNEL void sgeqpf_(const int *m, const int *n, float *a, const int *lda,
   int lw = (*n > 0) ? (3 * (*n) + 1) : 1;
   sgeqp3_(m, n, a, lda, jpvt, tau, work, &lw, info);
 }
+
 

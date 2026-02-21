@@ -1,7 +1,6 @@
-/* SVD 2x2 */
+﻿/* SVD 2x2 */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlasv_(int *n, double *d, double *e, double *u, int *ldu, double *v,
             int *ldv, double *cs, double *sn, int *info) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dlasv_(int *n, double *d, double *e, double *u, int *ldu, dou
       sn[i] = 0.0;
   }
 }
+
 

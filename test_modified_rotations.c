@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_modified_rotations.c
  * @brief BLAS TIER 2: Modified Givens Rotation Operations
  *
@@ -6,7 +6,6 @@
  * Modified Givens rotations are more efficient for sparse operations
  */
 
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -234,3 +233,4 @@ int main(void) {
 
     return 0;
 }
+

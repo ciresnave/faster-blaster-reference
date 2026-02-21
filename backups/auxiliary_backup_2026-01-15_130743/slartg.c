@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
   float safmin = 1e-38f;
   float safmax = 1e+38f;
@@ -30,5 +29,6 @@ LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
     *r = r_val;
   }
 }
+
 
 

@@ -1,7 +1,4 @@
-#include <math.h>
-#include <ctype.h>
-#include <float.h>
-
+#include "../include/complex_math_builtins.h"
 /* SLAMCH - Single-precision machine precision constants */
 float slamch_ref(char cmach)
 {
@@ -156,3 +153,5 @@ void dlasrt_ref(char id, int n, double *d)
         d[j+1] = val;
     }
 }
+
+

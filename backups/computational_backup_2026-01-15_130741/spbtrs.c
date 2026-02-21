@@ -1,6 +1,5 @@
-/* SPBTRS: Solve banded positive definite system using Cholesky factorization
+﻿/* SPBTRS: Solve banded positive definite system using Cholesky factorization
  * (single) */
-#include <math.h>
 #include <string.h>
 
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
@@ -92,4 +91,5 @@ LAPACK_KERNEL void spbtrs_(const char *uplo, const int *n, const int *kd, const 
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * DGEES - Compute Schur decomposition of a matrix (double precision)
@@ -111,4 +110,5 @@ LAPACK_KERNEL void dgees_(const char *jobz, const char *sort, int (*select)(doub
     *sdim = *n;
   }
 }
+
 

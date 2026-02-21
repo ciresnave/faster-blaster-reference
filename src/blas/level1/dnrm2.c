@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dnrm2.c
  * @brief Reference implementation of DNRM2 (Double precision Euclidean norm)
  *
@@ -8,7 +8,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision Euclidean norm

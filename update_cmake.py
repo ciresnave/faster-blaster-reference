@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Update CMakeLists.txt to include all generated files"""
 
 import os
@@ -88,3 +88,4 @@ print(f"  - Drivers: {len(driver_files)} files")
 print(f"  - Computational: {len(computational_files)} files")
 print(f"  - Auxiliary: {len(auxiliary_files)} files")
 print(f"  Total: {len(level2_files) + len(level3_files) + len(driver_files) + len(computational_files) + len(auxiliary_files)} source files")
+

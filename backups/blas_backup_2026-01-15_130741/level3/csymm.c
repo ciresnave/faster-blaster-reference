@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file csymm.c
  * @brief CSYMM: C := alpha*A*B + beta*C (symmetric)
@@ -35,4 +35,5 @@ BLAS_L3_KERNEL void csymm_ref(char side, char uplo, int m, int n,
     }
   }
 }
+
 

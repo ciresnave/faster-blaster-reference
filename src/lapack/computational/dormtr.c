@@ -1,4 +1,4 @@
-/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
+﻿/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
 /**
  * DORMTR - Apply orthogonal matrix from DSYTRD (tridiagonal reduction)
  *
@@ -9,7 +9,6 @@
  */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <string.h>
 
 extern void dormql_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
@@ -74,3 +73,4 @@ LAPACK_KERNEL void dormtr_(char *side, char *uplo, char *trans, int *m, int *n, 
         }
     }
 }
+

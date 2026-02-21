@@ -1,6 +1,5 @@
-/* sgbsvx - Banded general system solve with expert error bounds */
+﻿/* sgbsvx - Banded general system solve with expert error bounds */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              float *ab, int *ldab, float *afb, int *ldafb, int *ipiv,
              char *equed, float *r, float *c, float *b, int *ldb, float *x,
@@ -40,4 +39,5 @@ LAPACK_KERNEL void sgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, in
   *rcond = 1.0f;
   *info = 0;
 }
+
 

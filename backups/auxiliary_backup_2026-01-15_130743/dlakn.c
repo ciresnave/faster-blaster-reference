@@ -1,5 +1,4 @@
-/* dlakn - Double precision Kn parameter */
-#include <math.h>
+﻿/* dlakn - Double precision Kn parameter */
 LAPACK_AUX void dlakn_(int *n, double *d, double *e, double *e2,
                           double *kn) {
   if (*n < 1) {
@@ -17,5 +16,6 @@ LAPACK_AUX void dlakn_(int *n, double *d, double *e, double *e2,
   }
   *kn = maxa > 0.0 ? maxa : 1.0;
 }
+
 
 

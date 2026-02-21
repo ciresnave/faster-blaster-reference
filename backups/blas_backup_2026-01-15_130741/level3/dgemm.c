@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dgemm.c
  * @brief Reference implementation of DGEMM (Double precision GEneral Matrix-Matrix multiply)
  *
@@ -15,7 +15,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /**
@@ -134,3 +133,4 @@ void dgemm_ref(
         }
     }
 }
+

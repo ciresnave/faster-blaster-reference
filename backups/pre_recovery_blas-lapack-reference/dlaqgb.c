@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab,
+﻿LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab,
                            int *ldab, double *r, double *c, double *rowcnd,
                            double *colcnd, double *amax, char *equed) {
   int mm = *m, nn = *n, ldabv = *ldab;
@@ -12,5 +11,6 @@ LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab,
   // Simple equilibration
   *equed = 'B';
 }
+
 
 

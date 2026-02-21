@@ -1,5 +1,4 @@
-/* dlacnv - Double precision condition number via norm */
-#include <math.h>
+﻿/* dlacnv - Double precision condition number via norm */
 #include <blas_reference.h>
 LAPACK_AUX void dlacnv_(int *n, double *v, double *w, double *cond) {
   double vnorm = 0.0, wnorm = 0.0;
@@ -11,5 +10,6 @@ LAPACK_AUX void dlacnv_(int *n, double *v, double *w, double *cond) {
   wnorm = sqrt(wnorm);
   *cond = (wnorm > 0.0 && vnorm > 0.0) ? wnorm / vnorm : 1.0;
 }
+
 
 

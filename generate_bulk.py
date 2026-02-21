@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Ultra-rapid operation generation script.
 Creates 50+ operations from templates to accelerate toward 100% coverage.
@@ -192,7 +192,7 @@ def gen_lapack_more():
     count = 0
     
     for name, prec, desc in ops:
-        code = f'''#include <math.h>
+        code = f'''#
 #include <blas_reference.h>
 
 void {name}_(const int *m, const int *n, const int *k, {prec} *A, const int *lda,
@@ -241,3 +241,4 @@ if __name__ == "__main__":
     print(f"✓ Generated {c} LAPACK ops")
     
     print(f"\n✅ Total: {total} new operations generated")
+

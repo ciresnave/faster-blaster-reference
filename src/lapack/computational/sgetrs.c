@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *A,
              const int *lda, const int *ipiv, float *B, const int *ldb,
@@ -74,4 +73,5 @@ LAPACK_KERNEL void sgetrs_(const char *trans, const int *n, const int *nrhs, con
     }
   }
 }
+
 

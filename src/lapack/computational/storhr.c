@@ -1,6 +1,5 @@
-/* storhr - Tall-skinny QR with Householder representation */
+﻿/* storhr - Tall-skinny QR with Householder representation */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void storhr_(int *m, int *n, float *a, int *lda, float *tau, float *d, float *s,
              float *c, float *work, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;
@@ -22,4 +21,5 @@ LAPACK_KERNEL void storhr_(int *m, int *n, float *a, int *lda, float *tau, float
   }
   *info = 0;
 }
+
 

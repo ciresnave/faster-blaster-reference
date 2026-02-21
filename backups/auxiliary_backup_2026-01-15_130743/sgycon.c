@@ -1,5 +1,4 @@
-/* sgycon - General matrix condition number */
-#include <math.h>
+﻿/* sgycon - General matrix condition number */
 LAPACK_AUX void sgycon_(char *norm, int *n, float *a, int *lda, int *ipiv,
                            float *anorm, float *rcond, float *work, int *iwork,
                            int *info) {
@@ -22,5 +21,6 @@ LAPACK_AUX void sgycon_(char *norm, int *n, float *a, int *lda, int *ipiv,
   }
   *info = 0;
 }
+
 
 

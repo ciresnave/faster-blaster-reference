@@ -1,6 +1,5 @@
-/* scycl - Cyclic reduction for tridiagonal systems (float)
+﻿/* scycl - Cyclic reduction for tridiagonal systems (float)
  * Solves tridiagonal system using cyclic reduction algorithm */
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -76,4 +75,5 @@ LAPACK_KERNEL void scycl_(int *m, int *n, float *a, int *lda, int *shift, int *i
     stride *= 2;
   }
 }
+
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strsv.c
  * @brief Reference implementation of STRSV (Single precision triangular solve)
  *
@@ -98,12 +98,13 @@ void strsv_ref(char uplo, char trans, char diag, int n, const float *A, int lda,
         int ix = 0;
         for (int j = 0; j < n; j++) {
             float sum = x[ix];
-            int ix_temp = (j + 1) * incx;
-            for (int i = j + 1; i < n; i++) {
-                sum -= A[j + i * lda] * x[ix_temp];
+            /* Forward substitution: U^T[j,i] = U[i,j] = A[i + j*lda] for i < j */
+            int ix_temp = 0;
+            for (int i = 0; i < j; i++) {
+                sum -= A[i + j * lda] * x[ix_temp];
                 ix_temp += incx;
             }
-            
+
             if (!is_unit) {
                 float ajj = A[j + j * lda];
                 if (ajj == 0.0f) ajj = 1.0f;

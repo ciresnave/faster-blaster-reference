@@ -1,7 +1,6 @@
-/* Generate random symmetric/Hermitian matrix */
+﻿/* Generate random symmetric/Hermitian matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 
 static float random_f() {
@@ -35,3 +34,4 @@ LAPACK_AUX void clagsy_(int *n, int *k, float *d, float_complex *a, int *lda, un
         }
     }
 }
+

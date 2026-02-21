@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sgemm.c
  * @brief Reference implementation of SGEMM (Single precision GEneral Matrix-Matrix multiply)
  *
@@ -15,7 +15,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /**
@@ -134,3 +133,4 @@ void sgemm_ref(
         }
     }
 }
+

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* ztpcon - double_complex triangular packed condition */ #include<            \
 LAPACK_AUX
     math.h> void                                                               \
@@ -18,5 +18,6 @@ ztpcon_(char *norm, char *uplo, char *diag, int *n, float *ap, float *anorm,   \
                        // 'U') ? 1.0 : sqrt(ar*ar + ai*ai);         if (mag >
                        // 0.0) ainvnorm += 1.0 / mag;     }          *rcond =
                        // (float)(1.0 / (an * ainvnorm)); }
+
 
 

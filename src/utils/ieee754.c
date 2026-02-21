@@ -1,11 +1,10 @@
-/**
+﻿/**
  * IEEE 754 Floating-Point Utilities
  * 
  * Low-level utilities for IEEE 754 manipulation and analysis.
  * Used for handling special values and ensuring strict compliance.
  */
 
-#include <math.h>
 #include <string.h>
 
 /**
@@ -65,3 +64,4 @@ int fb_isnormal(double x) {
 double fb_copysign(double x, double y) {
     return copysign(x, y);
 }
+

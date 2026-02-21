@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * CGELQF - LQ factorization of rectangular matrix (complex single precision)
  * Computes A = L*Q where L is lower trapezoidal and Q is unitary
@@ -96,3 +95,5 @@ int cgelqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau, fl
     
     return 0;
 }
+
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SORMHR - Multiply by orthogonal matrix from SGEHRD (Hessenberg reduction)
  *
  * Applies the orthogonal matrix Q (or Q**T) from the Hessenberg reduction
@@ -8,7 +8,6 @@
  * Algorithm: Apply stored Householder reflectors using SORMQR.
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void sormqr_(const char *, const char *, const int *, const int *,
@@ -82,4 +81,5 @@ LAPACK_KERNEL void sormhr_(const char *side, const char *trans, const int *m, co
   sormqr_(side, trans, &mi, &ni, &nh, a_sub, lda, &tau[ilov - 1], c_sub, ldc,
           work, lwork, info);
 }
+
 

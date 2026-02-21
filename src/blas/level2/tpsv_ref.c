@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/blas_l2_reference.h"
-#include <math.h>
 #include <string.h>
 
 #define SAFE_MIN 1e-15f
@@ -127,12 +126,7 @@ void stpsv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
-void cblas_stpsv(char uplo, char trans, char diag, int n,
-                 const float *ap, float *x, int incx)
-{
-    stpsv_ref(uplo, trans, diag, n, ap, x, incx);
-}
+
 
 /* ========================================================================= */
 /* DTPSV - BLAS Level 2: Packed Triangular Solve (Double Precision)         */
@@ -245,12 +239,7 @@ void dtpsv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
-void cblas_dtpsv(char uplo, char trans, char diag, int n,
-                 const double *ap, double *x, int incx)
-{
-    dtpsv_ref(uplo, trans, diag, n, ap, x, incx);
-}
+
 
 /* ========================================================================= */
 /* CTPSV - BLAS Level 2: Packed Triangular Solve (Complex Single) - Phase 5b */
@@ -264,12 +253,7 @@ void ctpsv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
-void cblas_ctpsv(char uplo, char trans, char diag, int n,
-                 const float_complex *ap, float_complex *x, int incx)
-{
-    /* Phase 5b stub */
-}
+
 
 /* ========================================================================= */
 /* ZTPSV - BLAS Level 2: Packed Triangular Solve (Complex Double) - Phase 5b */
@@ -283,9 +267,5 @@ void ztpsv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
+
 
-void cblas_ztpsv(char uplo, char trans, char diag, int n,
-                 const double_complex *ap, double_complex *x, int incx)
-{
-    /* Phase 5b stub */
-}

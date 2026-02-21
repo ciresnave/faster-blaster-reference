@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 import re
 
 # Read build.ninja
@@ -32,3 +32,4 @@ if '--major-image-version' not in content:
     print("✅ --major-image-version removed")
 if '-fno-ident' not in content:
     print("✅ -fno-ident removed")
+

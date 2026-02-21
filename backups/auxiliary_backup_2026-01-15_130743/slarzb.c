@@ -1,6 +1,5 @@
-/* slarzb - Apply block reflector H = I - V*T*V**T to general matrix */
+﻿/* slarzb - Apply block reflector H = I - V*T*V**T to general matrix */
 #include <ctype.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -83,5 +82,6 @@ LAPACK_AUX void slarzb_(char *side, char *trans, char *direct, char *storev,
     free(temp);
   }
 }
+
 
 

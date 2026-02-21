@@ -1,4 +1,3 @@
-#include <float.h>
 #include <blas_reference.h>
 
 float slamch_(const char *cmach)
@@ -51,3 +50,4 @@ double dlamch_(const char *cmach)
         default: return 0.0;
     }}
 }}
+

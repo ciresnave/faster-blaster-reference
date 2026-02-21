@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zpertb - Add perturbation to double_complex matrix */ #include<math.h> void \
 LAPACK_AUX
 zpertb_(int *m, int *n, double *a, int *lda, double *pert){                    \
@@ -9,5 +9,6 @@ zpertb_(int *m, int *n, double *a, int *lda, double *pert){                    \
                      // nn; j++) {         for (int i = 0; i < mm; i++) { int
                      // idx = 2*(i + j*ldaa);             a[idx] += pertr;
                      // a[idx+1] += perti;         }     } }
+
 
 

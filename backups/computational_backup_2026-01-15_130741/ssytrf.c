@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* ssytrf - Real symmetric indefinite factorization using Bunch-Kaufman */
 LAPACK_KERNEL void ssytrf_(const char *uplo, const int *n, float *a, const int *lda,
              int *ipiv, float *work, const int *lwork, int *info) {
@@ -243,4 +242,5 @@ else {
   }
 }
 }
+
 

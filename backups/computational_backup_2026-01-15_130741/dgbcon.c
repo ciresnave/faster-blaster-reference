@@ -1,5 +1,4 @@
-/* dgbcon - estimate condition number of banded matrix (double precision) */
-#include <math.h>
+﻿/* dgbcon - estimate condition number of banded matrix (double precision) */
 
 LAPACK_KERNEL void dgbcon_(const char *norm, const int *n, const int *kl, const int *ku,
              const double *AB, const int *ldab, const int *ipiv,
@@ -42,4 +41,5 @@ LAPACK_KERNEL void dgbcon_(const char *norm, const int *n, const int *kl, const 
 
   *rcond = rcondest;
 }
+
 

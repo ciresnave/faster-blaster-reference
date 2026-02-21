@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate core LAPACK operations:
 - SVD (GESVD, GESDD)
@@ -115,7 +115,7 @@ void dlacpy_(const char *uplo, const int *m, const int *n,
 '''
 
     # LASCL: Scale matrix
-    lascl_code = '''#include <math.h>
+    lascl_code = '''#
 #include <blas_reference.h>
 
 void slascl_(const char *type, const int *kl, const int *ku,
@@ -241,3 +241,4 @@ if __name__ == "__main__":
     print("Generating LAPACK auxiliary routines...\n")
     count = gen_lapack_auxiliary()
     print(f"\nGenerated {count} operations (in 4 files)")
+

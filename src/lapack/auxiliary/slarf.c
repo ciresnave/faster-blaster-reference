@@ -1,4 +1,4 @@
-#include <stdlib.h>
+﻿#include <stdlib.h>
 
 /**
  * SLARF - Apply an elementary reflector H to a general matrix C
@@ -105,3 +105,4 @@ void slarf_ref(char side, char trans, int m, int n, const float *v, int incv,
         free(w);
     }
 }
+

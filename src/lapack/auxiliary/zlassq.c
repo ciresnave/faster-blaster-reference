@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zlassq_(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
     int nn = *n, inc = *incx;
     if (nn <= 0 || inc <= 0)
@@ -23,3 +22,4 @@ LAPACK_AUX void zlassq_(int *n, double _Complex *x, int *incx, double *scale, do
     *scale = scl;
     *sumsq = ssq;
 }
+

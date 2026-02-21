@@ -1,5 +1,4 @@
-/* SVD secular equation */
-#include <math.h>
+﻿/* SVD secular equation */
 LAPACK_KERNEL void dlasd4_(int *n, double *d, double *z, double *delta, double *rho,
              double *sigma, double *work, int *info) {
   int n_val = *n;
@@ -25,4 +24,5 @@ LAPACK_KERNEL void dlasd4_(int *n, double *d, double *z, double *delta, double *
     delta[i] = d[i] - *sigma;
   }
 }
+
 

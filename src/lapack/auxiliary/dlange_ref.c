@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DLANGE - Compute norm of matrix (double precision)
  *
@@ -89,3 +88,5 @@ double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
     
     return result;
 }
+
+

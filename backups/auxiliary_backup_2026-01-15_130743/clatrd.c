@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clatrd_(char *uplo, int *n, int *nb, float_complex *a,
                            int *lda, float_complex *e, float_complex *tau,
                            float_complex *w, int *ldw) {
@@ -12,5 +12,6 @@ LAPACK_AUX void clatrd_(char *uplo, int *n, int *nb, float_complex *a,
     }
   }
 }
+
 
 

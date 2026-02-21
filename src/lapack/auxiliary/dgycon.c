@@ -1,5 +1,4 @@
-/* dgycon - Double precision condition number */
-#include <math.h>
+﻿/* dgycon - Double precision condition number */
 #include <blas_reference.h>
 LAPACK_AUX void dgycon_(char *norm, int *n, double *a, int *lda, int *ipiv,
                            double *anorm, double *rcond, double *work,
@@ -23,5 +22,6 @@ LAPACK_AUX void dgycon_(char *norm, int *n, double *a, int *lda, int *ipiv,
   }
   *info = 0;
 }
+
 
 

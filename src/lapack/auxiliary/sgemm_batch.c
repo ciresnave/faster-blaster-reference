@@ -1,4 +1,4 @@
-/* sgemm_batch */
+﻿/* sgemm_batch */
 #include <blas_reference.h>
 LAPACK_AUX void sgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, float *alpha, float *a, int *lda,
@@ -11,5 +11,6 @@ LAPACK_AUX void sgemm_batch_(char *transa, char *transb, int *m, int *n,
   }
   *info = 0;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file faster_blaster_reference.h
  * @brief Complete BLAS/LAPACK Reference Implementation Master Header
  *
@@ -414,3 +414,4 @@ extern "C" {
  *     ✗ High-performance computing (use MKL, OpenBLAS, BLIS instead)
  *     ✗ GPU computing (use cuBLAS, rocBLAS, oneMKL)
  */
+

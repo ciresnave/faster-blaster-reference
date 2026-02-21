@@ -1,5 +1,8 @@
-#ifndef LAPACK_REFERENCE_H
+﻿#ifndef LAPACK_REFERENCE_H
 #define LAPACK_REFERENCE_H
+
+/* Include our custom math library FIRST to avoid Windows SDK includes */
+#include "complex_math_builtins.h"
 
 #include <stddef.h>
 

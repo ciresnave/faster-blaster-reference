@@ -1,6 +1,7 @@
-/* zgecon - LAPACK auxiliary stub */
+﻿/* zgecon - LAPACK auxiliary stub */
 #include <blas_reference.h>
 
 LAPACK_AUX void zgecon_(void) {
     /* Stub implementation - to be completed */
 }
+

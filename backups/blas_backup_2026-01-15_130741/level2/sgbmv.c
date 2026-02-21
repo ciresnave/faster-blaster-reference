@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file sgbmv.c
  * @brief Reference implementation of SGBMV (General banded matrix-vector multiply)
@@ -80,3 +80,4 @@ void sgbmv_ref(char trans, int m, int n, int kl, int ku, float alpha,
         }
     }
 }
+

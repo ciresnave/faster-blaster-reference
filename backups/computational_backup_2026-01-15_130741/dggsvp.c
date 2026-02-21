@@ -1,6 +1,5 @@
-/* Generalized SVD prep */
+﻿/* Generalized SVD prep */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dggsvp_(const char *jobu, const char *jobv, const char *jobq, const int *m,
@@ -13,4 +12,5 @@ LAPACK_KERNEL void dggsvp_(const char *jobu, const char *jobv, const char *jobq,
   *k = 0;
   *l = 0;
 }
+
 

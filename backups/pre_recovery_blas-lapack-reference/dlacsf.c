@@ -1,5 +1,4 @@
-/* dlacsf - Compute scaling factors from diagonal elements */
-#include <math.h>
+﻿/* dlacsf - Compute scaling factors from diagonal elements */
 
 LAPACK_AUX void dlacsf_(int *n, double *d, double *s, int *info) {
   int nn = *n;
@@ -22,5 +21,6 @@ LAPACK_AUX void dlacsf_(int *n, double *d, double *s, int *info) {
     }
   }
 }
+
 
 

@@ -1,2 +1,0 @@
-/* dgemm */
-void dgemm_() { }

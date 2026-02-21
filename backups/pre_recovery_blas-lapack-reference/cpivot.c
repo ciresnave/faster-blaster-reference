@@ -1,4 +1,4 @@
-/* cpivot - Apply pivot permutation to vector */
+﻿/* cpivot - Apply pivot permutation to vector */
 LAPACK_AUX void cpivot_(char *direct, char *pivoting, int *m, int *n,
                            float *a, int *lda, int *ipiv) {
   if (!a || !ipiv)
@@ -15,5 +15,6 @@ LAPACK_AUX void cpivot_(char *direct, char *pivoting, int *m, int *n,
     }
   }
 }
+
 
 

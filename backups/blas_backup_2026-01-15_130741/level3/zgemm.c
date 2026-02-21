@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zgemm.c
  * @brief Reference implementation of ZGEMM (Complex double precision GEneral
@@ -19,7 +19,6 @@ Matrix-Matrix multiply)
 component.
  */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 /**
  * Complex double precision number: real + i*imag
@@ -176,4 +175,5 @@ BLAS_L3_KERNEL void zgemm_ref(char trans_a, char trans_b, int m, int n, int k,
     }
   }
 }
+
 

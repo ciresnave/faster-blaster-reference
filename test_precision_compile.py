@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Minimal test to verify precision infrastructure files compile correctly
 """
@@ -79,3 +79,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -1,5 +1,4 @@
-/* dasum_batch - Batch absolute sum (double) */
-#include <math.h>
+﻿/* dasum_batch - Batch absolute sum (double) */
 #include <blas_reference.h>
 
 LAPACK_AUX void dasum_batch_(int *n, double *x, int *incx, int *batch_size,
@@ -20,5 +19,6 @@ LAPACK_AUX void dasum_batch_(int *n, double *x, int *incx, int *batch_size,
     sums[b] = sum;
   }
 }
+
 
 

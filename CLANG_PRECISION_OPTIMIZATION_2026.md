@@ -1,4 +1,4 @@
-# CLANG PRECISION OPTIMIZATION STRATEGY
+﻿# CLANG PRECISION OPTIMIZATION STRATEGY
 ## Maximum Precision with Clang 18.1.8 Compiler
 
 **Date**: January 28, 2026  
@@ -32,7 +32,6 @@ This combination achieves:
 
 #### Standard (`_Float128`)
 ```c
-#include <math.h>
 
 int main(void) {
     _Float128 x = 1.0q;     // 'q' suffix for quad literals
@@ -131,7 +130,6 @@ clang -std=c23 -fdenormal-fp-math=preserve-sign -ffp-model=precise
 
 #### C23 Standard Interface
 ```c
-#include <math.h>
 
 // All of these automatically use FMA on supported hardware
 double fma(double x, double y, double z);      // x*y + z in one operation
@@ -180,7 +178,6 @@ clang -fdenormal-fp-math=preserve-sign -std=c23
 
 #### NaN/Infinity Handling
 ```c
-#include <math.h>
 #include <fenv.h>
 
 // Clang 18 supports full IEEE 754 exception handling
@@ -429,7 +426,6 @@ _Float128 eigensolver_compute_quad(const double *A, int n) {
 ```c
 // File: tests/test_kahan_benefit.c
 #include <stdio.h>
-#include <math.h>
 
 // Standard summation
 double sum_standard(const double *arr, int n) {
@@ -477,7 +473,6 @@ int main(void) {
 ```c
 // File: tests/test_quad_precision.c
 #include <stdio.h>
-#include <math.h>
 
 int main(void) {
     #ifdef HAVE_FLOAT128
@@ -533,4 +528,5 @@ int main(void) {
    - No code changes needed
 
 **Result**: Maximum achievable precision without "absurd" computational cost, with all calculations verifiable against reference implementations.
+
 

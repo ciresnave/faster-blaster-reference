@@ -1,5 +1,4 @@
-/* dnorm_batch - Batch infinity norm (double) */
-#include <math.h>
+﻿/* dnorm_batch - Batch infinity norm (double) */
 #include <blas_reference.h>
 
 LAPACK_AUX void dnorm_batch_(int *n, double *x, int *incx, int *batch_size,
@@ -22,5 +21,6 @@ LAPACK_AUX void dnorm_batch_(int *n, double *x, int *incx, int *batch_size,
     norms[b] = maxval;
   }
 }
+
 
 

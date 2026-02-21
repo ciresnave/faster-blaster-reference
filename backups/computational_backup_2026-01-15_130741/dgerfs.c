@@ -1,5 +1,4 @@
-/* dgerfs - refine solution and estimate error bounds (double precision) */
-#include <math.h>
+﻿/* dgerfs - refine solution and estimate error bounds (double precision) */
 
 LAPACK_KERNEL void dgerfs_(const char *trans, const int *n, const int *nrhs, const double *A,
              const int *lda, const double *AF, const int *ldaf, const int *ipiv,
@@ -60,4 +59,5 @@ LAPACK_KERNEL void dgerfs_(const char *trans, const int *n, const int *nrhs, con
     }
   }
 }
+
 

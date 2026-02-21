@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DLANSY - Compute norm of symmetric matrix (double precision)
  *
@@ -171,3 +170,5 @@ double dlansy_ref(const char *norm, const char *uplo, int n, const double *a, in
     
     return result;
 }
+
+

@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slae2.c
  * @brief SLAE2 - Compute eigenvalues of 2x2 symmetric matrix
  * Given matrix [[a,b],[b,c]], computes eigenvalues rt1 >= rt2
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void slae2_(const float *a, const float *b, const float *c,
@@ -34,5 +33,6 @@ LAPACK_AUX void slae2_(const float *a, const float *b, const float *c,
     *rt2 = (sm - rt) * 0.5f;
   }
 }
+
 
 

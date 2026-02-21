@@ -1,2 +1,0 @@
-/* strmm */
-void strmm_() { }

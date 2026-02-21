@@ -1,4 +1,4 @@
-/* DPBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DPBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dpbequ_(int *info)
 {
@@ -7,3 +7,4 @@ void dpbequ_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

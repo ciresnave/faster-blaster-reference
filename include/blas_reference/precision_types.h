@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_types.h
  * @brief Precision type enumeration and constants for arbitrary-precision arithmetic
  *
@@ -10,7 +10,6 @@
 #ifndef BLAS_REFERENCE_PRECISION_TYPES_H
 #define BLAS_REFERENCE_PRECISION_TYPES_H
 
-#include <complex.h>
 #include <stddef.h>
 #include <stdint.h>
 

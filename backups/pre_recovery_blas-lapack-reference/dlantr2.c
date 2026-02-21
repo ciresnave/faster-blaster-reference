@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlantr2.c
  * @brief DLANTR2 - Triangular matrix norm (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX
 double dlantr2_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
@@ -101,5 +100,6 @@ double dlantr2_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
 
   return value;
 }
+
 
 

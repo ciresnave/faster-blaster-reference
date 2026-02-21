@@ -1,7 +1,6 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-#include <math.h>
 LAPACK_AUX void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *info) {
     *info = 0;
     int nn = *n, ldav = *lda;
@@ -36,3 +35,4 @@ LAPACK_AUX void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *in
         }
     }
 }
+

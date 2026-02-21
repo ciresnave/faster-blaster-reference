@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file slangg.c
  * @brief SLANGG - Compute norm of general banded matrix
  * norm: 'M'=max, '1'=1-norm, 'I'=inf-norm, 'F'=Frobenius
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX
 float slangg_(const char *norm, const int *m, const int *n, const int *kl,
@@ -75,5 +74,6 @@ float slangg_(const char *norm, const int *m, const int *n, const int *kl,
 
   return value;
 }
+
 
 

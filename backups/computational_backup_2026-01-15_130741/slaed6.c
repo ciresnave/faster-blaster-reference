@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLAED6 - Solve secular equation using Newton-Raphson
  *
  * Computes one eigenvalue for a symmetric rank-one modification
@@ -8,7 +8,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z,
              float *finit, float *tau, int *info) {
@@ -82,4 +81,5 @@ LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float
   *info = 1;
   *tau = lambda;
 }
+
 

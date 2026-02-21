@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file saxpy.c
  * @brief Reference implementation of SAXPY (Single precision AXPy)
  *
@@ -41,3 +41,4 @@ void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy)
         }
     }
 }
+

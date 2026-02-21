@@ -1,5 +1,4 @@
-/* dlafex - Double precision find maximum index */
-#include <math.h>
+﻿/* dlafex - Double precision find maximum index */
 #include <blas_reference.h>
 LAPACK_AUX void dlafex_(int *n, double *a, int *lda, int *idx) {
   int max_idx = 0;
@@ -15,5 +14,6 @@ LAPACK_AUX void dlafex_(int *n, double *a, int *lda, int *idx) {
   }
   *idx = max_idx + 1;
 }
+
 
 

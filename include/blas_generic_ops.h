@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_generic_ops.h
  * @brief Type-Generic Helper Functions and Operations
  * 
@@ -16,8 +16,7 @@
 #ifndef BLAS_GENERIC_OPS_H
 #define BLAS_GENERIC_OPS_H
 
-#include <math.h>
-#include <complex.h>
+#include "complex_math_builtins.h"
 
 /* ============================================================================
    Numeric Traits and Type Characteristics

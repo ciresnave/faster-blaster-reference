@@ -4,9 +4,7 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dlasv4_(double *d1, double *d2, double *d3, double *d4, double *rtol1,
              double *rtol2, double *sigma, double *theta, double *cs,
@@ -84,4 +82,5 @@ LAPACK_KERNEL void dlasv4_(double *d1, double *d2, double *d3, double *d4, doubl
   if (rtol2)
     *rtol2 = eps * sigma2;
 }
+
 

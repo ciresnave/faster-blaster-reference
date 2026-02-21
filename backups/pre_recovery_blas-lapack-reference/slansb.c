@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab,
               float *work) {
@@ -21,5 +20,6 @@ float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab,
 
   return value;
 }
+
 
 

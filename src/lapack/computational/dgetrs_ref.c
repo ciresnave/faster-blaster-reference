@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DGETRS - Solve linear system using LU factorization (double precision)
  *
@@ -103,3 +102,5 @@ int dgetrs_ref(char trans, int n, int nrhs, const double *a, int lda,
     
     return 0;
 }
+
+

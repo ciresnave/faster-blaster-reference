@@ -1,5 +1,4 @@
-/* STPTRI: Invert packed triangular matrix (single) */
-#include <math.h>
+﻿/* STPTRI: Invert packed triangular matrix (single) */
 #include <string.h>
 
 LAPACK_KERNEL void stptri_(const char *uplo, const char *diag, const int *n, float *ap,
@@ -82,4 +81,5 @@ LAPACK_KERNEL void stptri_(const char *uplo, const char *diag, const int *n, flo
     }
   }
 }
+
 

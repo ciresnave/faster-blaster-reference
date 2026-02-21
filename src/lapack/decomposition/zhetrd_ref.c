@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* ZHETRD - Reduce a complex Hermitian matrix to tridiagonal form (double precision) */
@@ -320,3 +320,5 @@ void zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double
         d[n - 1] = *(double *)&a[n - 1 + (n - 1) * lda];
     }
 }
+
+

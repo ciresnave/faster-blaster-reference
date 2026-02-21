@@ -1,7 +1,6 @@
-/* dtrexc - Reorder Schur form by swapping diagonal blocks */
+﻿/* dtrexc - Reorder Schur form by swapping diagonal blocks */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* DTREXC - Reorder Schur form T by swapping adjacent blocks (double precision)
    COMPQ: 'N' don't update Q, 'V' update Q
@@ -103,4 +102,5 @@ LAPACK_KERNEL void dtrexc_(const char *compq, const int *n, double *t, const int
   *ifst = ifst_val + 1; /* Convert back to 1-based */
   *ilst = ilst_val + 1;
 }
+
 

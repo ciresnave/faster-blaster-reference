@@ -1,5 +1,4 @@
-/* strsm_ex */
-#include <math.h>
+﻿/* strsm_ex */
 #include <blas_reference.h>
 LAPACK_AUX void strsm_ex_(char *side, char *uplo, char *transa, char *diag,
                              int *m, int *n, float *alpha, float *a, int *lda,
@@ -94,5 +93,6 @@ LAPACK_AUX void strsm_ex_(char *side, char *uplo, char *transa, char *diag,
     }
   }
 }
+
 
 

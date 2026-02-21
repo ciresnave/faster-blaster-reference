@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cgemm.c
  * @brief Reference implementation of CGEMM (Complex single precision GEneral
@@ -16,7 +16,6 @@ Matrix-Matrix multiply)
  * 4. NOT PERFORMANCE - intentionally simple (no SIMD, no blocking)
  */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 /**
  * Complex single precision number: real + i*imag
@@ -172,4 +171,5 @@ BLAS_L3_KERNEL void cgemm_ref(char trans_a, char trans_b, int m, int n, int k,
     }
   }
 }
+
 

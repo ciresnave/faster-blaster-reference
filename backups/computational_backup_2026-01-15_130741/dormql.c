@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void dormql_(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const double *A, const int *lda, const double *tau,
              double *C, const int *ldc, double *work, const int *lwork,
@@ -87,4 +86,5 @@ LAPACK_KERNEL void dormql_(const char *side, const char *trans, const int *m, co
     }
   }
 }
+
 

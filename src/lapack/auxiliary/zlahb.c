@@ -1,6 +1,5 @@
-#include "blas_attributes.h"
+﻿#include "blas_attributes.h"
 #include "blas_complex.h"
-#include <math.h>
 /* zlahb - Prepare Hermitian band matrix (double_complex) */
 
 LAPACK_AUX
@@ -16,3 +15,4 @@ void zlahb_(const int *n, const int *kd, double *ab, const int *ldab) {
         ab[idx_diag + 1] = 0.0; // Imaginary part = 0
     }
 }
+

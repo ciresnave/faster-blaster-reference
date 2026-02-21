@@ -1,5 +1,4 @@
-/* zsyrfs - Symmetric matrix iterative refinement */
-#include <math.h>
+﻿/* zsyrfs - Symmetric matrix iterative refinement */
 LAPACK_AUX void zsyrfs_(char *uplo, int *n, int *nrhs, float *a, int *lda,
                            float *af, int *ldaf, int *ipiv, float *b, int *ldb,
                            float *x, int *ldx, float *ferr, float *berr,
@@ -32,5 +31,6 @@ LAPACK_AUX void zsyrfs_(char *uplo, int *n, int *nrhs, float *a, int *lda,
     berr[j] = (float)eps;
   }
 }
+
 
 

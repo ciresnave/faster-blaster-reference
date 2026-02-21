@@ -1,6 +1,5 @@
-/* scsum1 - Sum absolute values complex (stub) */
+﻿/* scsum1 - Sum absolute values complex (stub) */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX double scsum1_(int *n, float _Complex *cx, int *incx) {
     int nn = n ? *n : 0;
@@ -13,3 +12,4 @@ LAPACK_AUX double scsum1_(int *n, float _Complex *cx, int *incx) {
     }
     return sum;
 }
+

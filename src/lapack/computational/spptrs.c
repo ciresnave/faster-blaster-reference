@@ -1,4 +1,4 @@
-/* SPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void spptrs_(int *info)
 {
@@ -7,3 +7,4 @@ void spptrs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

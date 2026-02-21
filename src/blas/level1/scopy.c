@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file scopy.c
  * @brief Reference implementation of SCOPY (Single precision copy vector)
  *
@@ -76,3 +76,4 @@ void scopy_(const int *n_ptr, const float *x, const int *incx_ptr, float *y, con
 void cblas_scopy(int n, const float *x, int incx, float *y, int incy) {
     scopy_ref(n, x, incx, y, incy);
 }
+

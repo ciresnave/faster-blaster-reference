@@ -1,4 +1,4 @@
-# Post-configure script to fix Ninja rules for console executables
+﻿# Post-configure script to fix Ninja rules for console executables
 # This removes the -Wl,--out-implib and version flags that break linking
 
 message(STATUS "[NINJA FIX] Removing DLL export flags from CMakeFiles/rules.ninja...")
@@ -28,3 +28,4 @@ if(EXISTS "${RULES_FILE}")
 else()
     message(STATUS "[NINJA FIX] ⚠️  rules.ninja not found at ${RULES_FILE}")
 endif()
+

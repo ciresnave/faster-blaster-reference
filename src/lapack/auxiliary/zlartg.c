@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
     double safmin = 1e-308;
     double safmax = 1e+308;
@@ -31,3 +30,4 @@ LAPACK_AUX void zlartg_(double _Complex *f, double _Complex *g, double *cs, doub
         *r = r_val;
     }
 }
+

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* * * @file chemm.c * @brief Reference implementation of CHEMM (Complex
  * Hermitian Matrix-Matrix * multiply) * * CHEMM: C := alpha*A*B + beta*C or C
  * := alpha*B*A + beta*C * where A is * hermitian */
@@ -37,4 +37,5 @@ BLAS_L3_KERNEL void chemm_(const char *side, const char *uplo, const int *m, con
             // (*lda)]); } for (k = j; k < *n; k++) // { temp1 += B[i + k *
             // (*ldb)] * A[k + j * (*lda)]; } } C[i // + j * (*ldc)] += *alpha *
             // temp1; } } } }
+
 

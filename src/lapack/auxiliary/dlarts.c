@@ -1,5 +1,4 @@
-/* dlarts - Double precision Givens on tridiagonal */
-#include <math.h>
+﻿/* dlarts - Double precision Givens on tridiagonal */
 #include <blas_reference.h>
 LAPACK_AUX void dlarts_(int *m, int *n, int *ks, double *d, double *e,
                            double *a, int *lda, double *c, double *s) {
@@ -11,5 +10,6 @@ LAPACK_AUX void dlarts_(int *m, int *n, int *ks, double *d, double *e,
     e[j] = -(*s) * tmp + *c * e[j];
   }
 }
+
 
 

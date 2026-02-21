@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dher2.c
  * @brief DHER2 - Double Hermitian Rank-2 Update
  * A := alpha*x*y**T + alpha*y*x**T + A (symmetric for real)
@@ -50,3 +50,4 @@ void dher2_(const char *uplo, const int *n, const double *alpha,
         }
     }
 }
+

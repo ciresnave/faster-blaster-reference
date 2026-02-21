@@ -1,4 +1,4 @@
-^C:\USERS\CIRES\ONEDRIVE\DOCUMENTS\PROJECTS\FASTER-BLASTER-REFERENCE\CMAKELISTS.TXT
+﻿^C:\USERS\CIRES\ONEDRIVE\DOCUMENTS\PROJECTS\FASTER-BLASTER-REFERENCE\CMAKELISTS.TXT
 setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference -BC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs --check-stamp-file C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
@@ -8,3 +8,4 @@ endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
+

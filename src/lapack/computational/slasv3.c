@@ -12,9 +12,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
-
 LAPACK_KERNEL void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2, float *ssmin,
              float *ssmax, float *snr, float *thr, int *info) {
   *info = 0;
@@ -90,4 +87,5 @@ LAPACK_KERNEL void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2,
     *ssmin = 0.0f;
   }
 }
+
 

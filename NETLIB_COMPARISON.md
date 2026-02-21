@@ -1,4 +1,4 @@
-# Netlib LAPACK vs. blas-lapack-reference Organization Comparison
+﻿# Netlib LAPACK vs. blas-lapack-reference Organization Comparison
 
 ## Key Finding: **NETLIB USES A FLAT DIRECTORY STRUCTURE**
 
@@ -243,3 +243,4 @@ The real misplacement issue is with the **27 driver routines** that belong in a 
 Keep the current structure. It's **more organized than Netlib** and only the driver routines are technically in the wrong place. Since all operations are functional, reorganizing those 27 driver files would be a nice-to-have optimization but not critical.
 
 If reorganization is desired, focus on moving the 27 driver routines to a `lapack/drivers/` directory to properly reflect their functional categorization.
+

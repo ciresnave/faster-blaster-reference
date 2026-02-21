@@ -1,5 +1,4 @@
-/* slagsy - Generate symmetric random test matrix */
-#include <math.h>
+﻿/* slagsy - Generate symmetric random test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void slagsy_(int *n, int *k, float *d, float *a, int *lda,
                            int *iseed, float *work, int *info) {
@@ -24,5 +23,6 @@ LAPACK_AUX void slagsy_(int *n, int *k, float *d, float *a, int *lda,
   }
   *info = 0;
 }
+
 
 

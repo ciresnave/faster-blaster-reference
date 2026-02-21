@@ -1,5 +1,4 @@
-/* slaed1 - Merge eigenvalue problem */
-#include <math.h>
+﻿/* slaed1 - Merge eigenvalue problem */
 LAPACK_KERNEL void slaed1_(int *n, float *d, float *q, int *ldq, int *indxq, float *rho,
              int *cutpnt, float *work, int *iwork, int *info) {
   int n_val = *n, ldq_val = *ldq;
@@ -22,4 +21,5 @@ LAPACK_KERNEL void slaed1_(int *n, float *d, float *q, int *ldq, int *indxq, flo
   *rho = 1.0f;
   *info = 0;
 }
+
 

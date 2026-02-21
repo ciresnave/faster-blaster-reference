@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /**
  * SORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
@@ -83,4 +82,5 @@ LAPACK_KERNEL void sorgql_(const int *m, const int *n, const int *k, float *A, c
     A[row + l * *lda] = aii;
   }
 }
+
 

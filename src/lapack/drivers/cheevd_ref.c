@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
 int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
@@ -75,3 +74,5 @@ int cheevd_ref(char jobz, char uplo, int n, float _Complex *a, int lda, float *w
 
     return 0;
 }
+
+

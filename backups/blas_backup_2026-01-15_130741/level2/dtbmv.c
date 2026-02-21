@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtbmv.c
  * @brief Reference implementation of DTBMV (Double precision triangular banded)
  */
@@ -92,3 +92,4 @@ void dtbmv_ref(char uplo, char trans, char diag, int n, int k,
         }
     }
 }
+

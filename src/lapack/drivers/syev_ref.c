@@ -1,4 +1,4 @@
-/* Symmetric Eigenvalue Problem Solvers (SYEV family)
+﻿/* Symmetric Eigenvalue Problem Solvers (SYEV family)
  *
  * SYEV: Eigenvalue decomposition of symmetric/Hermitian matrices
  *       Computes all eigenvalues and (optionally) eigenvectors
@@ -20,7 +20,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SSYEV - Single precision symmetric eigenvalue solver
@@ -348,3 +347,4 @@ void zheevr_(char *jobz, char *range, char *uplo, int *n, double _Complex *a, in
     *info = 0;
     /* Stub: RRR Hermitian eigenvalue solver - Phase 5b */
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cpertb.c
  * @brief CPERTB - Perturb complex band matrix
@@ -22,5 +22,6 @@ LAPACK_AUX void cpertb_(int *n, int *kd, float *ab, int *ldab,
     // Imaginary part unchanged: ab[diag_idx + 1]
   }
 }
+
 
 

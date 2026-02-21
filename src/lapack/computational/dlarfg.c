@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 /**
  * DLARFG - Generate Householder reflection (double precision)
@@ -60,4 +59,5 @@ LAPACK_KERNEL void dlarfg_(int *n, double *alpha, double *x, int *incx,
 
   *alpha = beta;
 }
+
 

@@ -1,7 +1,5 @@
 /* dlatdi - Compute inverse of triangular matrix using iterative refinement */
-#include <ctype.h>
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void dlatdi_(char *uplo, char *trans, char *diag, int *n,
                            double *a, int *lda, double *y, double *rcond,
@@ -44,5 +42,6 @@ LAPACK_AUX void dlatdi_(char *uplo, char *trans, char *diag, int *n,
     y[i] = (di == 'U') ? 1.0 : (1.0 / a[i + i * ldaa]);
   }
 }
+
 
 

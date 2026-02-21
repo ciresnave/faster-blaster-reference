@@ -1,4 +1,4 @@
-# Phase 2 Completion Report: Complex BLAS Decoration
+﻿# Phase 2 Completion Report: Complex BLAS Decoration
 
 ## Summary
 ✅ **COMPLETE** - All 20 complex-precision BLAS operations have been preprocessed, formatted with clang-format, and decorated with C23 `[[gnu::nothrow]]` attributes.
@@ -71,3 +71,4 @@ BLAS_L2_KERNEL void cgemv_(const char *trans, const int *m, const int *n, ...);
 - src/blas/level3/*complex.c: 10 files (all complex Level 3)
 
 Total changes: 20 source files formatted and decorated
+

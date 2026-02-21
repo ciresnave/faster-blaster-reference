@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtbsv.c
  * @brief DTBSV - Double Triangular Banded Solve
  * Solves A*x = b where A is triangular banded
@@ -81,3 +81,4 @@ void dtbsv_(const char *uplo, const char *trans, const char *diag,
         }
     }
 }
+

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int dpotrf_ref(char uplo, int n, double *a, int lda, int *info);
 int dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
@@ -89,3 +88,5 @@ int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double
 
     return 0;
 }
+
+

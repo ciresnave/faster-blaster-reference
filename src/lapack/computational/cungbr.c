@@ -1,6 +1,5 @@
-/* CUNGBR: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CUNGBR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cungbr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cungbr_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

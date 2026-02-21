@@ -1,6 +1,5 @@
-/* Generate Householder F */
+﻿/* Generate Householder F */
 
-#include <math.h>
 
 /* SLARFP - Generate Householder reflector
    N: Vector length
@@ -45,4 +44,5 @@ LAPACK_KERNEL void slarfp_(const int *n, float *alpha, float *x, const int *incx
     }
   }
 }
+
 

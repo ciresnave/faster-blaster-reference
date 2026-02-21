@@ -1,5 +1,4 @@
-/* dberb - Double precision banded error bound */
-#include <math.h>
+﻿/* dberb - Double precision banded error bound */
 LAPACK_AUX void dberb_(int *n, int *kl, int *ku, double *ab, int *ldab,
                           int *ipiv, double *b, int *ldb, double *x, int *ldx,
                           double *ferr, double *berr, int *info) {
@@ -21,5 +20,6 @@ LAPACK_AUX void dberb_(int *n, int *kl, int *ku, double *ab, int *ldab,
     berr[j] = 0.01;
   *info = 0;
 }
+
 
 

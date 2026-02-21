@@ -1,5 +1,4 @@
-/* dlatet - Double precision tridiagonal test */
-#include <math.h>
+﻿/* dlatet - Double precision tridiagonal test */
 LAPACK_AUX void dlatet_(char *uplo, int *n, double *a, int *lda) {
   if (*n < 0 || *lda < *n)
     return;
@@ -9,5 +8,6 @@ LAPACK_AUX void dlatet_(char *uplo, int *n, double *a, int *lda) {
     }
   }
 }
+
 
 

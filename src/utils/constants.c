@@ -1,11 +1,9 @@
+#include <blas_reference.h>
 /**
  * Mathematical Constants
  * 
  * High-precision mathematical constants used in reference implementations.
  */
-
-#include <float.h>
-#include <math.h>
 
 /* Mathematical constants with full precision */
 const double FB_PI = 3.141592653589793238462643383279502884197;
@@ -37,3 +35,4 @@ const double FB_PHI = 1.618033988749894848204586834365638117720;
 
 /* Euler-Mascheroni constant */
 const double FB_GAMMA = 0.577215664901532860606512090082402431042;
+

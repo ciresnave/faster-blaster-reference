@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Fix LAPACK auxiliary files that have LAPACK_KERNEL instead of LAPACK_AUX
@@ -37,3 +37,4 @@ foreach ($file in $files) {
 Write-Host ""
 Write-Host "=== Fix Complete ===" -ForegroundColor Cyan
 Write-Host "Fixed: $fixed_count files"
+

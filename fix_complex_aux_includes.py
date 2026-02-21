@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Fix complex auxiliary files - move includes out of comment blocks"""
 
 import os
@@ -41,3 +41,4 @@ for file_path in sorted(aux_dir.glob("[cz]*.c")):
         print(f"Fixed: {file_path.name}")
 
 print(f"\nTotal fixed: {fixed_count}")
+

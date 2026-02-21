@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 double dlansb_(char *norm, char *uplo, int *n, int *k, double *ab, int *ldab,
                double *work) {
@@ -21,5 +20,6 @@ double dlansb_(char *norm, char *uplo, int *n, int *k, double *ab, int *ldab,
 
   return value;
 }
+
 
 

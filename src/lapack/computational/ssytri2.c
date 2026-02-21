@@ -1,6 +1,5 @@
-/* ssytri2 - Inverse of symmetric matrix using LDL^T factorization */
+﻿/* ssytri2 - Inverse of symmetric matrix using LDL^T factorization */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void ssytri2_(char *uplo, int *n, float *a, int *lda, int *ipiv, float *work,
               int *lwork, int *info) {
   int n_val = *n, lda_val = *lda;
@@ -24,4 +23,5 @@ LAPACK_KERNEL void ssytri2_(char *uplo, int *n, float *a, int *lda, int *ipiv, f
   }
   *info = 0;
 }
+
 

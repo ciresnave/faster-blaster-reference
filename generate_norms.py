@@ -1,4 +1,4 @@
-"""
+﻿"""
 Bulk generate remaining auxiliary LAPACK operations
 """
 
@@ -15,7 +15,6 @@ langt_template = '''/**
  * {name} - Return norm of tridiagonal matrix ({desc})
  */
 
-#include <math.h>
 
 {return_type} {name}_(char *norm, int *n, {dtype} *dl, {dtype} *d, {dtype} *du) {{
     int nn = *n;
@@ -112,7 +111,6 @@ lanst_template = '''/**
  * {name} - Return norm of symmetric tridiagonal matrix ({desc})
  */
 
-#include <math.h>
 
 {return_type} {name}_(char *norm, int *n, {dtype} *d, {dtype} *e) {{
     int nn = *n;
@@ -203,3 +201,4 @@ for prefix in ['s', 'd']:
     print(f"Generated {name}.c")
 
 print(f"Generated {4 + 2} LANG* operations")
+

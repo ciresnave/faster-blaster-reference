@@ -1,7 +1,5 @@
 /* dlarlt - Apply block reflector H = I - V*T*V**T to trapezoidal matrix */
-#include <ctype.h>
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void dlarlt_(char *direct, char *storev, int *m, int *n,
                            double *v, int *ldv, double *tau, double *c,
@@ -52,5 +50,6 @@ LAPACK_AUX void dlarlt_(char *direct, char *storev, int *m, int *n,
     }
   }
 }
+
 
 

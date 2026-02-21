@@ -1,5 +1,4 @@
-#include <complex.h>
-#include <math.h>
+﻿#include <complex.h>
 #include <stdio.h>
 
 
@@ -125,3 +124,4 @@ int main() {
 
     return tests_failed > 0 ? 1 : 0;
 }
+

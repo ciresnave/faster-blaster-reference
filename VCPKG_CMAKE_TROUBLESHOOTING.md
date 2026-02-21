@@ -1,4 +1,4 @@
-# vcpkg + CMake Integration - Complete Troubleshooting Guide
+﻿# vcpkg + CMake Integration - Complete Troubleshooting Guide
 ## Why CMAKE_TOOLCHAIN_FILE Methods Fail & Solutions
 
 **Date**: January 31, 2026  
@@ -409,4 +409,5 @@ cmake --build . --config Release
 4. ❌ Something else
 
 Once you share the error, I can diagnose the exact issue and provide a working solution for your specific setup.
+
 

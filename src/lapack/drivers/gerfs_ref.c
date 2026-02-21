@@ -1,4 +1,4 @@
-/* Iterative Refinement Solvers (GERFS family)
+﻿/* Iterative Refinement Solvers (GERFS family)
  *
  * GERFS/DGERFS: Refine solution to general linear system A*X = B
  * CGERFSFP16/ZGERFSFP16: Mixed precision refinement (Phase 6+)
@@ -20,8 +20,9 @@
  *   - BERR backward error bound
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
+
 
 #define GERFS_MAXIT 5
 

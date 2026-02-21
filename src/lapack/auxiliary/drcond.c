@@ -1,5 +1,4 @@
-/* drcond - Estimate reciprocal condition number for double precision matrix */
-#include <math.h>
+﻿/* drcond - Estimate reciprocal condition number for double precision matrix */
 #include <blas_reference.h>
 LAPACK_AUX void drcond_(int *n, double *a, int *lda, double *anorm,
                            double *rcond, int *info) {
@@ -36,5 +35,6 @@ LAPACK_AUX void drcond_(int *n, double *a, int *lda, double *anorm,
   // rcond = 1 / (||A|| * ||inv(A)||)
   *rcond = 1.0 / (anormm * ainvnorm);
 }
+
 
 

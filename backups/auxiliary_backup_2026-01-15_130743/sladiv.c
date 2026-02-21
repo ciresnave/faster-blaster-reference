@@ -1,6 +1,5 @@
-/* sladiv - Safe complex division */
+﻿/* sladiv - Safe complex division */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX void sladiv_(float *a, float *b, float *c, float *d, float *p,
                            float *q) {
   float abscd = fabs(*c) + fabs(*d);
@@ -13,5 +12,6 @@ LAPACK_AUX void sladiv_(float *a, float *b, float *c, float *d, float *p,
   *p = ((*a) * (*c) + (*b) * (*d)) / denom;
   *q = ((*b) * (*c) - (*a) * (*d)) / denom;
 }
+
 
 

@@ -1,6 +1,5 @@
-/* dlarrx - Extra eigenvalue refinement via bisection
+﻿/* dlarrx - Extra eigenvalue refinement via bisection
  * Refines eigenvalue approximation using additional bisection */
-#include <math.h>
 #include <blas_reference.h>
 LAPACK_AUX void dlarrx_(double *d0, double *d1, double *d2, double *e0,
                            double *e1, double *pivmin, double *atol,
@@ -41,5 +40,6 @@ LAPACK_AUX void dlarrx_(double *d0, double *d1, double *d2, double *e0,
   *iter = max_iter;
   *werr = (upper - lower) * 0.5;
 }
+
 
 

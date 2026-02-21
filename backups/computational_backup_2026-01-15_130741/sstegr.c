@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SSTEGR - Compute eigenvalues and eigenvectors of a symmetric tridiagonal
  * matrix using the Relatively Robust Representation (RRR) algorithm
  *
@@ -19,7 +19,6 @@
  */
 #include <stdlib.h>
 
-#include <math.h>
 #include <string.h>
 
 static float safmin, safmax, smlnum, lgmax, reltol, abstol_local;
@@ -239,4 +238,5 @@ LAPACK_KERNEL void sstegr_(const int *jobz, const int *range, const int *n, floa
   free(work_d);
   free(work_e);
 }
+
 

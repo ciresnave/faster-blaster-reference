@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dspr.c
  * @brief DSPR - Double Symmetric Packed Rank-1 Update
  * A := alpha*x*x**T + A where A is symmetric stored in packed format
@@ -40,3 +40,4 @@ void dspr_(const char *uplo, const int *n, const double *alpha,
         }
     }
 }
+

@@ -1,4 +1,4 @@
-/* SPBCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SPBCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void spbcon_(int *info)
 {
@@ -7,3 +7,4 @@ void spbcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

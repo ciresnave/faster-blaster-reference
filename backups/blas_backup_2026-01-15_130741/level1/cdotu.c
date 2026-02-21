@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cdotu.c
  * @brief Reference implementation of CDOTU (Complex single precision DOT Unconjugated)
@@ -57,3 +57,4 @@ float_complex cdotu_ref(int n, const float_complex *x, int incx, const float_com
     
     return result;
 }
+

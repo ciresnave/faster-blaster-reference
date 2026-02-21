@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file zcopy.c
  * @brief Reference implementation of ZCOPY (Complex double precision copy vector)
  *
@@ -36,3 +36,4 @@ void zcopy_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, dou
 void cblas_zcopy(int n, const double _Complex *x, int incx, double _Complex *y, int incy) {
     zcopy_ref(n, x, incx, y, incy);
 }
+

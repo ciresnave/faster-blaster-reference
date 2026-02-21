@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zdscal.c
  * @brief ZDSCAL: x := alpha*x (complex vector scaled by real scalar)
@@ -22,3 +22,4 @@ void zdscal_ref(int n, double alpha, double_complex *x, int incx) {
         }
     }
 }
+

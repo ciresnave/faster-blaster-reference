@@ -1,4 +1,4 @@
-/* SORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sorgl2_(int *info)
 {
@@ -7,3 +7,4 @@ void sorgl2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

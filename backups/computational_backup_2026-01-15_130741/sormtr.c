@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SORMTR - Apply orthogonal matrix from SSYTRD (tridiagonal reduction)
  *
  * Applies Q from the symmetric tridiagonal reduction SSYTRD:
@@ -7,7 +7,6 @@
  * Algorithm: Use SORMQL depending on storage (upper/lower).
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void sormql_(const char *, const char *, const int *, const int *,
@@ -78,4 +77,5 @@ LAPACK_KERNEL void sormtr_(const char *side, const char *uplo, const char *trans
     }
   }
 }
+
 

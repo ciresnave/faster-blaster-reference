@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CMASK - Filter vector elements by mask (complex single) */
 
@@ -32,3 +31,4 @@ void cmask_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, cons
 void cblas_cmask(int n, const float _Complex *x, int incx, const int *mask, float _Complex *y, int incy) {
     cmask_ref(n, x, incx, mask, y, incy);
 }
+

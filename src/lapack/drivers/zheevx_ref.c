@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
 int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
@@ -107,3 +106,5 @@ int zheevx_ref(char jobz, char range, char uplo, int n, double _Complex *a, int 
 
     return 0;
 }
+
+

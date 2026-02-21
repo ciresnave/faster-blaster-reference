@@ -1,6 +1,5 @@
-/* dpttrs - solve tridiagonal system using factorization (double precision) */
+﻿/* dpttrs - solve tridiagonal system using factorization (double precision) */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void dpttrs_(const int *n, const int *nrhs, const double *d, const double *e,
              double *B, const int *ldb, int *info) {
   int nn = *n;
@@ -38,4 +37,5 @@ LAPACK_KERNEL void dpttrs_(const int *n, const int *nrhs, const double *d, const
     }
   }
 }
+
 

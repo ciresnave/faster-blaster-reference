@@ -1,5 +1,4 @@
-/* dlantg - Double precision triangular matrix with gap */
-#include <math.h>
+﻿/* dlantg - Double precision triangular matrix with gap */
 LAPACK_AUX void dlantg_(int *n, double *d, int *offd, double *x, int *lda,
                            double *g, double *tol, double *work) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlantg_(int *n, double *d, int *offd, double *x, int *lda,
     }
   }
 }
+
 
 

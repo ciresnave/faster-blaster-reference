@@ -1,5 +1,4 @@
-/* dlarf - apply Householder reflection to matrix (double precision) */
-#include <math.h>
+﻿/* dlarf - apply Householder reflection to matrix (double precision) */
 LAPACK_KERNEL void dlarf_(const char *side, const int *m, const int *n, const double *v,
             const int *incv, const double *tau, double *C, const int *ldc,
             double *work) {
@@ -68,4 +67,5 @@ LAPACK_KERNEL void dlarf_(const char *side, const int *m, const int *n, const do
     }
   }
 }
+
 

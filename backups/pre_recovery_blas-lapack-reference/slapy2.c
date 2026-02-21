@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLAPY2 - Return sqrt(x^2 + y^2) avoiding overflow/underflow (single
  * precision)
  *
@@ -6,7 +6,6 @@
  * Returns sqrt(x**2+y**2), taking care not to cause unnecessary overflow.
  */
 
-#include <math.h>
 
 LAPACK_AUX
 float slapy2_(float *x, float *y) {
@@ -29,5 +28,6 @@ float slapy2_(float *x, float *y) {
   float ratio = z / w;
   return w * sqrtf(1.0f + ratio * ratio);
 }
+
 
 

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_common.c - Common testing utilities implementation
  */
 
@@ -126,3 +126,4 @@ void reset_test_stats(void) {
     global_stats.failed_tests = 0;
     global_stats.skipped_tests = 0;
 }
+

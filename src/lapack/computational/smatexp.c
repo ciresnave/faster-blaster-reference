@@ -1,6 +1,5 @@
-/* smatexp - Matrix exponential via Padé approximation */
+﻿/* smatexp - Matrix exponential via Padé approximation */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void smatexp_(int *n, float *a, int *lda, float *expa, int *ldexpa, int *info) {
   int n_val = *n, lda_val = *lda, ldexpa_val = *ldexpa;
   if (*n < 0) {
@@ -22,4 +21,5 @@ LAPACK_KERNEL void smatexp_(int *n, float *a, int *lda, float *expa, int *ldexpa
   }
   *info = 0;
 }
+
 

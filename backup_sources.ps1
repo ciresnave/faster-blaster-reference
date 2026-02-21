@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Create timestamped backup copies of entire source directories before scripted changes
@@ -78,3 +78,4 @@ Write-Host ""
 Write-Host "To restore a backup, use:"
 Write-Host "  Copy-Item -Path (backup_path) -Destination (original_path) -Recurse -Force"
 Write-Host ""
+

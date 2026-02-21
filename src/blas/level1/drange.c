@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* DRANGE - Generate arithmetic sequence in vector (double precision) */
 
@@ -20,3 +19,4 @@ void drange_(const int *n_ptr, const double *start_ptr, const double *step_ptr, 
 void cblas_drange(int n, double start, double step, double *x) {
     drange_ref(n, start, step, x);
 }
+

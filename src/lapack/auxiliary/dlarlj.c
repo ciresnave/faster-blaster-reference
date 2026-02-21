@@ -1,5 +1,4 @@
-/* dlarlj - Apply sequence of Jacobi rotations to a matrix */
-#include <math.h>
+﻿/* dlarlj - Apply sequence of Jacobi rotations to a matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlarlj_(int *n, double *a, int *lda, int *firstc, int *lastc,
                            double *tau, double *c, double *s) {
@@ -31,5 +30,6 @@ LAPACK_AUX void dlarlj_(int *n, double *a, int *lda, int *firstc, int *lastc,
     }
   }
 }
+
 
 

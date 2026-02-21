@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_config.h
  * @brief Configuration structures for arbitrary precision operations
  *
@@ -151,3 +151,4 @@ fb_operation_config_t fb_precision_get_preset(const char *preset_name);
 int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count);
 
 #endif /* FB_PRECISION_CONFIG_H */
+

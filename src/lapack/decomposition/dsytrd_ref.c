@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* DSYTRD - Reduce a real symmetric matrix to tridiagonal form (double precision) */
@@ -130,3 +130,5 @@ void dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, doub
         d[n - 1] = a[n - 1 + (n - 1) * lda];
     }
 }
+
+

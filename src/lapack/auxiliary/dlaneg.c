@@ -1,5 +1,4 @@
-/* dlaneg - Double precision negative eigenvalue count */
-#include <math.h>
+﻿/* dlaneg - Double precision negative eigenvalue count */
 #include <blas_reference.h>
 LAPACK_AUX void dlaneg_(int *n, double *d, double *lld, double *sigma,
                            double *pivmin, int *r) {
@@ -15,5 +14,6 @@ LAPACK_AUX void dlaneg_(int *n, double *d, double *lld, double *sigma,
   }
   *r = count;
 }
+
 
 

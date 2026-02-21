@@ -1,6 +1,5 @@
-/* dgeqrt3 */
+﻿/* dgeqrt3 */
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -24,4 +23,5 @@ LAPACK_KERNEL void dgeqrt3_(const int *m, const int *n, double *A, const int *ld
 
   free(work);
 }
+
 

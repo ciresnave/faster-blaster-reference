@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file strtri.c
  * @brief Reference implementation of STRTRI (Triangular matrix inversion)
  *
  * STRTRI computes the inverse of a triangular matrix A
  */
-#include <math.h>
 
 #include <blas_reference.h>
 
@@ -68,4 +67,5 @@ LAPACK_KERNEL void strtri_(const char *uplo, const char *diag, const int *n, flo
     }
   }
 }
+
 

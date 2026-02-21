@@ -1,5 +1,4 @@
-/* dlakx - Double precision eigenvalue bounds with shift */
-#include <math.h>
+﻿/* dlakx - Double precision eigenvalue bounds with shift */
 #include <blas_reference.h>
 LAPACK_AUX void dlakx_(int *n, double *d, double *e, int *k, double *c,
                           double *s, double *xmin, double *xmax) {
@@ -12,5 +11,6 @@ LAPACK_AUX void dlakx_(int *n, double *d, double *e, int *k, double *c,
   *xmin = *c - radius;
   *xmax = *c + radius;
 }
+
 
 

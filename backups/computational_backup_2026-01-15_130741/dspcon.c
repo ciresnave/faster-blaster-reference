@@ -1,6 +1,5 @@
-/* dspcon - Estimate rcond of packed symmetric matrix from factorization (double
+﻿/* dspcon - Estimate rcond of packed symmetric matrix from factorization (double
  * precision) */
-#include <math.h>
 LAPACK_KERNEL void dspcon_(const char *uplo, const int *n, const double *ap, const int *ipiv,
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {
@@ -51,4 +50,5 @@ LAPACK_KERNEL void dspcon_(const char *uplo, const int *n, const double *ap, con
     est = 1.0;
   *rcond = est;
 }
+
 

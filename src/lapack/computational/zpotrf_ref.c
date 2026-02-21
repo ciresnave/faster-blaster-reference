@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZPOTRF - Compute Cholesky factorization of Hermitian positive-definite matrix (double complex)
@@ -110,3 +109,4 @@ int zpotrf_ref(char uplo, int n, double _Complex *a, int lda) {
     
     return 0;
 }
+

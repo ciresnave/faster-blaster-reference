@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file daxpy.c
  * @brief Reference implementation of DAXPY (Double precision AXPy)
  *
@@ -30,3 +30,4 @@ void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int in
         }
     }
 }
+

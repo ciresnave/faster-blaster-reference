@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Audit BLAS Level 1 operations to ensure they have all three interfaces:
 1. _ref (primary implementation)
@@ -96,3 +96,4 @@ if missing_cblas:
         print(f"  - {op}")
     if len(missing_cblas) > 10:
         print(f"  ... and {len(missing_cblas) - 10} more")
+

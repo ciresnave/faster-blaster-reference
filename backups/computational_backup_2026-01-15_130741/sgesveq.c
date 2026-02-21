@@ -1,5 +1,4 @@
-/* sgesveq */
-#include <math.h>
+﻿/* sgesveq */
 LAPACK_KERNEL void sgesveq_(int *m, int *n, float *a, int *lda, float *b, int *ldb, float *x,
               int *ldx, float *work, int *lwork, int *info) {
   int m_val = *m;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void sgesveq_(int *m, int *n, float *a, int *lda, float *b, int *l
     }
   }
 }
+
 

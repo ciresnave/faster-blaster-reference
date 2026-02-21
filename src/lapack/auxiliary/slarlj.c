@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slarlj.c
  * @brief SLARLJ - Apply random Jacobi rotation to matrix
  * Applies Jacobi rotation to selected columns
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void slarlj_(int *n, float *a, int *lda, int *k1, int *k2,
@@ -26,5 +25,6 @@ LAPACK_AUX void slarlj_(int *n, float *a, int *lda, int *k1, int *k2,
     a[idx1] = temp;
   }
 }
+
 
 

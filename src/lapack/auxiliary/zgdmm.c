@@ -1,6 +1,5 @@
-#include "blas_attributes.h"
+﻿#include "blas_attributes.h"
 #include "blas_complex.h"
-#include <math.h>
 /* zgdmm - General diagonal matrix multiply (double_complex) */
 
 LAPACK_AUX
@@ -42,3 +41,4 @@ void zgdmm_(const char *side, const int *m, const int *n, const double *d, const
         }
     }
 }
+

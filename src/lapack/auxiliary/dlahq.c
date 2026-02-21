@@ -1,5 +1,4 @@
-/* dlahq - Double precision Householder transformation */
-#include <math.h>
+﻿/* dlahq - Double precision Householder transformation */
 #include <blas_reference.h>
 LAPACK_AUX void dlahq_(int *n, double *tau, double *cs, double *work,
                           int *info) {
@@ -14,5 +13,6 @@ LAPACK_AUX void dlahq_(int *n, double *tau, double *cs, double *work,
   }
   *info = 0;
 }
+
 
 

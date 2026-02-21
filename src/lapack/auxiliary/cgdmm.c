@@ -1,6 +1,5 @@
-/* cgdmm - General diagonal matrix multiply */
+﻿/* cgdmm - General diagonal matrix multiply */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void cgdmm_(char *side, int *m, int *n, float *d, float *a,
                           int *lda, float *b, int *ldb) {
   if (!side || !m || !n || !d || !a || !lda || !b || !ldb)
@@ -42,5 +41,6 @@ LAPACK_AUX void cgdmm_(char *side, int *m, int *n, float *d, float *a,
     }
   }
 }
+
 
 

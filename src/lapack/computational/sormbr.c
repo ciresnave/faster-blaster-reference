@@ -1,4 +1,4 @@
-/* sormbr - Apply orthogonal matrix from bidiagonal (stub) */
+﻿/* sormbr - Apply orthogonal matrix from bidiagonal (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -10,3 +10,4 @@ LAPACK_KERNEL void sormbr_(char *vect, char *side, char *trans,
     (void)a; (void)lda; (void)tau; (void)c; (void)ldc; (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

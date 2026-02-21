@@ -1,5 +1,4 @@
-/* sberb - Banded matrix error bound */
-#include <math.h>
+﻿/* sberb - Banded matrix error bound */
 LAPACK_AUX void sberb_(int *n, int *kl, int *ku, float *ab, int *ldab,
                           int *ipiv, float *b, int *ldb, float *x, int *ldx,
                           float *ferr, float *berr, int *info) {
@@ -21,5 +20,6 @@ LAPACK_AUX void sberb_(int *n, int *kl, int *ku, float *ab, int *ldab,
     berr[j] = 0.01f;
   *info = 0;
 }
+
 
 

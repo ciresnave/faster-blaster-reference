@@ -1,5 +1,4 @@
-/* sdgmm - Diagonal matrix multiplication */
-#include <math.h>
+﻿/* sdgmm - Diagonal matrix multiplication */
 #include <blas_reference.h>
 LAPACK_AUX void sdgmm_(char *side, int *m, int *n, float *a, int *lda,
                           float *x, int *incx, float *b, int *ldb, int *info) {
@@ -17,5 +16,6 @@ LAPACK_AUX void sdgmm_(char *side, int *m, int *n, float *a, int *lda,
   }
   *info = 0;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * STGSNA - Estimate reciprocal condition numbers
  *
  * PURPOSE:
@@ -6,7 +6,6 @@
  *
  * NOTE: Simplified implementation - sets condition numbers to 1
  */
-#include <math.h>
 
 LAPACK_KERNEL void stgsna_(const int *job, const int *howmny, const int *select, const int *n,
              const float *a, const int *lda, const float *b, const int *ldb,
@@ -69,4 +68,5 @@ LAPACK_KERNEL void stgsna_(const int *job, const int *howmny, const int *select,
       dif[i] = 1.0f;
   }
 }
+
 

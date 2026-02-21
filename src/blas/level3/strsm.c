@@ -1,10 +1,9 @@
-/*
+﻿/*
  * strsm_ref.c - Triangular Solve with Multiple RHS (Single Precision) 
  * Solves A*X=B or X*A=B where A is triangular
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 #define SAFE_MIN 1e-15F
 
@@ -189,3 +188,4 @@ void strsm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
         }
     }
 }
+

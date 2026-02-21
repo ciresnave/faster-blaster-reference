@@ -1,4 +1,4 @@
-
+﻿
 ---
 events:
   -
@@ -17686,3 +17686,4 @@ events:
         - "C:/Program Files (x86)/blas-lapack-reference"
       CMAKE_FIND_ROOT_PATH: "C:/libraries/vcpkg/installed/x64-windows;C:/libraries/vcpkg/installed/x64-windows/debug"
 ...
+

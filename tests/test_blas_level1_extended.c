@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level1_extended.c - Extended BLAS Level 1 tests with complex types
  *
  * Tests all 54 BLAS Level 1 operations across all four precisions:
@@ -21,10 +21,7 @@
  */
 
 #include "test_common.h"
-#include <complex.h>
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <blas_complex.h>
 
 /* Complex number types using C23 _Complex */
 typedef struct {
@@ -770,3 +767,4 @@ int main(int argc __attribute__((unused)), char **argv __attribute__((unused))) 
 
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

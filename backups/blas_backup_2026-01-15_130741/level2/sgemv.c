@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file sgemv.c
  * @brief Reference implementation of SGEMV (Single precision general matrix-vector multiply)
@@ -119,3 +119,4 @@ void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda,
         }
     }
 }
+

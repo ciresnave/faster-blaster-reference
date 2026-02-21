@@ -1,5 +1,4 @@
-/* Band reduction */
-#include <math.h>
+﻿/* Band reduction */
 LAPACK_AUX void dlarbd_(int *n, double *d, double *e, double *tauq,
                            double *taup, double *x, int *ldx, double *y,
                            int *ldy, int *info) {
@@ -16,5 +15,6 @@ LAPACK_AUX void dlarbd_(int *n, double *d, double *e, double *tauq,
   }
   *info = 0;
 }
+
 
 

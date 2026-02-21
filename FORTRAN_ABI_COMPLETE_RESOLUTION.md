@@ -1,4 +1,4 @@
-# Fortran ABI Wrapper Functions - Complete Resolution
+﻿# Fortran ABI Wrapper Functions - Complete Resolution
 
 ## Executive Summary
 
@@ -340,3 +340,4 @@ The faster-blaster-reference library **already contains all Fortran-style ABI wr
 **Resolution Date**: 2024-02-14  
 **Verification Method**: Symbol inspection with `llvm-nm`  
 **Status**: ✅ COMPLETE AND VERIFIED
+

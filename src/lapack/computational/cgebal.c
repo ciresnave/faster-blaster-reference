@@ -1,6 +1,5 @@
-/* CGEBAL: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGEBAL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgebal_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgebal_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

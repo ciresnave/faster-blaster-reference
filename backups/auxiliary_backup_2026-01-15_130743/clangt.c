@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /**  * clangt - Return norm of tridiagonal matrix (complex single)  */                \
 #include<math.h> float clangt_(char *norm, int *n, float_complex *dl,                 \
 LAPACK_AUX
@@ -66,5 +66,6 @@ LAPACK_AUX
                 scale = absval;} else {sum += (absval / scale) *                      \
                                               (absval / scale);}}} value =            \
             scale * sqrtf(sum);} return value;}
+
 
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 double dlanhs_(char *norm, int *n, double *a, int *lda, double *work) {
   int nn = *n, ldav = *lda;
@@ -21,5 +20,6 @@ double dlanhs_(char *norm, int *n, double *a, int *lda, double *work) {
 
   return value;
 }
+
 
 

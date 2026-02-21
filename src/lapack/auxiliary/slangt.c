@@ -1,8 +1,8 @@
-/**
+﻿/**
  * slangt - Return norm of tridiagonal matrix (single precision)
  */
 
-#include <math.h>
+#include "../../../include/complex_math_builtins.h"
 
 float slangt_(char *norm, int *n, float *dl, float *d, float *du) {
     int nn = *n;

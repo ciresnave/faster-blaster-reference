@@ -1,11 +1,13 @@
-# Tests for BLAS/LAPACK Reference Implementation
+﻿# Tests for BLAS/LAPACK Reference Implementation
 # Comprehensive test suite for all 1288 operations
-
-cmake_minimum_required(VERSION 3.15)
-project(blas_lapack_tests)
 
 # Enable testing
 enable_testing()
+
+# Prevent CMake from generating --out-implib flags for test executables on Windows
+# (lld-link doesn't support this GNU/MinGW linker option)
+set(CMAKE_EXECUTABLE_ENABLE_EXPORTS OFF)
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS OFF)
 
 # Include directories
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
@@ -23,7 +25,7 @@ endif()
 add_library(test_common test_common.c)
 
 # Handle math library (Windows doesn't have -lm)
-if(NOT MSVC)
+if(UNIX)
     target_link_libraries(test_common PUBLIC m)
 endif()
 
@@ -140,3 +142,4 @@ message(STATUS "  - LAPACK Drivers (246+ operations)")
 message(STATUS "  - LAPACK Computational (484+ operations)")
 message(STATUS "  - LAPACK Auxiliary (378+ operations)")
 message(STATUS "  - Total: 1288 operations with comprehensive testing")
+

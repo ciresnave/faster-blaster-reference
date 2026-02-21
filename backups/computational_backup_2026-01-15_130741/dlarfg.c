@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * DLARFG - Generate Householder reflection (double precision)
  *
@@ -58,4 +57,5 @@ LAPACK_KERNEL void dlarfg_(const int *n, double *alpha, double *x, const int *in
 
   *alpha = beta;
 }
+
 

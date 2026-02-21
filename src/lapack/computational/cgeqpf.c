@@ -1,6 +1,5 @@
-/* CGEQPF: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGEQPF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgeqpf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgeqpf_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,4 +1,4 @@
-/* STGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void stgsen_(int *info)
 {
@@ -7,3 +7,4 @@ void stgsen_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

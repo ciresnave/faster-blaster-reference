@@ -1,5 +1,4 @@
-/* slaks - Gershgorin disc computation */
-#include <math.h>
+﻿/* slaks - Gershgorin disc computation */
 LAPACK_AUX void slaks_(int *n, float *d, float *e, int *k, float *c,
                           float *s) {
   if (*n < 1 || *k < 1 || *k > *n) {
@@ -15,5 +14,6 @@ LAPACK_AUX void slaks_(int *n, float *d, float *e, int *k, float *c,
   *c = d[*k - 1];
   *s = rad;
 }
+
 
 

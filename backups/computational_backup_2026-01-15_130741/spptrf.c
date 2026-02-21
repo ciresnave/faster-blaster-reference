@@ -1,5 +1,4 @@
-/* SPPTRF: Cholesky factorization of packed positive definite matrix (single) */
-#include <math.h>
+﻿/* SPPTRF: Cholesky factorization of packed positive definite matrix (single) */
 #include <string.h>
 
 LAPACK_KERNEL void spptrf_(const char *uplo, const int *n, float *ap, int *info) {
@@ -91,4 +90,5 @@ LAPACK_KERNEL void spptrf_(const char *uplo, const int *n, float *ap, int *info)
     }
   }
 }
+
 

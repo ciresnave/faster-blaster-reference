@@ -1,6 +1,5 @@
-/* dstev_order - Compute symmetric tridiagonal eigenvalues in sorted order
+﻿/* dstev_order - Compute symmetric tridiagonal eigenvalues in sorted order
  * (double precision) Wraps DSTEV and sorts eigenvalues/vectors by magnitude */
-#include <math.h>
 #include <string.h>
 
 extern void dstev_(char *, int *, double *, double *, double *, int *, double *,
@@ -52,4 +51,5 @@ LAPACK_KERNEL void dstev_order_(char *jobz, int *n, double *d, double *e, double
     }
   }
 }
+
 

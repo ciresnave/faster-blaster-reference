@@ -1,5 +1,4 @@
-/* slarrj - Single precision RRR eigenvalue refinement */
-#include <math.h>
+﻿/* slarrj - Single precision RRR eigenvalue refinement */
 LAPACK_AUX void slarrj_(int *n, float *d, float *e2, int *ifirst, int *ilast,
                            float *rtol, int *offset, float *w, float *werr,
                            float *work, int *iwork, int *info) {
@@ -46,5 +45,6 @@ LAPACK_AUX void slarrj_(int *n, float *d, float *e2, int *ifirst, int *ilast,
     werr[i] = err;
   }
 }
+
 
 

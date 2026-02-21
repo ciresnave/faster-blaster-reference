@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file zlaset.c
  * @brief ZLASET - LAPACK auxiliary operation
  */
 #include "../../../include/complex_math_builtins.h"
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void zlaset_(char *uplo, int *m, int *n, double _Complex *alpha, double _Complex *beta, double _Complex *a, int *lda) {
     int mm = *m, nn = *n, ldav = *lda;
@@ -20,3 +19,4 @@ LAPACK_AUX void zlaset_(char *uplo, int *m, int *n, double _Complex *alpha, doub
 }
 }
 }
+

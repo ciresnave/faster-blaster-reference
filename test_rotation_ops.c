@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_rotation_ops.c
  * @brief Test suite for BLAS rotation operations (SROT, DROT)
  *
@@ -8,7 +8,6 @@
  * - CROTG/ZROTG: Generate rotation parameters (complex) [requires struct complex for Windows CRT]
  */
 
-#include <math.h>
 #include <stdio.h>
 
 
@@ -189,3 +188,4 @@ int main(void) {
 
     return failed == 0 ? 0 : 1;
 }
+

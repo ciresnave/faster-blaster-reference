@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dsymv.c
  * @brief Reference implementation of DSYMV (Double precision symmetric matrix-vector multiply)
  *
@@ -89,3 +89,4 @@ void dsymv_ref(char uplo, int n, double alpha, const double *A, int lda,
         }
     }
 }
+

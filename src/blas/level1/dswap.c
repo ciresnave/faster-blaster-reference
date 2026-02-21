@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dswap.c
  * @brief Reference implementation of DSWAP (Double precision swap vectors)
  *
@@ -42,3 +42,4 @@ void dswap_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const i
 void cblas_dswap(int n, double *x, int incx, double *y, int incy) {
     dswap_ref(n, x, incx, y, incy);
 }
+

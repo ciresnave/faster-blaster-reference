@@ -1,6 +1,5 @@
-/* icmax1 - Index of max complex value (stub) */
+﻿/* icmax1 - Index of max complex value (stub) */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX int icmax1_(int *n, float _Complex *cx, int *incx) {
     int nn = n ? *n : 0;
@@ -18,3 +17,4 @@ LAPACK_AUX int icmax1_(int *n, float _Complex *cx, int *incx) {
     }
     return maxidx;
 }
+

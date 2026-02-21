@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int dlanhe_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
 int dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
@@ -81,3 +80,5 @@ int dsygvx_ref(int itype, char jobz, char range, char uplo, int n, double *a, in
 
     return 0;
 }
+
+

@@ -1,4 +1,4 @@
-/* csyrfs - Refine symmetric indefinite solution */
+﻿/* csyrfs - Refine symmetric indefinite solution */
 LAPACK_AUX void csyrfs_(char *uplo, int *n, int *nrhs, float *a, int *lda,
                            float *af, int *ldaf, int *ipiv, float *b, int *ldb,
                            float *x, int *ldx, float *ferr, float *berr,
@@ -13,5 +13,6 @@ LAPACK_AUX void csyrfs_(char *uplo, int *n, int *nrhs, float *a, int *lda,
     berr[i] = 0.01f;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file znrm2.c
  * @brief Reference implementation of ZNRM2 (Complex double precision Euclidean norm)
@@ -8,7 +8,6 @@
  * Uses scaled accumulation.
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision Euclidean norm
@@ -44,3 +43,4 @@ double znrm2_ref(int n, const double_complex *x, int incx) {
     
     return scale * sqrt(ssq);
 }
+

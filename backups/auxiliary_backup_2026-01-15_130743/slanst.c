@@ -1,8 +1,7 @@
-/**
+﻿/**
  * slanst - Return norm of symmetric tridiagonal matrix (single precision)
  */
 
-#include <math.h>
 
 LAPACK_AUX
 float slanst_(char *norm, int *n, float *d, float *e) {
@@ -72,5 +71,6 @@ float slanst_(char *norm, int *n, float *d, float *e) {
 
   return value;
 }
+
 
 

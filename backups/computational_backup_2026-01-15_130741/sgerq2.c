@@ -1,5 +1,4 @@
-/* SGERQ2: RQ factorization unblocked (single) */
-#include <math.h>
+﻿/* SGERQ2: RQ factorization unblocked (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -69,4 +68,5 @@ LAPACK_KERNEL void sgerq2_(const int *m, const int *n, float *a, const int *lda,
     }
   }
 }
+
 

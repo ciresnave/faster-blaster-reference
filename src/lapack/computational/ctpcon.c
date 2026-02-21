@@ -1,6 +1,5 @@
-/* CTPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CTPCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ctpcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ctpcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

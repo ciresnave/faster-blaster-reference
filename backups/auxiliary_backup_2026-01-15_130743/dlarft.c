@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 LAPACK_AUX void dlarft_(char *direct, char *storev, int *n, int *k,
                            double *v, int *ldv, double *tau, double *t,
@@ -15,5 +15,6 @@ LAPACK_AUX void dlarft_(char *direct, char *storev, int *n, int *k,
     t[i + i * ldtt] = tau[i];
   }
 }
+
 
 

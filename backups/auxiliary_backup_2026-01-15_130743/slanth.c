@@ -1,5 +1,4 @@
-/* slanth - Norm of Hessenberg matrix */
-#include <math.h>
+﻿/* slanth - Norm of Hessenberg matrix */
 LAPACK_AUX void slanth_(char *norm, int *n, float *a, int *lda,
                            float *work) {
   float nrmval = 0.0f;
@@ -13,5 +12,6 @@ LAPACK_AUX void slanth_(char *norm, int *n, float *a, int *lda,
     }
   }
 }
+
 
 

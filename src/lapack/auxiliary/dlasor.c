@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlasor.c
  * @brief DLASOR - Sort eigenvalues (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void dlasor_(char *id, int *n, double *d, int *info) {
@@ -24,5 +23,6 @@ LAPACK_AUX void dlasor_(char *id, int *n, double *d, int *info) {
     }
   }
 }
+
 
 

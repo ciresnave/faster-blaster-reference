@@ -1,4 +1,4 @@
-/* csymmx - Symmetric matrix multiply extended */
+﻿/* csymmx - Symmetric matrix multiply extended */
 LAPACK_AUX void csymmx_(char *side, char *uplo, int *m, int *n, float *alpha,
                            float *a, int *lda, float *b, int *ldb, float *beta,
                            float *c, int *ldc) {
@@ -10,5 +10,6 @@ LAPACK_AUX void csymmx_(char *side, char *uplo, int *m, int *n, float *alpha,
     }
   }
 }
+
 
 

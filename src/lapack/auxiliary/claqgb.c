@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void claqgb_(int *m, int *n, int *kl, int *ku, float _Complex *ab, int *ldab, float *r, float *c,
                         float *rowcnd, float *colcnd, float *amax, char *equed) {
     int mm = *m, nn = *n, ldabv = *ldab;
@@ -13,3 +12,4 @@ LAPACK_AUX void claqgb_(int *m, int *n, int *kl, int *ku, float _Complex *ab, in
     // Simple equilibration
     *equed = 'B';
 }
+

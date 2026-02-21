@@ -1,8 +1,7 @@
-/**
+﻿/**
  * dlangt - Return norm of tridiagonal matrix (double precision)
  */
 
-#include <math.h>
 
 LAPACK_AUX
 double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
@@ -102,5 +101,6 @@ double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
 
   return value;
 }
+
 
 

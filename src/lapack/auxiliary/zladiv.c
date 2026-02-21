@@ -1,7 +1,6 @@
-/* zladiv - Complex division with scaling to avoid overflow */
+﻿/* zladiv - Complex division with scaling to avoid overflow */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zladiv_(double *x_re, double *x_im, double *y_re,
                            double *y_im, double *res_re, double *res_im) {
   if (!x_re || !x_im || !y_re || !y_im || !res_re || !res_im)
@@ -35,5 +34,6 @@ LAPACK_AUX void zladiv_(double *x_re, double *x_im, double *y_re,
     *res_im = (b * ratio - a) / denom;
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DGETRF - Compute LU factorization (double precision)
  *
@@ -90,3 +89,5 @@ int dgetrf_ref(int m, int n, double *a, int lda, int *ipiv) {
     
     return info;
 }
+
+

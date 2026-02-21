@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int spotrf_ref(char uplo, int n, float *a, int lda, int *info);
 int strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
@@ -86,3 +85,5 @@ int ssygvd_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float 
 
     return 0;
 }
+
+

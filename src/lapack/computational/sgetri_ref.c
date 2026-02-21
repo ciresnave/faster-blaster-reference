@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * Forward declarations of BLAS/LAPACK operations
  */
@@ -83,3 +82,5 @@ int sgetri_ref(int n, float *a, int lda, const int *ipiv) {
     
     return info;
 }
+
+

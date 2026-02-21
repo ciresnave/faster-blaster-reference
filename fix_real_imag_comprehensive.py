@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix all .real and .imag member accesses to use C23 complex functions.
 
@@ -99,3 +99,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

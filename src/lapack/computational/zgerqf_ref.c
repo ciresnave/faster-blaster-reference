@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * Forward declarations
@@ -52,3 +51,4 @@ int zgerqf_ref(int m, int n, double _Complex *a, int lda, double _Complex *tau) 
     
     return 0;
 }
+

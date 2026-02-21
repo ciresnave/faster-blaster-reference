@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 LAPACK_AUX void dlaset_(char *uplo, int *m, int *n, double *alpha,
                            double *beta, double *a, int *lda) {
   int mm = *m, nn = *n, ldav = *lda;
@@ -28,5 +28,6 @@ LAPACK_AUX void dlaset_(char *uplo, int *m, int *n, double *alpha,
     a[i + i * ldav] = bet;
   }
 }
+
 
 

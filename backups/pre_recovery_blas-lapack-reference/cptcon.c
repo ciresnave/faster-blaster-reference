@@ -1,6 +1,5 @@
-/* cptcon - Estimate reciprocal condition number of Hermitian positive definite
+﻿/* cptcon - Estimate reciprocal condition number of Hermitian positive definite
  * tridiagonal */
-#include <math.h>
 
 LAPACK_AUX void cptcon_(int *n, float *d, float *e, float *anorm,
                            float *rcond, float *work, int *info) {
@@ -57,5 +56,6 @@ LAPACK_AUX void cptcon_(int *n, float *d, float *e, float *anorm,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

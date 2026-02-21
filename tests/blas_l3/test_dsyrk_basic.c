@@ -1,4 +1,4 @@
-
+﻿
 /* Auto-generated test for dsyrk */
 #include "../test_common.h"
 #include <stdio.h>
@@ -19,8 +19,9 @@ static void test_dsyrk_basic(void) {
         /* A = [1 2; 3 4] (col-major: 1,3,2,4) */
         double a[] = {1.0, 3.0, 2.0, 4.0}; /* 2x2 col-major */
         double c[4] = {0.0, 0.0, 0.0, 0.0};
-        /* Expected C = A * A^T = [[5,11],[11,25]] stored col-major */
-        double expected[] = {5.0, 11.0, 11.0, 25.0};
+        /* Expected C = A * A^T upper triangular part only (uplo='U')
+         * Full: [[5,11],[11,25]], but only upper tri is set, lower stays 0 */
+        double expected[] = {5.0, 0.0, 11.0, 25.0};
 
         dsyrk_(&uplo, &trans, &n, &k, &alpha, a, &lda, &beta, c, &ldc);
         ASSERT_TRUE(compare_double_array(c, expected, 4, 1e-12), "dsyrk result");

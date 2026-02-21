@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
 void dtbsv_(const char *uplo, const int *n, const int *k, const double *alpha,
              const double *A, const int *lda, const double *x, const int *incx,
@@ -27,3 +27,4 @@ void dtbsv_(const char *uplo, const int *n, const int *k, const double *alpha,
         }
     }
 }
+

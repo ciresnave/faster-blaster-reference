@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* chpr - Hermitian packed rank-1 update (complex single) */
@@ -43,3 +43,4 @@ void chpr_(char *uplo, int *n, float *alpha, float_complex *x, int *incx, float_
         }
     }
 }
+

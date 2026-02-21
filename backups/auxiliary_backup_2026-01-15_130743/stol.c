@@ -1,5 +1,4 @@
-/* stol - Compute relative tolerance */
-#include <math.h>
+﻿/* stol - Compute relative tolerance */
 
 LAPACK_AUX void stol_(float *a, float *eps, float *tol) {
   if (!a || !eps || !tol)
@@ -12,5 +11,6 @@ LAPACK_AUX void stol_(float *a, float *eps, float *tol) {
   if (*tol < *eps)
     *tol = *eps;
 }
+
 
 

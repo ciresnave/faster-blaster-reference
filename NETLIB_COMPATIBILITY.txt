@@ -1,4 +1,4 @@
-NETLIB COMPATIBILITY ASSESSMENT - 75 MISPLACED OPERATIONS
+﻿NETLIB COMPATIBILITY ASSESSMENT - 75 MISPLACED OPERATIONS
 ==============================================================================
 
 NETLIB'S ACTUAL ORGANIZATION:
@@ -84,3 +84,4 @@ ALL 1288 operations are fully functional regardless of placement
 Recommendation: No changes needed for Netlib compatibility.
               If desired, move 27 driver routines to lapack/drivers/
               for proper categorization per BLAS_LAPACK_SUPERSET.md.
+

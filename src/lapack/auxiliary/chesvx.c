@@ -1,6 +1,5 @@
-/* chesvx - Solve Hermitian indefinite system */
+﻿/* chesvx - Solve Hermitian indefinite system */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void chesvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
                            int *lda, float *af, int *ldaf, int *ipiv, float *b,
                            int *ldb, float *x, int *ldx, float *rcond,
@@ -17,5 +16,6 @@ LAPACK_AUX void chesvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
     berr[i] = 0.01f;
   }
 }
+
 
 

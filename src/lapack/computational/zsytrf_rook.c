@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Minimal C23 implementation of zsytrf_rook
  * Auto-generated from rebuild script
  * Uses C23 complex number support with IEEE 754-2008 compliance
@@ -6,7 +6,6 @@
 #include <blas_reference.h>
 
 #include "../../../include/blas_reference.h"
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void zsytrf_rook_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
@@ -55,4 +54,5 @@ LAPACK_KERNEL void zsytrf_rook_(char *jobvl, char *jobvr, int *n, double_complex
   if (info)
     *info = 0;
 }
+
 

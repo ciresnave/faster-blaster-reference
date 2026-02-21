@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clagtf_(int *n, float_complex *a, float_complex *lambda,
                            float_complex *b, float_complex *c,
                            float_complex *tol, float_complex *d, int *in,
@@ -14,5 +14,6 @@ LAPACK_AUX void clagtf_(int *n, float_complex *a, float_complex *lambda,
     b[k + 1] -= a[k] * d[k];
   }
 }
+
 
 

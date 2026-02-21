@@ -12,9 +12,9 @@ static void test_sgesv__basic(void) {
         int n = 2, nrhs = 1, lda = 2, ldb = 2;
         int ipiv[2];
         int info = 0;
-        float a[] = {float(3), float(1), float(1), float(2)}; /* [3 1;1 2] col-major */
-        float b[] = {float(9), float(8)}; /* RHS */
-        float expected[] = {float(2), float(3)};
+        float a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
+        float b[] = {9, 8}; /* RHS */
+        float expected[] = {2, 3};
 
         sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
         ASSERT_TRUE(info == 0, "sgesv_ returned info==0");
@@ -28,3 +28,4 @@ int main(void) {
     print_test_summary("sgesv_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

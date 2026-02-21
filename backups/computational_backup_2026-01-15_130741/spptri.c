@@ -1,5 +1,4 @@
-/* SPPTRI: Invert packed positive definite matrix using Cholesky (single) */
-#include <math.h>
+﻿/* SPPTRI: Invert packed positive definite matrix using Cholesky (single) */
 #include <string.h>
 
 extern void stptri_(const char *uplo, const char *diag, const int *n, float *ap,
@@ -75,4 +74,5 @@ LAPACK_KERNEL void spptri_(const char *uplo, const int *n, float *ap, int *info)
     }
   }
 }
+
 

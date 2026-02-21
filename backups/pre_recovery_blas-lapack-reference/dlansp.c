@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
   int nn = *n;
@@ -38,5 +37,6 @@ double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
 
   return value;
 }
+
 
 

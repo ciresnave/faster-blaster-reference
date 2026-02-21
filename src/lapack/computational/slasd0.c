@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLASD0 - Divide-and-conquer SVD initialization
  *
  * Computes the singular values of an upper bidiagonal matrix B
@@ -10,7 +10,6 @@
  */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -100,4 +99,5 @@ LAPACK_KERNEL void slasd0_(const int *n, const int *sqre, float *d, const float 
   slasd1_(&nl, &nr, &sqreval, d, &alpha, &beta, u, ldu, vt, ldvt, iwork,
           &iwork[nval], work, info);
 }
+
 

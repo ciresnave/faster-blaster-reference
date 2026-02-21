@@ -1,4 +1,4 @@
-# BLAS/LAPACK Reference Implementation - Build Summary
+﻿# BLAS/LAPACK Reference Implementation - Build Summary
 
 ## Status: ✅ Successfully Compiled
 
@@ -154,3 +154,4 @@ build/Release/blas_lapack_reference.dll
 **Build Time**: ~5 minutes  
 **Compiler Version**: MSVC 19.44 (VS2022)  
 **Status**: ✅ Ready for Production
+

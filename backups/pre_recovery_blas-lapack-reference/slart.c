@@ -1,5 +1,4 @@
-/* slart - Givens row/column multiplication */
-#include <math.h>
+﻿/* slart - Givens row/column multiplication */
 LAPACK_AUX void slart_(int *m, int *n, float *c, float *s, float *a,
                           int *lda) {
   if (*m <= 0 || *n <= 0)
@@ -10,5 +9,6 @@ LAPACK_AUX void slart_(int *m, int *n, float *c, float *s, float *a,
     a[i + *n * (*lda)] = -(*s) * tmp + *c * a[i + *n * (*lda)];
   }
 }
+
 
 

@@ -1,8 +1,7 @@
-/* dggbak */
+﻿/* dggbak */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dggbak_(const char *job, const char *side, const int *n, const int *ilo,
@@ -26,4 +25,5 @@ LAPACK_KERNEL void dggbak_(const char *job, const char *side, const int *n, cons
     return;
   }
 }
+
 

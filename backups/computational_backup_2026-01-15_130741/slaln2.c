@@ -1,5 +1,4 @@
-/* slaln2 - Solve 2×2 linear system */
-#include <math.h>
+﻿/* slaln2 - Solve 2×2 linear system */
 LAPACK_KERNEL void slaln2_(int *ltrans, int *na, int *nw, float *smin, float *ca, float *a,
              int *lda, float *d1, float *d2, float *b, int *ldb, float *wl,
              float *wr, float *x, int *ldx, float *scale, float *xnorm,
@@ -36,4 +35,5 @@ LAPACK_KERNEL void slaln2_(int *ltrans, int *na, int *nw, float *smin, float *ca
   *xnorm = 0.0f;
   *info = 0;
 }
+
 

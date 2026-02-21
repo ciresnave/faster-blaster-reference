@@ -1,6 +1,5 @@
-/* sggbal */
+﻿/* sggbal */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void sggbal_(const char *job, const int *n, float *a, const int *lda, float *b,
@@ -31,4 +30,5 @@ LAPACK_KERNEL void sggbal_(const char *job, const int *n, float *a, const int *l
     rscale[i] = 1.0f;
   }
 }
+
 

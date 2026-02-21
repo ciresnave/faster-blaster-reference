@@ -1,8 +1,7 @@
-/* Vector Givens */
+﻿/* Vector Givens */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 /* DLARTV - Apply sequence of Givens rotations to vectors (double precision)
    N: Number of rotations
@@ -39,4 +38,5 @@ LAPACK_KERNEL void dlartv_(const int *n, double *x, const int *incx, double *y,
     y[i * incy_val] = yi_new;
   }
 }
+
 

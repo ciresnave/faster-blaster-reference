@@ -1,5 +1,4 @@
-/* slates - Triangular test matrix */
-#include <math.h>
+﻿/* slates - Triangular test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void slates_(char *uplo, int *n, float *a, int *lda) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void slates_(char *uplo, int *n, float *a, int *lda) {
     }
   }
 }
+
 
 

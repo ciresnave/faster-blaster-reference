@@ -1,4 +1,4 @@
-/**
+﻿/**
  * STPRFS - Provide error bounds for triangular packed system solution
  *
  * PURPOSE:
@@ -7,7 +7,6 @@
  */
 #include <blas_reference.h>
 
-#include <math.h>
 
 LAPACK_KERNEL void stprfs_(const char *uplo, const char *trans, const char *diag, int *n,
              int *nrhs, float *ap, float *b, int *ldb, float *x, int *ldx,
@@ -68,4 +67,5 @@ LAPACK_KERNEL void stprfs_(const char *uplo, const char *trans, const char *diag
     berr[j] = eps;
   }
 }
+
 

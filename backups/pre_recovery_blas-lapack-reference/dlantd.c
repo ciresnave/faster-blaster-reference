@@ -1,5 +1,4 @@
-/* dlantd - Double precision diagonal matrix norm */
-#include <math.h>
+﻿/* dlantd - Double precision diagonal matrix norm */
 LAPACK_AUX void dlantd_(char *norm, int *n, double *d) {
   double nrmval = 0.0;
   for (int i = 0; i < *n; i++) {
@@ -8,5 +7,6 @@ LAPACK_AUX void dlantd_(char *norm, int *n, double *d) {
       nrmval = absval;
   }
 }
+
 
 

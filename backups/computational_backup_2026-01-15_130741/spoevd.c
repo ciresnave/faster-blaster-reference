@@ -1,5 +1,4 @@
-/* spoevd */
-#include <math.h>
+﻿/* spoevd */
 LAPACK_KERNEL void spoevd_(const char *jobz, const char *uplo, int *n, float *ap, float *w,
              float *z, int *ldz, float *work, int *lwork, int *iwork,
              int *liwork, int *info) {
@@ -34,4 +33,5 @@ LAPACK_KERNEL void spoevd_(const char *jobz, const char *uplo, int *n, float *ap
     }
   }
 }
+
 

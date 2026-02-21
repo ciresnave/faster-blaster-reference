@@ -1,4 +1,4 @@
-"""Add blas_reference.h include to auxiliary files missing it"""
+﻿"""Add blas_reference.h include to auxiliary files missing it"""
 import os
 import glob
 
@@ -37,3 +37,4 @@ for filepath in files:
         print(f"Error processing {filepath}: {e}")
 
 print(f"\nFixed {fixed_count} files")
+

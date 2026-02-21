@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Final LAPACK Implementation Generator
 Creates proper stub implementations with correct parameter handling.
@@ -123,3 +123,4 @@ for op_name in operations:
 print(f"\n✅ All {created} implementations generated successfully!")
 print(f"   All stubs have proper signatures and error handling")
 print(f"   Location: src/lapack/computational/")
+

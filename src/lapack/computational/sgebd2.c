@@ -1,4 +1,4 @@
-/* SGEBD2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SGEBD2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sgebd2_(int *info)
 {
@@ -7,3 +7,4 @@ void sgebd2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

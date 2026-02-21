@@ -1,7 +1,6 @@
-/* Bidiagonal SVD */
+﻿/* Bidiagonal SVD */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
              double *d, double *e, double *vt, int *ldvt, double *u, int *ldu,
              double *c, int *ldc, double *work, int *info) {
@@ -41,4 +40,5 @@ LAPACK_KERNEL void dlasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *
       d[i] = -d[i]; /* Ensure non-negative */
   }
 }
+
 

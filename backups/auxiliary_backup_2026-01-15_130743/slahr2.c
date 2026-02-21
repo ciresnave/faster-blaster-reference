@@ -1,4 +1,4 @@
-/* slahr2 - Reduce columns to Hessenberg form (blocked) */
+﻿/* slahr2 - Reduce columns to Hessenberg form (blocked) */
 LAPACK_AUX void slahr2_(int *n, int *k, int *nb, float *a, int *lda,
                            float *tau, float *t, int *ldt, float *y, int *ldy) {
   if (!n || !k || !nb || !a || !lda || !tau || !t || !ldt || !y || !ldy)
@@ -36,5 +36,6 @@ LAPACK_AUX void slahr2_(int *n, int *k, int *nb, float *a, int *lda,
     }
   }
 }
+
 
 

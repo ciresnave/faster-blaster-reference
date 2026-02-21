@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file zconst.c
  * @brief ZCONST - Set complex matrix to constant value
  * Fills matrix with specified complex constant
  */
 
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
                            double *a, int *lda) {
   if (!a || !alpha_re || !alpha_im)
@@ -24,5 +23,6 @@ LAPACK_AUX void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
     }
   }
 }
+
 
 

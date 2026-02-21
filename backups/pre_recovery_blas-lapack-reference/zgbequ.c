@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgbequ - Band equilibration for double_complex matrices */ #include<        \
 LAPACK_AUX
     math.h> void                                                               \
@@ -36,5 +36,6 @@ zgbequ_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r,      \
              // max_col);     *rowcnd = (max_row > 0.0) ? (float)(1.0 / max_row)
              // : 1.0f;     *colcnd = (max_col > 0.0) ? (float)(1.0 / max_col)
              // : 1.0f; }
+
 
 

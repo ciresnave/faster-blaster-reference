@@ -1,6 +1,5 @@
-/* CGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgeql2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgeql2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

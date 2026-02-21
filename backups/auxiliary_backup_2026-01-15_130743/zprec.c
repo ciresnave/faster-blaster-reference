@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zprec - Check precision/conditioning of double_complex matrix */ #include<  \
 LAPACK_AUX
     math.h> #include<float.h> void                                             \
@@ -13,5 +13,6 @@ zprec_(int *n, double *a, int *lda, int *info){                                \
                      // double mag = sqrt(ar*ar + ai*ai);                  if
                      // (mag < eps) {             *info = i + 1;  // 1-based
                      // index             return;         }     } }
+
 
 

@@ -1,6 +1,5 @@
-/* dgtrfs */
+﻿/* dgtrfs */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dgtrfs_(const char *trans, const int *n, const int *nrhs, const double *dl,
@@ -36,4 +35,5 @@ LAPACK_KERNEL void dgtrfs_(const char *trans, const int *n, const int *nrhs, con
     berr[j] = 1e-13;
   }
 }
+
 

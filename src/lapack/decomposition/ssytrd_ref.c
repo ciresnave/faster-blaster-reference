@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* SSYTRD - Reduce a real symmetric matrix to tridiagonal form */
@@ -139,3 +139,5 @@ void ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *
 
     return;
 }
+
+

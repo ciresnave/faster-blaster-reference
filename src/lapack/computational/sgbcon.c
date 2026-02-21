@@ -1,6 +1,5 @@
-/* sgbcon - estimate condition number of banded matrix (single precision) */
+﻿/* sgbcon - estimate condition number of banded matrix (single precision) */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgbcon_(const char *norm, const int *n, const int *kl, const int *ku,
              const float *AB, const int *ldab, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
@@ -42,4 +41,5 @@ LAPACK_KERNEL void sgbcon_(const char *norm, const int *n, const int *kl, const 
 
   *rcond = rcondest;
 }
+
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * DORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
  * factorization
@@ -83,4 +82,5 @@ LAPACK_KERNEL void dorgql_(const int *m, const int *n, const int *k, double *A,
     A[row + l * *lda] = aii;
   }
 }
+
 

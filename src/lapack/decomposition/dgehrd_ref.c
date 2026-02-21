@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* DGEHRD_REF: Double precision general matrix to Hessenberg form */
 
 int dgehrd_ref(int n, int ilo, int ihi, double *a, int lda, double *tau) {
@@ -89,3 +88,5 @@ int dgehrd_ref(int n, int ilo, int ihi, double *a, int lda, double *tau) {
 
     return 0;
 }
+
+

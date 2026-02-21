@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void spotrs_(const char *uplo, const int *n, const int *nrhs, const float *A,
              const int *lda, float *B, const int *ldb, int *info) {
@@ -65,4 +64,5 @@ LAPACK_KERNEL void spotrs_(const char *uplo, const int *n, const int *nrhs, cons
     }
   }
 }
+
 

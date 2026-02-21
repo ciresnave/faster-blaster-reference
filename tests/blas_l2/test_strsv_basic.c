@@ -1,4 +1,4 @@
-
+﻿
 /* Auto-generated test for strsv */
 #include "../test_common.h"
 #include <stdio.h>
@@ -34,8 +34,9 @@ static void test_strsv_basic(void) {
 
         /* U = [1 2; 0 3] stored column-major */
         float a[] = {1.0f, 0.0f, 2.0f, 3.0f};
-        /* Solve U^T * x = b. Let x_true = [1,1], b = U^T * x_true */
-        float b[] = {1.0f + 2.0f, 0.0f + 3.0f}; /* [3,3] */
+        /* Solve U^T * x = b. Let x_true = [1,1], b = U^T * x_true
+         * U^T = [[1,0],[2,3]], b = U^T*[1,1] = [1*1+0*1, 2*1+3*1] = [1,5] */
+        float b[] = {1.0f, 5.0f}; /* [1,5] */
         float x[2] = {b[0], b[1]};
         float expected[] = {1.0f, 1.0f};
 

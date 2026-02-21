@@ -1,6 +1,5 @@
-/* smatpow - Compute matrix to a power */
+﻿/* smatpow - Compute matrix to a power */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void smatpow_(int *n, float *a, int *lda, float *p, float *result,
               int *ldresult, int *info) {
   int n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
@@ -23,4 +22,5 @@ LAPACK_KERNEL void smatpow_(int *n, float *a, int *lda, float *p, float *result,
   }
   *info = 0;
 }
+
 

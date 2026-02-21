@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZSUM - Sum of vector elements (complex double) */
 
@@ -33,3 +32,4 @@ double _Complex zsum_(const int *n_ptr, const double _Complex *x, const int *inc
 double _Complex cblas_zsum(int n, const double _Complex *x, int incx) {
     return zsum_ref(n, x, incx);
 }
+

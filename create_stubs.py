@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate stub files for all missing BLAS and LAPACK operations"""
 
 import os
@@ -270,3 +270,4 @@ for category, count in created.items():
     print(f"{category}: {count} files created")
 print(f"\nTotal: {sum(created.values())} stub files created")
 print("=" * 80)
+

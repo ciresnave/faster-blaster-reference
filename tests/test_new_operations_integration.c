@@ -1,4 +1,4 @@
-/* Integration test: Verify all 40 new operations link correctly */
+﻿/* Integration test: Verify all 40 new operations link correctly */
 #include <stdio.h>
 
 /* Declare all 40 new operations for link verification */
@@ -85,3 +85,4 @@ int main() {
     printf("Integration test: PASSED\n");
     return 0;
 }
+

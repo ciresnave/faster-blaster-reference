@@ -1,5 +1,4 @@
-/* DPPTRS: Solve packed positive definite system (double) */
-#include <math.h>
+﻿/* DPPTRS: Solve packed positive definite system (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -81,4 +80,5 @@ LAPACK_KERNEL void dpptrs_(const char *uplo, const int *n, const int *nrhs, cons
     }
   }
 }
+
 

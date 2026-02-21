@@ -1,6 +1,5 @@
-/* sgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
+﻿/* sgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgeev2_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *wr,
              float *wi, float *vl, int *ldvl, float *vr, int *ldvr, float *work,
              int *lwork, int *info) {
@@ -51,4 +50,5 @@ LAPACK_KERNEL void sgeev2_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
   }
   *info = 0;
 }
+
 

@@ -1,8 +1,6 @@
 /* dpcon - Estimate condition number of symmetric matrix after Bunch-Kaufman
  * factorization */
-#include <ctype.h>
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void dpcon_(char *uplo, int *n, double *ap, int *ipiv,
                           double *anorm, double *rcond, double *work,
@@ -56,5 +54,6 @@ LAPACK_AUX void dpcon_(char *uplo, int *n, double *ap, int *ipiv,
 
   *rcond = 1.0 / (anormm * ainvnorm);
 }
+
 
 

@@ -1,5 +1,4 @@
-/* dmlm - Double precision matrix multiply C := A*B */
-#include <math.h>
+﻿/* dmlm - Double precision matrix multiply C := A*B */
 LAPACK_AUX void dmlm_(int *m, int *n, int *k, double *a, int *lda, double *b,
                          int *ldb, double *c, int *ldc) {
   if (*m <= 0 || *n <= 0 || *k <= 0)
@@ -21,5 +20,6 @@ LAPACK_AUX void dmlm_(int *m, int *n, int *k, double *a, int *lda, double *b,
     }
   }
 }
+
 
 

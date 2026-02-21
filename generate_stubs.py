@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Ultra-mega operation generator - creates 100+ placeholder operations
 to rapidly expand coverage. These are mostly placeholders that establish
@@ -76,7 +76,7 @@ def gen_lapack_reduction_ops():
         ]
     }
     
-    template = '''#include <math.h>
+    template = '''#
 #include <blas_reference.h>
 
 void {name}_(const char *{param1}, const int *{param2}, {prec} *A, const int *lda,
@@ -95,7 +95,7 @@ void {name}_(const char *{param1}, const int *{param2}, {prec} *A, const int *ld
         section_dir.mkdir(parents=True, exist_ok=True)
         
         for name, prec, desc in ops_list:
-            code = f'''#include <math.h>
+            code = f'''#
 #include <blas_reference.h>
 
 void {name}_(const int *m, const int *n, {prec} *A, const int *lda,
@@ -256,3 +256,4 @@ if __name__ == "__main__":
     
     total = c
     print(f"\n✅ Total: 100+ operations created")
+

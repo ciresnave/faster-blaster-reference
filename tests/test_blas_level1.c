@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_blas_level1.c - Comprehensive tests for BLAS Level 1 operations
  *
  * Tests all 56 BLAS Level 1 operations across single/double precision
@@ -19,7 +19,6 @@
  */
 
 #include "test_common.h"
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -401,3 +400,4 @@ int main(int argc, char **argv) {
 
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

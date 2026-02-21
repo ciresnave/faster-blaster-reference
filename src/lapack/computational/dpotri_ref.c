@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DPOTRI - Compute matrix inverse from Cholesky factorization (double precision)
  *
@@ -108,3 +107,5 @@ int dpotri_ref(char uplo, int n, double *a, int lda) {
     
     return 0;
 }
+
+

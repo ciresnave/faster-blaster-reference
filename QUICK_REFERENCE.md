@@ -1,4 +1,4 @@
-# LAPACK Computational Status: Quick Reference Card
+﻿# LAPACK Computational Status: Quick Reference Card
 
 **Date**: 2025-01-10 | **Project**: blas-lapack-reference
 
@@ -230,3 +230,4 @@ Refer to:
 **Confidence**: HIGH (based on systematic analysis of 850 files)
 
 Print this card and post it in your workspace! 📌
+

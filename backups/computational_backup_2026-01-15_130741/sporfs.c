@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPORFS - Improve computed solution and provide error bounds for symmetric
  * positive definite system
  *
@@ -7,7 +7,6 @@
  * coefficient matrix is symmetric positive definite, and provides error bounds.
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void sporfs_(const char *uplo, const int *n, const int *nrhs, const float *a,
@@ -87,4 +86,5 @@ LAPACK_KERNEL void sporfs_(const char *uplo, const int *n, const int *nrhs, cons
     berr[j] = eps * anorm;
   }
 }
+
 

@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file slasv2.c
  * @brief SLASV2 - Compute SVD of 2x2 triangular matrix
  * Given F, G, H, computes singular values and vectors
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void slasv2_(const float *f, const float *g, const float *h,
                            float *ssmin, float *ssmax, float *snr, float *csr,
@@ -47,5 +46,6 @@ LAPACK_AUX void slasv2_(const float *f, const float *g, const float *h,
     *snl = *snr = 0.0f;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlatrz_(int *m, int *n, int *l, double *a, int *lda, double *tau, double *work) {
     int mm = *m, nn = *n, ll = *l, ldav = *lda;
 
@@ -9,3 +9,4 @@ LAPACK_AUX void dlatrz_(int *m, int *n, int *l, double *a, int *lda, double *tau
         tau[i] = 0.0;
     }
 }
+

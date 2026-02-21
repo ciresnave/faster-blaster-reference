@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /* ssytrs - Solve A*X=B using factorization from ssytrf */
 LAPACK_KERNEL void ssytrs_(const char *uplo, const int *n, const int *nrhs, const float *a,
@@ -243,4 +242,5 @@ else {
   }
 }
 }
+
 

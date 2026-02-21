@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Unminify and decorate BLAS files
@@ -101,3 +101,4 @@ foreach ($file in $minified_files) {
 Write-Host ""
 Write-Host "✅ Formatted $success files" -ForegroundColor Green
 Write-Host ""
+

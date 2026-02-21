@@ -1,10 +1,9 @@
-/**
+﻿/**
  * DLASD3 - Solve secular equation and compute singular vectors (double
  * precision) Same algorithm as SLASD3 but with double precision.
  */
 
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
@@ -74,4 +73,5 @@ LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, doubl
     }
   }
 }
+
 

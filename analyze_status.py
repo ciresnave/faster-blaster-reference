@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Analyze LAPACK Computational Routine Implementation Status
 Compare BLAS_LAPACK_SUPERSET.md against actual src/lapack/computational implementations
@@ -181,3 +181,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

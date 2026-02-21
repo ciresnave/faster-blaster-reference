@@ -1,4 +1,4 @@
-================================================================================
+﻿================================================================================
 CROSS-REFERENCE VERIFICATION
 BLAS_LAPACK_SUPERSET.md vs. blas-lapack-reference Implementation
 ================================================================================
@@ -139,3 +139,4 @@ Coverage: 96.74%
   [LAPACK Auxiliary] zlarzb
   [LAPACK Auxiliary] zlarzt
   [LAPACK Auxiliary] zlatdf
+

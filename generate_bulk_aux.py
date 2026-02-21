@@ -1,4 +1,4 @@
-"""
+﻿"""
 Comprehensive bulk generation of remaining LAPACK auxiliary operations
 This script generates reference implementations for all missing auxiliary routines.
 """
@@ -21,7 +21,7 @@ lascl_ops = {
 }
 
 for name, (dtype, fabs_func, suffix) in lascl_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 #include <string.h>
 void {name}_(char *type, int *kl, int *ku, {dtype} *cfrom, {dtype} *cto, int *m, int *n, {dtype} *a, int *lda, int *info) {{
     *info = 0;
@@ -50,7 +50,7 @@ lassq_ops = [
 ]
 
 for name, rtype, dtype, fabs_func in lassq_ops:
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *n, {dtype} *x, int *incx, {rtype} *scale, {rtype} *sumsq) {{
     int nn = *n, inc = *incx;
     if (nn <= 0 || inc <= 0) return;
@@ -87,7 +87,7 @@ larfg_ops = {
 
 for name, (dtype, fabs_func, sqrt_func, suffix) in larfg_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 void {name}_(int *n, {dtype} *alpha, {dtype} *x, int *incx, {dtype} *tau) {{
     int nn = *n;
@@ -136,7 +136,7 @@ lartg_ops = {
 
 for name, (dtype, fabs_func, sqrt_func, suffix) in lartg_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 void {name}_({dtype} *f, {dtype} *g, {rtype} *cs, {dtype} *sn, {dtype} *r) {{
     {rtype} safmin = 1e-{"38" if suffix == "f" else "308"}{suffix};
@@ -230,3 +230,4 @@ void {name}_(char *side, int *m, int *n, {dtype} *v, int *incv, {dtype} *tau, {d
 print(f"Generated {generated} auxiliary operations")
 print("Remaining operations require more complex implementations")
 print("The generated operations provide the foundational functionality")
+

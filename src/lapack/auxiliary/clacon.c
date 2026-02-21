@@ -1,7 +1,6 @@
-/* Estimator for matrix norm via random sampling */
+﻿/* Estimator for matrix norm via random sampling */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 
 static float magnitude_f(float_complex c) {
@@ -88,3 +87,4 @@ LAPACK_AUX void dlacon_(int *n, double *v, double *x, double *est, int *kase) {
         }
     }
 }
+

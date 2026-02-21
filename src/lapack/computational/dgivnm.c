@@ -2,9 +2,7 @@
  * (double) Computes c, s, r such that [ c s ]*[a] = [r] with proper scaling to
  * avoid overflow */
 #include <blas_reference.h>
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgivnm_(double *a, double *b, double *c, double *s, double *r) {
   double abs_a = fabs(*a);
@@ -45,4 +43,5 @@ LAPACK_KERNEL void dgivnm_(double *a, double *b, double *c, double *s, double *r
   *c = *a / *r;
   *s = *b / *r;
 }
+
 

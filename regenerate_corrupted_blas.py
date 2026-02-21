@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate proper C23 BLAS reference implementations"""
 
 import os
@@ -88,7 +88,6 @@ for pattern in ['src/blas/**/*.c', 'src/lapack/**/*.c']:
                 impl = all_impls.get(base, '')
                 
                 new_content = f'''#include <blas_reference.h>
-#include <math.h>
 
 {impl}
 '''
@@ -98,3 +97,4 @@ for pattern in ['src/blas/**/*.c', 'src/lapack/**/*.c']:
                 print(f'  Regenerated {base}')
 
 print('Done!')
+

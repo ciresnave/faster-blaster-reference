@@ -1,4 +1,4 @@
-# WEEK 1 QUICK START: Implementation Roadmap
+﻿# WEEK 1 QUICK START: Implementation Roadmap
 
 **Your Complete Week 1 Action Plan** - Copy/Paste Ready Commands
 
@@ -113,7 +113,6 @@ Use **DETAILED_TESTING_SPECIFICATION.md** Section 1, Example 1 as template.
 Quick template:
 ```c
 #include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include "../common/test_helpers.h"
 #include "../../include/faster-blaster.h"
@@ -426,3 +425,4 @@ fb_status_t scopy_(...) {
 ---
 
 **You've got this! Let's go build something amazing. 🚀**
+

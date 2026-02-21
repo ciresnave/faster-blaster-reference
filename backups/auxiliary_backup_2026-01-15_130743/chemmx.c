@@ -1,4 +1,4 @@
-/* chemmx - Extended Hermitian matrix multiply for complex single precision */
+﻿/* chemmx - Extended Hermitian matrix multiply for complex single precision */
 #include "blas_complex.h"
 #include <ctype.h>
 LAPACK_AUX void chemmx_(char *side, char *uplo, int *m, int *n, float *alpha,
@@ -115,5 +115,6 @@ LAPACK_AUX void chemmx_(char *side, char *uplo, int *m, int *n, float *alpha,
     }
   }
 }
+
 
 

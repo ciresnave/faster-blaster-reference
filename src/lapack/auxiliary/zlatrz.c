@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
                         double _Complex *work) {
     int mm = *m, nn = *n, ll = *l, ldav = *lda;
@@ -12,3 +11,4 @@ LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, do
         tau[i] = 0.0;
     }
 }
+

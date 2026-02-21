@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 
 /* Helper: Complex conjugation for double precision */
@@ -97,3 +97,4 @@ BLAS_L2_KERNEL void ztrsv_(char *uplo, char *trans, char *diag, int *n, double_c
         return;
     ztrsv_ref(*uplo, *trans, *diag, *n, a, *lda, x, *incx);
 }
+

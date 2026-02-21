@@ -1,7 +1,6 @@
-/* zlacn2 - Complex 1-norm estimation via power iteration */
+﻿/* zlacn2 - Complex 1-norm estimation via power iteration */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 LAPACK_AUX void zlacn2_(int *n, double *v, double *x, double *est, int *kase,
                            int *isave) {
@@ -90,5 +89,6 @@ LAPACK_AUX void zlacn2_(int *n, double *v, double *x, double *est, int *kase,
 
   *kase = 0;
 }
+
 
 

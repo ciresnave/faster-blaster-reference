@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Simple band equilibration: row/col max norms */
 LAPACK_KERNEL void dgbequ_(const int *m, const int *n, const int *kl, const int *ku,
              const double *ab, const int *ldab, double *r, double *c,
@@ -84,4 +83,5 @@ LAPACK_KERNEL void dgbequ_(const int *m, const int *n, const int *kl, const int 
   *rowcnd = rmin / rmax;
   *colcnd = cmin / cmax;
 }
+
 

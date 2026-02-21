@@ -1,4 +1,4 @@
-# GMP/MPFR Integration - Technical Architecture & Lessons
+﻿# GMP/MPFR Integration - Technical Architecture & Lessons
 
 ## Architecture Overview
 
@@ -67,7 +67,6 @@ test_gmp_precision.c
     ↓
 #include <gmp.h>           (→ __declspec(dllimport) declarations)
 #include <mpfr.h>          (→ __declspec(dllimport) declarations)
-#include <math.h>
 #include <stdio.h>
     ↓
 Preprocessor Output: Expanded macros, DLL import markers
@@ -379,3 +378,4 @@ endif()
 ✅ **Precision Model**: Software arbitrary precision (MPFR) provides exact arithmetic  
 
 **Result**: Robust, reproducible GMP/MPFR integration enabling arbitrary precision testing.
+

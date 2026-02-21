@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * CGETRS - Solve linear system using LU factorization (complex single precision)
@@ -145,3 +144,4 @@ int cgetrs_ref(char trans, int n, int nrhs, const float _Complex *a, int lda,
     
     return 0;
 }
+

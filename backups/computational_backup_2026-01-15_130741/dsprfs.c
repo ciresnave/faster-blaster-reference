@@ -1,6 +1,5 @@
-/* dsprfs - Refine solution to packed symmetric linear system A*X = B (double
+﻿/* dsprfs - Refine solution to packed symmetric linear system A*X = B (double
  * precision) */
-#include <math.h>
 LAPACK_KERNEL void dsprfs_(const char *uplo, const int *n, const int *nrhs, const double *ap,
              const double *afp, const int *ipiv, const double *b,
              const int *ldb, double *x, const int *ldx, double *ferr,
@@ -139,4 +138,5 @@ LAPACK_KERNEL void dsprfs_(const char *uplo, const int *n, const int *nrhs, cons
 }
 }
 }
+
 

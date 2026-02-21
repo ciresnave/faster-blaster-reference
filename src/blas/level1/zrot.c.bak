@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zrot - Apply plane rotation (complex double) */ #include                    \
     "blas_complex.h" void                                                      \
     zrot_(int *n, double_complex *zx, int *incx, double_complex *zy,           \
@@ -13,3 +13,4 @@
                  i++){temp = (*c) * zx[ix] + (*s) * zy[iy];                    \
                       zy[iy] = (*c) * zy[iy] - conj(*s) * zx[ix];              \
                       zx[ix] = temp; ix += *incx; iy += *incy;}}}
+

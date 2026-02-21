@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file srscl.c
  * @brief SRSCL - Rescale vector: x := (1/alpha) * x
  * Multiplies an n-element vector x by the reciprocal of alpha, avoiding
  * overflow
  */
 
-#include <math.h>
 
 LAPACK_AUX void srscl_(int *n, float *alpha, float *x, int *incx) {
   if (*n <= 0)
@@ -35,5 +34,6 @@ LAPACK_AUX void srscl_(int *n, float *alpha, float *x, int *incx) {
     }
   }
 }
+
 
 

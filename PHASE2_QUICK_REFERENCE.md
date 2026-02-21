@@ -1,4 +1,4 @@
-# Phase 2 Quick Reference - Command Cheatsheet
+﻿# Phase 2 Quick Reference - Command Cheatsheet
 
 **Date**: January 15, 2026  
 **Purpose**: Quick reference for Phase 2 Week 1 implementation and testing
@@ -31,7 +31,6 @@ cd build
 #define BENCHMARK_UTILS_H
 
 #include <time.h>
-#include <math.h>
 
 typedef struct {
     double start_time;
@@ -437,3 +436,4 @@ Once benchmarks run successfully:
 ---
 
 **Ready to execute Phase 2 Week 1** ✅
+

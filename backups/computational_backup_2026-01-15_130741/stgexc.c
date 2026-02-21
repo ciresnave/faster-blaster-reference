@@ -1,11 +1,10 @@
-/*
+﻿/*
  * STGEXC - Exchange adjacent blocks in generalized Schur form (single
  * precision)
  *
  * Performs orthogonal transformations to reorder S and T by swapping blocks
  * at positions IFST and ILST, updating Q and Z if requested.
  */
-#include <math.h>
 
 LAPACK_KERNEL void stgexc_(const int *wantq, const int *wantz, const int *n, float *s,
              const int *lds, float *t, const int *ldt, float *q, const int *ldq,
@@ -119,4 +118,5 @@ LAPACK_KERNEL void stgexc_(const int *wantq, const int *wantz, const int *n, flo
     }
   }
 }
+
 

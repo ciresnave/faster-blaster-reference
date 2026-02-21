@@ -1,6 +1,5 @@
-/* CUNGTR: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CUNGTR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cungtr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cungtr_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

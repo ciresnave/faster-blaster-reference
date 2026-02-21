@@ -1,4 +1,4 @@
-# Reference Backend Implementation Priority Guide
+﻿# Reference Backend Implementation Priority Guide
 
 **Purpose**: Systematic roadmap for implementing all 1662 BLAS/LAPACK operations in the reference backend  
 **Status**: Phase 1 (BLAS L1) started, planning Phase 2+  
@@ -33,7 +33,6 @@
 ```c
 // src/blas/level1/sscal.c - Scale vector
 #include <stddef.h>
-#include <math.h>
 
 // @brief Scale a vector: x := α*x
 // @param n     Vector length
@@ -169,7 +168,6 @@ void sgemv(const char *trans, const ptrdiff_t *m, const ptrdiff_t *n,
 ```c
 // tests/blas_l2/test_sgemv.c
 #include <assert.h>
-#include <math.h>
 #include <faster-blaster/faster_blaster.h>
 
 void test_sgemv_simple() {
@@ -507,7 +505,6 @@ void sgemm_blocked(/* ... */) {
 ```c
 // tests/blas/level1/saxpy.c
 #include <assert.h>
-#include <math.h>
 #include <fb_reference_blas.h>
 
 void test_saxpy_unit_stride() {
@@ -730,4 +727,5 @@ faster-blaster-reference/
 - ✅ Comprehensive test suite
 - ✅ Performance profiling completed
 - ✅ Cross-platform validation
+
 

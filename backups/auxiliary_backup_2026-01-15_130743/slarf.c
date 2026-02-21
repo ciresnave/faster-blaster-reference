@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 LAPACK_AUX void slarf_(char *side, int *m, int *n, float *v, int *incv,
                           float *tau, float *c, int *ldc, float *work) {
@@ -40,5 +40,6 @@ LAPACK_AUX void slarf_(char *side, int *m, int *n, float *v, int *incv,
     }
   }
 }
+
 
 

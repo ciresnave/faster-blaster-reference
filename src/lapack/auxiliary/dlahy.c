@@ -1,5 +1,4 @@
-/* dlahy - Double precision Householder on Hermitian */
-#include <math.h>
+﻿/* dlahy - Double precision Householder on Hermitian */
 #include <blas_reference.h>
 LAPACK_AUX void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
                           double *h, int *ldh, int *info) {
@@ -17,5 +16,6 @@ LAPACK_AUX void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
   }
   *info = 0;
 }
+
 
 

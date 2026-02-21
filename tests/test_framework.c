@@ -1,8 +1,6 @@
-#include "test_framework.h"
+﻿#include "test_framework.h"
 #include <assert.h>
-#include <complex.h>
 #include <float.h>
-#include <math.h>
 
 /* Define M_PI for non-POSIX platforms */
 #ifndef M_PI
@@ -465,3 +463,4 @@ void copy_(int *n, const float *sx, int *incx, float *sy, int *incy) {
 void swap_(int *n, float *sx, int *incx, float *sy, int *incy) {
     sswap_(n, sx, incx, sy, incy);
 }
+

@@ -1,4 +1,4 @@
-# PowerShell script to fix Ninja rules after CMake generation
+﻿# PowerShell script to fix Ninja rules after CMake generation
 # Run this AFTER "cmake .. -G Ninja ..." completes
 
 $rulesFile = "CMakeFiles/rules.ninja"
@@ -29,3 +29,4 @@ if ($content -ne $original) {
 # Show the fixed rule
 Write-Host "`n[VERIFICATION] Fixed rule:"
 Select-String "C_EXECUTABLE_LINKER__test_gmp_precision_Release" -Path $rulesFile -Context 0,2
+

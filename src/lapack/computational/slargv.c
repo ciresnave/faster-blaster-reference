@@ -1,7 +1,6 @@
-/* Generate Givens */
+﻿/* Generate Givens */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* SLARGV - Generate sequence of Givens rotations
    N: Number of rotations
@@ -39,4 +38,5 @@ LAPACK_KERNEL void slargv_(const int *n, float *x, const int *incx, float *y, co
     y[i * incy_val] = 0.0f;
   }
 }
+
 

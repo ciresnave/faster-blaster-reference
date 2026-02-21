@@ -1,5 +1,4 @@
-/* snrm2_batch - Batch Euclidean norm */
-#include <math.h>
+﻿/* snrm2_batch - Batch Euclidean norm */
 
 LAPACK_AUX void snrm2_batch_(int *n, float *x, int *incx, int *batch_size,
                                 float *norms) {
@@ -30,5 +29,6 @@ LAPACK_AUX void snrm2_batch_(int *n, float *x, int *incx, int *batch_size,
     norms[b] = scale * sqrtf(ssq);
   }
 }
+
 
 

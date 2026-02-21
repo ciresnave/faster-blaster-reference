@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slasor.c
  * @brief SLASOR - Sort eigenvalue/eigenvector matrix
  * Sorts eigenvalues and corresponding eigenvectors
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void slasor_(char *id, int *n, float *d, int *info) {
@@ -26,5 +25,6 @@ LAPACK_AUX void slasor_(char *id, int *n, float *d, int *info) {
     }
   }
 }
+
 
 

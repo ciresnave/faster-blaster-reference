@@ -1,7 +1,6 @@
-/* dlagy */
+﻿/* dlagy */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlagy_(const char *uplo, int *n, double *a, int *lda, int *kd, double *af,
             int *ldaf, int *ipiv, double *w, double *b, int *ldb, int *info) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dlagy_(const char *uplo, int *n, double *a, int *lda, int *kd
     ipiv[j] = j + 1;
   }
 }
+
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
 Add LAPACK_AUX decorator to remaining undecorated auxiliary files
@@ -49,3 +49,4 @@ foreach ($file in $files) {
 Write-Host ""
 Write-Host "=== Final Pass Complete ===" -ForegroundColor Cyan
 Write-Host "Decorated: $decorated_count additional files"
+

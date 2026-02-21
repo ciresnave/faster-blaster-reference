@@ -1,7 +1,6 @@
-/* dgeequ - compute scaling factors for general matrix (double precision) */
+﻿/* dgeequ - compute scaling factors for general matrix (double precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgeequ_(const int *m, const int *n, const double *A, const int *lda,
              double *r, double *c, double *rowcnd, double *colcnd, double *amax,
@@ -73,4 +72,5 @@ LAPACK_KERNEL void dgeequ_(const int *m, const int *n, const double *A, const in
   }
   *colcnd = (cmin > 0.0) ? cmin / cmax : 0.0;
 }
+
 

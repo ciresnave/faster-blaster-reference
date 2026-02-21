@@ -1,6 +1,5 @@
-/* General norm */
+﻿/* General norm */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slangs_(const char *norm, int *m, int *n, float *a, int *lda, float *work,
              float *result) {
   int m_val = *m;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void slangs_(const char *norm, int *m, int *n, float *a, int *lda,
     *result = max_val;
   }
 }
+
 

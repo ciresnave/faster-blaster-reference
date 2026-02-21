@@ -12,9 +12,9 @@ static void test_dger_basic(void) {
     {
         int m = 2, n = 2, lda = 2, incx = 1, incy = 1;
         double alpha = (double)1.0;
-        double a[] = {double(1), double(3), double(2), double(4)}; /* 2x2 col-major */
-        double x[] = {double(1), double(2)};
-        double y[] = {double(3), double(4)};
+        double a[] = {1, 3, 2, 4}; /* 2x2 col-major */
+        double x[] = {1, 2};
+        double y[] = {3, 4};
         double expected[4];
 
         /* compute expected: A + alpha * x * y^T */
@@ -35,3 +35,4 @@ int main(void) {
     print_test_summary("dger");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

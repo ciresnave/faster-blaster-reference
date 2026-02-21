@@ -1,5 +1,4 @@
-/* dnrm2_batch - Batch Euclidean norm (double) */
-#include <math.h>
+﻿/* dnrm2_batch - Batch Euclidean norm (double) */
 
 LAPACK_AUX void dnrm2_batch_(int *n, double *x, int *incx, int *batch_size,
                                 double *norms) {
@@ -29,5 +28,6 @@ LAPACK_AUX void dnrm2_batch_(int *n, double *x, int *incx, int *batch_size,
     norms[b] = scale * sqrt(ssq);
   }
 }
+
 
 

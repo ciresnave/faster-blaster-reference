@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zlahrd_(int *n, int *k, int *nb, double _Complex *a, int *lda, double _Complex *tau, double _Complex *t,
                         int *ldt, double _Complex *y, int *ldy) {
     int nn = *n, kk = *k, nbb = *nb, ldav = *lda, ldtv = *ldt, ldyv = *ldy;
@@ -12,3 +11,4 @@ LAPACK_AUX void zlahrd_(int *n, int *k, int *nb, double _Complex *a, int *lda, d
         tau[i] = 0.0;
     }
 }
+

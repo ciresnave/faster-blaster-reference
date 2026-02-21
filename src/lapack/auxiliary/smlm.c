@@ -1,5 +1,4 @@
-/* smlm - Single precision matrix multiply C := A*B */
-#include <math.h>
+﻿/* smlm - Single precision matrix multiply C := A*B */
 #include <blas_reference.h>
 LAPACK_AUX void smlm_(int *m, int *n, int *k, float *a, int *lda, float *b,
                          int *ldb, float *c, int *ldc) {
@@ -22,5 +21,6 @@ LAPACK_AUX void smlm_(int *m, int *n, int *k, float *a, int *lda, float *b,
     }
   }
 }
+
 
 

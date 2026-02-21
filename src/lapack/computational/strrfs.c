@@ -1,4 +1,4 @@
-/* STRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void strrfs_(int *info)
 {
@@ -7,3 +7,4 @@ void strrfs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

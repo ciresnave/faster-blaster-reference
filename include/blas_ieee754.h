@@ -31,8 +31,6 @@
 #ifndef BLAS_IEEE754_H
 #define BLAS_IEEE754_H
 
-#include <float.h>
-#include <math.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -412,3 +410,4 @@ static const double EDGE_CASES_D[] = {
 #endif
 
 #endif /* BLAS_IEEE754_H */
+

@@ -1,4 +1,4 @@
-#ifndef BLAS_COMPLEX_H
+﻿#ifndef BLAS_COMPLEX_H
 #define BLAS_COMPLEX_H
 
 /* Minimal C23 complex types support
@@ -27,5 +27,6 @@ typedef double _Complex double_complex;
 #endif
 
 #endif /* BLAS_COMPLEX_H */
+
 
 

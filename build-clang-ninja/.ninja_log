@@ -1,4 +1,4 @@
-# ninja log v7
+﻿# ninja log v7
 9	338	7916582263808125	CMakeFiles/blas_lapack_reference.dir/src/precision/precision_config.c.obj	d9d84ea64ae690f2
 18	353	7916582263899772	CMakeFiles/blas_lapack_reference.dir/src/precision/precision_dispatch.c.obj	25be8782ceeff262
 26	366	7916582263976912	CMakeFiles/blas_lapack_reference.dir/src/precision/precision_types.c.obj	302bd704f8b4f6f2
@@ -232,3 +232,4 @@
 13	114	7916674478773891	C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/CMakeFiles/patch_ninja	780c0fa80f6ee3bf
 115	395	7916674479773395	CMakeFiles/test_blas_level1.dir/tests/test_blas_level1.c.obj	e76e8e50c5b933a5
 123	498	7916674479877438	CMakeFiles/test_blas_level1.dir/tests/test_framework.c.obj	5affb238a21637f
+

@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlasw.c
  * @brief DLASW - Swap rows (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dlasw_(int *n, double *a, int *lda, int *k1, int *k2) {
   if (*n <= 0 || *k1 <= 0 || *k2 <= 0 || *k1 == *k2)
@@ -18,5 +17,6 @@ LAPACK_AUX void dlasw_(int *n, double *a, int *lda, int *k1, int *k2) {
     a[i2 + j * (*lda)] = temp;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DSTEGR - Compute eigenvalues and eigenvectors of a symmetric tridiagonal
  * matrix using the Relatively Robust Representation (RRR) algorithm (double
  * precision)
@@ -20,7 +20,6 @@
  */
 #include <stdlib.h>
 
-#include <math.h>
 #include <string.h>
 
 static double safmin, safmax, smlnum, lgmax, reltol, abstol_local;
@@ -240,4 +239,5 @@ LAPACK_KERNEL void dstegr_(const int *jobz, const int *range, const int *n, doub
   free(work_d);
   free(work_e);
 }
+
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DSTEVR - Compute eigenvalues and eigenvectors of symmetric tridiagonal matrix
  *
  * PURPOSE:
@@ -8,7 +8,6 @@
  * NOTE: Simplified implementation using basic QR iteration
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dstevr_(const int *jobz, const int *range, const int *n, double *d,
@@ -78,4 +77,5 @@ LAPACK_KERNEL void dstevr_(const int *jobz, const int *range, const int *n, doub
     }
   }
 }
+
 

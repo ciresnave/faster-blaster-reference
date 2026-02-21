@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* DSTRIDE - AXPY operation with stride offset (double precision) */
 
@@ -39,3 +38,4 @@ void dstride_(const int *n_ptr, const double *alpha_ptr, const double *x, const 
 void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
     dstride_ref(n, alpha, x, incx, y, incy, stride);
 }
+

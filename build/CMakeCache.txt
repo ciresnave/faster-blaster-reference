@@ -107,7 +107,7 @@ CMAKE_EXECUTABLE_ENABLE_EXPORTS:BOOL=OFF
 CMAKE_EXECUTABLE_SUFFIX:STRING=.exe
 
 //Executable linker flags
-CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld
+CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
@@ -336,7 +336,7 @@ X_VCPKG_APPLOCAL_DEPS_INSTALL:BOOL=OFF
 X_VCPKG_APPLOCAL_DEPS_SERIALIZED:BOOL=OFF
 
 //Path to a program.
-Z_VCPKG_CL:FILEPATH=C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe
+Z_VCPKG_CL:FILEPATH=Z_VCPKG_CL-NOTFOUND
 
 //The directory which contains the installed libraries for each
 // triplet

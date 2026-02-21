@@ -1,7 +1,6 @@
-/* Tridiagonal eigenvalues */
+﻿/* Tridiagonal eigenvalues */
 
 #include <float.h>
-#include <math.h>
 
 /* SSTEV - Compute eigenvalues and eigenvectors of symmetric tridiagonal matrix
    JOBZ: 'N' eigenvalues only, 'V' eigenvalues and eigenvectors
@@ -70,4 +69,5 @@ LAPACK_KERNEL void sstev_(const char *jobz, const int *n, float *d, float *e, fl
   /* This is a simplified version - full implementation would use STEIN */
   sstein_(n, d, e, n, d, z, ldz, work, &info2);
 }
+
 

@@ -1,5 +1,4 @@
-/* zhemmx - Hermitian matrix multiply (extended precision) */
-#include <math.h>
+﻿/* zhemmx - Hermitian matrix multiply (extended precision) */
 
 LAPACK_AUX void zhemmx_(char *side, char *uplo, int *m, int *n,
                            double *alpha, double *a, int *lda, double *b,
@@ -94,5 +93,6 @@ LAPACK_AUX void zhemmx_(char *side, char *uplo, int *m, int *n,
     }
   }
 }
+
 
 

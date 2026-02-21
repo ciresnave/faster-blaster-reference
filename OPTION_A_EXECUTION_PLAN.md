@@ -1,4 +1,4 @@
-# 🎯 Option A: BLAS Level 1 Expansion to Complex Types
+﻿# 🎯 Option A: BLAS Level 1 Expansion to Complex Types
 
 **Objective**: Expand from 27 → 54 operations by adding complex single (C) and complex double (Z) precision variants  
 **Estimated Time**: 2-3 hours  
@@ -316,3 +316,4 @@ cmake --build . --target test_blas_level1
 ---
 
 **Ready to Begin?** ✅ All prerequisites met. Execute Step 1 now.
+

@@ -1,4 +1,4 @@
-/* dsdot - Double precision dot with single inputs */
+﻿/* dsdot - Double precision dot with single inputs */
 
 static inline double dsdot_ref(int n, const float *sx, int incx, const float *sy, int incy) {
     int i, ix, iy;
@@ -31,3 +31,4 @@ double dsdot_(const int *n_ptr, const float *sx, const int *incx_ptr, const floa
 double cblas_dsdot(int n, const float *sx, int incx, const float *sy, int incy) {
     return dsdot_ref(n, sx, incx, sy, incy);
 }
+

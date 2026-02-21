@@ -1,4 +1,4 @@
-/**
+﻿/**
  * LSAME - Test if two characters are the same regardless of case
  *
  * PURPOSE:
@@ -17,5 +17,6 @@ LAPACK_AUX int lsame_(char *ca, char *cb) {
 
   return (a == b) ? 1 : 0;
 }
+
 
 

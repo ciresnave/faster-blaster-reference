@@ -1,4 +1,4 @@
-
+﻿
 blas_lapack_reference.dll:
 00000000 i .idata$2
 00000000 ? .idata$4
@@ -13,3 +13,4 @@ blas_lapack_reference.dll:
 
 blas_lapack_reference.dll:
 00000000 I blas_lapack_reference_NULL_THUNK_DATA
+

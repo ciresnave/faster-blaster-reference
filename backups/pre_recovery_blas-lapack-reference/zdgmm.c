@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zdgmm.c
  * @brief ZDGMM - Complex diagonal matrix multiply
@@ -51,5 +51,6 @@ LAPACK_AUX void zdgmm_(char *side, int *m, int *n, double *a, int *lda,
     }
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <float.h>
-#include <math.h>
+﻿#include <float.h>
 
 /* Positive definite packed equilibration */
 LAPACK_KERNEL void sppequ_(const char *uplo, const int *n, const float *ap, float *s,
@@ -58,4 +57,5 @@ LAPACK_KERNEL void sppequ_(const char *uplo, const int *n, const float *ap, floa
 
   *scond = sqrtf(smin / smax);
 }
+
 

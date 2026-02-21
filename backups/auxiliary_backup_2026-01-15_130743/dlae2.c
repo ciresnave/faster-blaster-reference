@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file dlae2.c
  * @brief DLAE2 - Compute eigenvalues of 2x2 symmetric matrix (double)
  * Given matrix [[a,b],[b,c]], computes eigenvalues rt1 >= rt2
  */
 
-#include <math.h>
 
 /* dlae2 - Compute eigenvalues 2x2 symmetric matrix */
 LAPACK_AUX void dlae2_(double *a, double *b, double *c, double *rt1,
@@ -32,5 +31,6 @@ LAPACK_AUX void dlae2_(double *a, double *b, double *c, double *rt1,
     *rt2 = (sm - rt) * 0.5;
   }
 }
+
 
 

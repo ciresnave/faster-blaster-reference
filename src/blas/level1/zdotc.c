@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file zdotc.c
  * @brief Reference implementation of ZDOTC (Complex double precision DOT Conjugated)
  *
@@ -21,7 +21,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision conjugated dot product with Kahan summation
@@ -157,3 +156,4 @@ double _Complex zdotc(const int *n_ptr, const double _Complex *x, const int *inc
 double _Complex cblas_zdotc(int n, const double _Complex *x, int incx, const double _Complex *y, int incy) {
     return zdotc_ref(n, x, incx, y, incy);
 }
+

@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -79,4 +78,5 @@ LAPACK_KERNEL void sorglq_(const int *m, const int *n, const int *k, float *A, c
     A[l + l * *lda] = aii;
   }
 }
+
 

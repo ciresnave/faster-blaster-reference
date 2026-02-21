@@ -1,4 +1,4 @@
-# Unified Calling Convention Pattern for BLAS/LAPACK Operations
+﻿# Unified Calling Convention Pattern for BLAS/LAPACK Operations
 
 ## Philosophy
 
@@ -262,7 +262,6 @@ Each operation **must** have tests for BOTH calling conventions:
 ```c
 // tests/test_sgemv.c
 
-#include <math.h>
 
 // Test CBLAS convention
 static int test_sgemv_cblas(void) {
@@ -501,4 +500,5 @@ If data loss occurs again:
 - Can cherry-pick any operation
 - Can reconstruct entire library from commits
 - Can identify which operations were lost
+
 

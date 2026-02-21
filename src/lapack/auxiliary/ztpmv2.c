@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /* ztpmv2 - Triangular packed matrix-vector multiply (double_complex) */
 LAPACK_AUX
@@ -73,3 +72,4 @@ void ztpmv2_(const char *uplo, const char *trans, const char *diag, const int *n
         }
     }
 }
+

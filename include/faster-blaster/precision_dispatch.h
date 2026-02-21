@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_dispatch.h
  * @brief Dispatcher functions for routing to precision-appropriate implementations
  *
@@ -196,3 +196,4 @@ double fb_precision_compare(double ieee754_result, const void *mpfr_result, unsi
 void fb_precision_debug_enable(int enable);
 
 #endif /* FB_PRECISION_DISPATCH_H */
+

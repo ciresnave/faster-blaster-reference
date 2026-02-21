@@ -1,4 +1,4 @@
-# LAPACK Driver Implementation Status
+﻿# LAPACK Driver Implementation Status
 
 ## Target: 246 LAPACK Driver Operations
 
@@ -234,3 +234,4 @@ Write-Output "Total: $total, Functional: $functional, Stubs: $stubs, Missing: $(
 - Workspace queries handled via `lwork == -1` pattern
 - Error codes: negative for parameter errors, positive for computational failures
 - **CRITICAL**: `*info = -999` indicates stub implementation - must be removed
+

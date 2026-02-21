@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void slagts_(int *job, int *n, float *a, float *b, float *c, float *d, int *in, float *y, float *tol,
                         int *info) {
     *info = 0;
@@ -16,3 +16,4 @@ LAPACK_AUX void slagts_(int *job, int *n, float *a, float *b, float *c, float *d
         }
     }
 }
+

@@ -1,4 +1,4 @@
-/* SPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void spocon_(int *info)
 {
@@ -7,3 +7,4 @@ void spocon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

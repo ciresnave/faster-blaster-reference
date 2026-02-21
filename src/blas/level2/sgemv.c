@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sgemv.c
  * @brief Reference implementation of SGEMV (Single precision general matrix-vector multiply)
  *
@@ -122,3 +122,4 @@ __attribute__((noinline)) void sgemv_ref(char trans, int m, int n, float alpha, 
         }
     }
 }
+

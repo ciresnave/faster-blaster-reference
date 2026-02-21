@@ -1,5 +1,4 @@
-/* dgesveq */
-#include <math.h>
+﻿/* dgesveq */
 LAPACK_KERNEL void dgesveq_(int *m, int *n, double *a, int *lda, double *b, int *ldb,
               double *x, int *ldx, double *work, int *lwork, int *info) {
   int m_val = *m;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dgesveq_(int *m, int *n, double *a, int *lda, double *b, int 
     }
   }
 }
+
 

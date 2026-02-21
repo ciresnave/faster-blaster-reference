@@ -1,6 +1,5 @@
-/* Apply H with Y */
+﻿/* Apply H with Y */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slarfy_(const char *uplo, int *n, float *v, int *incv, float *tau,
              float *c, int *ldc, float *work, int *info) {
   int n_val = *n;
@@ -29,4 +28,5 @@ LAPACK_KERNEL void slarfy_(const char *uplo, int *n, float *v, int *incv, float 
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgehrd - Reduce double_complex general matrix to upper Hessenberg form */   \
 #include<string.h> #include<math.h> void zgehrd_(                              \
 LAPACK_AUX
@@ -38,5 +38,6 @@ LAPACK_AUX
            // 0.0;                 tau[2*i+1] = 0.0;             }         }
            // else {             tau[2*i] = 0.0;             tau[2*i+1] = 0.0;
            // }     } }
+
 
 

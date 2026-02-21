@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate stub files for all missing operations"""
 
 import os
@@ -151,3 +151,4 @@ total_missing = sum(len(ops) for ops in missing.values())
 print(f"\n{'='*80}")
 print(f"TOTAL MISSING: {total_missing} operations")
 print(f"{'='*80}")
+

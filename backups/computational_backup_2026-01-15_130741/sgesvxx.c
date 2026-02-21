@@ -1,5 +1,4 @@
-/* sgesvxx - General system solve with expert error bounds and refinement */
-#include <math.h>
+﻿/* sgesvxx - General system solve with expert error bounds and refinement */
 LAPACK_KERNEL void sgesvxx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
               float *af, int *ldaf, int *ipiv, char *equed, float *r, float *c,
               float *b, int *ldb, float *x, int *ldx, float *rcond,
@@ -46,4 +45,5 @@ LAPACK_KERNEL void sgesvxx_(char *fact, char *trans, int *n, int *nrhs, float *a
     berr[i] = 1.0f;
   *info = 0;
 }
+
 

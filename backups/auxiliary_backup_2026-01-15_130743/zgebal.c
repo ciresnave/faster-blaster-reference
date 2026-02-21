@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgebal - Balance double_complex general matrix for eigenvalue computation   \
  */                                                                            \
 #include<math.h> #include<ctype.h> void zgebal_(char *job, int *n, double *a,  \
@@ -69,5 +69,6 @@ LAPACK_AUX
                     a[idx + 1] *= f;} for (int j = 0; j <= l; j++){            \
                     int idx = 2 * (j + i * lda_val); a[idx] /= f;              \
                     a[idx + 1] /= f;}}}}}}
+
 
 

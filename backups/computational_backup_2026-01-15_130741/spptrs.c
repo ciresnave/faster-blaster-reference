@@ -1,5 +1,4 @@
-/* SPPTRS: Solve packed positive definite system (single) */
-#include <math.h>
+﻿/* SPPTRS: Solve packed positive definite system (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -89,4 +88,5 @@ LAPACK_KERNEL void spptrs_(const char *uplo, const int *n, const int *nrhs, cons
     }
   }
 }
+
 

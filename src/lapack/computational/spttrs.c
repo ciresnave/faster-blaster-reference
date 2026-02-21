@@ -1,6 +1,5 @@
-/* spttrs - solve tridiagonal system using factorization (single precision) */
+﻿/* spttrs - solve tridiagonal system using factorization (single precision) */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void spttrs_(const int *n, const int *nrhs, const float *d, const float *e,
              float *B, const int *ldb, int *info) {
   int nn = *n;
@@ -38,4 +37,5 @@ LAPACK_KERNEL void spttrs_(const int *n, const int *nrhs, const float *d, const 
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* srcond - Estimate reciprocal condition number using diagonal approximation */
-#include <math.h>
+﻿/* srcond - Estimate reciprocal condition number using diagonal approximation */
 LAPACK_AUX void srcond_(int *n, float *a, int *lda, float *anorm,
                            float *rcond, int *info) {
   if (*n <= 0) {
@@ -35,5 +34,6 @@ LAPACK_AUX void srcond_(int *n, float *a, int *lda, float *anorm,
   // rcond = 1 / (||A|| * ||inv(A)||)
   *rcond = 1.0f / (anormm * ainvnorm);
 }
+
 
 

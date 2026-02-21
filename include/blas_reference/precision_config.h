@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_config.h
  * @brief Precision configuration and state management
  *
@@ -148,3 +148,4 @@ void fb_precision_context_cleanup(void);
 #endif
 
 #endif // BLAS_REFERENCE_PRECISION_CONFIG_H
+

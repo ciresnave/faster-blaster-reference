@@ -1,0 +1,3105 @@
+Start testing: Feb 21 10:38 US Mountain Standard Time
+----------------------------------------------------------
+3/134 Testing: LAPACK_Computational
+3/134 Test: LAPACK_Computational
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_lapack_computational.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"LAPACK_Computational" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+========================================
+LAPACK Computational Routines Test Suite
+Testing 484+ computational operations
+========================================
+
+LAPACK Computational - GETRF (LU Factorization)
+  DGETRF: LU factorization of 3x3 matrix
+  SGETRF: Single precision LU factorization
+
+LAPACK Computational - GEQRF (QR Factorization)
+  DGEQRF: QR factorization of 3x2 matrix
+  SGEQRF: Single precision QR factorization
+
+LAPACK Computational - SYTRD (Tridiagonal Reduction)
+  DSYTRD: Reduce symmetric matrix to tridiagonal
+
+LAPACK Computational - GEBRD (Bidiagonal Reduction)
+  DGEBRD: Reduce rectangular matrix to bidiagonal
+
+LAPACK Computational - ORMLQ (Apply Q from LQ)
+  DORMLQ: Apply orthogonal matrix Q from LQ factorization
+
+LAPACK Computational Results:
+  Total:  15
+  Passed: 15
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"LAPACK_Computational" end time: Feb 21 10:38 US Mountain Standard Time
+"LAPACK_Computational" time elapsed: 00:00:00
+----------------------------------------------------------
+
+99/134 Testing: test_csymm_basic
+99/134 Test: test_csymm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csymm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csymm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csymm - please implement specific checks.
+
+csymm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_csymm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csymm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/134 Testing: test_sgemv_basic
+52/134 Test: test_sgemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+SGEMV Basic Tests
+  SGEMV: no transpose, small matrix
+  SGEMV: transpose, small matrix
+  SGEMV: beta non-zero
+
+SGEMV Basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/134 Testing: test_dspr2_basic
+39/134 Test: test_dspr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dspr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dspr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dspr2 basic
+  no-transpose small matrix
+
+dspr2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dspr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dspr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+87/134 Testing: test_zsyr2_basic
+87/134 Test: test_zsyr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsyr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsyr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsyr2 - please implement specific checks.
+
+zsyr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsyr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsyr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+116/134 Testing: test_zgemm_basic
+116/134 Test: test_zgemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zgemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zgemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zgemm - please implement specific checks.
+
+zgemm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zgemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zgemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+123/134 Testing: test_ztrmm_basic
+123/134 Test: test_ztrmm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztrmm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztrmm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztrmm - please implement specific checks.
+
+ztrmm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztrmm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztrmm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/134 Testing: test_dsyr2_basic
+42/134 Test: test_dsyr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsyr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsyr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsyr2 basic
+  no-transpose small matrix
+
+dsyr2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsyr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsyr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/134 Testing: test_dtpsv_basic
+47/134 Test: test_dtpsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtpsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtpsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtpsv basic
+  no-transpose small matrix
+
+dtpsv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtpsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtpsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+122/134 Testing: test_zsyrk_basic
+122/134 Test: test_zsyrk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsyrk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsyrk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsyrk - please implement specific checks.
+
+zsyrk Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsyrk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsyrk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/134 Testing: test_ssbmv_basic
+58/134 Test: test_ssbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssbmv basic
+  no-transpose small matrix
+
+ssbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/134 Testing: test_dsbmv_basic
+37/134 Test: test_dsbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsbmv basic
+  no-transpose small matrix
+
+dsbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/134 Testing: test_zgemv_basic
+72/134 Test: test_zgemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zgemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zgemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zgemv - please implement specific checks.
+
+zgemv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zgemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zgemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/134 Testing: test_dher2_basic
+34/134 Test: test_dher2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dher2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dher2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dher2 basic
+  no-transpose small matrix
+
+dher2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dher2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dher2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/134 Testing: test_dtrsv_basic
+49/134 Test: test_dtrsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtrsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtrsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtrsv basic
+  no-transpose small matrix
+
+dtrsv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtrsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtrsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+128/134 Testing: test_dgesvd_basic
+128/134 Test: test_dgesvd_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgesvd_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgesvd_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgesv_ basic
+  Solve 2x2 linear system
+
+dgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgesvd_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgesvd_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/134 Testing: test_dtbsv_basic
+45/134 Test: test_dtbsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtbsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtbsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtbsv basic
+  no-transpose small matrix
+
+dtbsv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtbsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtbsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+95/134 Testing: test_cgemm_basic
+95/134 Test: test_cgemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cgemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cgemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cgemm - please implement specific checks.
+
+cgemm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cgemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cgemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/134 Testing: test_dtbmv_basic
+44/134 Test: test_dtbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtbmv basic
+  no-transpose small matrix
+
+dtbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+67/134 Testing: test_stpmv_basic
+67/134 Test: test_stpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_stpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_stpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+stpmv basic
+  no-transpose small matrix
+
+stpmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_stpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_stpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/134 Testing: test_dsyr_basic
+43/134 Test: test_dsyr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsyr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsyr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsyr basic
+  no-transpose small matrix
+
+dsyr Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsyr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsyr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/134 Testing: test_sher2_basic
+55/134 Test: test_sher2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sher2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sher2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sher2 basic
+  no-transpose small matrix
+
+sher2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sher2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sher2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/134 Testing: test_sgbmv_basic
+51/134 Test: test_sgbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sgbmv basic
+  no-transpose small matrix
+
+sgbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+78/134 Testing: test_zher_basic
+78/134 Test: test_zher_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zher_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zher_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zher - please implement specific checks.
+
+zher Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zher_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zher_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+118/134 Testing: test_zher2k_basic
+118/134 Test: test_zher2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zher2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zher2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zher2k - please implement specific checks.
+
+zher2k Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zher2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zher2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/134 Testing: test_ssyr2_basic
+63/134 Test: test_ssyr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssyr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssyr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssyr2 basic
+  no-transpose small matrix
+
+ssyr2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssyr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssyr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+93/134 Testing: test_ztrmv_basic
+93/134 Test: test_ztrmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztrmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztrmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztrmv - please implement specific checks.
+
+ztrmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztrmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztrmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+103/134 Testing: test_ctrsm_basic
+103/134 Test: test_ctrsm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctrsm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctrsm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctrsm - please implement specific checks.
+
+ctrsm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctrsm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctrsm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/134 Testing: test_ssymv_basic
+62/134 Test: test_ssymv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssymv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssymv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssymv basic
+  no-transpose small matrix
+
+ssymv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssymv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssymv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+94/134 Testing: test_ztrsv_basic
+94/134 Test: test_ztrsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztrsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztrsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztrsv - please implement specific checks.
+
+ztrsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztrsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztrsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+81/134 Testing: test_zhpr_basic
+81/134 Test: test_zhpr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhpr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhpr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhpr - please implement specific checks.
+
+zhpr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhpr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhpr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+120/134 Testing: test_zsymm_basic
+120/134 Test: test_zsymm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsymm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsymm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsymm - please implement specific checks.
+
+zsymm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsymm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsymm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+76/134 Testing: test_zhemv_basic
+76/134 Test: test_zhemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhemv - please implement specific checks.
+
+zhemv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/134 Testing: test_sspr2_basic
+60/134 Test: test_sspr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sspr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sspr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sspr2 basic
+  no-transpose small matrix
+
+sspr2 Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sspr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sspr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/134 Testing: test_ssyr_basic
+64/134 Test: test_ssyr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssyr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssyr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssyr basic
+  no-transpose small matrix
+
+ssyr Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssyr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssyr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+97/134 Testing: test_cher2k_basic
+97/134 Test: test_cher2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cher2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cher2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cher2k - please implement specific checks.
+
+cher2k Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_cher2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cher2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+102/134 Testing: test_ctrmm_basic
+102/134 Test: test_ctrmm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctrmm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctrmm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctrmm - please implement specific checks.
+
+ctrmm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctrmm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctrmm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+90/134 Testing: test_ztbsv_basic
+90/134 Test: test_ztbsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztbsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztbsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztbsv - please implement specific checks.
+
+ztbsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztbsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztbsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+127/134 Testing: test_dgesv_basic
+127/134 Test: test_dgesv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgesv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgesv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgesv_ basic
+  Solve 2x2 linear system
+
+dgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgesv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgesv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+119/134 Testing: test_zherk_basic
+119/134 Test: test_zherk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zherk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zherk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zherk - please implement specific checks.
+
+zherk Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_zherk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zherk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+66/134 Testing: test_stbsv_basic
+66/134 Test: test_stbsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_stbsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_stbsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+stbsv basic
+  no-transpose small matrix
+
+stbsv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_stbsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_stbsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/134 Testing: test_dspmv_basic
+38/134 Test: test_dspmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dspmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dspmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dspmv basic
+  no-transpose small matrix
+
+dspmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dspmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dspmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/134 Testing: test_shpmv_basic
+57/134 Test: test_shpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_shpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_shpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+shpmv basic
+  no-transpose small matrix
+
+shpmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_shpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_shpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/134 Testing: test_chemv_basic
+10/134 Test: test_chemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chemv - please implement specific checks.
+
+chemv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_chemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/134 Testing: test_dspr_basic
+40/134 Test: test_dspr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dspr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dspr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dspr basic
+  no-transpose small matrix
+
+dspr Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dspr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dspr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+129/134 Testing: test_dposv_basic
+129/134 Test: test_dposv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dposv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dposv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgesv_ basic
+  Solve 2x2 linear system
+
+dgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dposv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dposv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/134 Testing: test_sher_basic
+56/134 Test: test_sher_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sher_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sher_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sher basic
+  no-transpose small matrix
+
+sher Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_sher_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sher_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/134 Testing: test_sbmv_basic
+50/134 Test: test_sbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sbmv basic
+  no-transpose small matrix
+
+sbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/134 Testing: test_stbmv_basic
+65/134 Test: test_stbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_stbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_stbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+stbmv basic
+  no-transpose small matrix
+
+stbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_stbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_stbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+101/134 Testing: test_csyrk_basic
+101/134 Test: test_csyrk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csyrk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csyrk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csyrk - please implement specific checks.
+
+csyrk Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_csyrk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csyrk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+117/134 Testing: test_zhemm_basic
+117/134 Test: test_zhemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhemm - please implement specific checks.
+
+zhemm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+84/134 Testing: test_zspr2_basic
+84/134 Test: test_zspr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zspr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zspr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zspr2 - please implement specific checks.
+
+zspr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zspr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zspr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/134 Testing: test_dher_basic
+35/134 Test: test_dher_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dher_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dher_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dher basic
+  no-transpose small matrix
+
+dher Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_dher_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dher_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/134 Testing: test_dhpmv_basic
+36/134 Test: test_dhpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dhpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dhpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dhpmv basic
+  no-transpose small matrix
+
+dhpmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dhpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dhpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/134 Testing: test_csyr2_basic
+21/134 Test: test_csyr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csyr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csyr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csyr2 - please implement specific checks.
+
+csyr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_csyr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csyr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+75/134 Testing: test_zhbmv_basic
+75/134 Test: test_zhbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhbmv - please implement specific checks.
+
+zhbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/134 Testing: test_cgerc_basic
+7/134 Test: test_cgerc_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cgerc_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cgerc_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cgerc - please implement specific checks.
+
+cgerc Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cgerc_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cgerc_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/134 Testing: test_cspr2_basic
+18/134 Test: test_cspr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cspr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cspr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cspr2 - please implement specific checks.
+
+cspr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cspr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cspr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+79/134 Testing: test_zhpmv_basic
+79/134 Test: test_zhpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhpmv - please implement specific checks.
+
+zhpmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+121/134 Testing: test_zsyr2k_basic
+121/134 Test: test_zsyr2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsyr2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsyr2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsyr2k - please implement specific checks.
+
+zsyr2k Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsyr2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsyr2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/134 Testing: test_ctbsv_basic
+24/134 Test: test_ctbsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctbsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctbsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctbsv - please implement specific checks.
+
+ctbsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctbsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctbsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/134 Testing: test_dger_basic
+32/134 Test: test_dger_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dger_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dger_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dger basic
+  rank-1 update small
+
+dger Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dger_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dger_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/134 Testing: test_dtpmv_basic
+46/134 Test: test_dtpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtpmv basic
+  no-transpose small matrix
+
+dtpmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/134 Testing: test_dhbmv_basic
+33/134 Test: test_dhbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dhbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dhbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dhbmv basic
+  no-transpose small matrix
+
+dhbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dhbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dhbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+98/134 Testing: test_cherk_basic
+98/134 Test: test_cherk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cherk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cherk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cherk - please implement specific checks.
+
+cherk Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_cherk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cherk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/134 Testing: test_csymv_basic
+20/134 Test: test_csymv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csymv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csymv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csymv - please implement specific checks.
+
+csymv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_csymv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csymv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+91/134 Testing: test_ztpmv_basic
+91/134 Test: test_ztpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztpmv - please implement specific checks.
+
+ztpmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+126/134 Testing: test_dgels_basic
+126/134 Test: test_dgels_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgels_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgels_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgesv_ basic
+  Solve 2x2 linear system
+
+dgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgels_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgels_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+96/134 Testing: test_chemm_basic
+96/134 Test: test_chemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chemm - please implement specific checks.
+
+chemm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_chemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/134 Testing: test_shbmv_basic
+54/134 Test: test_shbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_shbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_shbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+shbmv basic
+  no-transpose small matrix
+
+shbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_shbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_shbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+124/134 Testing: test_ztrsm_basic
+124/134 Test: test_ztrsm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztrsm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztrsm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztrsm - please implement specific checks.
+
+ztrsm Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztrsm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztrsm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/134 Testing: test_dtrmv_basic
+48/134 Test: test_dtrmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtrmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtrmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtrmv basic
+  no-transpose small matrix
+
+dtrmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtrmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtrmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/134 Testing: test_ctrsv_basic
+28/134 Test: test_ctrsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctrsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctrsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctrsv - please implement specific checks.
+
+ctrsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctrsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctrsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/134 Testing: test_cgemv_basic
+6/134 Test: test_cgemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cgemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cgemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cgemv - please implement specific checks.
+
+cgemv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_cgemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cgemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/134 Testing: test_sspr_basic
+61/134 Test: test_sspr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sspr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sspr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sspr basic
+  no-transpose small matrix
+
+sspr Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sspr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sspr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+100/134 Testing: test_csyr2k_basic
+100/134 Test: test_csyr2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csyr2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csyr2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csyr2k - please implement specific checks.
+
+csyr2k Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_csyr2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csyr2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/134 Testing: test_sger_basic
+53/134 Test: test_sger_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sger_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sger_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sger basic
+  rank-1 update small
+  rank-1 update with strides
+
+sger Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_sger_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sger_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/134 Testing: test_cher_basic
+12/134 Test: test_cher_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cher_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cher_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cher - please implement specific checks.
+
+cher Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cher_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cher_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/134 Testing: test_cher2_basic
+11/134 Test: test_cher2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cher2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cher2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cher2 - please implement specific checks.
+
+cher2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cher2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cher2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/134 Testing: test_ctrmv_basic
+27/134 Test: test_ctrmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctrmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctrmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctrmv - please implement specific checks.
+
+ctrmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctrmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctrmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/134 Testing: test_zgbmv_basic
+71/134 Test: test_zgbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zgbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zgbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zgbmv - please implement specific checks.
+
+zgbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zgbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zgbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+130/134 Testing: test_sgeev_basic
+130/134 Test: test_sgeev_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgeev_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgeev_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sgesv_ basic
+  Solve 2x2 linear system
+
+sgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgeev_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgeev_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/134 Testing: test_dbmv_basic
+29/134 Test: test_dbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dbmv basic
+  no-transpose small matrix
+
+dbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+82/134 Testing: test_zsbmv_basic
+82/134 Test: test_zsbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsbmv - please implement specific checks.
+
+zsbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/134 Testing: test_cspmv_basic
+17/134 Test: test_cspmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cspmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cspmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cspmv - please implement specific checks.
+
+cspmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cspmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cspmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+92/134 Testing: test_ztpsv_basic
+92/134 Test: test_ztpsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztpsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztpsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztpsv - please implement specific checks.
+
+ztpsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztpsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztpsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/134 Testing: test_dsymv_basic
+41/134 Test: test_dsymv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsymv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsymv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsymv basic
+  no-transpose small matrix
+
+dsymv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsymv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsymv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/134 Testing: test_chbmv_basic
+9/134 Test: test_chbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chbmv - please implement specific checks.
+
+chbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_chbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/134 Testing: test_dgbmv_basic
+30/134 Test: test_dgbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgbmv basic
+  no-transpose small matrix
+
+dgbmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/134 Testing: test_chpr2_basic
+14/134 Test: test_chpr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chpr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chpr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chpr2 - please implement specific checks.
+
+chpr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_chpr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chpr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/134 Testing: test_chpmv_basic
+13/134 Test: test_chpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chpmv - please implement specific checks.
+
+chpmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_chpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/134 Testing: test_zgerc_basic
+73/134 Test: test_zgerc_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zgerc_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zgerc_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zgerc - please implement specific checks.
+
+zgerc Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_zgerc_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zgerc_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/134 Testing: test_csbmv_basic
+16/134 Test: test_csbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csbmv - please implement specific checks.
+
+csbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_csbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/134 Testing: test_csyr_basic
+22/134 Test: test_csyr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_csyr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_csyr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for csyr - please implement specific checks.
+
+csyr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_csyr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_csyr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/134 Testing: test_cgeru_basic
+8/134 Test: test_cgeru_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cgeru_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cgeru_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cgeru - please implement specific checks.
+
+cgeru Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_cgeru_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cgeru_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/134 Testing: test_dgemv_basic
+31/134 Test: test_dgemv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgemv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgemv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgemv basic
+  no-transpose small matrix
+
+dgemv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgemv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgemv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+89/134 Testing: test_ztbmv_basic
+89/134 Test: test_ztbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ztbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ztbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ztbmv - please implement specific checks.
+
+ztbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ztbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ztbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/134 Testing: test_ctpsv_basic
+26/134 Test: test_ctpsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctpsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctpsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctpsv - please implement specific checks.
+
+ctpsv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctpsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctpsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+88/134 Testing: test_zsyr_basic
+88/134 Test: test_zsyr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsyr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsyr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsyr - please implement specific checks.
+
+zsyr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsyr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsyr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/134 Testing: test_ctpmv_basic
+25/134 Test: test_ctpmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctpmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctpmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctpmv - please implement specific checks.
+
+ctpmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctpmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctpmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+68/134 Testing: test_stpsv_basic
+68/134 Test: test_stpsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_stpsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_stpsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+stpsv basic
+  no-transpose small matrix
+
+stpsv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_stpsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_stpsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/134 Testing: test_ctbmv_basic
+23/134 Test: test_ctbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ctbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ctbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for ctbmv - please implement specific checks.
+
+ctbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ctbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ctbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/134 Testing: test_cspr_basic
+19/134 Test: test_cspr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cspr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cspr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cspr - please implement specific checks.
+
+cspr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_cspr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cspr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/134 Testing: test_chpr_basic
+15/134 Test: test_chpr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_chpr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_chpr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for chpr - please implement specific checks.
+
+chpr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_chpr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_chpr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+85/134 Testing: test_zspr_basic
+85/134 Test: test_zspr_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zspr_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zspr_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zspr - please implement specific checks.
+
+zspr Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_zspr_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zspr_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/134 Testing: test_sspmv_basic
+59/134 Test: test_sspmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sspmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sspmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sspmv basic
+  no-transpose small matrix
+
+sspmv Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_sspmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sspmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+132/134 Testing: test_sgesv_basic
+132/134 Test: test_sgesv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgesv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgesv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+SGESV Basic Test
+  SGESV: Solve 2x2 system
+
+SGESV Basic Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgesv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgesv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+131/134 Testing: test_sgels_basic
+131/134 Test: test_sgels_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgels_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgels_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sgesv_ basic
+  Solve 2x2 linear system
+
+sgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgels_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgels_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+77/134 Testing: test_zher2_basic
+77/134 Test: test_zher2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zher2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zher2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zher2 - please implement specific checks.
+
+zher2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_zher2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zher2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+110/134 Testing: test_sgemm_basic
+110/134 Test: test_sgemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+SGEMM Basic Tests
+  SGEMM: small 2x2 multiply
+
+SGEMM Basic Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+80/134 Testing: test_zhpr2_basic
+80/134 Test: test_zhpr2_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zhpr2_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zhpr2_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zhpr2 - please implement specific checks.
+
+zhpr2 Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_zhpr2_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zhpr2_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+83/134 Testing: test_zspmv_basic
+83/134 Test: test_zspmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zspmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zspmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zspmv - please implement specific checks.
+
+zspmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_zspmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zspmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+111/134 Testing: test_ssymm_basic
+111/134 Test: test_ssymm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssymm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssymm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssymm basic
+  small 2x2 multiply
+
+ssymm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssymm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssymm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+74/134 Testing: test_zgeru_basic
+74/134 Test: test_zgeru_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zgeru_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zgeru_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zgeru - please implement specific checks.
+
+zgeru Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_zgeru_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zgeru_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/134 Testing: test_strmv_basic
+69/134 Test: test_strmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_strmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_strmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+strmv basic
+  no-transpose small upper-triangular
+  transpose small lower-triangular
+
+strmv Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_strmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_strmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+86/134 Testing: test_zsymv_basic
+86/134 Test: test_zsymv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zsymv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_zsymv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for zsymv - please implement specific checks.
+
+zsymv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_zsymv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_zsymv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/134 Testing: test_strsv_basic
+70/134 Test: test_strsv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_strsv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_strsv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+strsv basic
+  solve lower-triangular system
+  solve upper-triangular transpose
+
+strsv Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_strsv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_strsv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/134 Testing: test_cgbmv_basic
+5/134 Test: test_cgbmv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_cgbmv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_cgbmv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+Placeholder test for cgbmv - please implement specific checks.
+
+cgbmv Results:
+  Total:  0
+  Passed: 0
+  Failed: 0
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_cgbmv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_cgbmv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+112/134 Testing: test_ssyr2k_basic
+112/134 Test: test_ssyr2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssyr2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssyr2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssyr2k basic
+  small 2x2 multiply
+
+ssyr2k Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssyr2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssyr2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+133/134 Testing: test_sgesvd_basic
+133/134 Test: test_sgesvd_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sgesvd_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sgesvd_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sgesv_ basic
+  Solve 2x2 linear system
+
+sgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_sgesvd_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sgesvd_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+114/134 Testing: test_strmm_basic
+114/134 Test: test_strmm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_strmm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_strmm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+strmm basic
+  small 2x2 multiply
+
+strmm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_strmm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_strmm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+113/134 Testing: test_ssyrk_basic
+113/134 Test: test_ssyrk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_ssyrk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_ssyrk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+ssyrk basic
+  small 2x2 multiply
+
+ssyrk Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_ssyrk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_ssyrk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+105/134 Testing: test_dsymm_basic
+105/134 Test: test_dsymm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsymm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsymm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsymm basic
+  small 2x2 multiply
+
+dsymm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsymm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsymm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+108/134 Testing: test_dtrmm_basic
+108/134 Test: test_dtrmm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtrmm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtrmm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtrmm basic
+  small 2x2 multiply
+
+dtrmm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtrmm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtrmm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+109/134 Testing: test_dtrsm_basic
+109/134 Test: test_dtrsm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dtrsm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dtrsm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dtrsm basic
+  small 2x2 multiply
+
+dtrsm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dtrsm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dtrsm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+106/134 Testing: test_dsyr2k_basic
+106/134 Test: test_dsyr2k_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsyr2k_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsyr2k_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsyr2k basic
+  small 2x2 multiply
+
+dsyr2k Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsyr2k_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsyr2k_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/134 Testing: BLAS_Level3
+1/134 Test: BLAS_Level3
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_blas_level3.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"BLAS_Level3" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+========================================
+BLAS Level 3 Test Suite
+Testing all 27 operations across precisions
+========================================
+
+BLAS Level 3 - GEMM (Matrix-Matrix Multiply)
+  DGEMM: C = alpha*A*B + beta*C (no transpose)
+  SGEMM: Single precision GEMM
+  DGEMM: C = alpha*A^T*B + beta*C (transpose A)
+  DGEMM: With alpha and beta coefficients
+
+BLAS Level 3 - SYMM (Symmetric Matrix-Matrix)
+  DSYMM: C = alpha*A*B + beta*C (A symmetric, left side)
+
+BLAS Level 3 - SYRK (Symmetric Rank-k Update)
+  DSYRK: C = alpha*A*A^T + beta*C (upper triangular)
+
+BLAS Level 3 - TRMM (Triangular Matrix-Matrix)
+  DTRMM: B = alpha*A*B (upper triangular, left side)
+
+BLAS Level 3 - TRSM (Triangular Solve)
+  DTRSM: Solve A*X = alpha*B (upper triangular, left side)
+
+BLAS Level 3 Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"BLAS_Level3" end time: Feb 21 10:38 US Mountain Standard Time
+"BLAS_Level3" time elapsed: 00:00:00
+----------------------------------------------------------
+
+107/134 Testing: test_dsyrk_basic
+107/134 Test: test_dsyrk_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dsyrk_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dsyrk_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dsyrk basic
+  small 2x2 symmetric rank-k
+
+dsyrk Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dsyrk_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dsyrk_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+134/134 Testing: test_sposv_basic
+134/134 Test: test_sposv_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_sposv_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_sposv_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+sgesv_ basic
+  Solve 2x2 linear system
+
+sgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_sposv_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_sposv_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+115/134 Testing: test_strsm_basic
+115/134 Test: test_strsm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_strsm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_strsm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+strsm basic
+  small 2x2 multiply
+
+strsm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_strsm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_strsm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+104/134 Testing: test_dgemm_basic
+104/134 Test: test_dgemm_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgemm_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgemm_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgemm basic
+  small 2x2 multiply
+
+dgemm Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgemm_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgemm_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/134 Testing: LAPACK_Drivers
+2/134 Test: LAPACK_Drivers
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_lapack_drivers.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"LAPACK_Drivers" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+========================================
+LAPACK Driver Routines Test Suite
+Testing 246+ driver operations
+========================================
+
+LAPACK Drivers - GESV (Linear System Solver)
+  DGESV: Solve Ax = b (2x2 system)
+  SGESV: Single precision linear system solver
+
+LAPACK Drivers - POTRF (Cholesky Factorization)
+  DPOTRF: Cholesky factorization (2x2 SPD matrix)
+
+LAPACK Drivers - GEEV (Eigenvalue Decomposition)
+  DGEEV: Compute eigenvalues and eigenvectors
+
+LAPACK Drivers Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"LAPACK_Drivers" end time: Feb 21 10:38 US Mountain Standard Time
+"LAPACK_Drivers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/134 Testing: LAPACK_Auxiliary
+4/134 Test: LAPACK_Auxiliary
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_lapack_auxiliary.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"LAPACK_Auxiliary" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+===== LAPACK Auxiliary Function Tests =====
+
+SLANGE Tests (single precision):
+  Test: SLANGE Max Norm... ✓ PASSED
+  Test: SLANGE Frobenius Norm... ✓ PASSED
+  Test: SLANGE One Norm... ✓ PASSED
+  Test: SLANGE Infinity Norm... ✓ PASSED
+
+DLANGE Tests (double precision):
+  Test: DLANGE Max Norm... ✓ PASSED
+  Test: DLANGE Frobenius Norm... ✓ PASSED
+  Test: DLANGE One Norm... ✓ PASSED
+  Test: DLANGE Infinity Norm... ✓ PASSED
+
+CLANGE Tests (complex single precision):
+  Test: CLANGE Max Norm... ✓ PASSED
+  Test: CLANGE Frobenius Norm... ✓ PASSED
+  Test: CLANGE One Norm... ✓ PASSED
+  Test: CLANGE Infinity Norm... ✓ PASSED
+
+ZLANGE Tests (complex double precision):
+  Test: ZLANGE Max Norm... ✓ PASSED
+  Test: ZLANGE Frobenius Norm... ✓ PASSED
+  Test: ZLANGE One Norm... ✓ PASSED
+  Test: ZLANGE Infinity Norm... ✓ PASSED
+
+===== Test Summary =====
+Total:  16
+Passed: 16
+Failed: 0
+Success Rate: 100.0%
+
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"LAPACK_Auxiliary" end time: Feb 21 10:38 US Mountain Standard Time
+"LAPACK_Auxiliary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+125/134 Testing: test_dgeev_basic
+125/134 Test: test_dgeev_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dgeev_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_dgeev_basic" start time: Feb 21 10:38 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+dgesv_ basic
+  Solve 2x2 linear system
+
+dgesv_ Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgeev_basic" end time: Feb 21 10:38 US Mountain Standard Time
+"test_dgeev_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Feb 21 10:38 US Mountain Standard Time
+
+blas_level2 =   4.21 sec*proc
+
+blas_level3 =   1.40 sec*proc
+
+lapack_tier1 =   0.47 sec*proc
+

@@ -1,6 +1,5 @@
-/* clahr2 - Reduce first nb columns to upper Hessenberg form (blocked) */
+﻿/* clahr2 - Reduce first nb columns to upper Hessenberg form (blocked) */
 #include "blas_complex.h"
-#include <math.h>
 #include <string.h>
 LAPACK_AUX void clahr2_(int *m, int *n, int *nb, float *a, int *lda,
                            float *tau, float *t, int *ldt, float *y, int *ldy) {
@@ -70,5 +69,6 @@ LAPACK_AUX void clahr2_(int *m, int *n, int *nb, float *a, int *lda,
     t[2 * (i + i * ldt_val) + 1] = 0.0f;
   }
 }
+
 
 

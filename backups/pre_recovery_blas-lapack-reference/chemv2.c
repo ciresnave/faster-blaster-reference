@@ -1,4 +1,4 @@
-/* chemv2 - Improved Hermitian matrix-vector multiply for complex single
+﻿/* chemv2 - Improved Hermitian matrix-vector multiply for complex single
  * precision */
 #include "blas_complex.h"
 #include <ctype.h>
@@ -110,5 +110,6 @@ LAPACK_AUX void chemv2_(char *uplo, int *n, float *alpha, float *a, int *lda,
     }
   }
 }
+
 
 

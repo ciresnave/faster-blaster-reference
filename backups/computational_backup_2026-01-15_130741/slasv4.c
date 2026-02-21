@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLASV4 - Compute SVD of 2x2 triangular matrix with high accuracy
  *
  * Computes the singular value decomposition of a 2x2 triangular matrix:
@@ -11,7 +11,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rtol1,
              float *rtol2, float *sigma, float *theta, float *cs, float *sn,
@@ -104,4 +103,5 @@ LAPACK_KERNEL void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rt
   if (rtol2)
     *rtol2 = eps * sigma2;
 }
+
 

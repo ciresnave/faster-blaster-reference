@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * CPOTRF - Compute Cholesky factorization of Hermitian positive-definite matrix (single complex)
@@ -112,3 +111,4 @@ int cpotrf_ref(char uplo, int n, float _Complex *a, int lda) {
     
     return 0;
 }
+

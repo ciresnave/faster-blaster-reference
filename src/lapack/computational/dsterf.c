@@ -1,7 +1,6 @@
-/* QR no eigenvectors */
+﻿/* QR no eigenvectors */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* DSTERF - Compute all eigenvalues of tridiagonal matrix via QR iteration
    (double precision) N: Matrix size D: Diagonal elements, overwritten with
@@ -123,4 +122,5 @@ LAPACK_KERNEL void dsterf_(const int *n, double *d, double *e, int *info) {
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* slaed2 - Merge eigenvalues for subproblems */
-#include <math.h>
+﻿/* slaed2 - Merge eigenvalues for subproblems */
 LAPACK_KERNEL void slaed2_(int *k, int *n, int *n1, float *d, float *q, int *ldq, int *indxq,
              float *rho, float *z, float *dlamda, float *w, int *indx,
              int *indxc, int *indxp, int *coltyp, int *info) {
@@ -20,4 +19,5 @@ LAPACK_KERNEL void slaed2_(int *k, int *n, int *n1, float *d, float *q, int *ldq
   }
   *info = 0;
 }
+
 

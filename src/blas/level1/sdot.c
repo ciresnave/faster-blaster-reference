@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sdot.c
  * @brief Reference implementation of SDOT (Single precision dot product)
  *
@@ -16,7 +16,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision dot product using Kahan summation
@@ -110,3 +109,4 @@ float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *
 float cblas_sdot(int n, const float *x, int incx, const float *y, int incy) {
     return sdot_ref(n, x, incx, y, incy);
 }
+

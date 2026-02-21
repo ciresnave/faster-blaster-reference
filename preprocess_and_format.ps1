@@ -1,4 +1,4 @@
-# Preprocess and format complex BLAS files
+﻿# Preprocess and format complex BLAS files
 # Step 1: Clean up malformed includes
 # Step 2: Apply clang-format with LLVM style
 # Step 3: Add C23 decorators
@@ -117,3 +117,4 @@ foreach ($op in $Ops) {
 
 Write-Host ""
 Write-Host "=== Preprocessing Complete ===" -ForegroundColor Cyan
+

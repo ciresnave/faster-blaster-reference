@@ -1,6 +1,5 @@
-/* zlagsy - Generate complex symmetric test matrix */
+﻿/* zlagsy - Generate complex symmetric test matrix */
 #include "blas_complex.h"
-#include <math.h>
 #include <stdlib.h>
 LAPACK_AUX void zlagsy_(int *n, int *k, double *d, double *a, int *lda,
                            int *iseed, double *work, int *info) {
@@ -54,5 +53,6 @@ LAPACK_AUX void zlagsy_(int *n, int *k, double *d, double *a, int *lda,
     }
   }
 }
+
 
 

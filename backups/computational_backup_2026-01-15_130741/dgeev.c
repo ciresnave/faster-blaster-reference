@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -146,4 +145,5 @@ LAPACK_KERNEL void dgeev_(const char *jobvl, const char *jobvr, const int *n, do
 
   free(H);
 }
+
 

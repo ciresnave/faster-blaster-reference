@@ -1,7 +1,5 @@
 /* cberb - Compute componentwise relative backward error bound */
-#include <float.h>
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void cberb_(int *n, int *nrhs, float *x, int *ldx, float *berr) {
   if (!x || !berr)
@@ -30,5 +28,6 @@ LAPACK_AUX void cberb_(int *n, int *nrhs, float *x, int *ldx, float *berr) {
     berr[j] = max_err;
   }
 }
+
 
 

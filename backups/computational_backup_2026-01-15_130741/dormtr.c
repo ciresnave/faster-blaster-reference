@@ -1,4 +1,4 @@
-/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
+﻿/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
 /**
  * DORMTR - Apply orthogonal matrix from DSYTRD (tridiagonal reduction)
  *
@@ -8,7 +8,6 @@
  * Algorithm: Use DORMQL or DORMQR depending on storage.
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void dormql_(const char *, const char *, const int *, const int *,
@@ -79,4 +78,5 @@ LAPACK_KERNEL void dormtr_(const char *side, const char *uplo, const char *trans
     }
   }
 }
+
 

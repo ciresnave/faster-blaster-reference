@@ -4,9 +4,7 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dlaed5_(int *i, double *d, double *z, double *delta, double *rho,
              double *dlam) {
@@ -57,4 +55,5 @@ LAPACK_KERNEL void dlaed5_(int *i, double *d, double *z, double *delta, double *
   if (delta)
     *delta = *dlam - (ival == 1 ? d1 : d2);
 }
+
 

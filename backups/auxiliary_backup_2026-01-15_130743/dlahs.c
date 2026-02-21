@@ -1,5 +1,4 @@
-/* dlahs - Double precision Householder similarity */
-#include <math.h>
+﻿/* dlahs - Double precision Householder similarity */
 LAPACK_AUX void dlahs_(char *side, char *trans, int *m, int *n, double *h,
                           int *ldh, double *tau, double *c, int *ldc,
                           int *info) {
@@ -22,5 +21,6 @@ LAPACK_AUX void dlahs_(char *side, char *trans, int *m, int *n, double *h,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-/* dlasdx - Double precision intermediate singular values */
-#include <math.h>
+﻿/* dlasdx - Double precision intermediate singular values */
 LAPACK_KERNEL void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *z,
              double *deltak, double *delta, double *rho, int *nk, double *z2,
              double *work, int *info) {
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, 
   }
   *info = 0;
 }
+
 

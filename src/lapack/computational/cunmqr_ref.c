@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * Forward declarations of LARF
@@ -98,3 +97,4 @@ int cunmqr_ref(char side, char trans, int m, int n, int k,
     
     return info;
 }
+

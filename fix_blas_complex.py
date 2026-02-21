@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix complex BLAS files to use C23 native complex types instead of struct definitions.
 """
@@ -102,3 +102,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

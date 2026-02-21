@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CSTRIDE - AXPY operation with stride offset (complex single) */
 
@@ -39,3 +38,4 @@ void cstride_(const int *n_ptr, const float _Complex *alpha_ptr, const float _Co
 void cblas_cstride(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int stride) {
     cstride_ref(n, alpha, x, incx, y, incy, stride);
 }
+

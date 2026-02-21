@@ -1,6 +1,5 @@
-/* ZPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void zpocon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void zpocon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

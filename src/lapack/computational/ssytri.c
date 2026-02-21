@@ -1,6 +1,5 @@
-/* ssytri */
+﻿/* ssytri */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Symmetric matrix inversion from factorization */
@@ -34,4 +33,5 @@ LAPACK_KERNEL void ssytri_(const char *uplo, const int *n, float *A, const int *
     }
   }
 }
+
 

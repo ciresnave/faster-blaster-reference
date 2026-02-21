@@ -1,4 +1,4 @@
-/* General Eigenvalue Problem (GEEV family)
+﻿/* General Eigenvalue Problem (GEEV family)
  *
  * GEEV: Eigenvalue decomposition of general (non-symmetric) matrices
  *       Computes all eigenvalues and (optionally) left/right eigenvectors
@@ -17,7 +17,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SGEEV - Single precision general eigenvalue solver
@@ -124,9 +123,12 @@ void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
 }
 
 /* ============================================================================
- * DGEEV - Double precision general eigenvalue solver
+ * DGEEV - Double precision general eigenvalue solver (diagonal approximation)
+ * NOTE: The authoritative dgeev_ Fortran wrapper is in
+ *       src/lapack/computational/dgeev.c which uses dgehrd_/dhseqr_.
+ *       This routine is renamed to avoid duplicate symbol conflicts.
  * ============================================================================ */
-void dgeev_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
+void dgeev_diag_approx_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
             double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
             double *work, int *lwork, int *info)
 {
@@ -276,3 +278,4 @@ void zgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
     *info = 0;
     /* Stub: Expert complex general eigenvalue solver - Phase 5b */
 }
+

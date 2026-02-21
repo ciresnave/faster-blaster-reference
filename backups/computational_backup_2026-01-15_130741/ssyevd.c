@@ -1,6 +1,5 @@
-/* Symmetric D&C */
+﻿/* Symmetric D&C */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void ssyevd_(const char *jobz, const char *uplo, const int *n, float *a,
@@ -53,4 +52,5 @@ LAPACK_KERNEL void ssyevd_(const char *jobz, const char *uplo, const int *n, flo
     }
   }
 }
+
 

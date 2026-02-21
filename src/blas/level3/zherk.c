@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /**
@@ -125,3 +125,4 @@ void zherk_ref(char uplo, char trans, int n, int k, double alpha,
         }
     }
 }
+

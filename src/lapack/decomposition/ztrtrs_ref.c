@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
 
 /**
  * ZTRTRS - Solve triangular system T*X = B (double complex)
@@ -150,3 +149,4 @@ int ztrtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
     
     return 0;
 }
+

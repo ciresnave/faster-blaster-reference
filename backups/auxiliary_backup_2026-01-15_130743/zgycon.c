@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zgycon - double_complex general symmetric condition */ #include<            \
 LAPACK_AUX
     math.h> void                                                               \
@@ -16,5 +16,6 @@ zgycon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond,    \
                        // a[idx], ai = a[idx+1];         double mag = sqrt(ar*ar
                        // + ai*ai);         if (mag > 0.0) ainvnorm += 1.0 /
                        // mag; } *rcond = (float)(1.0 / (an * ainvnorm)); }
+
 
 

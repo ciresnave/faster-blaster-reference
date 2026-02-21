@@ -1,5 +1,4 @@
-/* SORGL2: Generate Q from LQ factorization (single) */
-#include <math.h>
+﻿/* SORGL2: Generate Q from LQ factorization (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -70,4 +69,5 @@ LAPACK_KERNEL void sorgl2_(const int *m, const int *n, const int *k, float *a, c
     }
   }
 }
+
 

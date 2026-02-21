@@ -1,8 +1,7 @@
-/* dpotf3 - Cholesky factorization level-3 BLAS (double, recursive variant)
+﻿/* dpotf3 - Cholesky factorization level-3 BLAS (double, recursive variant)
  * Wrapper to dpotrf for compatibility
  * Uses blocked algorithm for better cache performance on large matrices */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dpotf3_(const char *uplo, const int *n, double *A, const int *lda,
@@ -32,4 +31,5 @@ LAPACK_KERNEL void dpotf3_(const char *uplo, const int *n, double *A, const int 
   int lda_val = *lda;
   dpotrf_(uplo, &n_val, A, &lda_val, info);
 }
+
 

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_sgemv_basic.c - Basic SGEMV tests (single-precision GEMV)
  */
 
@@ -64,3 +64,4 @@ int main(void) {
     print_test_summary("SGEMV Basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

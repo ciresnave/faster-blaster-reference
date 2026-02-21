@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dtrtri.c
  * @brief Reference implementation of DTRTRI (Double precision triangular
  * inversion)
  */
-#include <math.h>
 
 #include <blas_reference.h>
 
@@ -65,4 +64,5 @@ LAPACK_KERNEL void dtrtri_(const char *uplo, const char *diag, const int *n, dou
     }
   }
 }
+
 

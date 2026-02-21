@@ -1,4 +1,4 @@
-/* dlarzb - Apply block reflector (stub) */
+﻿/* dlarzb - Apply block reflector (stub) */
 #include <blas_reference.h>
 #include <stdlib.h>
 
@@ -20,3 +20,4 @@ LAPACK_AUX void dlarzb_(char *side, char *trans, char *direct, char *storev, int
     (void)work;
     (void)ldwork;
 }
+

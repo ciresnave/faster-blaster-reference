@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SLANGE - Compute norm of matrix (single precision)
  *
@@ -89,3 +88,5 @@ float slange_ref(const char *norm, int m, int n, const float *a, int lda) {
     
     return result;
 }
+
+

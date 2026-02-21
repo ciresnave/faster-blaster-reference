@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file dzasum.c
  * @brief Reference implementation of DZASUM (Complex double precision absolute value sum)
@@ -6,7 +6,6 @@
  * DZASUM: result = sum(|real(x_i)| + |imag(x_i)|)
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision sum of absolute values
@@ -26,4 +25,5 @@ double dzasum_ref(int n, const double_complex *x, int incx) {
     
     return sum;
 }
+
 

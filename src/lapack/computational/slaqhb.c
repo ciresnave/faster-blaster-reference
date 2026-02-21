@@ -1,6 +1,5 @@
-/* slaqhb */
+﻿/* slaqhb */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slaqhb_(const char *uplo, int *n, int *kd, float *ab, int *ldab, float *s,
              float *scond, float *amax, char *equed) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void slaqhb_(const char *uplo, int *n, int *kd, float *ab, int *ld
   *scond = 1.0f;
   equed[0] = 'N'; /* No equilibration needed */
 }
+
 

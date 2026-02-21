@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* * * @file ctrsm.c * @brief CTRSM - Complex Triangular Solve with Multiple
  * Right-Hand Sides * * Solves op(A)*X = alpha*B or X*op(A) = alpha*B * where
  * op(A) = A, A**T, or A**H */
@@ -83,4 +83,5 @@ BLAS_L3_KERNEL void ctrsm_(char *side, char *uplo, char *transa, char *diag, int
                // i++) { b[i + j * (*ldb)] -= // temp * b[i + k * (*ldb)]; } } }
                // // if (*alpha != ((1.0f + I*0.0f))) { for (int i = 0; i < //
                // *m; i++) { b[i + k * (*ldb)] *= *alpha; } } } } } } // }
+
 

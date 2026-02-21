@@ -1,4 +1,4 @@
-"""
+﻿"""
 Generate final batch of LAPACK auxiliary operations
 Focus on eigenvalue helpers, miscellaneous operations, and edge cases
 """
@@ -156,7 +156,7 @@ las2_ops = {
 }
 
 for name, (dtype, suffix) in las2_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_({dtype} *f, {dtype} *g, {dtype} *h, {dtype} *ssmin, {dtype} *ssmax) {{
     {dtype} fa = fabsf(*f);
     {dtype} ga = fabsf(*g);
@@ -193,7 +193,7 @@ lags2_ops = {
 }
 
 for name, (dtype, suffix) in lags2_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *upper, {dtype} *a1, {dtype} *a2, {dtype} *a3, {dtype} *b1, {dtype} *b2, {dtype} *b3, {dtype} *csu, {dtype} *snu, {dtype} *csv, {dtype} *snv, {dtype} *csq, {dtype} *snq) {{
     {dtype} c1 = *a1 - *b1;
     {dtype} c2 = *a2 - *b2;
@@ -220,7 +220,7 @@ lagv2_ops = {
 }
 
 for name, (dtype, suffix) in lagv2_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_({dtype} *a, int *lda, {dtype} *b, int *ldb, {dtype} *alphar, {dtype} *alphai, {dtype} *beta, {dtype} *csl, {dtype} *snl, {dtype} *csr, {dtype} *snr) {{
     *alphar = a[0];
     *alphai = 0.0{suffix};
@@ -279,7 +279,7 @@ laesy_ops = {
 }
 
 for name, (dtype, suffix) in laesy_ops.items():
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_({dtype} *a, {dtype} *b, {dtype} *c, {dtype} *rt1, {dtype} *rt2, {dtype} *evscal, {dtype} *cs1, {dtype} *sn1) {{
     {dtype} sm = *a + *c;
     {dtype} df = *a - *c;
@@ -456,3 +456,4 @@ for name, (dtype, suffix) in lagtm_ops.items():
 
 print(f"Generated {generated} more auxiliary operations")
 print(f"Approaching 100% implementation of BLAS_LAPACK_SUPERSET")
+

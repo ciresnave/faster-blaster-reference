@@ -1,7 +1,6 @@
-/* dconvx - Double precision convex combination */
+﻿/* dconvx - Double precision convex combination */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dconvx_(int *m, int *n, double *a, int *lda, double *b, int *ldb,
              double *alpha, double *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldb_val = *ldb,
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dconvx_(int *m, int *n, double *a, int *lda, double *b, int *
   }
   *info = 0;
 }
+
 

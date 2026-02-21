@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_l1_reference.h
  * @brief BLAS Level 1: Vector Operations Reference Implementation
  *
@@ -411,3 +411,4 @@ BLAS_L1_KERNEL int izamax_ref(int n, const double_complex *x, int incx);
 #endif
 
 #endif /* BLAS_L1_REFERENCE_H */
+

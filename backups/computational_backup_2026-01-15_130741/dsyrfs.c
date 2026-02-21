@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* dsyrfs - Refine solution to symmetric linear system A*X = B (double
  * precision) */
 LAPACK_KERNEL void dsyrfs_(const char *uplo, const int *n, const int *nrhs, const double *a,
@@ -146,4 +145,5 @@ LAPACK_KERNEL void dsyrfs_(const char *uplo, const int *n, const int *nrhs, cons
     berr[j] = rnorm;
   }
 }
+
 

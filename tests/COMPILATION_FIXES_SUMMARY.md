@@ -1,4 +1,4 @@
-# Compilation Fixes Summary for test_blas_level1_extended.c
+﻿# Compilation Fixes Summary for test_blas_level1_extended.c
 
 ## Overview
 Fixed compilation errors in `test_blas_level1_extended.c` to properly handle complex number struct types when calling Fortran BLAS functions.
@@ -90,3 +90,4 @@ No errors remain (only benign clang-cl strictness warnings about buffer bounds c
 
 Date: 2025
 Status: Fixes Complete - Ready for Testing
+

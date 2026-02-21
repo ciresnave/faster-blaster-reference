@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -85,3 +85,4 @@ void csyrk_(char *uplo, char *trans, int *n, int *k, float_complex *alpha, float
         }
     }
 }
+

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Analyze what we have vs what's expected in each category"""
 
 import csv
@@ -96,3 +96,4 @@ print(f"Unblocked variants (*2): {len(unblocked)}")
 print(f"Auxiliary computational: {len(aux_comp)}")
 print(f"Overlap: {len(set(unblocked) & set(aux_comp))}")
 print(f"Total unique extra: {len(set(unblocked) | set(aux_comp))}")
+

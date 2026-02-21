@@ -1,4 +1,4 @@
-/* GE with pivot */
+﻿/* GE with pivot */
 #include <stdlib.h>
 
 /**
@@ -11,7 +11,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 extern void sswap_(int *, float *, int *, float *, int *);
 extern float snrm2_(int *, float *, int *);
@@ -84,4 +83,5 @@ LAPACK_KERNEL void sgejp_(int *m, int *n, float *a, int *lda, int *piv, int *inf
 
   free(norms);
 }
+
 

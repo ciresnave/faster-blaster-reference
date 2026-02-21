@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 # Verification script for BLAS Level 1 Expanded Test Suite
 
 Write-Host ""
@@ -137,3 +137,4 @@ Write-Host "  📄 BLAS_LEVEL1_EXPANDED_TEST_REPORT.md - Comprehensive report" -
 Write-Host "  📄 PATH_A_COMPLETION_SUMMARY.md - Implementation summary" -ForegroundColor White
 Write-Host "  📄 test_blas_level1_expanded.c - Main test file (~1500 lines)" -ForegroundColor White
 Write-Host ""
+

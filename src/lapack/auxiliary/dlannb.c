@@ -1,5 +1,4 @@
-/* dlannb - Double precision symmetric banded norm */
-#include <math.h>
+﻿/* dlannb - Double precision symmetric banded norm */
 #include <blas_reference.h>
 LAPACK_AUX void dlannb_(char *norm, int *n, int *k, double *ab, int *ldab,
                            double *work) {
@@ -12,5 +11,6 @@ LAPACK_AUX void dlannb_(char *norm, int *n, int *k, double *ab, int *ldab,
     }
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-/* DORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dorgl2_(int *info)
 {
@@ -7,3 +7,4 @@ void dorgl2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

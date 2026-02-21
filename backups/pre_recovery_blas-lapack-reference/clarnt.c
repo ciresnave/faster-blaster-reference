@@ -1,6 +1,5 @@
-/* Generate random triangular matrix */
+﻿/* Generate random triangular matrix */
 #include "blas_complex.h"
-#include <math.h>
 #include <stdlib.h>
 
 static float random_f() { return ((float)rand()) / (float)RAND_MAX; }
@@ -64,5 +63,6 @@ LAPACK_AUX void zlarnt_(char *uplo, char *diag, int *n, double_complex *a,
       a[i + i * (*lda)] = (double_complex){1.0, 0.0};
   }
 }
+
 
 

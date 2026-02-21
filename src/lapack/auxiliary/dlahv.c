@@ -1,5 +1,4 @@
-/* dlahv - Double precision Householder vector */
-#include <math.h>
+﻿/* dlahv - Double precision Householder vector */
 #include <blas_reference.h>
 LAPACK_AUX void dlahv_(int *n, double *x, double *tau, double *c,
                           double *s) {
@@ -22,5 +21,6 @@ LAPACK_AUX void dlahv_(int *n, double *x, double *tau, double *c,
     *tau = (*s) / (1.0 + *c);
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* darno - Double precision Arnoldi iteration
+﻿/* darno - Double precision Arnoldi iteration
  * Builds orthonormal basis for Krylov subspace */
-#include <math.h>
 
 LAPACK_KERNEL void darno_(int *m, int *n, int *k, double *a, int *lda, double *v, int *ldv,
             double *h, int *ldh, double *work, int *info) {
@@ -36,4 +35,5 @@ LAPACK_KERNEL void darno_(int *m, int *n, int *k, double *a, int *lda, double *v
     }
   }
 }
+
 

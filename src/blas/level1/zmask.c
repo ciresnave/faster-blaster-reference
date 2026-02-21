@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZMASK - Filter vector elements by mask (complex double) */
 
@@ -32,3 +31,4 @@ void zmask_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, con
 void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
     zmask_ref(n, x, incx, mask, y, incy);
 }
+

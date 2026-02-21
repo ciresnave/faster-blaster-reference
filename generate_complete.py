@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate final 378 remaining operations to reach 100% (1248 total).
 This covers all remaining specialized, packed, banded, and complex variants.
@@ -253,3 +253,4 @@ if __name__ == "__main__":
     print(f"Coverage:   {after}/1248 ({pct}%)")
     remaining = max(0, 1248 - after)
     print(f"Remaining:  {remaining} operations")
+

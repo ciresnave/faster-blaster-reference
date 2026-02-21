@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_precision_integration.c
  * @brief Integration test for precision infrastructure
  *
@@ -102,3 +102,4 @@ int main(void) {
     printf("=== Integration Test Complete ===\n");
     return 0;
 }
+

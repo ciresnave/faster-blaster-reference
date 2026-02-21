@@ -1,3 +1,4 @@
-ninja: error: loading 'build.ninja': The system cannot find the file specified.
+﻿ninja: error: loading 'build.ninja': The system cannot find the file specified.
+
 
 

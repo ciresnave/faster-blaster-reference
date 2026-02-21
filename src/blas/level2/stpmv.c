@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file stpmv.c
  * @brief STPMV - Single Triangular Packed Matrix-Vector Multiply
  * x := A*x or x := A**T*x where A is triangular in packed storage
@@ -74,3 +74,4 @@ void stpmv_(const char *uplo, const char *trans, const char *diag,
         }
     }
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTGSJA - Compute generalized singular value decomposition
  *
  * PURPOSE:
@@ -7,7 +7,6 @@
  *
  * NOTE: Simplified implementation - sets singular values to 1
  */
-#include <math.h>
 
 #include <string.h>
 
@@ -74,4 +73,5 @@ LAPACK_KERNEL void dtgsja_(const int *jobu, const int *jobv, const int *jobq, co
     beta[i] = 1.0;
   }
 }
+
 

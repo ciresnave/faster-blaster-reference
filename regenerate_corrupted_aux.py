@@ -1,4 +1,4 @@
-"""
+﻿"""
 Regenerate 185 corrupted LAPACK auxiliary files from generation scripts.
 
 This script:
@@ -274,3 +274,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

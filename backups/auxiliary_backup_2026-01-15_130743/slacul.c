@@ -1,5 +1,4 @@
-/* slacul - Row scaling (absolute values) */
-#include <math.h>
+﻿/* slacul - Row scaling (absolute values) */
 LAPACK_AUX void slacul_(int *m, int *n, float *a, int *lda, float *r) {
   int lda_val = *lda;
   for (int j = 0; j < *n; j++) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slacul_(int *m, int *n, float *a, int *lda, float *r) {
     }
   }
 }
+
 
 

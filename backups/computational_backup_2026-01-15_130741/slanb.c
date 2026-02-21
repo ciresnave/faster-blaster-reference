@@ -1,5 +1,4 @@
-/* Band norm */
-#include <math.h>
+﻿/* Band norm */
 LAPACK_KERNEL void slanb_(const char *norm, int *n, int *k, float *ab, int *ldab, float *work,
             float *result) {
   int n_val = *n;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void slanb_(const char *norm, int *n, int *k, float *ab, int *ldab
     *result = max_val;
   }
 }
+
 

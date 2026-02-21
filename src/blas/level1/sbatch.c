@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* SBATCH - AXPY operation repeated for batch_count vector pairs (single precision) */
 
@@ -35,3 +34,4 @@ void sbatch_(const int *n_ptr, const float *alpha_ptr, const float *x, const int
 void cblas_sbatch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
     sbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
+

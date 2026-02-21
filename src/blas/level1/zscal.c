@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file zscal.c
  * @brief Reference implementation of ZSCAL (Complex double precision scale vector)
  *
@@ -29,3 +29,4 @@ void zscal_(const int *n_ptr, const double _Complex *alpha_ptr, double _Complex 
 void cblas_zscal(int n, const double _Complex *alpha, double _Complex *x, int incx) {
     zscal_ref(n, *alpha, x, incx);
 }
+

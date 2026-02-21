@@ -1,7 +1,8 @@
-extern void dlauu2_(char *, int *, double *, int *, int *);
+﻿extern void dlauu2_(char *, int *, double *, int *, int *);
 
 LAPACK_AUX void dlauum_(char *uplo, int *n, double *a, int *lda, int *info) {
   dlauu2_(uplo, n, a, lda, info);
 }
+
 
 

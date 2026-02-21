@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zrcond - Estimate reciprocal condition number for double_complex matrix */  \
 #include<math.h> void zrcond_(int *n, double *a, int *lda, double *anorm,      \
 LAPACK_AUX
@@ -15,5 +15,6 @@ LAPACK_AUX
                      // aii_mag;         } else {             *rcond = 0.0;
                      // return;         }     }          // rcond = 1 / (||A|| *
                      // ||inv(A)||)     *rcond = 1.0 / (anormm * ainvnorm); }
+
 
 

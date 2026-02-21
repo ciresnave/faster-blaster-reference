@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DGELQF - LQ factorization of rectangular matrix (double precision)
  * Computes A = L*Q where L is lower trapezoidal and Q is orthogonal
@@ -66,3 +65,5 @@ int dgelqf_ref(int m, int n, double *a, int lda, double *tau, double *work, int 
     
     return 0;
 }
+
+

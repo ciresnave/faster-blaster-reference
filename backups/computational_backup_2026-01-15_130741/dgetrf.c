@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void dgetrf_(const int *m, const int *n, double *A, const int *lda, int *ipiv,
              int *info) {
   int i, j, k, minmn, ipiv_k;
@@ -59,4 +58,5 @@ LAPACK_KERNEL void dgetrf_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

@@ -1,7 +1,4 @@
 #include <blas_reference.h>
-#include <ctype.h>
-#include <math.h>
-
 /* zlanbs - Compute norm of double_complex band symmetric matrix */
 LAPACK_AUX double zlanbs_(const char *norm, const int *m, const int *n, const int *kl, const int *ku, const double *ab,
                           const int *ldab, double *work) {
@@ -81,3 +78,4 @@ LAPACK_AUX double zlanbs_(const char *norm, const int *m, const int *n, const in
     }
     return value;
 }
+

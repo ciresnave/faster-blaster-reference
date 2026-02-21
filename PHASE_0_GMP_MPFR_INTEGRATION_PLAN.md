@@ -1,4 +1,4 @@
-# 🚀 Phase 0 - GMP/MPFR Integration Plan
+﻿# 🚀 Phase 0 - GMP/MPFR Integration Plan
 ## Implementation Ready (January 31, 2026)
 
 **Status**: ✅ All prerequisites prepared  
@@ -355,3 +355,4 @@ You now have:
 ```powershell
 .\install_gmp_mpfr.ps1
 ```
+

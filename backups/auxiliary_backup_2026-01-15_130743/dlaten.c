@@ -1,5 +1,4 @@
-/* dlaten - Double precision tridiagonal test matrix */
-#include <math.h>
+﻿/* dlaten - Double precision tridiagonal test matrix */
 LAPACK_AUX void dlaten_(int *n, double *d, double *e, int *iseed,
                            double *work) {
   if (*n < 0)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlaten_(int *n, double *d, double *e, int *iseed,
       e[i] = 0.5;
   }
 }
+
 
 

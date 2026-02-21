@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Solve tridiagonal system using LU factorization from DGTTRF */
@@ -50,4 +49,5 @@ LAPACK_KERNEL void dgttrs_(const char *trans, const int *n, const int *nrhs, dou
     }
   }
 }
+
 

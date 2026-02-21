@@ -1,7 +1,6 @@
-/* Generate Householder F */
+﻿/* Generate Householder F */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlarfp_(int *n, double *alpha, double *x, int *incx, double *tau) {
   int n_val = *n;
   int incx_val = *incx;
@@ -29,4 +28,5 @@ LAPACK_KERNEL void dlarfp_(int *n, double *alpha, double *x, int *incx, double *
     *alpha = -sigma;
   }
 }
+
 

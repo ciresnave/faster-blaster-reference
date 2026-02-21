@@ -1,6 +1,6 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clarz_(char *side, char *trans, int *m, int *n, int *l, float _Complex *a, int *lda,
                        float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work, int *lwork) {
 }
+

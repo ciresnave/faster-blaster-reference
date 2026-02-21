@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 extern void slartg_(float *, float *, float *, float *, float *);
 
 LAPACK_AUX void slargv_(int *n, float *x, int *incx, float *y, int *incy,
@@ -16,5 +15,6 @@ LAPACK_AUX void slargv_(int *n, float *x, int *incx, float *y, int *incy,
     ic += inccv;
   }
 }
+
 
 

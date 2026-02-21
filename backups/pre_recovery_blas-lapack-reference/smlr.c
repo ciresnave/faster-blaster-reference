@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file smlr.c
  * @brief SMLR - Multiply by row vector (Householder from right)
  * C := C * H where H = I - tau * v * v'
  */
 
-#include <math.h>
 
 LAPACK_AUX void smlr_(int *m, int *n, float *tau, float *v, int *ldv,
                          float *c, int *ldc, float *work) {
@@ -32,5 +31,6 @@ LAPACK_AUX void smlr_(int *m, int *n, float *tau, float *v, int *ldv,
     }
   }
 }
+
 
 

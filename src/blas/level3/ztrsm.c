@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 /* * * @file ztrsm.c * @brief ZTRSM - double_complex Triangular Solve with
  * Multiple Right-Hand * Sides * Solves op(A)*X = alpha*B or X*op(A) = alpha*B *
@@ -208,3 +208,4 @@ void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, doubl
         }
     }
 }
+

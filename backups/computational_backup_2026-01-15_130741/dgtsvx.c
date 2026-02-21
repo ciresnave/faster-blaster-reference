@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Solve tridiagonal system with error analysis (double precision) */
@@ -36,4 +35,5 @@ LAPACK_KERNEL void dgtsvx_(const char *fact, const char *trans, const int *n, co
     berr[i] = 1e-16;
   }
 }
+
 

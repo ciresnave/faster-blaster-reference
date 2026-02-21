@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file slabad.c
  * @brief SLABAD - Compute safe minimum/maximum bounds
  * Takes small and large floats and returns safe versions to avoid
@@ -6,7 +6,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void slabad_(float *small, float *large) {
   // IEEE 754 single precision safe bounds
@@ -30,5 +29,6 @@ LAPACK_AUX void slabad_(float *small, float *large) {
     *large = sfmax;
   }
 }
+
 
 

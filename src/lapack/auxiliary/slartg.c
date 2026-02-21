@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
@@ -31,3 +31,5 @@ LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
         *r = r_val;
     }
 }
+
+

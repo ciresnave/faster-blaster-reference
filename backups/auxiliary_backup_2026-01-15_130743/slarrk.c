@@ -1,6 +1,5 @@
-/* slarrk - Compute kth eigenvalue via bisection (single precision)
+﻿/* slarrk - Compute kth eigenvalue via bisection (single precision)
  * Uses bisection to find eigenvalue in given interval */
-#include <math.h>
 LAPACK_AUX void slarrk_(int *n, int *kl, int *ku, float *gl, float *gu,
                            float *d, float *e2, float *pivmin, float *reltol,
                            float *w, float *werr, int *info) {
@@ -46,5 +45,6 @@ LAPACK_AUX void slarrk_(int *n, int *kl, int *ku, float *gl, float *gu,
   *w = (left + right) * 0.5f;
   *werr = (right - left) * 0.5f;
 }
+
 
 

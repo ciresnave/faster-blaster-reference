@@ -1,5 +1,4 @@
-/* dlaks2 - Compute shift (double) */
-#include <math.h>
+﻿/* dlaks2 - Compute shift (double) */
 #include <blas_reference.h>
 
 LAPACK_AUX void dlaks2_(int *n, double *a, int *lda, double *b,
@@ -33,5 +32,6 @@ LAPACK_AUX void dlaks2_(int *n, double *a, int *lda, double *b,
 
   *shift = (fabs(lambda1 - a22) < fabs(lambda2 - a22)) ? lambda1 : lambda2;
 }
+
 
 

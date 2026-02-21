@@ -1,5 +1,4 @@
-/* SGEHD2: Hessenberg reduction unblocked (single) */
-#include <math.h>
+﻿/* SGEHD2: Hessenberg reduction unblocked (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -83,4 +82,5 @@ LAPACK_KERNEL void sgehd2_(const int *n, const int *ilo, const int *ihi, float *
     }
   }
 }
+
 

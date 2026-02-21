@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <string.h>
 
 /* DTEQR - Compute eigenvalues/eigenvectors of a tridiagonal matrix (double precision) */
@@ -168,3 +168,5 @@ void dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, doub
         }
     }
 }
+
+

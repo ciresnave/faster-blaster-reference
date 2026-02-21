@@ -1,10 +1,8 @@
-/**
+﻿/**
  * zlangt - Return norm of tridiagonal matrix (complex double)
  */
 #include <blas_reference.h>
-#include <math.h>
 
-#include <math.h>
 
 double zlangt_(char *norm, int *n, double _Complex *dl, double _Complex *d, double _Complex *du) {
     int nn = *n;
@@ -102,3 +100,4 @@ double zlangt_(char *norm, int *n, double _Complex *dl, double _Complex *d, doub
 
     return value;
 }
+

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void dgerqf_(const int *m, const int *n, double *A, const int *lda, double *tau,
              double *work, const int *lwork, int *info) {
   int i, j, k, minmn;
@@ -57,4 +56,5 @@ LAPACK_KERNEL void dgerqf_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

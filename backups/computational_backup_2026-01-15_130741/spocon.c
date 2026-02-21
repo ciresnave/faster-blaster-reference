@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough rcond estimate for SPD matrix from Cholesky factor */
 LAPACK_KERNEL void spocon_(const char *uplo, const int *n, const float *a, const int *lda,
              const float *anorm, float *rcond, float *work, int *iwork,
@@ -56,4 +55,5 @@ LAPACK_KERNEL void spocon_(const char *uplo, const int *n, const float *a, const
     est = 1.0f;
   *rcond = est;
 }
+
 

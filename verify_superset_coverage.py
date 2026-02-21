@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Comprehensive verification script to cross-check every operation listed in
 BLAS_LAPACK_SUPERSET.md against the faster-blaster-reference implementation.
@@ -186,3 +186,4 @@ def verify_coverage():
 
 if __name__ == '__main__':
     verify_coverage()
+

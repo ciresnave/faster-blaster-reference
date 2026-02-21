@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough rcond estimate for SPD band matrix from its Cholesky factor */
 LAPACK_KERNEL void spbcon_(const char *uplo, const int *n, const int *kd, const float *ab,
              const int *ldab, const float *anorm, float *rcond, float *work,
@@ -52,4 +51,5 @@ LAPACK_KERNEL void spbcon_(const char *uplo, const int *n, const int *kd, const 
     est = 1.0f;
   *rcond = est;
 }
+
 

@@ -1,5 +1,4 @@
-/* dtol - Compute relative tolerance (double) */
-#include <math.h>
+﻿/* dtol - Compute relative tolerance (double) */
 
 LAPACK_AUX void dtol_(double *a, double *eps, double *tol) {
   if (!a || !eps || !tol)
@@ -10,5 +9,6 @@ LAPACK_AUX void dtol_(double *a, double *eps, double *tol) {
   if (*tol < *eps)
     *tol = *eps;
 }
+
 
 

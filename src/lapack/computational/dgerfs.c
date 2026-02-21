@@ -1,7 +1,6 @@
-/* dgerfs - refine solution and estimate error bounds (double precision) */
+﻿/* dgerfs - refine solution and estimate error bounds (double precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgerfs_(const char *trans, const int *n, const int *nrhs, const double *A,
              const int *lda, const double *AF, const int *ldaf, const int *ipiv,
@@ -62,4 +61,5 @@ LAPACK_KERNEL void dgerfs_(const char *trans, const int *n, const int *nrhs, con
     }
   }
 }
+
 

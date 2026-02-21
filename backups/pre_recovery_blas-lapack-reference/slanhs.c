@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 float slanhs_(char *norm, int *n, float *a, int *lda, float *work) {
   int nn = *n, ldav = *lda;
@@ -21,5 +20,6 @@ float slanhs_(char *norm, int *n, float *a, int *lda, float *work) {
 
   return value;
 }
+
 
 

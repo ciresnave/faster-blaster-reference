@@ -1,4 +1,4 @@
-"""
+﻿"""
 Final push to 100% - Generate last remaining LAPACK auxiliary operations
 """
 
@@ -258,3 +258,4 @@ for name, dtype, suffix in unm2r_ops:
 
 print(f"Generated {generated} final auxiliary operations")
 print(f"Final push toward 100% coverage complete")
+

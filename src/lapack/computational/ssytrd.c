@@ -1,4 +1,4 @@
-/* ssytrd - Symmetric tridiagonal reduction (stub) */
+﻿/* ssytrd - Symmetric tridiagonal reduction (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -8,3 +8,4 @@ LAPACK_KERNEL void ssytrd_(char *uplo, int *n, float *a, int *lda, float *d,
     (void)tau; (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

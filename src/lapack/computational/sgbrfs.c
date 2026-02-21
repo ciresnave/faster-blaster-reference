@@ -1,6 +1,5 @@
-/* sgbrfs */
+﻿/* sgbrfs */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, float *ab,
              int *ldab, float *afb, int *ldafb, int *ipiv, float *b, int *ldb,
              float *x, int *ldx, float *ferr, float *berr, float *work,
@@ -29,4 +28,5 @@ LAPACK_KERNEL void sgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrh
     berr[i] = 1.0e-7f;
   }
 }
+
 

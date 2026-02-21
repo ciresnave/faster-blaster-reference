@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_lapack_drivers.c - Tests for LAPACK Driver Routines
  * 
  * Tests 246+ driver routines that solve complete problems:
@@ -14,7 +14,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include "test_common.h"
 
 /* Forward declarations of LAPACK driver functions (sample) */
@@ -75,11 +74,13 @@ static void test_potrf_operations(void) {
     TEST_CASE("DPOTRF: Cholesky factorization (2x2 SPD matrix)");
     {
         int n = 2, lda = 2, info;
-        char uplo = 'U';
+        char uplo = 'L';
         
-        /* Symmetric positive definite A = [[4, 2], [2, 3]] */
-        double a[] = {4.0, 2.0, 3.0};
-        /* Expected: L = [[2, 0], [1, sqrt(2)]] -> L*L^T = A */
+        /* Symmetric positive definite A = [[4, 2], [2, 3]], column-major with lda=2:
+         * a[0]=A(0,0)=4, a[1]=A(1,0)=2, a[2]=A(0,1)=unused, a[3]=A(1,1)=3 */
+        double a[] = {4.0, 2.0, 0.0, 3.0};
+        /* Expected lower Cholesky L s.t. L*L^T = A:
+         * L = [[2, 0], [1, sqrt(2)]], so a[0]=2, a[1]=L(1,0)=1 */
         
         dpotrf_(&uplo, &n, a, &lda, &info);
         
@@ -130,3 +131,4 @@ int main(int argc, char **argv) {
     
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

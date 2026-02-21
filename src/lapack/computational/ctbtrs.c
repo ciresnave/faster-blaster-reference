@@ -1,6 +1,5 @@
-/* CTBTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CTBTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void ctbtrs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void ctbtrs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

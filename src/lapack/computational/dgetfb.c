@@ -1,6 +1,5 @@
-/* dgetfb */
+﻿/* dgetfb */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Blocked LU factorization */
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dgetfb_(const int *m, const int *n, const int *nb, double *A,
       return;
   }
 }
+
 

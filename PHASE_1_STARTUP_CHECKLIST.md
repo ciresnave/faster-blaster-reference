@@ -1,4 +1,4 @@
-# Phase 1 Startup Checklist - BLAS Level 1 Implementation
+﻿# Phase 1 Startup Checklist - BLAS Level 1 Implementation
 
 ## ✅ Phase 0 Status: COMPLETE
 
@@ -203,7 +203,6 @@ void zaxpy(int n, double _Complex alpha, const double _Complex* x, int incx, dou
 ### Unit Test Template: `test/test_blas_l1_saxpy.c`
 ```c
 #include <stdio.h>
-#include <math.h>
 #include <string.h>
 #include "faster_blaster_reference.h"
 
@@ -381,3 +380,4 @@ CMakeLists.txt (add src/blas/l1/*.c compilation rules)
 **Next Step**: Begin Phase 1.1 with SAXPY operation  
 **Estimated Duration**: 4 weeks to complete all 224 functions  
 **Quality Gates**: Unit tests, IEEE 754 verification, special value handling
+

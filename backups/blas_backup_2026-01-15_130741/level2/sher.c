@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sher.c
  * @brief SHER - Single Hermitian Rank-1 Update
  * A := alpha*x*x**T + A (symmetric for real)
@@ -38,3 +38,4 @@ void sher_(const char *uplo, const int *n, const float *alpha,
         }
     }
 }
+

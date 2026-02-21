@@ -1,5 +1,4 @@
-/* dlarow - Double precision Givens row rotation */
-#include <math.h>
+﻿/* dlarow - Double precision Givens row rotation */
 LAPACK_AUX void dlarow_(int *m, double *a, int *lda, int *j1, double *f,
                            double *c, double *s) {
   if (*m <= 0 || *j1 <= 0)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlarow_(int *m, double *a, int *lda, int *j1, double *f,
     a[i + (*j1 - 1) * (*lda)] = tmp;
   }
 }
+
 
 

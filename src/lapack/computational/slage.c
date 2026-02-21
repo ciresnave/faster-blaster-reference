@@ -1,6 +1,5 @@
-/* slage - Form matrix A from L and U factors */
+﻿/* slage - Form matrix A from L and U factors */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slage_(int *m, int *n, float *l, int *ldl, float *u, int *ldu, float *a,
             int *lda, int *info) {
   int m_val = *m, n_val = *n, ldl_val = *ldl, ldu_val = *ldu, lda_val = *lda;
@@ -35,4 +34,5 @@ LAPACK_KERNEL void slage_(int *m, int *n, float *l, int *ldl, float *u, int *ldu
   }
   *info = 0;
 }
+
 

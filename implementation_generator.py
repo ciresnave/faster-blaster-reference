@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate full LAPACK implementations for all stub operations.
 Creates working implementations based on standard algorithms.
@@ -11,7 +11,7 @@ from datetime import datetime
 BASE = Path(r"c:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src")
 
 # Helper implementations - these form the core of many operations
-INCLUDE_TEMPLATE = '''#include <math.h>
+INCLUDE_TEMPLATE = '''#
 #include <string.h>
 #include <stdlib.h>
 #include <blas_reference.h>
@@ -39,7 +39,7 @@ class ImplementationGenerator:
         """Generate symmetric eigenvalue solver (SYEV)"""
         s_or_d = 's' if precision == 's' else 'd'
         
-        impl = f'''#include <math.h>
+        impl = f'''#
 #include <string.h>
 #include <blas_reference.h>
 
@@ -124,7 +124,7 @@ cleanup:
         """Generate tridiagonal singular value solver (STEQR/STEV)"""
         s_or_d = 's' if precision == 's' else 'd'
         
-        impl = f'''#include <math.h>
+        impl = f'''#
 #include <string.h>
 #include <blas_reference.h>
 
@@ -306,3 +306,4 @@ if __name__ == "__main__":
     print()
     print(f"Generated: {count} implementations")
     print(f"Skipped:   {gen.skipped}")
+

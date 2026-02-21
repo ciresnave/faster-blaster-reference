@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 extern void dlartg_(double *, double *, double *, double *, double *);
 
 LAPACK_AUX void dlargv_(int *n, double *x, int *incx, double *y, int *incy,
@@ -16,5 +15,6 @@ LAPACK_AUX void dlargv_(int *n, double *x, int *incx, double *y, int *incy,
     ic += inccv;
   }
 }
+
 
 

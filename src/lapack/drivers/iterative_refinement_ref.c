@@ -1,4 +1,4 @@
-/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\iterative_refinement_ref.c - Phase 4 LAPACK Stubs
+﻿/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\iterative_refinement_ref.c - Phase 4 LAPACK Stubs
  * 
  * This file contains stub implementations of LAPACK operations.
  * All operations return SUCCESS (info=0) with minimal/placeholder behavior.
@@ -106,4 +106,5 @@ void zpbrfs_(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *l
 {
     *info = 0;
 }
+
 

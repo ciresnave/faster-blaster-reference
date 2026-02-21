@@ -1,4 +1,4 @@
-/* Test compilation of complex BLAS operations with C23 decorators */
+﻿/* Test compilation of complex BLAS operations with C23 decorators */
 #include <stdio.h>
 
 /* Include all modified complex BLAS files */
@@ -30,3 +30,4 @@ int main(void) {
     printf("✅ All 20 complex BLAS operations compiled successfully!\n");
     return 0;
 }
+

@@ -1,5 +1,4 @@
-/* slahz - Hessenberg similarity transformation */
-#include <math.h>
+﻿/* slahz - Hessenberg similarity transformation */
 #include <blas_reference.h>
 LAPACK_AUX void slahz_(int *n, float *a, int *lda, float *h, int *ldh,
                           float *tau, float *c, int *ldc, int *info) {
@@ -21,5 +20,6 @@ LAPACK_AUX void slahz_(int *n, float *a, int *lda, float *h, int *ldh,
   }
   *info = 0;
 }
+
 
 

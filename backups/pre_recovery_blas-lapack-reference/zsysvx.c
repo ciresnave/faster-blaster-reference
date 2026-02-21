@@ -1,5 +1,4 @@
-/* zsysvx - Symmetric solve with expert driver */
-#include <math.h>
+﻿/* zsysvx - Symmetric solve with expert driver */
 LAPACK_AUX void zsysvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
                            int *lda, float *af, int *ldaf, int *ipiv, float *b,
                            int *ldb, float *x, int *ldx, float *rcond,
@@ -47,5 +46,6 @@ LAPACK_AUX void zsysvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
     berr[j] = (float)eps;
   }
 }
+
 
 

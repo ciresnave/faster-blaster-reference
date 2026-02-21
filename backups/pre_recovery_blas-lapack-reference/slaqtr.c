@@ -1,5 +1,4 @@
-/* Equilibrate triangular */
-#include <math.h>
+﻿/* Equilibrate triangular */
 LAPACK_AUX void slaqtr_(char *ltran, char *lreal, int *n, float *t, int *ldt,
                            float *b, float *w, float *scale, float *x,
                            float *work, int *info) {
@@ -18,5 +17,6 @@ LAPACK_AUX void slaqtr_(char *ltran, char *lreal, int *n, float *t, int *ldt,
   *scale = 1.0f;
   *info = 0;
 }
+
 
 

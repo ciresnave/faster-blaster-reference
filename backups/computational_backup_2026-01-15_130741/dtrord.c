@@ -1,6 +1,5 @@
-/* dtrord - Reorder Schur form using selection function */
+﻿/* dtrord - Reorder Schur form using selection function */
 
-#include <math.h>
 
 /* DTRORD - Reorder Schur form using selection function (double precision)
    COMPQ: 'N' don't update Q, 'V' update Q
@@ -78,4 +77,5 @@ LAPACK_KERNEL void dtrord_(const char *compq, int (*select)(const double *, cons
   *s = 1.0;
   *sep = 1.0;
 }
+
 

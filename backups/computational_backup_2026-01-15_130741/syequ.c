@@ -1,7 +1,6 @@
-/* Equilibrate symmetric */
+﻿/* Equilibrate symmetric */
 #include <blas_reference.h>
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 /* Symmetric matrix equilibration - compute row scaling factors */
@@ -60,4 +59,5 @@ LAPACK_KERNEL void syequ_(const char *uplo, const int *n, const float *A, const 
     *scond = (smin == 0.0f || smax == 0.0f) ? 1.0f : smin / smax;
   }
 }
+
 

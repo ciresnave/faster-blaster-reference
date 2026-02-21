@@ -1,4 +1,4 @@
-# GMP/MPFR Installation Research Findings
+﻿# GMP/MPFR Installation Research Findings
 ## Web Search Results Summary (January 31, 2026)
 
 ---
@@ -426,3 +426,4 @@ project(faster-blaster-reference C)  # ✅ Correct order
 **Recommendation**: Start with **vcpkg (Option B)**. If it fails after 15 minutes, fall back to **MSYS2 (Option A)** or **Skip (Option D)**.
 
 The research shows vcpkg is the 2026 standard for Windows C/C++ package management and will cause fewer issues long-term.
+

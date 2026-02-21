@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZPOTRI - Compute matrix inverse from Cholesky factorization (double complex)
@@ -148,3 +147,4 @@ int zpotri_ref(char uplo, int n, double _Complex *a, int lda) {
     
     return 0;
 }
+

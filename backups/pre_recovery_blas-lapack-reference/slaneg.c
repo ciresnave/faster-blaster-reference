@@ -1,5 +1,4 @@
-/* slaneg - Count negative eigenvalues */
-#include <math.h>
+﻿/* slaneg - Count negative eigenvalues */
 LAPACK_AUX void slaneg_(int *n, float *d, float *lld, float *sigma,
                            float *pivmin, int *r) {
   if (*n < 0) {
@@ -14,5 +13,6 @@ LAPACK_AUX void slaneg_(int *n, float *d, float *lld, float *sigma,
   }
   *r = count;
 }
+
 
 

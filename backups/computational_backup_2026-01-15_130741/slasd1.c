@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLASD1 - Merge two subproblems in divide-and-conquer SVD
  *
  * Computes the SVD of the bidiagonal matrix formed by merging
@@ -11,7 +11,6 @@
  * 4. Compute singular vectors by back-transformation
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void slasd2_(const int *, const int *, const int *, int *, float *,
@@ -83,4 +82,5 @@ LAPACK_KERNEL void slasd1_(const int *nl, const int *nr, const int *sqre, float 
   int one = 1;
   slamrg_(&k, &nrval, d, &one, &one, idxq);
 }
+
 

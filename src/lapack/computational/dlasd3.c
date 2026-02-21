@@ -4,9 +4,7 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
@@ -76,4 +74,5 @@ LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, doubl
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -117,4 +116,5 @@ LAPACK_KERNEL void sgesvd_(const char *jobu, const char *jobvt, const int *m, co
     s[i] = fabsf(d[i]);
   }
 }
+
 

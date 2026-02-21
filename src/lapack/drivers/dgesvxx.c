@@ -1,7 +1,6 @@
-/* dgesvxx - Double precision general system solve with expert error bounds */
+﻿/* dgesvxx - Double precision general system solve with expert error bounds */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dgesvxx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
               double *af, int *ldaf, int *ipiv, char *equed, double *r,
               double *c, double *b, int *ldb, double *x, int *ldx,
@@ -48,4 +47,5 @@ LAPACK_KERNEL void dgesvxx_(char *fact, char *trans, int *n, int *nrhs, double *
     berr[i] = 1.0;
   *info = 0;
 }
+
 

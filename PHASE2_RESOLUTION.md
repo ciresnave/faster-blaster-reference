@@ -1,4 +1,4 @@
-# Phase 2 Complex BLAS Resolution
+﻿# Phase 2 Complex BLAS Resolution
 
 ## Decision: Skip Phase 2 Complex-Precision BLAS Operations
 
@@ -56,3 +56,4 @@ If complex BLAS decoration is needed later:
 ### Conclusion
 
 The C23 modernization strategy is sound and proven effective with 60 real-precision BLAS operations. Moving forward with LAPACK (1,615 operations) is the most efficient path to completing library modernization.
+

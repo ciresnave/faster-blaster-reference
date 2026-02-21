@@ -1,2 +1,0 @@
-/* dtrmm */
-void dtrmm_() { }

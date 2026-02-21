@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dher.c
  * @brief DHER - Double Hermitian Rank-1 Update
  * A := alpha*x*x**T + A (symmetric for real)
@@ -38,3 +38,4 @@ void dher_(const char *uplo, const int *n, const double *alpha,
         }
     }
 }
+

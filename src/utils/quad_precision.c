@@ -5,9 +5,6 @@
  * in intermediate calculations for improved accuracy.
  */
 
-#include <math.h>
-#include <float.h>
-
 /**
  * Double-double arithmetic structure
  * Represents a number as (hi + lo) where lo << hi in magnitude
@@ -112,3 +109,4 @@ double dd_dot(int n, const double *x, const double *y) {
     }
     return dd_to_double(sum);
 }
+

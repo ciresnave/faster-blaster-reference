@@ -1,5 +1,4 @@
-/* Generate Householder F */
-#include <math.h>
+﻿/* Generate Householder F */
 LAPACK_KERNEL void dlarfp_(int *n, double *alpha, double *x, int *incx, double *tau) {
   int n_val = *n;
   int incx_val = *incx;
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dlarfp_(int *n, double *alpha, double *x, int *incx, double *
     *alpha = -sigma;
   }
 }
+
 

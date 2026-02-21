@@ -1,4 +1,4 @@
-/* dlangg - Matrix norm general (stub) */
+﻿/* dlangg - Matrix norm general (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -11,3 +11,4 @@ LAPACK_AUX double dlangg_(char *norm, int *n, double *a, int *lda, double *b, in
     (void)ldb;
     return 1.0;
 }
+

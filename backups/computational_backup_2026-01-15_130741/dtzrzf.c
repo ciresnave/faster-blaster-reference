@@ -1,5 +1,4 @@
-/* DTZRZF: RZ factorization wrapper using RQ factorization */
-#include <math.h>
+﻿/* DTZRZF: RZ factorization wrapper using RQ factorization */
 #include <string.h>
 
 extern void dgerqf_(const int *m, const int *n, double *a, const int *lda,
@@ -29,4 +28,5 @@ LAPACK_KERNEL void dtzrzf_(const int *m, const int *n, double *a, const int *lda
   int lw = (lwork_val > 0) ? lwork_val : mm;
   dgerqf_(&mm, &nn, a, &lda_val, tau, work, &lw, info);
 }
+
 

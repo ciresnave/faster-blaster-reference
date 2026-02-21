@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtrmm.c
  * @brief Reference implementation of DTRMM (Double precision triangular matrix multiply)
  *
@@ -31,26 +31,27 @@ void dtrmm_ref(char side, char uplo, char trans, char diag, int m, int n, double
     
     if (is_left) {
         if (is_notrans) {
+            /* B := alpha * op(A) * B where op(A) = A (no transpose)
+             * Upper tri: process TOP to BOTTOM; Lower tri: process BOTTOM to TOP */
             for (int j = 0; j < n; j++) {
-                for (int i = m - 1; i >= 0; i--) {
-                    double sum = alpha * B[i + j * ldb];
-                    
-                    if (is_lower) {
+                if (!is_lower) {
+                    /* Upper triangular: B_new[i,j] = alpha * (A[i,i]*B[i,j] + sum_{k>i} A[i,k]*B[k,j]) */
+                    for (int i = 0; i < m; i++) {
+                        double temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
                         for (int k = i + 1; k < m; k++) {
-                            sum += A[i + k * lda] * B[k + j * ldb];
+                            temp += A[i + k * lda] * B[k + j * ldb];
                         }
-                    } else {
+                        B[i + j * ldb] = alpha * temp;
+                    }
+                } else {
+                    /* Lower triangular: B_new[i,j] = alpha * (sum_{k<i} A[i,k]*B[k,j] + A[i,i]*B[i,j]) */
+                    for (int i = m - 1; i >= 0; i--) {
+                        double temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
                         for (int k = 0; k < i; k++) {
-                            sum += A[i + k * lda] * B[k + j * ldb];
+                            temp += A[i + k * lda] * B[k + j * ldb];
                         }
+                        B[i + j * ldb] = alpha * temp;
                     }
-                    
-                    if (!is_unit) {
-                        double aii = A[i + i * lda];
-                        if (aii != 0.0) sum /= aii;
-                    }
-                    
-                    B[i + j * ldb] = sum;
                 }
             }
         }
@@ -84,3 +85,4 @@ void dtrmm_ref(char side, char uplo, char trans, char diag, int m, int n, double
         }
     }
 }
+

@@ -1,4 +1,4 @@
-/* DTRCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTRCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtrcon_(int *info)
 {
@@ -7,3 +7,4 @@ void dtrcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

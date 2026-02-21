@@ -1,5 +1,4 @@
-/* slancb - Norm computation for banded matrix */
-#include <math.h>
+﻿/* slancb - Norm computation for banded matrix */
 LAPACK_AUX void slancb_(char *norm, int *n, int *kl, int *ku, float *ab,
                            int *ldab, float *work) {
   float nrmval = 0.0f;
@@ -14,5 +13,6 @@ LAPACK_AUX void slancb_(char *norm, int *n, int *kl, int *ku, float *ab,
     }
   }
 }
+
 
 

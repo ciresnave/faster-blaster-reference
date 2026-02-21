@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file ssbmv.c
  * @brief SSBMV - Single Symmetric Banded Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is symmetric banded
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision symmetric banded matrix-vector multiply
@@ -104,3 +103,4 @@ void ssbmv_(char *uplo, int *n, int *k, float *alpha, float *a, int *lda, float 
         return;
     ssbmv_ref(*uplo, *n, *k, *alpha, a, *lda, x, *incx, *beta, y, *incy);
 }
+

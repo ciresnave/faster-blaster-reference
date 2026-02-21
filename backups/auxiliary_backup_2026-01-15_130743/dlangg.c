@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file dlangg.c
  * @brief DLANGG - Compute norm of general banded matrix (double)
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX
 double dlangg_(const char *norm, const int *m, const int *n, const int *kl,
@@ -73,5 +72,6 @@ double dlangg_(const char *norm, const int *m, const int *n, const int *kl,
 
   return value;
 }
+
 
 

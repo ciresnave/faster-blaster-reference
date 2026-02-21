@@ -1,4 +1,4 @@
-/*
+﻿/*
  * sytri_ref.c - Symmetric Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a symmetric matrix using LDL^T factorization
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -361,3 +360,4 @@ void dsptri_(char *uplo, int *n, double *ap, const int *ipiv,
      * Deferred to Phase 5b
      */
 }
+

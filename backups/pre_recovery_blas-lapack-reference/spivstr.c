@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file spivstr.c
  * @brief SPIVSTR - Analyze pivot structure
  * Determines permutation structure from IPIV
  */
 
-#include <math.h>
 
 LAPACK_AUX void spivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
   if (*n <= 0)
@@ -27,5 +26,6 @@ LAPACK_AUX void spivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
     }
   }
 }
+
 
 

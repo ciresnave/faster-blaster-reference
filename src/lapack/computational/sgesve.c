@@ -1,6 +1,5 @@
-/* sgesve - General system solve with optional refinement */
+﻿/* sgesve - General system solve with optional refinement */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgesve_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
              float *af, int *ldaf, int *ipiv, float *b, int *ldb, float *x,
              int *ldx, float *rcond, float *berr, int *n_err_bnds,
@@ -45,4 +44,5 @@ LAPACK_KERNEL void sgesve_(char *fact, char *trans, int *n, int *nrhs, float *a,
     berr[i] = 1.0f;
   *info = 0;
 }
+
 

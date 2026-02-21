@@ -1,5 +1,4 @@
-/* slantg - Triangular matrix with gap */
-#include <math.h>
+﻿/* slantg - Triangular matrix with gap */
 LAPACK_AUX void slantg_(int *n, float *d, int *offd, float *x, int *lda,
                            float *g, float *tol, float *work) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void slantg_(int *n, float *d, int *offd, float *x, int *lda,
     }
   }
 }
+
 
 

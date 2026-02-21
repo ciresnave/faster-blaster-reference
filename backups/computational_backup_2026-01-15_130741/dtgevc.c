@@ -1,8 +1,7 @@
-/*
+﻿/*
  * DTGEVC - Generalized Schur eigenvectors (double precision)
  * Solves (S - lambda*P) x = 0 using backsubstitution
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgevc_(const char *side, const char *howmny, const int *select,
              const int *n, const double *s, const int *lds, const double *p,
@@ -114,4 +113,5 @@ LAPACK_KERNEL void dtgevc_(const char *side, const char *howmny, const int *sele
 
   *m = cnt;
 }
+
 

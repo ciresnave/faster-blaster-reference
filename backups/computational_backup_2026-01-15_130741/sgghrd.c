@@ -1,5 +1,4 @@
-/* SGGHRD: Generalized Hessenberg reduction (single) */
-#include <math.h>
+﻿/* SGGHRD: Generalized Hessenberg reduction (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -100,4 +99,5 @@ LAPACK_KERNEL void sgghrd_(const char *compq, const char *compz, const int *n, c
     }
   }
 }
+
 

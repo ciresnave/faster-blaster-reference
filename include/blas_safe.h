@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_safe.h
  * @brief Safe BLAS Operation Macros with Compile-Time Dimension Validation
  * 
@@ -399,3 +399,4 @@
     } while(0)
 
 #endif /* BLAS_SAFE_H */
+

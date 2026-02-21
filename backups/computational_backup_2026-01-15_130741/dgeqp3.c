@@ -1,6 +1,5 @@
-/* Simplified QR factorization with column pivoting (unblocked, double
+﻿/* Simplified QR factorization with column pivoting (unblocked, double
  * precision) */
-#include <math.h>
 #include <string.h>
 
 static double d_householder(int len, double *x, int inc, double *tau) {
@@ -180,4 +179,5 @@ LAPACK_KERNEL void dgeqp3_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

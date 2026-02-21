@@ -1,4 +1,4 @@
-/* sdsdot - Single precision dot with double accumulation */
+﻿/* sdsdot - Single precision dot with double accumulation */
 
 float sdsdot_(int *n, float *sb, float *sx, int *incx, float *sy, int *incy) {
     int i, ix, iy;
@@ -21,3 +21,4 @@ float sdsdot_(int *n, float *sb, float *sx, int *incx, float *sy, int *incy) {
     }
     return (float)sum;
 }
+

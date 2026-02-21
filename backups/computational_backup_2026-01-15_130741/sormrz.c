@@ -1,5 +1,4 @@
-/* SORMRZ: Apply orthogonal matrix Z from RZ factorization (reuse SORMRQ) */
-#include <math.h>
+﻿/* SORMRZ: Apply orthogonal matrix Z from RZ factorization (reuse SORMRQ) */
 #include <string.h>
 
 extern void sormrq_(const char *side, const char *trans, const int *m,
@@ -15,4 +14,5 @@ LAPACK_KERNEL void sormrz_(const char *side, const char *trans, const int *m, co
   int lwrk = (*side == 'L' || *side == 'l') ? *n : *m;
   sormrq_(side, trans, m, n, k, a, lda, tau, c, ldc, work, &lwrk, info);
 }
+
 

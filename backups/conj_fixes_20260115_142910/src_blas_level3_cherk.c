@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -128,3 +128,4 @@ void cherk_(const char *uplo, const char *trans, const int *n, const int *k, con
         }
     }
 }
+

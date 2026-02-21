@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgetrf_(int *m, int *n, double *A, int *lda, int *ipiv,
              int *info) {
@@ -61,4 +60,5 @@ LAPACK_KERNEL void dgetrf_(int *m, int *n, double *A, int *lda, int *ipiv,
     }
   }
 }
+
 

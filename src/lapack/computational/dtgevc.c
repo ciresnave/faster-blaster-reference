@@ -1,4 +1,4 @@
-/* DTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtgevc_(int *info)
 {
@@ -7,3 +7,4 @@ void dtgevc_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

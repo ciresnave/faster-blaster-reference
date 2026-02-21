@@ -1,8 +1,7 @@
-/* dcher1 - Hermitian rank-1 update: A := alpha*x*x^T + A
+﻿/* dcher1 - Hermitian rank-1 update: A := alpha*x*x^T + A
  * For symmetric/Hermitian matrices */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dcher1_(char *uplo, int *n, double *alpha, double *x, int *incx, double *a,
              int *lda) {
@@ -33,4 +32,5 @@ LAPACK_KERNEL void dcher1_(char *uplo, int *n, double *alpha, double *x, int *in
     }
   }
 }
+
 

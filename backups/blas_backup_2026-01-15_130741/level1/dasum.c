@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dasum.c
  * @brief Reference implementation of DASUM (Double precision absolute value sum)
  *
@@ -6,7 +6,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision sum of absolute values
@@ -26,3 +25,4 @@ double dasum_ref(int n, const double *x, int incx) {
     
     return sum;
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file chpmv.c
  * @brief Reference implementation of CHPMV (Complex single Hermitian packed MV)
@@ -49,5 +49,6 @@ void chpmv_ref(char uplo, int n, float_complex alpha, const float_complex *AP, c
         }
     }
 }
+
 
 

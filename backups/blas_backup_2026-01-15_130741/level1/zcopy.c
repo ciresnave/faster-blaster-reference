@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zcopy.c
  * @brief Reference implementation of ZCOPY (Complex double precision copy vector)
@@ -36,3 +36,4 @@ void zcopy_ref(int n, const double_complex *x, int incx, double_complex *y, int 
         }
     }
 }
+

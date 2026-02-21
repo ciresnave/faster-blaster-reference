@@ -1,4 +1,4 @@
-/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\condition_estimation_ref.c - Phase 4 LAPACK Stubs
+﻿/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\condition_estimation_ref.c - Phase 4 LAPACK Stubs
  * 
  * This file contains stub implementations of LAPACK operations.
  * All operations return SUCCESS (info=0) with minimal/placeholder behavior.
@@ -6,7 +6,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 
 void sgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond, float *work, int *iwork, int *info)
 {
@@ -87,4 +86,5 @@ void zppcon_(char *uplo, int *n, double _Complex *ap, double _Complex *anorm, do
 {
     *info = 0;
 }
+
 

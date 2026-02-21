@@ -1,4 +1,4 @@
-/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\eigenvalue_refinement_ref.c - Phase 4 LAPACK Stubs
+﻿/* c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\drivers\eigenvalue_refinement_ref.c - Phase 4 LAPACK Stubs
  * 
  * This file contains stub implementations of LAPACK operations.
  * All operations return SUCCESS (info=0) with minimal/placeholder behavior.
@@ -66,4 +66,5 @@ void ztrexc_(char *compz, int *n, double _Complex *t, int *ldt, double _Complex 
 {
     *info = 0;
 }
+
 

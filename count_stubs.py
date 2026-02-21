@@ -1,4 +1,4 @@
-import os
+﻿import os
 
 # Count stub vs implementation files
 computational_dir = r"C:\Users\cires\OneDrive\Documents\projects\blas-lapack-reference\src\lapack\computational"
@@ -29,3 +29,4 @@ for f in sorted(impl_files)[:30]:
 print(f"\nLast 10 implementation files:")
 for f in sorted(impl_files)[-10:]:
     print(f"  {f}")
+

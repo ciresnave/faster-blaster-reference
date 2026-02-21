@@ -1,4 +1,4 @@
-/* dsyev - Symmetric eigenvalue problem (stub) */
+﻿/* dsyev - Symmetric eigenvalue problem (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -8,3 +8,4 @@ LAPACK_KERNEL void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda,
     (void)work; (void)lwork;
     if (info != NULL) *info = -999;  /* Not yet implemented */
 }
+

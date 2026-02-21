@@ -1,4 +1,4 @@
-/* dbase - Return machine base (radix) for double precision floating point */
+﻿/* dbase - Return machine base (radix) for double precision floating point */
 #include <float.h>
 
 LAPACK_AUX
@@ -7,5 +7,6 @@ double dbase_(void) {
   // For IEEE 754 binary floating point, this is 2
   return (double)FLT_RADIX;
 }
+
 
 

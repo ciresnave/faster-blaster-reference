@@ -1,4 +1,4 @@
-
+﻿
 [*] BLAS Level 1 Interface Audit
 ================================================================================
 Operation            _ref     Fortran    CBLAS      Complete  
@@ -132,3 +132,4 @@ Summary: 39/90 operations complete
   - crot
   - crotg
   ... and 41 more
+

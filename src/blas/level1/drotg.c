@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drotg.c
  * @brief Reference implementation of DROTG (Double precision Givens rotation generator)
  *
@@ -20,7 +20,6 @@
 #include <stddef.h>
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision Givens rotation generator - reference implementation
@@ -103,3 +102,4 @@ void drotg(double *a, double *b, double *c, double *s) {
 void cblas_drotg(double *a, double *b, double *c, double *s) {
     drotg_ref(a, b, c, s);
 }
+

@@ -1,6 +1,5 @@
-/* CSYTRD: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CSYTRD: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void csytrd_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void csytrd_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

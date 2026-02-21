@@ -1,4 +1,4 @@
-#ifndef LAPACK_REFERENCE_H
+﻿#ifndef LAPACK_REFERENCE_H
 #define LAPACK_REFERENCE_H
 
 #include <stddef.h>
@@ -53,3 +53,4 @@ extern "C" {
 #endif
 
 #endif /* LAPACK_REFERENCE_H */
+

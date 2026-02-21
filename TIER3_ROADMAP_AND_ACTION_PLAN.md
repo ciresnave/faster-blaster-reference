@@ -1,4 +1,4 @@
-# TIER 3 BLAS LEVEL 2 - ACTION PLAN & ROADMAP
+﻿# TIER 3 BLAS LEVEL 2 - ACTION PLAN & ROADMAP
 
 **Status**: 🟢 READY TO BEGIN (Session 6)
 
@@ -402,3 +402,4 @@ void operation_ref(char trans, int m, int n, float alpha, const float *A, int ld
 **Review Date**: Session 6 kickoff
 
 **Next Handoff**: After TIER 3 Phase 1 complete (2-3 weeks)
+

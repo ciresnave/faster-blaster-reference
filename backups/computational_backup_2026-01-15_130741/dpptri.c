@@ -1,5 +1,4 @@
-/* DPPTRI: Invert packed positive definite matrix using Cholesky (double) */
-#include <math.h>
+﻿/* DPPTRI: Invert packed positive definite matrix using Cholesky (double) */
 #include <string.h>
 
 extern void dtptri_(const char *uplo, const char *diag, const int *n,
@@ -59,4 +58,5 @@ LAPACK_KERNEL void dpptri_(const char *uplo, const int *n, double *ap, int *info
     }
   }
 }
+
 

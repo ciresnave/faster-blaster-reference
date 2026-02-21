@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file znrm2.c
  * @brief Reference implementation of ZNRM2 (Double precision Complex Euclidean norm)
  *
@@ -17,7 +17,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision complex Euclidean norm
@@ -124,3 +123,4 @@ double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
 double cblas_znrm2(int n, const double _Complex *x, int incx) {
     return znrm2_ref(n, x, incx);
 }
+

@@ -1,7 +1,6 @@
-/* Generate random triangular matrix */
+﻿/* Generate random triangular matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 
 static float random_f() {
@@ -40,3 +39,4 @@ LAPACK_AUX void clarnt_(char *uplo, char *diag, int *n, float_complex *a, int *l
             a[i + i * (*lda)] = (float_complex){1.0f, 0.0f};
     }
 }
+

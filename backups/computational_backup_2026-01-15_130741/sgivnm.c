@@ -1,8 +1,7 @@
-/* sgivnm - Generate Givens rotation with overflow-safe norm computation (float)
+﻿/* sgivnm - Generate Givens rotation with overflow-safe norm computation (float)
  * Computes c, s, r such that [ c s ]*[a] = [r] with proper scaling to avoid
  * overflow */
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void sgivnm_(float *a, float *b, float *c, float *s, float *r) {
   float abs_a = fabsf(*a);
@@ -43,4 +42,5 @@ LAPACK_KERNEL void sgivnm_(float *a, float *b, float *c, float *s, float *r) {
   *c = *a / *r;
   *s = *b / *r;
 }
+
 

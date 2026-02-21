@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Restore computational files to struct-based complex types.
 This is a fallback that uses the proven struct-based approach.
@@ -61,3 +61,4 @@ def restore_computational_files():
 
 if __name__ == '__main__':
     restore_computational_files()
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file izamax.c
  * @brief Reference implementation of IZAMAX (Complex double precision index of maximum absolute value)
@@ -8,7 +8,6 @@
  * Returns 1-based index for BLAS compatibility.
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision index of maximum absolute value (1-based indexing)
@@ -32,4 +31,5 @@ int izamax_ref(int n, const double_complex *x, int incx) {
     
     return max_idx;
 }
+
 

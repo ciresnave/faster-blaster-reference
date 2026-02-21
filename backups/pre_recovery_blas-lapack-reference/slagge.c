@@ -1,5 +1,4 @@
-/* slagge - Generate random general matrix */
-#include <math.h>
+﻿/* slagge - Generate random general matrix */
 LAPACK_AUX void slagge_(int *m, int *n, int *kl, int *ku, float *d, float *a,
                            int *lda, int *iseed, float *work, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;
@@ -22,5 +21,6 @@ LAPACK_AUX void slagge_(int *m, int *n, int *kl, int *ku, float *d, float *a,
   }
   *info = 0;
 }
+
 
 

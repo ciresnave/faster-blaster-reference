@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /* dsytrs - Solve A*X=B using factorization from dsytrf (double precision) */
 LAPACK_KERNEL void dsytrs_(const char *uplo, const int *n, const int *nrhs, const double *a,
@@ -243,4 +242,5 @@ else {
   }
 }
 }
+
 

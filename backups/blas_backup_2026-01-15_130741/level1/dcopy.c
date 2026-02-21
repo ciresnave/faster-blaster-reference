@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dcopy.c
  * @brief Reference implementation of DCOPY (Double precision copy vector)
  *
@@ -36,3 +36,4 @@ void dcopy_ref(int n, const double *x, int incx, double *y, int incy) {
         }
     }
 }
+

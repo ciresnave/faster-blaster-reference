@@ -1,4 +1,4 @@
-/* sgeev - Eigenvalue decomposition (stub) */
+﻿/* sgeev - Eigenvalue decomposition (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -20,3 +20,4 @@ LAPACK_KERNEL void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, 
     if (info != NULL)
         *info = -999; /* Not yet implemented */
 }
+

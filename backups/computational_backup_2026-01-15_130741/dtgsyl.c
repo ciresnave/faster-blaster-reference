@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTGSYL - Solve generalized Sylvester equation (double, level 3)
  *
  * PURPOSE:
@@ -6,7 +6,6 @@
  *
  * NOTE: Simplified implementation - leaves matrices unchanged
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgsyl_(const char *trans, const int *ijob, const int *m, const int *n,
              const double *a, const int *lda, const double *b, const int *ldb,
@@ -70,4 +69,5 @@ LAPACK_KERNEL void dtgsyl_(const char *trans, const int *ijob, const int *m, con
 
   *scale = 1.0;
 }
+
 

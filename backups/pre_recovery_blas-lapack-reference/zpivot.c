@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zpivot - Apply pivot permutations to double_complex matrix */ void
 LAPACK_AUX
 zpivot_(int *n, double *a, int *lda, int *ipiv) {
@@ -16,5 +16,6 @@ zpivot_(int *n, double *a, int *lda, int *ipiv) {
                    // temp_i = a[idx1+1];                 a[idx1] = a[idx2];
                    // a[idx1+1] = a[idx2+1];                 a[idx2] = temp_r;
                    // a[idx2+1] = temp_i;             }         }     } }
+
 
 

@@ -1,7 +1,6 @@
-/* sorber - Orthogonal iterative solver (float, GMRES-like method)
+﻿/* sorber - Orthogonal iterative solver (float, GMRES-like method)
  * Solves Ax=b using orthogonal basis generation and least squares */
 #include <float.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -84,4 +83,5 @@ LAPACK_KERNEL void sorber_(int *m, int *n, float *a, int *lda, float *b, float *
   *residual = snrm2_(m, r, &inc);
   free(r);
 }
+
 

@@ -1,5 +1,4 @@
-/* slarow - Givens rotation on matrix row */
-#include <math.h>
+﻿/* slarow - Givens rotation on matrix row */
 #include <blas_reference.h>
 LAPACK_AUX void slarow_(int *m, float *a, int *lda, int *j1, float *f,
                            float *c, float *s) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slarow_(int *m, float *a, int *lda, int *j1, float *f,
     a[i + (*j1 - 1) * (*lda)] = tmp;
   }
 }
+
 
 

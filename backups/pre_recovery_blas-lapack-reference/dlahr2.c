@@ -1,5 +1,4 @@
-/* dlahr2 - Reduce columns to Hessenberg form (double) */
-#include <math.h>
+﻿/* dlahr2 - Reduce columns to Hessenberg form (double) */
 
 LAPACK_AUX void dlahr2_(int *n, int *k, int *nb, double *a, int *lda,
                            double *tau, double *t, int *ldt, double *y,
@@ -37,5 +36,6 @@ LAPACK_AUX void dlahr2_(int *n, int *k, int *nb, double *a, int *lda,
     }
   }
 }
+
 
 

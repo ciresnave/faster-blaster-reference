@@ -1,10 +1,9 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cprec.c
  * @brief CPREC - Complex preconditioner computation
  * Computes simple diagonal preconditioner for complex matrices
  */
-#include <math.h>
 LAPACK_AUX void cprec_(int *n, float *a, int *lda, float *diag, int *info) {
   *info = 0;
   if (!a || !diag) {
@@ -35,5 +34,6 @@ LAPACK_AUX void cprec_(int *n, float *a, int *lda, float *diag, int *info) {
     }
   }
 }
+
 
 

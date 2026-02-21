@@ -1,5 +1,4 @@
-/* dmatexp - Double precision matrix exponential */
-#include <math.h>
+﻿/* dmatexp - Double precision matrix exponential */
 LAPACK_KERNEL void dmatexp_(int *n, double *a, int *lda, double *expa, int *ldexpa,
               int *info) {
   int n_val = *n, lda_val = *lda, ldexpa_val = *ldexpa;
@@ -22,4 +21,5 @@ LAPACK_KERNEL void dmatexp_(int *n, double *a, int *lda, double *expa, int *ldex
   }
   *info = 0;
 }
+
 

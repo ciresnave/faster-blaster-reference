@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Convert files that call unimplemented functions into proper stubs.
 """
@@ -102,3 +102,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

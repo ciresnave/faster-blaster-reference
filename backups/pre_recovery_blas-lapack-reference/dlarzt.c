@@ -1,4 +1,4 @@
-/* dlarzt - Form triangular factor T of block reflector (double) */
+﻿/* dlarzt - Form triangular factor T of block reflector (double) */
 #include <string.h>
 
 LAPACK_AUX void dlarzt_(char *direct, char *storev, int *n, int *k,
@@ -64,5 +64,6 @@ LAPACK_AUX void dlarzt_(char *direct, char *storev, int *n, int *k,
     }
   }
 }
+
 
 

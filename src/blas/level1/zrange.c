@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZRANGE - Generate arithmetic sequence in vector (complex double) */
 
@@ -20,3 +19,4 @@ void zrange_(const int *n_ptr, const double _Complex *start_ptr, const double _C
 void cblas_zrange(int n, double _Complex start, double _Complex step, double _Complex *x) {
     zrange_ref(n, start, step, x);
 }
+

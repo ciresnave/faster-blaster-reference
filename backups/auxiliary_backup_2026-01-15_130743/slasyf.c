@@ -1,5 +1,4 @@
-/* slasyf - Bunch-Kaufman pivoting block */
-#include <math.h>
+﻿/* slasyf - Bunch-Kaufman pivoting block */
 LAPACK_AUX void slasyf_(char *uplo, int *n, int *nb, int *kb, float *a,
                            int *lda, int *ipiv, float *w, int *ldw, int *info) {
   int nn = *n, nbb = *nb, ldaa = *lda, ldww = *ldw;
@@ -57,5 +56,6 @@ LAPACK_AUX void slasyf_(char *uplo, int *n, int *nb, int *kb, float *a,
     *kb += kstep;
   }
 }
+
 
 

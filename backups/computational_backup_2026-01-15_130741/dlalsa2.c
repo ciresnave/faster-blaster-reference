@@ -1,5 +1,4 @@
-/* dlalsa2 - Solve SVD using divide and conquer improved */
-#include <math.h>
+﻿/* dlalsa2 - Solve SVD using divide and conquer improved */
 LAPACK_KERNEL void dlalsa2_(int *icompq, int *smlsiz, int *n, int *nrhs, double *b, int *ldb,
               double *bx, int *ldbx, double *u, int *ldu, double *vt, int *k,
               double *difl, double *difr, double *z, double *poles, int *givptr,
@@ -11,4 +10,5 @@ LAPACK_KERNEL void dlalsa2_(int *icompq, int *smlsiz, int *n, int *nrhs, double 
   }
   *info = 0;
 }
+
 

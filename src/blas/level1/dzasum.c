@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file dzasum.c
  * @brief Reference implementation of DZASUM (Complex double precision absolute value sum)
  *
  * DZASUM: result = sum(|real(x_i)| + |imag(x_i)|) for complex double input
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision sum of absolute values
@@ -35,3 +34,4 @@ double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) 
 double cblas_dzasum(int n, const double _Complex *x, int incx) {
     return dzasum_ref(n, x, incx);
 }
+

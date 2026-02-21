@@ -1,5 +1,4 @@
-/* Apply H with Y */
-#include <math.h>
+﻿/* Apply H with Y */
 LAPACK_KERNEL void dlarfy_(const char *uplo, int *n, double *v, int *incv, double *tau,
              double *c, int *ldc, double *work, int *info) {
   int n_val = *n;
@@ -28,4 +27,5 @@ LAPACK_KERNEL void dlarfy_(const char *uplo, int *n, double *v, int *incv, doubl
     }
   }
 }
+
 

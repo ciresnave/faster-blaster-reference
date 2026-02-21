@@ -1,7 +1,6 @@
-/* dlu1up - Rank-1 update of LU factorization
+﻿/* dlu1up - Rank-1 update of LU factorization
  * Updates LU factorization after rank-1 modification */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void dlu1up_(int *m, int *n, double *lu, int *ldu, double *y, int *k,
              int *info) {
@@ -25,4 +24,5 @@ LAPACK_KERNEL void dlu1up_(int *m, int *n, double *lu, int *ldu, double *y, int 
   // Full implementation would use dgeru or dger BLAS operation
   // Here we just validate and mark as processed
 }
+
 

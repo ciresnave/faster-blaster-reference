@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zher2.c
  * @brief Reference implementation of ZHER2 (Complex double precision Hermitian rank-2)
@@ -68,5 +68,6 @@ void zher2_ref(char uplo, int n, double_complex alpha, const double_complex *x, 
         }
     }
 }
+
 
 

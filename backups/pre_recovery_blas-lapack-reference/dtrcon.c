@@ -1,4 +1,4 @@
-/* dtrcon - estimate condition number of triangular matrix (double precision) */
+﻿/* dtrcon - estimate condition number of triangular matrix (double precision) */
 LAPACK_AUX void dtrcon_(const char *norm, const char *uplo, const char *diag,
                            const int *n, const double *A, const int *lda,
                            double *rcond, double *work, int *iwork, int *info) {
@@ -84,5 +84,6 @@ LAPACK_AUX void dtrcon_(const char *norm, const char *uplo, const char *diag,
     }
   }
 }
+
 
 

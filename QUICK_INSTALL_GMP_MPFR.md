@@ -1,4 +1,4 @@
-# Quick Start: GMP/MPFR Installation via vcpkg
+﻿# Quick Start: GMP/MPFR Installation via vcpkg
 
 **Status**: vcpkg toolchain ✅ FOUND  
 **Next**: Install GMP & MPFR libraries  
@@ -221,3 +221,4 @@ MPFR version: 4.2.2
 Detailed guide: See `PHASE_0_NEXT_STEPS.md` in this repository  
 Research findings: See `GMP_MPFR_RESEARCH_FINDINGS_2026.md` in this repository  
 Architecture: See `PRECISION_ARCHITECTURE_OVERVIEW.md` in this repository
+

@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 /* * * @file ctrsm.c * @brief CTRSM - Complex Triangular Solve with Multiple
  * Right-Hand Sides * * Solves op(A)*X = alpha*B or X*op(A) = alpha*B * where
@@ -205,3 +205,4 @@ void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float
         }
     }
 }
+

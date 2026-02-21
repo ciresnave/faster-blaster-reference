@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dsymm.c
  * @brief Reference implementation of DSYMM (Double precision symmetric matrix multiply)
  *
@@ -56,3 +56,4 @@ void dsymm_ref(char side, char uplo, int m, int n, double alpha,
         }
     }
 }
+

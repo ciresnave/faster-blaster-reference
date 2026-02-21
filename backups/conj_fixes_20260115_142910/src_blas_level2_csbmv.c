@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -61,3 +61,4 @@ void csbmv_(char *uplo, int *n, int *k, float_complex *alpha, float_complex *a, 
         }
     }
 }
+

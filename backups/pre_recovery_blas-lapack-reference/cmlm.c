@@ -1,6 +1,5 @@
-/* Generate random matrix via middle Householder transformations */
+﻿/* Generate random matrix via middle Householder transformations */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX void cmlm_(int *m, int *n, float_complex *a, int *lda,
                          float_complex *tau, unsigned int *iseed,
@@ -50,5 +49,6 @@ LAPACK_AUX void zmlm_(int *m, int *n, double_complex *a, int *lda,
     tau[j] = (double_complex){norm / *m, 0.0};
   }
 }
+
 
 

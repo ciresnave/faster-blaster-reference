@@ -2,8 +2,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
-#include <ctype.h>
-#include <math.h>
 LAPACK_AUX void chemmx_(char *side, char *uplo, int *m, int *n, float *alpha,
                            float *a, int *lda, float *b, int *ldb, float *beta,
                            float *c, int *ldc) {
@@ -118,5 +116,6 @@ LAPACK_AUX void chemmx_(char *side, char *uplo, int *m, int *n, float *alpha,
     }
   }
 }
+
 
 

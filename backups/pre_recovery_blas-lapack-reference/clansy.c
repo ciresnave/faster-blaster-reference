@@ -1,6 +1,5 @@
-/* Symmetric matrix norm */
+﻿/* Symmetric matrix norm */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX
 float clansy_(char *norm, char *uplo, int *n, float_complex *a, int *lda,
@@ -86,5 +85,6 @@ double zlansy_(char *norm, char *uplo, int *n, double_complex *a, int *lda,
   }
   return 0.0;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLAED5 - Solve 2x2 secular equation for eigenvalue update
  *
  * Computes the I-th updated eigenvalue of a symmetric rank-one
@@ -8,7 +8,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
              float *dlam) {
@@ -64,4 +63,5 @@ LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
     *delta = *dlam - (ival == 1 ? d1 : d2);
   }
 }
+
 

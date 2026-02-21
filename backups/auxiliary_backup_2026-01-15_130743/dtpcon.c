@@ -1,6 +1,5 @@
-/* dtpcon - Estimate condition number of triangular packed matrix */
+﻿/* dtpcon - Estimate condition number of triangular packed matrix */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void dtpcon_(char *norm, char *uplo, char *diag, int *n,
                            double *ap, double *rcond, double *work, int *iwork,
@@ -78,5 +77,6 @@ LAPACK_AUX void dtpcon_(char *norm, char *uplo, char *diag, int *n,
 
   *rcond = 1.0 / (anorm * ainvnorm);
 }
+
 
 

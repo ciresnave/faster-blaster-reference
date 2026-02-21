@@ -1,8 +1,7 @@
-/**
+﻿/**
  * dlanst - Return norm of symmetric tridiagonal matrix (double precision)
  */
 
-#include <math.h>
 
 LAPACK_AUX
 double dlanst_(char *norm, int *n, double *d, double *e) {
@@ -72,5 +71,6 @@ double dlanst_(char *norm, int *n, double *d, double *e) {
 
   return value;
 }
+
 
 

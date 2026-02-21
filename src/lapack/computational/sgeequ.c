@@ -1,6 +1,5 @@
-/* sgeequ - compute scaling factors for general matrix (single precision) */
+﻿/* sgeequ - compute scaling factors for general matrix (single precision) */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sgeequ_(const int *m, const int *n, const float *A, const int *lda,
              float *r, float *c, float *rowcnd, float *colcnd, float *amax,
              int *info) {
@@ -71,4 +70,5 @@ LAPACK_KERNEL void sgeequ_(const int *m, const int *n, const float *A, const int
   }
   *colcnd = (cmin > 0.0f) ? cmin / cmax : 0.0f;
 }
+
 

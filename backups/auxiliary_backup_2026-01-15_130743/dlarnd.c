@@ -1,5 +1,4 @@
-/* dlarnd - Double precision random number generator */
-#include <math.h>
+﻿/* dlarnd - Double precision random number generator */
 LAPACK_AUX void dlarnd_(int *idist, int *iseed, double *x) {
   if (*idist == 1) {
     *x = 0.5;
@@ -13,5 +12,6 @@ LAPACK_AUX void dlarnd_(int *idist, int *iseed, double *x) {
     *x = 0.0;
   }
 }
+
 
 

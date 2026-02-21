@@ -1,7 +1,6 @@
-/* sorgbd - Generate orthogonal matrix from bidiagonal reduction (single
+﻿/* sorgbd - Generate orthogonal matrix from bidiagonal reduction (single
  * precision) */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void sorgbd_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
@@ -24,4 +23,5 @@ LAPACK_KERNEL void sorgbd_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

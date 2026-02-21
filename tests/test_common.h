@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_common.h - Common testing utilities for BLAS/LAPACK tests
  * 
  * Provides assertion macros, random data generation, and helper functions
@@ -8,12 +8,16 @@
 #ifndef TEST_COMMON_H
 #define TEST_COMMON_H
 
+/* CRITICAL: Include our custom complex math FIRST, before any system headers
+   that might pull in Windows SDK <complex.h> */
+#include "complex_math_builtins.h"
+
+#include <float.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 #include <time.h>
-#include <float.h>
+
 
 /* Test statistics */
 typedef struct {
@@ -108,3 +112,4 @@ void print_test_summary(const char *category);
 void reset_test_stats(void);
 
 #endif /* TEST_COMMON_H */
+

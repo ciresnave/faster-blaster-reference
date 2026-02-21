@@ -1,5 +1,4 @@
-/* sgeqpx */
-#include <math.h>
+﻿/* sgeqpx */
 LAPACK_KERNEL void sgeqpx_(int *m, int *n, float *a, int *lda, int *jpvt, float *tau,
              float *work, int *lwork, int *info) {
   int m_val = *m;
@@ -32,4 +31,5 @@ LAPACK_KERNEL void sgeqpx_(int *m, int *n, float *a, int *lda, int *jpvt, float 
     tau[i] = 0.0f;
   }
 }
+
 

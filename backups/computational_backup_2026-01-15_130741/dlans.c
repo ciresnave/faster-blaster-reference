@@ -1,5 +1,4 @@
-/* Symmetric norm */
-#include <math.h>
+﻿/* Symmetric norm */
 LAPACK_KERNEL void dlans_(const char *norm, const char *uplo, int *n, double *a, int *lda,
             double *work, double *result) {
   int n_val = *n;
@@ -32,4 +31,5 @@ LAPACK_KERNEL void dlans_(const char *norm, const char *uplo, int *n, double *a,
     *result = max_val;
   }
 }
+
 

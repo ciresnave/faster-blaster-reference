@@ -1,6 +1,5 @@
-/* dtbcon - Estimate condition number of triangular band matrix */
+﻿/* dtbcon - Estimate condition number of triangular band matrix */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void dtbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
                            double *ab, int *ldab, double *rcond, double *work,
@@ -69,5 +68,6 @@ LAPACK_AUX void dtbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
 
   *rcond = 1.0 / (anorm * ainvnorm);
 }
+
 
 

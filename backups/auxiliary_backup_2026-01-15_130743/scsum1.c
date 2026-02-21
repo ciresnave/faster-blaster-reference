@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /**  * SCSUM1 - Sum of absolute values of complex vector (single precision)  * \
  * * PURPOSE:  * Takes the sum of the absolute values of a complex vector and  \
  * returns  * a single precision result.  */                                   \
@@ -10,5 +10,6 @@ LAPACK_AUX
     if (inc == 1){for (int i = 0; i < nn; i++){sum += cabsf(cx[i]);}} else {   \
         int ix = 0; for (int i = 0; i < nn; i++){sum += cabsf(cx[ix]);         \
                                                  ix += inc;}} return sum;}
+
 
 

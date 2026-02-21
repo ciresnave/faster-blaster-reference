@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file iladiag.c
  * @brief ILADIAG - Convert DIAG character to integer
  * Returns: 0='N' (non-unit), 1='U' (unit)
@@ -14,5 +14,6 @@ LAPACK_AUX int iladiag_(const char *diag) {
   }
   return -1; // Invalid
 }
+
 
 

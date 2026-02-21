@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_AUX void slascl_(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
                         const int *m, const int *n, float *A, const int *lda, int *info) {
@@ -73,3 +72,4 @@ LAPACK_AUX void dlascl_(const char *type, const int *kl, const int *ku, const do
         }
     }
 }
+

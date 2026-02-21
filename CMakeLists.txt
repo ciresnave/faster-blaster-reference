@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.15)
+﻿cmake_minimum_required(VERSION 3.15)
 
 # ============================================================================
 # CRITICAL SECTION 1: Pre-toolchain Setup (BEFORE vcpkg.cmake loads)
@@ -75,7 +75,6 @@ set(CMAKE_C_COMPILER_ID Clang CACHE STRING "C compiler ID" FORCE)
 # 1. Override CMAKE_EXECUTABLE_SUFFIX to prevent .dll.a generation
 # 2. Remove Windows SDK library paths from the default linker command
 # 3. Force the linker to NOT use --out-implib flag
-#
 if(WIN32)
     message(STATUS "🔧 WINDOWS/CLANG FIX: Disabling import library generation for executables")
     
@@ -146,16 +145,13 @@ message(STATUS "🔷 Standard Required: CMAKE_C_STANDARD_REQUIRED = ${CMAKE_C_ST
 # On Windows, clang defaults to including Windows SDK headers which contain
 # outdated/incompatible definitions for C99/C11 features (e.g., <complex.h>).
 # We use target-level -isystem to prioritize clang's standard headers.
-#
 # This ensures:
 # - Standard C99/C11/C23 complex.h (NOT Windows SDK's outdated version)
 # - Standard math.h functions work with C23 _Complex types
 # - cabsf()/cabs() built-ins work with native float _Complex / double _Complex
 # - Standard headers (stdio.h, stdlib.h, etc.) are still available
-#
 # NOTE: We do NOT use -nostdinc because it breaks finding system headers entirely.
 # We only use -isystem to prioritize clang's headers in search order.
-#
 if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
     message(STATUS "🔒 HEADER ISOLATION: Prioritizing clang's C23 stdlib headers (no -nostdinc)")
     
@@ -200,7 +196,6 @@ if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32 AND CMAKE_C_COMPILER_ID MATCHES "C
     # HACK: Override the C_EXECUTABLE_LINKER rule to not include TARGET_IMPLIB
     # The problem: CMake's Ninja generator adds "-Wl,--out-implib,TARGET_IMPLIB"
     # which fails when TARGET_IMPLIB is libtest.dll.a (doesn't exist)
-    #
     # Solution: Tell CMake to not set an implib target for executables
     set_property(GLOBAL PROPERTY TARGET_MESSAGES OFF)
     
@@ -292,7 +287,11 @@ file(GLOB LAPACK_AUX_SOURCES "src/lapack/auxiliary/*.c")
 
 # Filter out placeholder files AND level2/level3 stubs that duplicate level1
 list(FILTER BLAS_L1_SOURCES EXCLUDE REGEX "placeholder")
+# Exclude old partial complex implementations that have duplicate symbols with _ref.c files
+list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "ctpmv\\.c|ctpsv\\.c|ztpmv\\.c|ztpsv\\.c")
 # ✅ PHASE 2: Complex BLAS Level 1 now supported - removed exclusions to enable C/Z operations for test_blas_level1_extended
+# tpmv_ref.c and tpsv_ref.c cblas_ wrappers have been stripped - files are safe to include
+
 
 list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "level2/(cscal|csscal|zscal|dscal|sscal|crotg|zrotg|zdscal)\\.c$")  # Level1 duplicates
@@ -327,34 +326,28 @@ set(ALL_SOURCES
 # - Windows SDK's <complex.h> defines struct-based types (_Dcomplex, _Fcomplex)
 # - These are fundamentally incompatible at the ABI level
 # - BLAS files call complex functions expecting one type, get the other
-#
 # SYMPTOM:
 #  error: passing 'const _Complex double' to parameter of type '_Dcomplex'
-#
 # ROOT CAUSE:
 # - blas_complex.h must include <complex.h> for cabs/creal/cimag declarations
 # - Windows SDK's <complex.h> defines these as expecting struct types
 # - We use native _Complex types throughout BLAS Level 1/2/3
 # - When LAPACK drivers include blas_complex.h, they get struct definitions
 # - Function calls fail: passing native _Complex to struct-expecting function
-#
 # SOLUTIONS (in order of preference):
 # 1. FULL: Provide complete replace for Windows SDK complex.h
 #    - Create standalone complex_math.h with all complex operations
 #    - Use -isystem include priority to override Windows SDK
 #    - ~200 LOC, moderate complexity
-#
 # 2. PARTIAL: Support real-precision LAPACK only
 #    - Enable /LAPACK_DRIVER_SOURCES,LAPACK_COMP_SOURCES but filter s/d only
 #    - No complex doubles (z*), only real (s*,d*)
 #    - Requires systematic filtering in CMakeLists.txt
 #    - Enables ~500 additional operations immediately
-#
 # 3. PRAGMATIC: Dual-library approach
 #    - Keep current BLAS+LAPACK_AUX library as-is
 #    - Create separate LAPACK-only library with struct-aware includes
 #    - Different compilation contexts, same source files
-#
 # STATUS: 1050+ operations (BLAS alone) buildable and stable
 #         2,261 operations (BLAS+LAPACK) blocked by this architecture issue
 # ============================================================================
@@ -718,7 +711,6 @@ endif()
 # Ninja parses build.ninja before building, so PRE_BUILD hooks don't help.
 # Use final_ninja_patch.cmake AFTER cmake but BEFORE ninja instead.
 # Command: cmake -P build/final_ninja_patch.cmake && ninja
-#
 # if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
 #     add_custom_command(TARGET test_blas_level1 PRE_BUILD
 #         COMMAND ${CMAKE_COMMAND} -P "${CMAKE_BINARY_DIR}/patch_build_ninja.cmake"
@@ -1037,6 +1029,8 @@ add_executable(test_blas_level2_extended)
 
 target_sources(test_blas_level2_extended PRIVATE
     tests/test_blas_level2_extended.c
+    tests/test_framework.c
+    tests/test_common.c
 )
 
 set_source_files_properties(
@@ -1135,6 +1129,8 @@ add_executable(test_blas_level3_extended)
 
 target_sources(test_blas_level3_extended PRIVATE
     tests/test_blas_level3_extended.c
+    tests/test_framework.c
+    tests/test_common.c
 )
 
 set_source_files_properties(
@@ -1238,13 +1234,11 @@ message(STATUS "✅ test_blas_level3_extended: Ready to test BLAS Level 3 operat
 # target_sources(test_fortran_wrappers PRIVATE
 #     tests/test_fortran_wrappers.c
 # )
-# 
 # set_source_files_properties(
 #     tests/test_fortran_wrappers.c
 #     PROPERTIES 
 #     LANGUAGE C
 # )
-# 
 # set_target_properties(test_fortran_wrappers PROPERTIES
 #     WIN32_EXECUTABLE OFF
 #     FOLDER "tests"
@@ -1255,33 +1249,26 @@ message(STATUS "✅ test_blas_level3_extended: Ready to test BLAS Level 3 operat
 #     PREFIX ""
 #     SUFFIX ".exe"
 # )
-# 
 # set_property(TARGET test_fortran_wrappers PROPERTY ENABLE_EXPORTS OFF)
-# 
 # if(NOT MSVC)
 #     target_compile_options(test_fortran_wrappers PRIVATE -std=c23)
 #     target_compile_options(test_fortran_wrappers PRIVATE -Wall -Wextra -Wpedantic)
 #     message(STATUS "✅ test_fortran_wrappers: Added -std=c23 flag for GCC/Clang")
 # endif()
-# 
 # target_include_directories(test_fortran_wrappers PRIVATE
 #     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 #     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/tests>
 # )
-# 
 # target_link_directories(test_fortran_wrappers PRIVATE 
 #     ${CMAKE_BINARY_DIR}
 # )
-# 
 # target_link_libraries(test_fortran_wrappers PRIVATE 
 #     ${BLAS_LIBRARY}
 #     ${MATH_LIBRARY}
 # )
-# 
 # if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
 #     add_dependencies(test_fortran_wrappers patch_ninja)
 # endif()
-# 
 # message(STATUS "✅ test_fortran_wrappers: Ready to test Fortran ABI wrapper functions")
 # ============================================================================
 # FINAL FIX: Patch build.ninja after CMake generation is complete
@@ -1340,4 +1327,5 @@ endif()
 # ============================================================================
 # Include Tests Subdirectory
 # ============================================================================
+enable_testing()
 add_subdirectory(tests)

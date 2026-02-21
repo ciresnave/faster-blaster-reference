@@ -1,5 +1,4 @@
-/* slarog - Givens rotation generator */
-#include <math.h>
+﻿/* slarog - Givens rotation generator */
 LAPACK_AUX void slarog_(float *x, float *y, float *c, float *s) {
   float r = sqrtf((*x) * (*x) + (*y) * (*y));
   if (r == 0.0f) {
@@ -10,5 +9,6 @@ LAPACK_AUX void slarog_(float *x, float *y, float *c, float *s) {
     *s = (*y) / r;
   }
 }
+
 
 

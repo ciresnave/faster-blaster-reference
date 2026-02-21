@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_generic_ops.h
  * @brief Type-Generic Helper Functions and Operations
  * 
@@ -16,7 +16,6 @@
 #ifndef BLAS_GENERIC_OPS_H
 #define BLAS_GENERIC_OPS_H
 
-#include <math.h>
 #include <complex.h>
 
 /* ============================================================================
@@ -376,3 +375,4 @@ static inline double cabs_scaled_d(double complex x)
     )((x))
 
 #endif /* BLAS_GENERIC_OPS_H */
+

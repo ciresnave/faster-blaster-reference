@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file slaqsy2.c
  * @brief SLAQSY2 - Equilibrate symmetric matrix (variant)
  */
@@ -36,5 +36,6 @@ LAPACK_AUX void slaqsy2_(char *uplo, int *n, float *a, int *lda, float *s,
     }
   }
 }
+
 
 

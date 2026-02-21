@@ -1,4 +1,4 @@
-/* dlag2s - Convert double to single precision matrix */
+﻿/* dlag2s - Convert double to single precision matrix */
 LAPACK_AUX void dlag2s_(int *m, int *n, double *a, int *lda, float *sa,
                            int *ldsa, int *info) {
   if (!a || !sa) {
@@ -12,5 +12,6 @@ LAPACK_AUX void dlag2s_(int *m, int *n, double *a, int *lda, float *sa,
     }
   }
 }
+
 
 

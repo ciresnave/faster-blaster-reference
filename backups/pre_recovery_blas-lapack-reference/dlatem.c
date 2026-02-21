@@ -1,5 +1,4 @@
-/* dlatem - Double precision Hermitian test matrix */
-#include <math.h>
+﻿/* dlatem - Double precision Hermitian test matrix */
 LAPACK_AUX void dlatem_(char *uplo, int *n, double *a, int *lda, int *iseed,
                            double *work) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlatem_(char *uplo, int *n, double *a, int *lda, int *iseed,
     }
   }
 }
+
 
 

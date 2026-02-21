@@ -1,5 +1,4 @@
-/* dlactx - Double precision symmetric scaling */
-#include <math.h>
+﻿/* dlactx - Double precision symmetric scaling */
 #include <blas_reference.h>
 LAPACK_AUX void dlactx_(int *n, double *a, int *lda, double *d, double *b,
                            int *ldb, int *info) {
@@ -24,5 +23,6 @@ LAPACK_AUX void dlactx_(int *n, double *a, int *lda, double *d, double *b,
   }
   *info = 0;
 }
+
 
 

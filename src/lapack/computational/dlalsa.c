@@ -1,7 +1,6 @@
-/* dlalsa - Left singular vector update via bisection */
+﻿/* dlalsa - Left singular vector update via bisection */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, double *b, int *ldb,
              double *bx, int *ldbx, double *u, int *ldu, double *vt, int *ldvt,
              int *k, double *difl, double *difr, double *z, double *poles,
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dlalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, double *
   }
   *info = 0;
 }
+
 

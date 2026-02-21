@@ -1,6 +1,5 @@
-/* slarrt - Eigenvalue thresholding and root computation (single precision)
+﻿/* slarrt - Eigenvalue thresholding and root computation (single precision)
  * Applies tolerance thresholds to eigenvalue roots */
-#include <math.h>
 #include <blas_reference.h>
 LAPACK_AUX void slarrt_(int *n, float *d, float *e, float *rtol1,
                            float *rtol2, int *offset, int *cnt, int *nval,
@@ -36,5 +35,6 @@ LAPACK_AUX void slarrt_(int *n, float *d, float *e, float *rtol1,
   *cnt = count;
   *nval = count;
 }
+
 
 

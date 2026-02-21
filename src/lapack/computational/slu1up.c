@@ -10,9 +10,6 @@
  * Algorithm: Sherman-Morrison formula with sequential updates.
  */
 
-#include <float.h>
-#include <math.h>
-
 extern void sger_(int *, int *, float *, float *, int *, float *, int *,
                   float *, int *);
 extern void sscal_(int *, float *, float *, int *);
@@ -89,4 +86,5 @@ LAPACK_KERNEL void slu1up_(int *m, int *n, float *lu, int *ldu, float *y, int *k
     }
   }
 }
+
 

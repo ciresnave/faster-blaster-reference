@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dpivstr.c
  * @brief DPIVSTR - Pivot structure (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void dpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
@@ -25,5 +24,6 @@ LAPACK_AUX void dpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
     }
   }
 }
+
 
 

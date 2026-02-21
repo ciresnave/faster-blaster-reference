@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_gmp_precision.c
  * @brief Validate GMP/MPFR arbitrary precision integration
  * @author faster-blaster
@@ -16,7 +16,6 @@
  * 4. Dot product accumulation (Kahan summation vs arbitrary precision)
  */
 
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -688,3 +687,4 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
+

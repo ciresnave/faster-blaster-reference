@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /**
@@ -130,3 +130,4 @@ void cherk_ref(char uplo, char trans, int n, int k, float alpha, const float_com
         }
     }
 }
+

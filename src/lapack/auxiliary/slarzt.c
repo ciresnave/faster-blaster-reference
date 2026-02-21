@@ -1,4 +1,4 @@
-/* slarzt - Form triangular factor T of block reflector */
+﻿/* slarzt - Form triangular factor T of block reflector */
 #include <string.h>
 #include <blas_reference.h>
 
@@ -69,5 +69,6 @@ LAPACK_AUX void slarzt_(char *direct, char *storev, int *n, int *k, float *v,
     }
   }
 }
+
 
 

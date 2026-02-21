@@ -1,7 +1,6 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * CGETRF - Compute LU factorization (complex single precision)
@@ -116,3 +115,4 @@ int cgetrf_ref(int m, int n, float _Complex *a, int lda, int *ipiv) {
     
     return info;
 }
+

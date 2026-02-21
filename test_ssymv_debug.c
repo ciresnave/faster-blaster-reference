@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <math.h>
+﻿#include <stdio.h>
 
 // Forward declare
 extern void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda,
@@ -39,3 +38,4 @@ int main() {
         return 1;
     }
 }
+

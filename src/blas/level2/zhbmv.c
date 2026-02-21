@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zhbmv.c
  * @brief Reference implementation of ZHBMV (Complex double precision Hermitian banded matrix-vector)
@@ -6,7 +6,6 @@
  * ZHBMV: y := alpha*A*x + beta*y where A is Hermitian banded
  */
 #include <blas_reference.h>
-#include <math.h>
 
 static inline double_complex conj_d(double_complex a) {
     return (double_complex){__real__(a), -__imag__(a)};
@@ -85,5 +84,6 @@ void zhbmv_ref(char uplo, int n, int k, double_complex alpha, const double_compl
         }
     }
 }
+
 
 

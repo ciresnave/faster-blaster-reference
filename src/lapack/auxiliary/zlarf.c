@@ -1,5 +1,4 @@
-#include <stdlib.h>
-#include <math.h>
+﻿#include <stdlib.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -117,3 +116,4 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
         free(w);
     }
 }
+

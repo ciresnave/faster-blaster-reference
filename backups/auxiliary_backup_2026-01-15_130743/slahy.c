@@ -1,5 +1,4 @@
-/* slahy - Householder reflection on Hermitian matrix */
-#include <math.h>
+﻿/* slahy - Householder reflection on Hermitian matrix */
 LAPACK_AUX void slahy_(int *n, float *tau, float *c, float *x, int *ldx,
                           float *h, int *ldh, int *info) {
   if (*n < 0) {
@@ -16,5 +15,6 @@ LAPACK_AUX void slahy_(int *n, float *tau, float *c, float *x, int *ldx,
   }
   *info = 0;
 }
+
 
 

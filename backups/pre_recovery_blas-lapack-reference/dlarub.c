@@ -1,5 +1,4 @@
-/* dlarub - Apply Householder transformations for bidiagonal reduction */
-#include <math.h>
+﻿/* dlarub - Apply Householder transformations for bidiagonal reduction */
 LAPACK_AUX void dlarub_(int *m, int *n, int *ncc, double *a, int *lda,
                            double *tauq, double *taup, double *b, int *ldb,
                            double *rwork) {
@@ -47,5 +46,6 @@ LAPACK_AUX void dlarub_(int *m, int *n, int *ncc, double *a, int *lda,
     }
   }
 }
+
 
 

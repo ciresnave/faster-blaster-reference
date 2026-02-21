@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations for referenced functions */
 int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
 int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
@@ -64,3 +63,5 @@ int dsyev_ref(char jobz, char uplo, int n, double *a, int lda, double *w, double
 
     return 0;
 }
+
+

@@ -1,6 +1,5 @@
-/* shprfs */
+﻿/* shprfs */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void shprfs_(const char *uplo, int *n, int *nrhs, float *ap, float *afp,
              int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr,
              float *berr, float *work, int *lwork, int *iwork, int *info) {
@@ -28,4 +27,5 @@ LAPACK_KERNEL void shprfs_(const char *uplo, int *n, int *nrhs, float *ap, float
     berr[i] = 1.0e-7f;
   }
 }
+
 

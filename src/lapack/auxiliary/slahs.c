@@ -1,5 +1,4 @@
-/* slahs - Householder similarity transformation */
-#include <math.h>
+﻿/* slahs - Householder similarity transformation */
 #include <blas_reference.h>
 LAPACK_AUX void slahs_(char *side, char *trans, int *m, int *n, float *h,
                           int *ldh, float *tau, float *c, int *ldc, int *info) {
@@ -22,5 +21,6 @@ LAPACK_AUX void slahs_(char *side, char *trans, int *m, int *n, float *h,
   }
   *info = 0;
 }
+
 
 

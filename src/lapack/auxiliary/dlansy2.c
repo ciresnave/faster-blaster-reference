@@ -1,4 +1,4 @@
-/* dlansy2 - Compute norm symmetric matrix */
+﻿/* dlansy2 - Compute norm symmetric matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlansy2_(char *norm, char *uplo, int *n, double *a, int *lda,
                             double *work) {
@@ -9,5 +9,6 @@ LAPACK_AUX void dlansy2_(char *norm, char *uplo, int *n, double *a, int *lda,
     result += a[i * *lda + i] * a[i * *lda + i];
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-/* slarz - Zero-fill elementary reflector */
-#include <math.h>
+﻿/* slarz - Zero-fill elementary reflector */
 #include <blas_reference.h>
 LAPACK_AUX void slarz_(char *side, int *m, int *n, int *l, float *v,
                           int *incv, float *tau, float *c, int *ldc,
@@ -13,5 +12,6 @@ LAPACK_AUX void slarz_(char *side, int *m, int *n, int *l, float *v,
     c[i] = 0.0f;
   }
 }
+
 
 

@@ -1,7 +1,5 @@
 /* Equilibrate Cholesky */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
 #include <string.h>
 
 /* Positive definite matrix equilibration */
@@ -42,4 +40,5 @@ LAPACK_KERNEL void dpoequ_(const int *n, const double *A, const int *lda, double
 
   *scond = sqrt(smin / smax);
 }
+
 

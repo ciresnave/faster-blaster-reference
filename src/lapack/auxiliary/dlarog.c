@@ -1,5 +1,4 @@
-/* dlarog - Double precision Givens generator */
-#include <math.h>
+﻿/* dlarog - Double precision Givens generator */
 #include <blas_reference.h>
 LAPACK_AUX void dlarog_(double *x, double *y, double *c, double *s) {
   double r = sqrt((*x) * (*x) + (*y) * (*y));
@@ -11,5 +10,6 @@ LAPACK_AUX void dlarog_(double *x, double *y, double *c, double *s) {
     *s = (*y) / r;
   }
 }
+
 
 

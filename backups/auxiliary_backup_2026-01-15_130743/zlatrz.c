@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double_complex *a, int *lda,
                            double_complex *tau, double_complex *work) {
   int mm = *m, nn = *n, ll = *l, ldav = *lda;
@@ -8,5 +8,6 @@ LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double_complex *a, int *lda,
     tau[i] = 0.0;
   }
 }
+
 
 

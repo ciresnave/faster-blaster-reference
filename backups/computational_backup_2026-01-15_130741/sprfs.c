@@ -1,6 +1,5 @@
-/* sprfs */
+﻿/* sprfs */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Symmetric packed refinement */
@@ -21,4 +20,5 @@ LAPACK_KERNEL void sprfs_(const char *uplo, const int *n, const int *nrhs, const
     berr[j] = 1e-15f;
   }
 }
+
 

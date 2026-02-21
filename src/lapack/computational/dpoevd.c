@@ -1,6 +1,5 @@
-/* dpoevd */
+﻿/* dpoevd */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void dpoevd_(const char *jobz, const char *uplo, int *n, double *ap, double *w,
              double *z, int *ldz, double *work, int *lwork, int *iwork,
              int *liwork, int *info) {
@@ -35,4 +34,5 @@ LAPACK_KERNEL void dpoevd_(const char *jobz, const char *uplo, int *n, double *a
     }
   }
 }
+
 

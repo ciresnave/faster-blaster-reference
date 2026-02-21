@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slantr2.c
  * @brief SLANTR2 - Compute norm of triangular matrix (variant)
  * Similar to SLANTR but with improved algorithm
  */
 
-#include <math.h>
 
 LAPACK_AUX
 float slantr2_(char *norm, char *uplo, char *diag, int *m, int *n, float *a,
@@ -134,5 +133,6 @@ float slantr2_(char *norm, char *uplo, char *diag, int *m, int *n, float *a,
 
   return value;
 }
+
 
 

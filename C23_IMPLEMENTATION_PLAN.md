@@ -1,4 +1,4 @@
-# C23 Modernization Implementation Plan
+﻿# C23 Modernization Implementation Plan
 
 ## Overview
 Complete modernization of all 2040+ BLAS/LAPACK operations to leverage C23 features for:
@@ -112,7 +112,6 @@ Create infrastructure for generic type dispatch and establish C23 idioms across 
 #ifndef BLAS_GENERIC_OPS_H
 #define BLAS_GENERIC_OPS_H
 
-#include <math.h>
 
 // Type-generic zero detection
 #define ZERO_VALUE(x) _Generic((x), \
@@ -373,4 +372,5 @@ If any phase encounters issues:
 2. Feature flags can disable specific C23 features
 3. Generic dispatch macros can fall back to explicit function calls
 4. All original function signatures remain valid
+
 

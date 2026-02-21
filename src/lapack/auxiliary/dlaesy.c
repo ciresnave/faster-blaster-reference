@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void dlaesy_(double *a, double *b, double *c, double *rt1, double *rt2, double *evscal, double *cs1,
                         double *sn1) {
@@ -14,3 +14,5 @@ LAPACK_AUX void dlaesy_(double *a, double *b, double *c, double *rt1, double *rt
     *cs1 = 1.0;
     *sn1 = 0.0;
 }
+
+

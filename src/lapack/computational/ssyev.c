@@ -1,4 +1,4 @@
-/* ssyev - Symmetric eigenvalue problem (stub) */
+﻿/* ssyev - Symmetric eigenvalue problem (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -8,3 +8,4 @@ LAPACK_KERNEL void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda,
     (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

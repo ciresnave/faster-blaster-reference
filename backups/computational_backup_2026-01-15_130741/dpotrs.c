@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, const double *A,
              const int *lda, double *B, const int *ldb, int *info) {
   int i, j, k;
@@ -64,4 +63,5 @@ LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, cons
     }
   }
 }
+
 

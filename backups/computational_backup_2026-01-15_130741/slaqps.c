@@ -1,4 +1,4 @@
-/* slaqps */
+﻿/* slaqps */
 LAPACK_KERNEL void slaqps_(int *m, int *n, int *offset, int *nb, int *kb, float *a, int *lda,
              int *jpvt, float *tau, float *vn1, float *vn2, float *auxv,
              float *f, int *ldf, int *info) {
@@ -23,7 +23,6 @@ LAPACK_KERNEL void slaqps_(int *m, int *n, int *offset, int *nb, int *kb, float 
 
 /* Simplified panel factorization with column pivoting (unblocked helper for
  * GEQP3) */
-#include <math.h>
 #include <string.h>
 
   static float s_householder_panel(int len, float *x, int inc, float *tau) {
@@ -142,4 +141,5 @@ LAPACK_KERNEL void slaqps_(int *m, int *n, int *offset, int *nb, int *kb, float 
       }
     }
   }
+
 

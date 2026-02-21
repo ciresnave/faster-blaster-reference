@@ -1,6 +1,5 @@
-/* CUNMQL: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CUNMQL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cunmql_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cunmql_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,4 +1,4 @@
-/* dlamch - machine parameters (double precision) */
+﻿/* dlamch - machine parameters (double precision) */
 LAPACK_AUX
 double dlamch_(const char *cmach) {
   char cmach_val = *cmach;
@@ -29,5 +29,6 @@ double dlamch_(const char *cmach) {
     return 0.0;
   }
 }
+
 
 

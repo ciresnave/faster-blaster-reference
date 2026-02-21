@@ -1,9 +1,6 @@
 /* sconvt - Convergence test for iterative algorithms
  * Tests convergence criteria: ||x_new - x_old|| / ||x_new|| < tolerance */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
-
 extern void saxpy_(int *, float *, float *, int *, float *, int *);
 extern float snrm2_(int *, float *, int *);
 
@@ -64,4 +61,5 @@ LAPACK_KERNEL void sconvt_(int *n, float *x, int *incx, float *h, int *inch, flo
     y[0] = 1.0f; /* Not converged */
   }
 }
+
 

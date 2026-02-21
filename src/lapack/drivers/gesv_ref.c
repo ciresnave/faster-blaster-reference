@@ -1,4 +1,4 @@
-/*
+﻿/*
  * gesv_ref.c - General Linear System Solve - Reference Implementation
  * 
  * Solves general linear system A*X = B using LU factorization with partial pivoting
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -373,3 +372,4 @@ void sgesv_mixed_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
      * Deferred to Phase 5b
      */
 }
+

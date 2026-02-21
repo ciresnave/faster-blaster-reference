@@ -1,4 +1,4 @@
-/* SORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sormrz_(int *info)
 {
@@ -7,3 +7,4 @@ void sormrz_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

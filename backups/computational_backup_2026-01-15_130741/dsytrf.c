@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* dsytrf - Real symmetric indefinite factorization using Bunch-Kaufman (double
  * precision) */
 LAPACK_KERNEL void dsytrf_(const char *uplo, const int *n, double *a, const int *lda,
@@ -244,4 +243,5 @@ else {
   }
 }
 }
+
 

@@ -1,5 +1,4 @@
-/* dlaed - Merge eigenvalues in D&C SVD */
-#include <math.h>
+﻿/* dlaed - Merge eigenvalues in D&C SVD */
 LAPACK_KERNEL void dlaed_(int *icompq, int *qsiz, int *n, double *d, double *e, double *q,
             int *ldq, double *indxq, double *rho, int *cutpnt, double *z,
             double *dlamda, double *w, int *indx, int *indxp, int *coltyp,
@@ -21,4 +20,5 @@ LAPACK_KERNEL void dlaed_(int *icompq, int *qsiz, int *n, double *d, double *e, 
   *rho = 0.0;
   *info = 0;
 }
+
 

@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 
 /* SLANTR - Single-precision triangular matrix norm */
@@ -121,3 +120,4 @@ double zlantr_ref(char norm, char uplo, char diag, int m, int n, const double _C
             return 0.0;
     }
 }
+

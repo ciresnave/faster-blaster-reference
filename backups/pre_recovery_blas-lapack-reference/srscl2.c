@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srscl2.c
  * @brief SRSCL2 - Rescale vector with error checking
  * Similar to SRSCL but with INFO parameter
@@ -44,5 +44,6 @@ LAPACK_AUX void srscl2_(int *n, float *alpha, float *x, int *incx,
     }
   }
 }
+
 
 

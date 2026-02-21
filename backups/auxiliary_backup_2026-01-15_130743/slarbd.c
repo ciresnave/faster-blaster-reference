@@ -1,5 +1,4 @@
-/* Band reduction */
-#include <math.h>
+﻿/* Band reduction */
 LAPACK_AUX void slarbd_(int *n, float *d, float *e, float *tauq, float *taup,
                            float *x, int *ldx, float *y, int *ldy, int *info) {
   if (*n < 0) {
@@ -15,5 +14,6 @@ LAPACK_AUX void slarbd_(int *n, float *d, float *e, float *tauq, float *taup,
   }
   *info = 0;
 }
+
 
 

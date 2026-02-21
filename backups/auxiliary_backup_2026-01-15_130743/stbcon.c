@@ -1,5 +1,4 @@
-/* stbcon - Banded triangular condition number */
-#include <math.h>
+﻿/* stbcon - Banded triangular condition number */
 LAPACK_AUX void stbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
                            float *ab, int *ldab, float *rcond, float *work,
                            int *iwork, int *info) {
@@ -73,5 +72,6 @@ LAPACK_AUX void stbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
 
   *rcond = (ainvnorm > 0.0f) ? (1.0f / (anorm * ainvnorm)) : 0.0f;
 }
+
 
 

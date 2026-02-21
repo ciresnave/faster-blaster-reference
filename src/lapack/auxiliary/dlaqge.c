@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
                         double *amax, char *equed) {
@@ -32,3 +32,5 @@ LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *
         }
     }
 }
+
+

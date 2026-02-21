@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* CGEHRD_REF: Complex single precision general matrix to Hessenberg form */
 
 int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda,
@@ -109,3 +108,5 @@ int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda,
 
     return 0;
 }
+
+

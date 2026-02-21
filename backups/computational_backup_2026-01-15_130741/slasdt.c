@@ -1,5 +1,4 @@
-/* SVD binary tree */
-#include <math.h>
+﻿/* SVD binary tree */
 LAPACK_KERNEL void slasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
              int *msub) {
   int n_val = *n;
@@ -28,4 +27,5 @@ LAPACK_KERNEL void slasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml,
     ndimr[i] = n_val - i - 1; /* Right subtree size */
   }
 }
+
 

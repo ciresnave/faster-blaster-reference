@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clagts_(int *job, int *n, float _Complex *a, float _Complex *b, float _Complex *c, float _Complex *d,
                         int *in, float _Complex *y, float _Complex *tol, int *info) {
     *info = 0;
@@ -18,3 +17,4 @@ LAPACK_AUX void clagts_(int *job, int *n, float _Complex *a, float _Complex *b, 
         }
     }
 }
+

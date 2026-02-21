@@ -1,2 +1,3 @@
-/* QR for tridiagonal */
+﻿/* QR for tridiagonal */
 void dsteqr_() { }
+

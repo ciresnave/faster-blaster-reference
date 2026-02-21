@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_gemv_l2.c
  *
  * TIER 3 - LEVEL 2 COMPREHENSIVE TEST: General Matrix-Vector Operations
@@ -20,7 +20,6 @@
  *   .\test_gemv_l2.exe
  */
 
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -366,3 +365,4 @@ int main() {
 
     return (passed_tests == total_tests) ? 0 : 1;
 }
+

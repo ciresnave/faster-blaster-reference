@@ -1,5 +1,4 @@
-/* Simplified panel factorization with column pivoting (double) */
-#include <math.h>
+﻿/* Simplified panel factorization with column pivoting (double) */
 #include <string.h>
 
 static double d_householder_panel(int len, double *x, int inc, double *tau) {
@@ -113,4 +112,5 @@ LAPACK_KERNEL void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double
     }
   }
 }
+
 

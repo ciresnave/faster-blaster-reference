@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1, double *rt2, double *cs1, double *sn1) {
     double sm = *a + *c;
@@ -27,3 +27,5 @@ LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1, double *rt
         *sn1 = -df + rt;
     }
 }
+
+

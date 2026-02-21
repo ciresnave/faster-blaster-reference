@@ -1,8 +1,7 @@
-/* cbserr - Report BLAS/LAPACK error (single complex) */
+﻿/* cbserr - Report BLAS/LAPACK error (single complex) */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdio.h>
-#include <math.h>
 LAPACK_AUX void cbserr_(char *srname, int *info) {
   if (!srname || !info)
     return;
@@ -17,5 +16,6 @@ LAPACK_AUX void cbserr_(char *srname, int *info) {
     fprintf(stderr, "** %s returned INFO = %d\n", srname, err);
   }
 }
+
 
 

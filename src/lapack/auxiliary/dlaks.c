@@ -1,5 +1,4 @@
-/* dlaks - Double precision Gershgorin disc */
-#include <math.h>
+﻿/* dlaks - Double precision Gershgorin disc */
 #include <blas_reference.h>
 LAPACK_AUX void dlaks_(int *n, double *d, double *e, int *k, double *c,
                           double *s) {
@@ -16,5 +15,6 @@ LAPACK_AUX void dlaks_(int *n, double *d, double *e, int *k, double *c,
   *c = d[*k - 1];
   *s = rad;
 }
+
 
 

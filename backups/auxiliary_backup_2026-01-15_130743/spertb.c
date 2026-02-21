@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file spertb.c
  * @brief SPERTB - Perturbation bound computation
  * Computes perturbation bounds for eigenvalue problems
  */
 
-#include <math.h>
 
 LAPACK_AUX void spertb_(int *n, float *d, float *e, float *sep,
                            float *bound) {
@@ -31,5 +30,6 @@ LAPACK_AUX void spertb_(int *n, float *d, float *e, float *sep,
   // Bound estimate
   *bound = eps * tnorm / ((*sep > eps) ? *sep : eps);
 }
+
 
 

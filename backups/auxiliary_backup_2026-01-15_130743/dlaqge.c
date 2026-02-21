@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r,
+﻿LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r,
                            double *c, double *rowcnd, double *colcnd,
                            double *amax, char *equed) {
   int mm = *m, nn = *n, ldav = *lda;
@@ -32,5 +31,6 @@ LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r,
     }
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* dlacn2 - Estimate 1-norm of double precision matrix using Hager's algorithm
+﻿/* dlacn2 - Estimate 1-norm of double precision matrix using Hager's algorithm
  */
-#include <math.h>
 
 LAPACK_AUX void dlacn2_(int *n, double *v, double *x, int *isgn, double *est,
                            int *kase, int *isave) {
@@ -100,5 +99,6 @@ LAPACK_AUX void dlacn2_(int *n, double *v, double *x, int *isgn, double *est,
 
   *kase = 0;
 }
+
 
 

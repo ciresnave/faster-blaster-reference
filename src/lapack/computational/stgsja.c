@@ -1,4 +1,4 @@
-/* STGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void stgsja_(int *info)
 {
@@ -7,3 +7,4 @@ void stgsja_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

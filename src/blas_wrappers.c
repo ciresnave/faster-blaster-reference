@@ -1,4 +1,4 @@
-/**
+﻿/**
  * BLAS Wrapper Functions - Minimal stubs
  */
 
@@ -224,3 +224,4 @@ double _Complex __divdc3(double a, double b, double c, double d) {
     double imag = (b * c - a * d) / denom;
     return real + imag * (__extension__ 1.0i);
 }
+

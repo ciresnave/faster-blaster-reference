@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix remaining dereferences in converted L3 files - specifically *transa, *trans, etc.
 """
@@ -37,3 +37,4 @@ for filename in files_to_fix:
     print(f"✅ Fixed {filename}.c - removed remaining pointer dereferences")
 
 print("\n✅ All pointer dereferences fixed!")
+

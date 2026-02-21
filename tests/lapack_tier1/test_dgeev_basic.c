@@ -12,9 +12,9 @@ static void test_dgesv__basic(void) {
         int n = 2, nrhs = 1, lda = 2, ldb = 2;
         int ipiv[2];
         int info = 0;
-        double a[] = {double(3), double(1), double(1), double(2)}; /* [3 1;1 2] col-major */
-        double b[] = {double(9), double(8)}; /* RHS */
-        double expected[] = {double(2), double(3)};
+        double a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
+        double b[] = {9, 8}; /* RHS */
+        double expected[] = {2, 3};
 
         dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
         ASSERT_TRUE(info == 0, "dgesv_ returned info==0");
@@ -28,3 +28,4 @@ int main(void) {
     print_test_summary("dgesv_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

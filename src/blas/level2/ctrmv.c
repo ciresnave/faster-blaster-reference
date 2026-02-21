@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 
 /* Helper function for complex conjugation */
@@ -95,3 +95,4 @@ BLAS_L2_KERNEL void ctrmv_(char *uplo, char *trans, char *diag, int *n, float_co
         return;
     ctrmv_ref(*uplo, *trans, *diag, *n, a, *lda, x, *incx);
 }
+

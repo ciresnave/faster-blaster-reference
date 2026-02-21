@@ -1,4 +1,4 @@
-import os
+﻿import os
 
 computational_dir = 'src/lapack/computational'
 files = [f for f in os.listdir(computational_dir) if f.endswith('.c')]
@@ -41,3 +41,4 @@ else:
 print(f'\n=== Sample of short files ===')
 for f, size in sorted(very_short_files, key=lambda x: x[1])[:15]:
     print(f'  {f:20s} - {size:3d} bytes')
+

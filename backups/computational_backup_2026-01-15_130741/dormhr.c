@@ -1,4 +1,4 @@
-/* dormhr - Multiply by orthogonal matrix from Hessenberg reduction
+﻿/* dormhr - Multiply by orthogonal matrix from Hessenberg reduction
 /**
  * DORMHR - Apply orthogonal matrix from DGEHRD (Hessenberg reduction)
  *
@@ -8,7 +8,6 @@
  * Algorithm: Use DORMQR with appropriate index ranges.
  */
 
-#include <math.h>
 #include <string.h>
 
 extern void dormqr_(const char *, const char *, const int *, const int *,
@@ -80,4 +79,5 @@ LAPACK_KERNEL void dormhr_(const char *side, const char *trans, const int *m, co
             &c[jc * ldcv], ldc, work, lwork, info);
   }
 }
+
 

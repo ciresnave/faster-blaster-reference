@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtrmv.c
  * @brief Reference implementation of DTRMV (Double precision triangular matrix-vector multiply)
  *
@@ -76,3 +76,4 @@ void dtrmv_ref(char uplo, char trans, char diag, int n, const double *A, int lda
         x[i * incx] = temp[i];
     }
 }
+

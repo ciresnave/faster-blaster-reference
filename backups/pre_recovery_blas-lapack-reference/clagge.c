@@ -1,6 +1,5 @@
-/* Generate random general matrix */
+﻿/* Generate random general matrix */
 #include "blas_complex.h"
-#include <math.h>
 
 static float random_f() { return ((float)rand()) / (float)RAND_MAX; }
 static double random_d() { return ((double)rand()) / (double)RAND_MAX; }
@@ -41,5 +40,6 @@ LAPACK_AUX void zlagge_(int *m, int *n, int *kl, int *ku, double *d,
     }
   }
 }
+
 
 

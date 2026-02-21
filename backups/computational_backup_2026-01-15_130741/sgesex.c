@@ -1,5 +1,4 @@
-/* sgesex - General system solve with extra precision refinement */
-#include <math.h>
+﻿/* sgesex - General system solve with extra precision refinement */
 LAPACK_KERNEL void sgesex_(char *trans, int *n, int *nrhs, float *a, int *lda, float *af,
              int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx,
              float *berr, int *n_err_bnds, float *err_bnds_norm,
@@ -39,4 +38,5 @@ LAPACK_KERNEL void sgesex_(char *trans, int *n, int *nrhs, float *a, int *lda, f
     berr[i] = 1.0f;
   *info = 0;
 }
+
 

@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlartj.c
  * @brief DLARTJ - Jacobi rotation (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void dlartj_(double *c, double *s, double *c_inv, double *s_inv) {
@@ -13,5 +12,6 @@ LAPACK_AUX void dlartj_(double *c, double *s, double *c_inv, double *s_inv) {
   *c_inv = cc;
   *s_inv = -ss;
 }
+
 
 

@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file snstb.c
  * @brief SNSTB - Norm of tridiagonal superdiagonal block
  * Computes 1-norm of tridiagonal matrix stored in band format
  */
 
-#include <math.h>
 
 LAPACK_AUX void snstb_(int *n, int *kd, float *ab, int *ldab, float *norm) {
   if (*n <= 0) {
@@ -31,5 +30,6 @@ LAPACK_AUX void snstb_(int *n, int *kd, float *ab, int *ldab, float *norm) {
       *norm = sum;
   }
 }
+
 
 

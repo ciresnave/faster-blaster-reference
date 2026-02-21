@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1,
+﻿LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1,
                            double *rt2, double *cs1, double *sn1) {
   double sm = *a + *c;
   double df = *a - *c;
@@ -27,5 +26,6 @@ LAPACK_AUX void dlaev2_(double *a, double *b, double *c, double *rt1,
     *sn1 = -df + rt;
   }
 }
+
 
 

@@ -1,6 +1,5 @@
-/* syrfs */
+﻿/* syrfs */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 /* Symmetric refinement */
@@ -21,4 +20,5 @@ LAPACK_KERNEL void syrfs_(const char *uplo, const int *n, const int *nrhs, const
     berr[j] = 1e-15f;
   }
 }
+
 

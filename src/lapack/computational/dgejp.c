@@ -1,4 +1,4 @@
-/* GE with pivot */
+﻿/* GE with pivot */
 #include <blas_reference.h>
 
 /**
@@ -11,7 +11,6 @@
  */
 
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <stdlib.h>
 
 extern void dswap_(int *, double *, int *, double *, int *);
@@ -85,4 +84,5 @@ LAPACK_KERNEL void dgejp_(int *m, int *n, double *a, int *lda, int *piv, int *in
 
   free(norms);
 }
+
 

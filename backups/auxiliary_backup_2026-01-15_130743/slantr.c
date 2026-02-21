@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a,
               int *lda, float *work) {
@@ -32,5 +31,6 @@ float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a,
 
   return value;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssyrk.c
  * @brief Reference implementation of SSYRK (Single precision symmetric rank-k update)
  *
@@ -63,3 +63,4 @@ void ssyrk_ref(char uplo, char trans, int n, int k, float alpha,
         }
     }
 }
+

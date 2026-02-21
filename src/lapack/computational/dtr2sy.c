@@ -1,6 +1,5 @@
-/* dtr2sy - Convert triangular to symmetric (double precision) */
+﻿/* dtr2sy - Convert triangular to symmetric (double precision) */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dtr2sy_(char *uplo, char *diag, int *n, double *a, int *lda, double *b,
@@ -39,4 +38,5 @@ LAPACK_KERNEL void dtr2sy_(char *uplo, char *diag, int *n, double *a, int *lda, 
     }
   }
 }
+
 

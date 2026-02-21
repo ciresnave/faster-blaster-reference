@@ -1,5 +1,4 @@
-/* dgeqpx */
-#include <math.h>
+﻿/* dgeqpx */
 LAPACK_KERNEL void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, double *tau,
              double *work, int *lwork, int *info) {
   int m_val = *m;
@@ -32,4 +31,5 @@ LAPACK_KERNEL void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, doubl
     tau[i] = 0.0;
   }
 }
+
 

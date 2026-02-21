@@ -1,4 +1,4 @@
-/* slagn2 */
+﻿/* slagn2 */
 #include <blas_reference.h>
 LAPACK_AUX void slagn2_(float *a, int *lda, float *b, int *ldb,
                            float *alphar, float *alphai, float *beta, float *q,
@@ -9,5 +9,6 @@ LAPACK_AUX void slagn2_(float *a, int *lda, float *b, int *ldb,
   }
   *info = 0;
 }
+
 
 

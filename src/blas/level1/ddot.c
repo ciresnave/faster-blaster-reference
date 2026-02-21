@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ddot.c
  * @brief Reference implementation of DDOT (Double precision dot product)
  *

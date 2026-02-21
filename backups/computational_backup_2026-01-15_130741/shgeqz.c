@@ -1,5 +1,4 @@
-/* shgeqz - Hessenberg QZ iteration for generalized eigenvalues */
-#include <math.h>
+﻿/* shgeqz - Hessenberg QZ iteration for generalized eigenvalues */
 LAPACK_KERNEL void shgeqz_(char *job, char *compq, char *compz, int *n, int *ilo, int *ihi,
              float *h, int *ldh, float *t, int *ldt, float *alphar,
              float *alphai, float *beta, float *q, int *ldq, float *z, int *ldz,
@@ -41,4 +40,5 @@ LAPACK_KERNEL void shgeqz_(char *job, char *compq, char *compz, int *n, int *ilo
   }
   *info = 0;
 }
+
 

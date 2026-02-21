@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file ztbmv.c
  * @brief Reference implementation of ZTBMV (Complex double precision Triangular banded matrix-vector)
@@ -54,5 +54,6 @@ void ztbmv_ref(char uplo, char trans, char diag, int n, int k, const double_comp
         }
     }
 }
+
 
 

@@ -1,4 +1,4 @@
-/* dgees - Schur decomposition */
+﻿/* dgees - Schur decomposition */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -26,3 +26,4 @@ LAPACK_KERNEL void dgees_(char *jobvs, char *sort, int (*select)(const double *,
         *info = -999; /* Not yet implemented */
     }
 }
+

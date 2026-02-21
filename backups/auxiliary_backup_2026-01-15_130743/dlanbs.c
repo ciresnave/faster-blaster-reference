@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * DLANBS - Compute norm of a symmetric banded matrix (double precision)
  *
@@ -103,5 +102,6 @@ double dlanbs_(const char *norm, const char *uplo, const int *n, const int *k,
 
   return result;
 }
+
 
 

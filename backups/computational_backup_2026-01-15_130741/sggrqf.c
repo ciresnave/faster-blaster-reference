@@ -1,6 +1,5 @@
-/* sggrqf - Generalized RQ factorization (float)
+﻿/* sggrqf - Generalized RQ factorization (float)
  * Computes RQ factorization of matrix pair (A, B): A = R*Q, B = Z*T*Q */
-#include <math.h>
 #include <stdlib.h>
 
 extern void sgerqf_(int *, int *, float *, int *, float *, float *, int *,
@@ -70,4 +69,5 @@ LAPACK_KERNEL void sggrqf_(const int *m, const int *p, const int *n, float *a, c
   lwork_rq = *lwork;
   sgerqf_((int *)p, (int *)n, b, (int *)ldb, taub, work, &lwork_rq, info);
 }
+
 

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zpcon - double_complex packed storage condition number */ #include<         \
 LAPACK_AUX
     math.h> void                                                               \
@@ -28,5 +28,6 @@ zpcon_(char *uplo, int *n, float *ap, int *ipiv, float *anorm, float *rcond,   \
                      // + mag2) / 2.0;             if (avg > 0.0) ainvnorm
                      // += 2.0 / avg;             k += 2;         }     } *rcond
                      // = (float)(1.0 / (an * ainvnorm)); }
+
 
 

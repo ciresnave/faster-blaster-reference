@@ -1,4 +1,4 @@
-/* dlakf2 - Kronecker product form (double) */
+﻿/* dlakf2 - Kronecker product form (double) */
 #include <blas_reference.h>
 LAPACK_AUX void dlakf2_(int *m, int *n, double *a, int *lda, double *b,
                            int *ldb, double *z, int *ldz) {
@@ -19,5 +19,6 @@ LAPACK_AUX void dlakf2_(int *m, int *n, double *a, int *lda, double *b,
     }
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
                         int *info) {
     *info = 0;
@@ -13,3 +13,4 @@ LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c,
         b[k + 1] -= a[k] * d[k];
     }
 }
+

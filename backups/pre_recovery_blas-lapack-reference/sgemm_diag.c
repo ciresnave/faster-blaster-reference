@@ -1,4 +1,4 @@
-/* sgemm_diag */
+﻿/* sgemm_diag */
 LAPACK_AUX void sgemm_diag_(char *transa, char *transb, int *m, int *n,
                                int *k, float *alpha, float *a, int *lda,
                                float *b, int *ldb, float *beta, float *c,
@@ -6,5 +6,6 @@ LAPACK_AUX void sgemm_diag_(char *transa, char *transb, int *m, int *n,
   if (!a || !b || !c || !alpha || !beta)
     return;
 }
+
 
 

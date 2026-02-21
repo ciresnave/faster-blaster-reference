@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drotm.c
  * @brief Reference implementation of DROTM (Double precision modified Givens rotation)
  *
@@ -50,3 +50,4 @@ void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *pa
         }
     }
 }
+

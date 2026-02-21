@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 /* * * @file ztrmm.c * @brief ZTRMM - double_complex Triangular Matrix-Matrix
  * Multiply * B := * alpha*op(A)*B or B := alpha*B*op(A) * where op(A) = A,
@@ -173,3 +173,4 @@ void ztrmm_ref(char side, char uplo, char transa, char diag, int m, int n, doubl
         }
     }
 }
+

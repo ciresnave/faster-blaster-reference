@@ -1,5 +1,4 @@
-/* dlaed1 - Merge eigenvalue problem */
-#include <math.h>
+﻿/* dlaed1 - Merge eigenvalue problem */
 LAPACK_KERNEL void dlaed1_(int *n, double *d, double *q, int *ldq, int *indxq, double *rho,
              int *cutpnt, double *work, int *iwork, int *info) {
   int n_val = *n, ldq_val = *ldq;
@@ -22,4 +21,5 @@ LAPACK_KERNEL void dlaed1_(int *n, double *d, double *q, int *ldq, int *indxq, d
   *rho = 1.0;
   *info = 0;
 }
+
 

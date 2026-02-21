@@ -1,5 +1,4 @@
-/* dlahz - Double precision Hessenberg similarity */
-#include <math.h>
+﻿/* dlahz - Double precision Hessenberg similarity */
 LAPACK_AUX void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
                           double *tau, double *c, int *ldc, int *info) {
   if (*n < 0) {
@@ -20,5 +19,6 @@ LAPACK_AUX void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-/* dlaqhb */
-#include <math.h>
+﻿/* dlaqhb */
 LAPACK_KERNEL void dlaqhb_(const char *uplo, int *n, int *kd, double *ab, int *ldab,
              double *s, double *scond, double *amax, char *equed) {
   int n_val = *n;
@@ -29,4 +28,5 @@ LAPACK_KERNEL void dlaqhb_(const char *uplo, int *n, int *kd, double *ab, int *l
   *scond = 1.0;
   equed[0] = 'N'; /* No equilibration needed */
 }
+
 

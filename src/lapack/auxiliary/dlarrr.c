@@ -1,5 +1,4 @@
-/* dlarrr - Test relative representation for eigenvalues */
-#include <math.h>
+﻿/* dlarrr - Test relative representation for eigenvalues */
 #include <blas_reference.h>
 LAPACK_AUX void dlarrr_(int *n, double *d, double *e, int *m, int *wa,
                            int *wb, double *wl, double *wu, int *nab,
@@ -37,5 +36,6 @@ LAPACK_AUX void dlarrr_(int *n, double *d, double *e, int *m, int *wa,
   *wa = 1;
   *wb = count;
 }
+
 
 

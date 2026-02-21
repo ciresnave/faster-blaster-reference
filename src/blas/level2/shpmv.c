@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file shpmv.c
  * @brief SHPMV - Single Hermitian Packed Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is hermitian in packed storage
@@ -77,3 +77,4 @@ void shpmv_(const char *uplo, const int *n, const float *alpha, const float *ap,
         }
     }
 }
+

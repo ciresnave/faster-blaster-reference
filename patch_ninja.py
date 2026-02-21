@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Patch Ninja rule template to remove MSVC DLL flags that vcpkg injects.
 These flags cause LNK1181 errors on console .exe targets in MinGW/Clang builds.
@@ -54,3 +54,4 @@ if __name__ == '__main__':
     success = patch_ninja_rules(sys.argv[1])
     # Always exit 0 to make this a safe/best-effort post-generation step
     sys.exit(0)
+

@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZVEC_OP - Apply function to vector pairs (complex double) */
 
@@ -35,3 +34,4 @@ void cblas_zvec_op(int n, const double _Complex *x, int incx, const double _Comp
                     double _Complex (*op)(double _Complex, double _Complex)) {
     zvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }
+

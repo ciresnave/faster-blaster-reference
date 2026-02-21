@@ -1,4 +1,4 @@
-# Script to format complex BLAS files and apply C23 decorators
+﻿# Script to format complex BLAS files and apply C23 decorators
 
 param(
     [string]$Level = "2",  # "2" for Level 2, "3" for Level 3
@@ -108,3 +108,4 @@ foreach ($op in $Ops) {
 
 Write-Host ""
 Write-Host "Done!"
+

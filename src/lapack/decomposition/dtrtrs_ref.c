@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * DTRTRS - Solve triangular system T*X = B (double precision)
@@ -94,3 +94,4 @@ int dtrtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
 
     return 0;
 }
+

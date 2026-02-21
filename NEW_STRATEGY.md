@@ -1,4 +1,4 @@
-# New Strategy Summary
+﻿# New Strategy Summary
 
 **Pragmatic Approach - Skip Useless Benchmarking**
 
@@ -90,3 +90,4 @@ Go to Phase 2 Action Plan and update the 40 complex BLAS operations.
 **Expected completion**: 1-2 weeks to finish Phase 2, then Phase 3/4, then final benchmarking.
 
 Total library modernization: ~3-5 weeks of work.
+

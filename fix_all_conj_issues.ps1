@@ -1,4 +1,4 @@
-# Comprehensive script to fix all remaining conj() issues in BLAS files
+﻿# Comprehensive script to fix all remaining conj() issues in BLAS files
 # Creates backups before modifying any files
 
 param(
@@ -214,3 +214,4 @@ if (-not $DryRun) {
 }
 
 Write-Host "`n✅ Done!" -ForegroundColor Green
+

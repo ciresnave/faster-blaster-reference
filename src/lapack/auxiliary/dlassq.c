@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
     int nn = *n, inc = *incx;
@@ -22,3 +22,5 @@ LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sum
     *scale = scl;
     *sumsq = ssq;
 }
+
+

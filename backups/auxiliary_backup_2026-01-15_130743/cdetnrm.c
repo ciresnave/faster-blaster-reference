@@ -1,6 +1,5 @@
-/* cdetnrm - Compute determinant norm (single complex) */
+﻿/* cdetnrm - Compute determinant norm (single complex) */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX void cdetnrm_(int *n, float *a, int *lda, float *det) {
   if (!n || !a || !lda || !det)
     return;
@@ -20,5 +19,6 @@ LAPACK_AUX void cdetnrm_(int *n, float *a, int *lda, float *det) {
 
   *det = sqrtf(det_re * det_re + det_im * det_im);
 }
+
 
 

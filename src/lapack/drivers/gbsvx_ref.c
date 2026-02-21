@@ -1,4 +1,4 @@
-/* Banded General Linear System Solvers (GBSVX family)
+﻿/* Banded General Linear System Solvers (GBSVX family)
  *
  * GBSVX: Expert driver for banded general linear systems Ax=b
  *        Includes equilibration, iterative refinement, condition estimation
@@ -20,8 +20,9 @@
  *   - RCOND/FERR/BERR: Condition number and error bounds
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
+
 
 /* ============================================================================
  * SGBSVX - Single precision expert banded solver

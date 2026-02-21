@@ -32,8 +32,6 @@
 #ifndef BLAS_COMPENSATED_H
 #define BLAS_COMPENSATED_H
 
-#include <float.h>
-#include <math.h>
 #include <stddef.h>
 
 
@@ -423,3 +421,4 @@ static inline double iterative_refinement_step_d(int n, const double *A, int lda
 #endif
 
 #endif /* BLAS_COMPENSATED_H */
+

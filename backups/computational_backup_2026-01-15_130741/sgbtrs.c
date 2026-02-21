@@ -1,5 +1,4 @@
-/* sgbtrs - Solve banded system using LU factorization (single precision) */
-#include <math.h>
+﻿/* sgbtrs - Solve banded system using LU factorization (single precision) */
 
 LAPACK_KERNEL void sgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
              const int *nrhs, const float *AB, const int *ldab, const int *ipiv,
@@ -135,4 +134,5 @@ LAPACK_KERNEL void sgbtrs_(const char *trans, const int *n, const int *kl, const
     }
   }
 }
+
 

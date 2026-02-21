@@ -1,5 +1,4 @@
-/* slaevx - Eigenvalue bounds with bisection */
-#include <math.h>
+﻿/* slaevx - Eigenvalue bounds with bisection */
 #include <blas_reference.h>
 LAPACK_AUX void slaevx_(int *n, float *d, float *e, float *e2, int *m,
                            float *w, int *iblock, int *isplit, float *work,
@@ -18,5 +17,6 @@ LAPACK_AUX void slaevx_(int *n, float *d, float *e, float *e2, int *m,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-/* dlanth - Double precision Hessenberg matrix norm */
-#include <math.h>
+﻿/* dlanth - Double precision Hessenberg matrix norm */
 #include <blas_reference.h>
 LAPACK_AUX void dlanth_(char *norm, int *n, double *a, int *lda,
                            double *work) {
@@ -14,5 +13,6 @@ LAPACK_AUX void dlanth_(char *norm, int *n, double *a, int *lda,
     }
   }
 }
+
 
 

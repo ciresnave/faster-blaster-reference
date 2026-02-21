@@ -1,7 +1,6 @@
-/* Simplified panel factorization with column pivoting (double) */
+﻿/* Simplified panel factorization with column pivoting (double) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <string.h>
 
 static double d_householder_panel(int len, double *x, int inc, double *tau) {
@@ -115,4 +114,5 @@ LAPACK_KERNEL void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double
     }
   }
 }
+
 

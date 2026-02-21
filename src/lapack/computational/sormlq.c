@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /**
  * SORMLQ - Multiply by Q from LQ factorization (single precision)
@@ -87,4 +86,5 @@ LAPACK_KERNEL void sormlq_(const char *side, const char *trans, const int *m, co
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_lapack_computational.c - Tests for LAPACK Computational Routines
  * 
  * Tests 484+ computational routines that perform intermediate steps:
@@ -16,7 +16,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include "test_common.h"
 
 /* Forward declarations of LAPACK computational functions (sample) */
@@ -121,8 +120,13 @@ static void test_sytrd_operations(void) {
         
         /* Symmetric A = [[4, 1, 1],
                           [1, 3, 1],
-                          [1, 1, 2]] */
-        double a[] = {4.0, 1.0, 1.0, 3.0, 1.0, 2.0};
+                          [1, 1, 2]]
+         * Column-major, lda=3, uplo='U': upper triangle only.
+         * a[col*lda+row]: a[0]=A(0,0)=4, a[3]=A(0,1)=1, a[4]=A(1,1)=3,
+         *                 a[6]=A(0,2)=1, a[7]=A(1,2)=1, a[8]=A(2,2)=2 */
+        double a[] = {4.0, 0.0, 0.0,
+                      1.0, 3.0, 0.0,
+                      1.0, 1.0, 2.0};
         
         dsytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
         
@@ -195,3 +199,4 @@ int main(int argc, char **argv) {
     
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

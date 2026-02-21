@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* SORMTR - Apply orthogonal transformation from reduction (single precision) */
 int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, int lda, const float *tau,
                float *c, int ldc, float *work, int lwork, int *info)
@@ -136,3 +135,5 @@ int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, i
 
     return 0;
 }
+
+

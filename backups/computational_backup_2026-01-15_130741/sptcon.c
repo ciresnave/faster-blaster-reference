@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPTCON - Estimate reciprocal condition number of real positive definite
  * tridiagonal matrix (single precision)
  *
@@ -8,7 +8,6 @@
  * SPTTRF.
  */
 
-#include <math.h>
 
 LAPACK_KERNEL void sptcon_(const int *n, const float *d, const float *e, const float *anorm,
              float *rcond, float *work, int *info) {
@@ -53,4 +52,5 @@ LAPACK_KERNEL void sptcon_(const int *n, const float *d, const float *e, const f
     *rcond = (1.0f / ainvnm) / (*anorm);
   }
 }
+
 

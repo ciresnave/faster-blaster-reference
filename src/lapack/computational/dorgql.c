@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /**
  * DORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
@@ -84,4 +83,5 @@ LAPACK_KERNEL void dorgql_(const int *m, const int *n, const int *k, double *A,
     A[row + l * *lda] = aii;
   }
 }
+
 

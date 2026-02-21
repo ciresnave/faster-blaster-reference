@@ -1,4 +1,4 @@
-/*
+﻿/*
  * getri_ref.c - General Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a general matrix A using LU factorization
@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -302,3 +301,4 @@ void dgetri_fix_(int *n, double *a, int *lda, const int *ipiv,
      * Deferred to Phase 5b
      */
 }
+

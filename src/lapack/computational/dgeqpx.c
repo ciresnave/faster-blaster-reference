@@ -1,7 +1,6 @@
-/* dgeqpx */
+﻿/* dgeqpx */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, double *tau,
              double *work, int *lwork, int *info) {
   int m_val = *m;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, doubl
     tau[i] = 0.0;
   }
 }
+
 

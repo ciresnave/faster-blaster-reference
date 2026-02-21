@@ -1,6 +1,5 @@
-/* dlarrf - Eigenvalue refinement using RRR representation
+﻿/* dlarrf - Eigenvalue refinement using RRR representation
  * Refines eigenvalue approximations using relatively robust representations */
-#include <math.h>
 LAPACK_AUX void
 dlarrf_(int *n, double *d, double *e, double *e2, int *iblock, int *iproc,
         double *w, double *werr, double *wgap, int *igivnt, double *givnum,
@@ -51,5 +50,6 @@ dlarrf_(int *n, double *d, double *e, double *e2, int *iblock, int *iproc,
   *cnt = count;
   *nval = count;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zswap.c
  * @brief Reference implementation of ZSWAP (Complex double precision swap vectors)
@@ -33,3 +33,4 @@ void zswap_ref(int n, double_complex *x, int incx, double_complex *y, int incy) 
         }
     }
 }
+

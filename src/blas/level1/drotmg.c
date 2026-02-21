@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drotmg.c
  * @brief Reference implementation of DROTMG (Double precision modified Givens rotation generator)
  *
@@ -7,7 +7,6 @@
 #include <stddef.h>
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision modified Givens rotation generator

@@ -1,6 +1,5 @@
-/* dlargv */
+﻿/* dlargv */
 
-#include <math.h>
 
 /* DLARGV - Generate sequence of Givens rotations (double precision)
    N: Number of rotations
@@ -39,4 +38,5 @@ LAPACK_KERNEL void dlargv_(const int *n, double *x, const int *incx, double *y,
     y[i * incy_val] = 0.0;
   }
 }
+
 

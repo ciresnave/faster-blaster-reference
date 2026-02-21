@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file csscal.c
  * @brief CSSCAL: x := alpha*x (complex vector scaled by real scalar)
@@ -22,3 +22,4 @@ void csscal_ref(int n, float alpha, float_complex *x, int incx) {
         }
     }
 }
+

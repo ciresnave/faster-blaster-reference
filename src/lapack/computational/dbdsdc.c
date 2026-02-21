@@ -1,4 +1,4 @@
-/* DBDSDC: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DBDSDC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dbdsdc_(int *info)
 {
@@ -7,3 +7,4 @@ void dbdsdc_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

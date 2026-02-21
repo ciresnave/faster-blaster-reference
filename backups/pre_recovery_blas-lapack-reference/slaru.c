@@ -1,6 +1,5 @@
-/* slaru - Generate uniform random number in [0,1) using linear congruential
+﻿/* slaru - Generate uniform random number in [0,1) using linear congruential
  * generator */
-#include <math.h>
 LAPACK_AUX void slaru_(int *iseed, float *x) {
   if (!iseed || !x)
     return;
@@ -16,5 +15,6 @@ LAPACK_AUX void slaru_(int *iseed, float *x) {
 
   *x = (float)seed / 2147483647.0f;
 }
+
 
 

@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clagtf_(int *n, float _Complex *a, float _Complex *lambda, float _Complex *b, float _Complex *c,
                         float _Complex *tol, float _Complex *d, int *in, int *info) {
     *info = 0;
@@ -15,3 +14,4 @@ LAPACK_AUX void clagtf_(int *n, float _Complex *a, float _Complex *lambda, float
         b[k + 1] -= a[k] * d[k];
     }
 }
+

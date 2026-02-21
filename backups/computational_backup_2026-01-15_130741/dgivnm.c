@@ -1,8 +1,7 @@
-/* dgivnm - Generate Givens rotation with overflow-safe norm computation
+﻿/* dgivnm - Generate Givens rotation with overflow-safe norm computation
  * (double) Computes c, s, r such that [ c s ]*[a] = [r] with proper scaling to
  * avoid overflow */
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void dgivnm_(double *a, double *b, double *c, double *s, double *r) {
   double abs_a = fabs(*a);
@@ -43,4 +42,5 @@ LAPACK_KERNEL void dgivnm_(double *a, double *b, double *c, double *s, double *r
   *c = *a / *r;
   *s = *b / *r;
 }
+
 

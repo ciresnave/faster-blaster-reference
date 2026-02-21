@@ -1,4 +1,4 @@
-/* STREVC: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STREVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void strevc_(int *info)
 {
@@ -7,3 +7,4 @@ void strevc_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

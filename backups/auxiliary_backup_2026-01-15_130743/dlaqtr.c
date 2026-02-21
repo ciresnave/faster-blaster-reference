@@ -1,5 +1,4 @@
-/* Equilibrate triangular */
-#include <math.h>
+﻿/* Equilibrate triangular */
 LAPACK_AUX void dlaqtr_(char *ltran, char *lreal, int *n, double *t,
                            int *ldt, double *b, double *w, double *scale,
                            double *x, double *work, int *info) {
@@ -18,5 +17,6 @@ LAPACK_AUX void dlaqtr_(char *ltran, char *lreal, int *n, double *t,
   *scale = 1.0;
   *info = 0;
 }
+
 
 

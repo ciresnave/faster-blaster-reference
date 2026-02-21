@@ -1,5 +1,4 @@
-/* Multiply QR tall-skin QR */
-#include <math.h>
+﻿/* Multiply QR tall-skin QR */
 LAPACK_KERNEL void sgemqrt_(char *side, char *trans, int *m, int *n, int *k, int *nb,
               float *v, int *ldv, float *t, int *ldt, float *c, int *ldc,
               float *work, int *info) {
@@ -27,4 +26,5 @@ LAPACK_KERNEL void sgemqrt_(char *side, char *trans, int *m, int *n, int *k, int
   }
   *info = 0;
 }
+
 

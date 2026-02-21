@@ -1,4 +1,4 @@
-/* slagn2 */
+﻿/* slagn2 */
 LAPACK_AUX void slagn2_(float *a, int *lda, float *b, int *ldb,
                            float *alphar, float *alphai, float *beta, float *q,
                            float *z, int *info) {
@@ -8,5 +8,6 @@ LAPACK_AUX void slagn2_(float *a, int *lda, float *b, int *ldb,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-/* SVD 2x2 */
-#include <math.h>
+﻿/* SVD 2x2 */
 LAPACK_KERNEL void slasv_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
             float *cs, float *sn, int *info) {
   int n_val = *n;
@@ -28,4 +27,5 @@ LAPACK_KERNEL void slasv_(int *n, float *d, float *e, float *u, int *ldu, float 
       sn[i] = 0.0f;
   }
 }
+
 

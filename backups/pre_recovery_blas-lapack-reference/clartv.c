@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clartv_(int *n, float_complex *x, int *incx,
                            float_complex *y, int *incy, float *c,
                            float_complex *s, int *incc) {
@@ -15,5 +15,6 @@ LAPACK_AUX void clartv_(int *n, float_complex *x, int *incx,
     ic += inccv;
   }
 }
+
 
 

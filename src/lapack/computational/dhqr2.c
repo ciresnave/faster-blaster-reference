@@ -2,9 +2,7 @@
  * Computes QR factorization of upper Hessenberg matrix using blocked algorithm
  */
 #include <blas_reference.h>
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <string.h>
 
 extern void dlarfg_(int *, double *, double *, int *, double *);
@@ -56,4 +54,5 @@ LAPACK_KERNEL void dhqr2_(int *m, int *n, double *a, int *lda, double *tau, doub
     }
   }
 }
+
 

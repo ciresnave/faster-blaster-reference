@@ -1,8 +1,7 @@
-/* dlaed9 - Find roots of secular equation in divide-and-conquer eigenvalue
+﻿/* dlaed9 - Find roots of secular equation in divide-and-conquer eigenvalue
  * solver (double) Computes eigenvalues from secular equation: f(lambda) = rho +
  * sum(z[i]^2 / (d[i] - lambda)) = 0 */
 #include <float.h>
-#include <math.h>
 
 extern void dlaed4_(int *, int *, double *, double *, double *, double *,
                     double *, int *);
@@ -71,4 +70,5 @@ LAPACK_KERNEL void dlaed9_(int *k, int *kstart, int *kstop, int *n, double *d, d
     }
   }
 }
+
 

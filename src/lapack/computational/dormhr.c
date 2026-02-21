@@ -1,4 +1,4 @@
-/* dormhr - Multiply by orthogonal matrix from Hessenberg reduction
+﻿/* dormhr - Multiply by orthogonal matrix from Hessenberg reduction
 /**
  * DORMHR - Apply orthogonal matrix from DGEHRD (Hessenberg reduction)
  *
@@ -9,7 +9,6 @@
  */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <string.h>
 
 extern void dormqr_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
@@ -76,3 +75,4 @@ LAPACK_KERNEL void dormhr_(char *side, char *trans, int *m, int *n, int *ilo, in
         dormqr_(side, trans, m, &ni, &nh, &a[ilov + ilov * ldav], lda, tau, &c[jc * ldcv], ldc, work, lwork, info);
     }
 }
+

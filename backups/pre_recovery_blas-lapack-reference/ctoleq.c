@@ -1,10 +1,9 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file ctoleq.c
  * @brief CTOLEQ - Complex tolerance equality test
  * Tests if two complex numbers are equal within tolerance
  */
-#include <math.h>
 LAPACK_AUX void ctoleq_(float *a_re, float *a_im, float *b_re, float *b_im,
                            float *eps, int *result) {
   if (!a_re || !a_im || !b_re || !b_im || !eps || !result)
@@ -16,5 +15,6 @@ LAPACK_AUX void ctoleq_(float *a_re, float *a_im, float *b_re, float *b_im,
 
   *result = (diff_mag < *eps) ? 1 : 0;
 }
+
 
 

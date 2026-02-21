@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zdotc.c
  * @brief Reference implementation of ZDOTC (Complex double precision dot product, conjugated)
@@ -71,3 +71,4 @@ double_complex zdotc_ref(int n, const double_complex *x, int incx, const double_
     
     return sum;
 }
+

@@ -1,5 +1,4 @@
-/* slaed8 - Merge eigenvalue problem */
-#include <math.h>
+﻿/* slaed8 - Merge eigenvalue problem */
 LAPACK_KERNEL void slaed8_(int *icompq, int *k, int *n, int *qsiz, float *d, float *q,
              int *ldq, int *indxq, float *rho, int *cutpnt, float *z,
              float *dlamda, float *q2, int *ldq2, float *w, int *perm,
@@ -28,4 +27,5 @@ LAPACK_KERNEL void slaed8_(int *icompq, int *k, int *n, int *qsiz, float *d, flo
   }
   *info = 0;
 }
+
 

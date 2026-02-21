@@ -1,4 +1,4 @@
-
+﻿
 [*] BLAS Level 1 Interface Audit
 ================================================================================
 Operation            _ref     Fortran    CBLAS      Complete  
@@ -122,3 +122,4 @@ Summary: 47/90 operations complete
   - cstride
   - csum
   ... and 33 more
+

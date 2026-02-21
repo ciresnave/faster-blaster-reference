@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPBRFS - Improve computed solution and provide error bounds for banded
  * symmetric positive definite system
  *
@@ -8,7 +8,6 @@
  * error bounds.
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void spbrfs_(const char *uplo, const int *n, const int *kd, const int *nrhs,
@@ -98,4 +97,5 @@ LAPACK_KERNEL void spbrfs_(const char *uplo, const int *n, const int *kd, const 
     berr[j] = eps * anorm;
   }
 }
+
 

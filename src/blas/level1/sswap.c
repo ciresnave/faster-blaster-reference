@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sswap.c
  * @brief Reference implementation of SSWAP (Single precision swap vectors)
  *
@@ -81,3 +81,4 @@ void sswap_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int
 void cblas_sswap(int n, float *x, int incx, float *y, int incy) {
     sswap_ref(n, x, incx, y, incy);
 }
+

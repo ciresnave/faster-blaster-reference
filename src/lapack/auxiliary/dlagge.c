@@ -1,5 +1,4 @@
-/* dlagge - Double precision random general matrix */
-#include <math.h>
+﻿/* dlagge - Double precision random general matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
                            double *a, int *lda, int *iseed, double *work,
@@ -24,5 +23,6 @@ LAPACK_AUX void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
   }
   *info = 0;
 }
+
 
 

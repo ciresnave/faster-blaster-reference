@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* * * @file ctrmm.c * @brief CTRMM - Complex Triangular Matrix-Matrix Multiply
  * * B := * alpha*op(A)*B or B := alpha*B*op(A) * where op(A) = A, A**T, or A**H
  */
@@ -75,4 +75,5 @@ BLAS_L3_KERNEL void ctrmm_(char *side, char *uplo, char *transa, char *diag, int
                // (*lda)] : conjf(a[k + k * (*lda)])); if (temp != // ((1.0f +
                // I*0.0f))) { for (int i = 0; i < *m; i++) { b[i // + k *
                // (*ldb)] *= temp; } } } } } } }
+
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Direct build helper: Configure, patch, and build in one step
 """
@@ -52,3 +52,4 @@ else:
     print(result.stderr)
     print(result.stdout)
     sys.exit(1)
+

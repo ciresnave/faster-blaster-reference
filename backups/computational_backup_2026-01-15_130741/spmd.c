@@ -1,7 +1,6 @@
-/* spmd - Parallel Multisection for eigenvalue computation (float)
+﻿/* spmd - Parallel Multisection for eigenvalue computation (float)
  * Uses bisection and multisection to compute eigenvalues in given range */
 #include <float.h>
-#include <math.h>
 
 extern void sstebz_(char *, char *, int *, float *, float *, int *, int *,
                     float *, float *, float *, int *, int *, float *, int *,
@@ -69,4 +68,5 @@ LAPACK_KERNEL void spmd_(int *n, float *x, int *incx, float *y, int *incy, float
   /* Return distance metric (eigenvalue spread estimate) */
   *dist = vu - vl;
 }
+
 

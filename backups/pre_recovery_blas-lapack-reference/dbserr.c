@@ -1,5 +1,4 @@
-/* dbserr - Double precision band system error */
-#include <math.h>
+﻿/* dbserr - Double precision band system error */
 LAPACK_AUX void dbserr_(int *n, int *nrhs, double *ab, int *ldab,
                            double *afb, int *ldafb, double *ipiv, double *x,
                            int *ldx, double *xact, int *ldxact, double *ferr,
@@ -18,5 +17,6 @@ LAPACK_AUX void dbserr_(int *n, int *nrhs, double *ab, int *ldab,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
   int nn = *n;
@@ -38,5 +37,6 @@ float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
 
   return value;
 }
+
 
 

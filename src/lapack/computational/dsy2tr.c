@@ -1,6 +1,5 @@
-/* dsy2tr - Double precision symmetric to triangular storage */
+﻿/* dsy2tr - Double precision symmetric to triangular storage */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void dsy2tr_(char *uplo, int *n, double *a, int *lda, double *b, int *ldb,
              int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
@@ -35,4 +34,5 @@ LAPACK_KERNEL void dsy2tr_(char *uplo, int *n, double *a, int *lda, double *b, i
   }
   *info = 0;
 }
+
 

@@ -1,6 +1,5 @@
-/* slaed4 - Solve secular equation */
+﻿/* slaed4 - Solve secular equation */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slaed4_(int *n, int *i, float *d, float *z, float *delta, float *rho,
              float *f, float *info_ptr) {
   int n_val = *n, i_val = *i;
@@ -25,4 +24,5 @@ LAPACK_KERNEL void slaed4_(int *n, int *i, float *d, float *z, float *delta, flo
   *f = lambda;
   *info_ptr = 0;
 }
+
 

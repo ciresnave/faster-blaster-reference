@@ -1,7 +1,6 @@
-/* cgecon - Estimate reciprocal condition number of general complex matrix */
+﻿/* cgecon - Estimate reciprocal condition number of general complex matrix */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void cgecon_(char *norm, int *n, float *a, int *lda, float *anorm,
                            float *rcond, float *work, int *info) {
   int nn = *n, lda_val = *lda;
@@ -54,5 +53,6 @@ LAPACK_AUX void cgecon_(char *norm, int *n, float *a, int *lda, float *anorm,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

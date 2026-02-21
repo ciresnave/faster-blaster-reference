@@ -1,5 +1,4 @@
-/* SGECON: Estimate condition number of general matrix (single) */
-#include <math.h>
+﻿/* SGECON: Estimate condition number of general matrix (single) */
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -91,4 +90,5 @@ LAPACK_KERNEL void sgecon_(const char *norm, const int *n, const float *a, const
     *rcond = (1.0f / ainvnm) / (*anorm);
   }
 }
+
 

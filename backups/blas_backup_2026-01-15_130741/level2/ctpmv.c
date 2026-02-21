@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file ctpmv.c
  * @brief Reference implementation of CTPMV (Complex single precision Packed triangular matrix-vector)
@@ -54,5 +54,6 @@ void ctpmv_ref(char uplo, char trans, char diag, int n, const float_complex *AP,
         }
     }
 }
+
 
 

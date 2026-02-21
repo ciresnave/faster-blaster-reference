@@ -1,10 +1,11 @@
-/* Positive Definite Tridiagonal System Solver (PTSV family)
+﻿/* Positive Definite Tridiagonal System Solver (PTSV family)
  *
  * PTSV: Solve T*X = B where T is positive definite tridiagonal
  * Algorithm: LDL^T factorization without pivoting (SPD guarantees stability)
  * Complexity: O(n*nrhs) forward/back substitution
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
 
 /* ============================================================================
@@ -322,3 +323,4 @@ void zptsvx_(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
     *info = 0;
     /* Stub: Complex Hermitian tridiagonal - Phase 5b */
 }
+

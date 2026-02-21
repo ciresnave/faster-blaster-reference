@@ -1,7 +1,6 @@
-/* dgetf2 - LU factorization without pivoting (level 2)
+﻿/* dgetf2 - LU factorization without pivoting (level 2)
  * Computes LU factorization of m-by-n matrix A = L * U */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void dgetf2_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
@@ -38,4 +37,5 @@ LAPACK_KERNEL void dgetf2_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

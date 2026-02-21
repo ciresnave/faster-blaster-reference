@@ -1,5 +1,4 @@
-/* slantd - Norm of diagonal matrix */
-#include <math.h>
+﻿/* slantd - Norm of diagonal matrix */
 LAPACK_AUX void slantd_(char *norm, int *n, float *d) {
   float nrmval = 0.0f;
   for (int i = 0; i < *n; i++) {
@@ -8,5 +7,6 @@ LAPACK_AUX void slantd_(char *norm, int *n, float *d) {
       nrmval = absval;
   }
 }
+
 
 

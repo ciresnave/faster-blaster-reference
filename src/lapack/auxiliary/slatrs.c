@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 LAPACK_AUX void slatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
                         float *scale, float *cnorm, int *info) {
     *info = 0;
@@ -12,3 +12,4 @@ LAPACK_AUX void slatrs_(char *uplo, char *trans, char *diag, char *normin, int *
         x[i] = x[i] / *scale;
     }
 }
+

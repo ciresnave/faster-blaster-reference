@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* ZROT - Apply plane rotation to a pair of double-complex vectors
@@ -37,3 +37,4 @@ void zrot_(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _C
 void cblas_zrot(int n, double _Complex *zx, int incx, double _Complex *zy, int incy, double c, double _Complex s) {
     zrot_ref(n, zx, incx, zy, incy, c, s);
 }
+

@@ -1,5 +1,4 @@
-/* slanhe - Norm of Hermitian matrix */
-#include <math.h>
+﻿/* slanhe - Norm of Hermitian matrix */
 LAPACK_AUX void slanhe_(char *norm, char *uplo, int *n, float *a, int *lda,
                            float *work) {
   float nrmval = 0.0f;
@@ -12,5 +11,6 @@ LAPACK_AUX void slanhe_(char *norm, char *uplo, int *n, float *a, int *lda,
     }
   }
 }
+
 
 

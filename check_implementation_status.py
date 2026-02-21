@@ -1,4 +1,4 @@
-import os
+﻿import os
 import re
 
 computational_dir = 'src/lapack/computational'
@@ -44,3 +44,4 @@ if placeholder_files:
     print("  " + ", ".join(placeholder_files[:10]))
 
 print(f'\n✅ All files appear to be fully implemented!' if len(stub_files) == 0 and len(placeholder_files) == 0 and len(very_short_files) == 0 else '⚠️ Some files may need review')
+

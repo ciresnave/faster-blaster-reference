@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float_complex *x,
                            int *ldx, int *k) {
   int mm = *m, nn = *n, ldxv = *ldx;
@@ -15,5 +15,6 @@ LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float_complex *x,
     }
   }
 }
+
 
 

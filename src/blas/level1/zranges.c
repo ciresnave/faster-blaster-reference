@@ -1,7 +1,5 @@
+#include <blas_reference.h>
 /* zranges - Complex double precision range statistics (min, max, range by magnitude) */
-#include <math.h>
-#include <float.h>
-
 /*
  * NOTE: Complex magnitude computation
  * We use __builtin_cabs() instead of cabs() from libm.
@@ -49,3 +47,4 @@ void zranges_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, d
 void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
     zranges_ref(n, x, incx, minval, maxval, range);
 }
+

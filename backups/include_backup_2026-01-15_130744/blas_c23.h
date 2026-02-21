@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_c23.h
  * @brief C23 Type-Generic Dispatch System for BLAS Operations
  * 
@@ -318,3 +318,4 @@
 )
 
 #endif /* BLAS_C23_H */
+

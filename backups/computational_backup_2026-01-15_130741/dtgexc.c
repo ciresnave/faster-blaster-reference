@@ -1,8 +1,7 @@
-/*
+﻿/*
  * DTGEXC - Exchange adjacent blocks in generalized Schur form (double
  * precision)
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgexc_(const int *wantq, const int *wantz, const int *n, double *s,
              const int *lds, double *t, const int *ldt, double *q,
@@ -92,4 +91,5 @@ LAPACK_KERNEL void dtgexc_(const int *wantq, const int *wantz, const int *n, dou
       }
   }
 }
+
 

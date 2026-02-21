@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZSTRIDE - AXPY operation with stride offset (complex double) */
 
@@ -39,3 +38,4 @@ void zstride_(const int *n_ptr, const double _Complex *alpha_ptr, const double _
 void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
     zstride_ref(n, alpha, x, incx, y, incy, stride);
 }
+

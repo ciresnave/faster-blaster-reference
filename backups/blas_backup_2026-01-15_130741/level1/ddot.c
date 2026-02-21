@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ddot.c
  * @brief Reference implementation of DDOT (Double precision dot product)
  *
@@ -44,3 +44,4 @@ double ddot_ref(int n, const double *x, int incx, const double *y, int incy) {
     
     return sum;
 }
+

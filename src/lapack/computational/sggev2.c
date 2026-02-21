@@ -1,6 +1,5 @@
-/* sggev2 - Generalized eigenvalues and eigenvectors */
+﻿/* sggev2 - Generalized eigenvalues and eigenvectors */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void sggev2_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b,
              int *ldb, float *alphar, float *alphai, float *beta, float *vl,
              int *ldvl, float *vr, int *ldvr, float *work, int *lwork,
@@ -35,4 +34,5 @@ LAPACK_KERNEL void sggev2_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
   }
   *info = 0;
 }
+
 

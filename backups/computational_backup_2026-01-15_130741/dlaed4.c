@@ -1,5 +1,4 @@
-/* dlaed4 - Solve secular equation */
-#include <math.h>
+﻿/* dlaed4 - Solve secular equation */
 LAPACK_KERNEL void dlaed4_(int *n, int *i, double *d, double *z, double *delta, double *rho,
              double *f, double *info_ptr) {
   int n_val = *n, i_val = *i;
@@ -24,4 +23,5 @@ LAPACK_KERNEL void dlaed4_(int *n, int *i, double *d, double *z, double *delta, 
   *f = lambda;
   *info_ptr = 0;
 }
+
 

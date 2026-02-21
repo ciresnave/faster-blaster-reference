@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * DBDSQR - Compute singular values and optional singular vectors of bidiagonal
@@ -149,4 +148,5 @@ LAPACK_KERNEL void dbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
     }
   }
 }
+
 

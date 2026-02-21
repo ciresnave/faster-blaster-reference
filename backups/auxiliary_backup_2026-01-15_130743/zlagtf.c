@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void zlagtf_(int *n, double_complex *a, double_complex *lambda,
                            double_complex *b, double_complex *c,
                            double_complex *tol, double_complex *d, int *in,
@@ -14,5 +14,6 @@ LAPACK_AUX void zlagtf_(int *n, double_complex *a, double_complex *lambda,
     b[k + 1] -= a[k] * d[k];
   }
 }
+
 
 

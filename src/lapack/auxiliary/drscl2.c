@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file drscl2.c
  * @brief DRSCL2 - Rescale with error checking (double)
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void drscl2_(int *n, double *alpha, double *x, int *incx,
@@ -46,5 +45,6 @@ LAPACK_AUX void drscl2_(int *n, double *alpha, double *x, int *incx,
     }
   }
 }
+
 
 

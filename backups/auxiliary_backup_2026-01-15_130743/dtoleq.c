@@ -1,5 +1,4 @@
-/* dtoleq - Tolerance-based equality test (double) */
-#include <math.h>
+﻿/* dtoleq - Tolerance-based equality test (double) */
 
 LAPACK_AUX void dtoleq_(double *a, double *b, double *eps, int *result) {
   if (!a || !b || !eps || !result)
@@ -14,5 +13,6 @@ LAPACK_AUX void dtoleq_(double *a, double *b, double *eps, int *result) {
 
   *result = (diff <= tol) ? 1 : 0;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_sgemv_dgemv_simple.c
  * @brief Simple test for SGEMV and DGEMV Fortran wrappers
  * Tests only the real-precision matrix-vector operations that are implemented
@@ -6,7 +6,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 #define TOLERANCE_F 1e-5f
 #define TOLERANCE_D 1e-9
@@ -91,3 +90,4 @@ int main(void)
     printf("================================================================================\n\n");
     return 0;
 }
+

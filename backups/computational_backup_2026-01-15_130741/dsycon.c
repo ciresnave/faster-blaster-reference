@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* dsycon - Estimate rcond of symmetric matrix from its factorization (double
  * precision) */
 LAPACK_KERNEL void dsycon_(const char *uplo, const int *n, const double *a, const int *lda,
@@ -77,4 +76,5 @@ if (est > 1.0)
   est = 1.0;
 *rcond = est;
 }
+
 

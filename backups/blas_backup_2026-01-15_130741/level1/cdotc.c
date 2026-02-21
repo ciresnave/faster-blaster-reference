@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cdotc.c
  * @brief Reference implementation of CDOTC (Complex single precision DOT Conjugate)
@@ -65,3 +65,4 @@ float_complex cdotc_ref(int n, const float_complex *x, int incx, const float_com
     
     return result;
 }
+

@@ -1,9 +1,7 @@
 /* dconvt - Convergence test for iterative algorithms (double precision)
  * Tests convergence criteria: ||x_new - x_old|| / ||x_new|| < tolerance */
 #include <blas_reference.h>
-#include <float.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 extern void daxpy_(int *, double *, double *, int *, double *, int *);
 extern double dnrm2_(int *, double *, int *);
@@ -65,4 +63,5 @@ LAPACK_KERNEL void dconvt_(int *n, double *x, int *incx, double *h, int *inch, d
     y[0] = 1.0; /* Not converged */
   }
 }
+
 

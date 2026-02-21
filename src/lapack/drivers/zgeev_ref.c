@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int zgehrd_ref(int n, int ilo, int ihi, double _Complex *a, int lda, double _Complex *tau, double _Complex *work, int lwork, int *info);
 int zhseqr_ref(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w,
@@ -62,3 +61,5 @@ int zgeev_ref(char jobvl, char jobvr, int n, double _Complex *a, int lda, double
 
     return 0;
 }
+
+

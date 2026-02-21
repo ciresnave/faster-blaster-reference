@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* DMASK - Filter vector elements by mask (double precision) */
 
@@ -32,3 +31,4 @@ void dmask_(const int *n_ptr, const double *x, const int *incx_ptr, const int *m
 void cblas_dmask(int n, const double *x, int incx, const int *mask, double *y, int incy) {
     dmask_ref(n, x, incx, mask, y, incy);
 }
+

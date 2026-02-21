@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Test File Generator for faster-blaster
 
@@ -128,7 +128,6 @@ BLAS_L3_OPS = {
 
 # Test templates by type
 VECTOR_OP_TEMPLATE = '''#include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "../common/test_helpers.h"
@@ -154,7 +153,6 @@ int main(void) {{
 '''
 
 MATRIX_VECTOR_TEMPLATE = '''#include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "../common/test_helpers.h"
@@ -180,7 +178,6 @@ int main(void) {{
 '''
 
 MATRIX_MATRIX_TEMPLATE = '''#include <assert.h>
-#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "../common/test_helpers.h"
@@ -386,3 +383,4 @@ def main():
 
 if __name__ == "__main__":
     exit(main())
+

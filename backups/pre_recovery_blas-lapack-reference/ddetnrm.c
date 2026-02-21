@@ -1,5 +1,4 @@
-/* ddetnrm - Normalize determinant to base and exponent form */
-#include <math.h>
+﻿/* ddetnrm - Normalize determinant to base and exponent form */
 
 LAPACK_AUX void ddetnrm_(double *det, double *base, int *exp) {
   if (*det == 0.0) {
@@ -18,5 +17,6 @@ LAPACK_AUX void ddetnrm_(double *det, double *base, int *exp) {
   *base = sign * mantissa;
   *exp = exponent;
 }
+
 
 

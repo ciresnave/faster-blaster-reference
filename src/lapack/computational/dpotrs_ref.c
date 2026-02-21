@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DPOTRS - Solve system using Cholesky factorization (double precision)
  *
@@ -94,3 +93,5 @@ int dpotrs_ref(char uplo, int n, const double *a, int lda, double *b, int ldb, i
     
     return 0;
 }
+
+

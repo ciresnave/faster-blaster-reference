@@ -1,6 +1,5 @@
-/* dorgqr - Generate orthogonal matrix Q from QR factorization (double
+﻿/* dorgqr - Generate orthogonal matrix Q from QR factorization (double
  * precision) */
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dorgqr_(const int *m, const int *n, const int *k, double *A,
@@ -88,4 +87,5 @@ LAPACK_KERNEL void dorgqr_(const int *m, const int *n, const int *k, double *A,
     }
   }
 }
+
 

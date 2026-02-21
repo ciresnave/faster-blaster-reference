@@ -1,8 +1,7 @@
-/* sgeqr2 - QR factorization (level 2, single precision)
+﻿/* sgeqr2 - QR factorization (level 2, single precision)
  * Computes QR factorization of m-by-n matrix A = Q * R
  * R is stored in upper triangle, Householder reflectors in columns */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void sgeqr2_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
@@ -59,4 +58,5 @@ LAPACK_KERNEL void sgeqr2_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

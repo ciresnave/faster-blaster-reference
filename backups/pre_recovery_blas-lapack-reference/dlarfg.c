@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX void dlarfg_(int *n, double *alpha, double *x, int *incx,
                            double *tau) {
   int nn = *n;
@@ -33,5 +32,6 @@ LAPACK_AUX void dlarfg_(int *n, double *alpha, double *x, int *incx,
     *tau = tau_val;
   }
 }
+
 
 

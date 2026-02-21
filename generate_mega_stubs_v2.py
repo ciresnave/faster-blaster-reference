@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate 500+ stub operations safely - check for existing files first
 """
@@ -63,3 +63,4 @@ def safe_gen():
 if __name__ == "__main__":
     count = safe_gen()
     print(f"\nGenerated {count} new stub operations (skipped existing)")
+

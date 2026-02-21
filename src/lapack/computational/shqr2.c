@@ -2,8 +2,6 @@
  * Computes QR factorization of upper Hessenberg matrix using blocked algorithm
  */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
 #include <string.h>
 
 extern void slarfg_(int *, float *, float *, int *, float *);
@@ -55,4 +53,5 @@ LAPACK_KERNEL void shqr2_(int *m, int *n, float *a, int *lda, float *tau, float 
     }
   }
 }
+
 

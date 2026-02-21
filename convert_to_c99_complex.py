@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Convert struct-based .real/.imag member access to C99 complex.h functions.
 
@@ -154,4 +154,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 

@@ -1,7 +1,6 @@
-/* zgemm_batch - Batch complex matrix multiply */
+﻿/* zgemm_batch - Batch complex matrix multiply */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void zgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, float *alpha, float *a, int *lda,
                                 float *b, int *ldb, float *beta, float *c,
@@ -61,5 +60,6 @@ LAPACK_AUX void zgemm_batch_(char *transa, char *transb, int *m, int *n,
     }
   }
 }
+
 
 

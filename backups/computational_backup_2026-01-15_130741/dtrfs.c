@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Double precision triangular matrix refinement */
@@ -20,4 +19,5 @@ LAPACK_KERNEL void dtrfs_(const char *uplo, const char *trans, const char *diag,
     berr[j] = 1e-16;
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* zgrowf - Compute Frobenius growth factor */
-#include <math.h>
+﻿/* zgrowf - Compute Frobenius growth factor */
 #include <blas_reference.h>
 
 LAPACK_AUX void zgrowf_(int *m, int *n, double *a, int *lda, double *u,
@@ -42,5 +41,6 @@ LAPACK_AUX void zgrowf_(int *m, int *n, double *a, int *lda, double *u,
     *grow = 1.0;
   }
 }
+
 
 

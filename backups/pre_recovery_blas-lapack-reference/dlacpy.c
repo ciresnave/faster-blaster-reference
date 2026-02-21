@@ -1,4 +1,4 @@
-/* dlacpy - copy matrix (double precision) */
+﻿/* dlacpy - copy matrix (double precision) */
 LAPACK_AUX void dlacpy_(const char *uplo, const int *m, const int *n,
                            const double *A, const int *lda, double *B,
                            const int *ldb) {
@@ -32,5 +32,6 @@ LAPACK_AUX void dlacpy_(const char *uplo, const int *m, const int *n,
     }
   }
 }
+
 
 

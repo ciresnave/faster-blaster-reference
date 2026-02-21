@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * SGEES - Compute Schur decomposition of a matrix
@@ -111,4 +110,5 @@ LAPACK_KERNEL void sgees_(const char *jobz, const char *sort, int (*select)(floa
     *sdim = *n;
   }
 }
+
 

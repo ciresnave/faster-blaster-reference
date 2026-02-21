@@ -1,6 +1,5 @@
-/* ZGTRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZGTRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void zgtrfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void zgtrfs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

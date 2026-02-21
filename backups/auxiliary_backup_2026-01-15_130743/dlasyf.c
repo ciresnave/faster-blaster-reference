@@ -1,6 +1,5 @@
-/* dlasyf - Bunch-Kaufman factorization of real symmetric matrix */
+﻿/* dlasyf - Bunch-Kaufman factorization of real symmetric matrix */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void dlasyf_(char *uplo, int *n, int *nb, int *kb, double *a,
                            int *lda, int *ipiv, double *w, int *ldw,
@@ -67,5 +66,6 @@ LAPACK_AUX void dlasyf_(char *uplo, int *n, int *nb, int *kb, double *a,
     *kb = k + 1;
   }
 }
+
 
 

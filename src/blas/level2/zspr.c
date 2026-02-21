@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zspr.c
  * @brief Reference implementation of ZSPR (Complex double precision Symmetric packed rank-1)
@@ -54,5 +54,6 @@ void zspr_ref(char uplo, int n, double_complex alpha, const double_complex *x, i
         }
     }
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DTRTRI - Compute inverse of triangular matrix (double precision)
  */
@@ -55,3 +54,5 @@ int dtrtri_ref(const char *uplo, const char *diag, int n, double *a, int lda) {
     
     return 0;
 }
+
+

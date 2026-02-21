@@ -1,7 +1,5 @@
+#include <blas_reference.h>
 /* sranges - Single precision range statistics (min, max, range) */
-#include <math.h>
-#include <float.h>
-
 static inline void sranges_ref(int n, const float *x, int incx, float *minval, float *maxval, float *range) {
     if (n <= 0) {
         *minval = FLT_MAX;
@@ -39,3 +37,4 @@ void sranges_(const int *n_ptr, const float *x, const int *incx_ptr, float *minv
 void cblas_sranges(int n, const float *x, int incx, float *minval, float *maxval, float *range) {
     sranges_ref(n, x, incx, minval, maxval, range);
 }
+

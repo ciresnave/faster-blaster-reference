@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SPOTRF - Compute Cholesky factorization of symmetric positive-definite matrix (single precision)
  *
@@ -101,3 +100,5 @@ int spotrf_ref(char uplo, int n, float *a, int lda) {
     
     return 0;
 }
+
+

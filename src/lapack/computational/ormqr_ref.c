@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ormqr_ref.c - Apply orthogonal/unitary matrix Q from QR factorization
  * SORMQR/DORMQR - Single/Double precision
  *
@@ -11,7 +11,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 #include <stdlib.h>
 
 /* ============================================================================
@@ -284,3 +283,4 @@ void zunmqr_(char *side, char *trans, int *m, int *n, int *k,
 {
     /* Phase 5b: Complex Householder application from QR - Deferred */
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPTEQR - Compute eigenvalues and eigenvectors of symmetric positive definite
  * tridiagonal
  *
@@ -9,7 +9,6 @@
  * NOTE: Simplified implementation
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void spteqr_(const int *compz, const int *n, float *d, float *e, float *z,
@@ -48,4 +47,5 @@ LAPACK_KERNEL void spteqr_(const int *compz, const int *n, float *d, float *e, f
     }
   }
 }
+
 

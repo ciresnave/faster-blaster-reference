@@ -1,5 +1,4 @@
-/* slahb - Block Householder reflection */
-#include <math.h>
+﻿/* slahb - Block Householder reflection */
 LAPACK_AUX void slahb_(int *n, int *nb, float *a, int *lda, float *tau,
                           float *t, int *ldt, float *work, int *info) {
   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
@@ -21,5 +20,6 @@ LAPACK_AUX void slahb_(int *n, int *nb, float *a, int *lda, float *tau,
   }
   *info = 0;
 }
+
 
 

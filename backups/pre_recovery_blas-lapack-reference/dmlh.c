@@ -1,5 +1,4 @@
-/* dmlh - Apply Householder reflector from the left: C := (I - tau*v*v**T)*C */
-#include <math.h>
+﻿/* dmlh - Apply Householder reflector from the left: C := (I - tau*v*v**T)*C */
 LAPACK_AUX void dmlh_(int *m, int *n, double *tau, double *v, int *ldv,
                          double *c, int *ldc, double *work) {
   if (*m <= 0 || *n <= 0)
@@ -30,5 +29,6 @@ LAPACK_AUX void dmlh_(int *m, int *n, double *tau, double *v, int *ldv,
     }
   }
 }
+
 
 

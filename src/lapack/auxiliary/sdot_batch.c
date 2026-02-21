@@ -1,4 +1,4 @@
-/* sdot_batch - Compute batch of dot products */
+﻿/* sdot_batch - Compute batch of dot products */
 #include <blas_reference.h>
 LAPACK_AUX void sdot_batch_(int *n, float *x, int *incx, float *y, int *incy,
                                int *batch_size, float *dots) {
@@ -20,5 +20,6 @@ LAPACK_AUX void sdot_batch_(int *n, float *x, int *incx, float *y, int *incy,
     dots[b] = sum;
   }
 }
+
 
 

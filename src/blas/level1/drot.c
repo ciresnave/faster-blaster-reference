@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drot.c
  * @brief Reference implementation of DROT (Double precision Givens rotation)
  *

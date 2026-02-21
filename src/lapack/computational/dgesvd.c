@@ -1,4 +1,4 @@
-/* dgesvd - Singular value decomposition */
+﻿/* dgesvd - Singular value decomposition */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -23,3 +23,4 @@ LAPACK_KERNEL void dgesvd_(char *jobu, char *jobvt, int *m, int *n, double *A, i
         *info = -999; /* Not yet implemented */
     }
 }
+

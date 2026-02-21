@@ -1,5 +1,4 @@
-/* slacon - Condition number estimation */
-#include <math.h>
+﻿/* slacon - Condition number estimation */
 LAPACK_AUX void slacon_(int *n, float *v, float *x, int *isgn, float *est,
                            int *kase) {
   if (*kase == 0) {
@@ -13,5 +12,6 @@ LAPACK_AUX void slacon_(int *n, float *v, float *x, int *isgn, float *est,
     *kase = 0;
   }
 }
+
 
 

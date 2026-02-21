@@ -1,4 +1,4 @@
-/* DTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtrevc_(int *info)
 {
@@ -7,3 +7,4 @@ void dtrevc_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

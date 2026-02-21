@@ -1,4 +1,4 @@
-/* dlarfb - Apply block Householder reflector */
+﻿/* dlarfb - Apply block Householder reflector */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -22,3 +22,4 @@ LAPACK_KERNEL void dlarfb_(char *side, char *trans, char *direct, char *storev, 
     (void)ldwork;
     /* Stub implementation. Algorithm not yet available. */
 }
+

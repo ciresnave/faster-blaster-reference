@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_config.c
  * @brief Implementation of precision configuration functions
  *
@@ -161,3 +161,4 @@ int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count) {
 
     return count;
 }
+

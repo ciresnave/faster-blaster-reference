@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate 100+ stub operations to expand coverage toward 100%
 Focus on:
@@ -174,3 +174,4 @@ void {name}_() {{ }}
 if __name__ == "__main__":
     count = gen_massive_stubs()
     print(f"✓ Generated {count} new stub operations")
+

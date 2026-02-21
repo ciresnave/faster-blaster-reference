@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 #include <blas_reference.h>
 
 /**
@@ -111,3 +111,4 @@ BLAS_L2_KERNEL void zsymv_(char *uplo, int *n, double_complex *alpha, double_com
         }
     }
 }
+

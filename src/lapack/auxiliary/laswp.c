@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
 LAPACK_AUX void slaswp_(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
                         const int *incx) {
@@ -58,3 +58,4 @@ LAPACK_AUX void dlaswp_(const int *n, double *A, const int *lda, const int *k1, 
         }
     }
 }
+

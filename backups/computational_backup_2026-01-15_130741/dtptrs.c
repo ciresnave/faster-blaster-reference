@@ -1,5 +1,4 @@
-/* DTPTRS: Solve packed triangular system (double) */
-#include <math.h>
+﻿/* DTPTRS: Solve packed triangular system (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -106,4 +105,5 @@ LAPACK_KERNEL void dtptrs_(const char *uplo, const char *trans, const char *diag
     }
   }
 }
+
 

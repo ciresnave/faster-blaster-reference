@@ -1,7 +1,6 @@
-/* Triangular H */
+﻿/* Triangular H */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlarft_(const char *direct, const char *storev, int *n, int *k, double *v,
              int *ldv, double *tau, double *t, int *ldt, int *info) {
   int n_val = *n;
@@ -31,4 +30,5 @@ LAPACK_KERNEL void dlarft_(const char *direct, const char *storev, int *n, int *
     }
   }
 }
+
 

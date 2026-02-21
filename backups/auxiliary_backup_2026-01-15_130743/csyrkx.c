@@ -1,4 +1,4 @@
-/* csyrkx - Symmetric rank-k update extended */
+﻿/* csyrkx - Symmetric rank-k update extended */
 LAPACK_AUX void csyrkx_(char *uplo, char *trans, int *n, int *k,
                            float *alpha, float *a, int *lda, float *b, int *ldb,
                            float *beta, float *c, int *ldc) {
@@ -10,5 +10,6 @@ LAPACK_AUX void csyrkx_(char *uplo, char *trans, int *n, int *k,
     }
   }
 }
+
 
 

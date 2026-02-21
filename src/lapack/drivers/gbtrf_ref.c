@@ -6,9 +6,9 @@
  * GBSVX: Banded expert driver with error estimates
  */
 
-#include <math.h>
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <float.h>
+
 
 /* ============================================================================
  * SGBTRF - Single precision banded LU factorization
@@ -282,4 +282,3 @@ void zgbtrs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
     /* Stub: Complex banded solve */
     *info = 0;
 }
-

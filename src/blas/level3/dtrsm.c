@@ -1,10 +1,9 @@
-/*
+﻿/*
  * dtrsm_ref.c - Triangular Solve with Multiple RHS (Double Precision) 
  * Solves A*X=B or X*A=B where A is triangular
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 #define SAFE_MIN_DOUBLE 1e-308
 
@@ -189,3 +188,4 @@ void dtrsm_ref(char side, char uplo, char trans, char diag, int m, int n, double
         }
     }
 }
+

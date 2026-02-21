@@ -1,11 +1,10 @@
-/**
+﻿/**
  * DLASD1 - Merge two subproblems in divide-and-conquer SVD (double precision)
  * Same algorithm as SLASD1 but with double precision arithmetic.
  */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <string.h>
 
 extern void dlasd2_(const int *, const int *, const int *, int *, double *, double *, double *, double *, double *,
@@ -59,3 +58,4 @@ LAPACK_KERNEL void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha
     int one = 1;
     dlamrg_(&k, &nrval, d, &one, &one, idxq);
 }
+

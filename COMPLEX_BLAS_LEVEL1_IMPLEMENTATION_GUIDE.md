@@ -1,4 +1,4 @@
-# Complex BLAS Level 1 Implementation Reference
+﻿# Complex BLAS Level 1 Implementation Reference
 
 ## Quick Summary
 
@@ -162,7 +162,7 @@ float _Complex result = (float _Complex){ real_value, imag_value };
 ### Include Chain
 ```c
 #include <blas_reference.h>  /* Master header, includes everything */
-#include <math.h>            /* Standard math functions */
+#            /* Standard math functions */
 
 /* No need to manually include: */
 /* - <complex.h>     (included transitively) */
@@ -246,7 +246,6 @@ These will resolve when integrated with actual project build:
 ```c
 #include "blas_level1.h"
 #include <stdio.h>
-#include <math.h>
 #include <complex.h>
 
 void test_cdotu() {
@@ -318,3 +317,4 @@ printf("Norm: %.1f (expected 5.0)\n", norm);
 **Documentation Generated**: Phase 1 Session 2  
 **Target**: Integration into faster-blaster-reference project build system  
 **Status**: ✅ Ready for integration testing
+

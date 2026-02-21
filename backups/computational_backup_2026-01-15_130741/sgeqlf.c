@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_KERNEL void sgeqlf_(const int *m, const int *n, float *A, const int *lda, float *tau,
              float *work, const int *lwork, int *info) {
   int i, j, k, minmn;
@@ -57,4 +56,5 @@ LAPACK_KERNEL void sgeqlf_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

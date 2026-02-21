@@ -1,4 +1,4 @@
-/* Condition Number Estimation (GECON family)
+﻿/* Condition Number Estimation (GECON family)
  *
  * GECON/DGECON: Estimate condition number of general matrix
  * Uses factored form from GETRF (LU factorization)
@@ -17,8 +17,9 @@
  *   - RCOND: Reciprocal condition number (1/COND)
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
+
 
 /* ============================================================================
  * SGECON - Single precision condition number estimation

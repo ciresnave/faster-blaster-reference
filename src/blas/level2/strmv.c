@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file strmv.c
  * @brief Reference implementation of STRMV (Single precision triangular matrix-vector multiply)
  *
@@ -92,3 +92,4 @@ void strmv_ref(char uplo, char trans, char diag, int n, const float *A, int lda,
         x[i * incx] = temp[i];
     }
 }
+

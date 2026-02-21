@@ -1,7 +1,6 @@
-/* SVD divide-conquer */
+﻿/* SVD divide-conquer */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlasda_(int *icompq, int *smlsiz, int *n, int *sqre, double *d, double *e,
              double *u, int *ldu, double *vt, int *ldvt, int *k, double *difl,
              double *difr, double *z, double *zw, double *work, int *iwork,
@@ -36,4 +35,5 @@ LAPACK_KERNEL void dlasda_(int *icompq, int *smlsiz, int *n, int *sqre, double *
     *k = mid;
   }
 }
+
 

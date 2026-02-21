@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate more LAPACK computational operations:
 - HETRD (reduce to tridiagonal - single step for eigenvalue)
@@ -16,7 +16,7 @@ def gen_lapack_computational():
     """Generate additional LAPACK computational routines"""
     
     # POTRI: Inverse of positive definite via Cholesky
-    potri_code = '''#include <math.h>
+    potri_code = '''#
 #include <blas_reference.h>
 
 void spotri_(const char *uplo, const int *n, float *A, const int *lda, int *info)
@@ -112,7 +112,7 @@ void dpotri_(const char *uplo, const int *n, double *A, const int *lda, int *inf
 '''
 
     # SYTRD: Reduce symmetric to tridiagonal
-    sytrd_code = '''#include <math.h>
+    sytrd_code = '''#
 #include <blas_reference.h>
 
 void ssytrd_(const char *uplo, const int *n, float *A, const int *lda, float *d,
@@ -188,7 +188,7 @@ void dsytrd_(const char *uplo, const int *n, double *A, const int *lda, double *
 '''
 
     # GEHRD: Reduce general matrix to Hessenberg (for eigenvalues)
-    gehrd_code = '''#include <math.h>
+    gehrd_code = '''#
 #include <blas_reference.h>
 
 void sgehrd_(const int *n, const int *ilo, const int *ihi, float *A, const int *lda,
@@ -283,3 +283,4 @@ if __name__ == "__main__":
     print("Generating LAPACK computational routines...\n")
     count = gen_lapack_computational()
     print(f"\nGenerated {count} operations (in 6 files)")
+

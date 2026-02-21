@@ -1,5 +1,4 @@
-/* sbcon - Condition number estimation for banded matrix */
-#include <math.h>
+﻿/* sbcon - Condition number estimation for banded matrix */
 #include <blas_reference.h>
 LAPACK_AUX void sbcon_(char *uplo, char *diag, int *n, int *kd, float *ab,
                           int *ldab, float *anorm, float *rcond, float *work,
@@ -20,5 +19,6 @@ LAPACK_AUX void sbcon_(char *uplo, char *diag, int *n, int *kd, float *ab,
   *rcond = 1.0f;
   *info = 0;
 }
+
 
 

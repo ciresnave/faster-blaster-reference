@@ -1,8 +1,7 @@
-#include <stdlib.h>
+﻿#include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 /**
  * Forward declarations
@@ -146,3 +145,4 @@ int cgeqp3_ref(int m, int n, float _Complex *a, int lda,
     if (norms != norms_buf) { free(norms); }
     return 0;
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTBRFS - Provide error bounds and improve solution for triangular banded
  * system
  *
@@ -7,7 +7,6 @@
  * system of linear equations with a triangular band coefficient matrix.
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dtbrfs_(const char *uplo, const char *trans, const char *diag,
@@ -81,4 +80,5 @@ LAPACK_KERNEL void dtbrfs_(const char *uplo, const char *trans, const char *diag
     berr[j] = eps;
   }
 }
+
 

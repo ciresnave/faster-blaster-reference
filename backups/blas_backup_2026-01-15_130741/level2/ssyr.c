@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file ssyr.c
  * @brief Reference implementation of SSYR (Single precision symmetric rank-1 update)
  *
@@ -58,3 +58,4 @@ void ssyr_ref(char uplo, int n, float alpha, const float *x, int incx,
         }
     }
 }
+

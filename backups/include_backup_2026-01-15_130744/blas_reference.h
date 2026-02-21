@@ -1,4 +1,4 @@
-#ifndef BLAS_LAPACK_REFERENCE_H
+﻿#ifndef BLAS_LAPACK_REFERENCE_H
 #define BLAS_LAPACK_REFERENCE_H
 
 #include <stddef.h>
@@ -53,3 +53,4 @@ extern "C" {
 #endif
 
 #endif /* BLAS_LAPACK_REFERENCE_H */
+

@@ -1,4 +1,4 @@
-# BLAS/LAPACK Reference Implementation - Comprehensive Test Suite
+﻿# BLAS/LAPACK Reference Implementation - Comprehensive Test Suite
 
 ## Overview
 
@@ -422,3 +422,4 @@ sudo yum install blas-devel lapack-devel
 ## License
 
 Test suite follows the same license as faster-blaster-reference library.
+

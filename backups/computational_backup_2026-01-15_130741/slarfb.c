@@ -1,6 +1,5 @@
-/* Block Householder */
+﻿/* Block Householder */
 
-#include <math.h>
 #include <string.h>
 
 /* SLARFB - Apply block Householder reflection
@@ -64,4 +63,5 @@ LAPACK_KERNEL void slarfb_(const char *side, const char *trans, const char *dire
     }
   }
 }
+
 

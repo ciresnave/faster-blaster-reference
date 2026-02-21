@@ -1,10 +1,9 @@
-/**
+﻿/**
  * DLASD2 - Deflate and permute in divide-and-conquer SVD (double precision)
  * Same algorithm as SLASD2 but with double precision.
  */
 
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dlasd2_(const int *nl, const int *nr, const int *sqre, int *k, double *d,
@@ -98,4 +97,5 @@ LAPACK_KERNEL void dlasd2_(const int *nl, const int *nr, const int *sqre, int *k
   for (i = 0; i < kfinal; i++)
     d[i] = dsigma[i];
 }
+
 

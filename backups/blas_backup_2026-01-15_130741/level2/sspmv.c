@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sspmv.c
  * @brief SSPMV - Single Symmetric Packed Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is symmetric stored in packed format
@@ -65,3 +65,4 @@ void sspmv_(const char *uplo, const int *n, const float *alpha,
         }
     }
 }
+

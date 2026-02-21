@@ -1,4 +1,4 @@
-# Contributing to BLAS/LAPACK Reference
+﻿# Contributing to BLAS/LAPACK Reference
 
 Thank you for contributing to the **Beacon of Truth** - the high-precision reference implementation of BLAS and LAPACK!
 
@@ -46,7 +46,6 @@ Create `src/blas/level3/sgemm.c`:
  */
 
 #include "blas_reference.h"
-#include <math.h>
 
 void sgemm(char *transa, char *transb, int *m, int *n, int *k,
            float *alpha, float *a, int *lda, float *b, int *ldb,
@@ -76,7 +75,6 @@ Create `tests/test_sgemm.c`:
 
 ```c
 #include <stdio.h>
-#include <math.h>
 #include "blas_reference.h"
 
 void test_sgemm_simple() {
@@ -253,3 +251,4 @@ This is OK! Correctness is priority #1.
 ---
 
 Thanks for helping build the "Beacon of Truth" for BLAS/LAPACK!
+

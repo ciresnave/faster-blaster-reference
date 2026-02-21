@@ -1,4 +1,4 @@
-/* sgesvd - Singular value decomposition (stub) */
+﻿/* sgesvd - Singular value decomposition (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -9,3 +9,4 @@ LAPACK_KERNEL void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, in
     (void)s; (void)u; (void)ldu; (void)vt; (void)ldvt; (void)work; (void)lwork;
     if (info != NULL) *info = -999;  /* Not yet implemented */
 }
+

@@ -1,4 +1,4 @@
-/* cbase - Return machine base (radix) for floating point arithmetic */
+﻿/* cbase - Return machine base (radix) for floating point arithmetic */
 #include <float.h>
 
 LAPACK_AUX
@@ -7,5 +7,6 @@ float cbase_(void) {
   // For IEEE 754 binary floating point, this is 2
   return (float)FLT_RADIX;
 }
+
 
 

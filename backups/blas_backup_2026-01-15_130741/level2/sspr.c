@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sspr.c
  * @brief SSPR - Single Symmetric Packed Rank-1 Update
  * A := alpha*x*x**T + A where A is symmetric stored in packed format
@@ -38,3 +38,4 @@ void sspr_(const char *uplo, const int *n, const float *alpha,
         }
     }
 }
+

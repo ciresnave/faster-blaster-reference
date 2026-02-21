@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srotm.c
  * @brief Reference implementation of SROTM (Single precision modified Givens rotation)
  *

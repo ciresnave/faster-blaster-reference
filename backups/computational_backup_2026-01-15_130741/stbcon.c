@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough rcond estimate for triangular band matrix */
 LAPACK_KERNEL void stbcon_(const char *norm, const char *uplo, const char *diag, const int *n,
              const int *kd, const float *ab, const int *ldab, float *rcond,
@@ -95,4 +94,5 @@ LAPACK_KERNEL void stbcon_(const char *norm, const char *uplo, const char *diag,
     est = 1.0f;
   *rcond = est;
 }
+
 

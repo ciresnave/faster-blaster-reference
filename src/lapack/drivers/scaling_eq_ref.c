@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* SLASCL - Scale matrix by cfrom/cto ratio */
 int slascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, float *a, int lda)
 {
@@ -370,3 +369,5 @@ int zlaqhe_ref(char uplo, int n, double _Complex *a, int lda, double *s, double 
     for (int i = 0; i < n; i++) s[i] = 1.0;
     return 0;
 }
+
+

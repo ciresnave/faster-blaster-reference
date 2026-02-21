@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srotm.c
  * @brief Reference implementation of SROTM (Single precision modified Givens rotation)
  *
@@ -64,3 +64,4 @@ void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param
         }
     }
 }
+

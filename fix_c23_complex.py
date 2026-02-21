@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Fix C23 complex number issues with UCRT and Clang on Windows"""
 
 import os
@@ -83,3 +83,4 @@ if __name__ == '__main__':
     fix_creal_cimag()
     fix_complex_creation()
     print('Done!')
+

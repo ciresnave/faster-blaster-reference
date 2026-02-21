@@ -1,5 +1,4 @@
-/* DPPTRF: Cholesky factorization of packed positive definite matrix (double) */
-#include <math.h>
+﻿/* DPPTRF: Cholesky factorization of packed positive definite matrix (double) */
 #include <string.h>
 
 LAPACK_KERNEL void dpptrf_(const char *uplo, const int *n, double *ap, int *info) {
@@ -74,4 +73,5 @@ LAPACK_KERNEL void dpptrf_(const char *uplo, const int *n, double *ap, int *info
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zlanbs - Compute norm of double_complex band symmetric matrix */ #include<  \
 LAPACK_AUX
     math.h> #include<ctype.h> double                                           \
@@ -40,5 +40,6 @@ zlanbs_(char *norm, int *m, int *n, int *kl, int *ku, double *ab, int *ldab,   \
                // = absxi;                     } else { sumsq += (absxi/scale) *
                // (absxi/scale);                     }                 } } }
                // value = scale * sqrt(sumsq);     }          return value; }
+
 
 

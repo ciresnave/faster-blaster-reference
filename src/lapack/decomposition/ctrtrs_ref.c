@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <string.h>
-#include <math.h>
 
 /**
  * CTRTRS - Solve triangular system T*X = B (single complex)
@@ -165,3 +164,4 @@ int ctrtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
 
     return 0;
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTGSNA - Estimate reciprocal condition numbers
  *
  * PURPOSE:
@@ -7,7 +7,6 @@
  *
  * NOTE: Simplified implementation - sets condition numbers to 1
  */
-#include <math.h>
 
 LAPACK_KERNEL void dtgsna_(const int *job, const int *howmny, const int *select, const int *n,
              const double *a, const int *lda, const double *b, const int *ldb,
@@ -70,4 +69,5 @@ LAPACK_KERNEL void dtgsna_(const int *job, const int *howmny, const int *select,
       dif[i] = 1.0;
   }
 }
+
 

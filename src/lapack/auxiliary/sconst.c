@@ -1,5 +1,4 @@
-/* sconst - Generate constant matrix */
-#include <math.h>
+﻿/* sconst - Generate constant matrix */
 #include <blas_reference.h>
 LAPACK_AUX void sconst_(int *n, float *val, float *a, int *lda) {
   int lda_val = *lda;
@@ -9,5 +8,6 @@ LAPACK_AUX void sconst_(int *n, float *val, float *a, int *lda) {
     }
   }
 }
+
 
 

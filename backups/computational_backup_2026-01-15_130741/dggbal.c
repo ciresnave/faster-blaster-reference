@@ -1,6 +1,5 @@
-/* dggbal */
+﻿/* dggbal */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dggbal_(const char *job, const int *n, double *a, const int *lda,
@@ -31,4 +30,5 @@ LAPACK_KERNEL void dggbal_(const char *job, const int *n, double *a, const int *
     rscale[i] = 1.0;
   }
 }
+
 

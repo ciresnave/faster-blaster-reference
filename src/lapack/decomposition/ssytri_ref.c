@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SSYTRI - Compute inverse of symmetric matrix (single precision)
  * Uses pivoting from SGETRF or Cholesky factorization
@@ -98,3 +97,5 @@ int ssytri_ref(const char *uplo, int n, float *a, int lda, const int *ipiv, floa
     
     return 0;
 }
+
+

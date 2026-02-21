@@ -1,4 +1,4 @@
-/* Copy a general matrix */
+﻿/* Copy a general matrix */
 #include "blas_complex.h"
 #include <string.h>
 
@@ -58,5 +58,6 @@ LAPACK_AUX void dlacpy_(char *uplo, int *m, int *n, double *a, int *lda,
     memcpy(b, a, (*m) * (*n) * sizeof(double));
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-/* dlatdl - Tridiagonal LU factorization without pivoting */
-#include <math.h>
+﻿/* dlatdl - Tridiagonal LU factorization without pivoting */
 LAPACK_AUX void dlatdl_(int *n, double *a, double *b, double *c, double *d,
                            double *e, double *f, int *info) {
   if (*n < 0) {
@@ -50,5 +49,6 @@ LAPACK_AUX void dlatdl_(int *n, double *a, double *b, double *c, double *d,
     }
   }
 }
+
 
 

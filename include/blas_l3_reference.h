@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_l3_reference.h
  * @brief BLAS Level 3: Matrix-Matrix Operations Reference Implementation
  *
@@ -181,3 +181,4 @@ BLAS_L3_KERNEL void ztrsm_ref(char side, char uplo, char trans, char diag, int m
 #endif
 
 #endif /* BLAS_L3_REFERENCE_H */
+

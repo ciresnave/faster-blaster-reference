@@ -1,8 +1,7 @@
-/* Generalized QR */
+﻿/* Generalized QR */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void dggqrf_(const int *m, const int *p, const int *n, double *a,
@@ -57,4 +56,5 @@ LAPACK_KERNEL void dggqrf_(const int *m, const int *p, const int *n, double *a,
     taub[i] = 0.0;
   }
 }
+
 

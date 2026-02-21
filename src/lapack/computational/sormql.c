@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void sormql_(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const float *A, const int *lda, const float *tau,
@@ -88,4 +87,5 @@ LAPACK_KERNEL void sormql_(const char *side, const char *trans, const int *m, co
     }
   }
 }
+
 

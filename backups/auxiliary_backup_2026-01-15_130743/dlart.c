@@ -1,5 +1,4 @@
-/* dlart - Double precision Givens multiplication */
-#include <math.h>
+﻿/* dlart - Double precision Givens multiplication */
 LAPACK_AUX void dlart_(int *m, int *n, double *c, double *s, double *a,
                           int *lda) {
   if (*m <= 0 || *n <= 0)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlart_(int *m, int *n, double *c, double *s, double *a,
     a[i + *n * (*lda)] = -(*s) * tmp + *c * a[i + *n * (*lda)];
   }
 }
+
 
 

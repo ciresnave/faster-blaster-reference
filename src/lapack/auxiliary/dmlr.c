@@ -1,5 +1,4 @@
-/* dmlr - Apply Householder reflector from the right: C := C*(I - tau*v*v**T) */
-#include <math.h>
+﻿/* dmlr - Apply Householder reflector from the right: C := C*(I - tau*v*v**T) */
 #include <blas_reference.h>
 LAPACK_AUX void dmlr_(int *m, int *n, double *tau, double *v, int *ldv,
                          double *c, int *ldc, double *work) {
@@ -31,5 +30,6 @@ LAPACK_AUX void dmlr_(int *m, int *n, double *tau, double *v, int *ldv,
     }
   }
 }
+
 
 

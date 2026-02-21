@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLASD3 - Solve secular equation and compute singular vectors
  *
  * Finds singular values by solving the secular equation and
@@ -11,7 +11,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k,
@@ -88,4 +87,5 @@ LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const 
     }
   }
 }
+
 

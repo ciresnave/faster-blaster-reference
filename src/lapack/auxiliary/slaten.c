@@ -1,5 +1,4 @@
-/* slaten - Tridiagonal test matrix */
-#include <math.h>
+﻿/* slaten - Tridiagonal test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void slaten_(int *n, float *d, float *e, int *iseed,
                            float *work) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slaten_(int *n, float *d, float *e, int *iseed,
       e[i] = 0.5f;
   }
 }
+
 
 

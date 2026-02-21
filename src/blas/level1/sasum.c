@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sasum.c
  * @brief Reference implementation of SASUM (Single precision absolute value sum)
  *
@@ -13,7 +13,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision sum of absolute values
@@ -69,3 +68,4 @@ float sasum_(const int *n_ptr, const float *x, const int *incx_ptr) {
 float cblas_sasum(int n, const float *x, int incx) {
     return sasum_ref(n, x, incx);
 }
+

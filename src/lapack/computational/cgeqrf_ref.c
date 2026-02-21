@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * Forward declare LARFG reference implementation
@@ -60,3 +59,4 @@ int cgeqrf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
     
     return 0;  /* Success */
 }
+

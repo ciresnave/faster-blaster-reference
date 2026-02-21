@@ -1,7 +1,6 @@
-/* sggbak */
+﻿/* sggbak */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void sggbak_(const char *job, const char *side, const int *n, const int *ilo,
@@ -25,4 +24,5 @@ LAPACK_KERNEL void sggbak_(const char *job, const char *side, const int *n, cons
     return;
   }
 }
+
 

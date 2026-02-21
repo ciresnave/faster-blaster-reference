@@ -1,9 +1,8 @@
-# FindMPFR.cmake - Find Multiple Precision Floating-Point Reliable Library
+﻿# FindMPFR.cmake - Find Multiple Precision Floating-Point Reliable Library
 # This module defines:
 #  MPFR_FOUND        - if MPFR is found
 #  MPFR_INCLUDE_DIRS - where to find mpfr.h
 #  MPFR_LIBRARIES    - libraries to link against
-#
 # Priority: MSYS2 MinGW64 (Clang-compatible .a files) → vcpkg (MSVC ABI .lib files)
 
 find_path(MPFR_INCLUDE_DIR
@@ -52,3 +51,4 @@ else()
 endif()
 
 mark_as_advanced(MPFR_INCLUDE_DIR MPFR_LIBRARY)
+

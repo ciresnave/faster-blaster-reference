@@ -1,5 +1,4 @@
-/* dlahp - Double precision Householder panel */
-#include <math.h>
+﻿/* dlahp - Double precision Householder panel */
 LAPACK_AUX void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
                           double *y, int *ldy, int *info) {
   int n_val = *n, lda_val = *lda, ldy_val = *ldy;
@@ -21,5 +20,6 @@ LAPACK_AUX void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
   }
   *info = 0;
 }
+
 
 

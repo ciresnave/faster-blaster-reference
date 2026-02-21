@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void slaev2_(float *a, float *b, float *c, float *rt1, float *rt2,
+﻿LAPACK_AUX void slaev2_(float *a, float *b, float *c, float *rt1, float *rt2,
                            float *cs1, float *sn1) {
   float sm = *a + *c;
   float df = *a - *c;
@@ -27,5 +26,6 @@ LAPACK_AUX void slaev2_(float *a, float *b, float *c, float *rt1, float *rt2,
     *sn1 = -df + rt;
   }
 }
+
 
 

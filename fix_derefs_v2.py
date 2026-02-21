@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Comprehensive fix for broken __imag__/__real__ syntax.
 The core problem: previous regex added * before __imag__/__real__ which is wrong.
@@ -53,3 +53,4 @@ for c_file in sorted(comp_dir.glob("c*.c")) + sorted(comp_dir.glob("z*.c")):
         print(f"✗ {c_file.name}: {e}")
 
 print(f"\n✅ Fixed {fixed_count} files")
+

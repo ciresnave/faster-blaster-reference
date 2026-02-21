@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Create minimal stubs for complex auxiliary files to achieve clean build"""
 
 import os
@@ -62,3 +62,4 @@ for file_path in sorted(complex_files):
     print(f"Stubbed: {file_path.name}")
 
 print(f"\nTotal stubbed: {fixed_count}")
+

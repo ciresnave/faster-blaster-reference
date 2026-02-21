@@ -1,4 +1,4 @@
-/**
+﻿/**
  * DTRRFS - Provide error bounds for triangular system solution
  *
  * PURPOSE:
@@ -6,7 +6,6 @@
  * system of linear equations with a triangular coefficient matrix.
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dtrrfs_(const char *uplo, const char *trans, const char *diag,
@@ -71,4 +70,5 @@ LAPACK_KERNEL void dtrrfs_(const char *uplo, const char *trans, const char *diag
     berr[j] = eps;
   }
 }
+
 

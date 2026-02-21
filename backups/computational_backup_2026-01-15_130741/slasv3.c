@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SLASV3 - Compute SVD of 3x3 upper bidiagonal matrix
  *
  * Computes singular values and rotation parameters for:
@@ -12,7 +12,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2, float *ssmin,
              float *ssmax, float *snr, float *thr, int *info) {
@@ -89,4 +88,5 @@ LAPACK_KERNEL void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2,
     *ssmin = 0.0f;
   }
 }
+
 

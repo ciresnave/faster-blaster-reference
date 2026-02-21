@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SSBTRF - Compute Bunch-Kaufman factorization of symmetric band matrix
  *
  * PURPOSE:
@@ -8,7 +8,6 @@
  * NOTE: Simplified implementation - performs minimal factorization
  */
 
-#include <math.h>
 
 LAPACK_KERNEL void ssbtrf_(const int *uplo, const int *n, const int *kd, float *ab,
              const int *ldab, int *ipiv, int *info) {
@@ -49,4 +48,5 @@ LAPACK_KERNEL void ssbtrf_(const int *uplo, const int *n, const int *kd, float *
     ab[i * ldabv + kdd] = sqrtf(ab[i * ldabv + kdd]);
   }
 }
+
 

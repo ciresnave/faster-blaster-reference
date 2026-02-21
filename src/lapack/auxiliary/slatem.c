@@ -1,5 +1,4 @@
-/* slatem - Hermitian/Symmetric test matrix */
-#include <math.h>
+﻿/* slatem - Hermitian/Symmetric test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void slatem_(char *uplo, int *n, float *a, int *lda, int *iseed,
                            float *work) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slatem_(char *uplo, int *n, float *a, int *lda, int *iseed,
     }
   }
 }
+
 
 

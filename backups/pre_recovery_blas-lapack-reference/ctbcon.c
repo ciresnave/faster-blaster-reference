@@ -1,8 +1,7 @@
-/* ctbcon - Estimate reciprocal condition number of complex triangular band
+﻿/* ctbcon - Estimate reciprocal condition number of complex triangular band
  * matrix */
 #include "blas_complex.h"
 #include <ctype.h>
-#include <math.h>
 LAPACK_AUX void ctbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
                            float *ab, int *ldab, float *rcond, float *work,
                            int *info) {
@@ -85,5 +84,6 @@ LAPACK_AUX void ctbcon_(char *norm, char *uplo, char *diag, int *n, int *kd,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
+
 
 

@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 #include <complex.h>
 
@@ -122,3 +122,4 @@ void zher2k_(const char *trans, const char *uplo, const int *n, const int *k, co
         }
     }
 }
+

@@ -1,5 +1,4 @@
-/* Householder */
-#include <math.h>
+﻿/* Householder */
 LAPACK_AUX void dlahd_(int *m, int *n, double *d, double *scale,
                           double *norm, int *info) {
   if (*m < 0) {
@@ -17,5 +16,6 @@ LAPACK_AUX void dlahd_(int *m, int *n, double *d, double *scale,
   *norm = 0.0;
   *info = 0;
 }
+
 
 

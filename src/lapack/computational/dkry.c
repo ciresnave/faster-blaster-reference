@@ -1,7 +1,6 @@
-/* dkry - Double precision Krylov matrix generation */
+﻿/* dkry - Double precision Krylov matrix generation */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dkry_(int *n, double *a, int *lda, double *x, int *incx, double *y,
            int *incy, int *k, double *aky, int *ldaky, double *rcond,
            double *work, int *info) {
@@ -26,4 +25,5 @@ LAPACK_KERNEL void dkry_(int *n, double *a, int *lda, double *x, int *incx, doub
   *rcond = 1.0;
   *info = 0;
 }
+
 

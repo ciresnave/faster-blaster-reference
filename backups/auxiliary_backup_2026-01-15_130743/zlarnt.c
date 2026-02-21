@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zlarnt - Generate random double_complex triangular matrix */ #include<      \
 LAPACK_AUX
     math.h> #include<ctype.h> void                                             \
@@ -31,5 +31,6 @@ zlarnt_(char *uplo, char *diag, int *n, double *a, int *lda, int *iseed,       \
                 // seed = seed * 1103515245 + 12345; a[idx+1] = (double)((seed /
                 // 65536) % 32768) / 32768.0 - 0.5;                 } } }     }
                 // }
+
 
 

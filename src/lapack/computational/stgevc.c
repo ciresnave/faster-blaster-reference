@@ -1,4 +1,4 @@
-/* STGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void stgevc_(int *info)
 {
@@ -7,3 +7,4 @@ void stgevc_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

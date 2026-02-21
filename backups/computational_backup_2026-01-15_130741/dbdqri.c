@@ -1,5 +1,4 @@
-/* dbdqri - Double precision bidiagonal QR iteration */
-#include <math.h>
+﻿/* dbdqri - Double precision bidiagonal QR iteration */
 LAPACK_KERNEL void dbdqri_(int *n, double *d, double *e, double *u, int *ldu, double *v,
              int *ldv, double *work, int *info) {
   int n_val = *n, ldu_val = *ldu, ldv_val = *ldv;
@@ -23,4 +22,5 @@ LAPACK_KERNEL void dbdqri_(int *n, double *d, double *e, double *u, int *ldu, do
   }
   *info = 0;
 }
+
 

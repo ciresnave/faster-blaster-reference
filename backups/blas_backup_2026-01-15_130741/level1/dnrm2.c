@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dnrm2.c
  * @brief Reference implementation of DNRM2 (Double precision Euclidean norm)
  *
@@ -8,7 +8,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Double precision Euclidean norm
@@ -41,3 +40,4 @@ double dnrm2_ref(int n, const double *x, int incx) {
     
     return scale * sqrt(ssq);
 }
+

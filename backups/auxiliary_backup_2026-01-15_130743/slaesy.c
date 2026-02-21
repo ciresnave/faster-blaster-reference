@@ -1,5 +1,4 @@
-#include <math.h>
-LAPACK_AUX void slaesy_(float *a, float *b, float *c, float *rt1, float *rt2,
+﻿LAPACK_AUX void slaesy_(float *a, float *b, float *c, float *rt1, float *rt2,
                            float *evscal, float *cs1, float *sn1) {
   float sm = *a + *c;
   float df = *a - *c;
@@ -13,5 +12,6 @@ LAPACK_AUX void slaesy_(float *a, float *b, float *c, float *rt1, float *rt2,
   *cs1 = 1.0f;
   *sn1 = 0.0f;
 }
+
 
 

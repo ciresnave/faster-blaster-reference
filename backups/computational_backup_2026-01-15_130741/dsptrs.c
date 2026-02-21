@@ -1,6 +1,5 @@
-/* dsptrs - Solve A*X=B using packed symmetric factorization (double precision)
+﻿/* dsptrs - Solve A*X=B using packed symmetric factorization (double precision)
  */
-#include <math.h>
 LAPACK_KERNEL void dsptrs_(const char *uplo, const int *n, const int *nrhs, const double *ap,
              const int *ipiv, double *b, const int *ldb, int *info) {
   int nn = *n, nrhsl = *nrhs, ldbv = *ldb;
@@ -170,4 +169,5 @@ for (int i = 0; i < n_val; i++) {
   }
 }
 }
+
 

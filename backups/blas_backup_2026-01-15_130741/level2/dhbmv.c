@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dhbmv.c
  * @brief DHBMV - Double Hermitian Banded Matrix-Vector Multiply
  * y := alpha*A*x + beta*y where A is hermitian banded (symmetric for real)
@@ -76,3 +76,4 @@ void dhbmv_(const char *uplo, const int *n, const int *k, const double *alpha,
         }
     }
 }
+

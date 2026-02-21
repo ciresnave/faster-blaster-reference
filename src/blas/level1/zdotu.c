@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file zdotu.c
  * @brief Reference implementation of ZDOTU (Complex double precision DOT Unconjugated)
  *
@@ -14,7 +14,6 @@
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex double precision unconjugated dot product with Kahan summation
@@ -139,3 +138,4 @@ double _Complex zdotu(const int *n_ptr, const double _Complex *x, const int *inc
 double _Complex cblas_zdotu(int n, const double _Complex *x, int incx, const double _Complex *y, int incy) {
     return zdotu_ref(n, x, incx, y, incy);
 }
+

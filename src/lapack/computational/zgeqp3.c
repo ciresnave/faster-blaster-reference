@@ -1,6 +1,5 @@
-/* ZGEQP3: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZGEQP3: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void zgeqp3_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void zgeqp3_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

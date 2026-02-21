@@ -1,5 +1,4 @@
-/* DLABRD: Reduce first NB rows/columns to bidiagonal form (double) */
-#include <math.h>
+﻿/* DLABRD: Reduce first NB rows/columns to bidiagonal form (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -107,4 +106,5 @@ LAPACK_KERNEL void dlabrd_(const int *m, const int *n, const int *nb, double *a,
     }
   }
 }
+
 

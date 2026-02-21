@@ -1,4 +1,4 @@
-/* zbserr - Report BLAS/LAPACK error */
+﻿/* zbserr - Report BLAS/LAPACK error */
 #include <stdio.h>
 
 LAPACK_AUX void zbserr_(char *srname, int *info) {
@@ -17,5 +17,6 @@ LAPACK_AUX void zbserr_(char *srname, int *info) {
     fprintf(stderr, "** %s returned INFO = %d\n", srname, err);
   }
 }
+
 
 

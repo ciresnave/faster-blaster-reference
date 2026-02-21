@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zsymv - Symmetric matrix-vector multiply (complex double) */
 BLAS_L2_KERNEL void zsymv_(char *uplo, int *n, double_complex *alpha, double_complex *a,
             int *lda, double_complex *x, int *incx, double_complex *beta,
@@ -54,4 +54,5 @@ BLAS_L2_KERNEL void zsymv_(char *uplo, int *n, double_complex *alpha, double_com
     }
   }
 }
+
 

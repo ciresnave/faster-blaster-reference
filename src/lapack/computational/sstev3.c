@@ -1,7 +1,6 @@
-/* sstev3 */
+﻿/* sstev3 */
 #include <blas_reference.h>
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void sstev3_(const int *n, float *d, float *e, float *w, float *z,
@@ -45,4 +44,5 @@ LAPACK_KERNEL void sstev3_(const int *n, float *d, float *e, float *w, float *z,
     }
   }
 }
+
 

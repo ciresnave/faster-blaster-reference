@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file cher.c
  * @brief Reference implementation of CHER (Complex single precision Hermitian rank-1 update)
@@ -54,5 +54,6 @@ void cher_ref(char uplo, int n, float alpha, const float_complex *x, int incx, f
         }
     }
 }
+
 
 

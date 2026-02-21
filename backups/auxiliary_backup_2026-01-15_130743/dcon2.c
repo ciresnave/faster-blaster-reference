@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dcon2.c
  * @brief DCON2 - Estimate reciprocal of 2-norm condition number (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dcon2_(int *n, double *a, int *lda, double *anorm,
                           double *rcond, int *info) {
@@ -26,5 +25,6 @@ LAPACK_AUX void dcon2_(int *n, double *a, int *lda, double *anorm,
   if (*rcond < smlnum)
     *rcond = 0.0;
 }
+
 
 

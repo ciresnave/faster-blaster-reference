@@ -1,6 +1,5 @@
-/* ZUNGR2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZUNGR2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void zungr2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void zungr2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

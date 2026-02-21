@@ -1,5 +1,4 @@
-/* sdbsequ - Database scale sequence */
-#include <math.h>
+﻿/* sdbsequ - Database scale sequence */
 #include <blas_reference.h>
 LAPACK_AUX void sdbsequ_(int *n, float *ab, int *ldab, float *r, float *c,
                             float *rowcnd, float *colcnd, float *amax,
@@ -21,5 +20,6 @@ LAPACK_AUX void sdbsequ_(int *n, float *ab, int *ldab, float *r, float *c,
   *amax = 1.0f;
   *info = 0;
 }
+
 
 

@@ -1,6 +1,5 @@
-/* dlll - Double precision low-rank approximation */
+﻿/* dlll - Double precision low-rank approximation */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void dlll_(int *m, int *n, double *a, int *lda, int *r, double *s, double *u,
            int *ldu, double *v, int *ldv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldu_val = *ldu, ldv_val = *ldv;
@@ -25,4 +24,5 @@ LAPACK_KERNEL void dlll_(int *m, int *n, double *a, int *lda, int *r, double *s,
   }
   *info = 0;
 }
+
 

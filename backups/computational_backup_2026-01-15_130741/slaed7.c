@@ -1,5 +1,4 @@
-/* slaed7 - D&C subproblem solution */
-#include <math.h>
+﻿/* slaed7 - D&C subproblem solution */
 LAPACK_KERNEL void slaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
              int *curpbm, float *d, float *q, int *ldq, int *indxq, float *rho,
              int *cutpnt, float *qstore, int *qptr, int *prmptr, int *perm,
@@ -24,4 +23,5 @@ LAPACK_KERNEL void slaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curl
   }
   *info = 0;
 }
+
 

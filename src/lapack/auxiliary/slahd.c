@@ -1,5 +1,4 @@
-/* Householder */
-#include <math.h>
+﻿/* Householder */
 #include <blas_reference.h>
 LAPACK_AUX void slahd_(int *m, int *n, float *d, float *scale, float *norm,
                           int *info) {
@@ -18,5 +17,6 @@ LAPACK_AUX void slahd_(int *m, int *n, float *d, float *scale, float *norm,
   *norm = 0.0f;
   *info = 0;
 }
+
 
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * XERBLA - Error handler for LAPACK routines
  *
  * PURPOSE:
@@ -16,5 +16,6 @@ LAPACK_AUX void xerbla_(char *srname, int *info) {
           srname, *info);
   abort();
 }
+
 
 

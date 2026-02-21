@@ -1,6 +1,5 @@
-/* Symmetric RRR */
+﻿/* Symmetric RRR */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void ssyevr_(const char *jobz, const char *range, const char *uplo,
@@ -58,4 +57,5 @@ LAPACK_KERNEL void ssyevr_(const char *jobz, const char *range, const char *uplo
     }
   }
 }
+
 

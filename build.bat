@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 REM Build orchestration batch script
 setlocal enabledelayedexpansion
 
@@ -47,3 +47,4 @@ if errorlevel 1 (
 )
 
 endlocal
+

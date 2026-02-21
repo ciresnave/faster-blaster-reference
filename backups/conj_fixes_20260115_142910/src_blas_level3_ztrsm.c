@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* * * @file ztrsm.c * @brief ZTRSM - double_complex Triangular Solve with
  * Multiple Right-Hand * Sides * Solves op(A)*X = alpha*B or X*op(A) = alpha*B *
  * where op(A) = A, A**T, or A**H */
@@ -83,4 +83,5 @@ BLAS_L3_KERNEL void ztrsm_(char *side, char *uplo, char *transa, char *diag, int
                // + k * (*ldb)]; } } } if // (*alpha != ((1.0 + I*0.0))) { for
                // (int i = 0; i < *m; // i++) { b[i + k * (*ldb)] *= *alpha; } }
                // } } } } // }
+
 

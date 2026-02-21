@@ -1,5 +1,4 @@
-/* ssy2tr - Convert symmetric matrix to triangular storage */
-#include <math.h>
+﻿/* ssy2tr - Convert symmetric matrix to triangular storage */
 LAPACK_KERNEL void ssy2tr_(char *uplo, int *n, float *a, int *lda, float *b, int *ldb,
              int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void ssy2tr_(char *uplo, int *n, float *a, int *lda, float *b, int
   }
   *info = 0;
 }
+
 

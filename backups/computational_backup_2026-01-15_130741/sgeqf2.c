@@ -1,6 +1,5 @@
-/* sgeqf2 - Unblocked QR factorization (float, level 2 BLAS)
+﻿/* sgeqf2 - Unblocked QR factorization (float, level 2 BLAS)
  * Computes QR factorization using Householder reflectors without blocking */
-#include <math.h>
 #include <string.h>
 
 extern void slarfg_(int *, float *, float *, int *, float *);
@@ -63,4 +62,5 @@ LAPACK_KERNEL void sgeqf2_(int *m, int *n, float *a, int *lda, float *tau, float
     }
   }
 }
+
 

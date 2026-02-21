@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
@@ -17,3 +16,4 @@ LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx
         }
     }
 }
+

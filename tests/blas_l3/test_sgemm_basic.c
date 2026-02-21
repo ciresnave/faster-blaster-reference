@@ -20,7 +20,7 @@ static void test_sgemm_simple(void) {
         float alpha = 1.0f, beta = 0.0f;
 
         float a[] = {1.0f, 3.0f, 2.0f, 4.0f}; /* 2x2 column-major */
-        float b[] = {5.0f, 7.0f, 6.0f, 8.0f};
+        float b[] = {5.0f, 6.0f, 7.0f, 8.0f};
         float c[4];
         float expected[] = {17.0f, 39.0f, 23.0f, 53.0f}; /* A*B in column-major */
 
@@ -35,3 +35,4 @@ int main(void) {
     print_test_summary("SGEMM Basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

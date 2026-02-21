@@ -1,5 +1,4 @@
-/* spttrf - factorize tridiagonal matrix (single precision) */
-#include <math.h>
+﻿/* spttrf - factorize tridiagonal matrix (single precision) */
 LAPACK_KERNEL void spttrf_(const int *n, float *d, float *e, int *info) {
   int nn = *n;
   *info = 0;
@@ -31,4 +30,5 @@ LAPACK_KERNEL void spttrf_(const int *n, float *d, float *e, int *info) {
     *info = nn;
   }
 }
+
 

@@ -1,4 +1,4 @@
-# Complete vcpkg + GMP/MPFR + Build Automation Script
+﻿# Complete vcpkg + GMP/MPFR + Build Automation Script
 # This script automates all steps to get Phase 0 working with full precision support
 # Run from PowerShell: .\install_gmp_mpfr.ps1
 
@@ -256,3 +256,4 @@ Pop-Location
 Pop-Location
 
 Write-Host "`n✅ Script completed successfully" @Success
+

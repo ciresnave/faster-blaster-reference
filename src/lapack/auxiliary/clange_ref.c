@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * CLANGE - Compute norm of matrix (single complex)
@@ -96,3 +95,4 @@ float clange_ref(const char *norm, int m, int n, const float _Complex *a, int ld
     
     return result;
 }
+

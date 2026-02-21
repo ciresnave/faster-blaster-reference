@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CMAX - Maximum magnitude element (complex single) */
 
@@ -37,3 +36,4 @@ float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
 float cblas_cmax(int n, const float _Complex *x, int incx) {
     return cmax_ref(n, x, incx);
 }
+

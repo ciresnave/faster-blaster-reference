@@ -1,4 +1,4 @@
-/* dsytrf - Symmetric factorization (stub) */
+﻿/* dsytrf - Symmetric factorization (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -13,3 +13,4 @@ LAPACK_KERNEL void dsytrf_(char *uplo, int *n, double *a, int *lda, int *ipiv, d
     if (info != NULL)
         *info = -999; /* Not yet implemented */
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtrsv.c
  * @brief Reference implementation of DTRSV (Double precision triangular solve)
  *
@@ -94,3 +94,4 @@ void dtrsv_ref(char uplo, char trans, char diag, int n, const double *A, int lda
         }
     }
 }
+

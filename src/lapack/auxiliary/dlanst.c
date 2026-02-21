@@ -1,8 +1,8 @@
-/**
+﻿/**
  * dlanst - Return norm of symmetric tridiagonal matrix (double precision)
  */
 
-#include <math.h>
+#include "../../../include/complex_math_builtins.h"
 
 double dlanst_(char *norm, int *n, double *d, double *e) {
     int nn = *n;

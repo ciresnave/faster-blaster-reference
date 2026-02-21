@@ -1,6 +1,5 @@
-/* dptcon - Estimate condition number of positive definite tridiagonal matrix */
+﻿/* dptcon - Estimate condition number of positive definite tridiagonal matrix */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void dptcon_(char *uplo, int *n, double *d, double *e,
                            double *anorm, double *rcond, double *work,
@@ -51,5 +50,6 @@ LAPACK_AUX void dptcon_(char *uplo, int *n, double *d, double *e,
 
   *rcond = 1.0 / (anormm * ainvnorm);
 }
+
 
 

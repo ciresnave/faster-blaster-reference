@@ -1,5 +1,4 @@
-/* dlates - Double precision triangular test matrix */
-#include <math.h>
+﻿/* dlates - Double precision triangular test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlates_(char *uplo, int *n, double *a, int *lda) {
   if (*n < 0 || *lda < *n)
@@ -10,5 +9,6 @@ LAPACK_AUX void dlates_(char *uplo, int *n, double *a, int *lda) {
     }
   }
 }
+
 
 

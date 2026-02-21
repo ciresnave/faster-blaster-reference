@@ -1,4 +1,4 @@
-/* clahb - Prepare Hermitian band matrix */
+﻿/* clahb - Prepare Hermitian band matrix */
 LAPACK_AUX void clahb_(int *n, int *kd, float *ab, int *ldab) {
   if (!n || !kd || !ab || !ldab)
     return;
@@ -12,5 +12,6 @@ LAPACK_AUX void clahb_(int *n, int *kd, float *ab, int *ldab) {
     ab[idx_diag + 1] = 0.0f; // Set imaginary part to zero
   }
 }
+
 
 

@@ -1,5 +1,4 @@
-/* slarts - Givens on tridiagonal matrix */
-#include <math.h>
+﻿/* slarts - Givens on tridiagonal matrix */
 LAPACK_AUX void slarts_(int *m, int *n, int *ks, float *d, float *e,
                            float *a, int *lda, float *c, float *s) {
   if (*m <= 0 || *n <= 0)
@@ -10,5 +9,6 @@ LAPACK_AUX void slarts_(int *m, int *n, int *ks, float *d, float *e,
     e[j] = -(*s) * tmp + *c * e[j];
   }
 }
+
 
 

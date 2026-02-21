@@ -1,8 +1,7 @@
-/* shqr2 - Hessenberg QR reduction (float, variant with 2x2 blocks)
+﻿/* shqr2 - Hessenberg QR reduction (float, variant with 2x2 blocks)
  * Computes QR factorization of upper Hessenberg matrix using blocked algorithm
  */
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 extern void slarfg_(int *, float *, float *, int *, float *);
@@ -54,4 +53,5 @@ LAPACK_KERNEL void shqr2_(int *m, int *n, float *a, int *lda, float *tau, float 
     }
   }
 }
+
 

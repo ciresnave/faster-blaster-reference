@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /**
  * @file zlacgv.c
@@ -19,3 +18,4 @@ void zlacgv_(int *n, double _Complex *x, int *incx) {
         }
     }
 }
+

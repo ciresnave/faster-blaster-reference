@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* zbcon - double_complex band condition number */ #include<math.h> void       \
 LAPACK_AUX
 zbcon_(char *norm, int *n, float *ab, int *ldab, float *anorm, float *rcond,   \
@@ -18,5 +18,6 @@ zbcon_(char *norm, int *n, float *ab, int *ldab, float *anorm, float *rcond,   \
                        // sqrt(ar*ar + ai*ai);         if (mag > 0.0) ainvnorm
                        // += 1.0 / mag;     }          *rcond = (float)(1.0 /
                        // (an * ainvnorm)); }
+
 
 

@@ -1,6 +1,5 @@
-/* strord - Reorder Schur form using selection function */
+﻿/* strord - Reorder Schur form using selection function */
 
-#include <math.h>
 
 /* STRORD - Reorder Schur form using selection function
    COMPQ: 'N' don't update Q, 'V' update Q
@@ -78,4 +77,5 @@ LAPACK_KERNEL void strord_(const char *compq, int (*select)(const float *, const
   *s = 1.0f;
   *sep = 1.0f;
 }
+
 

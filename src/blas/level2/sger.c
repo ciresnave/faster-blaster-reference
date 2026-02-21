@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sger.c
  * @brief Reference implementation of SGER (Single precision outer product)
  *
@@ -39,3 +39,4 @@ void sger_ref(int m, int n, float alpha, const float *x, int incx, const float *
         jy += incy;
     }
 }
+

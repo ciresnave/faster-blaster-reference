@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * STRTRS - Solve triangular system T*X = B (single precision)
@@ -119,3 +119,4 @@ int strtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
 
     return 0;
 }
+

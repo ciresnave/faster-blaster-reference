@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file scon2.c
  * @brief SCON2 - Estimate reciprocal of 2-norm condition number
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 LAPACK_AUX void scon2_(int *n, float *a, int *lda, float *anorm,
@@ -32,5 +31,6 @@ LAPACK_AUX void scon2_(int *n, float *a, int *lda, float *anorm,
   if (*rcond < smlnum)
     *rcond = 0.0f;
 }
+
 
 

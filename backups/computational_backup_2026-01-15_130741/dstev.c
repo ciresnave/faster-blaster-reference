@@ -1,6 +1,5 @@
-/* Tridiagonal eigenvalues */
+﻿/* Tridiagonal eigenvalues */
 
-#include <math.h>
 
 /* DSTEV - Compute eigenvalues and eigenvectors of symmetric tridiagonal matrix
    (double precision) JOBZ: 'N' eigenvalues only, 'V' eigenvalues and
@@ -65,4 +64,5 @@ LAPACK_KERNEL void dstev_(const char *jobz, const int *n, double *d, double *e, 
   /* This is a simplified version - full implementation would use DSTEIN */
   dstein_(n, d, e, n, d, z, ldz, work, &info2);
 }
+
 

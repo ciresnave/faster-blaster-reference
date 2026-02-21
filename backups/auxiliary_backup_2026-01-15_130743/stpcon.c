@@ -1,5 +1,4 @@
-/* stpcon - Packed triangular condition number */
-#include <math.h>
+﻿/* stpcon - Packed triangular condition number */
 LAPACK_AUX void stpcon_(char *norm, char *uplo, char *diag, int *n,
                            float *ap, float *rcond, float *work, int *iwork,
                            int *info) {
@@ -79,5 +78,6 @@ LAPACK_AUX void stpcon_(char *norm, char *uplo, char *diag, int *n,
 
   *rcond = (ainvnorm > 0.0f) ? (1.0f / (anorm * ainvnorm)) : 0.0f;
 }
+
 
 

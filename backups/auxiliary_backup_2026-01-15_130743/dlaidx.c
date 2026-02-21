@@ -1,5 +1,4 @@
-/* dlaidx - Find index of maximum absolute value in double precision vector */
-#include <math.h>
+﻿/* dlaidx - Find index of maximum absolute value in double precision vector */
 
 LAPACK_AUX
 int dlaidx_(int *n, double *x, int *incx) {
@@ -25,5 +24,6 @@ int dlaidx_(int *n, double *x, int *incx) {
 
   return max_idx + 1; // Return 1-based index
 }
+
 
 

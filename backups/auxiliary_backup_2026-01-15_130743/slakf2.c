@@ -1,4 +1,4 @@
-/* slakf2 - Kronecker product form for 2x2 matrices */
+﻿/* slakf2 - Kronecker product form for 2x2 matrices */
 LAPACK_AUX void slakf2_(int *m, int *n, float *a, int *lda, float *b,
                            int *ldb, float *z, int *ldz) {
   if (!m || !n || !a || !lda || !b || !ldb || !z || !ldz)
@@ -21,5 +21,6 @@ LAPACK_AUX void slakf2_(int *m, int *n, float *a, int *lda, float *b,
     }
   }
 }
+
 
 

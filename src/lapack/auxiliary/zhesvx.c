@@ -1,5 +1,4 @@
-/* zhesvx - Hermitian solve with expert driver */
-#include <math.h>
+﻿/* zhesvx - Hermitian solve with expert driver */
 #include <blas_reference.h>
 LAPACK_AUX void zhesvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
                            int *lda, float *af, int *ldaf, int *ipiv, float *b,
@@ -50,5 +49,6 @@ LAPACK_AUX void zhesvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
     berr[j] = (float)eps;
   }
 }
+
 
 

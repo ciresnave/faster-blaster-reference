@@ -1,4 +1,4 @@
-# GMP/MPFR Compilation Quick Reference
+﻿# GMP/MPFR Compilation Quick Reference
 
 ## Quick Test Execution
 
@@ -105,3 +105,4 @@ clang -std=c23 ... (see full compilation command above)
 ---
 
 *Last Updated: January 31, 2026*
+

@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -218,3 +217,4 @@ int zlacn2_ref(int n, double _Complex *v, double _Complex *x, int *isgn, double 
             return 0;
     }
 }
+

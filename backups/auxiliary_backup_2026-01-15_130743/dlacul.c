@@ -1,4 +1,4 @@
-/* dlacul - Double precision row scaling */
+﻿/* dlacul - Double precision row scaling */
 LAPACK_AUX void dlacul_(int *m, int *n, double *a, int *lda, double *r) {
   int mm = *m, nn = *n, lda_val = *lda;
 
@@ -8,5 +8,6 @@ LAPACK_AUX void dlacul_(int *m, int *n, double *a, int *lda, double *r) {
     }
   }
 }
+
 
 

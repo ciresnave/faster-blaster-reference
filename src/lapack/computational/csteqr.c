@@ -1,6 +1,5 @@
-/* CSTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CSTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void csteqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void csteqr_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

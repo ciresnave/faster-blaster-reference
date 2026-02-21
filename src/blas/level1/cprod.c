@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CPROD - Product of vector elements (complex single) */
 
@@ -33,3 +32,4 @@ float _Complex cprod_(const int *n_ptr, const float _Complex *x, const int *incx
 float _Complex cblas_cprod(int n, const float _Complex *x, int incx) {
     return cprod_ref(n, x, incx);
 }
+

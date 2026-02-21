@@ -1,4 +1,4 @@
-/* DGEBAL: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DGEBAL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dgebal_(int *info)
 {
@@ -7,3 +7,4 @@ void dgebal_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,4 +1,4 @@
-/* DTPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DTPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dtptri_(int *info)
 {
@@ -7,3 +7,4 @@ void dtptri_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

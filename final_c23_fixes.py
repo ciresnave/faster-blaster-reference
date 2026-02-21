@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Fix remaining C23 complex compatibility issues"""
 
 import os
@@ -77,3 +77,4 @@ if __name__ == '__main__':
     fix_conj_conflict()
     fix_complex_init()
     print('Done!')
+

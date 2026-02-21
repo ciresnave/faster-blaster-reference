@@ -1,6 +1,5 @@
-/* dsyev2 - Direct 2x2 symmetric eigenvalue solver */
+﻿/* dsyev2 - Direct 2x2 symmetric eigenvalue solver */
 
-#include <math.h>
 
 /* DSYEV2 - Compute eigenvalues and eigenvectors of 2x2 symmetric matrix (double
    precision) A: Upper triangle of 2x2 matrix [[a, b], [b, c]] B: B parameter
@@ -68,4 +67,5 @@ LAPACK_KERNEL void dsyev2_(const double *a, const double *b, const double *c, do
     *sn1 = 0.0;
   }
 }
+
 

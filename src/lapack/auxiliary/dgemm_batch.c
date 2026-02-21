@@ -1,4 +1,4 @@
-/* dgemm_batch - Batch matrix multiply double */
+﻿/* dgemm_batch - Batch matrix multiply double */
 #include <blas_reference.h>
 LAPACK_AUX void dgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, double *alpha, double *a, int *lda,
@@ -12,5 +12,6 @@ LAPACK_AUX void dgemm_batch_(char *transa, char *transb, int *m, int *n,
   }
   *info = 0;
 }
+
 
 

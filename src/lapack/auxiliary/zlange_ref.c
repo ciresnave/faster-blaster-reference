@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZLANGE - Compute norm of matrix (double complex)
@@ -96,3 +95,4 @@ double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int 
     
     return result;
 }
+

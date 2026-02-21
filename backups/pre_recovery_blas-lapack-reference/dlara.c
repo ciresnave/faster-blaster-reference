@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlara.c
  * @brief DLARA - Apply elementary reflector from both sides (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dlara_(int *itype, int *n, double *a, int *lda, double *b,
                           double *tau, double *c, double *vjp, double *work,
@@ -38,5 +37,6 @@ LAPACK_AUX void dlara_(int *itype, int *n, double *a, int *lda, double *b,
     }
   }
 }
+
 
 

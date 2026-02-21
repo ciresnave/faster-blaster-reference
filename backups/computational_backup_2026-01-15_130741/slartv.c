@@ -1,6 +1,5 @@
-/* Vector Givens */
+﻿/* Vector Givens */
 
-#include <math.h>
 
 /* SLARTV - Apply sequence of Givens rotations to vectors
    N: Number of rotations
@@ -36,4 +35,5 @@ LAPACK_KERNEL void slartv_(const int *n, float *x, const int *incx, float *y, co
     y[i * incy_val] = yi_new;
   }
 }
+
 

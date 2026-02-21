@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* zhpr - Hermitian packed rank-1 update (complex double) */
@@ -45,3 +45,4 @@ void zhpr_(char *uplo, int *n, double *alpha, double_complex *x, int *incx, doub
         }
     }
 }
+

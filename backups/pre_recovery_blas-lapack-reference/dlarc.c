@@ -1,5 +1,4 @@
-/* Reciprocal condition */
-#include <math.h>
+﻿/* Reciprocal condition */
 LAPACK_AUX void dlarc_(char *type, int *n, double *a, double *b, double *c,
                           double *s) {
   double r = sqrt((*a) * (*a) + (*b) * (*b));
@@ -11,5 +10,6 @@ LAPACK_AUX void dlarc_(char *type, int *n, double *a, double *b, double *c,
     *s = 0.0;
   }
 }
+
 
 

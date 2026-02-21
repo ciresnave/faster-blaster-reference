@@ -1,7 +1,6 @@
-/* dhqr - Double precision Householder QR */
+﻿/* dhqr - Double precision Householder QR */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dhqr_(int *m, int *n, double *h, int *ldh, double *tau, int *info) {
   int m_val = *m, n_val = *n, ldh_val = *ldh;
   if (*m < 0) {
@@ -24,4 +23,5 @@ LAPACK_KERNEL void dhqr_(int *m, int *n, double *h, int *ldh, double *tau, int *
   }
   *info = 0;
 }
+
 

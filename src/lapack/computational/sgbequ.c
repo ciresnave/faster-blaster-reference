@@ -1,4 +1,4 @@
-/* SGBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SGBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sgbequ_(int *info)
 {
@@ -7,3 +7,4 @@ void sgbequ_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

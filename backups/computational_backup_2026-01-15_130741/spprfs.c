@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPPRFS - Improve computed solution and provide error bounds for packed
  * symmetric positive definite system
  *
@@ -8,7 +8,6 @@
  * error bounds.
  */
 
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void spprfs_(const char *uplo, const int *n, const int *nrhs, const float *ap,
@@ -82,4 +81,5 @@ LAPACK_KERNEL void spprfs_(const char *uplo, const int *n, const int *nrhs, cons
     berr[j] = eps * anorm;
   }
 }
+
 

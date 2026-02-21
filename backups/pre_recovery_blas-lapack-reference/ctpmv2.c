@@ -1,4 +1,4 @@
-/* ctpmv2 - Triangular packed matrix-vector multiply (improved) */
+﻿/* ctpmv2 - Triangular packed matrix-vector multiply (improved) */
 LAPACK_AUX void ctpmv2_(char *uplo, char *trans, char *diag, int *n,
                            float *ap, float *x, int *incx) {
   if (!uplo || !trans || !diag || !n || !ap || !x || !incx)
@@ -65,5 +65,6 @@ LAPACK_AUX void ctpmv2_(char *uplo, char *trans, char *diag, int *n,
     }
   }
 }
+
 
 

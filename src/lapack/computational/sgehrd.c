@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -86,4 +85,5 @@ LAPACK_KERNEL void sgehrd_(const int *n, const int *ilo, const int *ihi, float *
     A[(i + 1) + (i - 1) * (*lda)] = alpha;
   }
 }
+
 

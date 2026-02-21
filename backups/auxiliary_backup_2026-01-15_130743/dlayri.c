@@ -1,4 +1,4 @@
-/* dlayri - Layer index computation (double) */
+﻿/* dlayri - Layer index computation (double) */
 LAPACK_AUX void dlayri_(int *m, int *n, int *k, double *a, int *lda) {
   if (!m || !n || !k || !a || !lda)
     return;
@@ -22,5 +22,6 @@ LAPACK_AUX void dlayri_(int *m, int *n, int *k, double *a, int *lda) {
     }
   }
 }
+
 
 

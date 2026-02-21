@@ -1,5 +1,4 @@
-/* dgdmm - Double precision general diagonal scaling */
-#include <math.h>
+﻿/* dgdmm - Double precision general diagonal scaling */
 LAPACK_AUX void dgdmm_(int *m, int *n, double *d, double *a, int *lda,
                           double *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
@@ -26,5 +25,6 @@ LAPACK_AUX void dgdmm_(int *m, int *n, double *d, double *a, int *lda,
   }
   *info = 0;
 }
+
 
 

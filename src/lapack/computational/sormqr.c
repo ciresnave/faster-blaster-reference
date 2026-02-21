@@ -1,4 +1,4 @@
-/* sormqr - Apply orthogonal matrix from QR (stub) */
+﻿/* sormqr - Apply orthogonal matrix from QR (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -10,3 +10,4 @@ LAPACK_KERNEL void sormqr_(char *side, char *trans, int *m, int *n, int *k,
     (void)work; (void)lwork;
     if (info != NULL) *info = -999;
 }
+

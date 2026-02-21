@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate ALL remaining LAPACK drivers based on BLAS_LAPACK_SUPERSET.md specification.
 This script creates missing driver files and converts stubs to functional implementations.
@@ -623,3 +623,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

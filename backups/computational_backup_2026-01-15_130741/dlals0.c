@@ -1,7 +1,6 @@
-/* dlals0 - Solve SVD problem using divide and conquer (double precision)
+﻿/* dlals0 - Solve SVD problem using divide and conquer (double precision)
  * Applies stored Givens rotations from SVD divide-and-conquer to right-hand
  * sides */
-#include <math.h>
 #include <string.h>
 
 extern void dgemm_(char *, char *, int *, int *, int *, double *, double *,
@@ -81,4 +80,5 @@ LAPACK_KERNEL void dlals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, 
     }
   }
 }
+
 

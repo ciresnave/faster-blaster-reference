@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zconst.c
  * @brief ZCONST - Set complex matrix to constant value
@@ -22,5 +22,6 @@ LAPACK_AUX void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
     }
   }
 }
+
 
 

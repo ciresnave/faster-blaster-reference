@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 List all misplaced operations with their locations and categories.
 """
@@ -130,3 +130,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

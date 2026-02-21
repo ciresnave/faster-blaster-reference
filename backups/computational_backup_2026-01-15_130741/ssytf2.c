@@ -1,4 +1,4 @@
-/* ssytf2 - Symmetric factorization unblocked */
+﻿/* ssytf2 - Symmetric factorization unblocked */
 
 /**
  * SSYTF2 - Symmetric indefinite factorization (unblocked)
@@ -11,7 +11,6 @@
 
 #include <blas_reference.h>
 #include <float.h>
-#include <math.h>
 #include <string.h>
 
 extern void sswap_(int *, float *, int *, float *, int *);
@@ -104,4 +103,5 @@ LAPACK_KERNEL void ssytf2_(const char *uplo, const int *n, float *A, const int *
     }
   }
 }
+
 

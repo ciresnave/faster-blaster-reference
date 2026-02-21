@@ -1,5 +1,4 @@
-/* STPTRS: Solve packed triangular system (single) */
-#include <math.h>
+﻿/* STPTRS: Solve packed triangular system (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -112,4 +111,5 @@ LAPACK_KERNEL void stptrs_(const char *uplo, const char *trans, const char *diag
     }
   }
 }
+
 

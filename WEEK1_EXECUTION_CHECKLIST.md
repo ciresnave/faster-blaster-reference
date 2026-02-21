@@ -1,4 +1,4 @@
-# Week 1 Execution Checklist: BLAS Level 1 - AXPY to SCAL
+﻿# Week 1 Execution Checklist: BLAS Level 1 - AXPY to SCAL
 
 **Objective**: Complete first 10/54 BLAS Level 1 operations with comprehensive test suite  
 **Duration**: 5 working days (Monday-Friday)  
@@ -122,7 +122,6 @@
   ```bash
   cat > tests/level1/test_sscal_basic.c << 'EOF'
   #include <assert.h>
-  #include <math.h>
   #include <stdio.h>
   #include <string.h>
   #include "../common/test_helpers.h"
@@ -485,3 +484,4 @@ python3 ../tools/compare_backends.py sscal scopy sswap sdot \
 - [ ] Friday EOD: DOT complete, Week 1 report published
 
 **Next Week**: Complex vector operations (NRMS, ASUM, ISAMAX, ROT)
+

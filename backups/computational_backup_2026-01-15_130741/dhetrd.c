@@ -1,5 +1,4 @@
-/* dhetrd */
-#include <math.h>
+﻿/* dhetrd */
 LAPACK_KERNEL void dhetrd_(const char *uplo, int *n, double *a, int *lda, double *d,
              double *e, double *tau, double *work, int *lwork, int *info) {
   int n_val = *n;
@@ -28,4 +27,5 @@ LAPACK_KERNEL void dhetrd_(const char *uplo, int *n, double *a, int *lda, double
     }
   }
 }
+
 

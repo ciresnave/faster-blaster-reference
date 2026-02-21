@@ -1,4 +1,4 @@
-#!/usr/bin/env powershell
+﻿#!/usr/bin/env powershell
 # Patch build.ninja to remove CMake-injected Windows DLL import library flags
 
 param(
@@ -35,3 +35,4 @@ if ($content -ne $original) {
     Write-Host "[INFO] No changes made to build.ninja"
     exit 0
 }
+

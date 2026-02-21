@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sgetri.c
  * @brief Reference implementation of SGETRI (LU-based matrix inversion)
  *
@@ -6,7 +6,6 @@
  * computed by SGETRF. This is a simplified reference implementation
  * using sequential updates (not optimized for cache).
  */
-#include <math.h>
 
 #include <blas_reference.h>
 #include <string.h>
@@ -110,4 +109,5 @@ LAPACK_KERNEL void sgetri_(const int *n, float *A, const int *lda, const int *ip
     }
   }
 }
+
 

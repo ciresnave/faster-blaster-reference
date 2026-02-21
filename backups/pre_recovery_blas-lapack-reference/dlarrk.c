@@ -1,6 +1,5 @@
-/* dlarrk - Compute kth eigenvalue via bisection
+﻿/* dlarrk - Compute kth eigenvalue via bisection
  * Uses bisection to find eigenvalue in given interval */
-#include <math.h>
 LAPACK_AUX void dlarrk_(int *n, int *kl, int *ku, double *gl, double *gu,
                            double *d, double *e2, double *pivmin,
                            double *reltol, double *w, double *werr, int *info) {
@@ -46,5 +45,6 @@ LAPACK_AUX void dlarrk_(int *n, int *kl, int *ku, double *gl, double *gu,
   *w = (left + right) * 0.5;
   *werr = (right - left) * 0.5;
 }
+
 
 

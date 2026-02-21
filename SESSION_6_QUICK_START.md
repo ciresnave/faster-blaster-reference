@@ -1,4 +1,4 @@
-# SESSION 6 QUICK START - TIER 3 BLAS LEVEL 2 STATUS
+﻿# SESSION 6 QUICK START - TIER 3 BLAS LEVEL 2 STATUS
 
 **Status**: 🟢 **READY TO BUILD & TEST** 
 
@@ -317,3 +317,4 @@ clang -std=c23 test_level2_quick.c -o test_level2_quick.exe build\blas_lapack_re
 ---
 
 **Ready to begin Session 6? → Let's rebuild!**
+

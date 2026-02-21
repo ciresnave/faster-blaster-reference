@@ -1,6 +1,5 @@
-/* sspcon - Estimate rcond of packed symmetric matrix from factorization (single
+﻿/* sspcon - Estimate rcond of packed symmetric matrix from factorization (single
  * precision) */
-#include <math.h>
 LAPACK_KERNEL void sspcon_(const char *uplo, const int *n, const float *ap, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
              int *info) {
@@ -51,4 +50,5 @@ LAPACK_KERNEL void sspcon_(const char *uplo, const int *n, const float *ap, cons
     est = 1.0f;
   *rcond = est;
 }
+
 

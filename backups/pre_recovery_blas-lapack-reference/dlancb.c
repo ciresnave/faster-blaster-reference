@@ -1,5 +1,4 @@
-/* dlancb - Double precision banded matrix norm */
-#include <math.h>
+﻿/* dlancb - Double precision banded matrix norm */
 LAPACK_AUX void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
                            int *ldab, double *work) {
   double nrmval = 0.0;
@@ -14,5 +13,6 @@ LAPACK_AUX void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
     }
   }
 }
+
 
 

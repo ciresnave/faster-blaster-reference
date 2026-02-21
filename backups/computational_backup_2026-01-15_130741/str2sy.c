@@ -1,5 +1,4 @@
-/* str2sy - Convert upper triangle to symmetric storage */
-#include <math.h>
+﻿/* str2sy - Convert upper triangle to symmetric storage */
 LAPACK_KERNEL void str2sy_(char *uplo, char *trans, int *n, float *a, int *lda, float *b,
              int *ldb, int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void str2sy_(char *uplo, char *trans, int *n, float *a, int *lda, 
   }
   *info = 0;
 }
+
 

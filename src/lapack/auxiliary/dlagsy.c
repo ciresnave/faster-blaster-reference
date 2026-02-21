@@ -1,5 +1,4 @@
-/* dlagsy - Double precision symmetric random test matrix */
-#include <math.h>
+﻿/* dlagsy - Double precision symmetric random test matrix */
 #include <blas_reference.h>
 LAPACK_AUX void dlagsy_(int *n, int *k, double *d, double *a, int *lda,
                            int *iseed, double *work, int *info) {
@@ -24,5 +23,6 @@ LAPACK_AUX void dlagsy_(int *n, int *k, double *d, double *a, int *lda,
   }
   *info = 0;
 }
+
 
 

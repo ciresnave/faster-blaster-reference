@@ -1,4 +1,4 @@
-/* slu1up - Rank-1 update of LU factorization (single precision) */
+﻿/* slu1up - Rank-1 update of LU factorization (single precision) */
 
 /**
  * SLU1UP - Rank-1 update of LU factorization
@@ -10,7 +10,6 @@
  */
 
 #include <float.h>
-#include <math.h>
 
 extern void sger_(int *, int *, float *, float *, int *, float *, int *,
                   float *, int *);
@@ -88,4 +87,5 @@ LAPACK_KERNEL void slu1up_(int *m, int *n, float *lu, int *ldu, float *y, int *k
     }
   }
 }
+
 

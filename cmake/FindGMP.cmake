@@ -1,9 +1,8 @@
-# FindGMP.cmake - Find GNU Multiple Precision Arithmetic Library
+﻿# FindGMP.cmake - Find GNU Multiple Precision Arithmetic Library
 # This module defines:
 #  GMP_FOUND        - if GMP is found
 #  GMP_INCLUDE_DIRS - where to find gmp.h
 #  GMP_LIBRARIES    - libraries to link against
-#
 # Priority: MSYS2 MinGW64 (Clang-compatible .a files) → vcpkg (MSVC ABI .lib files)
 
 find_path(GMP_INCLUDE_DIR
@@ -49,3 +48,4 @@ else()
 endif()
 
 mark_as_advanced(GMP_INCLUDE_DIR GMP_LIBRARY)
+

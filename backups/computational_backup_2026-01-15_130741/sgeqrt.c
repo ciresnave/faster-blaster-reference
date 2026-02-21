@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* QR factorization (tall-skinny) */
@@ -19,4 +18,5 @@ LAPACK_KERNEL void sgeqrt_(const int *m, const int *n, const int *nb, float *A,
 
   sgeqrf_(&m_val, &n_val, A, lda, tau, &work[n_val], NULL, info);
 }
+
 

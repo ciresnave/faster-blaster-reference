@@ -1,4 +1,4 @@
-/* LU Factorization (GETRF family)
+﻿/* LU Factorization (GETRF family)
  *
  * GETRF/DGETRF: Compute LU factorization with partial pivoting
  *               A = P*L*U, where P is permutation, L lower triangular, U upper
@@ -14,8 +14,9 @@
  *   - IPIV: Pivot indices (row swaps applied)
  */
 
+#include "../../../include/complex_math_builtins.h"
+
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SGETRF - Single precision LU factorization

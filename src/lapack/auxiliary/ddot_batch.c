@@ -1,4 +1,4 @@
-/* ddot_batch - Batch dot product for double precision vectors */
+﻿/* ddot_batch - Batch dot product for double precision vectors */
 #include <blas_reference.h>
 LAPACK_AUX void ddot_batch_(int *n, double *x, int *incx, int *stride_x,
                                double *y, int *incy, int *stride_y, double *dot,
@@ -30,5 +30,6 @@ LAPACK_AUX void ddot_batch_(int *n, double *x, int *incx, int *stride_x,
     dot[b] = sum;
   }
 }
+
 
 

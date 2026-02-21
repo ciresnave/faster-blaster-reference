@@ -1,5 +1,4 @@
-/* dgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
-#include <math.h>
+﻿/* dgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
 LAPACK_KERNEL void dgeev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *wr,
              double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
              double *work, int *lwork, int *info) {
@@ -50,4 +49,5 @@ LAPACK_KERNEL void dgeev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda
   }
   *info = 0;
 }
+
 

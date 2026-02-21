@@ -1,5 +1,4 @@
-/* dlanhe - Double precision Hermitian matrix norm */
-#include <math.h>
+﻿/* dlanhe - Double precision Hermitian matrix norm */
 #include <blas_reference.h>
 LAPACK_AUX void dlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
                            double *work) {
@@ -13,5 +12,6 @@ LAPACK_AUX void dlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
     }
   }
 }
+
 
 

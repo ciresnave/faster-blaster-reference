@@ -1,5 +1,4 @@
-/* dlarrw - Compute error bounds for eigenvalue window */
-#include <math.h>
+﻿/* dlarrw - Compute error bounds for eigenvalue window */
 #include <blas_reference.h>
 LAPACK_AUX void dlarrw_(int *n, double *d, double *l, double *ld2, int *m,
                            double *w, double *werr, int *info) {
@@ -32,5 +31,6 @@ LAPACK_AUX void dlarrw_(int *n, double *d, double *l, double *ld2, int *m,
 
   *m = count;
 }
+
 
 

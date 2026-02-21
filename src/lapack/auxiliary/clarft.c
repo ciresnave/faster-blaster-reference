@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * CLARFT - Form triangular factor T of a block reflector (complex single precision)
@@ -191,3 +190,4 @@ void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v,
         }
     }
 }
+

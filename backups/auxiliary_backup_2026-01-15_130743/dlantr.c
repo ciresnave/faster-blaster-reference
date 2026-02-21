@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX
 double dlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
                int *lda, double *work) {
@@ -32,5 +31,6 @@ double dlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
 
   return value;
 }
+
 
 

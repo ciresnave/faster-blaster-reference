@@ -1,6 +1,5 @@
-/* ctol - Compute tolerance for complex arithmetic */
+﻿/* ctol - Compute tolerance for complex arithmetic */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX void ctol_(float *a_re, float *a_im, float *eps, float *tol) {
   if (!a_re || !a_im || !eps || !tol) {
     *tol = 1.1920929e-07f; // Single precision epsilon
@@ -24,5 +23,6 @@ LAPACK_AUX void ctol_(float *a_re, float *a_im, float *eps, float *tol) {
 float mag = sqrtf((*a_re) * (*a_re) + (*a_im) * (*a_im));
 *tol = mag * (*eps);
 }
+
 
 

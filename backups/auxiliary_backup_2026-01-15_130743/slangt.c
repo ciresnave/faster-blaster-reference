@@ -1,8 +1,7 @@
-/**
+﻿/**
  * slangt - Return norm of tridiagonal matrix (single precision)
  */
 
-#include <math.h>
 
 LAPACK_AUX
 float slangt_(char *norm, int *n, float *dl, float *d, float *du) {
@@ -102,5 +101,6 @@ float slangt_(char *norm, int *n, float *dl, float *d, float *du) {
 
   return value;
 }
+
 
 

@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* zgerc - Rank-1 update conjugated (complex double) */
@@ -24,3 +24,4 @@ void zgerc_(int *m, int *n, double_complex *alpha, double_complex *x, int *incx,
         jy += *incy;
     }
 }
+

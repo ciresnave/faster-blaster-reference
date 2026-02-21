@@ -1,6 +1,5 @@
-/* Complex division for reference implementation */
+﻿/* Complex division for reference implementation */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX void cladiv_(float_complex *a, float_complex *b,
                            float_complex *c) {
@@ -33,5 +32,6 @@ LAPACK_AUX void zladiv_(double_complex *a, double_complex *b,
   __real__(*c) = (re * dre + im * dim) / denom;
   __imag__(*c) = (im * dre - re * dim) / denom;
 }
+
 
 

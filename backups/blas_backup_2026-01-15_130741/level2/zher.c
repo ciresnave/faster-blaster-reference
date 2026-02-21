@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zher.c
  * @brief Reference implementation of ZHER (Complex double precision Hermitian rank-1 update)
@@ -54,5 +54,6 @@ void zher_ref(char uplo, int n, double alpha, const double_complex *x, int incx,
         }
     }
 }
+
 
 

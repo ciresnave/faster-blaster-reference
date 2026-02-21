@@ -1,5 +1,4 @@
-/* DORGL2: Generate Q from LQ factorization (double) */
-#include <math.h>
+﻿/* DORGL2: Generate Q from LQ factorization (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -61,4 +60,5 @@ LAPACK_KERNEL void dorgl2_(const int *m, const int *n, const int *k, double *a,
     }
   }
 }
+
 

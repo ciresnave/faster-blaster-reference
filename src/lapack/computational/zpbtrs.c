@@ -1,6 +1,5 @@
-/* ZPBTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* ZPBTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void zpbtrs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void zpbtrs_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

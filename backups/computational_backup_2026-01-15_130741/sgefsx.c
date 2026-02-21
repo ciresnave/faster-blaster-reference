@@ -1,5 +1,4 @@
-/* sgefsx - General linear system with expert error bounds */
-#include <math.h>
+﻿/* sgefsx - General linear system with expert error bounds */
 LAPACK_KERNEL void sgefsx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
              float *af, int *ldaf, int *ipiv, char *equed, float *r, float *c,
              float *b, int *ldb, float *x, int *ldx, float *rcond, float *ferr,
@@ -39,4 +38,5 @@ LAPACK_KERNEL void sgefsx_(char *fact, char *trans, int *n, int *nrhs, float *a,
   *rcond = 1.0f;
   *info = 0;
 }
+
 

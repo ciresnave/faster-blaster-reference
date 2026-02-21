@@ -1,4 +1,4 @@
-/* slantr2 - Matrix norm triangular v2 (stub) */
+﻿/* slantr2 - Matrix norm triangular v2 (stub) */
 #include <blas_reference.h>
 
 LAPACK_AUX float slantr2_(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int *lda) {
@@ -11,3 +11,4 @@ LAPACK_AUX float slantr2_(char *norm, char *uplo, char *diag, int *m, int *n, fl
     (void)lda;
     return 1.0f;
 }
+

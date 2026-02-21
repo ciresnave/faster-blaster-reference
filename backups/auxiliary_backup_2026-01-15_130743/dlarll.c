@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlarll.c
  * @brief DLARLL - Apply rotation list (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dlarll_(int *n, double *c, double *s, double *a, int *lda) {
   if (*n <= 1)
@@ -22,5 +21,6 @@ LAPACK_AUX void dlarll_(int *n, double *c, double *s, double *a, int *lda) {
     }
   }
 }
+
 
 

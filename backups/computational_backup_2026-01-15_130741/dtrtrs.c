@@ -1,8 +1,7 @@
-/**
+﻿/**
  * @file dtrtrs.c
  * @brief Reference implementation of DTRTRS (Double precision triangular solve)
  */
-#include <math.h>
 
 #include <blas_reference.h>
 
@@ -99,4 +98,5 @@ LAPACK_KERNEL void dtrtrs_(const char *uplo, const char *trans, const char *diag
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-# PRECISION ENHANCEMENT STRATEGY
+﻿# PRECISION ENHANCEMENT STRATEGY
 ## faster-blaster-reference: Achieving Maximum Accuracy Without Absurd Computational Cost
 
 ---
@@ -55,7 +55,6 @@ This document proposes a **3-tier precision strategy** for faster-blaster-refere
 #ifndef BLAS_QUAD_PRECISION_H
 #define BLAS_QUAD_PRECISION_H
 
-#include <math.h>
 #include <float.h>
 
 /* =================================================================
@@ -211,7 +210,6 @@ result = fma(a, b, c);  // ← Hardware: compute a*b exactly, then add c, round 
 
 **Code**:
 ```c
-#include <math.h>
 
 // FMA-based dot product
 double dot_product_fma(const double *x, const double *y, int n) {
@@ -742,4 +740,5 @@ This precision strategy provides:
 ✅ **Documented** (every operation's precision characteristics documented)  
 
 **Result**: faster-blaster-reference becomes the undisputed correctness oracle with accuracy that justifies its role as the "voice of truth."
+
 

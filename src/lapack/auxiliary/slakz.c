@@ -1,5 +1,4 @@
-/* slakz - Bounds for secular equation eigenvalues */
-#include <math.h>
+﻿/* slakz - Bounds for secular equation eigenvalues */
 #include <blas_reference.h>
 LAPACK_AUX void slakz_(int *n, float *d, float *e, int *k, float *z,
                           float *w, float *lambd, float *lam) {
@@ -10,5 +9,6 @@ LAPACK_AUX void slakz_(int *n, float *d, float *e, int *k, float *z,
   float sigma = d[*k - 1];
   *lam = sigma + *lambd;
 }
+
 
 

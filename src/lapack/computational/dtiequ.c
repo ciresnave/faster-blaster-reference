@@ -1,6 +1,5 @@
-/* Equilibrate tridiagonal matrix */
+﻿/* Equilibrate tridiagonal matrix */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void dtiequ_(int *n, double *d, double *e, double *s, double *scond,
              double *amax, int *info) {
   int n_val = *n;
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dtiequ_(int *n, double *d, double *e, double *s, double *scon
   *scond = 1.0;
   *info = 0;
 }
+
 

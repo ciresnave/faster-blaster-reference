@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dlarfx2.c
  * @brief DLARFX2 - Apply Householder reflection (double)
  */
@@ -40,5 +40,6 @@ LAPACK_AUX void dlarfx2_(char *side, int *m, int *n, double *v, double *tau,
     }
   }
 }
+
 
 

@@ -8,9 +8,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
-
 LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z,
              float *finit, float *tau, int *info) {
   *info = 0;
@@ -83,4 +80,5 @@ LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float
   *info = 1;
   *tau = lambda;
 }
+
 

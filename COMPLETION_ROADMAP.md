@@ -1,4 +1,4 @@
-# LAPACK Driver Implementation Completion Roadmap
+﻿# LAPACK Driver Implementation Completion Roadmap
 
 ## Executive Summary
 
@@ -422,3 +422,4 @@ Based on ~145 remaining implementations (28 missing + 117 stubs):
 - Generalized problems reduce to standard form then solve
 
 **Priority**: Get all files functional first, optimize later
+

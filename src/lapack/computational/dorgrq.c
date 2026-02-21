@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 /**
  * DORGRQ - Generate m-by-n matrix Q with orthonormal rows from RQ factorization
@@ -82,4 +81,5 @@ LAPACK_KERNEL void dorgrq_(const int *m, const int *n, const int *k, double *A,
     A[l + col * *lda] = aii;
   }
 }
+
 

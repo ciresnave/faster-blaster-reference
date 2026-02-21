@@ -1,7 +1,6 @@
-/* sstein */
+﻿/* sstein */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* SSTEIN - Compute selected eigenvectors of tridiagonal matrix
    N: Matrix size
@@ -109,4 +108,5 @@ LAPACK_KERNEL void sstein_(const int *n, const float *d, const float *e, const i
     ifail[j] = 0; /* Success */
   }
 }
+
 

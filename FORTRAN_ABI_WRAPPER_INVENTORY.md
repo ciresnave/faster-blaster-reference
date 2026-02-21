@@ -1,4 +1,4 @@
-# Fortran ABI Wrapper Function Inventory
+﻿# Fortran ABI Wrapper Function Inventory
 
 ## Summary
 
@@ -169,3 +169,4 @@ Both calls should produce identical results.
 ✅ **No action needed**: The library is correctly built and ready for use
 
 The previous "missing symbol" issue was a test environment/linking problem, not an actual code deficiency.
+

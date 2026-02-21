@@ -1,7 +1,6 @@
-/* dlaed3 - Update eigenvectors */
+﻿/* dlaed3 - Update eigenvectors */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlaed3_(int *k, int *n, int *n1, int *n2, double *d, double *q, int *ldq,
              double *rho, double *dlamda, double *q2, int *ldq2, int *indx,
              int *ctot, double *w, double *s, int *info) {
@@ -30,4 +29,5 @@ LAPACK_KERNEL void dlaed3_(int *k, int *n, int *n1, int *n2, double *d, double *
   }
   *info = 0;
 }
+
 

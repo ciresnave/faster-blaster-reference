@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * SLARFG - Generate Householder reflection
  *
@@ -58,4 +57,5 @@ LAPACK_KERNEL void slarfg_(const int *n, float *alpha, float *x, const int *incx
 
   *alpha = beta;
 }
+
 

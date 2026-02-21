@@ -1,4 +1,4 @@
-/*
+﻿/*
  * potri_ref.c - SPD Matrix Inversion from Cholesky - Reference Implementation
  * 
  * Computes the inverse of a symmetric positive definite matrix from Cholesky factorization
@@ -6,9 +6,9 @@
  */
 
 #include "../../../include/lapack_reference.h"
-#include <math.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 #define SAFE_MIN 1e-15f
 #define SAFE_MIN_DOUBLE 1e-308

@@ -1,4 +1,4 @@
-/* SGEHD2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SGEHD2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sgehd2_(int *info)
 {
@@ -7,3 +7,4 @@ void sgehd2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

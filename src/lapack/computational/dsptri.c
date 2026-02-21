@@ -1,7 +1,6 @@
-/* dsptri - Symmetric inversion from packed factorization
+﻿/* dsptri - Symmetric inversion from packed factorization
  * Computes A^{-1} from packed symmetric factorization */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void dsptri_(const char *uplo, const int *n, double *ap, const int *ipiv,
@@ -33,4 +32,5 @@ LAPACK_KERNEL void dsptri_(const char *uplo, const int *n, double *ap, const int
   // Compute remaining elements (simplified: assumes diagonal matrix)
   // Full implementation would handle Bunch-Kaufman 1x1 and 2x2 blocks
 }
+
 

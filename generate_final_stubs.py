@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate 200+ more stub operations to push toward 50% coverage.
 Focus: All remaining LAPACK operations, specialized BLAS variants
@@ -219,3 +219,4 @@ def gen_more_stubs():
 if __name__ == "__main__":
     count = gen_more_stubs()
     print(f"✓ Generated {count} more stub operations")
+

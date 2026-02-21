@@ -1,6 +1,5 @@
-#include "../../../include/complex_math_builtins.h"
+﻿#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void claqhe_(char *uplo, int *n, float _Complex *a, int *lda, float *s, float *scond, float *amax,
                         char *equed) {
     int nn = *n, ldav = *lda;
@@ -25,3 +24,4 @@ LAPACK_AUX void claqhe_(char *uplo, int *n, float _Complex *a, int *lda, float *
         }
     }
 }
+

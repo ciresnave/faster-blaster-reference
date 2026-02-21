@@ -6,7 +6,6 @@
  */
 
 #include "../../../include/blas_l2_reference.h"
-#include <math.h>
 #include <string.h>
 
 #define SAFE_MIN 1e-15f
@@ -116,12 +115,7 @@ void stpmv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
-void cblas_stpmv(char uplo, char trans, char diag, int n,
-                 const float *ap, float *x, int incx)
-{
-    stpmv_ref(uplo, trans, diag, n, ap, x, incx);
-}
+
 
 /* ========================================================================= */
 /* DTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Double Precision) */
@@ -220,12 +214,7 @@ void dtpmv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
-void cblas_dtpmv(char uplo, char trans, char diag, int n,
-                 const double *ap, double *x, int incx)
-{
-    dtpmv_ref(uplo, trans, diag, n, ap, x, incx);
-}
+
 
 /* ========================================================================= */
 /* CTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Single) - Phase 5b */
@@ -239,12 +228,7 @@ void ctpmv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
-void cblas_ctpmv(char uplo, char trans, char diag, int n,
-                 const float_complex *ap, float_complex *x, int incx)
-{
-    /* Phase 5b stub */
-}
+
 
 /* ========================================================================= */
 /* ZTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Double) - Phase 5b */
@@ -258,9 +242,5 @@ void ztpmv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
+
 
-void cblas_ztpmv(char uplo, char trans, char diag, int n,
-                 const double_complex *ap, double_complex *x, int incx)
-{
-    /* Phase 5b stub */
-}

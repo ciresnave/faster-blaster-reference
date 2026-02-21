@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srotmg.c
  * @brief Reference implementation of SROTMG (Single precision modified Givens rotation generator)
  *
@@ -10,7 +10,6 @@
 #include <stddef.h>
 
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Single precision modified Givens rotation generator

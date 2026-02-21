@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* ssyrfs - Refine solution to symmetric linear system A*X = B */
 LAPACK_KERNEL void ssyrfs_(const char *uplo, const int *n, const int *nrhs, const float *a,
              const int *lda, const float *af, const int *ldaf, const int *ipiv,
@@ -146,4 +145,5 @@ LAPACK_KERNEL void ssyrfs_(const char *uplo, const int *n, const int *nrhs, cons
   }
 }
 }
+
 

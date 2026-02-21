@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file caxpy.c
  * @brief Reference implementation of CAXPY (Complex single precision AXPy)
@@ -44,3 +44,4 @@ void caxpy_ref(int n, float_complex alpha, const float_complex *x, int incx, flo
         }
     }
 }
+

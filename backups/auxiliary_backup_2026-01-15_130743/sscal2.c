@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sscal2.c
  * @brief SSCAL2 - Scale vector (LAPACK variant)
  * x := alpha * x
@@ -16,5 +16,6 @@ LAPACK_AUX void sscal2_(int *n, float *alpha, float *x, int *incx) {
     x[i * (*incx)] *= a;
   }
 }
+
 
 

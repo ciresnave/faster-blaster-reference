@@ -1,5 +1,4 @@
-/* dlakp - Double precision perturbation bounds */
-#include <math.h>
+﻿/* dlakp - Double precision perturbation bounds */
 LAPACK_AUX void dlakp_(int *n, double *d, double *e, int *k, double *z,
                           double *w, double *lambd, double *relerr) {
   if (*n < 1) {
@@ -10,5 +9,6 @@ LAPACK_AUX void dlakp_(int *n, double *d, double *e, int *k, double *z,
   double denom = fabs(*lambd);
   *relerr = denom > 0.0 ? numer / denom : numer;
 }
+
 
 

@@ -1,4 +1,4 @@
-# PHASE 0 DETAILED ACTION PLAN
+﻿# PHASE 0 DETAILED ACTION PLAN
 ## Foundation Infrastructure Setup (3-4 Weeks - Including GMP/MPFR)
 
 **Start Date**: Upon approval  
@@ -113,7 +113,6 @@ endif()
 #ifndef BLAS_QUAD_PRECISION_H
 #define BLAS_QUAD_PRECISION_H
 
-#include <math.h>
 
 #ifdef __FLOAT128__
   typedef __float128 quad_t;
@@ -241,7 +240,6 @@ static inline struct expansion_t expansion_add(double a, double b) {
 #ifndef BLAS_IEEE754_H
 #define BLAS_IEEE754_H
 
-#include <math.h>
 #include <stdint.h>
 
 /* Special value detection */
@@ -346,7 +344,6 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 #define BLAS_TEST_H
 
 #include <stdio.h>
-#include <math.h>
 
 /* Test counters */
 extern int g_tests_run;
@@ -702,4 +699,5 @@ Phase 0 is successful when:
 **Estimated Duration**: 14-21 calendar days  
 **Success Rate**: 95%+ (low-risk, well-defined tasks)  
 **Next Phase Readiness**: 100% (nothing blocked after Phase 0)
+
 

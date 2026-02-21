@@ -1,7 +1,6 @@
-/* ssyev2 - Direct 2x2 symmetric eigenvalue solver */
+﻿/* ssyev2 - Direct 2x2 symmetric eigenvalue solver */
 #include <blas_reference.h>
 
-#include <math.h>
 
 /* SSYEV2 - Compute eigenvalues and eigenvectors of 2x2 symmetric matrix
    A: Upper triangle of 2x2 matrix [[a, b], [b, c]]
@@ -72,4 +71,5 @@ LAPACK_KERNEL void ssyev2_(const float *a, const float *b, const float *c, float
     *sn1 = 0.0f;
   }
 }
+
 

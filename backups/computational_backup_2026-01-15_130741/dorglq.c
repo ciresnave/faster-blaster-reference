@@ -1,5 +1,4 @@
-#include <math.h>
-#include <string.h>
+﻿#include <string.h>
 
 /**
  * DORGLQ - Generate m-by-n matrix Q with orthonormal rows (double precision)
@@ -79,4 +78,5 @@ LAPACK_KERNEL void dorglq_(const int *m, const int *n, const int *k, double *A,
     A[l + l * *lda] = aii;
   }
 }
+
 

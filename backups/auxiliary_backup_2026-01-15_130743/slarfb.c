@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 
 LAPACK_AUX void slarfb_(char *side, char *trans, char *direct, char *storev,
                            int *m, int *n, int *k, float *v, int *ldv, float *t,
@@ -9,5 +9,6 @@ LAPACK_AUX void slarfb_(char *side, char *trans, char *direct, char *storev,
   if (kk == 0)
     return;
 }
+
 
 

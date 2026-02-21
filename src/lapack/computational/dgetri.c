@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dgetri.c
  * @brief Reference implementation of DGETRI (Double precision LU-based matrix
  * inversion)
  */
-#include <math.h>
 
 #include <blas_reference.h>
 #include <string.h>
@@ -100,4 +99,5 @@ LAPACK_KERNEL void dgetri_(const int *n, double *A, const int *lda, const int *i
     }
   }
 }
+
 

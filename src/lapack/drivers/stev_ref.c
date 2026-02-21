@@ -1,4 +1,4 @@
-/* Tridiagonal Eigenvalue Solver (STEV family)
+﻿/* Tridiagonal Eigenvalue Solver (STEV family)
  *
  * SSTEV/DSTEV: Compute all eigenvalues and optionally eigenvectors of
  *              a real symmetric/Hermitian tridiagonal matrix
@@ -12,9 +12,10 @@
  *   Z: eigenvector matrix (only if jobz='V')
  */
 
-#include <math.h>
-#include <string.h>
+#include "../../../include/complex_math_builtins.h"
 #include <stdlib.h>
+#include <string.h>
+
 
 #define FB_EPS 2.2204e-16
 #define FB_SAFE 1.5e-40

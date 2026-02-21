@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Clean LAPACK Implementation Generator - Final version
 Creates proper stub implementations that compile on MSVC.
@@ -105,3 +105,4 @@ for op_name in operations:
 print(f"\n✅ Generated {created} implementations")
 print(f"   All files have proper signatures")
 print(f"   All compilable on MSVC")
+

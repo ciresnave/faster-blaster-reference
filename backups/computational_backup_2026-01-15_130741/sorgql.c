@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * SORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
  * factorization
@@ -82,4 +81,5 @@ LAPACK_KERNEL void sorgql_(const int *m, const int *n, const int *k, float *A, c
     A[row + l * *lda] = aii;
   }
 }
+
 

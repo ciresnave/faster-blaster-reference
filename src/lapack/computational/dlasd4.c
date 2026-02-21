@@ -1,7 +1,6 @@
-/* SVD secular equation */
+﻿/* SVD secular equation */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlasd4_(int *n, double *d, double *z, double *delta, double *rho,
              double *sigma, double *work, int *info) {
   int n_val = *n;
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dlasd4_(int *n, double *d, double *z, double *delta, double *
     delta[i] = d[i] - *sigma;
   }
 }
+
 

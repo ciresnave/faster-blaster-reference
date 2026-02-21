@@ -1,5 +1,4 @@
-/* slassq2 - Compute sum of squares for Euclidean norm (single precision) */
-#include <math.h>
+﻿/* slassq2 - Compute sum of squares for Euclidean norm (single precision) */
 
 LAPACK_KERNEL void slassq2_(int *n, float *x, int *incx, float *scale, float *sumsq) {
   if (!x || *n <= 0)
@@ -25,4 +24,5 @@ LAPACK_KERNEL void slassq2_(int *n, float *x, int *incx, float *scale, float *su
   *scale = scl;
   *sumsq = ssq;
 }
+
 

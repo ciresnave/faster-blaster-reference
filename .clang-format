@@ -1,4 +1,4 @@
----
+﻿---
 BasedOnStyle: LLVM
 IndentWidth: 4
 ColumnLimit: 120
@@ -8,4 +8,5 @@ AllowShortLoopsOnASingleLine: false
 BreakBeforeBraces: Attach
 PointerAlignment: Right
 ...
+
 

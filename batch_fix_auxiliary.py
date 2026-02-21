@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix all remaining corrupted auxiliary files in batch.
 """
@@ -89,3 +89,4 @@ for filename in files_to_fix:
         print(f"Not found: {filename}")
 
 print(f"\nFixed {fixed}/{len(files_to_fix)} files")
+

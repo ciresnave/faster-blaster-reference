@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /* Rough rcond estimate for triangular matrix */
 LAPACK_KERNEL void strcon_(const char *norm, const char *uplo, const char *diag, const int *n,
              const float *a, const int *lda, float *rcond, float *work,
@@ -96,4 +95,5 @@ LAPACK_KERNEL void strcon_(const char *norm, const char *uplo, const char *diag,
     est = 1.0f;
   *rcond = est;
 }
+
 

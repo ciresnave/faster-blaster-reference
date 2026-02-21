@@ -1,7 +1,6 @@
-/* dgesvx - General linear solve with equilibration and error bounds
+﻿/* dgesvx - General linear solve with equilibration and error bounds
  * Expert driver: equilibrates, factors, solves, refines, estimates condition */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_KERNEL void dgesvx_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
@@ -27,4 +26,5 @@ LAPACK_KERNEL void dgesvx_(const int *m, const int *n, double *A, const int *lda
     return;
   }
 }
+
 

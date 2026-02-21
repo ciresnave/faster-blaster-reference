@@ -1,4 +1,4 @@
-/* sgemm_batch */
+﻿/* sgemm_batch */
 LAPACK_AUX void sgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, float *alpha, float *a, int *lda,
                                 int *stride_a, float *b, int *ldb,
@@ -10,5 +10,6 @@ LAPACK_AUX void sgemm_batch_(char *transa, char *transb, int *m, int *n,
   }
   *info = 0;
 }
+
 
 

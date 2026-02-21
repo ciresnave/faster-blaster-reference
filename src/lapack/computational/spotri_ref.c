@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SPOTRI - Compute matrix inverse from Cholesky factorization (single precision)
  *
@@ -108,3 +107,5 @@ int spotri_ref(char uplo, int n, float *a, int lda) {
     
     return 0;
 }
+
+

@@ -1,5 +1,4 @@
-/* DGEHD2: Hessenberg reduction unblocked (double) */
-#include <math.h>
+﻿/* DGEHD2: Hessenberg reduction unblocked (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -76,4 +75,5 @@ LAPACK_KERNEL void dgehd2_(const int *n, const int *ilo, const int *ihi, double 
     }
   }
 }
+
 

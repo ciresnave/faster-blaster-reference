@@ -1,7 +1,6 @@
-/* dlarrv - Compute eigenvectors using RRR method
+﻿/* dlarrv - Compute eigenvectors using RRR method
  * Computes eigenvectors of symmetric tridiagonal using relatively robust
  * representations */
-#include <math.h>
 #include <string.h>
 LAPACK_AUX void dlarrv_(int *n, double *vl, double *vu, double *d, double *l,
                            double *pivmin, int *isplit, int *m, int *dol,
@@ -69,5 +68,6 @@ LAPACK_AUX void dlarrv_(int *n, double *vl, double *vu, double *d, double *l,
     }
   }
 }
+
 
 

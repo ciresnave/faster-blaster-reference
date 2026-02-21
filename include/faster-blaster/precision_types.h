@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_types.h
  * @brief Precision type enumeration and constants for arbitrary precision support
  *
@@ -177,3 +177,4 @@ int fb_precision_is_arbitrary(fb_precision_t precision);
 #define FB_PRECISION_IEEE754(p) ((p) >= 0 && (p) <= 3)
 
 #endif /* FB_PRECISION_TYPES_H */
+

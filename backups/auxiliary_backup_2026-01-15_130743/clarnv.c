@@ -1,6 +1,5 @@
-/* Generate random vector */
+﻿/* Generate random vector */
 #include "blas_complex.h"
-#include <math.h>
 #include <stdlib.h>
 
 static float random_f() { return ((float)rand()) / (float)RAND_MAX; }
@@ -82,5 +81,6 @@ LAPACK_AUX void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
     }
   }
 }
+
 
 

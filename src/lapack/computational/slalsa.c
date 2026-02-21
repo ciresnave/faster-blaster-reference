@@ -1,6 +1,5 @@
-/* slalsa - Left singular vector update via bisection */
+﻿/* slalsa - Left singular vector update via bisection */
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_KERNEL void slalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b, int *ldb,
              float *bx, int *ldbx, float *u, int *ldu, float *vt, int *ldvt,
              int *k, float *difl, float *difr, float *z, float *poles,
@@ -26,4 +25,5 @@ LAPACK_KERNEL void slalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b
   }
   *info = 0;
 }
+
 

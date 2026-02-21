@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dgbmv.c
  * @brief Reference implementation of DGBMV (Double precision banded matrix-vector)
  */
@@ -73,3 +73,4 @@ void dgbmv_ref(char trans, int m, int n, int kl, int ku, double alpha,
         }
     }
 }
+

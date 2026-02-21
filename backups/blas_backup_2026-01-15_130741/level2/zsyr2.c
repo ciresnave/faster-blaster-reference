@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zsyr2.c
  * @brief Reference implementation of ZSYR2 (Complex double precision Symmetric rank-2 update)
@@ -61,5 +61,6 @@ void zsyr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, 
         }
     }
 }
+
 
 

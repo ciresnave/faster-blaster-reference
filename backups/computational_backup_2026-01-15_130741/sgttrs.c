@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Solve tridiagonal system using LU factorization from SGTTRF */
@@ -50,4 +49,5 @@ LAPACK_KERNEL void sgttrs_(const char *trans, const int *n, const int *nrhs, flo
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void dpotri_(const char *uplo, const int *n, double *A, const int *lda,
              int *info) {
@@ -56,4 +55,5 @@ LAPACK_KERNEL void dpotri_(const char *uplo, const int *n, double *A, const int 
     }
   }
 }
+
 

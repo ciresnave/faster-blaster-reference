@@ -1,4 +1,4 @@
-"""Create stubs for absolutely final 10 auxiliary files"""
+﻿"""Create stubs for absolutely final 10 auxiliary files"""
 import os
 
 stubs = {
@@ -98,3 +98,4 @@ for filename, content in stubs.items():
     print(f"Created stub: {filename}")
 
 print(f"\nStubbed {len(stubs)} files - THIS SHOULD BE THE END!")
+

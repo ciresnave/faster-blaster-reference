@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgeqlf_(const int *m, const int *n, double *A, const int *lda, double *tau,
              double *work, const int *lwork, int *info) {
@@ -59,4 +58,5 @@ LAPACK_KERNEL void dgeqlf_(const int *m, const int *n, double *A, const int *lda
     }
   }
 }
+
 

@@ -1,5 +1,4 @@
-/* DORMR3: Apply orthogonal matrix from RZ factorization via DORMRQ */
-#include <math.h>
+﻿/* DORMR3: Apply orthogonal matrix from RZ factorization via DORMRQ */
 #include <string.h>
 
 extern void dormrq_(const char *side, const char *trans, const int *m,
@@ -15,4 +14,5 @@ LAPACK_KERNEL void dormr3_(const char *side, const char *trans, const int *m, co
   int lwork = (*side == 'L' || *side == 'l') ? *n : *m;
   dormrq_(side, trans, m, n, k, a, lda, tau, c, ldc, work, &lwork, info);
 }
+
 

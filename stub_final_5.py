@@ -1,4 +1,4 @@
-"""Stub final 5 problematic auxiliary files"""
+﻿"""Stub final 5 problematic auxiliary files"""
 import os
 
 stubs = {
@@ -71,3 +71,4 @@ for filename, content in stubs.items():
     print(f"Created stub: {filename}")
 
 print(f"\nStubbed {len(stubs)} files")
+

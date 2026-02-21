@@ -1,5 +1,4 @@
-#include <complex.h>
-#include <math.h>
+﻿#include "complex_math_builtins.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

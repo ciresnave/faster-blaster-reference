@@ -1,6 +1,5 @@
-/* dlakz - Compute secular equation bounds for divide-and-conquer eigenvalue
+﻿/* dlakz - Compute secular equation bounds for divide-and-conquer eigenvalue
  * solver */
-#include <math.h>
 
 LAPACK_AUX void dlakz_(int *n, double *d, double *z, int *k, double *rho,
                           double *dlamda, double *w) {
@@ -52,5 +51,6 @@ LAPACK_AUX void dlakz_(int *n, double *d, double *z, int *k, double *rho,
     }
   }
 }
+
 
 

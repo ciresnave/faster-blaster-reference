@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Convert L3 complex operation files from Fortran-style (_) to C-style (_ref) functions.
 Handles: HERK, HER2K, SYMM, SYRK, SYR2K, TRMM, TRSM (for both C and Z precision)
@@ -89,3 +89,4 @@ for filename, (precision, _) in operations.items():
     convert_file(filename, func_name)
 
 print("\n✅ All conversions complete!")
+

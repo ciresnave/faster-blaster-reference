@@ -1,5 +1,4 @@
-/* sherfs */
-#include <math.h>
+﻿/* sherfs */
 LAPACK_KERNEL void sherfs_(const char *uplo, int *n, int *nrhs, float *a, int *lda, float *af,
              int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx,
              float *ferr, float *berr, float *work, int *lwork, int *iwork,
@@ -27,4 +26,5 @@ LAPACK_KERNEL void sherfs_(const char *uplo, int *n, int *nrhs, float *a, int *l
     berr[i] = 1.0e-7f;
   }
 }
+
 

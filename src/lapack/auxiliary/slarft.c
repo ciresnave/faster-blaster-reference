@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SLARFT - Form triangular factor T of a block reflector (single precision)
  *
@@ -102,3 +101,5 @@ void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv,
         }
     }
 }
+
+

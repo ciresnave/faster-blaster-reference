@@ -1,5 +1,5 @@
-/* sdetnrm - Determinant normalization */
-#include <math.h>
+﻿/* sdetnrm - Determinant normalization */
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void sdetnrm_(float *det, float *base, int *exp) {
   if (*det == 0.0f) {
@@ -11,5 +11,3 @@ LAPACK_AUX void sdetnrm_(float *det, float *base, int *exp) {
   *exp = (int)logf(absdet) / (int)logf(2.0f);
   *base = absdet / powf(2.0f, (float)(*exp));
 }
-
-

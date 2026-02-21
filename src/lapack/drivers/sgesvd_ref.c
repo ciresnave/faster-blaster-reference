@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
 int sgebrd_ref(int m, int n, float *a, int lda, float *d, float *e, float *tauq, float *taup, float *work, int lwork, int *info);
 int sbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, float *d, float *e, float *vt, int ldvt, float *u, int ldu, float *c, int ldc,
@@ -67,3 +66,5 @@ int sgesvd_ref(char jobu, char jobvt, int m, int n, float *a, int lda, float *s,
 
     return 0;
 }
+
+

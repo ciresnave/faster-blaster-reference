@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 /* zhemv - Hermitian matrix-vector multiply (complex double) */
 BLAS_L2_KERNEL
@@ -55,3 +55,4 @@ void zhemv_(char *uplo, int *n, double_complex *alpha, double_complex *a, int *l
         }
     }
 }
+

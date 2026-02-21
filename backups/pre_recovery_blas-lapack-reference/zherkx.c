@@ -1,4 +1,4 @@
-/* zherkx - Hermitian rank-k update (extended) */
+﻿/* zherkx - Hermitian rank-k update (extended) */
 LAPACK_AUX void zherkx_(char *uplo, char *trans, int *n, int *k,
                            double *alpha, double *a, int *lda, double *beta,
                            double *c, int *ldc) {
@@ -69,5 +69,6 @@ LAPACK_AUX void zherkx_(char *uplo, char *trans, int *n, int *k,
     }
   }
 }
+
 
 

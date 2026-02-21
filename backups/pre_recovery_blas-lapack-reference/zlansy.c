@@ -1,6 +1,5 @@
-/* zlansy - Compute norm of complex symmetric matrix */
+﻿/* zlansy - Compute norm of complex symmetric matrix */
 #include "blas_complex.h"
-#include <math.h>
 LAPACK_AUX
 double zlansy_(char *norm, char *uplo, int *n, double *a, int *lda,
                double *work) {
@@ -213,5 +212,6 @@ double zlansy_(char *norm, char *uplo, int *n, double *a, int *lda,
 
   return value;
 }
+
 
 

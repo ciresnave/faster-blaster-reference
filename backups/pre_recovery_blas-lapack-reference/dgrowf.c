@@ -1,5 +1,4 @@
-/* dgrowf - Double precision growth factor */
-#include <math.h>
+﻿/* dgrowf - Double precision growth factor */
 LAPACK_AUX void dgrowf_(int *n, double *x, int *incx, double *y, int *incy,
                            double *growth) {
   if (*n <= 0) {
@@ -17,5 +16,6 @@ LAPACK_AUX void dgrowf_(int *n, double *x, int *incx, double *y, int *incy,
   }
   *growth = (norm_x > 0.0) ? norm_y / norm_x : 1.0;
 }
+
 
 

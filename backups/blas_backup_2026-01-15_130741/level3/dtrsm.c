@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dtrsm.c
  * @brief Reference implementation of DTRSM (Double precision triangular solve with matrix RHS)
  *
@@ -100,3 +100,4 @@ void dtrsm_ref(char side, char uplo, char trans, char diag, int m, int n, double
         }
     }
 }
+

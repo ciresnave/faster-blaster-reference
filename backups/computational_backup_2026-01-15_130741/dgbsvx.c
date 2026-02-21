@@ -1,5 +1,4 @@
-/* dgbsvx - Banded general system solve with expert error bounds */
-#include <math.h>
+﻿/* dgbsvx - Banded general system solve with expert error bounds */
 LAPACK_KERNEL void dgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              double *ab, int *ldab, double *afb, int *ldafb, int *ipiv,
              char *equed, double *r, double *c, double *b, int *ldb, double *x,
@@ -39,4 +38,5 @@ LAPACK_KERNEL void dgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, in
   *rcond = 1.0;
   *info = 0;
 }
+
 

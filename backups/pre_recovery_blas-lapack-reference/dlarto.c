@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dlarto.c
  * @brief DLARTO - Orthogonal transformation (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dlarto_(int *dir, int *m, int *n, double *a, int *lda,
                            double *c, double *s) {
@@ -35,5 +34,6 @@ LAPACK_AUX void dlarto_(int *dir, int *m, int *n, double *a, int *lda,
     }
   }
 }
+
 
 

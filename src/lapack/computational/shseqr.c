@@ -1,7 +1,5 @@
 #include <blas_reference.h>
 #include "blas_complex.h"
-#include <float.h>
-#include <math.h>
 #include <string.h>
 /**
  * SHSEQR - Compute eigenvalues and Schur decomposition of upper Hessenberg
@@ -182,4 +180,5 @@ LAPACK_KERNEL void shseqr_(const char *job, const char *compz, const int *n, con
     }
   }
 }
+
 

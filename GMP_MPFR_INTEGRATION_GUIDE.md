@@ -1,4 +1,4 @@
-# 🔧 GMP/MPFR Integration Guide for faster-blaster-reference
+﻿# 🔧 GMP/MPFR Integration Guide for faster-blaster-reference
 ## Phase 0 Day 2: Precision Library Integration
 
 **Status**: Integration Initiated  
@@ -367,3 +367,4 @@ After successful integration:
 cd C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build
 cmake .. -DCMAKE_BUILD_TYPE=Release -G Ninja
 ```
+

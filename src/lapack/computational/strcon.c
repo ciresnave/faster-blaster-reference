@@ -1,4 +1,4 @@
-/* STRCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* STRCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void strcon_(int *info)
 {
@@ -7,3 +7,4 @@ void strcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

@@ -1,4 +1,4 @@
-# Complex Number Handling Pattern Guide
+﻿# Complex Number Handling Pattern Guide
 
 ## Overview
 This document explains the pattern used in faster-blaster-reference for handling complex numbers when interfacing with Fortran BLAS implementations.
@@ -318,3 +318,4 @@ float s = crealf(w);  /* May generate more complex code */
 Version: 1.0
 Last Updated: 2025-01-12
 Status: Reference Implementation Complete
+

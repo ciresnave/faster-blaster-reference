@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 /**
  * SLANGE - Compute norm of a general matrix (single precision)
  *
@@ -76,5 +75,6 @@ float slange_(const char *norm, const int *m, const int *n, const float *A,
 
   return result;
 }
+
 
 

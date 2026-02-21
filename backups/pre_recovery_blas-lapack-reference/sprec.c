@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file sprec.c
  * @brief SPREC - Compute precision/scale factor
  * Computes appropriate precision for iterative refinement
  */
 
-#include <math.h>
 
 LAPACK_AUX void sprec_(float *anorm, float *bnorm, float *xnorm,
                           float *prec) {
@@ -18,5 +17,6 @@ LAPACK_AUX void sprec_(float *anorm, float *bnorm, float *xnorm,
     *prec = (*bnorm > 0.0f) ? (num / *bnorm) : eps;
   }
 }
+
 
 

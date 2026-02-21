@@ -1,6 +1,5 @@
-/* Matrix norm computation */
+﻿/* Matrix norm computation */
 #include "blas_complex.h"
-#include <math.h>
 
 LAPACK_AUX
 float clange_(char *norm, int *m, int *n, float_complex *a, int *lda,
@@ -80,5 +79,6 @@ double zlange_(char *norm, int *m, int *n, double_complex *a, int *lda,
   }
   return 0.0;
 }
+
 
 

@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* csrot - Apply real plane rotation to complex vectors (single) */
@@ -37,3 +37,4 @@ void csrot_(const int *n_ptr, float_complex *cx, const int *incx_ptr, float_comp
 void cblas_csrot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
     csrot_ref(n, cx, incx, cy, incy, c, s);
 }
+

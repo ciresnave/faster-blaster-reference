@@ -1,5 +1,4 @@
-/* DPBTRF: Cholesky factorization of banded positive definite matrix (double) */
-#include <math.h>
+﻿/* DPBTRF: Cholesky factorization of banded positive definite matrix (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -91,4 +90,5 @@ LAPACK_KERNEL void dpbtrf_(const char *uplo, const int *n, const int *kd, double
     }
   }
 }
+
 

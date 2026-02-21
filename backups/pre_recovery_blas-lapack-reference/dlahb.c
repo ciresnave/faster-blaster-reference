@@ -1,5 +1,4 @@
-/* dlahb - Double precision block Householder */
-#include <math.h>
+﻿/* dlahb - Double precision block Householder */
 LAPACK_AUX void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
                           double *t, int *ldt, double *work, int *info) {
   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
@@ -21,5 +20,6 @@ LAPACK_AUX void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
   }
   *info = 0;
 }
+
 
 

@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 
 LAPACK_KERNEL void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
              double *work, int *lwork, int *info) {
@@ -57,4 +56,5 @@ LAPACK_KERNEL void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
     }
   }
 }
+
 

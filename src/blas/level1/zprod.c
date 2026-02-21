@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZPROD - Product of vector elements (complex double) */
 
@@ -33,3 +32,4 @@ double _Complex zprod_(const int *n_ptr, const double _Complex *x, const int *in
 double _Complex cblas_zprod(int n, const double _Complex *x, int incx) {
     return zprod_ref(n, x, incx);
 }
+

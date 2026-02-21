@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file lapack_auxiliary_reference.h
  * @brief LAPACK Auxiliary Routines (Reference Implementation Headers)
  *
@@ -188,3 +188,4 @@ extern "C" {
 #endif
 
 #endif /* LAPACK_AUXILIARY_REFERENCE_H */
+

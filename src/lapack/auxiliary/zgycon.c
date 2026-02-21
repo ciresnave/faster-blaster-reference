@@ -1,6 +1,5 @@
-#include "blas_attributes.h"
+﻿#include "blas_attributes.h"
 #include "blas_complex.h"
-#include <math.h>
 
 /* zgycon - double_complex general symmetric condition */
 LAPACK_AUX
@@ -38,3 +37,4 @@ void zgycon_(char *norm, const int *n, const float *a, const int *lda, const flo
     }
     *rcond = (float)(1.0 / (an * ainvnorm));
 }
+

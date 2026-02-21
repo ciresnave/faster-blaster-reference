@@ -1,6 +1,5 @@
-/* CGEBAK: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* CGEBAK: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-#include <math.h>
 void cgebak_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
@@ -8,3 +7,4 @@ void cgebak_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

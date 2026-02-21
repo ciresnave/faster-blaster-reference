@@ -1,5 +1,4 @@
-/* dbcon - Double precision banded matrix condition number */
-#include <math.h>
+﻿/* dbcon - Double precision banded matrix condition number */
 LAPACK_AUX void dbcon_(char *uplo, char *diag, int *n, int *kd, double *ab,
                           int *ldab, double *anorm, double *rcond, double *work,
                           int *info) {
@@ -19,5 +18,6 @@ LAPACK_AUX void dbcon_(char *uplo, char *diag, int *n, int *kd, double *ab,
   *rcond = 1.0;
   *info = 0;
 }
+
 
 

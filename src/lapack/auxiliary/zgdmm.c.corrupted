@@ -1,6 +1,7 @@
-/* zgdmm - LAPACK auxiliary stub */
+﻿/* zgdmm - LAPACK auxiliary stub */
 #include <blas_reference.h>
 
 LAPACK_AUX void zgdmm_(void) {
     /* Stub implementation - to be completed */
 }
+

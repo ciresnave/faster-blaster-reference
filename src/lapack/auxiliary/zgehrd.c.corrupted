@@ -1,6 +1,7 @@
-/* zgehrd - LAPACK auxiliary stub */
+﻿/* zgehrd - LAPACK auxiliary stub */
 #include <blas_reference.h>
 
 LAPACK_AUX void zgehrd_(void) {
     /* Stub implementation - to be completed */
 }
+

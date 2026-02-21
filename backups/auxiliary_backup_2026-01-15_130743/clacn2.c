@@ -1,6 +1,5 @@
-/* Accurate 1-norm conditioner */
+﻿/* Accurate 1-norm conditioner */
 #include "blas_complex.h"
-#include <math.h>
 #include <stdlib.h>
 
 float magnitude_f(float_complex c) {
@@ -141,5 +140,6 @@ LAPACK_AUX void dlacn2_(int *n, double *v, double *x, double *est, int *kase,
     *kase = 0;
   }
 }
+
 
 

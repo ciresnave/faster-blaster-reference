@@ -1,4 +1,4 @@
-#ifndef LAPACK_FORWARD_DECLS_H
+﻿#ifndef LAPACK_FORWARD_DECLS_H
 #define LAPACK_FORWARD_DECLS_H
 
 /* Forward declarations for LAPACK computational routines called by drivers */
@@ -92,3 +92,4 @@ void dsteqr_(char *compz, int *n, double *d, double *e, double *z, int *ldz, dou
 void ssteqr_(char *compz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *info);
 
 #endif /* LAPACK_FORWARD_DECLS_H */
+

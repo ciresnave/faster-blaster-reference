@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zscal.c
  * @brief Reference implementation of ZSCAL (Complex double precision scale vector)
@@ -35,3 +35,4 @@ void zscal_ref(int n, double_complex alpha, double_complex *x, int incx) {
         }
     }
 }
+

@@ -1,6 +1,5 @@
-/* sormqr - Apply orthogonal matrix Q from QR factorization to matrix C (single
+﻿/* sormqr - Apply orthogonal matrix Q from QR factorization to matrix C (single
  * precision) */
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void sormqr_(const char *side, const char *trans, const int *m, const int *n,
@@ -141,4 +140,5 @@ LAPACK_KERNEL void sormqr_(const char *side, const char *trans, const int *m, co
     }
   }
 }
+
 

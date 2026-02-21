@@ -1,4 +1,4 @@
-# C23 Modernization Opportunities for BLAS/LAPACK Reference Implementation
+﻿# C23 Modernization Opportunities for BLAS/LAPACK Reference Implementation
 
 > **Status**: Analysis of C23 features applicable to current BLAS/LAPACK code
 > **Compiler**: Clang 18.1.8 (full C23 support)
@@ -452,7 +452,6 @@ int cmpres = (x == y) ? 1 : 0;  // Can't distinguish NaN cases clearly
 #endif
 
 // Better NaN/Inf detection:
-#include <math.h>
 
 float result = ddot(...);
 if (isnan(result)) {
@@ -635,7 +634,6 @@ double_complex zd = ZERO_VAL(double_complex);
  * @brief C23-modernized CAXPY with generic dispatch and optimization hints
  */
 
-#include <math.h>
 #include <blas_reference.h>
 
 /**
@@ -729,4 +727,5 @@ Would you like me to:
 3. **Add generic reduction operations** (DOT, ASUM, NRM2) with `typeof` dispatch?
 4. **Build safe matrix macros** with static assertions for common operations?
 5. **Profile impact** - Run benchmarks on C23 optimizations vs current code?
+
 

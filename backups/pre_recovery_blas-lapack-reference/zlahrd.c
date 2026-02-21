@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void zlahrd_(int *n, int *k, int *nb, double_complex *a, int *lda,
                            double_complex *tau, double_complex *t, int *ldt,
                            double_complex *y, int *ldy) {
@@ -9,5 +9,6 @@ LAPACK_AUX void zlahrd_(int *n, int *k, int *nb, double_complex *a, int *lda,
     tau[i] = 0.0;
   }
 }
+
 
 

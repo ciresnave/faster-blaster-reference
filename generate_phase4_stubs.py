@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Phase 4 Operation Stub Generator
 Generates stubs for all remaining LAPACK Phase 4 operations
@@ -399,3 +399,4 @@ for category, data in operations.items():
 
 print(f"\n✅ Generated {sum(len(d['operations']) for d in operations.values())} operation stubs")
 print(f"📁 Files created: {len(operations)}")
+

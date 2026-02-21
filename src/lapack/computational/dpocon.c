@@ -1,4 +1,4 @@
-/* DPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dpocon_(int *info)
 {
@@ -7,3 +7,4 @@ void dpocon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

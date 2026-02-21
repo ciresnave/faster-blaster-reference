@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DSYTRS - Solve symmetric matrix system A*X=B (double precision)
  * Assumes A is symmetric and has been factorized via DGETRF or DSYTRF
@@ -91,3 +90,5 @@ int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda, cons
     
     return 0;
 }
+
+

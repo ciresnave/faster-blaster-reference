@@ -1,5 +1,4 @@
-/* SBDSDC: Bidiagonal SVD using divide-and-conquer (single) */
-#include <math.h>
+﻿/* SBDSDC: Bidiagonal SVD using divide-and-conquer (single) */
 #include <string.h>
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
@@ -171,4 +170,5 @@ LAPACK_KERNEL void sbdsdc_(const char *uplo, const char *compq, const int *n, fl
     }
   }
 }
+
 

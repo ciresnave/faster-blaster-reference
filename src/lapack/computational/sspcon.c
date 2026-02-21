@@ -1,4 +1,4 @@
-/* SSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* SSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void sspcon_(int *info)
 {
@@ -7,3 +7,4 @@ void sspcon_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

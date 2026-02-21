@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file drot.c
  * @brief Reference implementation of DROT (Double precision Givens rotation)
  *
@@ -35,3 +35,4 @@ void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double 
         }
     }
 }
+

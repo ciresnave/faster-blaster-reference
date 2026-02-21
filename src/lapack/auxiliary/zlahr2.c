@@ -1,5 +1,4 @@
-/* zlahr2 - Reduce first nb columns to upper Hessenberg form */
-#include <math.h>
+﻿/* zlahr2 - Reduce first nb columns to upper Hessenberg form */
 #include <blas_reference.h>
 #include <string.h>
 
@@ -68,5 +67,6 @@ LAPACK_AUX void zlahr2_(int *m, int *n, int *nb, double *a, int *lda,
     }
   }
 }
+
 
 

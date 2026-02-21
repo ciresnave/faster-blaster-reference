@@ -1,5 +1,4 @@
-/* DGGHRD: Generalized Hessenberg reduction (double) */
-#include <math.h>
+﻿/* DGGHRD: Generalized Hessenberg reduction (double) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -91,4 +90,5 @@ LAPACK_KERNEL void dgghrd_(const char *compq, const char *compz, const int *n, c
     }
   }
 }
+
 

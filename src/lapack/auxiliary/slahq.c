@@ -1,5 +1,4 @@
-/* slahq - Householder transformation applied */
-#include <math.h>
+﻿/* slahq - Householder transformation applied */
 #include <blas_reference.h>
 LAPACK_AUX void slahq_(int *n, float *tau, float *cs, float *work,
                           int *info) {
@@ -14,5 +13,6 @@ LAPACK_AUX void slahq_(int *n, float *tau, float *cs, float *work,
   }
   *info = 0;
 }
+
 
 

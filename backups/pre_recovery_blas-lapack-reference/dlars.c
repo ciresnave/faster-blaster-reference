@@ -1,6 +1,5 @@
-/* dlars - Apply row/column swaps for bidiagonal reduction */
+﻿/* dlars - Apply row/column swaps for bidiagonal reduction */
 #include <ctype.h>
-#include <math.h>
 
 LAPACK_AUX void dlars_(char *side, int *pivot, int *direct, int *m, int *n,
                           int *k, double *a, int *lda, int *ipiv,
@@ -40,5 +39,6 @@ LAPACK_AUX void dlars_(char *side, int *pivot, int *direct, int *m, int *n,
     }
   }
 }
+
 
 

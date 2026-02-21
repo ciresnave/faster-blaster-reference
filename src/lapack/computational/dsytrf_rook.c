@@ -1,7 +1,6 @@
-/* DSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
+﻿/* DSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
  * (double) */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
@@ -253,4 +252,5 @@ LAPACK_KERNEL void dsytrf_rook_(const char *uplo, const int *n, double *a, const
     }
   }
 }
+
 

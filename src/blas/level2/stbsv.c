@@ -1,4 +1,4 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
 void stbsv_(const char *uplo, const int *n, const int *k, const float *alpha,
              const float *A, const int *lda, const float *x, const int *incx,
@@ -27,3 +27,4 @@ void stbsv_(const char *uplo, const int *n, const int *k, const float *alpha,
         }
     }
 }
+

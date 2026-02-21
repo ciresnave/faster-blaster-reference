@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* cgeru - Rank-1 update unconjugated (complex single) */
@@ -24,3 +24,4 @@ void cgeru_(int *m, int *n, float_complex *alpha, float_complex *x, int *incx, f
         jy += *incy;
     }
 }
+

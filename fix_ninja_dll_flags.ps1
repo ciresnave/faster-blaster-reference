@@ -1,4 +1,4 @@
-# Fix Ninja rule files to remove DLL import library generation for console executables
+﻿# Fix Ninja rule files to remove DLL import library generation for console executables
 # This is necessary because vcpkg injects MSVC-style DLL stub generation flags
 # even when using Clang for console exe creation
 
@@ -42,3 +42,4 @@ if (Test-Path $BuildFile) {
 }
 
 Write-Host "[SUCCESS] Ninja files fixed successfully!"
+

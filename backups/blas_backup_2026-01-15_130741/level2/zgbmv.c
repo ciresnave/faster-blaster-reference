@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zgbmv.c
  * @brief ZGBMV: y := alpha*A*x + beta*y (general banded)
@@ -41,5 +41,6 @@ void zgbmv_ref(char trans, int m, int n, int kl, int ku, double_complex alpha, c
         iy += incy;
     }
 }
+
 
 

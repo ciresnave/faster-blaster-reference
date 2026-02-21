@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 
 LAPACK_KERNEL void dgetrs_(const char *trans, const int *n, const int *nrhs, const double *A,
              const int *lda, const int *ipiv, double *B, const int *ldb,
@@ -75,4 +74,5 @@ LAPACK_KERNEL void dgetrs_(const char *trans, const int *n, const int *nrhs, con
     }
   }
 }
+
 

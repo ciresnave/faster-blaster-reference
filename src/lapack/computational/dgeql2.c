@@ -1,4 +1,4 @@
-/* DGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dgeql2_(int *info)
 {
@@ -7,3 +7,4 @@ void dgeql2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

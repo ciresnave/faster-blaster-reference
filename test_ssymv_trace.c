@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <string.h>
 
 void ssymv_fixed(char uplo, int n, float alpha, const float *A, int lda,
@@ -79,3 +79,4 @@ int main() {
     
     return 0;
 }
+

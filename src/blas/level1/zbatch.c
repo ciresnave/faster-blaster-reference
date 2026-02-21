@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* ZBATCH - AXPY operation repeated for batch_count vector pairs (complex double) */
 
@@ -35,3 +34,4 @@ void zbatch_(const int *n_ptr, const double _Complex *alpha_ptr, const double _C
 void cblas_zbatch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
     zbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
+

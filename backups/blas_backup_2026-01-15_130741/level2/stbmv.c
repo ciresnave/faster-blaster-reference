@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file stbmv.c
  * @brief Reference implementation of STBMV (Triangular banded matrix-vector)
  *
@@ -103,3 +103,4 @@ void stbmv_ref(char uplo, char trans, char diag, int n, int k,
         }
     }
 }
+

@@ -1,4 +1,4 @@
-/* DGEHD2: LAPACK Computational Routine - LAPACK Computational Routine */
+﻿/* DGEHD2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
 void dgehd2_(int *info)
 {
@@ -7,3 +7,4 @@ void dgehd2_(int *info)
         *info = -999;  /* Not yet implemented */
     }
 }
+

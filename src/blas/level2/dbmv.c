@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file dbmv.c
  * @brief Reference implementation of DBMV (Double precision symmetric banded)
  */
@@ -59,3 +59,4 @@ void dbmv_ref(char uplo, int n, int k, double alpha, const double *A, int lda,
         }
     }
 }
+

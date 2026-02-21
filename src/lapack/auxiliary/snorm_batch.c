@@ -1,5 +1,4 @@
-/* snorm_batch - Batch infinity norm */
-#include <math.h>
+﻿/* snorm_batch - Batch infinity norm */
 #include <blas_reference.h>
 
 LAPACK_AUX void snorm_batch_(int *n, float *x, int *incx, int *batch_size,
@@ -23,5 +22,6 @@ LAPACK_AUX void snorm_batch_(int *n, float *x, int *incx, int *batch_size,
     norms[b] = maxval;
   }
 }
+
 
 

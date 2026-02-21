@@ -1,11 +1,10 @@
-/**
+﻿/**
  * @file scasum.c
  * @brief Reference implementation of SCASUM (Complex single precision absolute value sum)
  *
  * SCASUM: result = sum(|real(x_i)| + |imag(x_i)|) for complex single input
  */
 #include <blas_reference.h>
-#include <math.h>
 
 /**
  * Complex single precision sum of absolute values
@@ -35,3 +34,4 @@ float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
 float cblas_scasum(int n, const float _Complex *x, int incx) {
     return scasum_ref(n, x, incx);
 }
+

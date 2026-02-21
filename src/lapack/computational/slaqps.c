@@ -1,4 +1,4 @@
-/* slaqps - QR with column pivoting (stub) */
+﻿/* slaqps - QR with column pivoting (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
@@ -20,3 +20,4 @@ LAPACK_KERNEL void slaqps_(int *m, int *n, int *offset, int *nb, int *kb, float 
     (void)ldf;
     /* Stub implementation - algorithm not yet available */
 }
+

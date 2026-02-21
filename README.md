@@ -1,4 +1,4 @@
-# BLAS/LAPACK Reference Implementation
+﻿# BLAS/LAPACK Reference Implementation
 
 The **Beacon of Truth** - A portable, high-precision reference implementation of BLAS and LAPACK operations for validation and benchmarking.
 
@@ -266,3 +266,4 @@ For questions, issues, or contributions, please visit:
 ---
 
 **Part of the faster-blaster ecosystem for heterogeneous BLAS/LAPACK dispatch**
+

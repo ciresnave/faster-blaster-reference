@@ -1,5 +1,4 @@
-/* slahr - Long residual computation */
-#include <math.h>
+﻿/* slahr - Long residual computation */
 #include <blas_reference.h>
 LAPACK_AUX void slahr_(float *a, float *b, float *r, float *s) {
   if (*a == 0.0f || *b == 0.0f) {
@@ -11,5 +10,6 @@ LAPACK_AUX void slahr_(float *a, float *b, float *r, float *s) {
   *s = prod - floorf(prod);
   *r = floorf(prod);
 }
+
 
 

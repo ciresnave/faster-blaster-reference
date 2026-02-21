@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* SLANGE - Single-precision general matrix norm */
 float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
 {
@@ -54,3 +53,5 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
     }
     return 0.0f;
 }
+
+

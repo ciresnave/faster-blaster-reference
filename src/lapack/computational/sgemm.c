@@ -1,2 +1,0 @@
-/* sgemm */
-void sgemm_() { }

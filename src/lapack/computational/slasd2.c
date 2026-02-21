@@ -12,8 +12,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void slasd2_(const int *nl, const int *nr, const int *sqre, int *k, float *d,
@@ -115,4 +113,5 @@ LAPACK_KERNEL void slasd2_(const int *nl, const int *nr, const int *sqre, int *k
     d[i] = dsigma[i];
   }
 }
+
 

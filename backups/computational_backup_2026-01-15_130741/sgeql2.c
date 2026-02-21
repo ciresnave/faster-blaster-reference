@@ -1,5 +1,4 @@
-/* SGEQL2: QL factorization unblocked (single) */
-#include <math.h>
+﻿/* SGEQL2: QL factorization unblocked (single) */
 #include <string.h>
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -69,4 +68,5 @@ LAPACK_KERNEL void sgeql2_(const int *m, const int *n, float *a, const int *lda,
     }
   }
 }
+
 

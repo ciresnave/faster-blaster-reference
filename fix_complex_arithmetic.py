@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix complex arithmetic in computational files.
 This script properly handles complex number conversions without breaking array subscripts.
@@ -75,3 +75,4 @@ if __name__ == '__main__':
     print(f"Processing files in {comp_dir}")
     count = process_directory(comp_dir)
     print(f"\nProcessed {count} files")
+

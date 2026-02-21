@@ -14,10 +14,10 @@ static void test_sbmv_basic(void) {
         char trans = 'N';
         float alpha = (float)1.0, beta = (float)0.0;
 
-        float a[] = {float(1), float(4), float(2), float(5), float(3), float(6)}; /* col-major 2x3 */
-        float x[] = {float(1), float(1), float(1)};
-        float y[2] = {float(0), float(0)};
-        float expected[] = {float(6), float(15)};
+        float a[] = {1, 4, 2, 5, 3, 6}; /* col-major 2x3 */
+        float x[] = {1, 1, 1};
+        float y[2] = {0, 0};
+        float expected[] = {6, 15};
 
         sgemv_(&trans, &m, &n, &alpha, a, &lda, x, &incx, &beta, y, &incy);
         ASSERT_TRUE(compare_float_array(y, expected, m, (float)1e-6), "sbmv result");
@@ -30,3 +30,4 @@ int main(void) {
     print_test_summary("sbmv");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

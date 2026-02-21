@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file dlasv2.c
  * @brief DLASV2 - Compute SVD of 2x2 triangular matrix (double)
  */
 
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void dlasv2_(const double *f, const double *g, const double *h,
                            double *ssmin, double *ssmax, double *snr,
@@ -46,5 +45,6 @@ LAPACK_AUX void dlasv2_(const double *f, const double *g, const double *h,
     *snl = *snr = 0.0;
   }
 }
+
 
 

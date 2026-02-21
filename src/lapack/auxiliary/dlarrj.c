@@ -1,5 +1,4 @@
-/* dlarrj - RRR eigenvalue refinement via bisection */
-#include <math.h>
+﻿/* dlarrj - RRR eigenvalue refinement via bisection */
 #include <blas_reference.h>
 LAPACK_AUX void dlarrj_(int *n, double *d, double *e2, int *ifirst,
                            int *ilast, double *rtol, int *offset, double *w,
@@ -48,5 +47,6 @@ LAPACK_AUX void dlarrj_(int *n, double *d, double *e2, int *ifirst,
     werr[i] = err;
   }
 }
+
 
 

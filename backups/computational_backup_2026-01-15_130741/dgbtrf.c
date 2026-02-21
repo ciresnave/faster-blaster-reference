@@ -1,6 +1,5 @@
-/* dgbtrf - LU factorization with partial pivoting for banded matrices (double
+﻿/* dgbtrf - LU factorization with partial pivoting for banded matrices (double
  * precision) */
-#include <math.h>
 
 LAPACK_KERNEL void dgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
              double *AB, const int *ldab, int *ipiv, int *info) {
@@ -115,4 +114,5 @@ LAPACK_KERNEL void dgbtrf_(const int *m, const int *n, const int *kl, const int 
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* crot - Apply plane rotation (complex single) */
@@ -36,3 +36,4 @@ void crot_(const int *n_ptr, float_complex *cx, const int *incx_ptr, float_compl
 void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
     crot_ref(n, cx, incx, cy, incy, c, s);
 }
+

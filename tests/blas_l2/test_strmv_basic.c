@@ -1,4 +1,4 @@
-
+﻿
 /* Auto-generated test for strmv */
 #include "../test_common.h"
 #include <stdio.h>
@@ -34,8 +34,9 @@ static void test_strmv_basic(void) {
         /* A (lower) = [1 0; 2 3] stored column-major */
         float a[] = {1.0f, 2.0f, 0.0f, 3.0f};
         float x[] = {1.0f, 1.0f};
-        /* compute expected for transposed multiplication: x := A^T * x */
-        float expected[] = {1.0f + 0.0f, 2.0f + 3.0f}; /* [1,5] */
+        /* compute expected for transposed multiplication: x := A^T * x
+         * A_lower^T = [[1,2],[0,3]], x_new = [[1,2],[0,3]]*[1,1] = [3,3] */
+        float expected[] = {3.0f, 3.0f}; /* [3,3] */
 
         strmv_(&uplo, &trans, &diag, &n, a, &lda, x, &incx);
         ASSERT_TRUE(compare_float_array(x, expected, n, 1e-6f), "strmv lower transpose result");

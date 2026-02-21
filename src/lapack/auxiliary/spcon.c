@@ -1,5 +1,4 @@
-/* spcon - Permuted matrix condition number */
-#include <math.h>
+﻿/* spcon - Permuted matrix condition number */
 #include <blas_reference.h>
 LAPACK_AUX void spcon_(char *uplo, int *n, float *ap, int *ipiv,
                           float *anorm, float *rcond, float *work, int *iwork,
@@ -52,5 +51,6 @@ LAPACK_AUX void spcon_(char *uplo, int *n, float *ap, int *ipiv,
 
   *rcond = (ainvnorm > 0.0f) ? (1.0f / (an * ainvnorm)) : 0.0f;
 }
+
 
 

@@ -1,6 +1,5 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 extern void clartg_(float _Complex *, float _Complex *, float *, float _Complex *, float _Complex *);
 
@@ -18,3 +17,4 @@ LAPACK_AUX void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y,
         ic += inccv;
     }
 }
+

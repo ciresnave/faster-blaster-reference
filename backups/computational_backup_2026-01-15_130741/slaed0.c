@@ -1,5 +1,4 @@
-/* slaed0 - D&C eigenvalue decomposition wrapper */
-#include <math.h>
+﻿/* slaed0 - D&C eigenvalue decomposition wrapper */
 LAPACK_KERNEL void slaed0_(int *icompq, int *qsiz, int *n, float *d, float *e, float *q,
              int *ldq, float *qstore, int *ldqs, float *work, int *lwork,
              int *iwork, int *info) {
@@ -22,4 +21,5 @@ LAPACK_KERNEL void slaed0_(int *icompq, int *qsiz, int *n, float *d, float *e, f
   }
   *info = 0;
 }
+
 

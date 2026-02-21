@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file cbcon.c
  * @brief CBCON: compute scaling factors for matrix balance
  */
 #include <blas_reference.h>
-#include <math.h>
 
 LAPACK_AUX void cbcon_ref(int n, const float *scale, int m, float *cond) {
   /* Compute condition number estimate based on scaling factors */
@@ -26,5 +25,6 @@ LAPACK_AUX void cbcon_ref(int n, const float *scale, int m, float *cond) {
     *cond = 1.0e+10f;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-/* slangg - Matrix norm general (stub) */
+﻿/* slangg - Matrix norm general (stub) */
 #include <blas_reference.h>
 
 LAPACK_AUX float slangg_(char *norm, int *n, float *a, int *lda, float *b, int *ldb) {
@@ -10,3 +10,4 @@ LAPACK_AUX float slangg_(char *norm, int *n, float *a, int *lda, float *b, int *
     (void)ldb;
     return 1.0f;
 }
+

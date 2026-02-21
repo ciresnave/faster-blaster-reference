@@ -1,4 +1,4 @@
----
+﻿---
 # Clang-Tidy configuration for C23 compliance analysis
 Checks: >
   modernize-*,
@@ -24,3 +24,4 @@ CheckOptions:
 
 HeaderFilterRegex: '.*'
 FormatStyle: none
+

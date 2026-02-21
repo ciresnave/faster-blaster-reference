@@ -1,5 +1,4 @@
-#include <blas_reference.h>
-#include <math.h>
+﻿#include <blas_reference.h>
 #include <string.h>
 
 /* Solve tridiagonal system with error analysis */
@@ -42,4 +41,5 @@ LAPACK_KERNEL void sgtsvx_(const char *fact, const char *trans, const int *n, co
     berr[i] = 1e-7f;
   }
 }
+
 

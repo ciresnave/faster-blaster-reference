@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿
 LAPACK_AUX void dlartg_(double *f, double *g, double *cs, double *sn,
                            double *r) {
   double safmin = 1e-308;
@@ -31,5 +30,6 @@ LAPACK_AUX void dlartg_(double *f, double *g, double *cs, double *sn,
     *r = r_val;
   }
 }
+
 
 

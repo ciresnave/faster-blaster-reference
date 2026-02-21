@@ -1,6 +1,5 @@
-/* Simplified QR factorization with column pivoting (unblocked) */
+﻿/* Simplified QR factorization with column pivoting (unblocked) */
 #include <blas_reference.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -188,4 +187,5 @@ LAPACK_KERNEL void sgeqp3_(const int *m, const int *n, float *A, const int *lda,
     }
   }
 }
+
 

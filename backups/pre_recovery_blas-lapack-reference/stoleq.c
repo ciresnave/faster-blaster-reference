@@ -1,5 +1,4 @@
-/* stoleq - Tolerance-based equality test */
-#include <math.h>
+﻿/* stoleq - Tolerance-based equality test */
 
 LAPACK_AUX void stoleq_(float *a, float *b, float *eps, int *result) {
   if (!a || !b || !eps || !result)
@@ -15,5 +14,6 @@ LAPACK_AUX void stoleq_(float *a, float *b, float *eps, int *result) {
 
   *result = (diff <= tol) ? 1 : 0;
 }
+
 
 

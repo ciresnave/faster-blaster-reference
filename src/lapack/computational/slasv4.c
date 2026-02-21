@@ -11,9 +11,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
-
 LAPACK_KERNEL void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rtol1,
              float *rtol2, float *sigma, float *theta, float *cs, float *sn,
              int *info) {
@@ -105,4 +102,5 @@ LAPACK_KERNEL void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rt
   if (rtol2)
     *rtol2 = eps * sigma2;
 }
+
 

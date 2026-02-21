@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file slarfx2.c
  * @brief SLARFX2 - Apply small Householder reflection efficiently
  * For small dimensions, optimized version of SLARF
@@ -48,5 +48,6 @@ LAPACK_AUX void slarfx2_(char *side, int *m, int *n, float *v, float *tau,
     }
   }
 }
+
 
 

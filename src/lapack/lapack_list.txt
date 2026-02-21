@@ -1,4 +1,4 @@
- Volume in drive C is OS
+﻿ Volume in drive C is OS
  Volume Serial Number is 0459-68DF
 
  Directory of C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack
@@ -1842,3 +1842,4 @@
      Total Files Listed:
             1811 File(s)      3,347,088 bytes
               11 Dir(s)  2,213,066,022,912 bytes free
+

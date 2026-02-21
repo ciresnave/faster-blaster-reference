@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* * * @file zhemm.c * @brief ZHEMM - double_complex Hermitian Matrix-Matrix
  * Multiply * C := * alpha*A*B + beta*C or C := alpha*B*A + beta*C * where A is
  * hermitian */
@@ -35,4 +35,5 @@ BLAS_L3_KERNEL void zhemm_(const char *side, const char *uplo, const int *m, con
             // // (*lda)]); } for (k = j; k < *n; k++) { // temp1 += B[i + k *
             // (*ldb)] * A[k + j * (*lda)]; } } C[i + j * // (*ldc)] += *alpha *
             // temp1; } } } }
+
 

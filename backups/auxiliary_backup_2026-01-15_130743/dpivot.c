@@ -1,9 +1,8 @@
-/**
+﻿/**
  * @file dpivot.c
  * @brief DPIVOT - Pivot reordering (double)
  */
 
-#include <math.h>
 
 LAPACK_AUX void dpivot_(int *n, double *a, int *lda, int *ipiv) {
   if (*n <= 0 || *lda < *n)
@@ -20,5 +19,6 @@ LAPACK_AUX void dpivot_(int *n, double *a, int *lda, int *ipiv) {
     }
   }
 }
+
 
 

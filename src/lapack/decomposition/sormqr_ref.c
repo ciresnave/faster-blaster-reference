@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * SORMQR - Apply orthogonal matrix Q from QR factorization (single precision)
  * Computes C := Q*C or C^T*C or C*Q or C*Q^T
@@ -126,3 +125,5 @@ int sormqr_ref(const char *side, const char *trans, int m, int n, int k,
     
     return 0;
 }
+
+

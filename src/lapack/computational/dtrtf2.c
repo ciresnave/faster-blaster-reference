@@ -1,7 +1,6 @@
-/* dtrtf2 - Triangular factorization (level 2 unblocked version) */
+﻿/* dtrtf2 - Triangular factorization (level 2 unblocked version) */
 #include <blas_reference.h>
 #include "blas_complex.h"
-#include <math.h>
 /* DTRTF2 - Compute RFP format representation of triangular matrix (double
    precision) For lower triangular: T is stored in the rectangular full packed
    (RFP) format TRANSR: 'N' normal, 'T' transposed UPLO: 'U' upper, 'L' lower N:
@@ -59,4 +58,5 @@ LAPACK_KERNEL void dtrtf2_(const char *transr, const char *uplo, const char *dia
     }
   }
 }
+
 

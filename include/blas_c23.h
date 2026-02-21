@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_c23.h
  * @brief C23 Type-Generic Dispatch System for BLAS Operations
  *
@@ -227,3 +227,4 @@
 #define CONJ(x) _Generic((x), float: (x), double: (x), float_complex: conjf(x), double_complex: conj(x))
 
 #endif /* BLAS_C23_H */
+

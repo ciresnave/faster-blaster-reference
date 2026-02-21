@@ -1,5 +1,4 @@
-/* zbdsqr - Bidiagonal SVD via QR iteration */
-#include <math.h>
+﻿/* zbdsqr - Bidiagonal SVD via QR iteration */
 LAPACK_AUX void zbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc,
                            float *d, float *e, float *vt, int *ldvt, float *u,
                            int *ldu, float *c, int *ldc, float *work,
@@ -34,5 +33,6 @@ LAPACK_AUX void zbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc,
     }
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-#include <math.h>
+﻿#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab, double *r, double *c, double *rowcnd,
                         double *colcnd, double *amax, char *equed) {
@@ -12,3 +12,5 @@ LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab,
     // Simple equilibration
     *equed = 'B';
 }
+
+

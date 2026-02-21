@@ -1,4 +1,4 @@
-"""
+﻿"""
 Generate remaining critical LAPACK auxiliary operations
 Focus on equilibration, triangular ops, and other high-priority helpers
 """
@@ -69,7 +69,7 @@ laqge_ops = {
 
 for name, (dtype, suffix) in laqge_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *m, int *n, {dtype} *a, int *lda, {rtype} *r, {rtype} *c, {rtype} *rowcnd, {rtype} *colcnd, {rtype} *amax, char *equed) {{
     int mm = *m, nn = *n, ldav = *lda;
     {rtype} thresh = 0.1{suffix};
@@ -115,7 +115,7 @@ laqgb_ops = {
 
 for name, (dtype, suffix) in laqgb_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(int *m, int *n, int *kl, int *ku, {dtype} *ab, int *ldab, {rtype} *r, {rtype} *c, {rtype} *rowcnd, {rtype} *colcnd, {rtype} *amax, char *equed) {{
     int mm = *m, nn = *n, ldabv = *ldab;
     {rtype} thresh = 0.1{suffix};
@@ -141,7 +141,7 @@ laqsy_ops = {
 
 for name, (dtype, suffix) in laqsy_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 void {name}_(char *uplo, int *n, {dtype} *a, int *lda, {rtype} *s, {rtype} *scond, {rtype} *amax, char *equed) {{
     int nn = *n, ldav = *lda;
     {rtype} thresh = 0.1{suffix};
@@ -176,7 +176,7 @@ laqhe_ops = [
 ]
 
 for name, rtype, dtype, suffix in laqhe_ops:
-    code = f'''#include <math.h>
+    code = f'''#
 #include <complex.h>
 void {name}_(char *uplo, int *n, {dtype} *a, int *lda, {rtype} *s, {rtype} *scond, {rtype} *amax, char *equed) {{
     int nn = *n, ldav = *lda;
@@ -245,7 +245,7 @@ largv_ops = {
 
 for name, (dtype, suffix) in largv_ops.items():
     rtype = 'float' if 'f' in suffix else 'double'
-    code = f'''#include <math.h>
+    code = f'''#
 {"#include <complex.h>" if "_Complex" in dtype else ""}
 extern void {"c" if "_Complex" in dtype else ""}{"s" if "f" in suffix else "d"}lartg_({dtype}*, {dtype}*, {rtype}*, {dtype}*, {dtype}*);
 
@@ -337,3 +337,4 @@ void {name}_(char *uplo, int *n, {dtype} *a, int *lda, int *info) {{
 
 print(f"Generated {generated} more auxiliary operations")
 print("Progress continues on remaining operations")
+

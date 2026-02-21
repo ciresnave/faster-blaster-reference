@@ -1,5 +1,4 @@
-/* slaidx - Find index of maximum absolute value in single precision vector */
-#include <math.h>
+﻿/* slaidx - Find index of maximum absolute value in single precision vector */
 
 LAPACK_AUX
 int slaidx_(int *n, float *x, int *incx) {
@@ -25,5 +24,6 @@ int slaidx_(int *n, float *x, int *incx) {
 
   return max_idx + 1; // Return 1-based index
 }
+
 
 

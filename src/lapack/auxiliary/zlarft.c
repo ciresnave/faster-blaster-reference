@@ -1,5 +1,4 @@
-#include "../../../include/complex_math_builtins.h"
-#include <math.h>
+﻿#include "../../../include/complex_math_builtins.h"
 
 /**
  * ZLARFT - Form triangular factor T of a block reflector (complex double precision)
@@ -191,3 +190,4 @@ void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v
         }
     }
 }
+

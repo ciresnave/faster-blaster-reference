@@ -1,5 +1,4 @@
-/* shetrd */
-#include <math.h>
+﻿/* shetrd */
 LAPACK_KERNEL void shetrd_(const char *uplo, int *n, float *a, int *lda, float *d, float *e,
              float *tau, float *work, int *lwork, int *info) {
   int n_val = *n;
@@ -28,4 +27,5 @@ LAPACK_KERNEL void shetrd_(const char *uplo, int *n, float *a, int *lda, float *
     }
   }
 }
+
 

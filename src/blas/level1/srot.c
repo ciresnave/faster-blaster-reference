@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file srot.c
  * @brief Reference implementation of SROT (Single precision Givens rotation)
  *

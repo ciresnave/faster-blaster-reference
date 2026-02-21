@@ -1,6 +1,5 @@
-/* Generate orthogonal matrix from bidiagonal reduction */
+﻿/* Generate orthogonal matrix from bidiagonal reduction */
 
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -87,4 +86,5 @@ LAPACK_KERNEL void dorgbr_(const char *vect, const int *m, const int *n, const i
     }
   }
 }
+
 

@@ -14,10 +14,10 @@ static void test_dtbsv_basic(void) {
         char trans = 'N';
         double alpha = (double)1.0, beta = (double)0.0;
 
-        double a[] = {double(1), double(4), double(2), double(5), double(3), double(6)}; /* col-major 2x3 */
-        double x[] = {double(1), double(1), double(1)};
-        double y[2] = {double(0), double(0)};
-        double expected[] = {double(6), double(15)};
+        double a[] = {1, 4, 2, 5, 3, 6}; /* col-major 2x3 */
+        double x[] = {1, 1, 1};
+        double y[2] = {0, 0};
+        double expected[] = {6, 15};
 
         dgemv_(&trans, &m, &n, &alpha, a, &lda, x, &incx, &beta, y, &incy);
         ASSERT_TRUE(compare_double_array(y, expected, m, (double)1e-6), "dtbsv result");
@@ -30,3 +30,4 @@ int main(void) {
     print_test_summary("dtbsv");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
+

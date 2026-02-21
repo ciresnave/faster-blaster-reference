@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DLARFT - Form triangular factor T of a block reflector (double precision)
  *
@@ -116,3 +115,5 @@ void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv
         }
     }
 }
+
+

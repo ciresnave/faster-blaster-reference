@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /* ZUNMTR - Apply unitary transformation from reduction (complex double precision) */
 int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info)
@@ -237,3 +236,5 @@ int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *
 
     return 0;
 }
+
+

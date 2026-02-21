@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 LAPACK_AUX void clagts_(int *job, int *n, float_complex *a, float_complex *b,
                            float_complex *c, float_complex *d, int *in,
                            float_complex *y, float_complex *tol, int *info) {
@@ -16,5 +16,6 @@ LAPACK_AUX void clagts_(int *job, int *n, float_complex *a, float_complex *b,
     }
   }
 }
+
 
 

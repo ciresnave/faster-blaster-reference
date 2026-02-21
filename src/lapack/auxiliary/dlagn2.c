@@ -1,7 +1,6 @@
-/* dlagn2 - Compute generalized eigenvalue in normalized form */
+﻿/* dlagn2 - Compute generalized eigenvalue in normalized form */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <math.h>
 LAPACK_AUX void dlagn2_(double *a, int *lda, double *b, int *ldb,
                            double *alphar, double *alphai, double *beta,
                            int *info) {
@@ -55,5 +54,6 @@ LAPACK_AUX void dlagn2_(double *a, int *lda, double *b, int *ldb,
     *beta = 1.0;
   }
 }
+
 
 

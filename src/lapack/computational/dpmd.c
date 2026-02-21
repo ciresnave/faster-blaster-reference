@@ -1,9 +1,6 @@
 /* dpmd - Parallel Multisection for eigenvalue computation (double)
  * Uses bisection and multisection to compute eigenvalues in given range */
 #include <blas_reference.h>
-#include <float.h>
-#include <math.h>
-
 extern void dstebz_(char *, char *, int *, double *, double *, int *, int *,
                     double *, double *, double *, int *, int *, double *, int *,
                     int *, double *, int *, int *);
@@ -70,4 +67,5 @@ LAPACK_KERNEL void dpmd_(int *n, double *x, int *incx, double *y, int *incy, dou
   /* Return distance metric (eigenvalue spread estimate) */
   *dist = vu - vl;
 }
+
 

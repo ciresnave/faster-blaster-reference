@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file sher2.c
  * @brief SHER2 - Single Hermitian Rank-2 Update
  * A := alpha*x*y**T + alpha*y*x**T + A (symmetric for real)
@@ -50,3 +50,4 @@ void sher2_(const char *uplo, const int *n, const float *alpha,
         }
     }
 }
+

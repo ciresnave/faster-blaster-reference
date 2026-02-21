@@ -1,4 +1,4 @@
-"""
+﻿"""
 Final batch - Generate the last 42 missing LAPACK auxiliary operations
 """
 
@@ -124,3 +124,4 @@ for name, dtype, suffix in missing_ops:
 
 print(f"Generated {generated} final missing operations")
 print("LAPACK auxiliary implementation now COMPLETE")
+

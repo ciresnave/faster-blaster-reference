@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file zbase.c
  * @brief ZBASE - Complex matrix base initialization
@@ -27,5 +27,6 @@ LAPACK_AUX void zbase_(int *n, double *a, int *lda, int *info) {
     }
   }
 }
+
 
 

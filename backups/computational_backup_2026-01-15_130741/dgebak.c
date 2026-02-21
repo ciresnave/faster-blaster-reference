@@ -1,5 +1,4 @@
-/* DGEBAK: Transform eigenvectors back after balancing (double) */
-#include <math.h>
+﻿/* DGEBAK: Transform eigenvectors back after balancing (double) */
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -102,4 +101,5 @@ LAPACK_KERNEL void dgebak_(const char *job, const char *side, const int *n, cons
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
 #include "blas_complex.h"
  * @file csyr2.c
  * @brief Reference implementation of CSYR2 (Complex single precision Symmetric rank-2 update)
@@ -61,5 +61,6 @@ void csyr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, in
         }
     }
 }
+
 
 

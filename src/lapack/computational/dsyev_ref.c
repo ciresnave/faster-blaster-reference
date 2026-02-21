@@ -1,5 +1,4 @@
-#include <math.h>
-
+﻿#include "../include/complex_math_builtins.h"
 /**
  * DSYEV - Compute eigendecomposition of symmetric matrix (double precision)
  *
@@ -136,3 +135,5 @@ int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, dou
     
     return 0;
 }
+
+

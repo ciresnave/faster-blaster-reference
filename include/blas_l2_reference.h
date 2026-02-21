@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file blas_l2_reference.h
  * @brief BLAS Level 2: Matrix-Vector Operations Reference Implementation
  *
@@ -439,3 +439,4 @@ void cblas_zspmv(char uplo, int n, double_complex alpha, const double_complex *a
 #endif
 
 #endif /* BLAS_L2_REFERENCE_H */
+

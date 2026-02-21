@@ -1,7 +1,6 @@
-/* Triangular norm */
+﻿/* Triangular norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlant_(const char *norm, const char *uplo, const char *diag, int *n,
             double *a, int *lda, double *work, double *result) {
   int n_val = *n;
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dlant_(const char *norm, const char *uplo, const char *diag, 
     *result = max_val;
   }
 }
+
 

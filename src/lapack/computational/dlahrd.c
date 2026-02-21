@@ -1,7 +1,6 @@
-/* dlahrd */
+﻿/* dlahrd */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <math.h>
 LAPACK_KERNEL void dlahrd_(int *n, int *k, int *nb, double *a, int *lda, double *tau,
              double *t, int *ldt, double *y, int *ldy, int *info) {
   int n_val = *n;
@@ -31,4 +30,5 @@ LAPACK_KERNEL void dlahrd_(int *n, int *k, int *nb, double *a, int *lda, double 
     }
   }
 }
+
 

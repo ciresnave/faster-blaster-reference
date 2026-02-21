@@ -1,6 +1,5 @@
-/* Generalized QR */
+﻿/* Generalized QR */
 
-#include <math.h>
 #include <stdlib.h>
 
 LAPACK_KERNEL void sggqrf_(const int *m, const int *p, const int *n, float *a, const int *lda,
@@ -56,4 +55,5 @@ LAPACK_KERNEL void sggqrf_(const int *m, const int *p, const int *n, float *a, c
     taub[i] = 0.0f;
   }
 }
+
 

@@ -11,8 +11,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
 #include <string.h>
 
 LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k,
@@ -89,4 +87,5 @@ LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const 
     }
   }
 }
+
 

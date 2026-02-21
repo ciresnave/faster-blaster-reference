@@ -1,7 +1,6 @@
-/* clacgv - Conjugate complex vector */
+﻿/* clacgv - Conjugate complex vector */
 #include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
-#include <math.h>
 
 LAPACK_AUX void clacgv_(int *n, float _Complex *x, int *incx) {
     int nn = n ? *n : 0;
@@ -12,3 +11,4 @@ LAPACK_AUX void clacgv_(int *n, float _Complex *x, int *incx) {
         x[i * inc] = re - im * 1.0fi;  /* Manual conjugation */
     }
 }
+

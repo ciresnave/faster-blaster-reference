@@ -1,5 +1,4 @@
-/* General norm */
-#include <math.h>
+﻿/* General norm */
 LAPACK_KERNEL void dlangs_(const char *norm, int *m, int *n, double *a, int *lda,
              double *work, double *result) {
   int m_val = *m;
@@ -33,4 +32,5 @@ LAPACK_KERNEL void dlangs_(const char *norm, int *m, int *n, double *a, int *lda
     *result = max_val;
   }
 }
+
 

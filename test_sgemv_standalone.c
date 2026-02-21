@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file run_sgemv_test.c
  * @brief Standalone test runner for SGEMV with Fortran wrapper
  * Simple test to verify sgemv_ (Fortran wrapper) works correctly
@@ -6,7 +6,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 #define TOLERANCE 1e-5f
 
@@ -167,3 +166,4 @@ int main(void)
         return 1;
     }
 }
+

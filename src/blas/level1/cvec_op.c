@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CVEC_OP - Apply function to vector pairs (complex single) */
 
@@ -35,3 +34,4 @@ void cblas_cvec_op(int n, const float _Complex *x, int incx, const float _Comple
                     float _Complex (*op)(float _Complex, float _Complex)) {
     cvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file precision_dispatch.c
  * @brief Implementation of precision dispatch infrastructure
  *
@@ -102,3 +102,4 @@ int fb_precision_is_gmp_mpfr_enabled(void) {
     return 0;
 #endif
 }
+

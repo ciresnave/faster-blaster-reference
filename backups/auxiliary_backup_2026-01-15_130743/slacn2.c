@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slacn2.c
  * @brief SLACN2 - Estimate 1-norm of square matrix
  * Uses reverse communication to estimate ||A||_1 without explicitly forming A
  */
 
-#include <math.h>
 
 /* slacn2 */
 LAPACK_AUX void slacn2_(int *n, float *v, float *x, int *isgn, float *est,
@@ -63,5 +62,6 @@ LAPACK_AUX void slacn2_(int *n, float *v, float *x, int *isgn, float *est,
   // kase == 3 or done
   *kase = 0;
 }
+
 
 

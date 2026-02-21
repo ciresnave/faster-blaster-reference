@@ -1,5 +1,4 @@
-/* dggev3 - Generalized eigenvalues and eigenvectors via QR iteration */
-#include <math.h>
+﻿/* dggev3 - Generalized eigenvalues and eigenvectors via QR iteration */
 LAPACK_KERNEL void dggev3_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *b,
              int *ldb, double *alphar, double *alphai, double *beta, double *vl,
              int *ldvl, double *vr, int *ldvr, double *work, int *lwork,
@@ -34,4 +33,5 @@ LAPACK_KERNEL void dggev3_(char *jobvl, char *jobvr, int *n, double *a, int *lda
   }
   *info = 0;
 }
+
 

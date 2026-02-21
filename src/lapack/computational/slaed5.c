@@ -8,9 +8,6 @@
  */
 #include <blas_reference.h>
 
-#include <float.h>
-#include <math.h>
-
 LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
              float *dlam) {
   int ival = *i;
@@ -65,4 +62,5 @@ LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
     *delta = *dlam - (ival == 1 ? d1 : d2);
   }
 }
+
 

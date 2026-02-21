@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate remaining 300+ specialized BLAS and LAPACK operations.
 Target: Reach 1000+ operations (80%+ coverage)
@@ -259,3 +259,4 @@ if __name__ == "__main__":
     print(f"After:      {after} operations")
     print(f"Coverage:   {after}/1248 ({100*after//1248}%)")
     print(f"Remaining:  {1248-after} operations")
+

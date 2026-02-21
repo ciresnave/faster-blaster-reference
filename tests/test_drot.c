@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_drot.c
  * @brief Comprehensive tests for DROT (Double precision Givens rotation)
  * 
@@ -10,7 +10,6 @@
 
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
 #include "../include/blas_reference.h"
 
 /** Tolerance for floating-point comparisons */
@@ -257,3 +256,4 @@ int main(void) {
     
     return ctx.failed > 0 ? 1 : 0;
 }
+

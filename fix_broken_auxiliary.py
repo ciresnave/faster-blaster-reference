@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Fix corrupted auxiliary files with broken include statements.
 Issues:
@@ -24,7 +24,7 @@ def fix_auxiliary_file(filepath):
         #          LAPACK_AUX
         #              math.h> void
         # Should be: /* comment */
-        #            #include <math.h>
+        #            #
         #            LAPACK_AUX void
         
         # Remove backslash continuations in includes
@@ -41,7 +41,7 @@ def fix_auxiliary_file(filepath):
         # Pattern 3: More general broken include cleanup
         # /* comment */ #include< ... \ LAPACK_AUX ... > 
         content = re.sub(r'/\*[^*]*\*/\s*#include<\s*\\[^>]*LAPACK_AUX[^>]*>',
-                        '/* Fixed include */\n#include <math.h>\n#include <string.h>', content)
+                        '/* Fixed include */\n#\n#include <string.h>', content)
         
         # Pattern 4: LAPACK_AUX appearing before function name incorrectly
         # Make sure LAPACK_AUX is on the same line as the function declaration
@@ -89,3 +89,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

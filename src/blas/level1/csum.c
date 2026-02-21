@@ -1,6 +1,5 @@
-#include "../../../include/blas_attributes.h"
+﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
-#include <math.h>
 
 /* CSUM - Sum of vector elements (complex single) */
 
@@ -33,3 +32,4 @@ float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_
 float _Complex cblas_csum(int n, const float _Complex *x, int incx) {
     return csum_ref(n, x, incx);
 }
+

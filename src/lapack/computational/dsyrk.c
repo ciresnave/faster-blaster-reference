@@ -1,2 +1,0 @@
-/* dsyrk */
-void dsyrk_() { }

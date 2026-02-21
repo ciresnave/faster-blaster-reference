@@ -1,5 +1,4 @@
-/* dlarp - Double precision Givens rotation */
-#include <math.h>
+﻿/* dlarp - Double precision Givens rotation */
 #include <blas_reference.h>
 LAPACK_AUX void dlarp_(int *j, double *v, int *incv, double *x, int *incx,
                           double *c, double *s) {
@@ -10,5 +9,6 @@ LAPACK_AUX void dlarp_(int *j, double *v, int *incv, double *x, int *incx,
   x[0] = *c * x0 + *s * v0;
   v[0] = -(*s) * x0 + *c * v0;
 }
+
 
 

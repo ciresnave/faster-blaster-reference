@@ -1,4 +1,4 @@
-#include "blas_complex.h"
+﻿#include "blas_complex.h"
 /* znstb - Check numerical stability of double_complex matrix */ #include<     \
 LAPACK_AUX
     math.h> #include<float.h> void                                             \
@@ -21,5 +21,6 @@ znstb_(int *n, double *a, int *lda, int *info){                                \
                      // diag_mag * 1000.0) {                     *info = i + 1;
                      // return;                 }             }         }     }
                      // }
+
 
 

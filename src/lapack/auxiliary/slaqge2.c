@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file slaqge2.c
  * @brief SLAQGE2 - Equilibrate general matrix (improved variant)
  * Similar to SLAQGE but with refined algorithm
@@ -48,5 +48,6 @@ LAPACK_AUX void slaqge2_(int *m, int *n, float *a, int *lda, float *r,
     }
   }
 }
+
 
 

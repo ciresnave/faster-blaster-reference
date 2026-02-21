@@ -1,4 +1,4 @@
-# CMakeLists.txt for BLAS/LAPACK Test Suite
+﻿# CMakeLists.txt for BLAS/LAPACK Test Suite
 # Purpose: Build and run all test executables with Unity test framework
 # Usage: cmake -B build && cmake --build build && ctest
 
@@ -156,3 +156,4 @@ message(STATUS "  2. Add corresponding test files in tests/ directory")
 message(STATUS "  3. Uncomment REFERENCE_SOURCES in CMakeLists.txt as operations complete")
 message(STATUS "  4. Run: cmake -B build && cmake --build build && ctest --verbose")
 message(STATUS "")
+

@@ -1,10 +1,9 @@
-/**
+﻿/**
  * DLASV3 - Compute SVD of 3x3 upper bidiagonal matrix (double precision)
  * Same algorithm as SLASV3 but with double precision.
  */
 
 #include <float.h>
-#include <math.h>
 
 LAPACK_KERNEL void dlasv3_(double *f, double *g, double *h, double *sv1, double *sv2,
              double *ssmin, double *ssmax, double *snr, double *thr,
@@ -65,4 +64,5 @@ LAPACK_KERNEL void dlasv3_(double *f, double *g, double *h, double *sv1, double 
     *ssmin = 0.0;
   }
 }
+
 

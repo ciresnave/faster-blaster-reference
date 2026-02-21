@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Remove ALL typedef struct float_complex and double_complex definitions from BLAS files.
 """
@@ -98,3 +98,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

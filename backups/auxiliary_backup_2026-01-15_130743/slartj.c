@@ -1,10 +1,9 @@
-/**
+﻿/**
  * @file slartj.c
  * @brief SLARTJ - Compute Jacobi rotation parameters
  * Given c, s, computes inverse rotation
  */
 
-#include <math.h>
 
 LAPACK_AUX void slartj_(float *c, float *s, float *c_inv, float *s_inv) {
   float cc = *c;
@@ -14,5 +13,6 @@ LAPACK_AUX void slartj_(float *c, float *s, float *c_inv, float *s_inv) {
   *c_inv = cc;
   *s_inv = -ss;
 }
+
 
 

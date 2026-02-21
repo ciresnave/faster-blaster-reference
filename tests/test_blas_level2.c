@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_blas_level2.c
  * @brief Comprehensive test suite for BLAS Level 2 operations
  *
@@ -14,9 +14,7 @@
  * Interfaces: Reference (_ref), Fortran (_), CBLAS (cblas_)
  */
 
-#include <stdio.h>
-#include <math.h>
-#include <complex.h>
+#include "test_common.h"
 
 /* ============================================================================
    Test Framework (minimal, self-contained for Level 2)
@@ -213,3 +211,4 @@ int main(void) {
 
     return (failed_count > 0) ? 1 : 0;
 }
+

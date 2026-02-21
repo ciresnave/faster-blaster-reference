@@ -1,4 +1,4 @@
-/* Banded Symmetric Eigenvalue Problem (SBEV family)
+﻿/* Banded Symmetric Eigenvalue Problem (SBEV family)
  *
  * SBEV/DSBEV: Eigenvalue decomposition of banded symmetric/Hermitian matrices
  *             Mostly used for matrices with limited bandwidth
@@ -15,7 +15,6 @@
  */
 
 #include <string.h>
-#include <math.h>
 
 /* ============================================================================
  * SSBEV - Single precision banded symmetric eigenvalue solver
@@ -348,3 +347,4 @@ void zhbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Compl
     *info = 0;
     /* Stub: RRR banded Hermitian solver - Phase 5b */
 }
+

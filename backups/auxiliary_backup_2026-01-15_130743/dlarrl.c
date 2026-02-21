@@ -1,6 +1,5 @@
-/* dlarrl - Compute eigenvalue lower bound using representation shift
+﻿/* dlarrl - Compute eigenvalue lower bound using representation shift
  * Returns lower bound for eigenvalue cluster */
-#include <math.h>
 LAPACK_AUX void dlarrl_(int *n, double *d, double *l, double *ld2,
                            double *pivmin, double *sigma, double *reltol,
                            double *w) {
@@ -33,5 +32,6 @@ LAPACK_AUX void dlarrl_(int *n, double *d, double *l, double *ld2,
 
   *w = sig + bound;
 }
+
 
 

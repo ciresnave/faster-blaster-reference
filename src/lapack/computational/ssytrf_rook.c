@@ -1,7 +1,6 @@
-/* SSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
+﻿/* SSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
  * (single) */
 #include <blas_reference.h>
-#include <math.h>
 #include <string.h>
 
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
@@ -285,4 +284,5 @@ LAPACK_KERNEL void ssytrf_rook_(const char *uplo, const int *n, float *a, const 
     }
   }
 }
+
 

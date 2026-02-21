@@ -1,5 +1,4 @@
-/* sgerfs - refine solution and estimate error bounds (single precision) */
-#include <math.h>
+﻿/* sgerfs - refine solution and estimate error bounds (single precision) */
 LAPACK_KERNEL void sgerfs_(const char *trans, const int *n, const int *nrhs, const float *A,
              const int *lda, const float *AF, const int *ldaf, const int *ipiv,
              const float *B, const int *ldb, float *X, const int *ldx,
@@ -59,4 +58,5 @@ LAPACK_KERNEL void sgerfs_(const char *trans, const int *n, const int *nrhs, con
     }
   }
 }
+
 
