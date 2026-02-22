@@ -1,6 +1,5 @@
 /* Individual test for izamax_ (index of max |Re|+|Im| for double complex) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern int izamax_(int *n, const double _Complex *zx, int *incx);

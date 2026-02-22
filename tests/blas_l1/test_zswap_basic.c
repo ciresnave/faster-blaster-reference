@@ -1,6 +1,5 @@
 /* Individual test for zswap_ (double complex swap) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zswap_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy);

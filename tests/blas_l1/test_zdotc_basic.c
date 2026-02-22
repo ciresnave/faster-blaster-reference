@@ -1,6 +1,5 @@
 /* Individual test for zdotc_ (double complex dot conjugate) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern double _Complex zdotc_(int *n, const double _Complex *zx, int *incx, const double _Complex *zy, int *incy);

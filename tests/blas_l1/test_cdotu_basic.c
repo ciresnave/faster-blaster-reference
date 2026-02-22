@@ -1,6 +1,5 @@
 /* Individual test for cdotu_ (single complex dot unconjugated) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern float _Complex cdotu_(int *n, const float _Complex *cx, int *incx, const float _Complex *cy, int *incy);

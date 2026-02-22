@@ -1,6 +1,5 @@
 /* Individual test for zcopy_ (double complex copy) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zcopy_(int *n, const double _Complex *zx, int *incx, double _Complex *zy, int *incy);

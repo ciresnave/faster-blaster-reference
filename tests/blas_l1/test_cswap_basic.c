@@ -1,6 +1,5 @@
 /* Individual test for cswap_ (single complex swap) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void cswap_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy);

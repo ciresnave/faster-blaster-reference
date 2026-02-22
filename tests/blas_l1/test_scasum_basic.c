@@ -1,6 +1,5 @@
 /* Individual test for scasum_ (sum |Re|+|Im| for single complex vector) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern float scasum_(int *n, const float _Complex *cx, int *incx);

@@ -1,6 +1,5 @@
 /* Individual test for cdotc_ (single complex dot conjugate) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern float _Complex cdotc_(int *n, const float _Complex *cx, int *incx, const float _Complex *cy, int *incy);

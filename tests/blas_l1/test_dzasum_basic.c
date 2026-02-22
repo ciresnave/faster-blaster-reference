@@ -1,6 +1,5 @@
 /* Individual test for dzasum_ (sum |Re|+|Im| for double complex vector) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern double dzasum_(int *n, const double _Complex *zx, int *incx);

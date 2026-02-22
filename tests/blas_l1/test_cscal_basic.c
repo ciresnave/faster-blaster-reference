@@ -1,6 +1,5 @@
 /* Individual test for cscal_ (single complex scale by complex scalar) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void cscal_(int *n, const float _Complex *ca, float _Complex *cx, int *incx);

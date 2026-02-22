@@ -1,6 +1,5 @@
 /* Individual test for caxpy_ (single complex AXPY) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void caxpy_(int *n, const float _Complex *ca, const float _Complex *cx, int *incx, float _Complex *cy,

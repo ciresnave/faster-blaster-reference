@@ -1,6 +1,5 @@
 /* Individual test for zrotg_ (double complex Givens rotation parameter generation) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zrotg_(double _Complex *a, double _Complex *b, double *c, double _Complex *s);

@@ -1,6 +1,5 @@
 /* Individual test for zdscal_ (double complex scale by real double scalar) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zdscal_(int *n, const double *da, double _Complex *zx, int *incx);

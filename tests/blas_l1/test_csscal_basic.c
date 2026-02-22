@@ -1,6 +1,5 @@
 /* Individual test for csscal_ (single complex scale by real float scalar) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void csscal_(int *n, const float *sa, float _Complex *cx, int *incx);

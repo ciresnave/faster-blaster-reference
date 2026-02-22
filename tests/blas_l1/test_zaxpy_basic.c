@@ -1,6 +1,5 @@
 /* Individual test for zaxpy_ (double complex AXPY) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zaxpy_(int *n, const double _Complex *za, const double _Complex *zx, int *incx, double _Complex *zy,

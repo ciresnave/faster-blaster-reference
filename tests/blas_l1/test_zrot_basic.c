@@ -1,6 +1,5 @@
 /* Individual test for zrot_ (double complex Givens rotation, real c and complex s) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zrot_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy, const double *c, const double _Complex *s);

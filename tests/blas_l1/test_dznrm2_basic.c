@@ -1,6 +1,5 @@
 /* Individual test for dznrm2_ (Euclidean norm of double complex vector) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern double dznrm2_(int *n, const double _Complex *zx, int *incx);

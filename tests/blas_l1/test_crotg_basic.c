@@ -1,6 +1,5 @@
 /* Individual test for crotg_ (complex Givens rotation parameter generation) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void crotg_(float _Complex *a, float _Complex *b, float *c, float _Complex *s);

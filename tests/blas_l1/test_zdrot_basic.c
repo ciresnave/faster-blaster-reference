@@ -1,6 +1,5 @@
 /* Individual test for zdrot_ (real Givens rotation applied to double complex vectors) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void zdrot_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy, const double *c, const double *s);

@@ -1,6 +1,5 @@
 /* Individual test for ccopy_ (single complex copy) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void ccopy_(int *n, const float _Complex *cx, int *incx, float _Complex *cy, int *incy);

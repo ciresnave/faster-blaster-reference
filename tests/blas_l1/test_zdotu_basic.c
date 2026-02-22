@@ -1,6 +1,5 @@
 /* Individual test for zdotu_ (double complex dot unconjugated) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern double _Complex zdotu_(int *n, const double _Complex *zx, int *incx, const double _Complex *zy, int *incy);

@@ -1,6 +1,5 @@
 /* Individual test for crot_ (complex Givens rotation, real c and complex s) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void crot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float _Complex *s);

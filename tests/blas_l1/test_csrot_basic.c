@@ -1,6 +1,5 @@
 /* Individual test for csrot_ (real Givens rotation applied to complex float vectors) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern void csrot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float *s);

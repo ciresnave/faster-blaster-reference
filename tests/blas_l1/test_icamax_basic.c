@@ -1,6 +1,5 @@
 /* Individual test for icamax_ (index of max |Re|+|Im| for single complex) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern int icamax_(int *n, const float _Complex *cx, int *incx);

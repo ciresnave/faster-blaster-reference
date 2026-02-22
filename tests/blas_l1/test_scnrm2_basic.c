@@ -1,6 +1,5 @@
 /* Individual test for scnrm2_ (Euclidean norm of single complex vector) */
 #include "../test_common.h"
-#include <math.h>
 #include <stdio.h>
 
 extern float scnrm2_(int *n, const float _Complex *cx, int *incx);
