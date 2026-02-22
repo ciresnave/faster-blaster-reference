@@ -61,8 +61,9 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_lapack_auxiliary.c")
     add_test(NAME LAPACK_Auxiliary COMMAND test_lapack_auxiliary)
 endif()
 
-## Auto-discover granular generated tests under tests/blas_l2, tests/blas_l3, tests/lapack_tier1
+## Auto-discover granular generated tests under tests/blas_l1, tests/blas_l2, tests/blas_l3, tests/lapack_tier1
 file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
+    "blas_l1/test_*.c"
     "blas_l2/test_*.c"
     "blas_l3/test_*.c"
     "lapack_tier1/test_*.c"
@@ -80,8 +81,14 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
     else()
         target_link_libraries(${_target} PRIVATE test_common)
     endif()
+    # On Windows with Clang, complex arithmetic needs clang_rt.builtins for __mulsc3 etc.
+    if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+        target_link_libraries(${_target} PRIVATE clang_rt.builtins-x86_64)
+    endif()
     add_test(NAME ${_target} COMMAND ${_target})
-    if(_c MATCHES "^blas_l2/")
+    if(_c MATCHES "^blas_l1/")
+        set_tests_properties(${_target} PROPERTIES LABELS "blas_level1")
+    elseif(_c MATCHES "^blas_l2/")
         set_tests_properties(${_target} PROPERTIES LABELS "blas_level2")
     elseif(_c MATCHES "^blas_l3/")
         set_tests_properties(${_target} PROPERTIES LABELS "blas_level3")
@@ -135,7 +142,7 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang" AND CMAKE_GENERATOR STREQUAL "N
 endif()
 
 message(STATUS "Test suite configured successfully")
-message(STATUS "  - BLAS Level 1 (56 operations)")
+message(STATUS "  - BLAS Level 1 (56 operations + individual tests)")
 message(STATUS "  - BLAS Level 2 (74 operations)")
 message(STATUS "  - BLAS Level 3 (27 operations)")
 message(STATUS "  - LAPACK Drivers (246+ operations)")

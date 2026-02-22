@@ -13639,6 +13639,318 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_caxpy_basic.dir\\blas_l1\\test_caxpy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_caxpy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_caxpy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_caxpy_basic.dir/blas_l1/test_caxpy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_ccopy_basic.dir\\blas_l1\\test_ccopy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_ccopy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_ccopy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_ccopy_basic.dir/blas_l1/test_ccopy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_cdotc_basic.dir\\blas_l1\\test_cdotc_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_cdotc_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_cdotc_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_cdotc_basic.dir/blas_l1/test_cdotc_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_cdotu_basic.dir\\blas_l1\\test_cdotu_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_cdotu_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_cdotu_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_cdotu_basic.dir/blas_l1/test_cdotu_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_crot_basic.dir\\blas_l1\\test_crot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_crot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_crot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_crot_basic.dir/blas_l1/test_crot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_crotg_basic.dir\\blas_l1\\test_crotg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_crotg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_crotg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_crotg_basic.dir/blas_l1/test_crotg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_cscal_basic.dir\\blas_l1\\test_cscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_cscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_cscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_cscal_basic.dir/blas_l1/test_cscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_csrot_basic.dir\\blas_l1\\test_csrot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_csrot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_csrot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_csrot_basic.dir/blas_l1/test_csrot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_csscal_basic.dir\\blas_l1\\test_csscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_csscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_csscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_csscal_basic.dir/blas_l1/test_csscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_cswap_basic.dir\\blas_l1\\test_cswap_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_cswap_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_cswap_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_cswap_basic.dir/blas_l1/test_cswap_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dasum_basic.dir\\blas_l1\\test_dasum_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dasum_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dasum_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dasum_basic.dir/blas_l1/test_dasum_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_daxpy_basic.dir\\blas_l1\\test_daxpy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_daxpy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_daxpy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_daxpy_basic.dir/blas_l1/test_daxpy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dcopy_basic.dir\\blas_l1\\test_dcopy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dcopy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dcopy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dcopy_basic.dir/blas_l1/test_dcopy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_ddot_basic.dir\\blas_l1\\test_ddot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_ddot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_ddot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_ddot_basic.dir/blas_l1/test_ddot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dnrm2_basic.dir\\blas_l1\\test_dnrm2_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dnrm2_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dnrm2_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dnrm2_basic.dir/blas_l1/test_dnrm2_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_drot_basic.dir\\blas_l1\\test_drot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_drot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_drot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_drot_basic.dir/blas_l1/test_drot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_drotg_basic.dir\\blas_l1\\test_drotg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_drotg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_drotg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_drotg_basic.dir/blas_l1/test_drotg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_drotm_basic.dir\\blas_l1\\test_drotm_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_drotm_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_drotm_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_drotm_basic.dir/blas_l1/test_drotm_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_drotmg_basic.dir\\blas_l1\\test_drotmg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_drotmg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_drotmg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_drotmg_basic.dir/blas_l1/test_drotmg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dscal_basic.dir\\blas_l1\\test_dscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dscal_basic.dir/blas_l1/test_dscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dsdot_basic.dir\\blas_l1\\test_dsdot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dsdot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dsdot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dsdot_basic.dir/blas_l1/test_dsdot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dswap_basic.dir\\blas_l1\\test_dswap_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dswap_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dswap_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dswap_basic.dir/blas_l1/test_dswap_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dzasum_basic.dir\\blas_l1\\test_dzasum_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dzasum_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dzasum_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dzasum_basic.dir/blas_l1/test_dzasum_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_dznrm2_basic.dir\\blas_l1\\test_dznrm2_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_dznrm2_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_dznrm2_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_dznrm2_basic.dir/blas_l1/test_dznrm2_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_icamax_basic.dir\\blas_l1\\test_icamax_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_icamax_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_icamax_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_icamax_basic.dir/blas_l1/test_icamax_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_idamax_basic.dir\\blas_l1\\test_idamax_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_idamax_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_idamax_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_idamax_basic.dir/blas_l1/test_idamax_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_isamax_basic.dir\\blas_l1\\test_isamax_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_isamax_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_isamax_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_isamax_basic.dir/blas_l1/test_isamax_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_izamax_basic.dir\\blas_l1\\test_izamax_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_izamax_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_izamax_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_izamax_basic.dir/blas_l1/test_izamax_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_sasum_basic.dir\\blas_l1\\test_sasum_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_sasum_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_sasum_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_sasum_basic.dir/blas_l1/test_sasum_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_saxpy_basic.dir\\blas_l1\\test_saxpy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_saxpy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_saxpy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_saxpy_basic.dir/blas_l1/test_saxpy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_scasum_basic.dir\\blas_l1\\test_scasum_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_scasum_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_scasum_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_scasum_basic.dir/blas_l1/test_scasum_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_scnrm2_basic.dir\\blas_l1\\test_scnrm2_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_scnrm2_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_scnrm2_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_scnrm2_basic.dir/blas_l1/test_scnrm2_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_scopy_basic.dir\\blas_l1\\test_scopy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_scopy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_scopy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_scopy_basic.dir/blas_l1/test_scopy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_sdot_basic.dir\\blas_l1\\test_sdot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_sdot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_sdot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_sdot_basic.dir/blas_l1/test_sdot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_sdsdot_basic.dir\\blas_l1\\test_sdsdot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_sdsdot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_sdsdot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_sdsdot_basic.dir/blas_l1/test_sdsdot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_snrm2_basic.dir\\blas_l1\\test_snrm2_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_snrm2_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_snrm2_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_snrm2_basic.dir/blas_l1/test_snrm2_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_srot_basic.dir\\blas_l1\\test_srot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_srot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_srot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_srot_basic.dir/blas_l1/test_srot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_srotg_basic.dir\\blas_l1\\test_srotg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_srotg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_srotg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_srotg_basic.dir/blas_l1/test_srotg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_srotm_basic.dir\\blas_l1\\test_srotm_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_srotm_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_srotm_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_srotm_basic.dir/blas_l1/test_srotm_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_srotmg_basic.dir\\blas_l1\\test_srotmg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_srotmg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_srotmg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_srotmg_basic.dir/blas_l1/test_srotmg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_sscal_basic.dir\\blas_l1\\test_sscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_sscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_sscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_sscal_basic.dir/blas_l1/test_sscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_sswap_basic.dir\\blas_l1\\test_sswap_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_sswap_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_sswap_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_sswap_basic.dir/blas_l1/test_sswap_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zaxpy_basic.dir\\blas_l1\\test_zaxpy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zaxpy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zaxpy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zaxpy_basic.dir/blas_l1/test_zaxpy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zcopy_basic.dir\\blas_l1\\test_zcopy_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zcopy_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zcopy_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zcopy_basic.dir/blas_l1/test_zcopy_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zdotc_basic.dir\\blas_l1\\test_zdotc_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zdotc_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zdotc_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zdotc_basic.dir/blas_l1/test_zdotc_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zdotu_basic.dir\\blas_l1\\test_zdotu_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zdotu_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zdotu_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zdotu_basic.dir/blas_l1/test_zdotu_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zdrot_basic.dir\\blas_l1\\test_zdrot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zdrot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zdrot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zdrot_basic.dir/blas_l1/test_zdrot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zdscal_basic.dir\\blas_l1\\test_zdscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zdscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zdscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zdscal_basic.dir/blas_l1/test_zdscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zrot_basic.dir\\blas_l1\\test_zrot_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zrot_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zrot_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zrot_basic.dir/blas_l1/test_zrot_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zrotg_basic.dir\\blas_l1\\test_zrotg_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zrotg_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zrotg_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zrotg_basic.dir/blas_l1/test_zrotg_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zscal_basic.dir\\blas_l1\\test_zscal_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zscal_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zscal_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zscal_basic.dir/blas_l1/test_zscal_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
+  "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_zswap_basic.dir\\blas_l1\\test_zswap_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l1\\test_zswap_basic.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l1/test_zswap_basic.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_zswap_basic.dir/blas_l1/test_zswap_basic.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build",
   "command": "C:\\PROGRA~1\\LLVM\\bin\\clang.exe -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -o tests\\CMakeFiles\\test_cgbmv_basic.dir\\blas_l2\\test_cgbmv_basic.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\blas_l2\\test_cgbmv_basic.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/blas_l2/test_cgbmv_basic.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/CMakeFiles/test_cgbmv_basic.dir/blas_l2/test_cgbmv_basic.c.obj"

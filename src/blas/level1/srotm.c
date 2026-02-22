@@ -28,18 +28,17 @@ void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param
     
     /* Extract rotation parameters based on flag */
     if (flag == -1) {
-        /* Both H matrices stored */
+        /* Both H matrices stored: H = [[h11, h12], [h21, h22]] */
         h11 = param[1]; h21 = param[2];
         h12 = param[3]; h22 = param[4];
     } else if (flag == 0) {
-        /* H = [[H11, H12], [H21, 1]] */
-        h11 = param[1]; h12 = param[3];
-        h21 = param[2];
-        h22 = 1.0f;
-    } else if (flag == 1) {
-        /* H = [[1, H12], [H21, H22]] */
+        /* H = [[1, h12], [h21, 1]]: diagonal fixed at 1, off-diagonal stored */
         h11 = 1.0f; h12 = param[3];
-        h21 = param[2]; h22 = param[4];
+        h21 = param[2]; h22 = 1.0f;
+    } else if (flag == 1) {
+        /* H = [[h11, 1], [-1, h22]]: off-diagonal fixed at +1/-1, diagonal stored */
+        h11 = param[1]; h12 = 1.0f;
+        h21 = -1.0f; h22 = param[4];
     } else {
         /* flag == -2: identity (no rotation) */
         return;

@@ -25,12 +25,13 @@ void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *pa
         h11 = param[1]; h21 = param[2];
         h12 = param[3]; h22 = param[4];
     } else if (flag == 0) {
-        h11 = param[1]; h12 = param[3];
-        h21 = param[2];
-        h22 = 1.0;
-    } else if (flag == 1) {
+        /* H = [[1, h12], [h21, 1]]: diagonal fixed at 1, off-diagonal stored */
         h11 = 1.0; h12 = param[3];
-        h21 = param[2]; h22 = param[4];
+        h21 = param[2]; h22 = 1.0;
+    } else if (flag == 1) {
+        /* H = [[h11, 1], [-1, h22]]: off-diagonal fixed at +1/-1, diagonal stored */
+        h11 = param[1]; h12 = 1.0;
+        h21 = -1.0; h22 = param[4];
     } else {
         return;
     }

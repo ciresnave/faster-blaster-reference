@@ -425,4 +425,12 @@ static inline double _Complex cpow(double _Complex z, double _Complex w) {
     return cexp(__builtin_complex(real_part, imag_part));
 }
 
+/* _Complex_I: float imaginary unit (= 0 + 1i).
+ * Normally defined by <complex.h> but we block the system <complex.h>
+ * to avoid Windows SDK struct-based complex conflicts.
+ * __builtin_complex is a Clang/GCC built-in, always available. */
+#ifndef _Complex_I
+#  define _Complex_I (__builtin_complex(0.0f, 1.0f))
+#endif
+
 #endif /* COMPLEX_MATH_BUILTINS_H */
