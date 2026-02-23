@@ -30,12 +30,14 @@
 ## Verified Step-by-Step Workflow
 
 ### Step 1️⃣: Check if C Implementation Exists
+
 ```bash
 # Look for real code (not stub) in src/blas/level2/<operation>.c
 grep -l "TODO\|stub\|unimplemented" src/blas/level2/*.c | wc -l
 ```
 
 **Operation Candidates with REAL code** (next priority):
+
 - SGEMV ✅ (verified, wrapped)
 - DGEMV ✅ (verified, wrapped)
 - SGBMV (check if real)
@@ -44,9 +46,11 @@ grep -l "TODO\|stub\|unimplemented" src/blas/level2/*.c | wc -l
 - STRMV (check if real)
 
 ### Step 2️⃣: Add Fortran Wrapper
+
 **File**: `src/blas/level2/blas_l2_fortran_wrappers.c`
 
 **Pattern**:
+
 ```c
 void sgemv_(char *trans, int *m, int *n, float *alpha, float *a, int *lda,
             float *x, int *incx, float *beta, float *y, int *incy) {
@@ -58,15 +62,18 @@ void sgemv_(char *trans, int *m, int *n, float *alpha, float *a, int *lda,
 ```
 
 **Rules**:
+
 - All parameters are pointers (Fortran convention)
 - Dereference before passing to C implementation
 - NULL checks for all pointers
 - Trailing underscore in function name
 
 ### Step 3️⃣: Add to CMakeLists.txt
+
 **File**: `CMakeLists.txt`
 
 Find section with BLAS Level 2 target_sources and add operation:
+
 ```cmake
 # In add_library(blas_lapack_reference ...) target_sources section:
 # Find: src/blas/level2/sgemv.c
@@ -74,6 +81,7 @@ Find section with BLAS Level 2 target_sources and add operation:
 ```
 
 ### Step 4️⃣: Build and Link-Test
+
 ```bash
 cd build-extended
 cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -81,11 +89,13 @@ ninja 2>&1 | tail -20  # Check for link errors
 ```
 
 **Expected output**:
+
 - ✅ 0 linker errors (all new wrapper symbols found)
 - ⚠️  Compile warnings OK (unused variables, etc.)
 - ❌ Linker errors = wrapper missing or C implementation has bugs
 
 ### Step 5️⃣: Run Test
+
 ```bash
 # Test should already exist: tests/test_<operation>_basic.c
 # Compile test:
@@ -99,10 +109,12 @@ clang -std=c23 -O2 test.o -o test.exe build-extended/libblas_lapack_reference.a
 ```
 
 **Expected output**:
+
 - ✅ "✓ ALL TESTS PASSED" or specific test results
 - ❌ Segfault or wrong results = debug C implementation
 
 ### Step 6️⃣: Commit Immediately
+
 ```bash
 git add -A
 git commit -m "Add <OPERATION> wrapper - verified and tested
@@ -116,6 +128,7 @@ Architecture: C reference + Fortran wrapper + test = atomic unit"
 ```
 
 **Commit message template**:
+
 ```
 Add <OPERATION> Fortran wrapper - verified working
 
@@ -140,6 +153,7 @@ One atomic commit per operation ensures data loss prevention.
 ## Current Status
 
 ### ✅ Completed
+
 - **SGEMV** (single-precision matrix-vector multiply)
   - Wrapper: functional
   - Test: PASSED
@@ -153,22 +167,24 @@ One atomic commit per operation ensures data loss prevention.
 ### ⏳ Next in Queue (BLAS L2 - 90 total operations)
 
 #### High Priority (likely have real implementations)
+
 1. **SGBMV/DGBMV/CGBMV/ZGBMV** (General banded matrix-vector, 4 ops)
    - Check: `src/blas/level2/sgbmv.c` exists? Is it real or stub?
-   
+
 2. **SGER/DGER/CGERU/ZGERU** (Rank-1 update, 6 ops total with conjugate variants)
    - Check: `src/blas/level2/sger.c`, `cger.c`, etc.
-   
+
 3. **SSYMV/DSYMV/CSYMV/ZSYMV** (Symmetric matrix-vector, 4 ops)
    - Check: `src/blas/level2/ssymv.c`
-   
+
 4. **STRMV/DTRMV/CTRMV/ZTRMV** (Triangular matrix-vector, 4 ops)
    - Check: `src/blas/level2/strmv.c`
-   
+
 5. **STRSV/DTRSV/CTRSV/ZTRSV** (Triangular system solve, 4 ops)
    - Check: `src/blas/level2/strsv.c`
 
 #### Complex Operations (Known Issues)
+
 - **CGEMV/ZGEMV** (Complex matrix-vector)
   - Status: ❌ Missing C implementations (stubs only)
   - Action: Skip for now, document as pending implementation
@@ -178,6 +194,7 @@ One atomic commit per operation ensures data loss prevention.
   - Action: Skip for now
 
 ### Blocked By
+
 - Complex number operations (CGEMV, ZGEMV, CHEMV, ZHEMV, etc.) lack C reference implementations
 - Decision: Implement real operations first, then address complex operations
 
@@ -186,6 +203,7 @@ One atomic commit per operation ensures data loss prevention.
 ## Diagnostic Commands
 
 ### Check if operation is stub or real implementation
+
 ```bash
 # Check file size and content
 Get-Content src/blas/level2/sgemv.c | Where-Object { $_ -match "TODO|stub|unimplemented" }
@@ -194,16 +212,19 @@ Get-Content src/blas/level2/sgemv.c | Where-Object { $_ -match "TODO|stub|unimpl
 ```
 
 ### Find all operation files
+
 ```bash
 ls src/blas/level2/*.c | ForEach-Object { $name = (Split-Path $_ -LeafBase); Write-Host "$name" }
 ```
 
 ### Check linker errors after adding wrapper
+
 ```bash
 cd build-extended && ninja 2>&1 | Select-String "undefined reference|unresolved external" | head -20
 ```
 
 ### Run single test and capture output
+
 ```bash
 ./test.exe 2>&1 | tee test_output.log
 # Then analyze log for PASSED/FAILED
@@ -214,7 +235,9 @@ cd build-extended && ninja 2>&1 | Select-String "undefined reference|unresolved 
 ## Critical Notes
 
 ### ⚠️ Complex Numbers are Blocked
+
 The 26 BLAS L2 operations that work with complex numbers (starting with C or Z) have missing C reference implementations:
+
 - CGEMV, ZGEMV (4)
 - CGERU, ZGERU, CGERC, ZGERC (4)
 - CHEMV, ZHEMV (2)
@@ -226,7 +249,9 @@ The 26 BLAS L2 operations that work with complex numbers (starting with C or Z) 
 **Decision**: Proceed with real operations first. Document complex operations as Phase 2.
 
 ### 🔑 Key Success Factor: Atomic Commits
+
 Every operation gets:
+
 1. C implementation (already exists)
 2. Fortran wrapper (you add)
 3. Test (already exists)
@@ -235,7 +260,9 @@ Every operation gets:
 This creates 30-60 minute recovery points. If anything breaks, only 1 operation is at risk.
 
 ### 📊 Tracking
+
 After each commit, you can verify progress:
+
 ```bash
 git log --oneline | head -10  # Show recent commits
 git log --grep="wrapper" --oneline | wc -l  # Count wrapper commits
@@ -259,5 +286,3 @@ git log --grep="wrapper" --oneline | wc -l  # Count wrapper commits
 
 **Last Updated**: 2025-02-14 (Session: First SGEMV/DGEMV implementation)  
 **Next Review**: After 5 more operations added
-
-

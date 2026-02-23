@@ -24,6 +24,7 @@ Phase 3 will focus on implementing and validating a strategic subset of LAPACK o
 ### Principle: Depth Before Breadth
 
 Rather than implementing all 840+ LAPACK stubs, focus on:
+
 - **Correctness**: Reference-quality implementations with extensive testing
 - **Completeness**: All precision variants (S/D/C/Z) for each operation
 - **Integration**: Verify interoperability with BLAS operations
@@ -58,6 +59,7 @@ Norms (16 operations):
 ```
 
 **Implementation Pattern**:
+
 ```c
 // Example: SLANGE (real single-precision general matrix norm)
 float slange_ref(char norm, int m, int n, const float *A, int lda) {
@@ -67,6 +69,7 @@ float slange_ref(char norm, int m, int n, const float *A, int lda) {
 ```
 
 **Test Strategy**:
+
 - Known matrix norms from textbooks
 - Symmetry properties (e.g., ||A|| = ||A^T|| for Frobenius)
 - Scaling properties (e.g., ||cA|| = |c| * ||A||)
@@ -94,6 +97,7 @@ Rotations (6 operations):
 ```
 
 **Implementation Pattern**:
+
 ```c
 // SLARFG: Generate elementary reflector H = I - tau*v*v^T/2
 // Given vector x = [alpha; x_rest], compute H, tau such that:
@@ -106,6 +110,7 @@ void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
 ```
 
 **Test Strategy**:
+
 - Verify orthogonality (H^T * H = I)
 - Verify reflection property (H*x has zeros in tail)
 - Numerical stability under extreme conditions
@@ -131,6 +136,7 @@ Scaling Operations (14 operations):
 ```
 
 **Implementation Pattern**:
+
 ```c
 // SLASCL: Scale matrix elements by CFROM/CTO
 void slascl_ref(char type, int kl, int ku, float cfrom, float cto,
@@ -141,6 +147,7 @@ void slascl_ref(char type, int kl, int ku, float cfrom, float cto,
 ```
 
 **Test Strategy**:
+
 - Verify invariants after scaling
 - Test overflow/underflow prevention
 - Different matrix types (full, triangular, banded)
@@ -168,6 +175,7 @@ Basic Utilities (22 operations):
 ```
 
 **Test Strategy**:
+
 - Straightforward testing (most are simple utilities)
 - Verify correctness of returned machine constants
 - Test parameter validation
@@ -196,12 +204,14 @@ Specialized:
 ```
 
 **Implementation Strategy**:
+
 - Use BLAS L1/L2/L3 operations as building blocks
 - SGETRF: Implement using partial pivoting with BLAS3 updates
 - SGETRI: Compute inverse via triangular solve
 - SGETRS: Direct triangular solves
 
 **Test Strategy**:
+
 - Solve known systems (identity matrix, etc.)
 - Verify L*U reconstruction of A
 - Compare computed solution with reference
@@ -233,11 +243,13 @@ Specialized variants:
 ```
 
 **Implementation Dependencies**:
+
 - LARFG (generate Householder)
 - LARFT (form triangular factor)
 - LARF (apply Householder)
 
 **Test Strategy**:
+
 - Verify orthogonality of Q (Q^T*Q ≈ I)
 - Reconstruct A = Q*R
 - Compare with LAPACK reference
@@ -277,6 +289,7 @@ int spotrf_ref(char uplo, int n, float *A, int lda) {
 ```
 
 **Test Strategy**:
+
 - Reconstruct A from factors
 - Solve test systems
 - Verify positive definiteness checking
@@ -303,6 +316,7 @@ Bidiagonalization:
 ```
 
 **Testing Strategy**:
+
 - Verify U*Sigma*V^T = A
 - Test rank computation
 - Verify orthogonality of U, V
@@ -333,10 +347,12 @@ Hermitian EVD:
 ```
 
 **Dependencies**:
+
 - Tridiagonalization (SYTRD)
 - Tridiagonal EVD (STEQR, STEBZ, STEIN)
 
 **Testing Strategy**:
+
 - Verify A*x = λ*x
 - Verify orthogonality of eigenvectors
 - Compare with known eigen pairs
@@ -380,28 +396,33 @@ Generalized EVD:
 ## Phase 3 Implementation Timeline
 
 ### Week 1: Core Auxiliary Functions
+
 - Days 1-2: Implement norms, condition estimation (16 ops)
 - Days 3-4: Implement Householder reflections (18 ops)
 - Days 5: Scaling and equilibration utilities (14 ops)
 - **Deliverable**: 48 auxiliary operations, comprehensive testing
 
 ### Week 2: Factorizations Part 1
+
 - Days 1-2: LU factorization (GETRF, GETRI, GETRS) + driver
 - Days 3-4: Cholesky factorization (POTRF, POTRI, POTRS)
 - Day 5: Testing and validation
 - **Deliverable**: 8 core factorizations, all precisions
 
 ### Week 3: Factorizations Part 2 & Eigenvalue Prep
+
 - Days 1-3: QR factorization (GEQRF, ORGQR, ORMQR, GEQP3)
 - Days 4-5: SVD and bidiagonalization
 - **Deliverable**: 16 more factorizations, SVD working
 
 ### Week 4: Eigenvalue Solvers
+
 - Days 1-4: Symmetric/Hermitian eigenvalue (SYEV, HEEV, XEEVD, XEEVX)
 - Day 5: Validation and benchmarking
 - **Deliverable**: 12+ eigenvalue operations
 
 ### Week 5: Polish & Generalize
+
 - Days 1-3: General eigenvalue (GEEV)
 - Days 4-5: Generalized eigenvalue (SYGV, CHEGV)
 - **Deliverable**: Complete eigenvalue solver suite
@@ -425,6 +446,7 @@ tests/
 ### Test Patterns
 
 Each test will:
+
 1. Generate test matrix (known properties)
 2. Call LAPACK operation
 3. Verify mathematical properties (A = L*U, Q^T*Q = I, etc.)
@@ -441,14 +463,16 @@ Each test will:
 
 ## Success Criteria for Phase 3
 
-### Per Operation:
+### Per Operation
+
 - [ ] Reference implementation in C23
 - [ ] All precision variants (S/D/C/Z) working
 - [ ] Test cases pass with numerical tolerance
 - [ ] Builds cleanly (warnings only expected)
 - [ ] Git history clean with descriptive commits
 
-### Overall Phase 3:
+### Overall Phase 3
+
 - [ ] 250 LAPACK operations implemented
 - [ ] 250+ test cases with 100% pass rate
 - [ ] Library builds cleanly
@@ -459,13 +483,15 @@ Each test will:
 
 ## Dependencies & Prerequisites
 
-### ✅ Already Available:
+### ✅ Already Available
+
 - BLAS L1/L2/L3 operations (all tested)
 - Build infrastructure (CMake + Ninja)
 - Test framework pattern (proven successful)
 - C23 compiler support (Clang/GCC)
 
-### To Be Created:
+### To Be Created
+
 - LAPACK-specific test utilities
 - Reference matrix generation functions
 - Eigenvalue/singular value comparison tools
@@ -486,12 +512,14 @@ Each test will:
 ## Phase 4 & Beyond
 
 ### Phase 4: Advanced LAPACK Operations (250+ operations)
+
 - Banded matrix operations
 - Packed storage formats  
 - Triangular/symmetric specialized routines
 - Iterative refinement and error bounds
 
 ### Phase 5: Integration & Performance
+
 - Profile and optimize critical paths
 - Integrate with faster-blaster dispatcher
 - Benchmark against vendor libraries
@@ -517,4 +545,3 @@ Phase 3 represents the transition from core linear algebra (BLAS) to advanced de
 **Prepared by**: Copilot Agent  
 **Date**: February 19, 2026  
 **Status**: ✅ READY FOR APPROVAL & EXECUTION
-

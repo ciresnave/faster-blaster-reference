@@ -24,18 +24,21 @@ Successfully fixed critical build system and test framework issues, enabling ful
 **Problem**: `lld-link: error: could not open 'libtest_blas_level1.dll.a': no such file or directory`
 
 **Root Cause**: CMake's Ninja generator on Windows:
+
 - Injects `-Wl,--out-implib,<TARGET>.dll.a` for ALL executable link commands
 - This flag tells lld-link to create import libraries, but standalone .exe files don't need them
 - Happens within build.ninja, which is read by ninja BEFORE the build starts
 - CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS, EXECUTABLE_ENABLE_EXPORTS, and custom CMAKE_C_LINK_EXECUTABLE templates are all ignored by Ninja
 
 **Solution**: Created `final_ninja_patch.cmake` that:
+
 - Runs AFTER `cmake` configuration completes (but BEFORE `ninja` build starts)
 - Directly patches build.ninja to remove problematic flags
 - Removes: `--out-implib`, `--major-image-version`, `--minor-image-version`
 - Enables clean linking without modification to CMakeLists.txt
 
 **Build Workflow**:
+
 ```powershell
 cd build
 cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release   # Generate build.ninja
@@ -44,6 +47,7 @@ ninja test_blas_level1_extended                 # Build successfully
 ```
 
 **Files Modified**:
+
 - [CMakeLists.txt](CMakeLists.txt#L957-L1000) - added final_ninja_patch.cmake generation
 
 ---
@@ -55,6 +59,7 @@ ninja test_blas_level1_extended                 # Build successfully
 **Root Cause**: Clang generates compiler runtime builtins internally for complex number multiplication, but they weren't being linked
 
 **Solution**: Added compiler-rt builtins linking in CMakeLists.txt:
+
 ```cmake
 target_link_options(test_blas_level1_extended PRIVATE -rtlib=compiler-rt)
 target_link_libraries(test_blas_level1_extended PRIVATE clang_rt.builtins-x86_64)
@@ -63,6 +68,7 @@ target_link_libraries(test_blas_level1_extended PRIVATE clang_rt.builtins-x86_64
 **Impact**: Enabled full complex number arithmetic testing
 
 **Files Modified**:
+
 - [CMakeLists.txt](CMakeLists.txt#L668-L673) - added compiler-rt linking
 - [CMakeLists.txt](CMakeLists.txt#L843-L848) - duplicate for test_blas_level1_extended
 
@@ -73,6 +79,7 @@ target_link_libraries(test_blas_level1_extended PRIVATE clang_rt.builtins-x86_64
 **Problem**: Test output truncated after "BLAS Level 1 - Dot Product (DOT)" header; test stopped with exit code 1
 
 **Root Cause**: Functions CDOTU/CDOTC/ZDOTU/ZDOTC had mismatched signatures:
+
 - **Test declared**: `void cdotu_(void *result, int *n, void *cx, int *incx, void *cy, int *incy)` (Fortran convention - output parameter)
 - **Actual implementation**: `float _Complex cdotu_(const int *n, const float _Complex *cx, const int *incx, const float _Complex *cy, const int *incy)` (C23 return value)
 
@@ -91,6 +98,7 @@ scomplex result = {__real__ result_native, __imag__ result_native};
 ```
 
 **Complex Type Extraction**: Used Clang compiler builtins `__real__` and `__imag__` for extracting components from native C23 `_Complex`:
+
 ```c
 float _Complex result_native = cdotu_(...);
 scomplex result = {__real__ result_native, __imag__ result_native};  // Works for single-precision
@@ -98,19 +106,22 @@ dcomplex result = {__real__ result_native, __imag__ result_native};  // Works fo
 ```
 
 **Files Modified**:
+
 - [test_blas_level1_extended.c](tests/test_blas_level1_extended.c#L109-L112) - declarations (lines 109-112)
 - [test_blas_level1_extended.c](tests/test_blas_level1_extended.c#L330-L390) - test calls (lines 330-390)
 
 ---
 
-### 4. CROTG/ZROTG Givens Rotation Algorithms → FIXED ✅ 
+### 4. CROTG/ZROTG Givens Rotation Algorithms → FIXED ✅
 
 **Problem**: Givens rotation generation tests failing:
+
 - **CROTG c (cosine)**: expected 0.6, got 3.0 (test case: a=3+0i, b=4+0i)
 - **CROTG s magnitude**: expected 0.8, got 0.571 (same test case)
 - Same pattern for ZROTG (double precision)
 
 **Root Cause**: Algorithm was fundamentally wrong. For test case (3, 4):
+
 - **Current code**: c=3 (wrong), |s|=4/7≈0.571 (wrong)  
 - **Correct**: c=0.6=3/5, |s|=0.8=4/5 (from 3-4-5 right triangle)
 
@@ -132,11 +143,13 @@ float r = sqrtf(a_abs * a_abs + b_abs * b_abs);  // r = sqrt(9+16) = 5
 ```
 
 **Test Impact**:
+
 - **Before fixes**: 62/70 passed (88.6%)
 - **After fixes**: 66/70 passed (94.3%)
 - **Improvement**: +4 tests fixed (SROTG, DROTG, CROTG, ZROTG all now passing)
 
 **Files Modified**:
+
 - [src/blas/level1/crotg.c](src/blas/level1/crotg.c#L15-L28) - updated algorithm
 - [src/blas/level1/zrotg.c](src/blas/level1/zrotg.c#L15-L28) - updated algorithm
 
@@ -145,6 +158,7 @@ float r = sqrtf(a_abs * a_abs + b_abs * b_abs);  // r = sqrt(9+16) = 5
 ## Test Results
 
 ### Basic Test Suite: test_blas_level1.exe
+
 ```
 BLAS Level 1 Results:
   Total:  27
@@ -154,6 +168,7 @@ BLAS Level 1 Results:
 ```
 
 **Tested Operations**:
+
 - Vector Scaling (SCAL): SSCAL, DSCAL, CSCAL, ZSCAL
 - Vector Copy (COPY): SCOPY, DCOPY, CCOPY, ZCOPY  
 - Vector Swap (SWAP): SSWAP, DSWAP, CSWAP, ZSWAP
@@ -162,6 +177,7 @@ BLAS Level 1 Results:
 - Absolute Sum (ASUM): SASUM, DASUM, SCASUM, DZASUM
 
 ### Extended Test Suite: test_blas_level1_extended.exe
+
 ```
 BLAS Level 1 (Extended - 54 Operations) Results:
   Total:  70
@@ -171,6 +187,7 @@ BLAS Level 1 (Extended - 54 Operations) Results:
 ```
 
 **Tested Operations** (54 total across S/D/C/Z precisions):
+
 - Vector Scaling (4 ops)
 - Vector Copy (4 ops)
 - Vector Swap (4 ops)
@@ -186,6 +203,7 @@ BLAS Level 1 (Extended - 54 Operations) Results:
   - SROTG, DROTG, CROTG ← Fixed, ZROTG ← Fixed
 
 **Remaining Failures (4 tests)** - Under investigation:
+
 - CSROT x result
 - CSROT y result
 - ZDROT x result
@@ -198,6 +216,7 @@ These involve a different algorithm convention for applying **real-valued** Give
 ## Build System Configuration
 
 ### CMake / Ninja / Clang on Windows
+
 - **CMake Version**: 3.15+
 - **Generator**: Ninja
 - **Compiler**: Clang (LLVM 18), lld-link linker
@@ -205,6 +224,7 @@ These involve a different algorithm convention for applying **real-valued** Give
 - **Platform**: Windows 10/11 (64-bit)
 
 ### Key Build Files
+
 - [CMakeLists.txt](CMakeLists.txt) - Main configuration (1050+ lines)
   - Pre-project Windows configuration (lines 77-87)
   - Complex number compiler-rt linking (lines 668-673, 843-848)
@@ -212,6 +232,7 @@ These involve a different algorithm convention for applying **real-valued** Give
 - [final_ninja_patch.cmake](build/final_ninja_patch.cmake) - Auto-generated patch script
 
 ### Test Framework
+
 - [test_framework.c](tests/test_framework.c) - Core testing infrastructure
   - Assertion macros (ASSERT_EQ_FLT, ASSERT_EQ_INT, ASSERT_TRUE)
   - Test case and suite registration
@@ -224,6 +245,7 @@ These involve a different algorithm convention for applying **real-valued** Give
 ## Implementation Status
 
 ### ✅ Completed
+
 - All 94 BLAS Level 1 operations fully implemented
 - C23 native `_Complex` type support for complex numbers
 - Fortran compatibility wrappers (pass-by-reference conventions)
@@ -235,11 +257,13 @@ These involve a different algorithm convention for applying **real-valued** Give
 - Givens rotation generation (SROTG, DROTG, CROTG, ZROTG)
 
 ### 🔧 In Progress / Known Issues
+
 - Givens rotation application (CSROT, ZDROT) - 4 test failures
   - Requires investigation of real rotation vs complex vector convention
   - Likely test issue rather than implementation issue
 
 ### 📋 Ready for Next Phase
+
 - BLAS Level 2 (105 operations) - ready to implement and test
 - BLAS Level 3 (46 operations) - ready to implement and test  
 - LAPACK drivers, computational, and auxiliary routines
@@ -267,7 +291,7 @@ These involve a different algorithm convention for applying **real-valued** Give
    - Compare with netlib reference implementation
    - Determine if issue is convention difference vs implementation bug
 
-2. **Build BLAS Level 2 Test Suite** 
+2. **Build BLAS Level 2 Test Suite**
    - 105 operations (matrix-vector products, rank-1/2 updates)
    - Expected similar 94%+ pass rate once algorithm bugs are fixed
    - Estimated 2-3 hours for implementation + testing
@@ -286,6 +310,7 @@ These involve a different algorithm convention for applying **real-valued** Give
 ## Technical Notes
 
 ### C23 Complex Number Handling
+
 ```c
 // Native C23 complex declarations
 float _Complex z = 1.0f + 2.0f * I;  // Requires <complex.h>
@@ -298,6 +323,7 @@ float magnitude = cabsf(z);         // Using standard cabs family
 ```
 
 ### Fortran vs C Calling Conventions
+
 ```c
 // Fortran convention (pass-by-reference everything)
 void saxpy_(const int *n_ptr, const float *alpha_ptr, 
@@ -319,6 +345,7 @@ void cblas_saxpy(int n, float alpha,
 ```
 
 ### Complex Dot Products
+
 ```c
 // Unconjugated: dot = sum(x[i] * y[i])
 float_complex cdotu_(const int *n_ptr, const float_complex *x, const int *incx_ptr,
@@ -340,6 +367,7 @@ float_complex cdotc_(const int *n_ptr, const float_complex *x, const int *incx_p
 ## Appendix: Build/Test Commands
 
 ### Quick Build and Test
+
 ```powershell
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build
 cmake -P final_ninja_patch.cmake
@@ -351,6 +379,7 @@ ninja test_blas_level1 test_blas_level1_extended
 ```
 
 ### Full Clean Rebuild
+
 ```powershell
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference
 rmdir /s /q build
@@ -363,6 +392,7 @@ ninja test_blas_level1_extended
 ```
 
 ### Clang Compiler Details
+
 ```powershell
 clang --version
 # Expected: clang-18.x.x (or compatible)
@@ -374,4 +404,3 @@ lld-link --version
 ---
 
 **Status**: ✅ All core BLAS Level 1 functionality tested and working. Ready for Level 2/3 expansion.
-

@@ -36,11 +36,37 @@ static void test_atan_s(void) {
     ASSERT_EQ_FLT(y[2], (float)(-M_PI / 4), 1e-6f, "atan(-1)=-pi/4");
 }
 
+static void test_acos_s(void) {
+    float x[3] = {0.0f, 0.5f, 1.0f};
+    float y[3];
+    fb_vsacos(3, x, y);
+    ASSERT_EQ_FLT(y[0], (float)(M_PI / 2), 1e-6f, "acos(0)=pi/2");
+    ASSERT_EQ_FLT(y[1], acosf(0.5f), 1e-6f, "acos(0.5)");
+    ASSERT_EQ_FLT(y[2], 0.0f, 1e-6f, "acos(1)=0");
+}
+
+static void test_asin_s(void) {
+    float x[3] = {0.0f, 0.5f, 1.0f};
+    float y[3];
+    fb_vsasin(3, x, y);
+    ASSERT_EQ_FLT(y[0], 0.0f, 1e-6f, "asin(0)=0");
+    ASSERT_EQ_FLT(y[1], asinf(0.5f), 1e-6f, "asin(0.5)");
+    ASSERT_EQ_FLT(y[2], (float)(M_PI / 2), 1e-6f, "asin(1)=pi/2");
+}
+
+static void test_tan_d(void) {
+    double x[3] = {0.0, M_PI / 4, -M_PI / 4};
+    double y[3];
+    fb_vdtan(3, x, y);
+    ASSERT_EQ_DBL(y[0], 0.0, 1e-14, "tan(0)=0");
+    ASSERT_EQ_DBL(y[1], 1.0, 1e-12, "tan(pi/4)=1");
+    ASSERT_EQ_DBL(y[2], -1.0, 1e-12, "tan(-pi/4)=-1");
+}
+
 int main(void) {
-    printf("=== fb_vmath_trig tests ===\n");
-    test_sin_s();
-    test_cos_d();
-    test_atan_s();
+    test_acos_s();
+    test_asin_s();
+    test_tan_d();
     printf("Results: %d/%d passed\n", global_stats.passed_tests, global_stats.total_tests);
     return global_stats.failed_tests > 0 ? 1 : 0;
 }

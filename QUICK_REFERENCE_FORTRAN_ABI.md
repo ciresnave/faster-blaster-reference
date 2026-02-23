@@ -3,6 +3,7 @@
 ## TL;DR
 
 ✅ **All Fortran-style wrapper functions exist in the library**
+
 - 189+ symbols verified in `libblas_lapack_reference.a`
 - Each operation file contains both `*_ref()` (C) and `*_()` (Fortran) functions
 - No code changes needed
@@ -53,6 +54,7 @@ void zcopy_(const int *n, const double_complex *x, const int *incx,
 ## Usage Examples
 
 ### Fortran-Style Calls (Pass-by-Pointer)
+
 ```c
 #include <blas_reference.h>
 
@@ -68,12 +70,14 @@ saxpy_(&n, &alpha, x, &incx, y, &incy);
 ```
 
 ### C-Style Calls (Direct Reference Implementation)
+
 ```c
 // Or call the C reference implementation directly
 saxpy_ref(n, alpha, x, incx, y, incy);
 ```
 
 ### Complex Number Example
+
 ```c
 #include <blas_reference.h>
 #include <complex.h>
@@ -95,6 +99,7 @@ caxpy_(&n, &alpha, x, &incx, y, &incy);
 ## Build Commands
 
 ### Build the Library
+
 ```bash
 cd faster-blaster-reference
 mkdir build-extended
@@ -104,6 +109,7 @@ ninja
 ```
 
 ### Build and Run Fortran Wrapper Tests
+
 ```bash
 cd faster-blaster-reference/build-extended
 ninja test_fortran_wrappers
@@ -111,6 +117,7 @@ ninja test_fortran_wrappers
 ```
 
 ### Verify Symbols Exist
+
 ```bash
 # List all Fortran wrapper symbols (ending with _)
 llvm-nm build-extended/libblas_lapack_reference.a | grep "_$" | wc -l
@@ -141,6 +148,7 @@ Each BLAS operation file (src/blas/level1/*.c) contains:
 ```
 
 **Pattern**: For each operation `{op}`:
+
 1. `{op}_ref()` - Pure C, call with values
 2. `{op}_()` - Fortran wrapper, call with pointers
 
@@ -149,6 +157,7 @@ Each BLAS operation file (src/blas/level1/*.c) contains:
 ## Available Operations
 
 ### BLAS Level 1 (91 operations)
+
 - **Rotations**: ROT, ROTG, ROTM, ROTMG
 - **Vector Ops**: AXPY, COPY, SWAP, SCAL
 - **Norms**: NRM2, ASUM
@@ -158,12 +167,14 @@ Each BLAS operation file (src/blas/level1/*.c) contains:
 - **All Precisions**: S (float), D (double), C (complex), Z (double complex)
 
 ### BLAS Level 2 (104 operations)
+
 - General matrix-vector: GEMV, GBM, GER
 - Symmetric: SYR, SYM
 - Hermitian: HEEV, HER, HPM (complex only)
 - Triangular: TRMV, TRSV, TPM
 
 ### BLAS Level 3 (46 operations)
+
 - General matrix multiply: GEMM
 - Symmetric: SYMM, SYR2K
 - Hermitian: HEMM (complex only)
@@ -175,15 +186,20 @@ Each BLAS operation file (src/blas/level1/*.c) contains:
 ## Common Questions
 
 ### Q: Are the Fortran wrappers really there?
+
 **A**: Yes! Verified with `llvm-nm libblas_lapack_reference.a` - 189+ symbols confirmed.
 
 ### Q: Do I need to call `*_ref` or `*_`?
+
 **A**: Either works:
+
 - Call `*_()` (Fortran style) if calling from Fortran or using Fortran convention
 - Call `*_ref()` (C style) if calling from C with direct parameters
 
 ### Q: Why does my code say the symbol is missing?
+
 **A**: This usually means:
+
 1. Wrong library path in linker
 2. Outdated library build
 3. Symbol resolution failure in your build system
@@ -191,7 +207,9 @@ Each BLAS operation file (src/blas/level1/*.c) contains:
 **Solution**: Rebuild the library and verify with `llvm-nm`.
 
 ### Q: How do I link against the library?
-**A**: 
+
+**A**:
+
 ```bash
 # GCC/Clang
 clang myprogram.c -Lpath/to/build-extended -lblas_lapack_reference -lm
@@ -254,16 +272,19 @@ Success Rate: 100.0%
 ## Key Takeaways
 
 ✅ **BLAS Fortran wrappers are ALREADY implemented**
+
 - No missing symbols
 - All 189+ functions verified present in compiled library
 - Ready to use for Fortran or Fortran-compatible code
 
 ✅ **Architecture is optimal**
+
 - Single implementation per operation (reference)
 - Thin wrapper for Fortran compatibility
 - Zero performance overhead
 
 ✅ **Testing confirms functionality**
+
 - New test suite `test_fortran_wrappers` validates all wrappers
 - 9+ critical operations verified working
 - All data types (S/D/C/Z) covered
@@ -273,4 +294,3 @@ Success Rate: 100.0%
 **Status**: ✅ COMPLETE AND VERIFIED  
 **Last Updated**: 2024-02-14  
 **Library State**: Ready for Production
-

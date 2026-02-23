@@ -5,6 +5,7 @@
 **Status**: Infrastructure blocker identified and documented. Code prepared, but build blocked by Windows SDK incompatibility.
 
 **Progress Achieved**:
+
 - ✅ 576+ complex LAPACK files updated with systematic include fixes
 - ✅ 61 BLAS files cleaned of Windows SDK complex.h includes
 - ✅ Comprehensive analysis of root cause documented
@@ -18,10 +19,12 @@
 ### Root Cause: Incompatible Complex Type Systems
 
 **The Conflict**:
+
 - **C23 Native** (Clang): `float _Complex`, `double _Complex` (compiler built-ins, ABI standard)
 - **Windows SDK**: `_Fcomplex`, `_Dcomplex` (struct-based, incompatible at function call boundary)
 
 **Example Error**:
+
 ```
 error: passing 'const _Complex double' to parameter of type '_Dcomplex' 
         (aka 'struct _C_double_complex')
@@ -40,15 +43,19 @@ error: passing 'const _Complex double' to parameter of type '_Dcomplex'
 ## What We Fixed
 
 ### 1. BLAS Files (61 files)
+
 Removed `#include <complex.h>` from:
+
 - BLAS Level 1 complex operations (crot, csrot, cranges, etc.)
 - BLAS Level 2 complex operations (cgemv, chemv, cher, etc.)
 - BLAS Level 3 complex operations (cgemm, chemm, cherk, etc.)
 
 ### 2. LAPACK Files (576 files)
+
 Updated systematic replacement of `#include <complex.h>` with include path remapping
 
 ### 3. Infrastructure Created
+
 - `include/complex_math_builtins.h`: Wrapper for Clang built-in complex functions
 - CMakeLists.txt documentation of the blocker
 - Comprehensive include fixing scripts
@@ -58,21 +65,25 @@ Updated systematic replacement of `#include <complex.h>` with include path remap
 ## Solution Paths Explored (And Why They Failed)
 
 ### Approach 1: Include Guard Prevention
+
 **Idea**: Define `_COMPLEX_H` before headers are processed to prevent Windows SDK's complex.h
 
 **Result**: ❌ Windows SDK uses different guard macros; doesn't work
 
 ### Approach 2: Function Declarations Without Headers
+
 **Idea**: `extern double cabs(double _Complex);` without including any headers
 
 **Result**: ❌ Compiler automatically pulls in Windows SDK's complex.h to resolve extern declarations
 
 ### Approach 3: Selective Header Inclusion
+
 **Idea**: Include only `<stddef.h>` and `<math.h>`, not `<complex.h>`
 
 **Result**: ❌ Even `<math.h>` paths eventually lead to Windows SDK's complex.h through indirect includes
 
 ### Approach 4: Custom Type Wrappers
+
 **Idea**: Create duplicate functions with different names (e.g., `_fb_cabs` instead of `cabs`)
 
 **Result**: Would require changing 1000+ function calls across BLAS/LAPACK; not practical
@@ -82,7 +93,9 @@ Updated systematic replacement of `#include <complex.h>` with include path remap
 ## Real Solutions (Requiring Deeper Work)
 
 ### Option A1: Full Custom Complex Library (High Effort)
+
 Implement all complex math functions entirely from scratch using only:
+
 - Clang intrinsics (`__real__`, `__imag__`)
 - Standard math functions (`hypot`, `sqrt`, etc.)
 - No extern declarations, no Windows SDK dependencies
@@ -91,8 +104,10 @@ Implement all complex math functions entirely from scratch using only:
 **Benefit**: Complete independence from Windows SDK
 
 ### Option A2: Real-Precision Only (Medium Effort, Immediate Benefit)
-Filter CMakeLists.txt to exclude complex-precision LAPACK (c* and z* files)
-- Include only real-precision LAPACK (s* and d* operations)
+
+Filter CMakeLists.txt to exclude complex-precision LAPACK (c*and z* files)
+
+- Include only real-precision LAPACK (s*and d* operations)
 - Bypasses entire complex type issue
 - Enables ~500 additional operations immediately
 
@@ -100,7 +115,9 @@ Filter CMakeLists.txt to exclude complex-precision LAPACK (c* and z* files)
 **Benefit**: Double the operations count without complex issues
 
 ### Option A3: Dual Compilation Context (Medium Effort)
+
 Create two separate libraries:
+
 - `libblas_reference.a`: BLAS + Real LAPACK (uses our headers)
 - `libblas_lapack_complex.a`: Complex LAPACK only (explicitly includes Windows SDK complex.h, accepts struct types)
 
@@ -112,12 +129,14 @@ Create two separate libraries:
 ## Current Codebase State
 
 **What Builds**:
+
 - ✅ BLAS: 1,008 operations (all, buildable) — **IF** we remove `#include <complex.h>` guards
 - ❌ LAPACK Drivers: 332 operations (blocked)
 - ❌ LAPACK Computational: 921 operations (blocked)
 - ✅ LAPACK Auxiliary: 691 operations (partial, real-precision only)
 
 **Known Issues**:
+
 - 576 LAPACK files have updated include paths (ready to use once headers fixed)
 - 61 BLAS files cleaned but need function declarations
 - complex_math_builtins.h framework in place but needs implementation
@@ -126,7 +145,8 @@ Create two separate libraries:
 
 ## Recommendations
 
-### For Immediate Progress (4-6 hours):
+### For Immediate Progress (4-6 hours)
+
 1. Implement **Option A2 (Real-Precision LAPACK Only)**
    - Filter complex-precision operations in CMakeLists.txt  
    - Enables 500+ new operations immediately
@@ -134,7 +154,8 @@ Create two separate libraries:
 
 2. Commit and document as "BLAS + Real-LAPACK Complete"
 
-### For Complete Solution (2+ days):
+### For Complete Solution (2+ days)
+
 1. Implement **Option A1 (Full Custom Complex Library)**
    - Create standalone complex_mathematics.h with all operations
    - Test against existing implementations
@@ -149,12 +170,14 @@ Create two separate libraries:
 ## Files Changed This Session
 
 **Created**:
+
 - `include/complex_math_builtins.h` (placeholder framework)
 - `fix_complex_lapack_systematic.py` (576-file fixer)
 - `remove_all_complex_h.py` (61-file BLAS cleaner)
 - CMakeLists.txt detailed blocker documentation
 
 **Updated**:
+
 - 576 LAPACK files (include path fixes)
 - 61 BLAS files (removed Windows SDK includes)
 - `include/blas_complex.h` (minimal C23 types only)
@@ -181,6 +204,7 @@ Create two separate libraries:
 ## Next Steps
 
 **If Continuing Option A**:
+
 1. Choose one of the three solution paths above
 2. Estimate effort: 4 hours (A2) to 40 hours (A1)
 3. Implement chosen approach
@@ -188,6 +212,7 @@ Create two separate libraries:
 5. Test full library build (2,261 operations)
 
 **If Pivoting**:
+
 1. Document decision rationale
 2. Implement Option B (Real-Precision Fast Track) or Option C (Hybrid)
 3. Mark infrastructure work as "Phase 5b: Complex Type Architecture Refactor" in ROADMAP
@@ -198,5 +223,3 @@ Create two separate libraries:
 **Lines of Infrastructure Code**: 576+ LAPACK files + 61 BLAS files + 500 LOC new headers  
 **Git Commits**: 5+ analysis and fix commits  
 **Problem Root Cause**: Identified and thoroughly documented
-
-

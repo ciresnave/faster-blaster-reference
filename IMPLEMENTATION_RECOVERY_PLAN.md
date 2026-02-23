@@ -27,6 +27,7 @@
 ### Priority Order (by dependency chain)
 
 **Stage 1: Foundation Level 2 Operations**
+
 1. ✅ **SGEMV, DGEMV, CGEMV, ZGEMV** (4 ops) - General matrix-vector multiply
 2. ⏳ **SGER, DGER, CGERU, CGERU, ZGER, ZGERU** (6 ops) - General rank-1 update
 3. ⏳ **SSYMV, DSYMV, CSYMV, ZSYMV** (4 ops) - Symmetric matrix-vector multiply
@@ -60,12 +61,14 @@
 ### Example: Implementing SGEMV (Single Precision General Matrix-Vector Multiply)
 
 #### Step 1: Verify Source Implementation
+
 ```bash
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\blas\level2\
 cat sgemv.c  # Verify implementation exists
 ```
 
 #### Step 2: Clean Build to Regenerate Symbols
+
 ```bash
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\
 rm -rf build-extended
@@ -76,6 +79,7 @@ ninja libblas_lapack_reference.a
 ```
 
 #### Step 3: Verify Symbol Compiled
+
 ```bash
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended
 llvm-nm libblas_lapack_reference.a | Select-String "sgemv_ref"
@@ -84,7 +88,9 @@ llvm-nm libblas_lapack_reference.a | Select-String "sgemv_ref"
 ```
 
 #### Step 4: Create Test File
+
 Create `tests/test_sgemv_basic.c`:
+
 ```c
 #include <stdio.h>
 #include <blas_reference.h>
@@ -120,6 +126,7 @@ int main() {
 ```
 
 #### Step 5: Build & Run Test
+
 ```bash
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended
 gcc -I../include -L. tests/test_sgemv_basic.c -o test_sgemv_basic -lblas_lapack_reference
@@ -128,12 +135,14 @@ gcc -I../include -L. tests/test_sgemv_basic.c -o test_sgemv_basic -lblas_lapack_
 ```
 
 #### Step 6: Verify with llvm-nm
+
 ```bash
 llvm-nm libblas_lapack_reference.a | Select-String "sgemv_ref"
 # Must show non-zero size (successful compilation)
 ```
 
 #### Step 7: Git Commit
+
 ```bash
 cd c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\
 git add src/blas/level2/sgemv.c tests/test_sgemv_basic.c
@@ -146,6 +155,7 @@ git commit -m "Implement SGEMV (single precision BLAS L2) with correctness test
 ```
 
 #### Step 8: Move to Next Precision Variant
+
 Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 
 ---
@@ -166,6 +176,7 @@ Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 ## 🚨 Prevention: Why This Matters
 
 **Previous Disaster**:
+
 - 1,810 skeleton files generated without testing
 - Overwrite working implementations
 - No git commits between generation and discovery (1 month later)
@@ -173,6 +184,7 @@ Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 - **Result**: ~1,600 operations lost, must rebuild from scratch
 
 **This Time - Safeguards**:
+
 1. **Immediate Testing**: Each operation tested locally BEFORE commit
 2. **Immediate Commits**: Git commit after every successful test
 3. **Symbol Verification**: `llvm-nm` validates actual compilation
@@ -239,5 +251,3 @@ Repeat for DGEMV, CGEMV, ZGEMV (double, complex single, complex double)
 ---
 
 **Next Action**: Begin implementing SGEMV (first of BLAS L2)
-
-

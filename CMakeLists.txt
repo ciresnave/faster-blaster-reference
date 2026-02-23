@@ -285,6 +285,14 @@ file(GLOB LAPACK_DRIVER_SOURCES "src/lapack/drivers/*.c")
 file(GLOB LAPACK_COMP_SOURCES "src/lapack/computational/*.c")
 file(GLOB LAPACK_AUX_SOURCES "src/lapack/auxiliary/*.c")
 
+# Phase 2: Extended operations (Math, RNG, Unified LA, Sparse, FFT, Parallel)
+file(GLOB MATH_EXT_SOURCES   "src/math/*.c")
+file(GLOB RNG_SOURCES        "src/rng/*.c")
+file(GLOB UNIFIED_SOURCES    "src/unified/*.c")
+file(GLOB SPARSE_SOURCES     "src/sparse/*.c")
+file(GLOB FFT_SOURCES        "src/fft/*.c")
+file(GLOB PARALLEL_SOURCES   "src/parallel/*.c")
+
 # Filter out placeholder files AND level2/level3 stubs that duplicate level1
 list(FILTER BLAS_L1_SOURCES EXCLUDE REGEX "placeholder")
 # Exclude old partial complex implementations that have duplicate symbols with _ref.c files
@@ -301,6 +309,9 @@ list(FILTER BLAS_L3_SOURCES EXCLUDE REGEX "placeholder")
 # ✅ PHASE 2b: Complex BLAS Level 3 now enabled - cgemm, chemm, herk, her2k, symm, syrk, syr2k, trmm, trsm with C/Z variants
 
 list(FILTER LAPACK_DRIVER_SOURCES EXCLUDE REGEX "placeholder")
+# Exclude gbtrf_ref.c: uses non-LAPACK band storage convention (diag at row kl instead of kl+ku).
+# The correct LAPACK-convention implementations are in computational/sgbtrf.c, dgbtrf.c, etc.
+list(FILTER LAPACK_DRIVER_SOURCES EXCLUDE REGEX "gbtrf_ref\\.c$")
 list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "auxiliary/(dscal|sscal|zscal|daxpy|saxpy|dswap|sswap|ddot|sdot|daxpy|dnrm2|snrm2|dasum|sasum|isamax|idamax)\\.c$")  # Level1 duplicates
@@ -316,6 +327,13 @@ set(ALL_SOURCES
     ${LAPACK_DRIVER_SOURCES}
     ${LAPACK_COMP_SOURCES}
     ${LAPACK_AUX_SOURCES}
+    # Phase 2: Extended operations
+    ${MATH_EXT_SOURCES}
+    ${RNG_SOURCES}
+    ${UNIFIED_SOURCES}
+    ${SPARSE_SOURCES}
+    ${FFT_SOURCES}
+    ${PARALLEL_SOURCES}
 )
 
 # ============================================================================

@@ -3,6 +3,7 @@
 ## BLAS Level 1: 56 Operations
 
 ### Rotation Operations (14)
+
 - [ ] SROTG - Generate Givens rotation (single precision)
 - [ ] DROTG - Generate Givens rotation (double precision)
 - [ ] CROTG - Generate Givens rotation (complex single)
@@ -19,6 +20,7 @@
 - [ ] DROTM - Apply modified Givens rotation (double)
 
 ### Vector Operations (32)
+
 - [ ] SSWAP - Swap vectors (single)
 - [ ] DSWAP - Swap vectors (double)
 - [ ] CSWAP - Swap vectors (complex single)
@@ -53,12 +55,14 @@
 - [ ] DZASUM - Sum of absolute values (complex double, returns real)
 
 ### Indexing Operations (4)
+
 - [ ] ISAMAX - Index of maximum absolute value (single)
 - [ ] IDAMAX - Index of maximum absolute value (double)
 - [ ] ICAMAX - Index of maximum absolute value (complex single)
 - [ ] IZAMAX - Index of maximum absolute value (complex double)
 
 ### Extended Precision Operations (6 - but 4 are already counted above)
+
 - [ ] SDSDOT - Single precision dot with double accumulation (NEW)
 - [ ] DSDOT - Double precision dot with single inputs (NEW)
 - [ ] SROTMG - (already counted in Rotation Operations)
@@ -73,6 +77,7 @@
 ## BLAS Level 2: 90 Operations
 
 ### General Matrix Operations (14)
+
 - [ ] SGEMV - General matrix-vector multiply (single)
 - [ ] DGEMV - General matrix-vector multiply (double)
 - [ ] CGEMV - General matrix-vector multiply (complex single)
@@ -89,6 +94,7 @@
 - [ ] ZGERC - General rank-1 update, conjugated (complex double)
 
 ### Symmetric Matrix Operations (28)
+
 - [ ] SSYMV - Symmetric matrix-vector multiply (single)
 - [ ] DSYMV - Symmetric matrix-vector multiply (double)
 - [ ] CSYMV - Symmetric matrix-vector multiply (complex single)
@@ -119,6 +125,7 @@
 - [ ] ZSPR2 - Symmetric packed rank-2 update (complex double)
 
 ### Hermitian Matrix Operations (14 - complex only)
+
 - [ ] CHEMV - Hermitian matrix-vector multiply (complex single)
 - [ ] ZHEMV - Hermitian matrix-vector multiply (complex double)
 - [ ] CHER - Hermitian rank-1 update (complex single)
@@ -135,6 +142,7 @@
 - [ ] ZHPR2 - Hermitian packed rank-2 update (complex double)
 
 ### Triangular Matrix Operations (24)
+
 - [ ] STRMV - Triangular matrix-vector multiply (single)
 - [ ] DTRMV - Triangular matrix-vector multiply (double)
 - [ ] CTRMV - Triangular matrix-vector multiply (complex single)
@@ -167,6 +175,7 @@
 ## Implementation Coverage Standards
 
 Each operation MUST have:
+
 1. **Reference Implementation (`*_ref`)** - C23 compliant, portable, readable
 2. **CBLAS Wrapper (`cblas_*`)** - C calling convention
 3. **Fortran Wrapper (`*_`)** - Fortran calling convention  
@@ -191,5 +200,3 @@ Each operation MUST have:
 | L2 Triangular | 24 | TBD | TBD |
 | **L2 Total** | **90** | **TBD** | **TBD** |
 | **TOTAL** | **146** | **TBD** | **TBD** |
-
-

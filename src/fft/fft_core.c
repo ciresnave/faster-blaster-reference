@@ -575,6 +575,16 @@ fb_status_t fb_fft_set_normalise(fb_fft_plan_t *plan, fb_fft_normalise_t norm) {
     return FB_STATUS_SUCCESS;
 }
 
+/* Override per-element strides for non-contiguous batched transforms.
+ * A stride of 0 retains the default (transform size = contiguous). */
+fb_status_t fb_fft_set_stride(fb_fft_plan_t *plan, int input_stride, int output_stride) {
+    if (!plan)
+        return FB_STATUS_INVALID_ARG;
+    plan->in_stride = input_stride;
+    plan->out_stride = output_stride;
+    return FB_STATUS_SUCCESS;
+}
+
 void fb_fft_plan_destroy(fb_fft_plan_t *plan) {
     if (!plan)
         return;

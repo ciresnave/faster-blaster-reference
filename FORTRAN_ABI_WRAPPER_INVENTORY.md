@@ -9,6 +9,7 @@ The previous conversation's diagnosis was partially incorrect - it stated that s
 ## Evidence
 
 ### Library Build Status
+
 - **Library**: `libblas_lapack_reference.a`
 - **Build Date**: 2024-02-14
 - **Size**: 306 KB
@@ -17,10 +18,12 @@ The previous conversation's diagnosis was partially incorrect - it stated that s
 ### Fortran Wrapper Functions: **189 symbols**
 
 Each BLAS operation file in `src/blas/level1/` contains:
+
 1. **Reference implementation**: `operation_ref()` - pure C implementation
 2. **Fortran ABI wrapper**: `operation_()` - thin wrapper calling `operation_ref()`
 
 #### Example Pattern (from `src/blas/level1/scopy.c`)
+
 ```c
 // Reference implementation
 void scopy_ref(const int n, const float *x, const int incx,
@@ -58,6 +61,7 @@ All of these symbols are confirmed to exist in `libblas_lapack_reference.a`:
 ## Root Cause Analysis
 
 ### What Happened
+
 1. Previous conversation reported missing symbols
 2. Agent created `fortran_wrappers.c` with wrapper definitions
 3. Build failed with **15+ duplicate symbol errors**
@@ -66,7 +70,9 @@ All of these symbols are confirmed to exist in `libblas_lapack_reference.a`:
 6. Clean rebuild succeeded
 
 ### Why Symbols Appeared "Missing" Earlier
+
 The library wasn't properly installed/linked in the test environment during the previous session. The symbols DO exist in `libblas_lapack_reference.a`, but:
+
 - Tests may not have had correct library path
 - Or tests were linked against a different/older library build
 - Or the test's symbol resolution failed due to build configuration
@@ -74,11 +80,13 @@ The library wasn't properly installed/linked in the test environment during the 
 ## Fortran Calling Convention
 
 All wrapper functions follow the **Fortran calling convention**:
+
 - Scalar parameters are **passed by pointer** (e.g., `const int *n`)
 - The wrapper **dereferences** them before calling the reference implementation
 - This maintains compatibility with Fortran 77 code calling the library
 
 ### Wrapper Pattern (All Data Types)
+
 ```c
 // Single precision (S)
 void saxpy_(const int *n, const float *alpha, const float *x, 
@@ -108,7 +116,9 @@ void zaxpy_(const int *n, const double_complex *alpha, const double_complex *x,
 ## BLAS Operations Covered
 
 ### Level 1 (91 operations)
+
 All BLAS Level 1 operations have Fortran wrappers:
+
 - **Vector operations**: AXPY, COPY, DOT, NRM2, SCAL, SWAP, ASUM
 - **Rotations**: ROT, ROTG, ROTM, ROTMG
 - **Extensions**: MASK, MAX, MIN, PROD, RANGE, SUM, VEC_OP
@@ -116,14 +126,17 @@ All BLAS Level 1 operations have Fortran wrappers:
 - **All 4 precision variants**: S, D, C, Z
 
 ### Level 2 (104 operations)
+
 BLAS Level 2 operations also have Fortran wrappers in the compiled library.
 
 ### Level 3 (46 operations)
+
 BLAS Level 3 operations also have Fortran wrappers in the compiled library.
 
 ## Build Configuration
 
 **CMakeLists.txt** uses:
+
 ```cmake
 file(GLOB BLAS_L1_SOURCES "src/blas/level1/*.c")
 file(GLOB BLAS_L2_SOURCES "src/blas/level2/*.c")
@@ -131,6 +144,7 @@ file(GLOB BLAS_L3_SOURCES "src/blas/level3/*.c")
 ```
 
 This automatically includes all individual operation files, which already contain both:
+
 - Reference implementations (`*_ref()`)
 - Fortran ABI wrappers (`*_()`)
 
@@ -169,4 +183,3 @@ Both calls should produce identical results.
 ✅ **No action needed**: The library is correctly built and ready for use
 
 The previous "missing symbol" issue was a test environment/linking problem, not an actual code deficiency.
-

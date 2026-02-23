@@ -1,0 +1,31 @@
+[1/2] Patching build.ninja and generator rules (rules.ninja)...
+-- Γ£à Patched build.ninja to remove Windows import library flags
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/rules.ninja (already patched)
+[2/2] Linking C executable tests\test_blas_level3.exe
+FAILED: [code=1] tests/test_blas_level3.exe 
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\PROGRA~1\LLVM\bin\clang.exe -w -O3 -DNDEBUG -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld tests/CMakeFiles/test_blas_level3.dir/test_blas_level3.c.obj -o tests\test_blas_level3.exe  tests/libtest_common.a libblas_lapack_reference.a -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+lld-link: error: undefined symbol: __divsc3
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced 7 more times
+
+lld-link: error: undefined symbol: __mulsc3
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ctrsm.c.obj):(ctrsm_ref)
+>>> referenced 21 more times
+
+lld-link: error: undefined symbol: __divdc3
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced 7 more times
+
+lld-link: error: undefined symbol: __muldc3
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced by libblas_lapack_reference.a(ztrsm.c.obj):(ztrsm_ref)
+>>> referenced 21 more times
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: cannot make progress due to previous errors.

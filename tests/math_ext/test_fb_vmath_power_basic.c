@@ -35,6 +35,34 @@ int main(void) {
     ASSERT_EQ_FLT(yp[1], 9.0f, 1e-5f, "3^2=9");
     ASSERT_EQ_FLT(yp[2], 2.0f, 1e-5f, "4^0.5=2");
 
+    /* pow2o3: x^(2/3) */
+    float xp23[3] = {1.0f, 8.0f, 27.0f};
+    float yp23[3];
+    fb_vspow2o3(3, xp23, yp23);
+    ASSERT_EQ_FLT(yp23[0], 1.0f, 1e-5f, "1^(2/3)=1");
+    ASSERT_EQ_FLT(yp23[1], powf(8.0f, 2.0f / 3.0f), 1e-5f, "8^(2/3)");
+
+    /* pow3o2: x^(3/2) */
+    float xp32[3] = {1.0f, 4.0f, 9.0f};
+    float yp32[3];
+    fb_vspow3o2(3, xp32, yp32);
+    ASSERT_EQ_FLT(yp32[0], 1.0f, 1e-5f, "1^(3/2)=1");
+    ASSERT_EQ_FLT(yp32[1], 8.0f, 1e-5f, "4^(3/2)=8");
+
+    /* invcbrt: 1/cbrt(x) */
+    float xic[2] = {1.0f, 8.0f};
+    float yic[2];
+    fb_vsinvcbrt(2, xic, yic);
+    ASSERT_EQ_FLT(yic[0], 1.0f, 1e-5f, "invcbrt(1)=1");
+    ASSERT_EQ_FLT(yic[1], 0.5f, 1e-5f, "invcbrt(8)=0.5");
+
+    /* invsqrt: 1/sqrt(x) */
+    float xis[2] = {1.0f, 4.0f};
+    float yis[2];
+    fb_vsinvsqrt(2, xis, yis);
+    ASSERT_EQ_FLT(yis[0], 1.0f, 1e-5f, "invsqrt(1)=1");
+    ASSERT_EQ_FLT(yis[1], 0.5f, 1e-5f, "invsqrt(4)=0.5");
+
     printf("Results: %d/%d passed\n", global_stats.passed_tests, global_stats.total_tests);
     return global_stats.failed_tests > 0 ? 1 : 0;
 }

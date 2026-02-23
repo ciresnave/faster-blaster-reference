@@ -27,11 +27,21 @@ with open("build.ninja", "r") as f:
 # Count flags before
 count_before = len(re.findall(r"-Wl,--out-implib", content))
 
-# Remove the problematic flags
+# Remove the problematic flags from LINK_PATH variables and rules
 content = re.sub(r"\s*-Wl,--out-implib,[^\s]+", "", content)
-content = re.sub(r"\s*-Wl,--major-image-version[^\s]*", "", content)
-content = re.sub(r"\s*-Wl,--minor-image-version[^\s]*", "", content)
+content = re.sub(r"\s*-Wl,--major-image-version[^\s,]*(?:,[^\s]*)?", "", content)
+content = re.sub(r"\s*-Wl,--minor-image-version[^\s,]*(?:,[^\s]*)?", "", content)
+# Clear all TARGET_IMPLIB values (both empty and non-empty paths)
 content = re.sub(r"TARGET_IMPLIB = [^\n]*", "TARGET_IMPLIB =", content)
+# Also patch rules.ninja to remove $LINK_PATH which carries implib flags
+rules_path = os.path.join("CMakeFiles", "rules.ninja")
+if os.path.exists(rules_path):
+    with open(rules_path, "r") as f:
+        rules = f.read()
+    # Only remove $LINK_PATH if it expands to produce --out-implib (safe to remove from exe linker rules)
+    rules = re.sub(r"(\$LINK_FLAGS \$in -o \$TARGET_FILE) \$LINK_PATH ", r"\1 ", rules)
+    with open(rules_path, "w") as f:
+        f.write(rules)
 
 with open("build.ninja", "w") as f:
     f.write(content)

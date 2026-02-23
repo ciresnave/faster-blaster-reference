@@ -59,6 +59,26 @@ void fb_vzinvsqrt(int n, const double _Complex *x, double _Complex *y) {
         y[i] = 1.0 / csqrt(x[i]);
 }
 
+/* invcbrt = 1/cbrt(x) */
+void fb_vsinvcbrt(int n, const float *x, float *y) {
+    for (int i = 0; i < n; i++)
+        y[i] = 1.0f / cbrtf(x[i]);
+}
+void fb_vdinvcbrt(int n, const double *x, double *y) {
+    for (int i = 0; i < n; i++)
+        y[i] = 1.0 / cbrt(x[i]);
+}
+void fb_vcinvcbrt(int n, const float _Complex *x, float _Complex *y) {
+    const float _Complex one_third = 0.333333333333333f + 0.0f * _Complex_I;
+    for (int i = 0; i < n; i++)
+        y[i] = 1.0f / cpowf(x[i], one_third);
+}
+void fb_vzinvcbrt(int n, const double _Complex *x, double _Complex *y) {
+    const double _Complex one_third = 0.3333333333333333 + 0.0 * _Complex_I;
+    for (int i = 0; i < n; i++)
+        y[i] = 1.0 / cpow(x[i], one_third);
+}
+
 /* cbrt — standard C has cbrt for real, use cpow(x,1/3) for complex */
 void fb_vscbrt(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)

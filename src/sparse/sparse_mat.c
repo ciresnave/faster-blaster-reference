@@ -410,7 +410,8 @@ fb_status_t fb_sparse_export_csr_d(fb_sparse_mat_t *mat, int *rows, int *cols, i
 
 /* =========================================================================
  * Utility: COO→CSR / CSR→COO
- * ========================================================================= */
+ * =========================================================================
+ */
 fb_status_t fb_sparse_coo_to_csr(int rows, int nnz, const int *row_ind, const int *col_ind, int *row_ptr_out) {
     (void)col_ind;
     memset(row_ptr_out, 0, (rows + 1) * sizeof(int));
@@ -429,28 +430,202 @@ fb_status_t fb_sparse_csr_to_coo(int rows, const int *row_ptr, int nnz, int *row
 }
 
 /* =========================================================================
+ * Properties: get size and format
+ * ========================================================================= */
+fb_status_t fb_sparse_get_size(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz) {
+    if (!mat || !rows || !cols || !nnz)
+        return FB_STATUS_INVALID_ARG;
+    *rows = mat->rows;
+    *cols = mat->cols;
+    *nnz = mat->nnz;
+    return FB_STATUS_SUCCESS;
+}
+
+/* Returns one of FB_SPARSE_FORMAT_CSR / _COO / _BSR.
+ * Reference impl stores everything as CSR internally. */
+fb_status_t fb_sparse_get_format(fb_sparse_mat_t *mat, int *format_out) {
+    if (!mat || !format_out)
+        return FB_STATUS_INVALID_ARG;
+    *format_out = 0; /* 0 = CSR (reference impl always uses CSR internally) */
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * Generic export: copies scalar arrays to user-owned buffers.
+ * Works for s/d dtypes; returns INVALID_ARG for complex.
+ * ========================================================================= */
+fb_status_t fb_sparse_export(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
+                             void **values) {
+    if (!mat)
+        return FB_STATUS_INVALID_ARG;
+    *rows = mat->rows;
+    *cols = mat->cols;
+    *nnz = mat->nnz;
+    *row_ptr = mat->row_ptr;
+    *col_ind = mat->col_ind;
+    switch (mat->dtype) {
+    case FB_DTYPE_S:
+        *values = mat->val.vs;
+        break;
+    case FB_DTYPE_D:
+        *values = mat->val.vd;
+        break;
+    case FB_DTYPE_C:
+        *values = mat->val.vc;
+        break;
+    case FB_DTYPE_Z:
+        *values = mat->val.vz;
+        break;
+    default:
+        return FB_STATUS_INVALID_ARG;
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * Sparse matrix addition: C = alpha*A + beta*B  (CSR, same pattern)
+ * Reference: O(nnz_A + nnz_B) per row, allocates output.
+ * ========================================================================= */
+fb_status_t fb_sparse_add_s(fb_sparse_mat_t **C_out, float alpha, fb_sparse_mat_t *A, float beta, fb_sparse_mat_t *B) {
+    if (!A || !B || !C_out)
+        return FB_STATUS_INVALID_ARG;
+    if (A->rows != B->rows || A->cols != B->cols)
+        return FB_STATUS_INVALID_ARG;
+    if (A->dtype != FB_DTYPE_S || B->dtype != FB_DTYPE_S)
+        return FB_STATUS_INVALID_ARG;
+
+    int rows = A->rows, cols = A->cols;
+    /* Upper bound: nnz_C ≤ nnz_A + nnz_B */
+    int max_nnz = A->nnz + B->nnz;
+    int *rp = (int *)malloc((rows + 1) * sizeof(int));
+    int *ci = (int *)malloc(max_nnz * sizeof(int));
+    float *v = (float *)malloc(max_nnz * sizeof(float));
+    if (!rp || !ci || !v) {
+        free(rp);
+        free(ci);
+        free(v);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    int nnz = 0;
+    rp[0] = 0;
+    for (int r = 0; r < rows; r++) {
+        int ia = A->row_ptr[r], ea = A->row_ptr[r + 1];
+        int ib = B->row_ptr[r], eb = B->row_ptr[r + 1];
+        while (ia < ea || ib < eb) {
+            int ca = (ia < ea) ? A->col_ind[ia] : cols;
+            int cb = (ib < eb) ? B->col_ind[ib] : cols;
+            float val;
+            int col;
+            if (ca < cb) {
+                col = ca;
+                val = alpha * A->val.vs[ia++];
+            } else if (cb < ca) {
+                col = cb;
+                val = beta * B->val.vs[ib++];
+            } else {
+                col = ca;
+                val = alpha * A->val.vs[ia++] + beta * B->val.vs[ib++];
+            }
+            if (val != 0.0f) {
+                ci[nnz] = col;
+                v[nnz++] = val;
+            }
+        }
+        rp[r + 1] = nnz;
+    }
+    fb_sparse_mat_t *C = alloc_mat(rows, cols, nnz, FB_DTYPE_S, rp, ci, v, 1);
+    if (!C) {
+        free(rp);
+        free(ci);
+        free(v);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+    *C_out = C;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb_sparse_mat_t *A, double beta,
+                            fb_sparse_mat_t *B) {
+    if (!A || !B || !C_out)
+        return FB_STATUS_INVALID_ARG;
+    if (A->rows != B->rows || A->cols != B->cols)
+        return FB_STATUS_INVALID_ARG;
+    if (A->dtype != FB_DTYPE_D || B->dtype != FB_DTYPE_D)
+        return FB_STATUS_INVALID_ARG;
+
+    int rows = A->rows, cols = A->cols;
+    int max_nnz = A->nnz + B->nnz;
+    int *rp = (int *)malloc((rows + 1) * sizeof(int));
+    int *ci = (int *)malloc(max_nnz * sizeof(int));
+    double *v = (double *)malloc(max_nnz * sizeof(double));
+    if (!rp || !ci || !v) {
+        free(rp);
+        free(ci);
+        free(v);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    int nnz = 0;
+    rp[0] = 0;
+    for (int r = 0; r < rows; r++) {
+        int ia = A->row_ptr[r], ea = A->row_ptr[r + 1];
+        int ib = B->row_ptr[r], eb = B->row_ptr[r + 1];
+        while (ia < ea || ib < eb) {
+            int ca = (ia < ea) ? A->col_ind[ia] : cols;
+            int cb = (ib < eb) ? B->col_ind[ib] : cols;
+            double val;
+            int col;
+            if (ca < cb) {
+                col = ca;
+                val = alpha * A->val.vd[ia++];
+            } else if (cb < ca) {
+                col = cb;
+                val = beta * B->val.vd[ib++];
+            } else {
+                col = ca;
+                val = alpha * A->val.vd[ia++] + beta * B->val.vd[ib++];
+            }
+            if (val != 0.0) {
+                ci[nnz] = col;
+                v[nnz++] = val;
+            }
+        }
+        rp[r + 1] = nnz;
+    }
+    fb_sparse_mat_t *C = alloc_mat(rows, cols, nnz, FB_DTYPE_D, rp, ci, v, 1);
+    if (!C) {
+        free(rp);
+        free(ci);
+        free(v);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+    *C_out = C;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
  * Destroy
  * ========================================================================= */
 void fb_sparse_destroy(fb_sparse_mat_t *mat) {
     if (!mat)
-        return;
-    if (mat->owns_data) {
-        free(mat->row_ptr);
-        free(mat->col_ind);
-        switch (mat->dtype) {
-        case FB_DTYPE_S:
-            free(mat->val.vs);
-            break;
-        case FB_DTYPE_D:
-            free(mat->val.vd);
-            break;
-        case FB_DTYPE_C:
-            free(mat->val.vc);
-            break;
-        case FB_DTYPE_Z:
-            free(mat->val.vz);
-            break;
+        if (mat->owns_data) {
+            free(mat->row_ptr);
+            free(mat->col_ind);
+            switch (mat->dtype) {
+            case FB_DTYPE_S:
+                free(mat->val.vs);
+                break;
+            case FB_DTYPE_D:
+                free(mat->val.vd);
+                break;
+            case FB_DTYPE_C:
+                free(mat->val.vc);
+                break;
+            case FB_DTYPE_Z:
+                free(mat->val.vz);
+                break;
+            }
         }
-    }
     free(mat);
 }

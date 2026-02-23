@@ -160,6 +160,20 @@ fb_status_t fb_rng_zgamma_dist(fb_rng_state_t *s, int n, double _Complex *x, dou
     return fb_rng_z_gamma_dist(s, n, (double _Complex)a, (double _Complex)b, x);
 }
 
+/* Spec-name aliases: fb_rng_sgamma == fb_rng_sgamma_dist */
+fb_status_t fb_rng_sgamma(fb_rng_state_t *s, int n, float *x, float a, float b) {
+    return fb_rng_sgamma_dist(s, n, x, a, b);
+}
+fb_status_t fb_rng_dgamma(fb_rng_state_t *s, int n, double *x, double a, double b) {
+    return fb_rng_dgamma_dist(s, n, x, a, b);
+}
+fb_status_t fb_rng_cgamma(fb_rng_state_t *s, int n, float _Complex *x, float a, float b) {
+    return fb_rng_cgamma_dist(s, n, x, a, b);
+}
+fb_status_t fb_rng_zgamma(fb_rng_state_t *s, int n, double _Complex *x, double a, double b) {
+    return fb_rng_zgamma_dist(s, n, x, a, b);
+}
+
 /* =========================================================================
  * Public API wrappers — discrete distributions
  * ========================================================================= */
