@@ -108,3 +108,9 @@ float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
     return -1.0F;
 }
 
+
+/* Fortran-compatible wrapper for CLANGE */
+float clange_(char *norm, int *m, int *n, float _Complex *a, int *lda, float *work) {
+    (void)work; /* work array only needed for inf-norm; reference handles it internally */
+    return clange_ref(*norm, *m, *n, a, *lda);
+}

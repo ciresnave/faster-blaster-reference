@@ -37,29 +37,36 @@ LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, cons
       }
     }
   } else {
-    /* Solve U^T*Y = B (backward substitution) */
+      /* A = U^T * U — solve in two steps:
+       * Step 1: Solve U^T * Y = B (forward substitution over U^T = lower part of col-major U)
+       * Step 2: Solve U   * X = Y (backward substitution over upper triangular U)
+       */
+
+      /* Step 1: Solve U^T * Y = B using forward substitution.
+       * U^T[i,k] = U[k,i] = A[k + i*lda] for k < i  (upper triangle of A, column i)  */
+      for (j = 0; j < *nrhs; j++) {
+          double *b = &B[j * *ldb];
+
+          for (i = 0; i < *n; i++) {
+              sum = b[i];
+              for (k = 0; k < i; k++) {
+                  sum -= A[k + i * *lda] * b[k];
+              }
+              b[i] = sum / A[i + i * *lda];
+          }
+    }
+
+    /* Step 2: Solve U * X = Y using backward substitution.
+     * U[i,k] = A[i + k*lda] for k > i  (upper triangle of A, row i) */
     for (j = 0; j < *nrhs; j++) {
       double *b = &B[j * *ldb];
 
       for (i = *n - 1; i >= 0; i--) {
-        sum = b[i];
-        for (k = i + 1; k < *n; k++) {
-          sum -= A[i + k * *lda] * b[k];
-        }
-        b[i] = sum / A[i + i * *lda];
-      }
-    }
-
-    /* Solve U*X = Y (forward substitution) */
-    for (j = 0; j < *nrhs; j++) {
-      double *b = &B[j * *ldb];
-
-      for (i = 0; i < *n; i++) {
-        sum = b[i];
-        for (k = 0; k < i; k++) {
-          sum -= A[k + i * *lda] * b[k];
-        }
-        b[i] = sum / A[i + i * *lda];
+          sum = b[i];
+          for (k = i + 1; k < *n; k++) {
+              sum -= A[i + k * *lda] * b[k];
+          }
+          b[i] = sum / A[i + i * *lda];
       }
     }
   }

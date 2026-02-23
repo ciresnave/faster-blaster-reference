@@ -209,3 +209,12 @@ void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, doubl
     }
 }
 
+
+/* Fortran-compatible wrapper for ZTRSM */
+void ztrsm_(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            double _Complex *alpha, const double _Complex *a, int *lda,
+            double _Complex *b, int *ldb) {
+    if (*m <= 0 || *n <= 0) return;
+    ztrsm_ref(*side, *uplo, *transa, *diag, *m, *n, *alpha, a, *lda, b, *ldb);
+}

@@ -132,3 +132,23 @@ void ssyr2k_(char *uplo, char *trans, int *n, int *k,
              float *beta, float *c, int *ldc) {
     ssyr2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
+
+/* -------------------------------------------------------------------------
+ * CGEMM - Complex single precision general matrix multiply
+ * C := alpha*op(A)*op(B) + beta*C
+ * ------------------------------------------------------------------------- */
+void cgemm_(const char *transa, const char *transb, int *m, int *n, int *k, float _Complex *alpha,
+            const float _Complex *a, int *lda, const float _Complex *b, int *ldb, float _Complex *beta,
+            float _Complex *c, int *ldc) {
+    cgemm_ref(*transa, *transb, *m, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
+}
+
+/* -------------------------------------------------------------------------
+ * ZGEMM - Complex double precision general matrix multiply
+ * C := alpha*op(A)*op(B) + beta*C
+ * ------------------------------------------------------------------------- */
+void zgemm_(const char *transa, const char *transb, int *m, int *n, int *k, double _Complex *alpha,
+            const double _Complex *a, int *lda, const double _Complex *b, int *ldb, double _Complex *beta,
+            double _Complex *c, int *ldc) {
+    zgemm_ref(*transa, *transb, *m, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
+}

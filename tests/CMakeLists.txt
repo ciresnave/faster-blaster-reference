@@ -61,13 +61,28 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_lapack_auxiliary.c")
     add_test(NAME LAPACK_Auxiliary COMMAND test_lapack_auxiliary)
 endif()
 
-## Auto-discover granular generated tests under tests/blas_l1, tests/blas_l2, tests/blas_l3, tests/lapack_tier1
+## Auto-discover granular generated tests under tests/blas_l1, tests/blas_l2, tests/blas_l3,
+## tests/lapack_tier1, tests/lapack_drivers, tests/lapack_computational, tests/lapack_auxiliary
+message(STATUS "[DEBUG-GLOB] CMAKE_CURRENT_SOURCE_DIR = ${CMAKE_CURRENT_SOURCE_DIR}")
 file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
     "blas_l1/test_*.c"
     "blas_l2/test_*.c"
     "blas_l3/test_*.c"
     "lapack_tier1/test_*.c"
+    "lapack_drivers/test_*.c"
+    "lapack_computational/test_*.c"
+    "lapack_auxiliary/test_*.c"
+    # Phase 2: Extended operations
+    "math_ext/test_*.c"
+    "rng/test_*.c"
+    "unified/test_*.c"
+    "sparse/test_*.c"
+    "fft/test_*.c"
+    "parallel/test_*.c"
 )
+message(STATUS "[DEBUG-GLOB] Found ${FB_EXTRA_TEST_C_FILES}")
+list(LENGTH FB_EXTRA_TEST_C_FILES _n_extra)
+message(STATUS "[DEBUG-GLOB] Total extra test files: ${_n_extra}")
 
 foreach(_c ${FB_EXTRA_TEST_C_FILES})
     # _c is path relative to tests/ (e.g. blas_l2/test_sgemv_basic.c)
@@ -94,6 +109,24 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
         set_tests_properties(${_target} PROPERTIES LABELS "blas_level3")
     elseif(_c MATCHES "^lapack_tier1/")
         set_tests_properties(${_target} PROPERTIES LABELS "lapack_tier1")
+    elseif(_c MATCHES "^lapack_drivers/")
+        set_tests_properties(${_target} PROPERTIES LABELS "lapack_drivers")
+    elseif(_c MATCHES "^lapack_computational/")
+        set_tests_properties(${_target} PROPERTIES LABELS "lapack_computational")
+    elseif(_c MATCHES "^lapack_auxiliary/")
+        set_tests_properties(${_target} PROPERTIES LABELS "lapack_auxiliary")
+    elseif(_c MATCHES "^math_ext/")
+        set_tests_properties(${_target} PROPERTIES LABELS "math_ext")
+    elseif(_c MATCHES "^rng/")
+        set_tests_properties(${_target} PROPERTIES LABELS "rng")
+    elseif(_c MATCHES "^unified/")
+        set_tests_properties(${_target} PROPERTIES LABELS "unified")
+    elseif(_c MATCHES "^sparse/")
+        set_tests_properties(${_target} PROPERTIES LABELS "sparse")
+    elseif(_c MATCHES "^fft/")
+        set_tests_properties(${_target} PROPERTIES LABELS "fft")
+    elseif(_c MATCHES "^parallel/")
+        set_tests_properties(${_target} PROPERTIES LABELS "parallel")
     endif()
 endforeach()
 

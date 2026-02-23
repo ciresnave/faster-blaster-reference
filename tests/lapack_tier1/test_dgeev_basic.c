@@ -1,31 +1,38 @@
 
-/* Auto-generated LAPACK driver test for dgesv_ */
+/* Test for dgeev_ - non-symmetric eigenvalue decomposition */
 #include "../test_common.h"
+#include <math.h>
 #include <stdio.h>
 
-extern void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb, int *info);
 
-static void test_dgesv__basic(void) {
-    TEST_SUITE("dgesv_ basic");
-    TEST_CASE("Solve 2x2 linear system");
+extern void dgeev_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *wr, double *wi, double *vl, int *ldvl,
+                   double *vr, int *ldvr, double *work, int *lwork, int *info);
+
+static void test_dgeev_basic(void) {
+    TEST_SUITE("dgeev_ basic");
+    TEST_CASE("Eigenvalues of 2x2 symmetric matrix [[2,1],[1,2]]");
     {
-        int n = 2, nrhs = 1, lda = 2, ldb = 2;
-        int ipiv[2];
-        int info = 0;
-        double a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
-        double b[] = {9, 8}; /* RHS */
-        double expected[] = {2, 3};
+        /* A = [[2,1],[1,2]] col-major: eigenvalues are 1 and 3 */
+        char jobvl = 'N', jobvr = 'N';
+        int n = 2, lda = 2, ldvl = 1, ldvr = 1, lwork = 20, info = 0;
+        double a[] = {2.0, 1.0, 1.0, 2.0};
+        double wr[2], wi[2];
+        double vl[1], vr[1], work[20];
 
-        dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
-        ASSERT_TRUE(info == 0, "dgesv_ returned info==0");
-        ASSERT_TRUE(compare_double_array(b, expected, n, (double)1e-6), "dgesv_ solution");
+        dgeev_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_TRUE(info == 0, "dgeev_ info==0");
+        /* Eigenvalues should be 1 and 3 (in some order) */
+        double ev_sum = wr[0] + wr[1];
+        double ev_prod = wr[0] * wr[1];
+        ASSERT_TRUE(fabs(ev_sum - 4.0) < 1e-10, "dgeev_ eigenvalue sum == 4");
+        ASSERT_TRUE(fabs(ev_prod - 3.0) < 1e-10, "dgeev_ eigenvalue product == 3");
     }
 }
 
 int main(void) {
     srand(42);
-    test_dgesv__basic();
-    print_test_summary("dgesv_");
+    test_dgeev_basic();
+    print_test_summary("dgeev_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

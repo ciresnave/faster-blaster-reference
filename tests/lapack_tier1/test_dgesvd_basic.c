@@ -1,31 +1,34 @@
 
-/* Auto-generated LAPACK driver test for dgesv_ */
+/* Test for dgesvd_ - singular value decomposition */
 #include "../test_common.h"
+#include <math.h>
 #include <stdio.h>
 
-extern void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb, int *info);
 
-static void test_dgesv__basic(void) {
-    TEST_SUITE("dgesv_ basic");
-    TEST_CASE("Solve 2x2 linear system");
+extern void dgesvd_(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
+                    double *vt, int *ldvt, double *work, int *lwork, int *info);
+
+static void test_dgesvd_basic(void) {
+    TEST_SUITE("dgesvd_ basic");
+    TEST_CASE("SVD of 2x2 diagonal matrix");
     {
-        int n = 2, nrhs = 1, lda = 2, ldb = 2;
-        int ipiv[2];
-        int info = 0;
-        double a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
-        double b[] = {9, 8}; /* RHS */
-        double expected[] = {2, 3};
+        /* A = diag(3,1), singular values should be 3 and 1 */
+        char jobu = 'N', jobvt = 'N';
+        int m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 20, info = 0;
+        double a[] = {3.0, 0.0, 0.0, 1.0}; /* col-major */
+        double s[2], u[1], vt[1], work[20];
 
-        dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
-        ASSERT_TRUE(info == 0, "dgesv_ returned info==0");
-        ASSERT_TRUE(compare_double_array(b, expected, n, (double)1e-6), "dgesv_ solution");
+        dgesvd_(&jobu, &jobvt, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, &info);
+        ASSERT_TRUE(info == 0, "dgesvd_ info==0");
+        ASSERT_TRUE(fabs(s[0] - 3.0) < 1e-10, "dgesvd_ s[0]==3");
+        ASSERT_TRUE(fabs(s[1] - 1.0) < 1e-10, "dgesvd_ s[1]==1");
     }
 }
 
 int main(void) {
     srand(42);
-    test_dgesv__basic();
-    print_test_summary("dgesv_");
+    test_dgesvd_basic();
+    print_test_summary("dgesvd_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

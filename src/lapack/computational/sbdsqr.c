@@ -28,10 +28,11 @@ LAPACK_KERNEL void sbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
     *info = -1;
     return;
   }
-  if (*ldvt < (*n > 1 ? *n : 1) || *ldu < (*n > 1 ? *n : 1) ||
-      *ldc < (*n > 1 ? *n : 1)) {
-    *info = -6;
-    return;
+  /* Only validate ld* when the corresponding count is non-zero (LAPACK standard) */
+  if ((*ncvt > 0 && *ldvt < (*n > 1 ? *n : 1)) || (*nru > 0 && *ldu < (*n > 1 ? *n : 1)) ||
+      (*ncc > 0 && *ldc < (*n > 1 ? *n : 1))) {
+      *info = -6;
+      return;
   }
 
   /* Quick return */

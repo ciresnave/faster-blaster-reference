@@ -206,3 +206,12 @@ void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float
     }
 }
 
+
+/* Fortran-compatible wrapper for CTRSM */
+void ctrsm_(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            float _Complex *alpha, const float _Complex *a, int *lda,
+            float _Complex *b, int *ldb) {
+    if (*m <= 0 || *n <= 0) return;
+    ctrsm_ref(*side, *uplo, *transa, *diag, *m, *n, *alpha, a, *lda, b, *ldb);
+}

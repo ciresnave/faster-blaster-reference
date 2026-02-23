@@ -1,31 +1,33 @@
 
-/* Auto-generated LAPACK driver test for sgesv_ */
+/* Test for sgesvd_ - single precision SVD */
 #include "../test_common.h"
+#include <math.h>
 #include <stdio.h>
 
-extern void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
 
-static void test_sgesv__basic(void) {
-    TEST_SUITE("sgesv_ basic");
-    TEST_CASE("Solve 2x2 linear system");
+extern void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda, float *s, float *u, int *ldu,
+                    float *vt, int *ldvt, float *work, int *lwork, int *info);
+
+static void test_sgesvd_basic(void) {
+    TEST_SUITE("sgesvd_ basic");
+    TEST_CASE("SVD of 2x2 diagonal matrix");
     {
-        int n = 2, nrhs = 1, lda = 2, ldb = 2;
-        int ipiv[2];
-        int info = 0;
-        float a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
-        float b[] = {9, 8}; /* RHS */
-        float expected[] = {2, 3};
+        char jobu = 'N', jobvt = 'N';
+        int m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 20, info = 0;
+        float a[] = {3.0f, 0.0f, 0.0f, 1.0f};
+        float s[2], u[1], vt[1], work[20];
 
-        sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
-        ASSERT_TRUE(info == 0, "sgesv_ returned info==0");
-        ASSERT_TRUE(compare_float_array(b, expected, n, (float)1e-6), "sgesv_ solution");
+        sgesvd_(&jobu, &jobvt, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, &info);
+        ASSERT_TRUE(info == 0, "sgesvd_ info==0");
+        ASSERT_TRUE(fabsf(s[0] - 3.0f) < 1e-5f, "sgesvd_ s[0]==3");
+        ASSERT_TRUE(fabsf(s[1] - 1.0f) < 1e-5f, "sgesvd_ s[1]==1");
     }
 }
 
 int main(void) {
     srand(42);
-    test_sgesv__basic();
-    print_test_summary("sgesv_");
+    test_sgesvd_basic();
+    print_test_summary("sgesvd_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

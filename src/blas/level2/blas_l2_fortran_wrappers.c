@@ -299,6 +299,10 @@ extern void cspmv_ref(char uplo, int n, float _Complex alpha, const float _Compl
                       int incx, float _Complex beta, float _Complex *y, int incy);
 extern void zspmv_ref(char uplo, int n, double _Complex alpha, const double _Complex *ap, const double _Complex *x,
                       int incx, double _Complex beta, double _Complex *y, int incy);
+extern void cher2_ref(char uplo, int n, float _Complex alpha, const float _Complex *x, int incx,
+                      const float _Complex *y, int incy, float _Complex *A, int lda);
+extern void zher2_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx,
+                      const double _Complex *y, int incy, double _Complex *A, int lda);
 
 /**
  * CSPMV - Complex single precision symmetric packed matrix-vector multiply (Fortran wrapper)
@@ -320,11 +324,26 @@ void zspmv_(char *uplo, int *n, double _Complex *alpha, double _Complex *ap, dou
     zspmv_ref(*uplo, *n, *alpha, ap, x, *incx, *beta, y, *incy);
 }
 
+/* -------------------------------------------------------------------------
+ * ZHER2 - Double complex Hermitian rank-2 update
+ * A := alpha*x*y^H + conj(alpha)*y*x^H + A
+ * ------------------------------------------------------------------------- */
+void zher2_(char *uplo, int *n, double _Complex *alpha, const double _Complex *x, int *incx, const double _Complex *y,
+            int *incy, double _Complex *a, int *lda) {
+    zher2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+}
+
+/* -------------------------------------------------------------------------
+ * CHER2 - Complex single Hermitian rank-2 update
+ * A := alpha*x*y^H + conj(alpha)*y*x^H + A
+ * ------------------------------------------------------------------------- */
+void cher2_(char *uplo, int *n, float _Complex *alpha, const float _Complex *x, int *incx, const float _Complex *y,
+            int *incy, float _Complex *a, int *lda) {
+    cher2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
+}
+
 // ============================================================================
-// NOTE: Additional BLAS L2 operations (SBMV, SPMV, SPR, SPR2, TBMV, TBSV, 
-//       TPMV, TPSV) and complex operations (CGEMV, CGBMV, CHEMV, CHBMV, 
-//       CHPMV, CTRMV, CTBMV, CTPMV, CTRSV, CTBSV, CTPSV, CGERU, CGERC,
-//       CHER, CHER2, CHPR, CHPR2, and Z-precision variants) have been
-//       added to the header declarations. Full Fortran wrapper coverage
-//       for all complex operations will be addressed in the next batch.
+// NOTE: Additional BLAS L2 operations (SBMV, SPMV, SPR, SPR2, TBMV, TBSV,
+//       TPMV, TPSV) and remaining complex operations will be addressed
+//       in future batches.
 // ============================================================================

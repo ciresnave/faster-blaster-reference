@@ -1,58 +1,61 @@
-﻿/*
- * Minimal C23 implementation of zpotrf
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL void zpotrf_(const char *uplo, const int *n, double_complex *A, const int *lda, int *info) {
+    int i, j, k;
+    double ajj;
+    int is_upper;
 
-LAPACK_KERNEL void zpotrf_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
     *info = 0;
+    if (*n <= 0)
+        return;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
+    is_upper = (uplo[0] == 'U' || uplo[0] == 'u');
 
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (is_upper) {
+        /* Cholesky A = U^H * U, store result in upper triangle */
+        for (j = 0; j < *n; j++) {
+            ajj = creal(A[j + j * *lda]);
+            for (k = 0; k < j; k++) {
+                double_complex akj = A[k + j * *lda];
+                ajj -= creal(akj) * creal(akj) + cimag(akj) * cimag(akj);
+            }
+            if (ajj <= 0.0) {
+                *info = j + 1;
+                return;
+            }
+            {
+                double ujj = sqrt(ajj);
+                A[j + j * *lda] = (double_complex)ujj;
+                for (i = j + 1; i < *n; i++) {
+                    double_complex aij = A[j + i * *lda];
+                    for (k = 0; k < j; k++)
+                        aij -= conj(A[k + j * *lda]) * A[k + i * *lda];
+                    A[j + i * *lda] = aij * (1.0 / ujj);
+                }
+            }
+        }
+    } else {
+        /* Cholesky A = L * L^H, store result in lower triangle */
+        for (j = 0; j < *n; j++) {
+            ajj = creal(A[j + j * *lda]);
+            for (k = 0; k < j; k++) {
+                double_complex ajk = A[j + k * *lda];
+                ajj -= creal(ajk) * creal(ajk) + cimag(ajk) * cimag(ajk);
+            }
+            if (ajj <= 0.0) {
+                *info = j + 1;
+                return;
+            }
+            {
+                double ljj = sqrt(ajj);
+                A[j + j * *lda] = (double_complex)ljj;
+                for (i = j + 1; i < *n; i++) {
+                    double_complex aij = A[i + j * *lda];
+                    for (k = 0; k < j; k++)
+                        aij -= A[i + k * *lda] * conj(A[j + k * *lda]);
+                    A[i + j * *lda] = aij * (1.0 / ljj);
+                }
+            }
+        }
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }
-
-

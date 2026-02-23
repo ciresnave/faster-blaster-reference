@@ -205,19 +205,8 @@ void dpotrf_(char *uplo, int *n, double *a, int *lda, int *info)
 }
 
 /* ============================================================================
- * CPOTRF/ZPOTRF - Complex Cholesky (STUBS)
+ * CPOTRF/ZPOTRF stubs removed: real implementations in computational/cpotrf.c and zpotrf.c
  * ============================================================================ */
-void cpotrf_(char *uplo, int *n, float _Complex *a, int *lda, int *info)
-{
-    *info = 0;
-    /* Stub: Complex Cholesky factorization - Phase 5b */
-}
-
-void zpotrf_(char *uplo, int *n, double _Complex *a, int *lda, int *info)
-{
-    *info = 0;
-    /* Stub: Complex Cholesky factorization - Phase 5b */
-}
 
 /* ============================================================================
  * SPOTF2/DPOTF2 - Unblocked Cholesky (STUBS)

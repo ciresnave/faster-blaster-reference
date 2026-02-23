@@ -1,58 +1,68 @@
-﻿/*
- * Minimal C23 implementation of cpotrs
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL void cpotrs_(const char *uplo, const int *n, const int *nrhs, const float_complex *A, const int *lda,
+                           float_complex *B, const int *ldb, int *info) {
+    int i, j, k;
+    float_complex sum;
+    int is_upper;
 
-LAPACK_KERNEL void cpotrs_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
     *info = 0;
+    if (*n <= 0 || *nrhs <= 0)
+        return;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
+    is_upper = (uplo[0] == 'U' || uplo[0] == 'u');
 
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
+    if (is_upper) {
+        /* A = U^H * U. Solve: U^H * Y = B, then U * X = Y */
 
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+        /* Step 1: Solve U^H * Y = B (forward substitution)
+         * U^H[i,k] = conj(U[k,i]) = conj(A[k + i*lda]) for k < i */
+        for (j = 0; j < *nrhs; j++) {
+            float_complex *b = &B[j * *ldb];
+            for (i = 0; i < *n; i++) {
+                sum = b[i];
+                for (k = 0; k < i; k++)
+                    sum -= conjf(A[k + i * *lda]) * b[k];
+                b[i] = sum / A[i + i * *lda]; /* A(i,i) is real */
+            }
+        }
+
+        /* Step 2: Solve U * X = Y (backward substitution)
+         * U[i,k] = A[i + k*lda] for k > i */
+        for (j = 0; j < *nrhs; j++) {
+            float_complex *b = &B[j * *ldb];
+            for (i = *n - 1; i >= 0; i--) {
+                sum = b[i];
+                for (k = i + 1; k < *n; k++)
+                    sum -= A[i + k * *lda] * b[k];
+                b[i] = sum / A[i + i * *lda]; /* A(i,i) is real */
+            }
+        }
+    } else {
+        /* A = L * L^H. Solve: L * Y = B, then L^H * X = Y */
+
+        /* Step 1: Solve L * Y = B (forward substitution)
+         * L[i,k] = A[i + k*lda] for k <= i */
+        for (j = 0; j < *nrhs; j++) {
+            float_complex *b = &B[j * *ldb];
+            for (i = 0; i < *n; i++) {
+                sum = b[i];
+                for (k = 0; k < i; k++)
+                    sum -= A[i + k * *lda] * b[k];
+                b[i] = sum / A[i + i * *lda]; /* A(i,i) is real */
+            }
+        }
+
+        /* Step 2: Solve L^H * X = Y (backward substitution)
+         * L^H[i,k] = conj(L[k,i]) = conj(A[k + i*lda]) for k > i */
+        for (j = 0; j < *nrhs; j++) {
+            float_complex *b = &B[j * *ldb];
+            for (i = *n - 1; i >= 0; i--) {
+                sum = b[i];
+                for (k = i + 1; k < *n; k++)
+                    sum -= conjf(A[k + i * *lda]) * b[k];
+                b[i] = sum / A[i + i * *lda]; /* A(i,i) is real */
+            }
+        }
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }
-
-

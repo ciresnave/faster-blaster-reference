@@ -37,11 +37,15 @@ void sstev_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *w
         *info = -2;
         return;
     }
-    if (*ldz < (*n > 1 ? *n : 1)) {
-        *info = -6;
-        return;
+    /* ldz must be >= n when computing eigenvectors, otherwise >= 1 */
+    {
+        int need_ldz = ((*jobz == 'V' || *jobz == 'v') ? (*n > 1 ? *n : 1) : 1);
+        if (*ldz < need_ldz) {
+            *info = -6;
+            return;
+        }
     }
-    
+
     if (*n == 0) return;
     if (*n == 1) {
         if (*jobz == 'V' || *jobz == 'v') {
@@ -186,11 +190,15 @@ void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, doubl
         *info = -2;
         return;
     }
-    if (*ldz < (*n > 1 ? *n : 1)) {
-        *info = -6;
-        return;
+    /* ldz must be >= n when computing eigenvectors, otherwise >= 1 */
+    {
+        int need_ldz = ((*jobz == 'V' || *jobz == 'v') ? (*n > 1 ? *n : 1) : 1);
+        if (*ldz < need_ldz) {
+            *info = -6;
+            return;
+        }
     }
-    
+
     if (*n == 0) return;
     if (*n == 1) {
         if (*jobz == 'V' || *jobz == 'v') {

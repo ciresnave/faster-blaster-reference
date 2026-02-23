@@ -48,11 +48,15 @@ void ssbev_(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
         *info = -6;
         return;
     }
-    if (*ldz < (*n > 1 ? *n : 1)) {
-        *info = -9;
-        return;
+    /* ldz must be >= n when computing eigenvectors, otherwise >= 1 */
+    {
+        int need_ldz = ((*jobz == 'V' || *jobz == 'v') ? (*n > 1 ? *n : 1) : 1);
+        if (*ldz < need_ldz) {
+            *info = -9;
+            return;
+        }
     }
-    
+
     if (*n == 0) {
         return;
     }
@@ -151,11 +155,15 @@ void dsbev_(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
         *info = -6;
         return;
     }
-    if (*ldz < (*n > 1 ? *n : 1)) {
-        *info = -9;
-        return;
+    /* ldz must be >= n when computing eigenvectors, otherwise >= 1 */
+    {
+        int need_ldz = ((*jobz == 'V' || *jobz == 'v') ? (*n > 1 ? *n : 1) : 1);
+        if (*ldz < need_ldz) {
+            *info = -9;
+            return;
+        }
     }
-    
+
     if (*n == 0) {
         return;
     }

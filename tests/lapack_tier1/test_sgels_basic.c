@@ -1,31 +1,34 @@
 
-/* Auto-generated LAPACK driver test for sgesv_ */
+/* Test for sgels_ - overdetermined/underdetermined least squares (single) */
 #include "../test_common.h"
+#include <math.h>
 #include <stdio.h>
 
-extern void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
 
-static void test_sgesv__basic(void) {
-    TEST_SUITE("sgesv_ basic");
-    TEST_CASE("Solve 2x2 linear system");
+extern void sgels_(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
+                   int *lwork, int *info);
+
+static void test_sgels_basic(void) {
+    TEST_SUITE("sgels_ basic");
+    TEST_CASE("Overdetermined 3x2 least squares");
     {
-        int n = 2, nrhs = 1, lda = 2, ldb = 2;
-        int ipiv[2];
-        int info = 0;
-        float a[] = {3, 1, 1, 2}; /* [3 1;1 2] col-major */
-        float b[] = {9, 8}; /* RHS */
-        float expected[] = {2, 3};
+        char trans = 'N';
+        int m = 3, n = 2, nrhs = 1, lda = 3, ldb = 3, lwork = 20, info = 0;
+        float a[] = {1.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f};
+        float b[] = {6.0f, 5.0f, 7.0f, 0.0f};
+        float work[20];
 
-        sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
-        ASSERT_TRUE(info == 0, "sgesv_ returned info==0");
-        ASSERT_TRUE(compare_float_array(b, expected, n, (float)1e-6), "sgesv_ solution");
+        sgels_(&trans, &m, &n, &nrhs, a, &lda, b, &ldb, work, &lwork, &info);
+        ASSERT_TRUE(info == 0, "sgels_ info==0");
+        ASSERT_TRUE(fabsf(b[0] - 5.0f) < 1e-4f, "sgels_ x[0]==5");
+        ASSERT_TRUE(fabsf(b[1] - 0.5f) < 1e-4f, "sgels_ x[1]==0.5");
     }
 }
 
 int main(void) {
     srand(42);
-    test_sgesv__basic();
-    print_test_summary("sgesv_");
+    test_sgels_basic();
+    print_test_summary("sgels_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 
