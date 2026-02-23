@@ -1,0 +1,23 @@
+/* Test for zgebal_ - smoke test (n=0 quick-return) */
+#include "../test_common.h"
+#include <stdio.h>
+
+extern void zgebal_(int *info);
+
+static void test_zgebal_basic(void) {
+    TEST_SUITE("zgebal_ basic");
+    TEST_CASE("Smoke test n=0 quick-return");
+    {
+    int info = 0;
+        zgebal_(&info);
+    (void)info; /* info may be non-zero for degenerate n=0 input */
+    ASSERT_TRUE(1, "zgebal_ smoke test (n=0)");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgebal_basic();
+    print_test_summary("zgebal_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
+}

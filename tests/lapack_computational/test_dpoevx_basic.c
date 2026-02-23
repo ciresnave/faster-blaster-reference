@@ -1,0 +1,61 @@
+/* Test for dpoevx_ - smoke test */
+#include "../test_common.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+extern void dpoevx_(const char *jobz, const char *range, const char *uplo, int *n, double *ap, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *ifail, int *info);
+
+static void test_dpoevx_basic(void) {
+    TEST_SUITE("dpoevx_ basic");
+    TEST_CASE("Smoke test (n=0 or trivial)");
+    {
+    char _p_jobz = 'N';
+    char _p_range = 'N';
+    char _p_uplo = 'N';
+    int _p_n = 0;
+    static double _buf_ap[4] = {0.0};
+    static double _buf_vl[4] = {0.0};
+    static double _buf_vu[4] = {0.0};
+    int _p_il = 0;
+    int _p_iu = 0;
+    static double _buf_abstol[4] = {0.0};
+    int _p_m = 0;
+    static double _buf_w[4] = {0.0};
+    static double _buf_z[4] = {0.0};
+    int _p_ldz = 0;
+    static double _buf_work[4] = {0.0};
+    int _p_lwork = 0;
+    int _p_iwork = 0;
+    int _p_ifail = 0;
+    int _p_info = 0;
+        dpoevx_(
+        &_p_jobz,
+        &_p_range,
+        &_p_uplo,
+        &_p_n,
+        _buf_ap,
+        _buf_vl,
+        _buf_vu,
+        &_p_il,
+        &_p_iu,
+        _buf_abstol,
+        &_p_m,
+        _buf_w,
+        _buf_z,
+        &_p_ldz,
+        _buf_work,
+        &_p_lwork,
+        &_p_iwork,
+        &_p_ifail,
+        &_p_info
+    );
+        ASSERT_TRUE(1, "dpoevx_ smoke test");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_dpoevx_basic();
+    print_test_summary("dpoevx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
+}

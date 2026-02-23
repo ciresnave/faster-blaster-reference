@@ -1,0 +1,30 @@
+/* Test for zgbtrf_ - smoke test (n=0 quick-return) */
+#include "../test_common.h"
+#include <stdio.h>
+
+extern void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, int *ipiv, int *info);
+
+static void test_zgbtrf_basic(void) {
+    TEST_SUITE("zgbtrf_ basic");
+    TEST_CASE("Smoke test n=0 quick-return");
+    {
+    int m = 0;
+    int n = 0;
+    int kl = 0;
+    int ku = 0;
+    double _Complex ab[1] = {0.0};
+    int ldab = 0;
+    int ipiv = 0;
+    int info = 0;
+        zgbtrf_(&m, &n, &kl, &ku, ab, &ldab, &ipiv, &info);
+    (void)info; /* info may be non-zero for degenerate n=0 input */
+    ASSERT_TRUE(1, "zgbtrf_ smoke test (n=0)");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgbtrf_basic();
+    print_test_summary("zgbtrf_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
+}

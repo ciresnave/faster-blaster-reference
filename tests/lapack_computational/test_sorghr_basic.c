@@ -1,0 +1,28 @@
+/* Test for sorghr_ - smoke test (n=0 quick-return) */
+#include "../test_common.h"
+#include <stdio.h>
+
+extern void sorghr_(const int *m, const int *n, float *A, const int *lda, float *work, const int *lwork, int *info);
+
+static void test_sorghr_basic(void) {
+    TEST_SUITE("sorghr_ basic");
+    TEST_CASE("Smoke test n=0 quick-return");
+    {
+    int m = 0;
+    int n = 0;
+    float A[1] = {0.0f};
+    int lda = 1;
+    float work[1] = {0.0f};
+    int lwork = 1;
+    int info = 0;
+        sorghr_(&m, &n, A, &lda, work, &lwork, &info);
+    ASSERT_TRUE(info == 0, "sorghr_ smoke test (n=0)");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sorghr_basic();
+    print_test_summary("sorghr_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
+}
