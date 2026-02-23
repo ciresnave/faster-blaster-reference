@@ -4,13 +4,20 @@ Fix test files where the generated extern function name doesn't match
 the source filename (because the generator picked up an 'extern' declaration
 inside the source instead of the LAPACK_KERNEL definition).
 
-For each test file in lapack test dirs, check if the extern decl matches
-the expected function name based on the test filename. If not, either:
-- regenerate with the correct LAPACK_KERNEL match, or
-- delete the test file if the source has no LAPACK_KERNEL function
+Usage:
+    python3 fix_test_names.py            # dry-run: reports issues, changes nothing
+    python3 fix_test_names.py --apply    # applies fixes (rewrites mismatched tests)
+
+IMPORTANT: This script NEVER deletes test files. If a source file has no
+recoverable void funcname_() signature, the test is left in place and reported
+as NEEDS_MANUAL_REVIEW. Deleting valid tests must always be a deliberate
+human decision.
 """
 import os
 import re
+import sys
+
+DRY_RUN = '--apply' not in sys.argv
 
 BASE = "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference"
 
@@ -21,17 +28,23 @@ CATEGORIES = [
     ("src/lapack/decomposition", "tests/lapack_computational"),
 ]
 
-def extract_lapack_kernel_sig(content, expected_basename):
-    """Extract ONLY LAPACK_KERNEL void funcname_(...) signatures."""
-    # First try: exact match with LAPACK_KERNEL prefix and expected name
-    pattern = r'LAPACK_KERNEL\s+void\s+(' + re.escape(expected_basename) + r'_)\s*\(([^)]+)\)'
-    m = re.search(pattern, content, re.DOTALL)
+def extract_void_sig(content, expected_basename):
+    """
+    Extract void funcname_(...) signature from source.
+    Looks for LAPACK_KERNEL void or plain void, exact filename match first.
+    Returns (func_name, params_str) or (None, None).
+    """
+    exact = re.escape(expected_basename)
+
+    # 1. Exact match with or without LAPACK_KERNEL macro
+    m = re.search(
+        r'(?:LAPACK_KERNEL\s+)?void\s+(' + exact + r'_)\s*\(([^)]*)\)\s*\{',
+        content, re.DOTALL)
     if m:
         return m.group(1), re.sub(r'\s+', ' ', m.group(2)).strip()
 
-    # Second try: any LAPACK_KERNEL void function in the file
-    pattern2 = r'LAPACK_KERNEL\s+void\s+(\w+_)\s*\(([^)]+)\)'
-    m2 = re.search(pattern2, content, re.DOTALL)
+    # 2. Any LAPACK_KERNEL void function (fallback - catches files with one export)
+    m2 = re.search(r'LAPACK_KERNEL\s+void\s+(\w+_)\s*\(([^)]*)\)\s*\{', content, re.DOTALL)
     if m2:
         return m2.group(1), re.sub(r'\s+', ' ', m2.group(2)).strip()
 
@@ -138,7 +151,11 @@ int main(void) {{
 """
 
 def fix_test_file(test_file, src_dir):
-    """Check if a test file has wrong function name; if so, rewrite or delete."""
+    """
+    Check if a test file has wrong function name; if so, rewrite it.
+    NEVER deletes — mismatches with no recoverable signature are reported
+    as NEEDS_MANUAL_REVIEW so a human can decide.
+    """
     # Get expected function name from test filename
     test_basename = os.path.basename(test_file)  # e.g., test_dcher2_basic.c
     src_basename = test_basename[5:-8]  # strip test_ and _basic.c → dcher2
@@ -165,14 +182,17 @@ def fix_test_file(test_file, src_dir):
     if current_func == expected_func:
         return "ok"
 
-    # Mismatch — need to fix
-    # Try to extract proper signature from source
-    func_name, raw_params = extract_lapack_kernel_sig(src_content, src_basename)
+    # Mismatch — try to extract the correct signature from the source
+    func_name, raw_params = extract_void_sig(src_content, src_basename)
 
     if func_name is None:
-        # No LAPACK_KERNEL function found — delete the test
-        os.remove(test_file)
-        return f"deleted (no LAPACK_KERNEL in {src_basename}.c)"
+        # Source has no recoverable void funcname_() — do NOT delete.
+        # Report for manual review; the test may represent a valid
+        # non-void LAPACK function (e.g. dlange_ returns double).
+        return f"NEEDS_MANUAL_REVIEW (no void {src_basename}_ found in source; currently declares {current_func})"
+
+    if DRY_RUN:
+        return f"would_fix ({current_func} → {func_name})"
 
     # Rewrite the test with correct function
     new_content = generate_test(func_name, raw_params)
@@ -181,8 +201,12 @@ def fix_test_file(test_file, src_dir):
     return f"fixed ({current_func} → {func_name})"
 
 def main():
+    if DRY_RUN:
+        print("DRY-RUN mode (no changes). Pass --apply to apply fixes.\n")
+
     fixed = 0
-    deleted = 0
+    would_fix = 0
+    needs_review = 0
     ok = 0
     errors = 0
 
@@ -200,18 +224,26 @@ def main():
             full_test = os.path.join(test_dir, test_file)
             result = fix_test_file(full_test, src_dir)
 
-            if result == "ok" or result == "no_src" or result == "no_extern":
+            if result in ("ok", "no_src", "no_extern"):
                 ok += 1
-            elif result.startswith("deleted"):
-                deleted += 1
-                print(f"  DELETED: {test_file} ({result})")
             elif result.startswith("fixed"):
                 fixed += 1
-                print(f"  FIXED:   {test_file} ({result})")
+                print(f"  FIXED:          {test_file} ({result})")
+            elif result.startswith("would_fix"):
+                would_fix += 1
+                print(f"  WOULD FIX:      {test_file} ({result})")
+            elif result.startswith("NEEDS_MANUAL_REVIEW"):
+                needs_review += 1
+                print(f"  MANUAL REVIEW:  {test_file} → {result}")
             else:
                 errors += 1
 
-    print(f"\nDone: {fixed} fixed, {deleted} deleted, {ok} ok, {errors} errors")
+    if DRY_RUN:
+        print(f"\nDry-run summary: {would_fix} would be fixed, {needs_review} need manual review, {ok} ok")
+    else:
+        print(f"\nDone: {fixed} fixed, {needs_review} need manual review, {ok} ok, {errors} errors")
+    if needs_review:
+        print("  NOTE: NEEDS_MANUAL_REVIEW items were NOT modified. Investigate and fix manually.")
 
 if __name__ == '__main__':
     main()

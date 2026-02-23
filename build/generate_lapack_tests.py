@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """
 Generate smoke tests for all missing LAPACK tests.
-For each source file without a corresponding test, create a minimal
+For each source file WITHOUT a corresponding test, create a minimal
 smoke test that declares the extern, calls with n=0, and verifies no crash.
+
+Usage:
+    python3 generate_lapack_tests.py            # dry-run: reports what would be created
+    python3 generate_lapack_tests.py --apply    # actually creates the files
+
+SAFETY:
+  - Never overwrites existing test files.
+  - Never deletes any file.
+  - Dry-run by default to prevent accidental mass-creation.
 """
 import os
 import re
+import sys
+
+DRY_RUN = '--apply' not in sys.argv
 
 BASE = "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference"
 
@@ -18,24 +30,45 @@ CATEGORIES = [
 ]
 
 def extract_signature(src_path):
-    """Extract function name and parameter list from source file."""
+    """
+    Extract the LAPACK function name and parameter list from a source file.
+
+    Matching priority:
+      1. void BASENAME_(...) matching the source filename (most specific)
+      2. LAPACK_KERNEL void ANY_(...) — catches files with one explicit export
+      3. Any void \w+_(...) definition that is NOT an extern declaration
+
+    Never matches `extern void` declarations inside the file body.
+    """
     try:
         with open(src_path, encoding='utf-8', errors='replace') as f:
             content = f.read()
     except Exception:
         return None, None
 
-    # Match LAPACK_KERNEL void NAME_( ... ) or void NAME_( ... )
-    pattern = r'(?:LAPACK_KERNEL\s+)?void\s+(\w+_)\s*\(([^)]+)\)'
-    m = re.search(pattern, content, re.DOTALL)
-    if not m:
-        return None, None
+    basename = os.path.basename(src_path)[:-2]  # strip .c
 
-    name = m.group(1)
-    raw_params = m.group(2)
-    # Normalize whitespace
-    raw_params = re.sub(r'\s+', ' ', raw_params).strip()
-    return name, raw_params
+    # 1. Exact filename match (with or without LAPACK_KERNEL)
+    m = re.search(
+        r'(?:LAPACK_KERNEL\s+)?void\s+(' + re.escape(basename) + r'_)\s*\(([^)]*)\)\s*\{',
+        content, re.DOTALL)
+    if m:
+        return m.group(1), re.sub(r'\s+', ' ', m.group(2)).strip()
+
+    # 2. Any LAPACK_KERNEL void (explicit export marker)
+    m = re.search(r'LAPACK_KERNEL\s+void\s+(\w+_)\s*\(([^)]*)\)\s*\{', content, re.DOTALL)
+    if m:
+        return m.group(1), re.sub(r'\s+', ' ', m.group(2)).strip()
+
+    # 3. Any void name_() definition that is NOT preceded by 'extern'
+    for m in re.finditer(r'(?<!\bextern\s)void\s+(\w+_)\s*\(([^)]*)\)\s*\{', content, re.DOTALL):
+        # Verify no 'extern' in the 10 chars before the match
+        start = m.start()
+        prefix = content[max(0, start - 10):start]
+        if 'extern' not in prefix:
+            return m.group(1), re.sub(r'\s+', ' ', m.group(2)).strip()
+
+    return None, None
 
 def classify_param(param_str):
     """
@@ -203,7 +236,11 @@ int main(void) {{
 """
 
 def main():
+    if DRY_RUN:
+        print("DRY-RUN mode (no files created). Pass --apply to create files.\n")
+
     created = 0
+    would_create = 0
     skipped = 0
     errors = 0
 
@@ -215,16 +252,18 @@ def main():
             print(f"SKIP: {src_dir} does not exist")
             continue
 
-        os.makedirs(tst_path, exist_ok=True)
+        if not DRY_RUN:
+            os.makedirs(tst_path, exist_ok=True)
 
         # Existing test names
         existing = set()
-        for f in os.listdir(tst_path):
-            if f.endswith('.c') and f.startswith('test_'):
-                name = f[5:-2]  # strip test_ and .c
-                if name.endswith('_basic'):
-                    name = name[:-6]
-                existing.add(name)
+        if os.path.isdir(tst_path):
+            for f in os.listdir(tst_path):
+                if f.endswith('.c') and f.startswith('test_'):
+                    name = f[5:-2]  # strip test_ and .c
+                    if name.endswith('_basic'):
+                        name = name[:-6]
+                    existing.add(name)
 
         # Process each source file
         for src_file in sorted(os.listdir(src_path)):
@@ -240,20 +279,25 @@ def main():
             func_name, raw_params = extract_signature(src_full)
 
             if func_name is None:
-                print(f"  WARN: could not extract signature from {src_file}")
+                print(f"  WARN: could not extract void signature from {src_file} — skipping")
                 errors += 1
-                # Generate minimal stub
-                func_name = base_name + '_'
-                raw_params = "int *n, int *info"
+                continue  # Do NOT generate a broken stub; report and skip
 
-            test_file = os.path.join(tst_path, f"test_{base_name}_basic.c")
+            test_file_path = os.path.join(tst_path, f"test_{base_name}_basic.c")
             content = generate_test(func_name, raw_params, include_path)
 
-            with open(test_file, 'w', encoding='utf-8') as f:
-                f.write(content)
-            created += 1
+            if DRY_RUN:
+                would_create += 1
+                print(f"  WOULD CREATE: test_{base_name}_basic.c  [{func_name}]")
+            else:
+                with open(test_file_path, 'w', encoding='utf-8') as f:
+                    f.write(content)
+                created += 1
 
-    print(f"\nDone: {created} created, {skipped} already existed, {errors} errors")
+    if DRY_RUN:
+        print(f"\nDry-run: {would_create} would be created, {skipped} already exist, {errors} skipped (no void sig)")
+    else:
+        print(f"\nDone: {created} created, {skipped} already existed, {errors} skipped (no void sig)")
 
 if __name__ == '__main__':
     main()
