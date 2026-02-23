@@ -236,7 +236,6 @@ extern void csymv_ref(char uplo, int n, float _Complex alpha, const float _Compl
 extern void zsymv_ref(char uplo, int n, double _Complex alpha, const double _Complex *a, int lda,
                       const double _Complex *x, int incx, double _Complex beta, double _Complex *y, int incy);
 
-/**
 // CSYMV - Complex single precision symmetric matrix-vector multiply (Fortran wrapper)
 // Note: Implemented in csymv.c - do not redefine here
 
@@ -280,7 +279,9 @@ extern void zsyr2_ref(char uplo, int n, double _Complex alpha, const double _Com
  */
 void csyr2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *y, int *incy,
             float _Complex *a, int *lda) {
-    // Stub: csyr2_ref not yet implemented
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
+        return;
+    csyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
 }
 
 /**
@@ -288,7 +289,9 @@ void csyr2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *i
  */
 void zsyr2_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *y, int *incy,
             double _Complex *a, int *lda) {
-    // Stub: zsyr2_ref not yet implemented
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !a || !lda)
+        return;
+    zsyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
 }
 
 // ============================================================================
@@ -364,4 +367,185 @@ void zspr_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *
     if (!uplo || !n || !alpha || !x || !incx || !AP)
         return;
     zspr_ref(*uplo, *n, *alpha, x, *incx, AP);
+}
+
+// ============================================================================
+// REAL SYMMETRIC BANDED MATRIX-VECTOR (SBMV/DBMV) - 2 operations
+// ============================================================================
+
+extern void sbmv_ref(char uplo, int n, int k, float alpha, const float *A, int lda,
+                     const float *x, int incx, float beta, float *y, int incy);
+extern void dbmv_ref(char uplo, int n, int k, double alpha, const double *A, int lda,
+                     const double *x, int incx, double beta, double *y, int incy);
+
+void sbmv_(char *uplo, int *n, int *k, float *alpha, const float *A, int *lda,
+           const float *x, int *incx, float *beta, float *y, int *incy) {
+    if (!uplo || !n || !k || !alpha || !A || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    sbmv_ref(*uplo, *n, *k, *alpha, A, *lda, x, *incx, *beta, y, *incy);
+}
+
+void dbmv_(char *uplo, int *n, int *k, double *alpha, const double *A, int *lda,
+           const double *x, int *incx, double *beta, double *y, int *incy) {
+    if (!uplo || !n || !k || !alpha || !A || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    dbmv_ref(*uplo, *n, *k, *alpha, A, *lda, x, *incx, *beta, y, *incy);
+}
+
+// ============================================================================
+// REAL TRIANGULAR BANDED MATRIX-VECTOR (STBMV/DTBMV) - 2 operations
+// ============================================================================
+
+extern void stbmv_ref(char uplo, char trans, char diag, int n, int k,
+                      const float *A, int lda, float *x, int incx);
+extern void dtbmv_ref(char uplo, char trans, char diag, int n, int k,
+                      const double *A, int lda, double *x, int incx);
+
+void stbmv_(char *uplo, char *trans, char *diag, int *n, int *k,
+            const float *A, int *lda, float *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !k || !A || !lda || !x || !incx)
+        return;
+    stbmv_ref(*uplo, *trans, *diag, *n, *k, A, *lda, x, *incx);
+}
+
+void dtbmv_(char *uplo, char *trans, char *diag, int *n, int *k,
+            const double *A, int *lda, double *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !k || !A || !lda || !x || !incx)
+        return;
+    dtbmv_ref(*uplo, *trans, *diag, *n, *k, A, *lda, x, *incx);
+}
+
+// ============================================================================
+// COMPLEX HERMITIAN BANDED MATRIX-VECTOR (CHBMV/ZHBMV) - 2 operations
+// ============================================================================
+
+extern void chbmv_ref(char uplo, int n, int k, float _Complex alpha, const float _Complex *A, int lda,
+                      const float _Complex *x, int incx, float _Complex beta, float _Complex *y, int incy);
+extern void zhbmv_ref(char uplo, int n, int k, double _Complex alpha, const double _Complex *A, int lda,
+                      const double _Complex *x, int incx, double _Complex beta, double _Complex *y, int incy);
+
+void chbmv_(char *uplo, int *n, int *k, float _Complex *alpha, const float _Complex *A, int *lda,
+            const float _Complex *x, int *incx, float _Complex *beta, float _Complex *y, int *incy) {
+    if (!uplo || !n || !k || !alpha || !A || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    chbmv_ref(*uplo, *n, *k, *alpha, A, *lda, x, *incx, *beta, y, *incy);
+}
+
+void zhbmv_(char *uplo, int *n, int *k, double _Complex *alpha, const double _Complex *A, int *lda,
+            const double _Complex *x, int *incx, double _Complex *beta, double _Complex *y, int *incy) {
+    if (!uplo || !n || !k || !alpha || !A || !lda || !x || !incx || !beta || !y || !incy)
+        return;
+    zhbmv_ref(*uplo, *n, *k, *alpha, A, *lda, x, *incx, *beta, y, *incy);
+}
+
+// ============================================================================
+// COMPLEX HERMITIAN RANK-1 UPDATE (CHER/ZHER) - 2 operations
+// Note: alpha is real (float/double), not complex
+// ============================================================================
+
+extern void cher_ref(char uplo, int n, float alpha, const float _Complex *x, int incx, float _Complex *A, int lda);
+extern void zher_ref(char uplo, int n, double alpha, const double _Complex *x, int incx, double _Complex *A, int lda);
+
+void cher_(char *uplo, int *n, float *alpha, const float _Complex *x, int *incx, float _Complex *A, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !A || !lda)
+        return;
+    cher_ref(*uplo, *n, *alpha, x, *incx, A, *lda);
+}
+
+void zher_(char *uplo, int *n, double *alpha, const double _Complex *x, int *incx, double _Complex *A, int *lda) {
+    if (!uplo || !n || !alpha || !x || !incx || !A || !lda)
+        return;
+    zher_ref(*uplo, *n, *alpha, x, *incx, A, *lda);
+}
+
+// ============================================================================
+// COMPLEX HERMITIAN PACKED MATRIX-VECTOR (CHPMV/ZHPMV) - 2 operations
+// ============================================================================
+
+extern void chpmv_ref(char uplo, int n, float _Complex alpha, const float _Complex *AP,
+                      const float _Complex *x, int incx, float _Complex beta, float _Complex *y, int incy);
+extern void zhpmv_ref(char uplo, int n, double _Complex alpha, const double _Complex *AP,
+                      const double _Complex *x, int incx, double _Complex beta, double _Complex *y, int incy);
+
+void chpmv_(char *uplo, int *n, float _Complex *alpha, const float _Complex *AP,
+            const float _Complex *x, int *incx, float _Complex *beta, float _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !AP || !x || !incx || !beta || !y || !incy)
+        return;
+    chpmv_ref(*uplo, *n, *alpha, AP, x, *incx, *beta, y, *incy);
+}
+
+void zhpmv_(char *uplo, int *n, double _Complex *alpha, const double _Complex *AP,
+            const double _Complex *x, int *incx, double _Complex *beta, double _Complex *y, int *incy) {
+    if (!uplo || !n || !alpha || !AP || !x || !incx || !beta || !y || !incy)
+        return;
+    zhpmv_ref(*uplo, *n, *alpha, AP, x, *incx, *beta, y, *incy);
+}
+
+// ============================================================================
+// COMPLEX SYMMETRIC PACKED RANK-2 UPDATE (CSPR2/ZSPR2) - 2 operations
+// ============================================================================
+
+extern void cspr2_ref(char uplo, int n, float _Complex alpha, const float _Complex *x, int incx,
+                      const float _Complex *y, int incy, float _Complex *AP);
+extern void zspr2_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx,
+                      const double _Complex *y, int incy, double _Complex *AP);
+
+void cspr2_(char *uplo, int *n, float _Complex *alpha, const float _Complex *x, int *incx,
+            const float _Complex *y, int *incy, float _Complex *AP) {
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !AP)
+        return;
+    cspr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, AP);
+}
+
+void zspr2_(char *uplo, int *n, double _Complex *alpha, const double _Complex *x, int *incx,
+            const double _Complex *y, int *incy, double _Complex *AP) {
+    if (!uplo || !n || !alpha || !x || !incx || !y || !incy || !AP)
+        return;
+    zspr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, AP);
+}
+
+// ============================================================================
+// COMPLEX TRIANGULAR PACKED MATRIX-VECTOR (CTPMV/ZTPMV) - 2 operations
+// ============================================================================
+
+extern void ctpmv_ref(char uplo, char trans, char diag, int n, const float _Complex *AP,
+                      float _Complex *x, int incx);
+extern void ztpmv_ref(char uplo, char trans, char diag, int n, const double _Complex *AP,
+                      double _Complex *x, int incx);
+
+void ctpmv_(char *uplo, char *trans, char *diag, int *n, const float _Complex *AP,
+            float _Complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !AP || !x || !incx)
+        return;
+    ctpmv_ref(*uplo, *trans, *diag, *n, AP, x, *incx);
+}
+
+void ztpmv_(char *uplo, char *trans, char *diag, int *n, const double _Complex *AP,
+            double _Complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !AP || !x || !incx)
+        return;
+    ztpmv_ref(*uplo, *trans, *diag, *n, AP, x, *incx);
+}
+
+// ============================================================================
+// COMPLEX TRIANGULAR PACKED SOLVE (CTPSV/ZTPSV) - 2 operations
+// ============================================================================
+
+extern void ctpsv_ref(char uplo, char trans, char diag, int n, const float _Complex *AP,
+                      float _Complex *x, int incx);
+extern void ztpsv_ref(char uplo, char trans, char diag, int n, const double _Complex *AP,
+                      double _Complex *x, int incx);
+
+void ctpsv_(char *uplo, char *trans, char *diag, int *n, const float _Complex *AP,
+            float _Complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !AP || !x || !incx)
+        return;
+    ctpsv_ref(*uplo, *trans, *diag, *n, AP, x, *incx);
+}
+
+void ztpsv_(char *uplo, char *trans, char *diag, int *n, const double _Complex *AP,
+            double _Complex *x, int *incx) {
+    if (!uplo || !trans || !diag || !n || !AP || !x || !incx)
+        return;
+    ztpsv_ref(*uplo, *trans, *diag, *n, AP, x, *incx);
 }

@@ -29,6 +29,22 @@ if(UNIX)
     target_link_libraries(test_common PUBLIC m)
 endif()
 
+# On Windows with Clang, link the compiler-rt builtins so all tests get
+# __mulsc3/__muldc3 and other complex-math helpers from the static library.
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    execute_process(
+        COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name
+        OUTPUT_VARIABLE CLANG_RT_BUILTINS
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    if(EXISTS "${CLANG_RT_BUILTINS}")
+        message(STATUS "Linking clang_rt builtins: ${CLANG_RT_BUILTINS}")
+        target_link_libraries(test_common PUBLIC "${CLANG_RT_BUILTINS}")
+    else()
+        message(WARNING "clang_rt.builtins not found; complex-math tests may fail to link")
+    endif()
+endif()
+
 # ============================================================================
 # NOTE: test_blas_level1, test_blas_level2, test_blas_level1_extended, and
 # test_blas_level2_extended are all defined in the root CMakeLists.txt with
