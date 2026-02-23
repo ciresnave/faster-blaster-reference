@@ -342,8 +342,26 @@ void cher2_(char *uplo, int *n, float _Complex *alpha, const float _Complex *x, 
     cher2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
 }
 
-// ============================================================================
-// NOTE: Additional BLAS L2 operations (SBMV, SPMV, SPR, SPR2, TBMV, TBSV,
-//       TPMV, TPSV) and remaining complex operations will be addressed
-//       in future batches.
-// ============================================================================
+/* -------------------------------------------------------------------------
+ * CSPR - Complex single precision Symmetric packed rank-1 update
+ * AP := AP + alpha*x*x^T  (NOT conjugate-transpose, symmetric not Hermitian)
+ * ------------------------------------------------------------------------- */
+extern void cspr_ref(char uplo, int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *AP);
+
+void cspr_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *AP) {
+    if (!uplo || !n || !alpha || !x || !incx || !AP)
+        return;
+    cspr_ref(*uplo, *n, *alpha, x, *incx, AP);
+}
+
+/* -------------------------------------------------------------------------
+ * ZSPR - Complex double precision Symmetric packed rank-1 update
+ * AP := AP + alpha*x*x^T
+ * ------------------------------------------------------------------------- */
+extern void zspr_ref(char uplo, int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *AP);
+
+void zspr_(char *uplo, int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *AP) {
+    if (!uplo || !n || !alpha || !x || !incx || !AP)
+        return;
+    zspr_ref(*uplo, *n, *alpha, x, *incx, AP);
+}
