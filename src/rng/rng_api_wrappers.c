@@ -216,3 +216,47 @@ fb_status_t fb_rng_cbernoulli(fb_rng_state_t *s, int n, float _Complex *x, doubl
 fb_status_t fb_rng_zbernoulli(fb_rng_state_t *s, int n, double _Complex *x, double p) {
     return fb_rng_z_bernoulli(s, n, (double _Complex)p, x);
 }
+
+/* =========================================================================
+ * Generic convenience aliases (appendix symbols)
+ * ========================================================================= */
+
+fb_status_t fb_rng_uniform(fb_rng_state_t *s, int n, float *x, float a, float b) {
+    return fb_rng_suniform(s, n, x, a, b);
+}
+
+fb_status_t fb_rng_gaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma) {
+    return fb_rng_sgaussian(s, n, x, mean, sigma);
+}
+
+fb_status_t fb_rng_lognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma) {
+    return fb_rng_slognormal(s, n, x, mean, sigma);
+}
+
+fb_status_t fb_rng_exponential(fb_rng_state_t *s, int n, float *x, float lambda) {
+    return fb_rng_sexponential(s, n, x, lambda);
+}
+
+fb_status_t fb_rng_cauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2) {
+    return fb_rng_scauchy(s, n, x, x0, gamma2);
+}
+
+fb_status_t fb_rng_beta(fb_rng_state_t *s, int n, float *x, float a, float b) {
+    return fb_rng_sbeta(s, n, x, a, b);
+}
+
+fb_status_t fb_rng_gamma(fb_rng_state_t *s, int n, float *x, float a, float b) {
+    return fb_rng_sgamma(s, n, x, a, b);
+}
+
+fb_status_t fb_rng_poisson(fb_rng_state_t *s, int n, float *x, double lambda) {
+    return fb_rng_spoisson(s, n, x, lambda);
+}
+
+fb_status_t fb_rng_binomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p) {
+    return fb_rng_sbinomial(s, n, x, n_trials, p);
+}
+
+fb_status_t fb_rng_bernoulli(fb_rng_state_t *s, int n, float *x, double p) {
+    return fb_rng_sbernoulli(s, n, x, p);
+}

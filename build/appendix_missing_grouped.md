@@ -1,6 +1,6 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 626
+- Total missing: 616
 
 ## blas_lapack_style (296)
 
@@ -525,19 +525,6 @@
 - fb_ridge_regression_fit
 - fb_tensor_contract_batched
 - fb_tensor_transpose_scale
-
-## fb_rng (10)
-
-- fb_rng_bernoulli
-- fb_rng_beta
-- fb_rng_binomial
-- fb_rng_cauchy
-- fb_rng_exponential
-- fb_rng_gamma
-- fb_rng_gaussian
-- fb_rng_lognormal
-- fb_rng_poisson
-- fb_rng_uniform
 
 ## fb_sparse (31)
 

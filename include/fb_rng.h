@@ -129,6 +129,20 @@ fb_status_t fb_rng_dbernoulli(fb_rng_state_t *s, int n, double *x, double p);
 fb_status_t fb_rng_cbernoulli(fb_rng_state_t *s, int n, float _Complex *x, double p);
 fb_status_t fb_rng_zbernoulli(fb_rng_state_t *s, int n, double _Complex *x, double p);
 
+/* -------------------------------------------------------------------------
+ * Generic convenience aliases (appendix symbols)
+ * ------------------------------------------------------------------------- */
+fb_status_t fb_rng_uniform(fb_rng_state_t *s, int n, float *x, float a, float b);
+fb_status_t fb_rng_gaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+fb_status_t fb_rng_lognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+fb_status_t fb_rng_exponential(fb_rng_state_t *s, int n, float *x, float lambda);
+fb_status_t fb_rng_cauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2);
+fb_status_t fb_rng_beta(fb_rng_state_t *s, int n, float *x, float a, float b);
+fb_status_t fb_rng_gamma(fb_rng_state_t *s, int n, float *x, float a, float b);
+fb_status_t fb_rng_poisson(fb_rng_state_t *s, int n, float *x, double lambda);
+fb_status_t fb_rng_binomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p);
+fb_status_t fb_rng_bernoulli(fb_rng_state_t *s, int n, float *x, double p);
+
 #ifdef __cplusplus
 }
 #endif

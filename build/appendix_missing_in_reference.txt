@@ -265,16 +265,6 @@ fb_logistic_regression_predict
 fb_logistic_regression_predict_proba
 fb_normalize
 fb_ridge_regression_fit
-fb_rng_bernoulli
-fb_rng_beta
-fb_rng_binomial
-fb_rng_cauchy
-fb_rng_exponential
-fb_rng_gamma
-fb_rng_gaussian
-fb_rng_lognormal
-fb_rng_poisson
-fb_rng_uniform
 fb_sparse_add
 fb_sparse_bicg
 fb_sparse_bicgstab
