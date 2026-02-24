@@ -205,6 +205,14 @@ fb_status_t fb_stats_mean(const float *x, int n, float *mean) {
     return FB_STATUS_SUCCESS;
 }
 
+fb_status_t fb_stats_sum(const float *data, int n, float *result) {
+    if(!data||!result||n<=0) return FB_STATUS_INVALID_ARG;
+    double s = 0.0, kc = 0.0;
+    for(int i = 0; i < n; i++) { KAHAN_STEP(s, kc, data[i]); }
+    *result = (float)s;
+    return FB_STATUS_SUCCESS;
+}
+
 static fb_status_t stats_var_ddof(const float *x, int n, float *var, int ddof) {
     if(!x||!var||n<=ddof) return FB_STATUS_INVALID_ARG;
     float mu;
@@ -251,6 +259,30 @@ fb_status_t fb_stats_moments(const float *x, int n, float *moments, int order) {
         double m = 0.0, kc = 0.0;
         for(int i = 0; i < n; i++) { KAHAN_STEP(m, kc, pow((double)(x[i] - mu), (double)p)); }
         moments[p-1] = (float)(m / n);
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float *moments) {
+    if(!data||!moments||n<=0||max_order<=0) return FB_STATUS_INVALID_ARG;
+    for(int p = 1; p <= max_order; p++) {
+        double m = 0.0, kc = 0.0;
+        for(int i = 0; i < n; i++) {
+            KAHAN_STEP(m, kc, pow((double)data[i], (double)p));
+        }
+        moments[p-1] = (float)(m / (double)n);
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int max_order, float *moments) {
+    if(!data||!moments||n<=0||max_order<=0) return FB_STATUS_INVALID_ARG;
+    for(int p = 1; p <= max_order; p++) {
+        double m = 0.0, kc = 0.0;
+        for(int i = 0; i < n; i++) {
+            KAHAN_STEP(m, kc, pow((double)data[i] - (double)mean, (double)p));
+        }
+        moments[p-1] = (float)(m / (double)n);
     }
     return FB_STATUS_SUCCESS;
 }
@@ -329,6 +361,78 @@ fb_status_t fb_stats_correlation(const float *x, const float *y, int n, float *c
     return FB_STATUS_SUCCESS;
 }
 
+fb_status_t fb_stats_covariance_matrix(const float *data, int n_samples, int n_features, float *cov) {
+    if(!data||!cov||n_samples<2||n_features<=0) return FB_STATUS_INVALID_ARG;
+
+    float *means = (float *)calloc((size_t)n_features, sizeof(float));
+    if(!means) return FB_STATUS_ALLOC_FAILED;
+
+    for(int j = 0; j < n_features; j++) {
+        double s = 0.0, kc = 0.0;
+        for(int i = 0; i < n_samples; i++) {
+            KAHAN_STEP(s, kc, data[(size_t)i * (size_t)n_features + (size_t)j]);
+        }
+        means[j] = (float)(s / (double)n_samples);
+    }
+
+    for(int j1 = 0; j1 < n_features; j1++) {
+        for(int j2 = j1; j2 < n_features; j2++) {
+            double s = 0.0, kc = 0.0;
+            for(int i = 0; i < n_samples; i++) {
+                double a = (double)data[(size_t)i * (size_t)n_features + (size_t)j1] - (double)means[j1];
+                double b = (double)data[(size_t)i * (size_t)n_features + (size_t)j2] - (double)means[j2];
+                KAHAN_STEP(s, kc, a * b);
+            }
+            float v = (float)(s / (double)(n_samples - 1));
+            cov[(size_t)j1 * (size_t)n_features + (size_t)j2] = v;
+            cov[(size_t)j2 * (size_t)n_features + (size_t)j1] = v;
+        }
+    }
+
+    free(means);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_stats_correlation_matrix(const float *data, int n_samples, int n_features, float *corr) {
+    if(!data||!corr||n_samples<2||n_features<=0) return FB_STATUS_INVALID_ARG;
+
+    float *cov = (float *)malloc((size_t)n_features * (size_t)n_features * sizeof(float));
+    float *stdv = (float *)calloc((size_t)n_features, sizeof(float));
+    if(!cov||!stdv) {
+        free(cov);
+        free(stdv);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    fb_status_t st = fb_stats_covariance_matrix(data, n_samples, n_features, cov);
+    if(st != FB_STATUS_SUCCESS) {
+        free(cov);
+        free(stdv);
+        return st;
+    }
+
+    for(int j = 0; j < n_features; j++) {
+        float v = cov[(size_t)j * (size_t)n_features + (size_t)j];
+        stdv[j] = (v > 0.0f) ? sqrtf(v) : 0.0f;
+    }
+
+    for(int j1 = 0; j1 < n_features; j1++) {
+        for(int j2 = 0; j2 < n_features; j2++) {
+            float denom = stdv[j1] * stdv[j2];
+            if(j1 == j2) {
+                corr[(size_t)j1 * (size_t)n_features + (size_t)j2] = (stdv[j1] > 0.0f) ? 1.0f : 0.0f;
+            } else {
+                corr[(size_t)j1 * (size_t)n_features + (size_t)j2] =
+                    (denom > 0.0f) ? (cov[(size_t)j1 * (size_t)n_features + (size_t)j2] / denom) : 0.0f;
+            }
+        }
+    }
+
+    free(cov);
+    free(stdv);
+    return FB_STATUS_SUCCESS;
+}
+
 static fb_status_t stats_histogram_lh_ref(const float *x, int n, int bins,
                                 float lo, float hi, int *counts) {
     if(!x||!counts||n<=0||bins<=0||lo>=hi) return FB_STATUS_INVALID_ARG;
@@ -366,6 +470,55 @@ fb_status_t fb_stats_zscore(const float *x, int n, float *z) {
     stats_std_ddof(x, n, &sigma, 1);
     if(sigma == 0.0f) { for(int i=0;i<n;i++) z[i]=0.0f; return FB_STATUS_SUCCESS; }
     for(int i = 0; i < n; i++) z[i] = (x[i] - mu) / sigma;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output) {
+    if(!data||!output||n<=0) return FB_STATUS_INVALID_ARG;
+
+    float median = 0.0f;
+    fb_status_t st = fb_stats_median(data, n, &median);
+    if(st != FB_STATUS_SUCCESS) return st;
+
+    float *deviations = (float *)malloc((size_t)n * sizeof(float));
+    if(!deviations) return FB_STATUS_ALLOC_FAILED;
+
+    for(int i = 0; i < n; i++) {
+        deviations[i] = fabsf(data[i] - median);
+    }
+
+    float mad = 0.0f;
+    st = fb_stats_median(deviations, n, &mad);
+    free(deviations);
+    if(st != FB_STATUS_SUCCESS) return st;
+
+    if(mad <= 0.0f) {
+        for(int i = 0; i < n; i++) output[i] = 0.0f;
+        return FB_STATUS_SUCCESS;
+    }
+
+    for(int i = 0; i < n; i++) {
+        output[i] = 0.67448975f * (data[i] - median) / mad;
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, int *outlier_flags) {
+    if(!data||!outlier_flags||n<=0||iqr_factor<0.0f) return FB_STATUS_INVALID_ARG;
+
+    float q1 = 0.0f, q2 = 0.0f, q3 = 0.0f;
+    fb_status_t st = fb_stats_quartiles(data, n, &q1, &q2, &q3);
+    if(st != FB_STATUS_SUCCESS) return st;
+
+    float iqr = q3 - q1;
+    float low = q1 - iqr_factor * iqr;
+    float high = q3 + iqr_factor * iqr;
+
+    for(int i = 0; i < n; i++) {
+        outlier_flags[i] = (data[i] < low || data[i] > high) ? 1 : 0;
+    }
+
+    (void)q2;
     return FB_STATUS_SUCCESS;
 }
 

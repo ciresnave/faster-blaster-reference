@@ -91,6 +91,86 @@ static void test_zscore(void) {
     ASSERT_EQ_FLT(sum, 0.0f, 1e-4f, "sum(zscores) = 0");
 }
 
+static void test_stats_sum(void) {
+    float data[4] = { 1.0f, 2.0f, 3.0f, 4.0f };
+    float sum = 0.0f;
+    fb_status_t st = fb_stats_sum(data, 4, &sum);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "sum status");
+    ASSERT_EQ_FLT(sum, 10.0f, 1e-5f, "sum({1,2,3,4}) = 10");
+}
+
+static void test_stats_raw_moments(void) {
+    float data[3] = { 1.0f, 2.0f, 3.0f };
+    float moments[3] = { 0.0f, 0.0f, 0.0f };
+    fb_status_t st = fb_stats_raw_moments(data, 3, 3, moments);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "raw moments status");
+    ASSERT_EQ_FLT(moments[0], 2.0f, 1e-5f, "raw moment 1 = 2");
+    ASSERT_EQ_FLT(moments[1], 14.0f / 3.0f, 1e-5f, "raw moment 2 = 14/3");
+    ASSERT_EQ_FLT(moments[2], 12.0f, 1e-5f, "raw moment 3 = 12");
+}
+
+static void test_stats_central_moments(void) {
+    float data[3] = { 1.0f, 2.0f, 3.0f };
+    float moments[3] = { 0.0f, 0.0f, 0.0f };
+    fb_status_t st = fb_stats_central_moments(data, 3, 2.0f, 3, moments);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "central moments status");
+    ASSERT_EQ_FLT(moments[0], 0.0f, 1e-5f, "central moment 1 = 0");
+    ASSERT_EQ_FLT(moments[1], 2.0f / 3.0f, 1e-5f, "central moment 2 = 2/3");
+    ASSERT_EQ_FLT(moments[2], 0.0f, 1e-5f, "central moment 3 = 0");
+}
+
+static void test_stats_covariance_matrix(void) {
+    float data[6] = {
+        1.0f, 2.0f,
+        2.0f, 4.0f,
+        3.0f, 6.0f
+    };
+    float cov[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    fb_status_t st = fb_stats_covariance_matrix(data, 3, 2, cov);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "covariance matrix status");
+    ASSERT_EQ_FLT(cov[0], 1.0f, 1e-5f, "cov(0,0) = 1");
+    ASSERT_EQ_FLT(cov[1], 2.0f, 1e-5f, "cov(0,1) = 2");
+    ASSERT_EQ_FLT(cov[2], 2.0f, 1e-5f, "cov(1,0) = 2");
+    ASSERT_EQ_FLT(cov[3], 4.0f, 1e-5f, "cov(1,1) = 4");
+}
+
+static void test_stats_correlation_matrix(void) {
+    float data[6] = {
+        1.0f, 2.0f,
+        2.0f, 4.0f,
+        3.0f, 6.0f
+    };
+    float corr[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    fb_status_t st = fb_stats_correlation_matrix(data, 3, 2, corr);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "correlation matrix status");
+    ASSERT_EQ_FLT(corr[0], 1.0f, 1e-5f, "corr(0,0) = 1");
+    ASSERT_EQ_FLT(corr[1], 1.0f, 1e-5f, "corr(0,1) = 1");
+    ASSERT_EQ_FLT(corr[2], 1.0f, 1e-5f, "corr(1,0) = 1");
+    ASSERT_EQ_FLT(corr[3], 1.0f, 1e-5f, "corr(1,1) = 1");
+}
+
+static void test_stats_modified_zscore(void) {
+    float data[4] = { 1.0f, 2.0f, 3.0f, 100.0f };
+    float out[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    fb_status_t st = fb_stats_modified_zscore(data, 4, out);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "modified zscore status");
+    ASSERT_TRUE(out[3] > 50.0f, "largest point has very large modified zscore");
+    ASSERT_TRUE(out[0] < 0.0f, "first point below median");
+    ASSERT_TRUE(out[2] > 0.0f, "third point above median");
+}
+
+static void test_stats_iqr_outliers(void) {
+    float data[5] = { 1.0f, 2.0f, 2.0f, 3.0f, 100.0f };
+    int flags[5] = { 0, 0, 0, 0, 0 };
+    fb_status_t st = fb_stats_iqr_outliers(data, 5, 1.5f, flags);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "iqr outliers status");
+    ASSERT_EQ_INT(flags[0], 0, "1 is not outlier");
+    ASSERT_EQ_INT(flags[1], 0, "2 is not outlier");
+    ASSERT_EQ_INT(flags[2], 0, "2 is not outlier");
+    ASSERT_EQ_INT(flags[3], 0, "3 is not outlier");
+    ASSERT_EQ_INT(flags[4], 1, "100 is outlier");
+}
+
 /* -------------------------------------------------------------------------
  * 14.1-14.2 Splines
  * ------------------------------------------------------------------------- */
@@ -216,6 +296,13 @@ int main(void) {
     test_median_even();
     test_covariance();
     test_zscore();
+    test_stats_sum();
+    test_stats_raw_moments();
+    test_stats_central_moments();
+    test_stats_covariance_matrix();
+    test_stats_correlation_matrix();
+    test_stats_modified_zscore();
+    test_stats_iqr_outliers();
     test_linear_spline();
     test_spline_knot_exact();
     test_standardize();

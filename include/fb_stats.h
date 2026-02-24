@@ -62,6 +62,7 @@ fb_status_t fb_spline_destroy(fb_spline_t *handle);
  * ========================================================================= */
 
 fb_status_t fb_stats_mean(const float *data, int n, float *result);
+fb_status_t fb_stats_sum(const float *data, int n, float *result);
 fb_status_t fb_stats_variance(const float *data, int n, float mean, float *result);
 fb_status_t fb_stats_std(const float *data, int n, float mean, float *result);
 fb_status_t fb_stats_skewness(const float *data, int n, float mean, float variance, float *result);
