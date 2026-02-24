@@ -235,7 +235,50 @@ void fb_vsy1(int n, const float *x, float *y);
 void fb_vdy1(int n, const double *x, double *y);
 
 /* =========================================================================
- * TOTAL: 120 declared operations
+ * Generic convenience aliases (appendix symbols)
+ * These map to the single-precision real implementations.
+ * ========================================================================= */
+
+void fb_vsin(int n, const float *x, float *y);
+void fb_vcos(int n, const float *x, float *y);
+void fb_vtan(int n, const float *x, float *y);
+void fb_vasin(int n, const float *x, float *y);
+void fb_vacos(int n, const float *x, float *y);
+void fb_vatan(int n, const float *x, float *y);
+
+void fb_vsinh(int n, const float *x, float *y);
+void fb_vcosh(int n, const float *x, float *y);
+void fb_vtanh(int n, const float *x, float *y);
+void fb_vasinh(int n, const float *x, float *y);
+void fb_vacosh(int n, const float *x, float *y);
+void fb_vatanh(int n, const float *x, float *y);
+
+void fb_vexp(int n, const float *x, float *y);
+void fb_vlog(int n, const float *x, float *y);
+void fb_vlog10(int n, const float *x, float *y);
+void fb_vexp2(int n, const float *x, float *y);
+void fb_vlog2(int n, const float *x, float *y);
+
+void fb_vpow(int n, const float *a, const float *b, float *y);
+void fb_vsqrt(int n, const float *x, float *y);
+void fb_vinvsqrt(int n, const float *x, float *y);
+void fb_vinvcbrt(int n, const float *x, float *y);
+void fb_vcbrt(int n, const float *x, float *y);
+void fb_vpow2o3(int n, const float *x, float *y);
+void fb_vpow3o2(int n, const float *x, float *y);
+
+void fb_verf(int n, const float *x, float *y);
+void fb_verfc(int n, const float *x, float *y);
+void fb_verfinv(int n, const float *x, float *y);
+void fb_vgamma(int n, const float *x, float *y);
+void fb_vlgamma(int n, const float *x, float *y);
+void fb_vj0(int n, const float *x, float *y);
+void fb_vj1(int n, const float *x, float *y);
+void fb_vy0(int n, const float *x, float *y);
+void fb_vy1(int n, const float *x, float *y);
+
+/* =========================================================================
+ * TOTAL: 120 typed operations + 33 generic aliases
  * ========================================================================= */
 
 #ifdef __cplusplus

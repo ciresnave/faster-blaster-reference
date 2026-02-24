@@ -1,6 +1,6 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 616
+- Total missing: 583
 
 ## blas_lapack_style (296)
 
@@ -559,42 +559,6 @@
 - fb_sparse_tfqmr
 - fb_sparse_trsm
 - fb_sparse_trsv
-
-## fb_vmath (33)
-
-- fb_vacos
-- fb_vacosh
-- fb_vasin
-- fb_vasinh
-- fb_vatan
-- fb_vatanh
-- fb_vcbrt
-- fb_vcos
-- fb_vcosh
-- fb_verf
-- fb_verfc
-- fb_verfinv
-- fb_vexp
-- fb_vexp2
-- fb_vgamma
-- fb_vinvcbrt
-- fb_vinvsqrt
-- fb_vj0
-- fb_vj1
-- fb_vlgamma
-- fb_vlog
-- fb_vlog10
-- fb_vlog2
-- fb_vpow
-- fb_vpow2o3
-- fb_vpow3o2
-- fb_vsin
-- fb_vsinh
-- fb_vsqrt
-- fb_vtan
-- fb_vtanh
-- fb_vy0
-- fb_vy1
 
 ## mkl_ext (43)
 

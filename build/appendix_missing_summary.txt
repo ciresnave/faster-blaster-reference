@@ -1,7 +1,7 @@
 TOTAL_APPENDIX_OPS=2254
-IMPLEMENTED=1638
-MISSING=616
-COVERAGE=72.67%
+IMPLEMENTED=1671
+MISSING=583
+COVERAGE=74.13%
 
 CATEGORY_BREAKDOWN
 blas_lapack_style=296
@@ -10,5 +10,4 @@ fb_dnn=53
 fb_fft=38
 fb_other=28
 fb_sparse=31
-fb_vmath=33
 mkl_ext=43
