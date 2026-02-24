@@ -95,6 +95,13 @@ file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
     "sparse/test_*.c"
     "fft/test_*.c"
     "parallel/test_*.c"
+    # Phase 3: Section 10-18 extended operations
+    "dnn/test_*.c"
+    "stats/test_*.c"
+    "tensor/test_*.c"
+    "lpgemm/test_*.c"
+    "geodl/test_*.c"
+    "chem/test_*.c"
 )
 message(STATUS "[DEBUG-GLOB] Found ${FB_EXTRA_TEST_C_FILES}")
 list(LENGTH FB_EXTRA_TEST_C_FILES _n_extra)
@@ -143,6 +150,18 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
         set_tests_properties(${_target} PROPERTIES LABELS "fft")
     elseif(_c MATCHES "^parallel/")
         set_tests_properties(${_target} PROPERTIES LABELS "parallel")
+    elseif(_c MATCHES "^dnn/")
+        set_tests_properties(${_target} PROPERTIES LABELS "dnn")
+    elseif(_c MATCHES "^stats/")
+        set_tests_properties(${_target} PROPERTIES LABELS "stats")
+    elseif(_c MATCHES "^tensor/")
+        set_tests_properties(${_target} PROPERTIES LABELS "tensor")
+    elseif(_c MATCHES "^lpgemm/")
+        set_tests_properties(${_target} PROPERTIES LABELS "lpgemm")
+    elseif(_c MATCHES "^geodl/")
+        set_tests_properties(${_target} PROPERTIES LABELS "geodl")
+    elseif(_c MATCHES "^chem/")
+        set_tests_properties(${_target} PROPERTIES LABELS "chem")
     endif()
 endforeach()
 
@@ -197,5 +216,10 @@ message(STATUS "  - BLAS Level 3 (27 operations)")
 message(STATUS "  - LAPACK Drivers (246+ operations)")
 message(STATUS "  - LAPACK Computational (484+ operations)")
 message(STATUS "  - LAPACK Auxiliary (378+ operations)")
-message(STATUS "  - Total: 1288 operations with comprehensive testing")
+message(STATUS "  - DNN (Section 13: convolution, pooling, activations, norms, RNN, attention)")
+message(STATUS "  - Statistics & ML (Sections 14-15: splines, stats, regression, clustering)")
+message(STATUS "  - Low-precision GEMM (Section 16: FP32/BF16/INT8, batch, fused)")
+message(STATUS "  - Geometric DL (Section 17: spherical harmonics, SO(3), equivariant ops)")
+message(STATUS "  - Chemistry (Section 18: neighbor lists, Coulomb, dispersion, Ewald/PME)")
+message(STATUS "  - Total: 1248+ operations with comprehensive testing")
 
