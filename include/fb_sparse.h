@@ -288,6 +288,71 @@ fb_status_t fb_sparse_spmm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n
                            int ldB, const void *beta, void *C, int ldC);
 
 /* -------------------------------------------------------------------------
+ * APPENDIX GENERIC ALIASES (precision-dispatch wrappers)
+ * dtype values for create_*: 0=float, 1=double, 2=complex float, 3=complex double
+ * ------------------------------------------------------------------------- */
+fb_status_t fb_sparse_create_csr(fb_sparse_mat_t **mat, int dtype, int rows, int cols, int nnz, int *row_ptr,
+                                 int *col_ind, void *values);
+fb_status_t fb_sparse_create_coo(fb_sparse_mat_t **mat, int dtype, int rows, int cols, int nnz, int *row_ind,
+                                 int *col_ind, void *values);
+fb_status_t fb_sparse_create_csc(fb_sparse_mat_t **mat, int dtype, int rows, int cols, int nnz, int *col_ptr,
+                                 int *row_ind, void *values);
+fb_status_t fb_sparse_create_bsr(fb_sparse_mat_t **mat, int dtype, int block_rows, int block_cols, int nnzb,
+                                 int block_size, int *row_ptr, int *col_ind, void *values);
+
+fb_status_t fb_sparse_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, const void *alpha, const void *x,
+                         const void *beta, void *y);
+fb_status_t fb_sparse_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, const void *alpha, const void *B,
+                         int ldB, const void *beta, void *C, int ldC);
+fb_status_t fb_sparse_trsv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+                           fb_sparse_diag_type_t diag, const void *alpha, const void *y, void *x);
+fb_status_t fb_sparse_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+                           fb_sparse_diag_type_t diag, int n_cols, const void *alpha, const void *B, int ldB, void *X,
+                           int ldX);
+
+fb_status_t fb_sparse_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, const void *alpha, const void *x,
+                           const void *beta, void *y);
+fb_status_t fb_sparse_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, const void *alpha,
+                           const void *B, int ldB, const void *beta, void *C, int ldC);
+fb_status_t fb_sparse_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, const void *alpha,
+                           const void *beta, void *C, int ldC);
+fb_status_t fb_sparse_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, const void *alpha,
+                            const void *beta, void *C, int ldC);
+fb_status_t fb_sparse_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, const void *alpha, const void *x,
+                            const void *beta, void *y);
+fb_status_t fb_sparse_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, const void *alpha,
+                            const void *B, int ldB, const void *beta, void *C, int ldC);
+
+fb_status_t fb_sparse_add(fb_sparse_mat_t **C_out, const void *alpha, fb_sparse_mat_t *A, const void *beta,
+                          fb_sparse_mat_t *B);
+fb_status_t fb_sparse_prune_to_2_4(fb_sparse_mat_t **out, fb_sparse_mat_t *in);
+
+fb_status_t fb_sparse_cg(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                         int *iters_out, double *resid_out);
+fb_status_t fb_sparse_bicg(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                           int *iters_out, double *resid_out);
+fb_status_t fb_sparse_bicgstab(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                               int *iters_out, double *resid_out);
+fb_status_t fb_sparse_gmres(fb_sparse_mat_t *A, int n, int restart, void *x, const void *b, int max_iter, double tol,
+                            int *iters_out, double *resid_out);
+fb_status_t fb_sparse_fgmres(fb_sparse_mat_t *A, int n, int restart, void *x, const void *b, int max_iter,
+                             double tol, int *iters_out, double *resid_out);
+fb_status_t fb_sparse_minres(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                             int *iters_out, double *resid_out);
+fb_status_t fb_sparse_qmr(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                          int *iters_out, double *resid_out);
+fb_status_t fb_sparse_tfqmr(fb_sparse_mat_t *A, int n, void *x, const void *b, int max_iter, double tol,
+                            int *iters_out, double *resid_out);
+
+fb_status_t fb_sparse_precond_apply(fb_sparse_mat_t *mat, const void *x, void *y);
+fb_status_t fb_sparse_precond_gs(fb_sparse_mat_t *mat, const void *x, void *y);
+fb_status_t fb_sparse_precond_trsv_lower(fb_sparse_mat_t *mat, const void *y, void *x);
+fb_status_t fb_sparse_precond_jacobi_create(fb_sparse_mat_t **P, fb_sparse_mat_t *A);
+fb_status_t fb_sparse_precond_ilu0_create(fb_sparse_mat_t **P, fb_sparse_mat_t *A);
+fb_status_t fb_sparse_precond_ilup_create(fb_sparse_mat_t **P, fb_sparse_mat_t *A, int level);
+fb_status_t fb_sparse_precond_ic0_create(fb_sparse_mat_t **P, fb_sparse_mat_t *A);
+
+/* -------------------------------------------------------------------------
  * SYMMETRIC SPARSE OPERATIONS
  * Symmetric SpMV/SpMM: treats stored lower/upper triangle as full symmetric.
  * Symmetric rank-k update: C := alpha*A*A^T + beta*C  (SpSYRK reference)

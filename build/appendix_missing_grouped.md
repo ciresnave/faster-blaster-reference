@@ -1,12 +1,9 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 555
+- Total missing: 517
 
-## blas_lapack_style (296)
+## blas_lapack_style (293)
 
-- caxpby
-- caxpy_batch
-- caxpy_batch_strided
 - ccopy_batch
 - ccopy_batch_strided
 - cdgmm_batch
@@ -301,25 +298,8 @@
 - ztrsm_batch
 - ztrsm_batch_strided
 
-## cblas_ext (94)
+## cblas_ext (78)
 
-- cblas_caxpby
-- cblas_caxpy_batch
-- cblas_caxpy_batch_strided
-- cblas_ccopy_batch
-- cblas_ccopy_batch_strided
-- cblas_cdgmm_batch
-- cblas_cdgmm_batch_strided
-- cblas_cgemm3m_batch
-- cblas_cgemm3m_batch_strided
-- cblas_cgemm_batch
-- cblas_cgemm_batch_strided
-- cblas_cgemm_compute
-- cblas_cgemm_pack
-- cblas_cgemm_pack_get_size
-- cblas_cgemmt
-- cblas_cgemv_batch
-- cblas_cgemv_batch_strided
 - cblas_csymm_batch
 - cblas_csyr2k_batch
 - cblas_csyrk_batch
@@ -347,6 +327,7 @@
 - cblas_dsyrk_batch
 - cblas_dtrsm_batch
 - cblas_dtrsm_batch_strided
+- cblas_ext=94
 - cblas_gemm_bf16bf16f32
 - cblas_gemm_e4m3e4m3f32
 - cblas_gemm_e5m2e5m2f32
@@ -495,41 +476,12 @@
 - fb_fft_set_stream
 - fb_fft_wait_stream
 
-## fb_sparse (31)
+## fb_other (2)
 
-- fb_sparse_add
-- fb_sparse_bicg
-- fb_sparse_bicgstab
-- fb_sparse_cg
-- fb_sparse_create_bsr
-- fb_sparse_create_coo
-- fb_sparse_create_csc
-- fb_sparse_create_csr
-- fb_sparse_fgmres
-- fb_sparse_gmres
-- fb_sparse_hermm
-- fb_sparse_hermv
-- fb_sparse_minres
-- fb_sparse_mm
-- fb_sparse_mv
-- fb_sparse_precond_apply
-- fb_sparse_precond_gs
-- fb_sparse_precond_ic0_create
-- fb_sparse_precond_ilu0_create
-- fb_sparse_precond_ilup_create
-- fb_sparse_precond_jacobi_create
-- fb_sparse_precond_trsv_lower
-- fb_sparse_prune_to_2_4
-- fb_sparse_qmr
-- fb_sparse_symm
-- fb_sparse_symv
-- fb_sparse_syr2k
-- fb_sparse_syrk
-- fb_sparse_tfqmr
-- fb_sparse_trsm
-- fb_sparse_trsv
+- fb_dnn=53
+- fb_fft=38
 
-## mkl_ext (43)
+## mkl_ext (44)
 
 - mkl_cimatcopy
 - mkl_cimatcopy_batch
@@ -547,6 +499,7 @@
 - mkl_domatcopy2
 - mkl_domatcopy_batch
 - mkl_domatcopy_batch_strided
+- mkl_ext=43
 - mkl_jit_create_cgemm
 - mkl_jit_create_dgemm
 - mkl_jit_create_sgemm
@@ -574,4 +527,16 @@
 - mkl_zomatcopy2
 - mkl_zomatcopy_batch
 - mkl_zomatcopy_batch_strided
+
+## other (9)
+
+- CATEGORY_BREAKDOWN
+- COVERAGE=76.75%
+- IMPLEMENTED=1730
+- MISSING=524
+- MISSING_LIST=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_in_reference.txt
+- SUMMARY=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_summary.txt
+- TOTAL_APPENDIX_OPS=2254
+- blas_lapack_style=296
+- mv_batch_strided
 
