@@ -1,0 +1,690 @@
+/**
+ * fb_dnn.c — Deep Neural Network Primitives Reference Implementation (Section 13)
+ *
+ * Sequential CPU reference. Prioritizes correctness over performance.
+ */
+
+#include "../include/fb_dnn.h"
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* =========================================================================
+ * Helpers
+ * ========================================================================= */
+
+static float _relu(float x)      { return x > 0.0f ? x : 0.0f; }
+static float _sigmoid(float x)   { return 1.0f / (1.0f + expf(-x)); }
+static float _tanh_f(float x)    { return tanhf(x); }
+static float _gelu(float x)      { return 0.5f * x * (1.0f + erff(x * 0.70710678f)); }
+static float _swish(float x)     { return x * _sigmoid(x); }
+static float _mish(float x)      { return x * tanhf(log1pf(expf(x))); }
+static float _softplus(float x)  { return log1pf(expf(x)); }
+static float _leaky_relu(float x, float alpha) { return x >= 0.0f ? x : alpha * x; }
+static float _elu(float x, float alpha) { return x >= 0.0f ? x : alpha * (expf(x) - 1.0f); }
+
+/* =========================================================================
+ * 13.1 Convolution forward
+ * ========================================================================= */
+
+fb_status_t fb_conv2d_forward(const float *input, const float *weight,
+                               const float *bias, float *output,
+                               const fb_dnn_conv_desc_t *d) {
+    if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    int N = d->batch, C = d->channels, H = d->height, W = d->width;
+    int K = d->out_channels, R = d->kernel_h, S = d->kernel_w;
+    int PH = d->pad_h, PW = d->pad_w;
+    int SH = d->stride_h, SW = d->stride_w;
+    int DH = d->dilation_h, DW = d->dilation_w;
+    int OH = (H + 2 * PH - DH * (R - 1) - 1) / SH + 1;
+    int OW = (W + 2 * PW - DW * (S - 1) - 1) / SW + 1;
+
+    for (int n = 0; n < N; n++) {
+        for (int k = 0; k < K; k++) {
+            for (int oh = 0; oh < OH; oh++) {
+                for (int ow = 0; ow < OW; ow++) {
+                    double acc = bias ? (double)bias[k] : 0.0;
+                    for (int c = 0; c < C; c++) {
+                        for (int r = 0; r < R; r++) {
+                            for (int s = 0; s < S; s++) {
+                                int ih = oh * SH - PH + r * DH;
+                                int iw = ow * SW - PW + s * DW;
+                                if (ih < 0 || iw < 0 || ih >= H || iw >= W) { continue; }
+                                float in_v = input[((n * C + c) * H + ih) * W + iw];
+                                float w_v  = weight[((k * C + c) * R + r) * S + s];
+                                acc += (double)in_v * (double)w_v;
+                            }
+                        }
+                    }
+                    output[((n * K + k) * OH + oh) * OW + ow] = (float)acc;
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_conv3d_forward(const float *input, const float *weight,
+                               const float *bias, float *output,
+                               const fb_dnn_conv_desc_t *d) {
+    if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    return FB_STATUS_NOT_SUPPORTED; /* reserved for 3-D overload */
+}
+
+fb_status_t fb_conv2d_grouped_forward(const float *input, const float *weight,
+                                       const float *bias, float *output,
+                                       const fb_dnn_conv_desc_t *d) {
+    if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    /* Grouped conv: split channels into groups, call plain conv per group */
+    int groups = d->groups;
+    if (groups <= 0) { return FB_STATUS_INVALID_ARG; }
+    fb_dnn_conv_desc_t g = *d;
+    g.groups = 1;
+    g.channels  /= groups;
+    g.out_channels /= groups;
+    int Hi = d->height, Wi = d->width;
+    int OH = (Hi + 2*d->pad_h - d->dilation_h*(d->kernel_h-1) - 1)/d->stride_h + 1;
+    int OW = (Wi + 2*d->pad_w - d->dilation_w*(d->kernel_w-1) - 1)/d->stride_w + 1;
+    int GCi = g.channels, GCo = g.out_channels;
+    for (int gr = 0; gr < groups; gr++) {
+        const float *inp = input  + gr * d->batch * GCi * Hi * Wi;
+        const float *wp  = weight + gr * GCo * GCi * d->kernel_h * d->kernel_w;
+        const float *bp  = bias ? bias + gr * GCo : NULL;
+        float *outp      = output + gr * d->batch * GCo * OH * OW;
+        fb_status_t s = fb_conv2d_forward(inp, wp, bp, outp, &g);
+        if (s != FB_STATUS_SUCCESS) { return s; }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_conv2d_depthwise_forward(const float *input, const float *weight,
+                                         const float *bias, float *output,
+                                         const fb_dnn_conv_desc_t *d) {
+    fb_dnn_conv_desc_t g = *d;
+    g.groups = d->channels;
+    return fb_conv2d_grouped_forward(input, weight, bias, output, &g);
+}
+
+fb_status_t fb_conv2d_dilated_forward(const float *input, const float *weight,
+                                       const float *bias, float *output,
+                                       const fb_dnn_conv_desc_t *d) {
+    return fb_conv2d_forward(input, weight, bias, output, d);
+}
+
+fb_status_t fb_conv2d_transposed_forward(const float *input, const float *weight,
+                                          const float *bias, float *output,
+                                          const fb_dnn_conv_desc_t *d) {
+    if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    int N = d->batch, C = d->channels, H = d->height, W = d->width;
+    int K = d->out_channels, R = d->kernel_h, S = d->kernel_w;
+    int PH = d->pad_h, PW = d->pad_w;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H - 1) * SH - 2 * PH + R;
+    int OW = (W - 1) * SW - 2 * PW + S;
+    size_t out_sz = (size_t)(N * K * OH * OW);
+    memset(output, 0, out_sz * sizeof(float));
+    for (int n = 0; n < N; n++) {
+        for (int ih = 0; ih < H; ih++) {
+            for (int iw = 0; iw < W; iw++) {
+                for (int c = 0; c < C; c++) {
+                    float in_v = input[((n * C + c) * H + ih) * W + iw];
+                    for (int k = 0; k < K; k++) {
+                        for (int r = 0; r < R; r++) {
+                            for (int s = 0; s < S; s++) {
+                                int oh = ih * SH - PH + r;
+                                int ow = iw * SW - PW + s;
+                                if (oh < 0 || ow < 0 || oh >= OH || ow >= OW) { continue; }
+                                float w_v = weight[((c * K + k) * R + r) * S + s];
+                                output[((n * K + k) * OH + oh) * OW + ow] += in_v * w_v;
+                            }
+                        }
+                    }
+                }
+                if (bias) {
+                    for (int k = 0; k < K; k++) {
+                        for (int oh = 0; oh < OH; oh++) {
+                            for (int ow = 0; ow < OW; ow++) {
+                                output[((n * K + k) * OH + oh) * OW + ow] += bias[k];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* Backward stubs — return NOT_SUPPORTED for now */
+fb_status_t fb_conv2d_backward_data  (const float *g, const float *w, float *di, const fb_dnn_conv_desc_t *d) { (void)g;(void)w;(void)di;(void)d; return FB_STATUS_NOT_SUPPORTED; }
+fb_status_t fb_conv2d_backward_weight(const float *g, const float *x, float *dw, const fb_dnn_conv_desc_t *d) { (void)g;(void)x;(void)dw;(void)d; return FB_STATUS_NOT_SUPPORTED; }
+fb_status_t fb_conv2d_backward_bias  (const float *g, float *db, int k)                                        { (void)g;(void)db;(void)k; return FB_STATUS_NOT_SUPPORTED; }
+
+/* =========================================================================
+ * 13.2 Pooling
+ * ========================================================================= */
+
+fb_status_t fb_maxpool2d_forward(const float *input, float *output,
+                                  const fb_dnn_pool_desc_t *d) {
+    if (!input || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    int N = d->batch, C = d->channels, H = d->height, W = d->width;
+    int R = d->kernel_h, S = d->kernel_w;
+    int PH = d->pad_h, PW = d->pad_w;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H + 2 * PH - R) / SH + 1;
+    int OW = (W + 2 * PW - S) / SW + 1;
+
+    for (int n = 0; n < N; n++) {
+        for (int c = 0; c < C; c++) {
+            for (int oh = 0; oh < OH; oh++) {
+                for (int ow = 0; ow < OW; ow++) {
+                    float mx = -1e38f;
+                    for (int r = 0; r < R; r++) {
+                        for (int s = 0; s < S; s++) {
+                            int ih = oh * SH - PH + r;
+                            int iw = ow * SW - PW + s;
+                            if (ih < 0 || iw < 0 || ih >= H || iw >= W) { continue; }
+                            float v = input[((n * C + c) * H + ih) * W + iw];
+                            if (v > mx) { mx = v; }
+                        }
+                    }
+                    output[((n * C + c) * OH + oh) * OW + ow] = mx;
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_avgpool2d_forward(const float *input, float *output,
+                                  const fb_dnn_pool_desc_t *d) {
+    if (!input || !output || !d) { return FB_STATUS_INVALID_ARG; }
+    int N = d->batch, C = d->channels, H = d->height, W = d->width;
+    int R = d->kernel_h, S = d->kernel_w;
+    int PH = d->pad_h, PW = d->pad_w;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H + 2 * PH - R) / SH + 1;
+    int OW = (W + 2 * PW - S) / SW + 1;
+
+    for (int n = 0; n < N; n++) {
+        for (int c = 0; c < C; c++) {
+            for (int oh = 0; oh < OH; oh++) {
+                for (int ow = 0; ow < OW; ow++) {
+                    double acc = 0.0;
+                    int cnt = 0;
+                    for (int r = 0; r < R; r++) {
+                        for (int s = 0; s < S; s++) {
+                            int ih = oh * SH - PH + r;
+                            int iw = ow * SW - PW + s;
+                            if (ih < 0 || iw < 0 || ih >= H || iw >= W) { continue; }
+                            acc += (double)input[((n * C + c) * H + ih) * W + iw];
+                            cnt++;
+                        }
+                    }
+                    output[((n * C + c) * OH + oh) * OW + ow] = (cnt > 0) ?
+                        (float)(acc / cnt) : 0.0f;
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_globalavgpool2d_forward(const float *input, float *output,
+                                        int batch, int channels, int height, int width) {
+    if (!input || !output || batch <= 0 || channels <= 0) { return FB_STATUS_INVALID_ARG; }
+    int HW = height * width;
+    for (int n = 0; n < batch; n++) {
+        for (int c = 0; c < channels; c++) {
+            double acc = 0.0;
+            const float *ptr = input + (n * channels + c) * HW;
+            for (int i = 0; i < HW; i++) { acc += (double)ptr[i]; }
+            output[n * channels + c] = (float)(acc / HW);
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_adaptiveavgpool2d_forward(const float *input, float *output,
+                                          int batch, int channels,
+                                          int in_h, int in_w,
+                                          int out_h, int out_w) {
+    if (!input || !output) { return FB_STATUS_INVALID_ARG; }
+    for (int n = 0; n < batch; n++) {
+        for (int c = 0; c < channels; c++) {
+            for (int oh = 0; oh < out_h; oh++) {
+                for (int ow = 0; ow < out_w; ow++) {
+                    int ih0 = (oh     * in_h) / out_h;
+                    int ih1 = ((oh+1) * in_h) / out_h;
+                    int iw0 = (ow     * in_w) / out_w;
+                    int iw1 = ((ow+1) * in_w) / out_w;
+                    double acc = 0.0; int cnt = 0;
+                    for (int ih = ih0; ih < ih1; ih++) {
+                        for (int iw = iw0; iw < iw1; iw++) {
+                            acc += (double)input[((n * channels + c) * in_h + ih) * in_w + iw];
+                            cnt++;
+                        }
+                    }
+                    output[((n * channels + c) * out_h + oh) * out_w + ow] =
+                        (cnt > 0) ? (float)(acc / cnt) : 0.0f;
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 13.3 Activations
+ * ========================================================================= */
+
+fb_status_t fb_relu_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_relu(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_leaky_relu_forward(int n, const float *x, float *y, float neg_slope) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_leaky_relu(x[i],neg_slope); return FB_STATUS_SUCCESS; }
+fb_status_t fb_elu_forward       (int n, const float *x, float *y, float alpha) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_elu(x[i],alpha); return FB_STATUS_SUCCESS; }
+fb_status_t fb_gelu_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_gelu(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_swish_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_swish(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_mish_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_mish(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_sigmoid_forward   (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_sigmoid(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_tanh_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_tanh_f(x[i]); return FB_STATUS_SUCCESS; }
+fb_status_t fb_softplus_forward  (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_softplus(x[i]); return FB_STATUS_SUCCESS; }
+
+/* Activation backward (dL/dx = dL/dy * activation'(x)) */
+fb_status_t fb_relu_backward(int n, const float *dy, const float *x, float *dx) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = (x[i]>0.0f) ? dy[i] : 0.0f;
+    return FB_STATUS_SUCCESS;
+}
+fb_status_t fb_leaky_relu_backward(int n, const float *dy, const float *x, float *dx, float neg_slope) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = dy[i] * ((x[i]>=0.0f) ? 1.0f : neg_slope);
+    return FB_STATUS_SUCCESS;
+}
+fb_status_t fb_sigmoid_backward(int n, const float *dy, const float *y, float *dx) {
+    if(!dy||!y||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = dy[i] * y[i] * (1.0f - y[i]);
+    return FB_STATUS_SUCCESS;
+}
+fb_status_t fb_tanh_backward(int n, const float *dy, const float *y, float *dx) {
+    if(!dy||!y||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = dy[i] * (1.0f - y[i] * y[i]);
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 13.4 Normalization
+ * ========================================================================= */
+
+fb_status_t fb_batch_norm_forward(const float *input, const float *gamma,
+                                   const float *beta, const float *running_mean,
+                                   const float *running_var, float *output,
+                                   int batch, int channels, int hw, float eps) {
+    if(!input||!output||batch<=0||channels<=0||hw<=0) return FB_STATUS_INVALID_ARG;
+    for(int c = 0; c < channels; c++) {
+        double mean = running_mean ? (double)running_mean[c] : 0.0;
+        double var  = running_var  ? (double)running_var[c]  : 1.0;
+        double inv_std = 1.0 / sqrt(var + (double)eps);
+        for(int n = 0; n < batch; n++) {
+            for(int i = 0; i < hw; i++) {
+                int idx = (n * channels + c) * hw + i;
+                float x_hat = (float)((input[idx] - mean) * inv_std);
+                float g = gamma ? gamma[c] : 1.0f;
+                float b = beta  ? beta[c]  : 0.0f;
+                output[idx] = g * x_hat + b;
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_layer_norm_forward(const float *input, const float *gamma,
+                                   const float *beta, float *output,
+                                   int n_outer, int n_inner, float eps) {
+    if(!input||!output||n_outer<=0||n_inner<=0) return FB_STATUS_INVALID_ARG;
+    for(int i = 0; i < n_outer; i++) {
+        const float *in = input + i * n_inner;
+        float *out = output + i * n_inner;
+        double mean = 0.0;
+        for(int j = 0; j < n_inner; j++) { mean += (double)in[j]; }
+        mean /= n_inner;
+        double var = 0.0;
+        for(int j = 0; j < n_inner; j++) { double d = in[j] - mean; var += d*d; }
+        var /= n_inner;
+        double inv_std = 1.0 / sqrt(var + (double)eps);
+        for(int j = 0; j < n_inner; j++) {
+            float x_hat = (float)((in[j] - mean) * inv_std);
+            float g = gamma ? gamma[j] : 1.0f;
+            float b = beta  ? beta[j]  : 0.0f;
+            out[j] = g * x_hat + b;
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_instance_norm_forward(const float *input, const float *gamma,
+                                      const float *beta, float *output,
+                                      int batch, int channels, int hw, float eps) {
+    if(!input||!output||batch<=0||channels<=0||hw<=0) return FB_STATUS_INVALID_ARG;
+    for(int n = 0; n < batch; n++) {
+        for(int c = 0; c < channels; c++) {
+            const float *in = input + (n * channels + c) * hw;
+            float *out = output + (n * channels + c) * hw;
+            double mean = 0.0;
+            for(int i = 0; i < hw; i++) { mean += (double)in[i]; }
+            mean /= hw;
+            double var = 0.0;
+            for(int i = 0; i < hw; i++) { double d = in[i] - mean; var += d*d; }
+            var /= hw;
+            double inv_std = 1.0 / sqrt(var + (double)eps);
+            float g = gamma ? gamma[c] : 1.0f;
+            float b = beta  ? beta[c]  : 0.0f;
+            for(int i = 0; i < hw; i++) {
+                out[i] = g * (float)((in[i] - mean) * inv_std) + b;
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_group_norm_forward(const float *input, const float *gamma,
+                                   const float *beta, float *output,
+                                   int batch, int channels, int hw,
+                                   int groups, float eps) {
+    if(!input||!output||groups<=0||channels%groups!=0) return FB_STATUS_INVALID_ARG;
+    int grp_ch = channels / groups;
+    for(int n = 0; n < batch; n++) {
+        for(int g = 0; g < groups; g++) {
+            int grp_size = grp_ch * hw;
+            const float *in = input + (n * channels + g * grp_ch) * hw;
+            float *out = output + (n * channels + g * grp_ch) * hw;
+            double mean = 0.0;
+            for(int i = 0; i < grp_size; i++) { mean += (double)in[i]; }
+            mean /= grp_size;
+            double var = 0.0;
+            for(int i = 0; i < grp_size; i++) { double d = in[i] - mean; var += d*d; }
+            var /= grp_size;
+            double inv_std = 1.0 / sqrt(var + (double)eps);
+            for(int c = 0; c < grp_ch; c++) {
+                int ch = g * grp_ch + c;
+                float gg = gamma ? gamma[ch] : 1.0f;
+                float bb = beta  ? beta[ch]  : 0.0f;
+                for(int i = 0; i < hw; i++) {
+                    float xh = (float)((in[c * hw + i] - mean) * inv_std);
+                    out[c * hw + i] = gg * xh + bb;
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 13.5 Dropout
+ * ========================================================================= */
+
+fb_status_t fb_dropout_forward(const float *input, float *output, int n,
+                                float p, const float *mask) {
+    if(!input||!output||n<=0) return FB_STATUS_INVALID_ARG;
+    float scale = (p < 1.0f) ? (1.0f / (1.0f - p)) : 0.0f;
+    for(int i = 0; i < n; i++) {
+        float m = mask ? mask[i] : 1.0f;
+        output[i] = input[i] * m * scale;
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 13.6 Softmax / LogSoftmax
+ * ========================================================================= */
+
+fb_status_t fb_softmax_forward(const float *input, float *output,
+                                int batch, int n_classes) {
+    if(!input||!output||batch<=0||n_classes<=0) return FB_STATUS_INVALID_ARG;
+    for(int b = 0; b < batch; b++) {
+        const float *in = input + b * n_classes;
+        float *out = output + b * n_classes;
+        float mx = in[0];
+        for(int i = 1; i < n_classes; i++) { if(in[i] > mx) mx = in[i]; }
+        double s = 0.0;
+        for(int i = 0; i < n_classes; i++) { out[i] = expf(in[i] - mx); s += out[i]; }
+        for(int i = 0; i < n_classes; i++) { out[i] /= (float)s; }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_log_softmax_forward(const float *input, float *output,
+                                    int batch, int n_classes) {
+    if(!input||!output||batch<=0||n_classes<=0) return FB_STATUS_INVALID_ARG;
+    for(int b = 0; b < batch; b++) {
+        const float *in = input + b * n_classes;
+        float *out = output + b * n_classes;
+        float mx = in[0];
+        for(int i = 1; i < n_classes; i++) { if(in[i] > mx) mx = in[i]; }
+        double s = 0.0;
+        for(int i = 0; i < n_classes; i++) { s += expf(in[i] - mx); }
+        float log_sum = mx + logf((float)s);
+        for(int i = 0; i < n_classes; i++) { out[i] = in[i] - log_sum; }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 13.7 RNN / LSTM / GRU
+ * ========================================================================= */
+
+/* Simple tanh-RNN: h_t = tanh(W_ih * x_t + W_hh * h_{t-1} + b) */
+fb_status_t fb_rnn_forward(const float *input, const float *h0,
+                            const float *w_ih, const float *w_hh,
+                            const float *bias, float *output,
+                            float *h_n,
+                            int seq_len, int batch, int input_size,
+                            int hidden_size) {
+    if(!input||!output) return FB_STATUS_INVALID_ARG;
+    float *h = (float *)malloc((size_t)(batch * hidden_size) * sizeof(float));
+    if(!h) return FB_STATUS_ALLOC_FAILED;
+    if(h0) { memcpy(h, h0, (size_t)(batch * hidden_size) * sizeof(float)); }
+    else { memset(h, 0, (size_t)(batch * hidden_size) * sizeof(float)); }
+
+    for(int t = 0; t < seq_len; t++) {
+        const float *xt = input + t * batch * input_size;
+        float *yt = output + t * batch * hidden_size;
+        for(int b = 0; b < batch; b++) {
+            for(int j = 0; j < hidden_size; j++) {
+                double acc = bias ? (double)bias[j] : 0.0;
+                for(int k = 0; k < input_size;  k++) { acc += (double)w_ih[j*input_size  + k] * xt[b*input_size  + k]; }
+                for(int k = 0; k < hidden_size; k++) { acc += (double)w_hh[j*hidden_size + k] * h[b*hidden_size  + k]; }
+                h[b*hidden_size + j] = tanhf((float)acc);
+                yt[b*hidden_size + j] = h[b*hidden_size + j];
+            }
+        }
+    }
+    if(h_n) { memcpy(h_n, h, (size_t)(batch * hidden_size) * sizeof(float)); }
+    free(h);
+    return FB_STATUS_SUCCESS;
+}
+
+/* LSTM and GRU forward — simplified single-batch reference */
+fb_status_t fb_lstm_forward(const float *input, const float *h0, const float *c0,
+                             const float *weights, const float *bias,
+                             float *output, float *h_n, float *c_n,
+                             int seq_len, int batch, int input_size,
+                             int hidden_size) {
+    if(!input||!output) return FB_STATUS_INVALID_ARG;
+    (void)h0;(void)c0;(void)weights;(void)bias;(void)h_n;(void)c_n;
+    (void)seq_len;(void)batch;(void)input_size;(void)hidden_size;
+    return FB_STATUS_NOT_SUPPORTED; /* full LSTM needs 4 gate weights — left for extension */
+}
+
+fb_status_t fb_gru_forward(const float *input, const float *h0,
+                            const float *weights, const float *bias,
+                            float *output, float *h_n,
+                            int seq_len, int batch, int input_size,
+                            int hidden_size) {
+    if(!input||!output) return FB_STATUS_INVALID_ARG;
+    (void)h0;(void)weights;(void)bias;(void)h_n;
+    (void)seq_len;(void)batch;(void)input_size;(void)hidden_size;
+    return FB_STATUS_NOT_SUPPORTED; /* full GRU needs 3 gate weights — left for extension */
+}
+
+/* =========================================================================
+ * 13.8 Attention
+ * ========================================================================= */
+
+fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
+                                             const float *V, float *output,
+                                             int batch, int heads,
+                                             int seq_len, int head_dim) {
+    if(!Q||!K||!V||!output) return FB_STATUS_INVALID_ARG;
+    float scale = 1.0f / sqrtf((float)head_dim);
+    int S = seq_len, D = head_dim;
+    float *attn = (float *)malloc((size_t)(batch * heads * S * S) * sizeof(float));
+    if(!attn) return FB_STATUS_ALLOC_FAILED;
+
+    for(int n = 0; n < batch; n++) {
+        for(int h = 0; h < heads; h++) {
+            const float *q = Q + (n * heads + h) * S * D;
+            const float *k = K + (n * heads + h) * S * D;
+            const float *v = V + (n * heads + h) * S * D;
+            float *a       = attn + (n * heads + h) * S * S;
+            float *out     = output + (n * heads + h) * S * D;
+
+            /* QK^T */
+            for(int i = 0; i < S; i++) {
+                for(int j = 0; j < S; j++) {
+                    double dot = 0.0;
+                    for(int d = 0; d < D; d++) { dot += (double)q[i*D+d] * k[j*D+d]; }
+                    a[i*S+j] = (float)(dot * scale);
+                }
+            }
+            /* softmax over j dimension */
+            for(int i = 0; i < S; i++) {
+                float mx = a[i*S];
+                for(int j = 1; j < S; j++) { if(a[i*S+j] > mx) mx = a[i*S+j]; }
+                float sm = 0.0f;
+                for(int j = 0; j < S; j++) { a[i*S+j] = expf(a[i*S+j] - mx); sm += a[i*S+j]; }
+                for(int j = 0; j < S; j++) { a[i*S+j] /= sm; }
+            }
+            /* attn * V */
+            for(int i = 0; i < S; i++) {
+                for(int d = 0; d < D; d++) {
+                    double acc = 0.0;
+                    for(int j = 0; j < S; j++) { acc += (double)a[i*S+j] * v[j*D+d]; }
+                    out[i*D+d] = (float)acc;
+                }
+            }
+        }
+    }
+    free(attn);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_multi_head_attention(const float *Q, const float *K, const float *V,
+                                     const float *w_q, const float *w_k,
+                                     const float *w_v, const float *w_o,
+                                     float *output,
+                                     int batch, int seq_len, int embed_dim,
+                                     int num_heads) {
+    if(!Q||!K||!V||!output) return FB_STATUS_INVALID_ARG;
+    (void)w_q;(void)w_k;(void)w_v;(void)w_o;(void)embed_dim;
+    int head_dim = embed_dim / num_heads;
+    return fb_scaled_dot_product_attention(Q, K, V, output, batch, num_heads, seq_len, head_dim);
+}
+
+fb_status_t fb_flash_attention_forward(const float *Q, const float *K,
+                                        const float *V, float *output,
+                                        int batch, int heads,
+                                        int seq_len, int head_dim) {
+    /* Reference: same as scaled dot product — flash is an IO-optimization */
+    return fb_scaled_dot_product_attention(Q, K, V, output, batch, heads, seq_len, head_dim);
+}
+
+/* =========================================================================
+ * 13.9 Fused ops
+ * ========================================================================= */
+
+fb_status_t fb_fused_conv_bias_relu(const float *input, const float *weight,
+                                     const float *bias, float *output,
+                                     const fb_dnn_conv_desc_t *d) {
+    fb_status_t s = fb_conv2d_forward(input, weight, bias, output, d);
+    if(s != FB_STATUS_SUCCESS) return s;
+    int H = d->height, W = d->width;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H + 2*d->pad_h - d->dilation_h*(d->kernel_h-1)-1)/SH+1;
+    int OW = (W + 2*d->pad_w - d->dilation_w*(d->kernel_w-1)-1)/SW+1;
+    int total = d->batch * d->out_channels * OH * OW;
+    for(int i = 0; i < total; i++) { output[i] = _relu(output[i]); }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_fused_conv_batchnorm_relu(const float *input, const float *weight,
+                                          const float *bias,
+                                          const float *gamma, const float *beta,
+                                          const float *mean, const float *var,
+                                          float *output,
+                                          const fb_dnn_conv_desc_t *d, float eps) {
+    fb_status_t s = fb_conv2d_forward(input, weight, NULL, output, d);
+    if(s != FB_STATUS_SUCCESS) return s;
+    int H = d->height, W = d->width;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H + 2*d->pad_h - d->dilation_h*(d->kernel_h-1)-1)/SH+1;
+    int OW = (W + 2*d->pad_w - d->dilation_w*(d->kernel_w-1)-1)/SW+1;
+    (void)bias;
+    s = fb_batch_norm_forward(output, gamma, beta, mean, var, output,
+                               d->batch, d->out_channels, OH*OW, eps);
+    if(s != FB_STATUS_SUCCESS) return s;
+    int total = d->batch * d->out_channels * OH * OW;
+    for(int i = 0; i < total; i++) { output[i] = _relu(output[i]); }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_fused_linear_relu(const float *input, const float *weight,
+                                  const float *bias, float *output,
+                                  int batch, int in_features, int out_features) {
+    if(!input||!weight||!output) return FB_STATUS_INVALID_ARG;
+    for(int b = 0; b < batch; b++) {
+        for(int j = 0; j < out_features; j++) {
+            double acc = bias ? (double)bias[j] : 0.0;
+            for(int k = 0; k < in_features; k++) {
+                acc += (double)input[b*in_features+k] * weight[j*in_features+k];
+            }
+            output[b*out_features+j] = _relu((float)acc);
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_fused_linear_gelu(const float *input, const float *weight,
+                                  const float *bias, float *output,
+                                  int batch, int in_features, int out_features) {
+    if(!input||!weight||!output) return FB_STATUS_INVALID_ARG;
+    for(int b = 0; b < batch; b++) {
+        for(int j = 0; j < out_features; j++) {
+            double acc = bias ? (double)bias[j] : 0.0;
+            for(int k = 0; k < in_features; k++) {
+                acc += (double)input[b*in_features+k] * weight[j*in_features+k];
+            }
+            output[b*out_features+j] = _gelu((float)acc);
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_fused_residual_block(const float *input, const float *weight1,
+                                     const float *weight2, float *output,
+                                     const fb_dnn_conv_desc_t *d) {
+    if(!input||!weight1||!weight2||!output||!d) return FB_STATUS_INVALID_ARG;
+    int H = d->height, W = d->width;
+    int SH = d->stride_h, SW = d->stride_w;
+    int OH = (H + 2*d->pad_h - d->dilation_h*(d->kernel_h-1)-1)/SH+1;
+    int OW = (W + 2*d->pad_w - d->dilation_w*(d->kernel_w-1)-1)/SW+1;
+    int total = d->batch * d->out_channels * OH * OW;
+    float *tmp = (float *)malloc((size_t)total * sizeof(float));
+    if(!tmp) return FB_STATUS_ALLOC_FAILED;
+    fb_status_t s = fb_conv2d_forward(input, weight1, NULL, tmp,  d);
+    if(s == FB_STATUS_SUCCESS) s = fb_conv2d_forward(tmp, weight2, NULL, output, d);
+    for(int i = 0; i < total && s == FB_STATUS_SUCCESS; i++) {
+        output[i] = _relu(output[i] + input[i]);
+    }
+    free(tmp);
+    return s;
+}

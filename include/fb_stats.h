@@ -1,0 +1,201 @@
+/**
+ * fb_stats.h — Data Fitting & Statistics Reference API (Section 14)
+ * and Data Analytics & ML Algorithms (Section 15)
+ *
+ * Sequential CPU reference for oneMKL / AOCL-DA style operations.
+ */
+#ifndef FB_STATS_H
+#define FB_STATS_H
+
+#include "fb_rng.h" /* fb_status_t */
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* =========================================================================
+ * Section 14 — Spline handle (opaque struct)
+ * ========================================================================= */
+typedef struct fb_spline_s fb_spline_t;
+
+/* =========================================================================
+ * 14.1 Spline Construction
+ * ========================================================================= */
+
+fb_status_t fb_spline_create_1d_linear(const float *x, const float *y, int n, fb_spline_t **handle);
+fb_status_t fb_spline_create_1d_quadratic(const float *x, const float *y, int n, int boundary_type,
+                                          fb_spline_t **handle);
+fb_status_t fb_spline_create_1d_cubic(const float *x, const float *y, int n, int boundary_type, fb_spline_t **handle);
+fb_status_t fb_spline_create_1d_hermite(const float *x, const float *y, const float *dy, int n, fb_spline_t **handle);
+fb_status_t fb_spline_create_1d_bessel(const float *x, const float *y, int n, fb_spline_t **handle);
+fb_status_t fb_spline_create_1d_akima(const float *x, const float *y, int n, fb_spline_t **handle);
+
+fb_status_t fb_spline_create_2d_linear(const float *x, const float *y, const float *z, int nx, int ny,
+                                       fb_spline_t **handle);
+fb_status_t fb_spline_create_2d_cubic(const float *x, const float *y, const float *z, int nx, int ny, int boundary_type,
+                                      fb_spline_t **handle);
+
+/* =========================================================================
+ * 14.2 Spline Evaluation
+ * ========================================================================= */
+
+fb_status_t fb_spline_eval(const fb_spline_t *handle, const float *query, float *output, int n_queries);
+fb_status_t fb_spline_eval_derivative(const fb_spline_t *handle, const float *query, float *output, int order,
+                                      int n_queries);
+fb_status_t fb_spline_eval_integral(const fb_spline_t *handle, float a, float b, float *result);
+fb_status_t fb_spline_eval_batch(const fb_spline_t *handle, const float *query, float *output, int n_queries,
+                                 int n_sites);
+
+/* =========================================================================
+ * 14.3 Spline Utilities
+ * ========================================================================= */
+
+fb_status_t fb_spline_get_coefficients(const fb_spline_t *handle, float *coefficients, int *n);
+fb_status_t fb_spline_get_breakpoints(const fb_spline_t *handle, float *breakpoints, int *n);
+fb_status_t fb_spline_search_cell(const fb_spline_t *handle, float x, int *cell_index);
+fb_status_t fb_spline_destroy(fb_spline_t *handle);
+
+/* =========================================================================
+ * 14.4 Summary Statistics
+ * ========================================================================= */
+
+fb_status_t fb_stats_mean(const float *data, int n, float *result);
+fb_status_t fb_stats_variance(const float *data, int n, float mean, float *result);
+fb_status_t fb_stats_std(const float *data, int n, float mean, float *result);
+fb_status_t fb_stats_skewness(const float *data, int n, float mean, float variance, float *result);
+fb_status_t fb_stats_kurtosis(const float *data, int n, float mean, float variance, float *result);
+
+fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float *moments);
+fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int max_order, float *moments);
+
+fb_status_t fb_stats_min_max(const float *data, int n, float *min_out, float *max_out);
+fb_status_t fb_stats_median(const float *data, int n, float *result);
+fb_status_t fb_stats_quantile(const float *data, int n, float q, float *result);
+fb_status_t fb_stats_quartiles(const float *data, int n, float *Q1, float *Q2, float *Q3);
+fb_status_t fb_stats_percentile(const float *data, int n, float p, float *result);
+
+fb_status_t fb_stats_covariance(const float *x, const float *y, int n, float *result);
+fb_status_t fb_stats_covariance_matrix(const float *data, int n_samples, int n_features, float *cov);
+fb_status_t fb_stats_correlation(const float *x, const float *y, int n, float *result);
+fb_status_t fb_stats_correlation_matrix(const float *data, int n_samples, int n_features, float *corr);
+
+fb_status_t fb_stats_histogram(const float *data, int n, const float *bins, int n_bins, float *histogram);
+fb_status_t fb_stats_kde(const float *data, int n, float bandwidth, int kernel_type, const float *eval_points,
+                         int n_eval, float *result);
+
+fb_status_t fb_stats_zscore(const float *data, int n, float *output);
+fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output);
+fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, int *outlier_flags);
+
+/* =========================================================================
+ * Section 15 — Data Analytics & ML Algorithms
+ * ========================================================================= */
+
+/* -------------------------------------------------------------------------
+ * 15.1 PCA
+ * ------------------------------------------------------------------------- */
+
+typedef struct fb_pca_model_s fb_pca_model_t;
+
+fb_status_t fb_pca_fit(const float *data, int n_samples, int n_features, int n_components, fb_pca_model_t **model);
+fb_status_t fb_pca_transform(const float *data, const fb_pca_model_t *model, int n_samples, float *transformed);
+fb_status_t fb_pca_fit_transform(const float *data, int n_samples, int n_features, int n_components,
+                                 float *transformed);
+fb_status_t fb_pca_inverse_transform(const float *transformed, const fb_pca_model_t *model, int n_samples,
+                                     float *reconstructed);
+fb_status_t fb_pca_explained_variance(const fb_pca_model_t *model, float *variances, int n_components);
+
+fb_status_t fb_svd_truncated(const float *A, int m, int n, int k, float *U, float *S, float *Vt);
+
+/* -------------------------------------------------------------------------
+ * 15.2 Linear Models
+ * ------------------------------------------------------------------------- */
+
+fb_status_t fb_linear_regression_fit(const float *X, const float *y, int n_samples, int n_features, float *coef,
+                                     float *intercept);
+fb_status_t fb_linear_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+                                         int n_features, float *predictions);
+fb_status_t fb_linear_regression_score(const float *X, const float *y, const float *coef, float intercept,
+                                       int n_samples, int n_features, float *r_squared);
+
+fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                                    float *coef, float *intercept);
+fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                                    float *coef, float *intercept);
+fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                               float l1_ratio, float *coef, float *intercept);
+
+fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_samples, int n_features, int max_iter,
+                                       float *coef, float *intercept);
+fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+                                           int n_features, int *predictions);
+fb_status_t fb_logistic_regression_predict_proba(const float *X, const float *coef, float intercept, int n_samples,
+                                                 int n_features, float *probabilities);
+
+/* -------------------------------------------------------------------------
+ * 15.3 Clustering
+ * ------------------------------------------------------------------------- */
+
+fb_status_t fb_kmeans_fit(const float *data, int n_samples, int n_features, int k, int max_iter, float *centroids,
+                          int *labels);
+fb_status_t fb_kmeans_predict(const float *data, const float *centroids, int k, int n_features, int n_samples,
+                              int *labels);
+fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const int *labels, int n_samples,
+                              int n_features, int k, float *inertia);
+
+fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, float eps, int min_samples, int *labels,
+                          int *n_clusters);
+
+fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features, int linkage_type,
+                                float *distance_matrix);
+fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int n_clusters, int *labels);
+
+fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+                                 int *labels);
+
+/* -------------------------------------------------------------------------
+ * 15.4 Decision Trees
+ * ------------------------------------------------------------------------- */
+
+typedef struct fb_tree_model_s fb_tree_model_t;
+
+fb_status_t fb_decision_tree_fit(const float *X, const float *y, int n_samples, int n_features, int max_depth,
+                                 int min_samples_split, fb_tree_model_t **model);
+fb_status_t fb_decision_tree_predict(const float *X, const fb_tree_model_t *model, int n_samples, int n_features,
+                                     float *predictions);
+fb_status_t fb_decision_tree_feature_importance(const fb_tree_model_t *model, float *importances, int n_features);
+
+/* -------------------------------------------------------------------------
+ * 15.5 Preprocessing
+ * ------------------------------------------------------------------------- */
+
+fb_status_t fb_standardize(const float *data, int n, float *output);
+fb_status_t fb_normalize(const float *data, int n, int norm_type, float *output);
+fb_status_t fb_min_max_scale(const float *data, int n, float min_val, float max_val, float *output);
+
+fb_status_t fb_normalize_unified(int n, const float *input, float *output, int norm_type, int mode, float eps,
+                                 const float *gamma, const float *beta_norm, int num_groups);
+
+fb_status_t fb_impute_mean(const float *data, const int *mask, int n_samples, int n_features, float *imputed);
+fb_status_t fb_impute_median(const float *data, const int *mask, int n_samples, int n_features, float *imputed);
+fb_status_t fb_impute_knn(const float *data, const int *mask, int n_samples, int n_features, int k, float *imputed);
+
+fb_status_t fb_feature_variance_threshold(const float *data, int n_samples, int n_features, float threshold,
+                                          int *selected_indices, int *n_selected);
+fb_status_t fb_feature_univariate_selection(const float *X, const float *y, int n_samples, int n_features, int k_best,
+                                            int *selected_indices, float *scores);
+fb_status_t fb_feature_recursive_elimination(const float *X, const float *y, int n_samples, int n_features,
+                                             int n_to_select, int *selected_indices);
+
+fb_status_t fb_train_test_split(const float *data, const float *labels, int n_samples, float test_size, int shuffle,
+                                float *train_data, float *test_data, float *train_labels, float *test_labels,
+                                int *n_train, int *n_test);
+fb_status_t fb_kfold_split(const float *data, int n_samples, int n_folds, int *fold_indices);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* FB_STATS_H */

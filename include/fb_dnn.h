@@ -1,0 +1,179 @@
+/**
+ * fb_dnn.h — Deep Learning Primitives Reference API (Section 13)
+ *
+ * Sequential CPU reference for cuDNN / MIOpen / oneDNN operations.
+ * Convolution uses direct (O(N²)) algorithm; normalization, pooling and
+ * activation functions use straightforward loops — correct but not fast.
+ */
+#ifndef FB_DNN_H
+#define FB_DNN_H
+
+#include "fb_rng.h" /* fb_status_t */
+#include <stddef.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* =========================================================================
+ * Common descriptor types (minimal reference-impl version)
+ * ========================================================================= */
+typedef struct {
+    int batch, channels, height, width; /* NCHW */
+    int out_channels, kernel_h, kernel_w;
+    int pad_h, pad_w, stride_h, stride_w;
+    int dilation_h, dilation_w;
+    int groups;
+} fb_dnn_conv_desc_t;
+
+typedef struct {
+    int batch, channels, height, width;
+    int kernel_h, kernel_w;
+    int pad_h, pad_w, stride_h, stride_w;
+} fb_dnn_pool_desc_t;
+
+/* =========================================================================
+ * 13.1 Convolution
+ * ========================================================================= */
+
+fb_status_t fb_dnn_conv2d_forward(const float *input, const float *weights, float *output,
+                                  const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv3d_forward(const float *input, const float *weights, float *output, int N, int C, int D, int H,
+                                  int W, int K, int kD, int kH, int kW, int pad, int stride);
+fb_status_t fb_dnn_conv_grouped(const float *input, const float *weights, float *output,
+                                const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_depthwise(const float *input, const float *weights, float *output,
+                                  const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_dilated(const float *input, const float *weights, float *output,
+                                const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_transposed(const float *input, const float *weights, float *output,
+                                   const fb_dnn_conv_desc_t *desc);
+
+fb_status_t fb_dnn_conv_backward_data(const float *grad_out, const float *weights, float *grad_input,
+                                      const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_backward_filter(const float *input, const float *grad_out, float *grad_weights,
+                                        const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_backward_bias(const float *grad_out, float *grad_bias, const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_find_algorithm(const fb_dnn_conv_desc_t *desc, int *algorithm_id);
+
+/* =========================================================================
+ * 13.2 Pooling
+ * ========================================================================= */
+
+fb_status_t fb_dnn_maxpool_forward(const float *input, float *output, int *indices, const fb_dnn_pool_desc_t *desc);
+fb_status_t fb_dnn_avgpool_forward(const float *input, float *output, const fb_dnn_pool_desc_t *desc);
+fb_status_t fb_dnn_globalpool(const float *input, int N, int C, int H, int W, float *output, int mode);
+fb_status_t fb_dnn_adaptivepool(const float *input, int N, int C, int H, int W, float *output, int out_H, int out_W);
+fb_status_t fb_dnn_maxpool_backward(const float *input, const float *grad_out, const int *indices, float *grad_input,
+                                    const fb_dnn_pool_desc_t *desc);
+fb_status_t fb_dnn_avgpool_backward(const float *grad_out, float *grad_input, const fb_dnn_pool_desc_t *desc);
+
+/* =========================================================================
+ * 13.3 Activation functions (forward)
+ * ========================================================================= */
+
+fb_status_t fb_dnn_relu(int n, const float *input, float *output);
+fb_status_t fb_dnn_leaky_relu(int n, const float *input, float *output, float negative_slope);
+fb_status_t fb_dnn_elu(int n, const float *input, float *output, float alpha);
+fb_status_t fb_dnn_gelu(int n, const float *input, float *output);
+fb_status_t fb_dnn_swish(int n, const float *input, float *output, float beta);
+fb_status_t fb_dnn_mish(int n, const float *input, float *output);
+fb_status_t fb_dnn_sigmoid(int n, const float *input, float *output);
+fb_status_t fb_dnn_tanh(int n, const float *input, float *output);
+fb_status_t fb_dnn_softplus(int n, const float *input, float *output);
+
+fb_status_t fb_dnn_relu_backward(int n, const float *input, const float *grad_out, float *grad_input);
+
+/* =========================================================================
+ * 13.4 Normalization (aliases — implemented via fb_normalize_unified stub)
+ * ========================================================================= */
+
+fb_status_t fb_normalize_unified(int n, const float *input, float *output, int norm_type, /* fb_norm_type_t */
+                                 int mode,                                                /* training=1 / inference=0 */
+                                 float eps, const float *gamma, const float *beta_norm, int num_groups);
+
+fb_status_t fb_dnn_batchnorm_forward_training(int N, int C, int H, int W, const float *input, const float *gamma,
+                                              const float *beta_norm, float eps, float *output, float *running_mean,
+                                              float *running_var);
+fb_status_t fb_dnn_batchnorm_forward_inference(int N, int C, int H, int W, const float *input, const float *gamma,
+                                               const float *beta_norm, const float *mean, const float *var, float eps,
+                                               float *output);
+fb_status_t fb_dnn_batchnorm_backward(int N, int C, int H, int W, const float *input, const float *grad_out,
+                                      const float *gamma, float eps, float *grad_input, float *grad_gamma,
+                                      float *grad_beta);
+fb_status_t fb_dnn_layernorm_forward(int N, int D, const float *input, const float *gamma, const float *beta_norm,
+                                     float eps, float *output);
+fb_status_t fb_dnn_layernorm_backward(int N, int D, const float *input, const float *grad_out, const float *gamma,
+                                      float eps, float *grad_input, float *grad_gamma, float *grad_beta);
+fb_status_t fb_dnn_instancenorm_forward(int N, int C, int H, int W, const float *input, const float *gamma,
+                                        const float *beta_norm, float eps, float *output);
+fb_status_t fb_dnn_groupnorm_forward(int N, int C, int H, int W, const float *input, int num_groups, const float *gamma,
+                                     const float *beta_norm, float eps, float *output);
+
+/* =========================================================================
+ * 13.5 Dropout
+ * ========================================================================= */
+
+fb_status_t fb_dnn_dropout_forward(int n, const float *input, float *output, float dropout_rate, uint64_t seed,
+                                   int *mask);
+fb_status_t fb_dnn_dropout_backward(int n, const float *grad_out, const int *mask, float *grad_input);
+
+/* =========================================================================
+ * 13.6 Softmax
+ * ========================================================================= */
+
+fb_status_t fb_dnn_softmax_forward(int N, int D, const float *input, float *output);
+fb_status_t fb_dnn_logsoftmax_forward(int N, int D, const float *input, float *output);
+fb_status_t fb_dnn_softmax_backward(int N, int D, const float *output, const float *grad_out, float *grad_input);
+fb_status_t fb_dnn_logsoftmax_backward(int N, int D, const float *output, const float *grad_out, float *grad_input);
+
+/* =========================================================================
+ * 13.7 RNN / LSTM / GRU
+ * ========================================================================= */
+
+fb_status_t fb_dnn_rnn_forward(int seq_len, int batch, int input_size, int hidden_size, const float *input,
+                               const float *hidden, const float *weights, float *output, float *new_hidden);
+fb_status_t fb_dnn_lstm_forward(int seq_len, int batch, int input_size, int hidden_size, const float *input,
+                                const float *hidden, const float *cell, const float *weights, float *output,
+                                float *new_hidden, float *new_cell);
+fb_status_t fb_dnn_gru_forward(int seq_len, int batch, int input_size, int hidden_size, const float *input,
+                               const float *hidden, const float *weights, float *output, float *new_hidden);
+fb_status_t fb_dnn_rnn_backward_data(int seq_len, int batch, int input_size, int hidden_size, const float *grad_out,
+                                     const float *weights, float *grad_input, float *grad_hidden);
+fb_status_t fb_dnn_rnn_backward_weights(int seq_len, int batch, int input_size, int hidden_size, const float *input,
+                                        const float *hidden, const float *grad_out, float *grad_weights);
+
+/* =========================================================================
+ * 13.8 Attention
+ * ========================================================================= */
+
+fb_status_t fb_dnn_scaled_dot_product_attention(int N, int H, int S, int D, const float *Q, const float *K_mat,
+                                                const float *V_mat, const float *mask, float dropout, float *output);
+fb_status_t fb_dnn_multi_head_attention(int N, int S, int E, int num_heads, const float *input, const float *Q_w,
+                                        const float *K_w, const float *V_w, float *output);
+fb_status_t fb_dnn_flash_attention_forward(int N, int H, int S, int D, const float *Q, const float *K_mat,
+                                           const float *V_mat, float *output);
+fb_status_t fb_dnn_flash_attention_backward(int N, int H, int S, int D, const float *Q, const float *K_mat,
+                                            const float *V_mat, const float *output, const float *grad_out,
+                                            float *grad_Q, float *grad_K, float *grad_V);
+
+/* =========================================================================
+ * 13.9 Fused operations
+ * ========================================================================= */
+
+fb_status_t fb_dnn_conv_bias_relu(const float *input, const float *weights, const float *bias, float *output,
+                                  const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_conv_batchnorm_relu(const float *input, const float *weights, const float *gamma,
+                                       const float *beta_norm, float eps, float *output,
+                                       const fb_dnn_conv_desc_t *desc);
+fb_status_t fb_dnn_linear_relu(int N, int in_f, int out_f, const float *input, const float *weights, const float *bias,
+                               float *output);
+fb_status_t fb_dnn_linear_gelu(int N, int in_f, int out_f, const float *input, const float *weights, const float *bias,
+                               float *output);
+fb_status_t fb_dnn_residual_block(int N, int C, int H, int W, const float *input, const float *weights, float *output);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* FB_DNN_H */

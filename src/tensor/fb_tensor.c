@@ -1,0 +1,683 @@
+/**
+ * fb_tensor.c — Tensor Operations Reference Implementation (Section 10)
+ *
+ * Sequential CPU reference implementations of hipTensor / cuTENSOR API.
+ */
+
+#include "../include/fb_tensor.h"
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* -------------------------------------------------------------------------
+ * Internal helpers
+ * ------------------------------------------------------------------------- */
+
+/* Compute total number of elements from shape array */
+static size_t _tensor_total(int ndim, const int *shape) {
+    size_t total = 1;
+    for (int i = 0; i < ndim; i++) total *= (size_t)shape[i];
+    return total;
+}
+
+/* Convert flat index to multi-dim index */
+static void _flat_to_multiidx(size_t flat, int ndim, const int *shape, int *idx) {
+    for (int i = ndim - 1; i >= 0; i--) {
+        idx[i] = (int)(flat % (size_t)shape[i]);
+        flat   /= (size_t)shape[i];
+    }
+}
+
+/* Convert multi-dim index (with given shape) to flat index */
+static size_t _multiidx_to_flat(const int *idx, int ndim, const int *shape) {
+    size_t flat = 0, stride = 1;
+    for (int i = ndim - 1; i >= 0; i--) {
+        flat   += (size_t)idx[i] * stride;
+        stride *= (size_t)shape[i];
+    }
+    return flat;
+}
+
+/* =========================================================================
+ * 10.1 Contractions
+ * ========================================================================= */
+
+fb_status_t fb_tensor_gemm(int M, int K, int N,
+                            float alpha, const float *A, const float *B,
+                            float beta, float *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    /* C = alpha*A*B + beta*C  (row-major) */
+    for (int i = 0; i < M; i++) {
+        for (int j = 0; j < N; j++) {
+            float acc = 0.0f;
+            for (int k = 0; k < K; k++)
+                acc += A[i * K + k] * B[k * N + j];
+            C[i * N + j] = alpha * acc + beta * C[i * N + j];
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_gemm_d(int M, int K, int N,
+                              double alpha, const double *A, const double *B,
+                              double beta, double *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    for (int i = 0; i < M; i++) {
+        for (int j = 0; j < N; j++) {
+            double acc = 0.0;
+            for (int k = 0; k < K; k++)
+                acc += A[i * K + k] * B[k * N + j];
+            C[i * N + j] = alpha * acc + beta * C[i * N + j];
+        }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/*
+ * General contraction: iterate over all output indices, compute dot product
+ * over contracted (shared) modes.
+ */
+fb_status_t fb_tensor_contract(
+    int ndim_A, const int *shape_A, const float *A,
+    int ndim_B, const int *shape_B, const float *B,
+    int ndim_C, const int *shape_C, float *C,
+    float alpha, float beta,
+    const int *modes_A, const int *modes_B, const int *modes_C) {
+
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+
+    /* Identify contracted (shared but not in C) and free modes */
+    /* Approach: iterate all C elements, then for each sum over contracted modes */
+
+    size_t total_C = _tensor_total(ndim_C, shape_C);
+
+    /* Find contracted mode labels: in A and B but not in C */
+    int contracted_modes[128], n_contracted = 0;
+    for (int ia = 0; ia < ndim_A; ia++) {
+        int m = modes_A[ia];
+        int in_C = 0;
+        for (int ic = 0; ic < ndim_C; ic++) if (modes_C[ic] == m) { in_C = 1; break; }
+        if (!in_C) contracted_modes[n_contracted++] = m;
+    }
+
+    /* Shape of contracted modes */
+    int contracted_shape[128];
+    for (int ci = 0; ci < n_contracted; ci++) {
+        for (int ia = 0; ia < ndim_A; ia++) {
+            if (modes_A[ia] == contracted_modes[ci]) {
+                contracted_shape[ci] = shape_A[ia];
+                break;
+            }
+        }
+    }
+    size_t n_contracted_elems = 1;
+    for (int ci = 0; ci < n_contracted; ci++) n_contracted_elems *= (size_t)contracted_shape[ci];
+
+    int *c_idx   = (int*)calloc((size_t)ndim_C, sizeof(int));
+    int *con_idx = (int*)calloc((size_t)(n_contracted > 0 ? n_contracted : 1), sizeof(int));
+    if (!c_idx || !con_idx) { free(c_idx); free(con_idx); return FB_STATUS_ALLOC_FAILED; }
+
+    for (size_t fc = 0; fc < total_C; fc++) {
+        _flat_to_multiidx(fc, ndim_C, shape_C, c_idx);
+
+        float acc = 0.0f;
+        for (size_t fk = 0; fk < n_contracted_elems; fk++) {
+            _flat_to_multiidx(fk, n_contracted, contracted_shape, con_idx);
+
+            /* Build A flat index */
+            int a_idx[128];
+            for (int ia = 0; ia < ndim_A; ia++) {
+                int mode = modes_A[ia];
+                int found = 0;
+                for (int ic = 0; ic < ndim_C; ic++) {
+                    if (modes_C[ic] == mode) { a_idx[ia] = c_idx[ic]; found = 1; break; }
+                }
+                if (!found) {
+                    for (int ci = 0; ci < n_contracted; ci++) {
+                        if (contracted_modes[ci] == mode) { a_idx[ia] = con_idx[ci]; break; }
+                    }
+                }
+            }
+            /* Build B flat index */
+            int b_idx[128];
+            for (int ib = 0; ib < ndim_B; ib++) {
+                int mode = modes_B[ib];
+                int found = 0;
+                for (int ic = 0; ic < ndim_C; ic++) {
+                    if (modes_C[ic] == mode) { b_idx[ib] = c_idx[ic]; found = 1; break; }
+                }
+                if (!found) {
+                    for (int ci = 0; ci < n_contracted; ci++) {
+                        if (contracted_modes[ci] == mode) { b_idx[ib] = con_idx[ci]; break; }
+                    }
+                }
+            }
+
+            size_t fa = _multiidx_to_flat(a_idx, ndim_A, shape_A);
+            size_t fb_idx = _multiidx_to_flat(b_idx, ndim_B, shape_B);
+            acc += A[fa] * B[fb_idx];
+        }
+        C[fc] = alpha * acc + beta * C[fc];
+    }
+
+    free(c_idx);
+    free(con_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_contract_d(
+    int ndim_A, const int *shape_A, const double *A,
+    int ndim_B, const int *shape_B, const double *B,
+    int ndim_C, const int *shape_C, double *C,
+    double alpha, double beta,
+    const int *modes_A, const int *modes_B, const int *modes_C) {
+
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+
+    size_t total_C = _tensor_total(ndim_C, shape_C);
+
+    int contracted_modes[128], n_contracted = 0;
+    for (int ia = 0; ia < ndim_A; ia++) {
+        int m = modes_A[ia];
+        int in_C = 0;
+        for (int ic = 0; ic < ndim_C; ic++) if (modes_C[ic] == m) { in_C = 1; break; }
+        if (!in_C) contracted_modes[n_contracted++] = m;
+    }
+    int contracted_shape[128];
+    for (int ci = 0; ci < n_contracted; ci++) {
+        for (int ia = 0; ia < ndim_A; ia++) {
+            if (modes_A[ia] == contracted_modes[ci]) {
+                contracted_shape[ci] = shape_A[ia]; break;
+            }
+        }
+    }
+    size_t n_contracted_elems = 1;
+    for (int ci = 0; ci < n_contracted; ci++) n_contracted_elems *= (size_t)contracted_shape[ci];
+
+    int *c_idx   = (int*)calloc((size_t)ndim_C, sizeof(int));
+    int *con_idx = (int*)calloc((size_t)(n_contracted > 0 ? n_contracted : 1), sizeof(int));
+    if (!c_idx || !con_idx) { free(c_idx); free(con_idx); return FB_STATUS_ALLOC_FAILED; }
+
+    for (size_t fc = 0; fc < total_C; fc++) {
+        _flat_to_multiidx(fc, ndim_C, shape_C, c_idx);
+        double acc = 0.0;
+        for (size_t fk = 0; fk < n_contracted_elems; fk++) {
+            _flat_to_multiidx(fk, n_contracted, contracted_shape, con_idx);
+            int a_idx[128], b_idx[128];
+            for (int ia = 0; ia < ndim_A; ia++) {
+                int mode = modes_A[ia]; int found = 0;
+                for (int ic = 0; ic < ndim_C; ic++) if (modes_C[ic]==mode){a_idx[ia]=c_idx[ic];found=1;break;}
+                if (!found) for (int ci=0;ci<n_contracted;ci++) if(contracted_modes[ci]==mode){a_idx[ia]=con_idx[ci];break;}
+            }
+            for (int ib = 0; ib < ndim_B; ib++) {
+                int mode = modes_B[ib]; int found = 0;
+                for (int ic = 0; ic < ndim_C; ic++) if (modes_C[ic]==mode){b_idx[ib]=c_idx[ic];found=1;break;}
+                if (!found) for (int ci=0;ci<n_contracted;ci++) if(contracted_modes[ci]==mode){b_idx[ib]=con_idx[ci];break;}
+            }
+            size_t fa = _multiidx_to_flat(a_idx, ndim_A, shape_A);
+            size_t fb2 = _multiidx_to_flat(b_idx, ndim_B, shape_B);
+            acc += A[fa] * B[fb2];
+        }
+        C[fc] = alpha * acc + beta * C[fc];
+    }
+    free(c_idx); free(con_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Tensor-times-matrix: mode product */
+fb_status_t fb_tensor_ttm(int ndim, const int *shape,
+                           float alpha, const float *A,
+                           const float *M, int mode, int new_dim,
+                           float beta, float *C) {
+    if (!A || !M || !C || mode<0 || mode>=ndim) return FB_STATUS_INVALID_ARG;
+
+    /* Build output shape */
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = (i == mode) ? new_dim : shape[i];
+    size_t total_out = _tensor_total(ndim, out_shape);
+
+    int *o_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    int *a_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
+
+    for (size_t fo = 0; fo < total_out; fo++) {
+        _flat_to_multiidx(fo, ndim, out_shape, o_idx);
+        float acc = 0.0f;
+        for (int r = 0; r < shape[mode]; r++) {
+            for (int i = 0; i < ndim; i++) a_idx[i] = o_idx[i];
+            a_idx[mode] = r;
+            size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
+            /* M is rows=shape[mode], cols=new_dim, row-major */
+            acc += A[fa] * M[r * new_dim + o_idx[mode]];
+        }
+        C[fo] = alpha * acc + beta * C[fo];
+    }
+    free(o_idx); free(a_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
+                              double alpha, const double *A,
+                              const double *M, int mode, int new_dim,
+                              double beta, double *C) {
+    if (!A || !M || !C || mode<0 || mode>=ndim) return FB_STATUS_INVALID_ARG;
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = (i == mode) ? new_dim : shape[i];
+    size_t total_out = _tensor_total(ndim, out_shape);
+    int *o_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    int *a_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
+    for (size_t fo = 0; fo < total_out; fo++) {
+        _flat_to_multiidx(fo, ndim, out_shape, o_idx);
+        double acc = 0.0;
+        for (int r = 0; r < shape[mode]; r++) {
+            for (int i = 0; i < ndim; i++) a_idx[i] = o_idx[i];
+            a_idx[mode] = r;
+            size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
+            acc += A[fa] * M[r * new_dim + o_idx[mode]];
+        }
+        C[fo] = alpha * acc + beta * C[fo];
+    }
+    free(o_idx); free(a_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Tensor-times-vector: contracts one mode */
+fb_status_t fb_tensor_ttv(int ndim, const int *shape,
+                           float alpha, const float *A,
+                           const float *v, int mode,
+                           float beta, float *C) {
+    if (!A || !v || !C || mode<0 || mode>=ndim) return FB_STATUS_INVALID_ARG;
+    /* Output shape: remove mode dimension */
+    int out_shape[64]; int out_ndim = 0;
+    for (int i = 0; i < ndim; i++) { if (i != mode) out_shape[out_ndim++] = shape[i]; }
+    size_t total_out = _tensor_total(out_ndim, out_shape);
+    int *o_idx = (int*)calloc((size_t)(out_ndim > 0 ? out_ndim : 1), sizeof(int));
+    int *a_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
+    for (size_t fo = 0; fo < total_out; fo++) {
+        _flat_to_multiidx(fo, out_ndim, out_shape, o_idx);
+        float acc = 0.0f;
+        for (int r = 0; r < shape[mode]; r++) {
+            int oi = 0;
+            for (int i = 0; i < ndim; i++) a_idx[i] = (i == mode) ? r : o_idx[oi++];
+            size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
+            acc += A[fa] * v[r];
+        }
+        C[fo] = alpha * acc + beta * C[fo];
+    }
+    free(o_idx); free(a_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
+                              double alpha, const double *A,
+                              const double *v, int mode,
+                              double beta, double *C) {
+    if (!A || !v || !C || mode<0 || mode>=ndim) return FB_STATUS_INVALID_ARG;
+    int out_shape[64]; int out_ndim = 0;
+    for (int i = 0; i < ndim; i++) { if (i != mode) out_shape[out_ndim++] = shape[i]; }
+    size_t total_out = _tensor_total(out_ndim, out_shape);
+    int *o_idx = (int*)calloc((size_t)(out_ndim > 0 ? out_ndim : 1), sizeof(int));
+    int *a_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
+    for (size_t fo = 0; fo < total_out; fo++) {
+        _flat_to_multiidx(fo, out_ndim, out_shape, o_idx);
+        double acc = 0.0;
+        for (int r = 0; r < shape[mode]; r++) {
+            int oi = 0;
+            for (int i = 0; i < ndim; i++) a_idx[i] = (i == mode) ? r : o_idx[oi++];
+            size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
+            acc += A[fa] * v[r];
+        }
+        C[fo] = alpha * acc + beta * C[fo];
+    }
+    free(o_idx); free(a_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/* MTTKRP — reference implementation via Tucker unfolding */
+fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
+                              const float *A,
+                              const float *const *matrices,
+                              int rank, int mode,
+                              float *output) {
+    if (!A || !matrices || !output || mode<0 || mode>=ndim) return FB_STATUS_INVALID_ARG;
+
+    size_t rows = (size_t)shape[mode];
+    /* Compute Khatri-Rao product size = product of all other dims */
+    size_t kr_rows = 1;
+    for (int i = 0; i < ndim; i++) if (i != mode) kr_rows *= (size_t)shape[i];
+
+    /* Build KR product column by column */
+    float *KR = (float*)calloc(kr_rows * (size_t)rank, sizeof(float));
+    if (!KR) return FB_STATUS_ALLOC_FAILED;
+
+    /* KR = matrices[ndim-1] ⊙ ... ⊙ matrices[0] (skip mode) */
+    /* Initialize to 1 then multiply column-wise */
+    for (size_t i = 0; i < kr_rows * (size_t)rank; i++) KR[i] = 1.0f;
+
+    /* Iterate over all dimensions except mode (in reverse) */
+    size_t block = 1;
+    for (int d = ndim - 1; d >= 0; d--) {
+        if (d == mode) continue;
+        /* KR column j: KR[row,j] *= matrices[d][local_idx * rank + j] */
+        for (size_t row = 0; row < kr_rows; row++) {
+            int local_idx = (int)((row / block) % (size_t)shape[d]);
+            for (int j = 0; j < rank; j++) {
+                KR[row * (size_t)rank + (size_t)j] *= matrices[d][local_idx * rank + j];
+            }
+        }
+        block *= (size_t)shape[d];
+    }
+
+    /* output = A_(mode) * KR  where A_(mode) is mode-unfolding (rows x kr_rows) */
+    /* A_(mode)[i, k] = A at multi-index where mode-axis = i, remaining linearized = k */
+    size_t total = _tensor_total(ndim, shape);
+    int *a_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!a_idx) { free(KR); return FB_STATUS_ALLOC_FAILED; }
+
+    /* Zero output */
+    for (size_t i = 0; i < rows * (size_t)rank; i++) output[i] = 0.0f;
+
+    for (size_t fa = 0; fa < total; fa++) {
+        _flat_to_multiidx(fa, ndim, shape, a_idx);
+        int row_i = a_idx[mode];
+        /* compute kr_col index (same ordering as KR construction) */
+        size_t kr_col = 0, b2 = 1;
+        for (int d = ndim - 1; d >= 0; d--) {
+            if (d == mode) continue;
+            kr_col += (size_t)a_idx[d] * b2;
+            b2 *= (size_t)shape[d];
+        }
+        for (int j = 0; j < rank; j++) {
+            output[(size_t)row_i * (size_t)rank + (size_t)j] +=
+                A[fa] * KR[kr_col * (size_t)rank + (size_t)j];
+        }
+    }
+    free(KR); free(a_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Hadamard (element-wise multiply) */
+fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
+                                float alpha, const float *A, const float *B,
+                                float beta, float *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++)
+        C[i] = alpha * A[i] * B[i] + beta * C[i];
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
+                                  double alpha, const double *A, const double *B,
+                                  double beta, double *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++)
+        C[i] = alpha * A[i] * B[i] + beta * C[i];
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 10.2 Permutation
+ * ========================================================================= */
+
+fb_status_t fb_tensor_permute(int ndim, const int *shape,
+                               const float *input, const int *perm,
+                               float *output) {
+    if (!input || !output || !perm) return FB_STATUS_INVALID_ARG;
+
+    /* Build output shape */
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = shape[perm[i]];
+    size_t total = _tensor_total(ndim, shape);
+
+    int *o_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    int *i_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !i_idx) { free(o_idx); free(i_idx); return FB_STATUS_ALLOC_FAILED; }
+
+    for (size_t fo = 0; fo < total; fo++) {
+        _flat_to_multiidx(fo, ndim, out_shape, o_idx);
+        /* inverse permutation: i_idx[perm[k]] = o_idx[k] */
+        for (int k = 0; k < ndim; k++) i_idx[perm[k]] = o_idx[k];
+        size_t fi = _multiidx_to_flat(i_idx, ndim, shape);
+        output[fo] = input[fi];
+    }
+    free(o_idx); free(i_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
+                                 const double *input, const int *perm,
+                                 double *output) {
+    if (!input || !output || !perm) return FB_STATUS_INVALID_ARG;
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = shape[perm[i]];
+    size_t total = _tensor_total(ndim, shape);
+    int *o_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    int *i_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!o_idx || !i_idx) { free(o_idx); free(i_idx); return FB_STATUS_ALLOC_FAILED; }
+    for (size_t fo = 0; fo < total; fo++) {
+        _flat_to_multiidx(fo, ndim, out_shape, o_idx);
+        for (int k = 0; k < ndim; k++) i_idx[perm[k]] = o_idx[k];
+        size_t fi = _multiidx_to_flat(i_idx, ndim, shape);
+        output[fo] = input[fi];
+    }
+    free(o_idx); free(i_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Swap two dimensions */
+fb_status_t fb_tensor_transpose(int ndim, const int *shape,
+                                 const float *input, int dim1, int dim2,
+                                 float *output) {
+    if (!input || !output || dim1<0 || dim2<0 || dim1>=ndim || dim2>=ndim)
+        return FB_STATUS_INVALID_ARG;
+    int perm[64];
+    for (int i = 0; i < ndim; i++) perm[i] = i;
+    perm[dim1] = dim2; perm[dim2] = dim1;
+    return fb_tensor_permute(ndim, shape, input, perm, output);
+}
+
+fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
+                                   const double *input, int dim1, int dim2,
+                                   double *output) {
+    if (!input || !output || dim1<0 || dim2<0 || dim1>=ndim || dim2>=ndim)
+        return FB_STATUS_INVALID_ARG;
+    int perm[64];
+    for (int i = 0; i < ndim; i++) perm[i] = i;
+    perm[dim1] = dim2; perm[dim2] = dim1;
+    return fb_tensor_permute_d(ndim, shape, input, perm, output);
+}
+
+/* =========================================================================
+ * 10.3 Reductions
+ * ========================================================================= */
+
+/*
+ * Internal helper: reduce a tensor along a set of axes.
+ * Supports sum, max, min, norm2.
+ */
+typedef enum { _REDUCE_SUM, _REDUCE_MAX, _REDUCE_MIN, _REDUCE_NORM2 } _reduce_op;
+
+static fb_status_t _tensor_reduce_f(int ndim, const int *shape, const float *input,
+                                     int n_axes, const int *axes, _reduce_op op,
+                                     float *output) {
+    /* Build output shape: set reduced axes to 1 */
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = shape[i];
+    for (int a = 0; a < n_axes; a++) {
+        if (axes[a] < 0 || axes[a] >= ndim) return FB_STATUS_INVALID_ARG;
+        out_shape[axes[a]] = 1;
+    }
+    size_t total_out = _tensor_total(ndim, out_shape);
+    size_t total_in  = _tensor_total(ndim, shape);
+
+    /* Initialize output */
+    float init = (op == _REDUCE_SUM || op == _REDUCE_NORM2) ? 0.0f :
+                 (op == _REDUCE_MAX) ? -3.402823466e+38f : 3.402823466e+38f;
+    for (size_t i = 0; i < total_out; i++) output[i] = init;
+
+    int *in_idx  = (int*)calloc((size_t)ndim, sizeof(int));
+    int *out_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!in_idx || !out_idx) { free(in_idx); free(out_idx); return FB_STATUS_ALLOC_FAILED; }
+
+    for (size_t fi = 0; fi < total_in; fi++) {
+        _flat_to_multiidx(fi, ndim, shape, in_idx);
+        for (int i = 0; i < ndim; i++) out_idx[i] = in_idx[i];
+        for (int a = 0; a < n_axes; a++) out_idx[axes[a]] = 0;
+        size_t fo = _multiidx_to_flat(out_idx, ndim, out_shape);
+        float v = input[fi];
+        switch (op) {
+            case _REDUCE_SUM:  output[fo] += v; break;
+            case _REDUCE_MAX:  if (v > output[fo]) output[fo] = v; break;
+            case _REDUCE_MIN:  if (v < output[fo]) output[fo] = v; break;
+            case _REDUCE_NORM2: output[fo] += v * v; break;
+        }
+    }
+    if (op == _REDUCE_NORM2) {
+        for (size_t i = 0; i < total_out; i++) output[i] = sqrtf(output[i]);
+    }
+    free(in_idx); free(out_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_reduce_sum(int ndim, const int *shape, const float *input,
+                                  int n_axes, const int *axes, float *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_SUM, output);
+}
+
+fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape, const double *input,
+                                    int n_axes, const int *axes, double *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    /* Build output */
+    int out_shape[64];
+    for (int i = 0; i < ndim; i++) out_shape[i] = shape[i];
+    for (int a = 0; a < n_axes; a++) out_shape[axes[a]] = 1;
+    size_t total_out = _tensor_total(ndim, out_shape);
+    size_t total_in  = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total_out; i++) output[i] = 0.0;
+    int *in_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    int *out_idx = (int*)calloc((size_t)ndim, sizeof(int));
+    if (!in_idx || !out_idx) { free(in_idx); free(out_idx); return FB_STATUS_ALLOC_FAILED; }
+    for (size_t fi = 0; fi < total_in; fi++) {
+        _flat_to_multiidx(fi, ndim, shape, in_idx);
+        for (int i = 0; i < ndim; i++) out_idx[i] = in_idx[i];
+        for (int a = 0; a < n_axes; a++) out_idx[axes[a]] = 0;
+        output[_multiidx_to_flat(out_idx, ndim, out_shape)] += input[fi];
+    }
+    free(in_idx); free(out_idx);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_reduce_max(int ndim, const int *shape, const float *input,
+                                  int n_axes, const int *axes, float *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_MAX, output);
+}
+
+fb_status_t fb_tensor_reduce_min(int ndim, const int *shape, const float *input,
+                                  int n_axes, const int *axes, float *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_MIN, output);
+}
+
+fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape, const float *input,
+                                   int n_axes, const int *axes, float *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_NORM2, output);
+}
+
+/* Unified reduce (used by higher-level aliases) */
+fb_status_t fb_reduce_unified(int ndim, const int *shape,
+                               const float *input,
+                               int n_axes, const int *axes,
+                               int reduce_op,
+                               float *output) {
+    if (!input || !output) return FB_STATUS_INVALID_ARG;
+    _reduce_op op;
+    switch (reduce_op) {
+        case 0: op = _REDUCE_SUM;   break;  /* FB_REDUCE_SUM  */
+        case 3: op = _REDUCE_MAX;   break;  /* FB_REDUCE_MAX  */
+        case 2: op = _REDUCE_MIN;   break;  /* FB_REDUCE_MIN  */
+        case 7: op = _REDUCE_NORM2; break;  /* FB_REDUCE_NORM2 */
+        default: op = _REDUCE_SUM;  break;
+    }
+    return _tensor_reduce_f(ndim, shape, input, n_axes, axes, op, output);
+}
+
+/* =========================================================================
+ * 10.4 Element-wise ops
+ * ========================================================================= */
+
+fb_status_t fb_tensor_scale(int ndim, const int *shape, float alpha, float *A) {
+    if (!A) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++) A[i] *= alpha;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_scale_d(int ndim, const int *shape, double alpha, double *A) {
+    if (!A) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++) A[i] *= alpha;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_add(int ndim, const int *shape,
+                           float alpha, const float *A,
+                           float beta,  const float *B,
+                           float *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++) C[i] = alpha * A[i] + beta * B[i];
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_add_d(int ndim, const int *shape,
+                              double alpha, const double *A,
+                              double beta,  const double *B,
+                              double *C) {
+    if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    for (size_t i = 0; i < total; i++) C[i] = alpha * A[i] + beta * B[i];
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_copy(int ndim, const int *shape,
+                            const float *src, float *dst) {
+    if (!src || !dst) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    memcpy(dst, src, total * sizeof(float));
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
+                               const double *src, double *dst) {
+    if (!src || !dst) return FB_STATUS_INVALID_ARG;
+    size_t total = _tensor_total(ndim, shape);
+    memcpy(dst, src, total * sizeof(double));
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 10.5 Reshape / View
+ * ========================================================================= */
+
+fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
+                               int ndim_out, const int *new_shape) {
+    if (!src || !dst || !new_shape) return FB_STATUS_INVALID_ARG;
+    size_t expected = _tensor_total(ndim_out, new_shape);
+    if (expected != total) return FB_STATUS_INVALID_ARG;
+    if (src != dst) memcpy(dst, src, total * sizeof(float));
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape) {
+    if (!new_shape) return FB_STATUS_INVALID_ARG;
+    size_t expected = _tensor_total(ndim_out, new_shape);
+    return (expected == total) ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
+}

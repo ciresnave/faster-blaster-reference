@@ -293,6 +293,14 @@ file(GLOB SPARSE_SOURCES     "src/sparse/*.c")
 file(GLOB FFT_SOURCES        "src/fft/*.c")
 file(GLOB PARALLEL_SOURCES   "src/parallel/*.c")
 
+# Phase 3: Advanced operations (Tensor, DNN, Stats/ML, LPGEMM, GeoDL, Chem)
+file(GLOB TENSOR_SOURCES     "src/tensor/*.c")
+file(GLOB DNN_SOURCES        "src/dnn/*.c")
+file(GLOB STATS_SOURCES      "src/stats/*.c")
+file(GLOB LPGEMM_SOURCES     "src/lpgemm/*.c")
+file(GLOB GEODL_SOURCES      "src/geodl/*.c")
+file(GLOB CHEM_SOURCES       "src/chem/*.c")
+
 # Filter out placeholder files AND level2/level3 stubs that duplicate level1
 list(FILTER BLAS_L1_SOURCES EXCLUDE REGEX "placeholder")
 # Exclude old partial complex implementations that have duplicate symbols with _ref.c files
@@ -334,6 +342,13 @@ set(ALL_SOURCES
     ${SPARSE_SOURCES}
     ${FFT_SOURCES}
     ${PARALLEL_SOURCES}
+    # Phase 3: Advanced operations
+    ${TENSOR_SOURCES}
+    ${DNN_SOURCES}
+    ${STATS_SOURCES}
+    ${LPGEMM_SOURCES}
+    ${GEODL_SOURCES}
+    ${CHEM_SOURCES}
 )
 
 # ============================================================================

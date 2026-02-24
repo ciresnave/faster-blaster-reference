@@ -1,7 +1,4 @@
-chetrf_rook
-cla_gbamv
 create_plan_many
-csytrf_rook
 cudnnactivationforward
 cudnnbatchnormalizationforwardtraining
 cudnnconvolutionforward
@@ -30,17 +27,9 @@ dfticomputeforward
 dfticreatedescriptor
 dftifreedescriptor
 dftisetvalue
-dla_gbamv
 dnnl_batch_normalization_forward
 dnnl_convolution_forward
 dnnl_eltwise_forward
 dnnl_pooling_forward
 dnnl_rnn_forward
 double
-dsytrf_rook
-sla_gbamv
-ssytrf_aa
-ssytrf_rook
-zhetrf_rook
-zla_gbamv
-zsytrf_rook

@@ -1,0 +1,141 @@
+/**
+ * fb_nccl.c — Collective Communications Reference Implementation (Section 12)
+ *
+ * Single-rank CPU reference. All collectives operate on local arrays only.
+ */
+
+#include "../include/fb_nccl.h"
+#include <math.h>
+#include <string.h>
+#include <stdint.h>
+
+/* =========================================================================
+ * 12.1 Reduction collectives
+ * ========================================================================= */
+
+static void _apply_op(int n, const float *a, float *b, fb_nccl_op_t op) {
+    switch (op) {
+        case FB_NCCL_SUM:
+            for (int i = 0; i < n; i++) { b[i] += a[i]; }
+            break;
+        case FB_NCCL_PROD:
+            for (int i = 0; i < n; i++) { b[i] *= a[i]; }
+            break;
+        case FB_NCCL_MAX:
+            for (int i = 0; i < n; i++) { if (a[i] > b[i]) { b[i] = a[i]; } }
+            break;
+        case FB_NCCL_MIN:
+            for (int i = 0; i < n; i++) { if (a[i] < b[i]) { b[i] = a[i]; } }
+            break;
+        case FB_NCCL_AVG:
+            for (int i = 0; i < n; i++) { b[i] = (a[i] + b[i]) * 0.5f; }
+            break;
+        default:
+            break;
+    }
+}
+
+fb_status_t fb_nccl_allreduce(const float *sendbuf, float *recvbuf,
+                               int count, fb_nccl_op_t op) {
+    if (!sendbuf || !recvbuf || count <= 0) { return FB_STATUS_INVALID_ARG; }
+    /* Single rank: recvbuf = sendbuf */
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)count * sizeof(float));
+    }
+    (void)op; /* no-op for single rank */
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_reduce(const float *sendbuf, float *recvbuf,
+                            int count, fb_nccl_op_t op, int root) {
+    (void)root;
+    return fb_nccl_allreduce(sendbuf, recvbuf, count, op);
+}
+
+fb_status_t fb_nccl_reducescatter(const float *sendbuf, float *recvbuf,
+                                   int recvcount, fb_nccl_op_t op) {
+    if (!sendbuf || !recvbuf || recvcount <= 0) { return FB_STATUS_INVALID_ARG; }
+    (void)op;
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)recvcount * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 12.2 Non-reduction collectives
+ * ========================================================================= */
+
+fb_status_t fb_nccl_broadcast(const float *sendbuf, float *recvbuf,
+                               int count, int root) {
+    (void)root;
+    if (!sendbuf || !recvbuf || count <= 0) { return FB_STATUS_INVALID_ARG; }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)count * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_allgather(const float *sendbuf, float *recvbuf,
+                               int sendcount) {
+    if (!sendbuf || !recvbuf || sendcount <= 0) { return FB_STATUS_INVALID_ARG; }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)sendcount * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_gather(const float *sendbuf, float *recvbuf,
+                            int sendcount, int root) {
+    (void)root;
+    if (!sendbuf || !recvbuf || sendcount <= 0) { return FB_STATUS_INVALID_ARG; }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)sendcount * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_scatter(const float *sendbuf, float *recvbuf,
+                             int recvcount, int root) {
+    (void)root;
+    if (!sendbuf || !recvbuf || recvcount <= 0) { return FB_STATUS_INVALID_ARG; }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)recvcount * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_alltoall(const float *sendbuf, float *recvbuf, int count) {
+    if (!sendbuf || !recvbuf || count <= 0) { return FB_STATUS_INVALID_ARG; }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)count * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 12.3 Point-to-point (no-op for single rank)
+ * ========================================================================= */
+
+fb_status_t fb_nccl_send(const float *buf, int count, int peer) {
+    (void)buf; (void)count; (void)peer;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_nccl_recv(float *buf, int count, int peer) {
+    (void)buf; (void)count; (void)peer;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 12.4 Group operations (no-op for single rank)
+ * ========================================================================= */
+
+fb_status_t fb_nccl_group_start(void) { return FB_STATUS_SUCCESS; }
+fb_status_t fb_nccl_group_end(void)   { return FB_STATUS_SUCCESS; }
+
+fb_status_t fb_nccl_comm_split(int color, int key, void **new_comm) {
+    (void)color; (void)key;
+    if (new_comm) { *new_comm = NULL; }
+    return FB_STATUS_SUCCESS;
+}

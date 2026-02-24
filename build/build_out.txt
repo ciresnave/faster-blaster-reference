@@ -1,0 +1,209 @@
+[1/10] Building C object CMakeFiles/blas_lapack_reference.dir/src/parallel/fb_nccl.c.obj
+[2/10] Building C object CMakeFiles/blas_lapack_reference.dir/src/dnn/fb_dnn.c.obj
+FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/dnn/fb_dnn.c.obj 
+C:\PROGRA~1\LLVM\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -w -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include" -MD -MT CMakeFiles/blas_lapack_reference.dir/src/dnn/fb_dnn.c.obj -MF CMakeFiles\blas_lapack_reference.dir\src\dnn\fb_dnn.c.obj.d -o CMakeFiles/blas_lapack_reference.dir/src/dnn/fb_dnn.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:35:30: error: no member named 'in_channels' in 'fb_dnn_conv_desc_t'
+   35 |     int N = d->batch, C = d->in_channels, H = d->height, W = d->width;
+      |                           ~  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:84:7: error: no member named 'in_channels' in 'fb_dnn_conv_desc_t'
+   84 |     g.in_channels  /= groups;
+      |     ~ ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:89:17: error: no member named 'in_channels' in 'fb_dnn_conv_desc_t'
+   89 |     int GCi = g.in_channels, GCo = g.out_channels;
+      |               ~ ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:105:19: error: no member named 'in_channels' in 'fb_dnn_conv_desc_t'
+  105 |     g.groups = d->in_channels;
+      |                ~  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:119:30: error: no member named 'in_channels' in 'fb_dnn_conv_desc_t'
+  119 |     int N = d->batch, C = d->in_channels, H = d->height, W = d->width;
+      |                           ~  ^
+5 errors generated.
+[3/10] Building C object CMakeFiles/blas_lapack_reference.dir/src/geodl/fb_geodl.c.obj
+FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/geodl/fb_geodl.c.obj 
+C:\PROGRA~1\LLVM\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -w -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include" -MD -MT CMakeFiles/blas_lapack_reference.dir/src/geodl/fb_geodl.c.obj -MF CMakeFiles\blas_lapack_reference.dir\src\geodl\fb_geodl.c.obj.d -o CMakeFiles/blas_lapack_reference.dir/src/geodl/fb_geodl.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:21:13: error: conflicting types for 'fb_spherical_harmonics'
+   21 | fb_status_t fb_spherical_harmonics(const float *xyz, int n_pts, int l_max,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:29:13: note: previous declaration is here
+   29 | fb_status_t fb_spherical_harmonics(int l_max, const float *positions,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:124:13: error: conflicting types for 'fb_irrep_tensor_product'
+  124 | fb_status_t fb_irrep_tensor_product(const float *f1, const float *f2,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:55:13: note: previous declaration is here
+   55 | fb_status_t fb_irrep_tensor_product(const float *x1, int l1,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:146:13: error: conflicting types for 'fb_se3_convolution'
+  146 | fb_status_t fb_se3_convolution(const float *node_feat, const int *edge_src,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:69:13: note: previous declaration is here
+   69 | fb_status_t fb_se3_convolution(int n_nodes, int n_edges, int in_channels,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:174:13: error: conflicting types for 'fb_geometric_message_passing'
+  174 | fb_status_t fb_geometric_message_passing(const float *node_feat,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:81:13: note: previous declaration is here
+   81 | fb_status_t fb_geometric_message_passing(int n_nodes, int n_edges,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:197:13: error: conflicting types for 'fb_equivariant_mlp'
+  197 | fb_status_t fb_equivariant_mlp(const float *input, const float *weight,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:98:13: note: previous declaration is here
+   98 | fb_status_t fb_equivariant_mlp(const float *input, int n_in,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:219:13: error: conflicting types for 'fb_spherical_to_cartesian'
+  219 | fb_status_t fb_spherical_to_cartesian(const float *r_theta_phi, float *xyz,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:105:13: note: previous declaration is here
+  105 | fb_status_t fb_spherical_to_cartesian(const float *Y_lm, int l_max,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:231:13: error: conflicting types for 'fb_rotate_irreps'
+  231 | fb_status_t fb_rotate_irreps(const float *input, const float *D,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:112:13: note: previous declaration is here
+  112 | fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:246:13: error: conflicting types for 'fb_rotate_spherical_harmonics'
+  246 | fb_status_t fb_rotate_spherical_harmonics(const float *sh, const float *D,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:115:13: note: previous declaration is here
+  115 | fb_status_t fb_rotate_spherical_harmonics(const float *Y_lm, int l,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:249:33: error: incompatible pointer to integer conversion passing 'const float *' to parameter of type 'int' [-Wint-conversion]
+  249 |     return fb_rotate_irreps(sh, D, sh_out, n_pts, n_sh);
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:112:57: note: passing argument to parameter 'l_max' here
+  112 | fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
+      |                                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:249:36: error: incompatible pointer to integer conversion passing 'float *' to parameter of type 'int' [-Wint-conversion]
+  249 |     return fb_rotate_irreps(sh, D, sh_out, n_pts, n_sh);
+      |                                    ^~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:112:68: note: passing argument to parameter 'n_channels' here
+  112 | fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
+      |                                                                    ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:249:44: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const float *' [-Wint-conversion]
+  249 |     return fb_rotate_irreps(sh, D, sh_out, n_pts, n_sh);
+      |                                            ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:113:44: note: passing argument to parameter 'rotation_matrix' here
+  113 |                               const float *rotation_matrix,
+      |                                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:249:51: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'float *' [-Wint-conversion]
+  249 |     return fb_rotate_irreps(sh, D, sh_out, n_pts, n_sh);
+      |                                                   ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:114:38: note: passing argument to parameter 'rotated_features' here
+  114 |                               float *rotated_features);
+      |                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:268:13: error: conflicting types for 'fb_translate_positions'
+  268 | fb_status_t fb_translate_positions(float *xyz, int n, const float *t) {
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:121:13: note: previous declaration is here
+  121 | fb_status_t fb_translate_positions(const float *positions, int n_atoms,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:274:13: error: conflicting types for 'fb_reflect_positions'
+  274 | fb_status_t fb_reflect_positions(float *xyz, int n, int axis) {
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:124:13: note: previous declaration is here
+  124 | fb_status_t fb_reflect_positions(const float *positions, int n_atoms,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:280:13: error: conflicting types for 'fb_parity_transform'
+  280 | fb_status_t fb_parity_transform(float *xyz, int n) {
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:126:13: note: previous declaration is here
+  126 | fb_status_t fb_parity_transform(const float *features, const int *parity,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:290:13: error: conflicting types for 'fb_permutation_invariant_aggregation'
+  290 | fb_status_t fb_permutation_invariant_aggregation(const float *node_feat,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:129:13: note: previous declaration is here
+  129 | fb_status_t fb_permutation_invariant_aggregation(const float *features,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:305:13: error: conflicting types for 'fb_permutation_equivariant_attention'
+  305 | fb_status_t fb_permutation_equivariant_attention(const float *Q, const float *K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:132:13: note: previous declaration is here
+  132 | fb_status_t fb_permutation_equivariant_attention(const float *query,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:332:13: error: conflicting types for 'fb_group_action'
+  332 | fb_status_t fb_group_action(const float *feat, const float *group_element,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:138:13: note: previous declaration is here
+  138 | fb_status_t fb_group_action(const float *features, const float *group_element,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/geodl/fb_geodl.c:334:35: error: incompatible pointer to integer conversion passing 'const float *' to parameter of type 'int' [-Wint-conversion]
+  334 |     return fb_rotate_irreps(feat, group_element, output, n, feat_dim);
+      |                                   ^~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_geodl.h:112:57: note: passing argument to parameter 'l_max' here
+  112 | fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
+      |                                                         ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+[4/10] Building C object CMakeFiles/blas_lapack_reference.dir/src/lpgemm/fb_lpgemm.c.obj
+FAILED: [code=1] CMakeFiles/blas_lapack_reference.dir/src/lpgemm/fb_lpgemm.c.obj 
+C:\PROGRA~1\LLVM\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -w -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 "-isystemC:\Program Files\LLVM\lib\clang\18/include" -MD -MT CMakeFiles/blas_lapack_reference.dir/src/lpgemm/fb_lpgemm.c.obj -MF CMakeFiles\blas_lapack_reference.dir\src\lpgemm\fb_lpgemm.c.obj.d -o CMakeFiles/blas_lapack_reference.dir/src/lpgemm/fb_lpgemm.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:58:13: error: conflicting types for 'fb_lpgemm_bf16'
+   58 | fb_status_t fb_lpgemm_bf16(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:27:13: note: previous declaration is here
+   27 | fb_status_t fb_lpgemm_bf16(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:72:13: error: conflicting types for 'fb_lpgemm_bf16_bf16'
+   72 | fb_status_t fb_lpgemm_bf16_bf16(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:30:13: note: previous declaration is here
+   30 | fb_status_t fb_lpgemm_bf16_bf16(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:99:13: error: conflicting types for 'fb_lpgemm_int8_fp32'
+   99 | fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:36:13: note: previous declaration is here
+   36 | fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:117:13: error: conflicting types for 'fb_batch_gemm_fp32'
+  117 | fb_status_t fb_batch_gemm_fp32(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:44:13: note: previous declaration is here
+   44 | fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:127:13: error: conflicting types for 'fb_batch_gemm_bf16'
+  127 | fb_status_t fb_batch_gemm_bf16(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:47:13: note: previous declaration is here
+   47 | fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:138:13: error: conflicting types for 'fb_batch_gemm_int8'
+  138 | fb_status_t fb_batch_gemm_int8(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:50:13: note: previous declaration is here
+   50 | fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:153:13: error: conflicting types for 'fb_batch_gemm_strided_fp32'
+  153 | fb_status_t fb_batch_gemm_strided_fp32(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:54:13: note: previous declaration is here
+   54 | fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:165:13: error: conflicting types for 'fb_batch_gemm_strided_bf16'
+  165 | fb_status_t fb_batch_gemm_strided_bf16(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:58:13: note: previous declaration is here
+   58 | fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:180:13: error: conflicting types for 'fb_batch_gemm_strided_int8'
+  180 | fb_status_t fb_batch_gemm_strided_int8(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:62:13: note: previous declaration is here
+   62 | fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:199:13: error: conflicting types for 'fb_qgemm_int8_asymmetric'
+  199 | fb_status_t fb_qgemm_int8_asymmetric(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:68:13: note: previous declaration is here
+   68 | fb_status_t fb_qgemm_int8_asymmetric(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:249:13: error: conflicting types for 'fb_gemm_bias_bf16'
+  249 | fb_status_t fb_gemm_bias_bf16(int M, int N, int K, float alpha,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\../include/fb_lpgemm.h:82:13: note: previous declaration is here
+   82 | fb_status_t fb_gemm_bias_bf16(int M, int N, int K,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lpgemm/fb_lpgemm.c:258:13: error: conflicting types for 'fb_gemm_bias_int8'
