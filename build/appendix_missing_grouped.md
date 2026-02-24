@@ -1,6 +1,6 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 517
+- Total missing: 478
 
 ## blas_lapack_style (293)
 
@@ -298,8 +298,9 @@
 - ztrsm_batch
 - ztrsm_batch_strided
 
-## cblas_ext (78)
+## cblas_ext (79)
 
+- cblas_cgemv_batch_strided
 - cblas_csymm_batch
 - cblas_csyr2k_batch
 - cblas_csyrk_batch
@@ -435,51 +436,9 @@
 - fb_dnn_swish
 - fb_dnn_tanh
 
-## fb_fft (38)
-
-- fb_fft_clear_callbacks
-- fb_fft_commit
-- fb_fft_create_plan_1d
-- fb_fft_create_plan_2d
-- fb_fft_create_plan_3d
-- fb_fft_create_plan_many
-- fb_fft_destroy
-- fb_fft_estimate_workspace_1d
-- fb_fft_execute_backward_c2c
-- fb_fft_execute_backward_c2r
-- fb_fft_execute_backward_z2d
-- fb_fft_execute_backward_z2z
-- fb_fft_execute_forward_c2c
-- fb_fft_execute_forward_d2z
-- fb_fft_execute_forward_r2c
-- fb_fft_execute_forward_z2z
-- fb_fft_execute_multi_gpu
-- fb_fft_execute_round_trip_d2z2d
-- fb_fft_execute_round_trip_r2c2r
-- fb_fft_free_distributed
-- fb_fft_get_backend_name
-- fb_fft_get_max_dimensions
-- fb_fft_get_optimal_size
-- fb_fft_get_supported_transforms
-- fb_fft_get_version
-- fb_fft_get_workspace_size
-- fb_fft_is_size_optimal
-- fb_fft_malloc_distributed
-- fb_fft_plan
-- fb_fft_set_gpus
-- fb_fft_set_load_callback
-- fb_fft_set_normalization
-- fb_fft_set_parameter
-- fb_fft_set_placement
-- fb_fft_set_scale
-- fb_fft_set_store_callback
-- fb_fft_set_stream
-- fb_fft_wait_stream
-
-## fb_other (2)
+## fb_other (1)
 
 - fb_dnn=53
-- fb_fft=38
 
 ## mkl_ext (44)
 
@@ -528,15 +487,14 @@
 - mkl_zomatcopy_batch
 - mkl_zomatcopy_batch_strided
 
-## other (9)
+## other (8)
 
 - CATEGORY_BREAKDOWN
-- COVERAGE=76.75%
-- IMPLEMENTED=1730
-- MISSING=524
+- COVERAGE=78.44%
+- IMPLEMENTED=1768
+- MISSING=486
 - MISSING_LIST=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_in_reference.txt
 - SUMMARY=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_summary.txt
 - TOTAL_APPENDIX_OPS=2254
 - blas_lapack_style=296
-- mv_batch_strided
 

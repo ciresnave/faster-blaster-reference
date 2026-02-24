@@ -138,6 +138,69 @@ fb_status_t fb_fft_c2c_1d(int n, double _Complex *inout, fb_fft_direction_t dir,
 fb_status_t fb_ffts_power_spectrum(int n, const float *x, float *power_out);
 fb_status_t fb_fft_power_spectrum(int n, const double *x, double *power_out);
 
+/* -------------------------------------------------------------------------
+ * APPENDIX GENERIC ALIASES
+ * ------------------------------------------------------------------------- */
+typedef enum {
+    FB_FFT_TRANSFORM_C2C = 0,
+    FB_FFT_TRANSFORM_R2C = 1,
+    FB_FFT_TRANSFORM_C2R = 2,
+    FB_FFT_TRANSFORM_D2Z = 3,
+    FB_FFT_TRANSFORM_Z2D = 4,
+    FB_FFT_TRANSFORM_Z2Z = 5
+} fb_fft_transform_t;
+
+typedef enum {
+    FB_FFT_PRECISION_SINGLE = 0,
+    FB_FFT_PRECISION_DOUBLE = 1
+} fb_fft_precision_t;
+
+fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision);
+fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int precision);
+fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type, int precision);
+fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_count, int transform_type, int precision);
+fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision);
+
+fb_status_t fb_fft_commit(fb_fft_plan_t *plan);
+void fb_fft_destroy(fb_fft_plan_t *plan);
+
+fb_status_t fb_fft_estimate_workspace_1d(int n, int precision, size_t *workspace_bytes);
+fb_status_t fb_fft_get_workspace_size(fb_fft_plan_t *plan, size_t *workspace_bytes);
+
+fb_status_t fb_fft_execute_forward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out);
+fb_status_t fb_fft_execute_backward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out);
+fb_status_t fb_fft_execute_forward_r2c(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex);
+fb_status_t fb_fft_execute_backward_c2r(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real);
+fb_status_t fb_fft_execute_forward_d2z(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex);
+fb_status_t fb_fft_execute_backward_z2d(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real);
+fb_status_t fb_fft_execute_forward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out);
+fb_status_t fb_fft_execute_backward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out);
+fb_status_t fb_fft_execute_multi_gpu(fb_fft_plan_t *plan);
+fb_status_t fb_fft_execute_round_trip_r2c2r(int n, const double *in_real, double *out_real);
+fb_status_t fb_fft_execute_round_trip_d2z2d(int n, const double *in_real, double *out_real);
+
+const char *fb_fft_get_backend_name(void);
+const char *fb_fft_get_version(void);
+int fb_fft_get_max_dimensions(void);
+const char *fb_fft_get_supported_transforms(void);
+int fb_fft_get_optimal_size(int n);
+int fb_fft_is_size_optimal(int n);
+
+void *fb_fft_malloc_distributed(size_t bytes);
+void fb_fft_free_distributed(void *ptr);
+
+fb_status_t fb_fft_set_gpus(fb_fft_plan_t *plan, const int *gpu_ids, int num_gpus);
+fb_status_t fb_fft_set_load_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data);
+fb_status_t fb_fft_set_store_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data);
+fb_status_t fb_fft_clear_callbacks(fb_fft_plan_t *plan);
+
+fb_status_t fb_fft_set_normalization(fb_fft_plan_t *plan, int norm_mode);
+fb_status_t fb_fft_set_parameter(fb_fft_plan_t *plan, const char *key, const void *value);
+fb_status_t fb_fft_set_placement(fb_fft_plan_t *plan, int placement_mode);
+fb_status_t fb_fft_set_scale(fb_fft_plan_t *plan, double scale);
+fb_status_t fb_fft_set_stream(fb_fft_plan_t *plan, void *stream_handle);
+fb_status_t fb_fft_wait_stream(fb_fft_plan_t *plan);
+
 #ifdef __cplusplus
 }
 #endif
