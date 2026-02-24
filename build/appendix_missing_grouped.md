@@ -1,9 +1,12 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 478
+- Total missing: 433
 
-## blas_lapack_style (293)
+## blas_lapack_style (296)
 
+- caxpby
+- caxpy_batch
+- caxpy_batch_strided
 - ccopy_batch
 - ccopy_batch_strided
 - cdgmm_batch
@@ -298,8 +301,24 @@
 - ztrsm_batch
 - ztrsm_batch_strided
 
-## cblas_ext (79)
+## cblas_ext (94)
 
+- cblas_caxpby
+- cblas_caxpy_batch
+- cblas_caxpy_batch_strided
+- cblas_ccopy_batch
+- cblas_ccopy_batch_strided
+- cblas_cdgmm_batch
+- cblas_cdgmm_batch_strided
+- cblas_cgemm3m_batch
+- cblas_cgemm3m_batch_strided
+- cblas_cgemm_batch
+- cblas_cgemm_batch_strided
+- cblas_cgemm_compute
+- cblas_cgemm_pack
+- cblas_cgemm_pack_get_size
+- cblas_cgemmt
+- cblas_cgemv_batch
 - cblas_cgemv_batch_strided
 - cblas_csymm_batch
 - cblas_csyr2k_batch
@@ -328,7 +347,6 @@
 - cblas_dsyrk_batch
 - cblas_dtrsm_batch
 - cblas_dtrsm_batch_strided
-- cblas_ext=94
 - cblas_gemm_bf16bf16f32
 - cblas_gemm_e4m3e4m3f32
 - cblas_gemm_e5m2e5m2f32
@@ -380,67 +398,7 @@
 - cblas_ztrsm_batch
 - cblas_ztrsm_batch_strided
 
-## fb_dnn (53)
-
-- fb_dnn_adaptivepool
-- fb_dnn_avgpool_backward
-- fb_dnn_avgpool_forward
-- fb_dnn_batchnorm_backward
-- fb_dnn_batchnorm_forward_inference
-- fb_dnn_batchnorm_forward_training
-- fb_dnn_conv2d_forward
-- fb_dnn_conv3d_forward
-- fb_dnn_conv_backward_bias
-- fb_dnn_conv_backward_data
-- fb_dnn_conv_backward_filter
-- fb_dnn_conv_batchnorm_relu
-- fb_dnn_conv_bias_relu
-- fb_dnn_conv_depthwise
-- fb_dnn_conv_dilated
-- fb_dnn_conv_find_algorithm
-- fb_dnn_conv_grouped
-- fb_dnn_conv_transposed
-- fb_dnn_dropout_backward
-- fb_dnn_dropout_forward
-- fb_dnn_elu
-- fb_dnn_flash_attention_backward
-- fb_dnn_flash_attention_forward
-- fb_dnn_gelu
-- fb_dnn_globalpool
-- fb_dnn_groupnorm_forward
-- fb_dnn_gru_forward
-- fb_dnn_instancenorm_forward
-- fb_dnn_layernorm_backward
-- fb_dnn_layernorm_forward
-- fb_dnn_leaky_relu
-- fb_dnn_linear_gelu
-- fb_dnn_linear_relu
-- fb_dnn_logsoftmax_backward
-- fb_dnn_logsoftmax_forward
-- fb_dnn_lstm_forward
-- fb_dnn_maxpool_backward
-- fb_dnn_maxpool_forward
-- fb_dnn_mish
-- fb_dnn_multi_head_attention
-- fb_dnn_relu
-- fb_dnn_relu_backward
-- fb_dnn_residual_block
-- fb_dnn_rnn_backward_data
-- fb_dnn_rnn_backward_weights
-- fb_dnn_rnn_forward
-- fb_dnn_scaled_dot_product_attention
-- fb_dnn_sigmoid
-- fb_dnn_softmax_backward
-- fb_dnn_softmax_forward
-- fb_dnn_softplus
-- fb_dnn_swish
-- fb_dnn_tanh
-
-## fb_other (1)
-
-- fb_dnn=53
-
-## mkl_ext (44)
+## mkl_ext (43)
 
 - mkl_cimatcopy
 - mkl_cimatcopy_batch
@@ -458,7 +416,6 @@
 - mkl_domatcopy2
 - mkl_domatcopy_batch
 - mkl_domatcopy_batch_strided
-- mkl_ext=43
 - mkl_jit_create_cgemm
 - mkl_jit_create_dgemm
 - mkl_jit_create_sgemm
@@ -486,15 +443,4 @@
 - mkl_zomatcopy2
 - mkl_zomatcopy_batch
 - mkl_zomatcopy_batch_strided
-
-## other (8)
-
-- CATEGORY_BREAKDOWN
-- COVERAGE=78.44%
-- IMPLEMENTED=1768
-- MISSING=486
-- MISSING_LIST=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_in_reference.txt
-- SUMMARY=c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\appendix_missing_summary.txt
-- TOTAL_APPENDIX_OPS=2254
-- blas_lapack_style=296
 

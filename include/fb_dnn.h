@@ -10,6 +10,7 @@
 
 #include "fb_rng.h" /* fb_status_t */
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
