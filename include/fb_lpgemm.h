@@ -8,10 +8,11 @@
 #ifndef FB_LPGEMM_H
 #define FB_LPGEMM_H
 
+#include <stdint.h>
+#include <stddef.h>
+
 #include "fb_rng.h"    /* fb_status_t */
 #include "fb_unified.h" /* fb_gemm_unified, enums */
-#include <stddef.h>
-#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -144,6 +145,37 @@ fb_status_t fb_gemm_bias_layernorm_bf16(int M, int N, int K,
                                          void *C, const void *bias,
                                          const float *gamma, const float *beta_ln,
                                          float eps);
+
+/* =========================================================================
+ * Generic convenience aliases (appendix symbols)
+ * ========================================================================= */
+
+fb_status_t fb_gemm_fp8_e4m3(int M, int N, int K,
+                              float alpha, const float *A, const float *B,
+                              float beta, float *C);
+fb_status_t fb_gemm_int4(int M, int N, int K,
+                          float alpha, const float *A, const float *B,
+                          float beta, float *C);
+
+fb_status_t fb_gemm_fused_bias_add(int M, int N, int K,
+                                    float alpha, const float *A, const float *B,
+                                    float beta, float *C, const float *bias);
+fb_status_t fb_gemm_fused_relu(int M, int N, int K,
+                                float alpha, const float *A, const float *B,
+                                float beta, float *C, const float *bias);
+fb_status_t fb_gemm_fused_gelu(int M, int N, int K,
+                                float alpha, const float *A, const float *B,
+                                float beta, float *C, const float *bias);
+fb_status_t fb_gemm_fused_silu(int M, int N, int K,
+                                float alpha, const float *A, const float *B,
+                                float beta, float *C, const float *bias);
+fb_status_t fb_gemm_fused_swish(int M, int N, int K,
+                                 float alpha, const float *A, const float *B,
+                                 float beta, float *C, const float *bias);
+fb_status_t fb_gemm_fused_scale_act(int M, int N, int K,
+                                     float alpha, const float *A, const float *B,
+                                     float beta, float *C, const float *bias,
+                                     float scale, int activation_type);
 
 #ifdef __cplusplus
 }

@@ -12,9 +12,10 @@
 #ifndef FB_TENSOR_H
 #define FB_TENSOR_H
 
-#include "fb_rng.h" /* fb_status_t */
 #include <stddef.h>
 #include <stdint.h>
+
+#include "fb_rng.h" /* fb_status_t */
 
 #ifdef __cplusplus
 extern "C" {
@@ -248,6 +249,28 @@ fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
  * returns FB_STATUS_SUCCESS — no data movement is performed.
  */
 fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape);
+
+/* =========================================================================
+ * Generic convenience aliases (appendix symbols)
+ * ========================================================================= */
+
+fb_status_t fb_einsum(
+    int ndim_A, const int *shape_A, const float *A,
+    int ndim_B, const int *shape_B, const float *B,
+    int ndim_C, const int *shape_C, float *C,
+    const int *modes_A, const int *modes_B, const int *modes_C);
+
+fb_status_t fb_tensor_contract_batched(
+    int batch,
+    int ndim_A, const int *shape_A, const float *A, size_t stride_A,
+    int ndim_B, const int *shape_B, const float *B, size_t stride_B,
+    int ndim_C, const int *shape_C, float *C, size_t stride_C,
+    const int *modes_A, const int *modes_B, const int *modes_C,
+    float alpha, float beta);
+
+fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
+                                       const float *input, int dim1, int dim2,
+                                       float scale, float *output);
 
 /* =========================================================================
  * Unified reduce alias (used by tensor reduce wrappers and prim aliases)

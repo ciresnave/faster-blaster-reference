@@ -1849,3 +1849,466 @@ fb_status_t fb_normalize_unified(int n, const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
+/* =========================================================================
+ * Generic convenience aliases (appendix symbols)
+ * ========================================================================= */
+
+static fb_status_t fb_build_design_with_intercept(const float *X, int n_samples, int n_features, float **X_aug_out) {
+    if (!X || !X_aug_out || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    int p_aug = n_features + 1;
+    float *X_aug = (float *)malloc((size_t)n_samples * (size_t)p_aug * sizeof(float));
+    if (!X_aug) {
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    for (int row = 0; row < n_samples; row++) {
+        memcpy(X_aug + (size_t)row * (size_t)p_aug,
+               X + (size_t)row * (size_t)n_features,
+               (size_t)n_features * sizeof(float));
+        X_aug[(size_t)row * (size_t)p_aug + (size_t)n_features] = 1.0f;
+    }
+
+    *X_aug_out = X_aug;
+    return FB_STATUS_SUCCESS;
+}
+
+static int fb_find_root(int *parent, int node) {
+    while (parent[node] != node) {
+        parent[node] = parent[parent[node]];
+        node = parent[node];
+    }
+    return node;
+}
+
+fb_status_t fb_linear_regression_fit(const float *X, const float *y, int n_samples, int n_features, float *coef,
+                                     float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *X_aug = NULL;
+    fb_status_t status = fb_build_design_with_intercept(X, n_samples, n_features, &X_aug);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int p_aug = n_features + 1;
+    float *beta_aug = (float *)calloc((size_t)p_aug, sizeof(float));
+    if (!beta_aug) {
+        free(X_aug);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    status = fb_linear_regression(X_aug, y, n_samples, p_aug, beta_aug);
+    if (status == FB_STATUS_SUCCESS) {
+        memcpy(coef, beta_aug, (size_t)n_features * sizeof(float));
+        *intercept = beta_aug[n_features];
+    }
+
+    free(beta_aug);
+    free(X_aug);
+    return status;
+}
+
+fb_status_t fb_linear_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+                                         int n_features, float *predictions) {
+    if (!X || !coef || !predictions || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    for (int row = 0; row < n_samples; row++) {
+        double value = intercept;
+        for (int col = 0; col < n_features; col++) {
+            value += (double)X[(size_t)row * (size_t)n_features + (size_t)col] * coef[col];
+        }
+        predictions[row] = (float)value;
+    }
+
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_linear_regression_score(const float *X, const float *y, const float *coef, float intercept,
+                                       int n_samples, int n_features, float *r_squared) {
+    if (!X || !y || !coef || !r_squared || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *pred = (float *)malloc((size_t)n_samples * sizeof(float));
+    if (!pred) {
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    fb_status_t status = fb_linear_regression_predict(X, coef, intercept, n_samples, n_features, pred);
+    if (status != FB_STATUS_SUCCESS) {
+        free(pred);
+        return status;
+    }
+
+    double mean = 0.0;
+    for (int index = 0; index < n_samples; index++) {
+        mean += y[index];
+    }
+    mean /= (double)n_samples;
+
+    double ss_res = 0.0;
+    double ss_tot = 0.0;
+    for (int index = 0; index < n_samples; index++) {
+        double err = (double)y[index] - pred[index];
+        double dev = (double)y[index] - mean;
+        ss_res += err * err;
+        ss_tot += dev * dev;
+    }
+
+    *r_squared = (ss_tot > 1e-20) ? (float)(1.0 - ss_res / ss_tot) : 1.0f;
+
+    free(pred);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                                    float *coef, float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *X_aug = NULL;
+    fb_status_t status = fb_build_design_with_intercept(X, n_samples, n_features, &X_aug);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int p_aug = n_features + 1;
+    float *beta_aug = (float *)calloc((size_t)p_aug, sizeof(float));
+    if (!beta_aug) {
+        free(X_aug);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    status = fb_ridge_regression(X_aug, y, n_samples, p_aug, beta_aug, alpha);
+    if (status == FB_STATUS_SUCCESS) {
+        memcpy(coef, beta_aug, (size_t)n_features * sizeof(float));
+        *intercept = beta_aug[n_features];
+    }
+
+    free(beta_aug);
+    free(X_aug);
+    return status;
+}
+
+fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                                    float *coef, float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *X_aug = NULL;
+    fb_status_t status = fb_build_design_with_intercept(X, n_samples, n_features, &X_aug);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int p_aug = n_features + 1;
+    float *beta_aug = (float *)calloc((size_t)p_aug, sizeof(float));
+    if (!beta_aug) {
+        free(X_aug);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    status = fb_lasso_regression(X_aug, y, n_samples, p_aug, beta_aug, alpha, 100);
+    if (status == FB_STATUS_SUCCESS) {
+        memcpy(coef, beta_aug, (size_t)n_features * sizeof(float));
+        *intercept = beta_aug[n_features];
+    }
+
+    free(beta_aug);
+    free(X_aug);
+    return status;
+}
+
+fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+                               float l1_ratio, float *coef, float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *X_aug = NULL;
+    fb_status_t status = fb_build_design_with_intercept(X, n_samples, n_features, &X_aug);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int p_aug = n_features + 1;
+    float *beta_aug = (float *)calloc((size_t)p_aug, sizeof(float));
+    if (!beta_aug) {
+        free(X_aug);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    float lambda_l1 = alpha * l1_ratio;
+    float lambda_l2 = alpha * (1.0f - l1_ratio);
+    status = fb_elastic_net_regression(X_aug, y, n_samples, p_aug, beta_aug, lambda_l1, lambda_l2, 100);
+    if (status == FB_STATUS_SUCCESS) {
+        memcpy(coef, beta_aug, (size_t)n_features * sizeof(float));
+        *intercept = beta_aug[n_features];
+    }
+
+    free(beta_aug);
+    free(X_aug);
+    return status;
+}
+
+fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_samples, int n_features, int max_iter,
+                                       float *coef, float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0 || max_iter <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *X_aug = NULL;
+    fb_status_t status = fb_build_design_with_intercept(X, n_samples, n_features, &X_aug);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int p_aug = n_features + 1;
+    float *beta_aug = (float *)calloc((size_t)p_aug, sizeof(float));
+    if (!beta_aug) {
+        free(X_aug);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    status = fb_logistic_regression(X_aug, y, n_samples, p_aug, beta_aug, 0.0f, max_iter);
+    if (status == FB_STATUS_SUCCESS) {
+        memcpy(coef, beta_aug, (size_t)n_features * sizeof(float));
+        *intercept = beta_aug[n_features];
+    }
+
+    free(beta_aug);
+    free(X_aug);
+    return status;
+}
+
+fb_status_t fb_logistic_regression_predict_proba(const float *X, const float *coef, float intercept, int n_samples,
+                                                 int n_features, float *probabilities) {
+    if (!X || !coef || !probabilities || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    for (int row = 0; row < n_samples; row++) {
+        double z = intercept;
+        for (int col = 0; col < n_features; col++) {
+            z += (double)X[(size_t)row * (size_t)n_features + (size_t)col] * coef[col];
+        }
+        probabilities[row] = 1.0f / (1.0f + expf((float)(-z)));
+    }
+
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+                                           int n_features, int *predictions) {
+    if (!X || !coef || !predictions || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    float *probs = (float *)malloc((size_t)n_samples * sizeof(float));
+    if (!probs) {
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    fb_status_t status = fb_logistic_regression_predict_proba(X, coef, intercept, n_samples, n_features, probs);
+    if (status != FB_STATUS_SUCCESS) {
+        free(probs);
+        return status;
+    }
+
+    for (int index = 0; index < n_samples; index++) {
+        predictions[index] = probs[index] >= 0.5f ? 1 : 0;
+    }
+
+    free(probs);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_kmeans_fit(const float *data, int n_samples, int n_features, int k, int max_iter, float *centroids,
+                          int *labels) {
+    return fb_kmeans(data, n_samples, n_features, k, max_iter, centroids, labels);
+}
+
+fb_status_t fb_kmeans_predict(const float *data, const float *centroids, int k, int n_features, int n_samples,
+                              int *labels) {
+    if (!data || !centroids || !labels || k <= 0 || n_features <= 0 || n_samples <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    for (int sample = 0; sample < n_samples; sample++) {
+        float best_distance = 1e38f;
+        int best_cluster = 0;
+        for (int cluster = 0; cluster < k; cluster++) {
+            float distance = 0.0f;
+            for (int feature = 0; feature < n_features; feature++) {
+                float diff = data[(size_t)sample * (size_t)n_features + (size_t)feature] -
+                             centroids[(size_t)cluster * (size_t)n_features + (size_t)feature];
+                distance += diff * diff;
+            }
+            if (distance < best_distance) {
+                best_distance = distance;
+                best_cluster = cluster;
+            }
+        }
+        labels[sample] = best_cluster;
+    }
+
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const int *labels, int n_samples,
+                              int n_features, int k, float *inertia) {
+    (void)k;
+    if (!data || !centroids || !labels || !inertia || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    double total = 0.0;
+    for (int sample = 0; sample < n_samples; sample++) {
+        int cluster = labels[sample];
+        if (cluster < 0) {
+            continue;
+        }
+        for (int feature = 0; feature < n_features; feature++) {
+            double diff = (double)data[(size_t)sample * (size_t)n_features + (size_t)feature] -
+                          centroids[(size_t)cluster * (size_t)n_features + (size_t)feature];
+            total += diff * diff;
+        }
+    }
+
+    *inertia = (float)total;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, float eps, int min_samples, int *labels,
+                          int *n_clusters) {
+    if (!data || !labels || !n_clusters || n_samples <= 0 || n_features <= 0 || eps <= 0.0f || min_samples <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    fb_status_t status = fb_dbscan(data, n_samples, n_features, eps * eps, min_samples, labels);
+    if (status != FB_STATUS_SUCCESS) {
+        return status;
+    }
+
+    int max_label = -1;
+    for (int i = 0; i < n_samples; i++) {
+        if (labels[i] > max_label) {
+            max_label = labels[i];
+        }
+    }
+    *n_clusters = max_label + 1;
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features, int linkage_type,
+                                float *distance_matrix) {
+    (void)linkage_type;
+    if (!data || !distance_matrix || n_samples <= 0 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    for (int i = 0; i < n_samples; i++) {
+        for (int j = 0; j < n_samples; j++) {
+            if (i == j) {
+                distance_matrix[(size_t)i * (size_t)n_samples + (size_t)j] = 0.0f;
+                continue;
+            }
+            double distance = 0.0;
+            for (int feature = 0; feature < n_features; feature++) {
+                double diff = (double)data[(size_t)i * (size_t)n_features + (size_t)feature] -
+                              data[(size_t)j * (size_t)n_features + (size_t)feature];
+                distance += diff * diff;
+            }
+            distance_matrix[(size_t)i * (size_t)n_samples + (size_t)j] = (float)sqrt(distance);
+        }
+    }
+
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int n_clusters, int *labels) {
+    if (!distance_matrix || !labels || n_samples <= 0 || n_clusters <= 0 || n_clusters > n_samples) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    int *parent = (int *)malloc((size_t)n_samples * sizeof(int));
+    if (!parent) {
+        return FB_STATUS_ALLOC_FAILED;
+    }
+
+    for (int i = 0; i < n_samples; i++) {
+        parent[i] = i;
+    }
+
+    int active_clusters = n_samples;
+    while (active_clusters > n_clusters) {
+        float best_distance = 1e38f;
+        int best_i = -1;
+        int best_j = -1;
+
+        for (int i = 0; i < n_samples; i++) {
+            int root_i = fb_find_root(parent, i);
+            for (int j = i + 1; j < n_samples; j++) {
+                int root_j = fb_find_root(parent, j);
+                if (root_i == root_j) {
+                    continue;
+                }
+                float distance = distance_matrix[(size_t)i * (size_t)n_samples + (size_t)j];
+                if (distance < best_distance) {
+                    best_distance = distance;
+                    best_i = root_i;
+                    best_j = root_j;
+                }
+            }
+        }
+
+        if (best_i < 0 || best_j < 0) {
+            break;
+        }
+
+        parent[best_j] = best_i;
+        active_clusters--;
+    }
+
+    int *cluster_map = (int *)malloc((size_t)n_samples * sizeof(int));
+    if (!cluster_map) {
+        free(parent);
+        return FB_STATUS_ALLOC_FAILED;
+    }
+    for (int i = 0; i < n_samples; i++) {
+        cluster_map[i] = -1;
+    }
+
+    int next_label = 0;
+    for (int i = 0; i < n_samples; i++) {
+        int root = fb_find_root(parent, i);
+        if (cluster_map[root] < 0) {
+            cluster_map[root] = next_label++;
+        }
+        labels[i] = cluster_map[root];
+    }
+
+    free(cluster_map);
+    free(parent);
+    return FB_STATUS_SUCCESS;
+}
+
+fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+                                 int *labels) {
+    (void)linkage;
+    return fb_agglomerative_clustering(data, n_samples, n_features, labels, n_clusters);
+}
+
+fb_status_t fb_normalize(const float *data, int n, int norm_type, float *output) {
+    return fb_normalize_unified(n, data, output, norm_type, 0, 1e-12f, NULL, NULL, 1);
+}
+

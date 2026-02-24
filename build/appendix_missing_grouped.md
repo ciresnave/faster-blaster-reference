@@ -1,6 +1,6 @@
 # Missing operations from appendix vs faster-blaster-reference
 
-- Total missing: 583
+- Total missing: 555
 
 ## blas_lapack_style (296)
 
@@ -494,37 +494,6 @@
 - fb_fft_set_store_callback
 - fb_fft_set_stream
 - fb_fft_wait_stream
-
-## fb_other (28)
-
-- fb_agglomerative_fit
-- fb_dbscan_fit
-- fb_einsum
-- fb_elastic_net_fit
-- fb_gemm_fp8_e4m3
-- fb_gemm_fused_bias_add
-- fb_gemm_fused_gelu
-- fb_gemm_fused_relu
-- fb_gemm_fused_scale_act
-- fb_gemm_fused_silu
-- fb_gemm_fused_swish
-- fb_gemm_int4
-- fb_hierarchical_cut
-- fb_hierarchical_fit
-- fb_kmeans_fit
-- fb_kmeans_inertia
-- fb_kmeans_predict
-- fb_lasso_regression_fit
-- fb_linear_regression_fit
-- fb_linear_regression_predict
-- fb_linear_regression_score
-- fb_logistic_regression_fit
-- fb_logistic_regression_predict
-- fb_logistic_regression_predict_proba
-- fb_normalize
-- fb_ridge_regression_fit
-- fb_tensor_contract_batched
-- fb_tensor_transpose_scale
 
 ## fb_sparse (31)
 
