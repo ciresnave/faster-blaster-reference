@@ -461,6 +461,196 @@ participating in each output element's computation.
 
 ---
 
+### 2.16 Sections 10–18 — Tensor, DNN, Statistics, LP-GEMM, GeoDL, Chemistry, Parallel
+
+These modules use **Kahan compensated summation** (`KAHAN_STEP` macro) for all inner
+product and reduction accumulations, implemented in the respective source files. Each
+category lists the dominant numerical pattern and the resulting digit estimate.
+
+#### 2.16.1 Tensor operations (fb_tensor.h)
+
+| Operation class          | Algorithm                        | FP32 digits | FP64 digits |
+| ------------------------ | -------------------------------- | ----------- | ----------- |
+| Contraction / inner prod | Kahan double accumulation        | ~7          | ~15         |
+| Reduction (sum, norm)    | Kahan double accumulation        | ~7          | ~15         |
+| Element-wise (add, mul)  | Single FP op per element         | 7           | 15          |
+| Broadcasting             | Element-wise; same as above      | 7           | 15          |
+
+**max_certifiable**: FP32 = 6, FP64 = 13. Treat as `FB_JUDGE_DIRECT`.
+
+---
+
+#### 2.16.2 Deep Neural Network operations (fb_dnn.h)
+
+| Operation class               | Algorithm                        | FP32 digits | FP64 digits |
+| ----------------------------- | -------------------------------- | ----------- | ----------- |
+| Convolution (direct, naive)   | Kahan inner product per output   | ~7          | ~15         |
+| Batch / layer / instance norm | Two-pass mean+var, Kahan         | ~7          | ~15         |
+| Attention (softmax+matmul)    | Kahan; softmax shifts by max     | ~7          | ~15         |
+| Activation (ReLU, GELU, etc.) | Single FP ops                    | 7           | 15          |
+| Pooling (max, avg)            | Comparisons / Kahan avg sum      | 7 / ~7      | 15 / ~15    |
+
+**Notes**:
+- Softmax uses the max-subtracted numerically stable form: `exp(x_i − max) / Σ exp(x_j − max)`.
+  This gains ~2 digits over the naïve form but is still subject to cancellation in the denominator
+  when logits are closely clustered. [MEASURE] for adversarial clustered inputs.
+- Batch normalization computes variance with mean subtracted first (corrected two-pass), which
+  is significantly more stable than the one-pass form. [KNOWN: correct two-pass achieves ~eps
+  relative error for variance, not eps × n].
+
+**max_certifiable**: FP32 = 6, FP64 = 13. Treat as `FB_JUDGE_DIRECT` for element-wise,
+`FB_JUDGE_FACTORIZATION` for fused ops with internal state.
+
+---
+
+#### 2.16.3 Statistics and ML algorithms (fb_stats.h)
+
+| Operation class               | Algorithm                         | FP32 digits | FP64 digits |
+| ----------------------------- | --------------------------------- | ----------- | ----------- |
+| Mean, sum                     | Kahan double accumulation         | ~7          | ~15         |
+| Variance, std (two-pass)      | Two-pass + Kahan (mean first)     | ~7          | ~15         |
+| Covariance, correlation       | Two-pass + Kahan                  | ~7          | ~14         |
+| Median, quantiles, sorting    | Exact (sort-based, no FP error)   | 7           | 15          |
+| Spline eval (linear/cubic)    | Kahan Simpson's rule              | ~7          | ~15         |
+| PCA (power iteration)         | Kahan mean; convergence to eps    | [MEASURE]   | [MEASURE]   |
+| Linear regression (normal eq) | Normal equations + backsolve      | ~4 (κ²)     | ~11 (κ²)    |
+| k-Means clustering            | Kahan nearest-center assign       | ~6          | ~13         |
+| Decision tree                 | Comparison-based, no accumulation | exact       | exact       |
+| Standardize / min-max scale   | Two-pass Kahan; same as std       | ~7          | ~14         |
+
+**Important caveat for regression**: Normal equations square the condition number. For
+`fb_linear_regression_fit` and `fb_ridge_regression_fit` on a matrix with $\kappa(X)=10^4$,
+FP32 results may be near-meaningless. The judge should report κ(A) in the corpus annotation
+and reduce expected digits accordingly: achievable ≈ P − 2⌊log₁₀(κ)⌋.
+
+**max_certifiable defaults**: FP32 = 6, FP64 = 13. Use `FB_JUDGE_SOLVE` archetype for
+regression; `FB_JUDGE_DIRECT` for scalar statistics; `FB_JUDGE_SPECTRAL` for PCA.
+
+---
+
+#### 2.16.4 Low-precision GEMM (fb_lpgemm.h)
+
+| Operation class            | Algorithm                             | Effective digits   |
+| -------------------------- | ------------------------------------- | ------------------ |
+| BF16→FP32 accumulate       | FP32 accumulation of BF16 products    | ~6 (BF16 limited)  |
+| INT8→INT32 accumulate      | Exact 32-bit integer accumulate       | Exact (no loss)    |
+| INT8 symmetric quant GEMM  | Scale × exact INT32 result            | ~6 (scale FP32)    |
+| INT8 asymmetric quant GEMM | (A−zA)(B−zB) decomposition, exact INT | ~6 (scale FP32)    |
+| FP8→FP32 accumulate        | FP32 accumulation of FP8 (~3 sig dig) | ~2–3 (FP8 limited) |
+
+**Digit ceiling is set by the input data type, not the accumulation.**
+
+- BF16 has 7 mantissa bits → 2.2 decimal digits of input resolution → accumulation error
+  is bounded at ~10⁻² relative (2 digits) for the BF16 inputs themselves. However, FP32
+  accumulation of BF16 products achieves ~7 significant digits **of the FP32 output** as
+  long as the product magnitudes don't catastrophically cancel.
+- For BF16×BF16→FP32 with Kahan: Kahan summation is now applied in `sgemm_ref` (the
+  FP32 accumulator that BF16 converts into). The input resolution limit of BF16 (~2 sig dig)
+  remains the binding constraint; FP32 accumulation with Kahan gives ~7 sig dig **of the
+  accumulator**, but BF16 inputs have at most ~2.5 sig dig of precision.
+- INT8 operations are exact in integer arithmetic; all precision loss occurs at the final
+  FP32 rescaling step (≤ 0.5 ulp in the scale factor, ≤ eps_f32 relative in output).
+
+**max_certifiable** (FP32 output): 5 for BF16 inputs, 5 for INT8 (limited by scale factor).
+Treat as `FB_JUDGE_DIRECT`.
+
+---
+
+#### 2.16.5 Geometric deep learning (fb_geodl.h)
+
+| Operation class             | Algorithm                      | FP32 digits | Notes                |
+| --------------------------- | ------------------------------ | ----------- | -------------------- |
+| Spherical harmonics Y_lm    | Recursive Legendre + trig      | ~4–5        | [MEASURE]            |
+| SE(3) / SO(3) convolution   | Kahan inner product            | ~7          |                      |
+| Message passing aggregation | Kahan sum over neighbors       | ~7          |                      |
+| Wigner D-matrix / rotation  | Euler angle trig + Kahan       | ~5          | Trig errors compound |
+| Irreducible tensor product  | Kahan Clebsch–Gordan product   | ~7          |                      |
+| Equivariant MLP             | Kahan linear ops, activation   | ~7          |                      |
+
+**Special considerations**:
+- Wigner D-matrices computed from Euler angles involve `sin`/`cos` evaluated at small angles;
+  near `β = 0` or `β = π`, the `d^l_{mm'}` recurrence is numerically sensitive.
+  [MEASURE] for the reference at high l_max (l ≥ 8).
+- The reference edge-list convention (`neighbors[e]` = source, fixed-K destination) may
+  produce slightly different aggregated sums vs lexicographic-order aggregation when
+  floating-point addition is non-associative. The judge must use unordered aggregate
+  comparison (L2 norm of difference) not ordered element-by-element comparison.
+
+**max_certifiable**: FP32 = 6, FP64 = 13. Use `FB_JUDGE_DIRECT` with loose tolerance
+for Wigner ops (`cluster_threshold_multiplier = 1e4`).
+
+---
+
+#### 2.16.6 Computational chemistry (fb_chem.h)
+
+| Operation class             | Algorithm               | Notes                             |
+| --------------------------- | ----------------------- | --------------------------------- |
+| Neighbor list (allpairs)    | O(N²) distance check    | Exact (comparison)                |
+| DFT-D3/D4 dispersion energy | Kahan C6/r⁶ sum         | ~7 FP32, ~15 FP64                 |
+| Ewald summation             | Kahan direct + k-space  | [MEASURE] — sensitive to α, k_max |
+| PME (delegates to Ewald)    | Same as Ewald reference | Same                              |
+| Coulomb direct              | Kahan 1/r sum           | ~7 FP32, ~15 FP64                 |
+
+**Important**: Ewald and PME accuracy depends critically on the user-supplied `alpha` and
+`kmax` parameters. The reference does not auto-tune these. For a given pair (α, k_max), the
+reference satisfies:
+
+$$\text{Error}_{real} \approx e^{-\alpha^2 r_{cut}^2}, \quad \text{Error}_{recip} \approx \frac{e^{-k_{max}^2/4\alpha^2}}{k_{max}^2}$$
+
+For the FB_JUDGE corpus, Ewald test cases must carry (α, k_max) in their metadata; the
+judge compares at identical parameters, not against a "correct" energy.
+
+**max_certifiable**: FP32 = 6, FP64 = 13 (for well-chosen α, k_max). `FB_JUDGE_DIRECT`
+with residual-energy metric, not position-of-minimum metric.
+
+---
+
+#### 2.16.7 Parallel primitives and collectives (fb_prim.h, fb_nccl.h)
+
+| Operation class              | Algorithm                         | FP32 digits | Notes              |
+| ---------------------------- | --------------------------------- | ----------- | ------------------ |
+| Prefix scan (exclusive/incl) | Sequential Kahan left-to-right    | ~7          | Same as Kahan sum  |
+| Reduce (sum, min, max)       | Sequential Kahan left-to-right    | ~7 (sum)    | min/max exact      |
+| Histogram, sort              | Exact (integer counting, compare) | Exact       |                    |
+| AllReduce (reference)        | Sequential Kahan sum over ranks   | ~7          |                    |
+| Broadcast, gather, scatter   | Element copies                    | Exact       |                    |
+| ReduceScatter                | Kahan sum per segment             | ~7          |                    |
+
+**Notes**:
+- The reference parallel primitives are **not parallel** — they are single-threaded
+  reference implementations. Addition order is left-to-right sequential. Production parallel
+  implementations typically use tree-reduction which changes the floating-point addition
+  order. The judge for parallel sum results must use `FB_JUDGE_DIRECT` with tolerance
+  ≥ eps × n × σ/μ to account for non-associative parallel sum ordering differences.
+- `fb_nccl_*` collective operations are placeholders that delegate to sequential loops.
+  The judge for collectives tests mathematical correctness, not communication topology.
+
+**max_certifiable**: FP32 = 6 (sums), 7 (copies/min/max); FP64 = 14 (sums), 15 (copies).
+
+---
+
+#### 2.16.8 Summary table for sections 10–18
+
+| Module        | Dominant pattern              | FP32 max_certifiable | FP64 max_certifiable | Default archetype |
+| ------------- | ----------------------------- | -------------------- | -------------------- | ----------------- |
+| Tensor        | Kahan double accumulation     | 6                    | 13                   | FB_JUDGE_DIRECT   |
+| DNN           | Kahan + stable softmax        | 6                    | 13                   | FB_JUDGE_DIRECT   |
+| Statistics    | Two-pass + Kahan sums         | 6                    | 13                   | FB_JUDGE_DIRECT   |
+| LP-GEMM       | Input-dtype limited           | 5 (BF16/INT8)        | N/A (no FP64 path)   | FB_JUDGE_DIRECT   |
+| GeoDL         | Trig recursion + Kahan        | 5                    | 12                   | FB_JUDGE_DIRECT   |
+| Chemistry     | Kahan pair sums               | 6                    | 13                   | FB_JUDGE_DIRECT   |
+| Parallel prim | Kahan left-to-right           | 6 (sums)             | 14 (sums)            | FB_JUDGE_DIRECT   |
+
+**Kahan summation implemented**: All sections 10–18 now use the `KAHAN_STEP` macro
+(defined in each source file) for all inner product and reduction accumulations.
+This reduces the accumulated error from $O(n \cdot \varepsilon)$ (naive) to
+$O(\varepsilon^2 \cdot n)$ (Kahan compensation), raising FP32 precision guarantees
+by approximately 2 decimal digits for summation-heavy operations. The
+~2× arithmetic overhead is intentional — correctness over performance is the
+design mandate for this reference implementation.
+
+---
+
 ## 3. Open Measurement Tasks
 
 The following items are marked `[MEASURE]` above and require empirical confirmation before

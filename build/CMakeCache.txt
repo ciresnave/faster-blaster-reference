@@ -77,7 +77,7 @@ CMAKE_EXECUTABLE_ENABLE_EXPORTS:BOOL=OFF
 CMAKE_EXECUTABLE_SUFFIX:STRING=.exe
 
 //Executable linker flags
-CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=

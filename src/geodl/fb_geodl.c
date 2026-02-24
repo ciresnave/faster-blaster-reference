@@ -21,6 +21,14 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* =========================================================================
  * 17.1 Spherical harmonics (real solid harmonics, l = 0 .. l_max)
  * ========================================================================= */
@@ -134,10 +142,10 @@ fb_status_t fb_irrep_tensor_product(const float *x1, int l1,
     int n1 = 2*l1+1, n2 = 2*l2+1, no = 2*l3+1;
     memset(result, 0, (size_t)no * sizeof(float));
     for (int m = 0; m < no; m++) {
-        double s = 0.0;
+        double s = 0.0, kc = 0.0;
         for (int m1 = 0; m1 < n1; m1++)
             for (int m2 = 0; m2 < n2; m2++)
-                s += (double)cg_coeffs[(m1*n2+m2)*no+m] * x1[m1] * x2[m2];
+                KAHAN_STEP(s, kc, (double)cg_coeffs[(m1*n2+m2)*no+m] * x1[m1] * x2[m2]);
         result[m] = (float)s;
     }
     return FB_STATUS_SUCCESS;
@@ -170,9 +178,9 @@ fb_status_t fb_se3_convolution(int n_nodes, int n_edges, int in_channels,
         /* Per-edge weight matrix: shape [out_channels * in_channels] */
         const float *W = weights + e * (in_channels * out_channels);
         for (int oc = 0; oc < out_channels; oc++) {
-            double s = 0.0;
+            double s = 0.0, kc = 0.0;
             for (int ic = 0; ic < in_channels; ic++)
-                s += (double)W[oc*in_channels+ic] * features_in[src*in_channels+ic];
+                KAHAN_STEP(s, kc, (double)W[oc*in_channels+ic] * features_in[src*in_channels+ic]);
             features_out[dst*out_channels+oc] += (float)(s * edge_scale);
         }
     }
@@ -220,8 +228,9 @@ fb_status_t fb_equivariant_mlp(const float *input, int n_in,
         return FB_STATUS_INVALID_ARG;
     for (int j = 0; j < n_out; j++) {
         double s = biases ? (double)biases[j] : 0.0;
+        double kc = 0.0;
         for (int k = 0; k < n_in; k++)
-            s += (double)weights[j*n_in+k] * input[k];
+            KAHAN_STEP(s, kc, (double)weights[j*n_in+k] * input[k]);
         output[j] = (float)s;
     }
     return FB_STATUS_SUCCESS;
@@ -281,9 +290,9 @@ fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
         const float *R = rotation_matrix;
         for (int c = 0; c < n_channels; c++) {
             for (int i = 0; i < 3; i++) {
-                double s = 0.0;
+                double s = 0.0, kc = 0.0;
                 for (int j = 0; j < 3; j++)
-                    s += (double)R[i*3+j] * features[c*n_sh + 1 + j];
+                    KAHAN_STEP(s, kc, (double)R[i*3+j] * features[c*n_sh + 1 + j]);
                 rotated_features[c*n_sh + 1 + i] = (float)s;
             }
         }
@@ -308,8 +317,8 @@ fb_status_t fb_rotate_spherical_harmonics(const float *Y_lm, int l,
     fb_status_t s = fb_wigner_d_matrix(l, alpha, beta, gamma, D);
     if (s != FB_STATUS_SUCCESS) { free(D); return s; }
     for (int mp = 0; mp < n; mp++) {
-        double acc = 0.0;
-        for (int m = 0; m < n; m++) acc += (double)D[mp*n+m] * Y_lm[m];
+        double acc = 0.0, kc = 0.0;
+        for (int m = 0; m < n; m++) { KAHAN_STEP(acc, kc, (double)D[mp*n+m] * Y_lm[m]); }
         rotated_Y_lm[mp] = (float)acc;
     }
     free(D);
@@ -324,12 +333,13 @@ fb_status_t fb_center_of_mass(const float *positions, const float *masses,
                                int n_atoms, float *com) {
     if (!positions || !com || n_atoms <= 0) return FB_STATUS_INVALID_ARG;
     double mx = 0, my = 0, mz = 0, mt = 0;
+    double cx = 0, cy = 0, cz = 0, ct = 0;
     for (int i = 0; i < n_atoms; i++) {
         float m = masses ? masses[i] : 1.0f;
-        mx += m * positions[i*3+0];
-        my += m * positions[i*3+1];
-        mz += m * positions[i*3+2];
-        mt += m;
+        KAHAN_STEP(mx, cx, (double)m * positions[i*3+0]);
+        KAHAN_STEP(my, cy, (double)m * positions[i*3+1]);
+        KAHAN_STEP(mz, cz, (double)m * positions[i*3+2]);
+        KAHAN_STEP(mt, ct, (double)m);
     }
     com[0] = (float)(mx/mt); com[1] = (float)(my/mt); com[2] = (float)(mz/mt);
     return FB_STATUS_SUCCESS;
@@ -432,9 +442,9 @@ fb_status_t fb_group_action(const float *features, const float *group_element,
     /* Apply group element (dim×dim matrix) to each of n feature vectors */
     for (int i = 0; i < n; i++) {
         for (int d = 0; d < dim; d++) {
-            double s = 0.0;
+            double s = 0.0, kc = 0.0;
             for (int j = 0; j < dim; j++)
-                s += (double)group_element[d*dim+j] * features[i*dim+j];
+                KAHAN_STEP(s, kc, (double)group_element[d*dim+j] * features[i*dim+j]);
             transformed_features[i*dim+d] = (float)s;
         }
     }

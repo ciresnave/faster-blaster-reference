@@ -15,6 +15,14 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* =========================================================================
  * 18.1 Neighbor Lists
  * ========================================================================= */
@@ -93,7 +101,7 @@ static fb_status_t dftd3_energy_ref(const float *positions, const int *atomic_nu
                                          int n, float cutoff, float s6, float s8,
                                          float *energy) {
     if(!positions||!atomic_numbers||!energy||n<=0) return FB_STATUS_INVALID_ARG;
-    double E = 0.0;
+    double E = 0.0, kc_E = 0.0;
     float sr6 = 1.0f, sr8 = 1.0f; /* damping parameters (simplified) */
     for(int i = 0; i < n; i++) {
         for(int j = i+1; j < n; j++) {
@@ -113,7 +121,7 @@ static fb_status_t dftd3_energy_ref(const float *positions, const int *atomic_nu
             /* BJ-damping simplified */
             double fd6 = 1.0 / (r6 + powf(sr6, 6.0f));
             double fd8 = 1.0 / (r8 + powf(sr8, 8.0f));
-            E -= s6 * c6 * fd6 + s8 * c8 * fd8;
+            KAHAN_STEP(E, kc_E, -(s6 * c6 * fd6 + s8 * c8 * fd8));
         }
     }
     *energy = (float)E;
@@ -179,6 +187,7 @@ static fb_status_t ewald_energy_ref(const float *positions, const float *charges
     if(!positions||!charges||!box||!energy||n<=0) return FB_STATUS_INVALID_ARG;
     double Lx = box[0], Ly = box[1], Lz = box[2];
     double E_real = 0.0, E_recip = 0.0, E_self = 0.0;
+    double kc_real = 0.0, kc_recip = 0.0, kc_self = 0.0;
 
     /* Real-space sum */
     double cutoff_r = 5.0 / alpha; /* ~5 alpha screening lengths */
@@ -189,7 +198,7 @@ static fb_status_t ewald_energy_ref(const float *positions, const float *charges
             float dz = positions[j*3+2]-positions[i*3+2];
             double r = sqrt((double)(dx*dx+dy*dy+dz*dz));
             if(r < 1e-10 || r > cutoff_r) continue;
-            E_real += (double)(charges[i]*charges[j]) * erfc(alpha * r) / r;
+            KAHAN_STEP(E_real, kc_real, (double)(charges[i]*charges[j]) * erfc(alpha * r) / r);
         }
     }
 
@@ -202,20 +211,20 @@ static fb_status_t ewald_energy_ref(const float *positions, const float *charges
                 double kxv=2.0*M_PI*kx/Lx, kyv=2.0*M_PI*ky/Ly, kzv=2.0*M_PI*kz/Lz;
                 double k2 = kxv*kxv+kyv*kyv+kzv*kzv;
                 double prefac = 4.0*M_PI/Vuc * exp(-k2/(4.0*alpha*alpha)) / k2;
-                double Sk_re=0, Sk_im=0;
+                double Sk_re=0, Sk_im=0, kc_skr=0, kc_ski=0;
                 for(int i=0;i<n;i++){
                     double dot = kxv*positions[i*3+0]+kyv*positions[i*3+1]+kzv*positions[i*3+2];
-                    Sk_re += charges[i]*cos(dot);
-                    Sk_im += charges[i]*sin(dot);
+                    KAHAN_STEP(Sk_re, kc_skr, charges[i]*cos(dot));
+                    KAHAN_STEP(Sk_im, kc_ski, charges[i]*sin(dot));
                 }
-                E_recip += prefac*(Sk_re*Sk_re+Sk_im*Sk_im);
+                KAHAN_STEP(E_recip, kc_recip, prefac*(Sk_re*Sk_re+Sk_im*Sk_im));
             }
         }
     }
     E_recip *= 0.5;
 
     /* Self-energy correction */
-    for(int i=0;i<n;i++) E_self -= alpha/sqrt(M_PI) * charges[i]*charges[i];
+    for(int i=0;i<n;i++) { KAHAN_STEP(E_self, kc_self, -(alpha/sqrt(M_PI)) * charges[i]*charges[i]); }
 
     *energy = (float)(E_real + E_recip + E_self);
     return FB_STATUS_SUCCESS;
@@ -286,7 +295,7 @@ static fb_status_t pme_auto_forces_ref(const float *positions, const float *char
 static fb_status_t coulomb_energy_ref(const float *positions, const float *charges,
                                        int n, float cutoff, float *energy) {
     if(!positions||!charges||!energy||n<=0) return FB_STATUS_INVALID_ARG;
-    double E = 0.0;
+    double E = 0.0, kc_E = 0.0;
     float r2cut = cutoff * cutoff;
     for(int i=0;i<n;i++){
         for(int j=i+1;j<n;j++){
@@ -295,7 +304,7 @@ static fb_status_t coulomb_energy_ref(const float *positions, const float *charg
             float dz=positions[j*3+2]-positions[i*3+2];
             float r2=dx*dx+dy*dy+dz*dz;
             if(r2>r2cut) continue;
-            E += (double)(charges[i]*charges[j]) / sqrt((double)r2+1e-20);
+            KAHAN_STEP(E, kc_E, (double)(charges[i]*charges[j]) / sqrt((double)r2+1e-20));
         }
     }
     *energy = (float)E;
@@ -377,7 +386,7 @@ fb_status_t fb_dftd3_dispersion_energy(const float *positions,
                                         const float *c6_params, float *energy) {
     if (!positions || !atomic_numbers || !c6_params || !energy || n_atoms <= 0)
         return FB_STATUS_INVALID_ARG;
-    double E = 0.0;
+    double E = 0.0, kc_E = 0.0;
     for (int i = 0; i < n_atoms; i++) {
         for (int j = i+1; j < n_atoms; j++) {
             float dx = positions[j*3+0]-positions[i*3+0];
@@ -389,7 +398,7 @@ fb_status_t fb_dftd3_dispersion_energy(const float *positions,
             double c6 = c6_params[i * n_atoms + j]; /* user provides n×n C6 matrix */
             double r6 = r2*r2*r2;
             /* Simplified BJ-zero-damped C6/r^6 */
-            E -= c6 / (r6 + 1.0); /* +1 avoids divergence at short range */
+            KAHAN_STEP(E, kc_E, -(c6 / (r6 + 1.0))); /* +1 avoids divergence at short range */
         }
     }
     *energy = (float)E;
@@ -501,7 +510,7 @@ fb_status_t fb_coulomb_direct_energy(const float *positions,
                                       const float *charges, int n_atoms,
                                       float *energy) {
     if (!positions || !charges || !energy || n_atoms <= 0) return FB_STATUS_INVALID_ARG;
-    double E = 0.0;
+    double E = 0.0, kc_E = 0.0;
     for (int i = 0; i < n_atoms; i++)
         for (int j = i+1; j < n_atoms; j++) {
             float dx=positions[j*3+0]-positions[i*3+0];
@@ -509,7 +518,7 @@ fb_status_t fb_coulomb_direct_energy(const float *positions,
             float dz=positions[j*3+2]-positions[i*3+2];
             double r = sqrt((double)(dx*dx+dy*dy+dz*dz));
             if (r < 1e-12) continue;
-            E += (double)(charges[i]*charges[j]) / r;
+            KAHAN_STEP(E, kc_E, (double)(charges[i]*charges[j]) / r);
         }
     *energy = (float)E;
     return FB_STATUS_SUCCESS;

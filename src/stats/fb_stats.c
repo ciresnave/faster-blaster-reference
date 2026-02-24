@@ -10,6 +10,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* =========================================================================
  * 14.1 Spline structures
  * ========================================================================= */
@@ -129,18 +137,19 @@ fb_status_t fb_spline_eval_integral(const fb_spline_t *sp, float a, float b,
     /* Simpson's 1/3 rule with 1000 intervals */
     int M = 1000;
     float h = (b - a) / (float)(2 * M);
-    double s = 0.0;
+    double s = 0.0, kc = 0.0;
     float v0, v1, v2;
     spline_eval1(sp, a, &v0);
-    s += (double)v0;
+    KAHAN_STEP(s, kc, (double)v0);
     for(int i = 1; i <= M; i++) {
         spline_eval1(sp, a + (2*i-1)*h, &v1);
         spline_eval1(sp, a + 2*i*h,    &v2);
-        s += 4.0*(double)v1 + 2.0*(double)v2;
+        KAHAN_STEP(s, kc, 4.0*(double)v1);
+        KAHAN_STEP(s, kc, 2.0*(double)v2);
     }
-    s -= (double)v2; /* last v2 should be (b) to coefficient 1 */
+    KAHAN_STEP(s, kc, -(double)v2); /* last v2 coeff should be 1, not 2 */
     spline_eval1(sp, b, &v0);
-    s += (double)v0;
+    KAHAN_STEP(s, kc, (double)v0);
     *result = (float)(s * h / 3.0);
     return FB_STATUS_SUCCESS;
 }
@@ -190,8 +199,8 @@ fb_status_t fb_spline_destroy(fb_spline_t *sp) {
 
 fb_status_t fb_stats_mean(const float *x, int n, float *mean) {
     if(!x||!mean||n<=0) return FB_STATUS_INVALID_ARG;
-    double s = 0.0;
-    for(int i = 0; i < n; i++) s += (double)x[i];
+    double s = 0.0, kc = 0.0;
+    for(int i = 0; i < n; i++) { KAHAN_STEP(s, kc, x[i]); }
     *mean = (float)(s / n);
     return FB_STATUS_SUCCESS;
 }
@@ -200,8 +209,8 @@ static fb_status_t stats_var_ddof(const float *x, int n, float *var, int ddof) {
     if(!x||!var||n<=ddof) return FB_STATUS_INVALID_ARG;
     float mu;
     fb_stats_mean(x, n, &mu);
-    double s = 0.0;
-    for(int i = 0; i < n; i++) { double d = x[i] - mu; s += d*d; }
+    double s = 0.0, kc = 0.0;
+    for(int i = 0; i < n; i++) { double d = (double)x[i] - (double)mu; KAHAN_STEP(s, kc, d*d); }
     *var = (float)(s / (n - ddof));
     return FB_STATUS_SUCCESS;
 }
@@ -217,8 +226,8 @@ static fb_status_t stats_std_ddof(const float *x, int n, float *std_dev, int ddo
 static fb_status_t stats_skewness_ref(const float *x, int n, float *skew) {
     if(!x||!skew||n<3) return FB_STATUS_INVALID_ARG;
     float mu; fb_stats_mean(x, n, &mu);
-    double m2 = 0.0, m3 = 0.0;
-    for(int i = 0; i < n; i++) { double d = x[i] - mu; m2 += d*d; m3 += d*d*d; }
+    double m2 = 0.0, m3 = 0.0, kc2 = 0.0, kc3 = 0.0;
+    for(int i = 0; i < n; i++) { double d = (double)x[i] - (double)mu; KAHAN_STEP(m2, kc2, d*d); KAHAN_STEP(m3, kc3, d*d*d); }
     m2 /= n; m3 /= n;
     *skew = (m2 > 0.0) ? (float)(m3 / pow(m2, 1.5)) : 0.0f;
     return FB_STATUS_SUCCESS;
@@ -227,8 +236,8 @@ static fb_status_t stats_skewness_ref(const float *x, int n, float *skew) {
 static fb_status_t stats_kurtosis_ref(const float *x, int n, float *kurt, int excess) {
     if(!x||!kurt||n<4) return FB_STATUS_INVALID_ARG;
     float mu; fb_stats_mean(x, n, &mu);
-    double m2 = 0.0, m4 = 0.0;
-    for(int i = 0; i < n; i++) { double d = x[i] - mu; m2 += d*d; m4 += d*d*d*d; }
+    double m2 = 0.0, m4 = 0.0, kc2 = 0.0, kc4 = 0.0;
+    for(int i = 0; i < n; i++) { double d = (double)x[i] - (double)mu; KAHAN_STEP(m2, kc2, d*d); KAHAN_STEP(m4, kc4, d*d*d*d); }
     m2 /= n; m4 /= n;
     double k = (m2 > 0.0) ? (m4 / (m2*m2)) : 0.0;
     *kurt = (float)(excess ? k - 3.0 : k);
@@ -239,8 +248,8 @@ fb_status_t fb_stats_moments(const float *x, int n, float *moments, int order) {
     if(!x||!moments||n<=0||order<=0) return FB_STATUS_INVALID_ARG;
     float mu; fb_stats_mean(x, n, &mu);
     for(int p = 1; p <= order; p++) {
-        double m = 0.0;
-        for(int i = 0; i < n; i++) { m += pow((double)(x[i] - mu), (double)p); }
+        double m = 0.0, kc = 0.0;
+        for(int i = 0; i < n; i++) { KAHAN_STEP(m, kc, pow((double)(x[i] - mu), (double)p)); }
         moments[p-1] = (float)(m / n);
     }
     return FB_STATUS_SUCCESS;
@@ -304,8 +313,8 @@ static fb_status_t stats_cov_ref(const float *x, const float *y, int n, float *c
     float mx, my;
     fb_stats_mean(x, n, &mx);
     fb_stats_mean(y, n, &my);
-    double s = 0.0;
-    for(int i = 0; i < n; i++) s += (double)(x[i]-mx) * (double)(y[i]-my);
+    double s = 0.0, kc = 0.0;
+    for(int i = 0; i < n; i++) { KAHAN_STEP(s, kc, (double)(x[i]-mx) * (double)(y[i]-my)); }
     *cov = (float)(s / (n - ddof));
     return FB_STATUS_SUCCESS;
 }
@@ -400,8 +409,8 @@ static fb_status_t pca_fit_ref(fb_pca_model_t **model, const float *X,
 
     /* Compute mean */
     for(int j = 0; j < n_features; j++) {
-        double s = 0.0;
-        for(int i = 0; i < n_samples; i++) s += X[i*n_features+j];
+        double s = 0.0, kc = 0.0;
+        for(int i = 0; i < n_samples; i++) { KAHAN_STEP(s, kc, X[i*n_features+j]); }
         m->mean[j] = (float)(s / n_samples);
     }
 
@@ -1304,8 +1313,8 @@ fb_status_t fb_spline_search_cell(const fb_spline_t *handle, float x,
 fb_status_t fb_stats_variance(const float *data, int n, float mean,
                                float *result) {
     if (!data || !result || n <= 0) return FB_STATUS_INVALID_ARG;
-    double s = 0.0;
-    for (int i = 0; i < n; i++) { double d = data[i] - mean; s += d*d; }
+    double s = 0.0, kc = 0.0;
+    for (int i = 0; i < n; i++) { double d = (double)data[i] - (double)mean; KAHAN_STEP(s, kc, d*d); }
     *result = (float)(s / (n > 1 ? n - 1 : 1)); /* sample variance (ddof=1) */
     return FB_STATUS_SUCCESS;
 }
@@ -1321,8 +1330,8 @@ fb_status_t fb_stats_std(const float *data, int n, float mean, float *result) {
 fb_status_t fb_stats_skewness(const float *data, int n, float mean,
                                float variance, float *result) {
     if (!data || !result || n < 3) return FB_STATUS_INVALID_ARG;
-    double m3 = 0.0;
-    for (int i = 0; i < n; i++) { double d = data[i] - mean; m3 += d*d*d; }
+    double m3 = 0.0, kc = 0.0;
+    for (int i = 0; i < n; i++) { double d = (double)data[i] - (double)mean; KAHAN_STEP(m3, kc, d*d*d); }
     m3 /= n;
     double std3 = pow((double)variance, 1.5);
     *result = (std3 > 0.0) ? (float)(m3 / std3) : 0.0f;
@@ -1332,8 +1341,8 @@ fb_status_t fb_stats_skewness(const float *data, int n, float mean,
 fb_status_t fb_stats_kurtosis(const float *data, int n, float mean,
                                float variance, float *result) {
     if (!data || !result || n < 4) return FB_STATUS_INVALID_ARG;
-    double m4 = 0.0;
-    for (int i = 0; i < n; i++) { double d = data[i] - mean; m4 += d*d*d*d; }
+    double m4 = 0.0, kc = 0.0;
+    for (int i = 0; i < n; i++) { double d = (double)data[i] - (double)mean; KAHAN_STEP(m4, kc, d*d*d*d); }
     m4 /= n;
     double var2 = (double)variance * (double)variance;
     *result = (var2 > 0.0) ? (float)(m4 / var2 - 3.0) : 0.0f; /* excess kurtosis */

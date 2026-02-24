@@ -9,6 +9,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* -------------------------------------------------------------------------
  * Internal helpers
  * ------------------------------------------------------------------------- */
@@ -64,9 +72,9 @@ fb_status_t fb_tensor_gemm_d(int M, int K, int N,
     if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < M; i++) {
         for (int j = 0; j < N; j++) {
-            double acc = 0.0;
+            double acc = 0.0, kc = 0.0;
             for (int k = 0; k < K; k++)
-                acc += A[i * K + k] * B[k * N + j];
+                KAHAN_STEP(acc, kc, A[i * K + k] * B[k * N + j]);
             C[i * N + j] = alpha * acc + beta * C[i * N + j];
         }
     }
@@ -200,7 +208,7 @@ fb_status_t fb_tensor_contract_d(
 
     for (size_t fc = 0; fc < total_C; fc++) {
         _flat_to_multiidx(fc, ndim_C, shape_C, c_idx);
-        double acc = 0.0;
+        double acc = 0.0, kc = 0.0;
         for (size_t fk = 0; fk < n_contracted_elems; fk++) {
             _flat_to_multiidx(fk, n_contracted, contracted_shape, con_idx);
             int a_idx[128], b_idx[128];
@@ -216,7 +224,7 @@ fb_status_t fb_tensor_contract_d(
             }
             size_t fa = _multiidx_to_flat(a_idx, ndim_A, shape_A);
             size_t fb2 = _multiidx_to_flat(b_idx, ndim_B, shape_B);
-            acc += A[fa] * B[fb2];
+            KAHAN_STEP(acc, kc, A[fa] * B[fb2]);
         }
         C[fc] = alpha * acc + beta * C[fc];
     }
@@ -242,15 +250,15 @@ fb_status_t fb_tensor_ttm(int ndim, const int *shape,
 
     for (size_t fo = 0; fo < total_out; fo++) {
         _flat_to_multiidx(fo, ndim, out_shape, o_idx);
-        float acc = 0.0f;
+        double acc = 0.0, kc = 0.0;
         for (int r = 0; r < shape[mode]; r++) {
             for (int i = 0; i < ndim; i++) a_idx[i] = o_idx[i];
             a_idx[mode] = r;
             size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
             /* M is rows=shape[mode], cols=new_dim, row-major */
-            acc += A[fa] * M[r * new_dim + o_idx[mode]];
+            KAHAN_STEP(acc, kc, (double)A[fa] * (double)M[r * new_dim + o_idx[mode]]);
         }
-        C[fo] = alpha * acc + beta * C[fo];
+        C[fo] = (float)((double)alpha * acc + (double)beta * C[fo]);
     }
     free(o_idx); free(a_idx);
     return FB_STATUS_SUCCESS;
@@ -269,12 +277,12 @@ fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
     if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
     for (size_t fo = 0; fo < total_out; fo++) {
         _flat_to_multiidx(fo, ndim, out_shape, o_idx);
-        double acc = 0.0;
+        double acc = 0.0, kc = 0.0;
         for (int r = 0; r < shape[mode]; r++) {
             for (int i = 0; i < ndim; i++) a_idx[i] = o_idx[i];
             a_idx[mode] = r;
             size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
-            acc += A[fa] * M[r * new_dim + o_idx[mode]];
+            KAHAN_STEP(acc, kc, A[fa] * M[r * new_dim + o_idx[mode]]);
         }
         C[fo] = alpha * acc + beta * C[fo];
     }
@@ -297,14 +305,14 @@ fb_status_t fb_tensor_ttv(int ndim, const int *shape,
     if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
     for (size_t fo = 0; fo < total_out; fo++) {
         _flat_to_multiidx(fo, out_ndim, out_shape, o_idx);
-        float acc = 0.0f;
+        double acc = 0.0, kc = 0.0;
         for (int r = 0; r < shape[mode]; r++) {
             int oi = 0;
             for (int i = 0; i < ndim; i++) a_idx[i] = (i == mode) ? r : o_idx[oi++];
             size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
-            acc += A[fa] * v[r];
+            KAHAN_STEP(acc, kc, (double)A[fa] * (double)v[r]);
         }
-        C[fo] = alpha * acc + beta * C[fo];
+        C[fo] = (float)((double)alpha * acc + (double)beta * C[fo]);
     }
     free(o_idx); free(a_idx);
     return FB_STATUS_SUCCESS;
@@ -323,12 +331,12 @@ fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
     if (!o_idx || !a_idx) { free(o_idx); free(a_idx); return FB_STATUS_ALLOC_FAILED; }
     for (size_t fo = 0; fo < total_out; fo++) {
         _flat_to_multiidx(fo, out_ndim, out_shape, o_idx);
-        double acc = 0.0;
+        double acc = 0.0, kc = 0.0;
         for (int r = 0; r < shape[mode]; r++) {
             int oi = 0;
             for (int i = 0; i < ndim; i++) a_idx[i] = (i == mode) ? r : o_idx[oi++];
             size_t fa = _multiidx_to_flat(a_idx, ndim, shape);
-            acc += A[fa] * v[r];
+            KAHAN_STEP(acc, kc, A[fa] * v[r]);
         }
         C[fo] = alpha * acc + beta * C[fo];
     }

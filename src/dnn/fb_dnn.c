@@ -10,6 +10,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* =========================================================================
  * Helpers
  * ========================================================================= */
@@ -45,6 +53,7 @@ fb_status_t fb_conv2d_forward(const float *input, const float *weight,
             for (int oh = 0; oh < OH; oh++) {
                 for (int ow = 0; ow < OW; ow++) {
                     double acc = bias ? (double)bias[k] : 0.0;
+                    double kc = 0.0;
                     for (int c = 0; c < C; c++) {
                         for (int r = 0; r < R; r++) {
                             for (int s = 0; s < S; s++) {
@@ -53,7 +62,7 @@ fb_status_t fb_conv2d_forward(const float *input, const float *weight,
                                 if (ih < 0 || iw < 0 || ih >= H || iw >= W) { continue; }
                                 float in_v = input[((n * C + c) * H + ih) * W + iw];
                                 float w_v  = weight[((k * C + c) * R + r) * S + s];
-                                acc += (double)in_v * (double)w_v;
+                                KAHAN_STEP(acc, kc, (double)in_v * (double)w_v);
                             }
                         }
                     }
@@ -211,14 +220,14 @@ fb_status_t fb_avgpool2d_forward(const float *input, float *output,
         for (int c = 0; c < C; c++) {
             for (int oh = 0; oh < OH; oh++) {
                 for (int ow = 0; ow < OW; ow++) {
-                    double acc = 0.0;
+                    double acc = 0.0, kc = 0.0;
                     int cnt = 0;
                     for (int r = 0; r < R; r++) {
                         for (int s = 0; s < S; s++) {
                             int ih = oh * SH - PH + r;
                             int iw = ow * SW - PW + s;
                             if (ih < 0 || iw < 0 || ih >= H || iw >= W) { continue; }
-                            acc += (double)input[((n * C + c) * H + ih) * W + iw];
+                            KAHAN_STEP(acc, kc, input[((n * C + c) * H + ih) * W + iw]);
                             cnt++;
                         }
                     }
@@ -237,9 +246,9 @@ fb_status_t fb_globalavgpool2d_forward(const float *input, float *output,
     int HW = height * width;
     for (int n = 0; n < batch; n++) {
         for (int c = 0; c < channels; c++) {
-            double acc = 0.0;
+            double acc = 0.0, kc = 0.0;
             const float *ptr = input + (n * channels + c) * HW;
-            for (int i = 0; i < HW; i++) { acc += (double)ptr[i]; }
+            for (int i = 0; i < HW; i++) { KAHAN_STEP(acc, kc, ptr[i]); }
             output[n * channels + c] = (float)(acc / HW);
         }
     }
@@ -259,10 +268,10 @@ fb_status_t fb_adaptiveavgpool2d_forward(const float *input, float *output,
                     int ih1 = ((oh+1) * in_h) / out_h;
                     int iw0 = (ow     * in_w) / out_w;
                     int iw1 = ((ow+1) * in_w) / out_w;
-                    double acc = 0.0; int cnt = 0;
+                    double acc = 0.0, kc = 0.0; int cnt = 0;
                     for (int ih = ih0; ih < ih1; ih++) {
                         for (int iw = iw0; iw < iw1; iw++) {
-                            acc += (double)input[((n * channels + c) * in_h + ih) * in_w + iw];
+                            KAHAN_STEP(acc, kc, input[((n * channels + c) * in_h + ih) * in_w + iw]);
                             cnt++;
                         }
                     }
@@ -344,11 +353,11 @@ fb_status_t fb_layer_norm_forward(const float *input, const float *gamma,
     for(int i = 0; i < n_outer; i++) {
         const float *in = input + i * n_inner;
         float *out = output + i * n_inner;
-        double mean = 0.0;
-        for(int j = 0; j < n_inner; j++) { mean += (double)in[j]; }
+        double mean = 0.0, kc_mean = 0.0;
+        for(int j = 0; j < n_inner; j++) { KAHAN_STEP(mean, kc_mean, in[j]); }
         mean /= n_inner;
-        double var = 0.0;
-        for(int j = 0; j < n_inner; j++) { double d = in[j] - mean; var += d*d; }
+        double var = 0.0, kc_var = 0.0;
+        for(int j = 0; j < n_inner; j++) { double d = in[j] - mean; KAHAN_STEP(var, kc_var, d*d); }
         var /= n_inner;
         double inv_std = 1.0 / sqrt(var + (double)eps);
         for(int j = 0; j < n_inner; j++) {
@@ -369,11 +378,11 @@ fb_status_t fb_instance_norm_forward(const float *input, const float *gamma,
         for(int c = 0; c < channels; c++) {
             const float *in = input + (n * channels + c) * hw;
             float *out = output + (n * channels + c) * hw;
-            double mean = 0.0;
-            for(int i = 0; i < hw; i++) { mean += (double)in[i]; }
+            double mean = 0.0, kc_mean = 0.0;
+            for(int i = 0; i < hw; i++) { KAHAN_STEP(mean, kc_mean, in[i]); }
             mean /= hw;
-            double var = 0.0;
-            for(int i = 0; i < hw; i++) { double d = in[i] - mean; var += d*d; }
+            double var = 0.0, kc_var = 0.0;
+            for(int i = 0; i < hw; i++) { double d = in[i] - mean; KAHAN_STEP(var, kc_var, d*d); }
             var /= hw;
             double inv_std = 1.0 / sqrt(var + (double)eps);
             float g = gamma ? gamma[c] : 1.0f;
@@ -397,11 +406,11 @@ fb_status_t fb_group_norm_forward(const float *input, const float *gamma,
             int grp_size = grp_ch * hw;
             const float *in = input + (n * channels + g * grp_ch) * hw;
             float *out = output + (n * channels + g * grp_ch) * hw;
-            double mean = 0.0;
-            for(int i = 0; i < grp_size; i++) { mean += (double)in[i]; }
+            double mean = 0.0, kc_mean = 0.0;
+            for(int i = 0; i < grp_size; i++) { KAHAN_STEP(mean, kc_mean, in[i]); }
             mean /= grp_size;
-            double var = 0.0;
-            for(int i = 0; i < grp_size; i++) { double d = in[i] - mean; var += d*d; }
+            double var = 0.0, kc_var = 0.0;
+            for(int i = 0; i < grp_size; i++) { double d = in[i] - mean; KAHAN_STEP(var, kc_var, d*d); }
             var /= grp_size;
             double inv_std = 1.0 / sqrt(var + (double)eps);
             for(int c = 0; c < grp_ch; c++) {
@@ -445,8 +454,8 @@ fb_status_t fb_softmax_forward(const float *input, float *output,
         float *out = output + b * n_classes;
         float mx = in[0];
         for(int i = 1; i < n_classes; i++) { if(in[i] > mx) mx = in[i]; }
-        double s = 0.0;
-        for(int i = 0; i < n_classes; i++) { out[i] = expf(in[i] - mx); s += out[i]; }
+        double s = 0.0, kc = 0.0;
+        for(int i = 0; i < n_classes; i++) { out[i] = expf(in[i] - mx); KAHAN_STEP(s, kc, out[i]); }
         for(int i = 0; i < n_classes; i++) { out[i] /= (float)s; }
     }
     return FB_STATUS_SUCCESS;
@@ -460,8 +469,8 @@ fb_status_t fb_log_softmax_forward(const float *input, float *output,
         float *out = output + b * n_classes;
         float mx = in[0];
         for(int i = 1; i < n_classes; i++) { if(in[i] > mx) mx = in[i]; }
-        double s = 0.0;
-        for(int i = 0; i < n_classes; i++) { s += expf(in[i] - mx); }
+        double s = 0.0, kc = 0.0;
+        for(int i = 0; i < n_classes; i++) { KAHAN_STEP(s, kc, expf(in[i] - mx)); }
         float log_sum = mx + logf((float)s);
         for(int i = 0; i < n_classes; i++) { out[i] = in[i] - log_sum; }
     }
@@ -491,8 +500,9 @@ fb_status_t fb_rnn_forward(const float *input, const float *h0,
         for(int b = 0; b < batch; b++) {
             for(int j = 0; j < hidden_size; j++) {
                 double acc = bias ? (double)bias[j] : 0.0;
-                for(int k = 0; k < input_size;  k++) { acc += (double)w_ih[j*input_size  + k] * xt[b*input_size  + k]; }
-                for(int k = 0; k < hidden_size; k++) { acc += (double)w_hh[j*hidden_size + k] * h[b*hidden_size  + k]; }
+                double kc = 0.0;
+                for(int k = 0; k < input_size;  k++) { KAHAN_STEP(acc, kc, (double)w_ih[j*input_size  + k] * xt[b*input_size  + k]); }
+                for(int k = 0; k < hidden_size; k++) { KAHAN_STEP(acc, kc, (double)w_hh[j*hidden_size + k] * h[b*hidden_size  + k]); }
                 h[b*hidden_size + j] = tanhf((float)acc);
                 yt[b*hidden_size + j] = h[b*hidden_size + j];
             }
@@ -551,8 +561,8 @@ fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
             /* QK^T */
             for(int i = 0; i < S; i++) {
                 for(int j = 0; j < S; j++) {
-                    double dot = 0.0;
-                    for(int d = 0; d < D; d++) { dot += (double)q[i*D+d] * k[j*D+d]; }
+                    double dot = 0.0, kc = 0.0;
+                    for(int d = 0; d < D; d++) { KAHAN_STEP(dot, kc, (double)q[i*D+d] * k[j*D+d]); }
                     a[i*S+j] = (float)(dot * scale);
                 }
             }
@@ -567,8 +577,8 @@ fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
             /* attn * V */
             for(int i = 0; i < S; i++) {
                 for(int d = 0; d < D; d++) {
-                    double acc = 0.0;
-                    for(int j = 0; j < S; j++) { acc += (double)a[i*S+j] * v[j*D+d]; }
+                    double acc = 0.0, kc = 0.0;
+                    for(int j = 0; j < S; j++) { KAHAN_STEP(acc, kc, (double)a[i*S+j] * v[j*D+d]); }
                     out[i*D+d] = (float)acc;
                 }
             }
@@ -644,8 +654,9 @@ fb_status_t fb_fused_linear_relu(const float *input, const float *weight,
     for(int b = 0; b < batch; b++) {
         for(int j = 0; j < out_features; j++) {
             double acc = bias ? (double)bias[j] : 0.0;
+            double kc = 0.0;
             for(int k = 0; k < in_features; k++) {
-                acc += (double)input[b*in_features+k] * weight[j*in_features+k];
+                KAHAN_STEP(acc, kc, (double)input[b*in_features+k] * weight[j*in_features+k]);
             }
             output[b*out_features+j] = _relu((float)acc);
         }
@@ -660,8 +671,9 @@ fb_status_t fb_fused_linear_gelu(const float *input, const float *weight,
     for(int b = 0; b < batch; b++) {
         for(int j = 0; j < out_features; j++) {
             double acc = bias ? (double)bias[j] : 0.0;
+            double kc = 0.0;
             for(int k = 0; k < in_features; k++) {
-                acc += (double)input[b*in_features+k] * weight[j*in_features+k];
+                KAHAN_STEP(acc, kc, (double)input[b*in_features+k] * weight[j*in_features+k]);
             }
             output[b*out_features+j] = _gelu((float)acc);
         }

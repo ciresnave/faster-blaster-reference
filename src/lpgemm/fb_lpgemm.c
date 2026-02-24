@@ -12,6 +12,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Kahan compensated summation: reduces FP rounding error from O(n·ε) to O(ε²·n) */
+#define KAHAN_STEP(s, c, val) do { \
+    double _ky = (double)(val) - (c); \
+    double _kt = (s) + _ky; \
+    (c)         = (_kt - (s)) - _ky; \
+    (s)         = _kt; \
+} while(0)
+
 /* =========================================================================
  * BF16 ↔ FP32 helpers
  * ========================================================================= */
@@ -37,8 +45,8 @@ static void sgemm_ref(int M, int N, int K, float alpha,
                        float beta, float *C) {
     for (int i = 0; i < M; i++) {
         for (int j = 0; j < N; j++) {
-            double acc = 0.0;
-            for (int k = 0; k < K; k++) acc += (double)A[i*K+k] * B[k*N+j];
+            double acc = 0.0, kc = 0.0;
+            for (int k = 0; k < K; k++) { KAHAN_STEP(acc, kc, (double)A[i*K+k] * B[k*N+j]); }
             C[i*N+j] = (float)(beta * C[i*N+j] + alpha * acc);
         }
     }
@@ -129,8 +137,8 @@ fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K,
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < M; i++) {
         for (int j = 0; j < N; j++) {
-            double acc = 0.0;
-            for (int k = 0; k < K; k++) acc += (double)A[i*K+k] * B[k*N+j];
+            double acc = 0.0, kc = 0.0;
+            for (int k = 0; k < K; k++) { KAHAN_STEP(acc, kc, (double)A[i*K+k] * B[k*N+j]); }
             C[i*N+j] = scale * (float)(beta * (double)C[i*N+j] + alpha * acc);
         }
     }
@@ -450,11 +458,11 @@ fb_status_t fb_gemm_bias_layernorm_fp32(int M, int N, int K,
     /* LayerNorm across N dimension per row */
     for (int i = 0; i < M; i++) {
         float *row = C + i * N;
-        double mean = 0.0;
-        for (int j = 0; j < N; j++) mean += row[j];
+        double mean = 0.0, kc_mean = 0.0;
+        for (int j = 0; j < N; j++) { KAHAN_STEP(mean, kc_mean, row[j]); }
         mean /= N;
-        double var = 0.0;
-        for (int j = 0; j < N; j++) { double d = row[j] - mean; var += d*d; }
+        double var = 0.0, kc_var = 0.0;
+        for (int j = 0; j < N; j++) { double d = row[j] - mean; KAHAN_STEP(var, kc_var, d*d); }
         var /= N;
         double inv = 1.0 / sqrt(var + eps);
         for (int j = 0; j < N; j++) {
@@ -485,11 +493,11 @@ fb_status_t fb_gemm_bias_layernorm_bf16(int M, int N, int K,
     /* Apply LayerNorm per row */
     for (int i = 0; i < M; i++) {
         float *row = Cf + i * N;
-        double mean = 0.0;
-        for (int j = 0; j < N; j++) mean += row[j];
+        double mean = 0.0, kc_mean = 0.0;
+        for (int j = 0; j < N; j++) { KAHAN_STEP(mean, kc_mean, row[j]); }
         mean /= N;
-        double var = 0.0;
-        for (int j = 0; j < N; j++) { double d = row[j] - mean; var += d*d; }
+        double var = 0.0, kc_var = 0.0;
+        for (int j = 0; j < N; j++) { double d = row[j] - mean; KAHAN_STEP(var, kc_var, d*d); }
         var /= N;
         double inv = 1.0 / sqrt(var + eps);
         for (int j = 0; j < N; j++) {
