@@ -808,3 +808,191 @@ void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
                   double _Complex beta, double _Complex *c, int ldc) {
     zgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
 }
+
+/* =========================================================================
+ * GEMV batch - batched matrix-vector multiply
+ *
+ * Two forms:
+ *   *_batch          - array-of-pointers (each item may differ)
+ *   *_batch_strided  - single contiguous buffer with fixed strides
+ * ========================================================================= */
+
+/* ---------- single-precision batch ---------------------------------------- */
+
+void sgemv_batch(char trans, int m, int n, float alpha,
+                 const float **a, int lda, const float **x, int incx,
+                 float beta, float **y, int incy, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        sgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+}
+void sgemv_batch_(char *trans, int *m, int *n, float *alpha,
+                  const float **a, int *lda, const float **x, int *incx,
+                  float *beta, float **y, int *incy, int *batch_count) {
+    sgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
+}
+void cblas_sgemv_batch(char trans, int m, int n, float alpha,
+                       const float **a, int lda, const float **x, int incx,
+                       float beta, float **y, int incy, int batch_count) {
+    sgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
+}
+
+void sgemv_batch_strided(char trans, int m, int n, float alpha,
+                         const float *a, int lda, long long stridea,
+                         const float *x, int incx, long long stridex,
+                         float beta, float *y, int incy, long long stridey,
+                         int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        sgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
+                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+}
+void sgemv_batch_strided_(char *trans, int *m, int *n, float *alpha,
+                          const float *a, int *lda, long long *stridea,
+                          const float *x, int *incx, long long *stridex,
+                          float *beta, float *y, int *incy, long long *stridey,
+                          int *batch_count) {
+    sgemv_batch_strided(*trans, *m, *n, *alpha, a, *lda, *stridea, x, *incx,
+                        *stridex, *beta, y, *incy, *stridey, *batch_count);
+}
+void cblas_sgemv_batch_strided(char trans, int m, int n, float alpha,
+                               const float *a, int lda, long long stridea,
+                               const float *x, int incx, long long stridex,
+                               float beta, float *y, int incy, long long stridey,
+                               int batch_count) {
+    sgemv_batch_strided(trans, m, n, alpha, a, lda, stridea, x, incx, stridex,
+                        beta, y, incy, stridey, batch_count);
+}
+
+/* ---------- double-precision batch ---------------------------------------- */
+
+void dgemv_batch(char trans, int m, int n, double alpha,
+                 const double **a, int lda, const double **x, int incx,
+                 double beta, double **y, int incy, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+}
+void dgemv_batch_(char *trans, int *m, int *n, double *alpha,
+                  const double **a, int *lda, const double **x, int *incx,
+                  double *beta, double **y, int *incy, int *batch_count) {
+    dgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
+}
+void cblas_dgemv_batch(char trans, int m, int n, double alpha,
+                       const double **a, int lda, const double **x, int incx,
+                       double beta, double **y, int incy, int batch_count) {
+    dgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
+}
+
+void dgemv_batch_strided(char trans, int m, int n, double alpha,
+                         const double *a, int lda, long long stridea,
+                         const double *x, int incx, long long stridex,
+                         double beta, double *y, int incy, long long stridey,
+                         int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
+                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+}
+void dgemv_batch_strided_(char *trans, int *m, int *n, double *alpha,
+                          const double *a, int *lda, long long *stridea,
+                          const double *x, int *incx, long long *stridex,
+                          double *beta, double *y, int *incy, long long *stridey,
+                          int *batch_count) {
+    dgemv_batch_strided(*trans, *m, *n, *alpha, a, *lda, *stridea, x, *incx,
+                        *stridex, *beta, y, *incy, *stridey, *batch_count);
+}
+void cblas_dgemv_batch_strided(char trans, int m, int n, double alpha,
+                               const double *a, int lda, long long stridea,
+                               const double *x, int incx, long long stridex,
+                               double beta, double *y, int incy, long long stridey,
+                               int batch_count) {
+    dgemv_batch_strided(trans, m, n, alpha, a, lda, stridea, x, incx, stridex,
+                        beta, y, incy, stridey, batch_count);
+}
+
+/* ---------- complex single-precision batch --------------------------------- */
+
+void cgemv_batch(char trans, int m, int n, float _Complex alpha,
+                 const float _Complex **a, int lda, const float _Complex **x, int incx,
+                 float _Complex beta, float _Complex **y, int incy, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        cgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+}
+void cgemv_batch_(char *trans, int *m, int *n, float _Complex *alpha,
+                  const float _Complex **a, int *lda, const float _Complex **x, int *incx,
+                  float _Complex *beta, float _Complex **y, int *incy, int *batch_count) {
+    cgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
+}
+void cblas_cgemv_batch(char trans, int m, int n, float _Complex alpha,
+                       const float _Complex **a, int lda, const float _Complex **x, int incx,
+                       float _Complex beta, float _Complex **y, int incy, int batch_count) {
+    cgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
+}
+
+void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
+                         const float _Complex *a, int lda, long long stridea,
+                         const float _Complex *x, int incx, long long stridex,
+                         float _Complex beta, float _Complex *y, int incy, long long stridey,
+                         int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        cgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
+                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+}
+void cgemv_batch_strided_(char *trans, int *m, int *n, float _Complex *alpha,
+                          const float _Complex *a, int *lda, long long *stridea,
+                          const float _Complex *x, int *incx, long long *stridex,
+                          float _Complex *beta, float _Complex *y, int *incy, long long *stridey,
+                          int *batch_count) {
+    cgemv_batch_strided(*trans, *m, *n, *alpha, a, *lda, *stridea, x, *incx,
+                        *stridex, *beta, y, *incy, *stridey, *batch_count);
+}
+void cblas_cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
+                               const float _Complex *a, int lda, long long stridea,
+                               const float _Complex *x, int incx, long long stridex,
+                               float _Complex beta, float _Complex *y, int incy, long long stridey,
+                               int batch_count) {
+    cgemv_batch_strided(trans, m, n, alpha, a, lda, stridea, x, incx, stridex,
+                        beta, y, incy, stridey, batch_count);
+}
+
+/* ---------- complex double-precision batch --------------------------------- */
+
+void zgemv_batch(char trans, int m, int n, double _Complex alpha,
+                 const double _Complex **a, int lda, const double _Complex **x, int incx,
+                 double _Complex beta, double _Complex **y, int incy, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        zgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+}
+void zgemv_batch_(char *trans, int *m, int *n, double _Complex *alpha,
+                  const double _Complex **a, int *lda, const double _Complex **x, int *incx,
+                  double _Complex *beta, double _Complex **y, int *incy, int *batch_count) {
+    zgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
+}
+void cblas_zgemv_batch(char trans, int m, int n, double _Complex alpha,
+                       const double _Complex **a, int lda, const double _Complex **x, int incx,
+                       double _Complex beta, double _Complex **y, int incy, int batch_count) {
+    zgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
+}
+
+void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
+                         const double _Complex *a, int lda, long long stridea,
+                         const double _Complex *x, int incx, long long stridex,
+                         double _Complex beta, double _Complex *y, int incy, long long stridey,
+                         int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        zgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
+                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+}
+void zgemv_batch_strided_(char *trans, int *m, int *n, double _Complex *alpha,
+                          const double _Complex *a, int *lda, long long *stridea,
+                          const double _Complex *x, int *incx, long long *stridex,
+                          double _Complex *beta, double _Complex *y, int *incy, long long *stridey,
+                          int *batch_count) {
+    zgemv_batch_strided(*trans, *m, *n, *alpha, a, *lda, *stridea, x, *incx,
+                        *stridex, *beta, y, *incy, *stridey, *batch_count);
+}
+void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
+                               const double _Complex *a, int lda, long long stridea,
+                               const double _Complex *x, int incx, long long stridex,
+                               double _Complex beta, double _Complex *y, int incy, long long stridey,
+                               int batch_count) {
+    zgemv_batch_strided(trans, m, n, alpha, a, lda, stridea, x, incx, stridex,
+                        beta, y, incy, stridey, batch_count);
+}
