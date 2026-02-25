@@ -127,16 +127,149 @@ void zhpr_ref(char uplo, int n, double alpha,
     zhpr_(&uplo, &n, &alpha, (double_complex *)x, &incx, ap);
 }
 
-/* ---- Triangular banded solve stubs (stbsv.c/dtbsv.c are stubs anyway) --- */
+/* ---- Triangular banded solve (TBSV) ------------------------------------- */
+/* Solve op(A)*x = b where A is n×n triangular banded.
+ * Band storage (col-major, Fortran order):
+ *   upper: a[k+i-j + j*lda] = A[i,j] for max(0,j-k)<=i<=j
+ *   lower: a[i-j   + j*lda] = A[i,j] for j<=i<=min(n-1,j+k)
+ * Modifies x in-place; incx can be negative.
+ */
 
 void stbsv_ref(char uplo, char trans, char diag, int n, int k,
                const float *a, int lda, float *x, int incx) {
-    (void)uplo; (void)trans; (void)diag; (void)n; (void)k;
-    (void)a; (void)lda; (void)x; (void)incx;
+    if (n <= 0) return;
+    int nounit = (diag == 'N' || diag == 'n');
+    int kx = (incx > 0) ? 0 : -(n - 1) * incx;
+
+    if (uplo == 'U' || uplo == 'u') {
+        if (trans == 'N' || trans == 'n') {
+            /* Solve U*x = b: backward substitution */
+            int jx = kx + (n - 1) * incx;
+            for (int j = n - 1; j >= 0; j--) {
+                if (nounit) x[jx] /= a[k + j * lda];
+                float tmp = x[jx];
+                int ibeg = (j > k) ? j - k : 0;
+                int ix   = jx - incx;
+                for (int i = j - 1; i >= ibeg; i--) {
+                    x[ix] -= tmp * a[(k + i - j) + j * lda];
+                    ix -= incx;
+                }
+                jx -= incx;
+            }
+        } else {
+            /* Solve U^T*x = b: forward substitution */
+            int jx = kx;
+            for (int j = 0; j < n; j++) {
+                float tmp = x[jx];
+                int ibeg = (j > k) ? j - k : 0;
+                int ix   = kx + ibeg * incx;
+                for (int i = ibeg; i < j; i++) {
+                    tmp -= a[(k + i - j) + j * lda] * x[ix];
+                    ix += incx;
+                }
+                if (nounit) tmp /= a[k + j * lda];
+                x[jx] = tmp;
+                jx += incx;
+            }
+        }
+    } else {
+        /* Lower triangular */
+        if (trans == 'N' || trans == 'n') {
+            /* Solve L*x = b: forward substitution */
+            int jx = kx;
+            for (int j = 0; j < n; j++) {
+                if (nounit) x[jx] /= a[0 + j * lda];
+                float tmp = x[jx];
+                int kend = ((j + k) <= (n - 1)) ? k : (n - 1 - j);
+                int ix   = jx + incx;
+                for (int i = j + 1; i <= j + kend; i++) {
+                    x[ix] -= tmp * a[(i - j) + j * lda];
+                    ix += incx;
+                }
+                jx += incx;
+            }
+        } else {
+            /* Solve L^T*x = b: backward substitution */
+            int jx = kx + (n - 1) * incx;
+            for (int j = n - 1; j >= 0; j--) {
+                float tmp = x[jx];
+                int kend = ((j + k) <= (n - 1)) ? k : (n - 1 - j);
+                int ix   = jx + kend * incx;
+                for (int i = j + kend; i > j; i--) {
+                    tmp -= a[(i - j) + j * lda] * x[ix];
+                    ix -= incx;
+                }
+                if (nounit) tmp /= a[0 + j * lda];
+                x[jx] = tmp;
+                jx -= incx;
+            }
+        }
+    }
 }
 
 void dtbsv_ref(char uplo, char trans, char diag, int n, int k,
                const double *a, int lda, double *x, int incx) {
-    (void)uplo; (void)trans; (void)diag; (void)n; (void)k;
-    (void)a; (void)lda; (void)x; (void)incx;
+    if (n <= 0) return;
+    int nounit = (diag == 'N' || diag == 'n');
+    int kx = (incx > 0) ? 0 : -(n - 1) * incx;
+
+    if (uplo == 'U' || uplo == 'u') {
+        if (trans == 'N' || trans == 'n') {
+            int jx = kx + (n - 1) * incx;
+            for (int j = n - 1; j >= 0; j--) {
+                if (nounit) x[jx] /= a[k + j * lda];
+                double tmp = x[jx];
+                int ibeg = (j > k) ? j - k : 0;
+                int ix   = jx - incx;
+                for (int i = j - 1; i >= ibeg; i--) {
+                    x[ix] -= tmp * a[(k + i - j) + j * lda];
+                    ix -= incx;
+                }
+                jx -= incx;
+            }
+        } else {
+            int jx = kx;
+            for (int j = 0; j < n; j++) {
+                double tmp = x[jx];
+                int ibeg = (j > k) ? j - k : 0;
+                int ix   = kx + ibeg * incx;
+                for (int i = ibeg; i < j; i++) {
+                    tmp -= a[(k + i - j) + j * lda] * x[ix];
+                    ix += incx;
+                }
+                if (nounit) tmp /= a[k + j * lda];
+                x[jx] = tmp;
+                jx += incx;
+            }
+        }
+    } else {
+        if (trans == 'N' || trans == 'n') {
+            int jx = kx;
+            for (int j = 0; j < n; j++) {
+                if (nounit) x[jx] /= a[0 + j * lda];
+                double tmp = x[jx];
+                int kend = ((j + k) <= (n - 1)) ? k : (n - 1 - j);
+                int ix   = jx + incx;
+                for (int i = j + 1; i <= j + kend; i++) {
+                    x[ix] -= tmp * a[(i - j) + j * lda];
+                    ix += incx;
+                }
+                jx += incx;
+            }
+        } else {
+            int jx = kx + (n - 1) * incx;
+            for (int j = n - 1; j >= 0; j--) {
+                double tmp = x[jx];
+                int kend = ((j + k) <= (n - 1)) ? k : (n - 1 - j);
+                int ix   = jx + kend * incx;
+                for (int i = j + kend; i > j; i--) {
+                    tmp -= a[(i - j) + j * lda] * x[ix];
+                    ix -= incx;
+                }
+                if (nounit) tmp /= a[0 + j * lda];
+                x[jx] = tmp;
+                jx -= incx;
+            }
+        }
+    }
 }
