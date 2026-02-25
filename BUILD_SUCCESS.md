@@ -1,5 +1,9 @@
 ﻿# BLAS/LAPACK Reference Implementation - Build Summary
 
+> Historical snapshot: this document reflects an earlier MSVC/C17 build milestone.
+>
+> For current report-driven coverage status, see `CURRENT_COVERAGE_STATUS.md`.
+
 ## Status: ✅ Successfully Compiled
 
 **Date**: January 14, 2026  

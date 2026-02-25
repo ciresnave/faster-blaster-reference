@@ -1,5 +1,9 @@
 ﻿# 🚀 START HERE - BLAS Level 1 Extended Testing Documentation
 
+> Coverage/status note: this file documents a specific BLAS Level 1 testing session.
+>
+> For latest project-wide coverage metrics synced from regenerated reports, see `CURRENT_COVERAGE_STATUS.md`.
+
 **Welcome!** This file will guide you to exactly what you need in 30 seconds.
 
 ---

@@ -1,5 +1,9 @@
 ﻿# Build Status Report - Session Recovery
 
+> Historical snapshot: this report tracks a past recovery/fix session.
+>
+> For latest coverage/status metrics synced from regenerated reports, see `CURRENT_COVERAGE_STATUS.md`.
+
 ## Overview
 After recovering 141 corrupted auxiliary files (76.2% recovery rate), we've moved to fixing compilation errors to achieve a clean build.
 

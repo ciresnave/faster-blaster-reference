@@ -25,6 +25,27 @@ The **faster-blaster-reference** library has been successfully built as a static
 
 ---
 
+## Coverage Verification Snapshot (2026-02-25)
+
+Latest regenerated reports in `build/` show:
+
+- Appendix coverage: `1920/2254` (`85.18%`, missing `334`)
+- Superset refined coverage: `1279/1279` (`100.00%`, missing `0`)
+- Superset scoped coverage: `1683/1683` (`100.00%`, missing `0`)
+- Raw extractor view: `1694/1712` (`98.95%`, includes non-operation tokens)
+
+Primary files:
+
+- `build/appendix_missing_summary.txt`
+- `build/appendix_missing_grouped.md`
+- `build/spec_coverage_missing_ops_refined.txt`
+- `build/spec_coverage_missing_ops_scoped.txt`
+- `build/spec_coverage_section_breakdown.txt`
+
+For regeneration commands and interpretation details, see `CURRENT_COVERAGE_STATUS.md`.
+
+---
+
 ## What Was Built
 
 ### Operations Summary

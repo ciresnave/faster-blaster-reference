@@ -27,15 +27,27 @@ This serves as:
 - Same speed on all hardware (intentionally slow)
 - Focus: Correctness validation, not speed
 
-### 🎯 Complete Coverage
-- **BLAS Level 1**: 56 operations (SROTG/DROTG, SDOT/DDOT, SSCAL/DSCAL, etc.)
-- **BLAS Level 2**: 74 operations (SGEMV/DGEMV, SSYMV/DSYMV, STRSV/DTRSV, etc.)
-- **BLAS Level 3**: 27 operations (SGEMM/DGEMM, SSYMM/DSYMM, STRMM/DTRMM, etc.)
-- **LAPACK Drivers**: 220 operations (SGESV/DGESV, SSYEV/DSYEV, SGELS/DGELS, etc.)
-- **LAPACK Computational**: 491 operations (SGETRF/DGETRF, SGEQRF/DGEQRF, etc.)
-- **LAPACK Auxiliary**: 380 operations (SLARF/DLARF, SLARFG/DLARFG, etc.)
+### 🎯 Verified Coverage Snapshot (2026-02-25)
 
-**Total: 1248 operations** with full multi-dtype support (S/D/C/Z variants)
+Coverage is tracked from generated reports in `build/`:
+
+- **Appendix coverage** (`build/appendix_missing_summary.txt`)
+  - Total appendix ops: `2254`
+  - Implemented: `1920`
+  - Missing: `334`
+  - Coverage: `85.18%`
+- **Superset refined coverage** (`build/spec_coverage_missing_ops_refined.txt`)
+  - Extracted ops: `1279`
+  - Missing: `0`
+  - Coverage: `100.00%`
+- **Superset scoped coverage** (`build/spec_coverage_missing_ops_scoped.txt` + `build/spec_coverage_section_breakdown.txt`)
+  - Extracted ops: `1683`
+  - Missing: `0`
+  - Coverage: `100.00%`
+
+`build/spec_coverage_missing_ops.txt` reports `98.95%` (1712 extracted, 18 missing) because it includes non-operation interface/type tokens.
+
+For full details and regeneration commands, see `CURRENT_COVERAGE_STATUS.md`.
 
 ## Architecture
 

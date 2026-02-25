@@ -1,5 +1,9 @@
 ﻿# 🎯 Master Index: Phase 1 Testing Implementation
 
+> Coverage/status note: this index is phase-specific documentation.
+>
+> For latest project-wide coverage metrics synced from regenerated reports, see `CURRENT_COVERAGE_STATUS.md`.
+
 **Quick Navigation for Phase 1 Testing Framework**
 
 ---
