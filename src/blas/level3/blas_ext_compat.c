@@ -996,3 +996,352 @@ void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
     zgemv_batch_strided(trans, m, n, alpha, a, lda, stridea, x, incx, stridex,
                         beta, y, incy, stridey, batch_count);
 }
+
+/* =========================================================================
+ * TRSM batch - batched triangular solve with multiple right-hand sides
+ * ========================================================================= */
+
+void strsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                 float alpha, const float **a, int lda, float **b, int ldb,
+                 int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        strsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+}
+void strsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                  float *alpha, const float **a, int *lda, float **b, int *ldb, int *batch_count) {
+    strsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
+}
+void cblas_strsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                       float alpha, const float **a, int lda, float **b, int ldb, int batch_count) {
+    strsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
+}
+void strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                         float alpha, const float *a, int lda, long long stridea,
+                         float *b, int ldb, long long strideb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        strsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
+                  b + (long long)i * strideb, ldb);
+}
+void strsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                          float *alpha, const float *a, int *lda, long long *stridea,
+                          float *b, int *ldb, long long *strideb, int *batch_count) {
+    strsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
+                        b, *ldb, *strideb, *batch_count);
+}
+void cblas_strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                               float alpha, const float *a, int lda, long long stridea,
+                               float *b, int ldb, long long strideb, int batch_count) {
+    strsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
+}
+
+void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                 double alpha, const double **a, int lda, double **b, int ldb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+}
+void dtrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                  double *alpha, const double **a, int *lda, double **b, int *ldb, int *batch_count) {
+    dtrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
+}
+void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                       double alpha, const double **a, int lda, double **b, int ldb, int batch_count) {
+    dtrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
+}
+void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                         double alpha, const double *a, int lda, long long stridea,
+                         double *b, int ldb, long long strideb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
+                  b + (long long)i * strideb, ldb);
+}
+void dtrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                          double *alpha, const double *a, int *lda, long long *stridea,
+                          double *b, int *ldb, long long *strideb, int *batch_count) {
+    dtrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
+                        b, *ldb, *strideb, *batch_count);
+}
+void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                               double alpha, const double *a, int lda, long long stridea,
+                               double *b, int ldb, long long strideb, int batch_count) {
+    dtrsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
+}
+
+void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                 float _Complex alpha, const float _Complex **a, int lda,
+                 float _Complex **b, int ldb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+}
+void ctrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                  float _Complex *alpha, const float _Complex **a, int *lda,
+                  float _Complex **b, int *ldb, int *batch_count) {
+    ctrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
+}
+void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                       float _Complex alpha, const float _Complex **a, int lda,
+                       float _Complex **b, int ldb, int batch_count) {
+    ctrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
+}
+void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                         float _Complex alpha, const float _Complex *a, int lda, long long stridea,
+                         float _Complex *b, int ldb, long long strideb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
+                  b + (long long)i * strideb, ldb);
+}
+void ctrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                          float _Complex *alpha, const float _Complex *a, int *lda, long long *stridea,
+                          float _Complex *b, int *ldb, long long *strideb, int *batch_count) {
+    ctrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
+                        b, *ldb, *strideb, *batch_count);
+}
+void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                               float _Complex alpha, const float _Complex *a, int lda, long long stridea,
+                               float _Complex *b, int ldb, long long strideb, int batch_count) {
+    ctrsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
+}
+
+void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                 double _Complex alpha, const double _Complex **a, int lda,
+                 double _Complex **b, int ldb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+}
+void ztrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                  double _Complex *alpha, const double _Complex **a, int *lda,
+                  double _Complex **b, int *ldb, int *batch_count) {
+    ztrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
+}
+void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+                       double _Complex alpha, const double _Complex **a, int lda,
+                       double _Complex **b, int ldb, int batch_count) {
+    ztrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
+}
+void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                         double _Complex alpha, const double _Complex *a, int lda, long long stridea,
+                         double _Complex *b, int ldb, long long strideb, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
+                  b + (long long)i * strideb, ldb);
+}
+void ztrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+                          double _Complex *alpha, const double _Complex *a, int *lda, long long *stridea,
+                          double _Complex *b, int *ldb, long long *strideb, int *batch_count) {
+    ztrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
+                        b, *ldb, *strideb, *batch_count);
+}
+void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+                               double _Complex alpha, const double _Complex *a, int lda, long long stridea,
+                               double _Complex *b, int ldb, long long strideb, int batch_count) {
+    ztrsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
+}
+
+/* =========================================================================
+ * SYMM batch - batched symmetric matrix-matrix multiply
+ * ========================================================================= */
+
+void ssymm_batch(char side, char uplo, int m, int n, float alpha,
+                 const float **a, int lda, const float **b, int ldb,
+                 float beta, float **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ssymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void ssymm_batch_(char *side, char *uplo, int *m, int *n, float *alpha,
+                  const float **a, int *lda, const float **b, int *ldb,
+                  float *beta, float **c, int *ldc, int *batch_count) {
+    ssymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_ssymm_batch(char side, char uplo, int m, int n, float alpha,
+                       const float **a, int lda, const float **b, int ldb,
+                       float beta, float **c, int ldc, int batch_count) {
+    ssymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void dsymm_batch(char side, char uplo, int m, int n, double alpha,
+                 const double **a, int lda, const double **b, int ldb,
+                 double beta, double **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void dsymm_batch_(char *side, char *uplo, int *m, int *n, double *alpha,
+                  const double **a, int *lda, const double **b, int *ldb,
+                  double *beta, double **c, int *ldc, int *batch_count) {
+    dsymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_dsymm_batch(char side, char uplo, int m, int n, double alpha,
+                       const double **a, int lda, const double **b, int ldb,
+                       double beta, double **c, int ldc, int batch_count) {
+    dsymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha,
+                 const float _Complex **a, int lda, const float _Complex **b, int ldb,
+                 float _Complex beta, float _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        csymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void csymm_batch_(char *side, char *uplo, int *m, int *n, float _Complex *alpha,
+                  const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
+                  float _Complex *beta, float _Complex **c, int *ldc, int *batch_count) {
+    csymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_csymm_batch(char side, char uplo, int m, int n, float _Complex alpha,
+                       const float _Complex **a, int lda, const float _Complex **b, int ldb,
+                       float _Complex beta, float _Complex **c, int ldc, int batch_count) {
+    csymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha,
+                 const double _Complex **a, int lda, const double _Complex **b, int ldb,
+                 double _Complex beta, double _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        zsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void zsymm_batch_(char *side, char *uplo, int *m, int *n, double _Complex *alpha,
+                  const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
+                  double _Complex *beta, double _Complex **c, int *ldc, int *batch_count) {
+    zsymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha,
+                       const double _Complex **a, int lda, const double _Complex **b, int ldb,
+                       double _Complex beta, double _Complex **c, int ldc, int batch_count) {
+    zsymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+/* =========================================================================
+ * SYRK batch - batched symmetric rank-k update
+ * ========================================================================= */
+
+void ssyrk_batch(char uplo, char trans, int n, int k, float alpha,
+                 const float **a, int lda, float beta, float **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ssyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+}
+void ssyrk_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
+                  const float **a, int *lda, float *beta, float **c, int *ldc, int *batch_count) {
+    ssyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
+}
+void cblas_ssyrk_batch(char uplo, char trans, int n, int k, float alpha,
+                       const float **a, int lda, float beta, float **c, int ldc, int batch_count) {
+    ssyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
+}
+
+void dsyrk_batch(char uplo, char trans, int n, int k, double alpha,
+                 const double **a, int lda, double beta, double **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+}
+void dsyrk_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
+                  const double **a, int *lda, double *beta, double **c, int *ldc, int *batch_count) {
+    dsyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
+}
+void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double alpha,
+                       const double **a, int lda, double beta, double **c, int ldc, int batch_count) {
+    dsyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
+}
+
+void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+                 const float _Complex **a, int lda, float _Complex beta,
+                 float _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        csyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+}
+void csyrk_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
+                  const float _Complex **a, int *lda, float _Complex *beta,
+                  float _Complex **c, int *ldc, int *batch_count) {
+    csyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
+}
+void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+                       const float _Complex **a, int lda, float _Complex beta,
+                       float _Complex **c, int ldc, int batch_count) {
+    csyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
+}
+
+void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+                 const double _Complex **a, int lda, double _Complex beta,
+                 double _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        zsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+}
+void zsyrk_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
+                  const double _Complex **a, int *lda, double _Complex *beta,
+                  double _Complex **c, int *ldc, int *batch_count) {
+    zsyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
+}
+void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+                       const double _Complex **a, int lda, double _Complex beta,
+                       double _Complex **c, int ldc, int batch_count) {
+    zsyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
+}
+
+/* =========================================================================
+ * SYR2K batch - batched symmetric rank-2k update
+ * ========================================================================= */
+
+void ssyr2k_batch(char uplo, char trans, int n, int k, float alpha,
+                  const float **a, int lda, const float **b, int ldb,
+                  float beta, float **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        ssyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void ssyr2k_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
+                   const float **a, int *lda, const float **b, int *ldb,
+                   float *beta, float **c, int *ldc, int *batch_count) {
+    ssyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_ssyr2k_batch(char uplo, char trans, int n, int k, float alpha,
+                        const float **a, int lda, const float **b, int ldb,
+                        float beta, float **c, int ldc, int batch_count) {
+    ssyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha,
+                  const double **a, int lda, const double **b, int ldb,
+                  double beta, double **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        dsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void dsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
+                   const double **a, int *lda, const double **b, int *ldb,
+                   double *beta, double **c, int *ldc, int *batch_count) {
+    dsyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double alpha,
+                        const double **a, int lda, const double **b, int ldb,
+                        double beta, double **c, int ldc, int batch_count) {
+    dsyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+                  const float _Complex **a, int lda, const float _Complex **b, int ldb,
+                  float _Complex beta, float _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        csyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void csyr2k_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
+                   const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
+                   float _Complex *beta, float _Complex **c, int *ldc, int *batch_count) {
+    csyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+                        const float _Complex **a, int lda, const float _Complex **b, int ldb,
+                        float _Complex beta, float _Complex **c, int ldc, int batch_count) {
+    csyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+                  const double _Complex **a, int lda, const double _Complex **b, int ldb,
+                  double _Complex beta, double _Complex **c, int ldc, int batch_count) {
+    for (int i = 0; i < batch_count; i++)
+        zsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+}
+void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
+                   const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
+                   double _Complex *beta, double _Complex **c, int *ldc, int *batch_count) {
+    zsyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
+}
+void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+                        const double _Complex **a, int lda, const double _Complex **b, int ldb,
+                        double _Complex beta, double _Complex **c, int ldc, int batch_count) {
+    zsyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
