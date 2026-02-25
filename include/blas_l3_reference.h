@@ -258,6 +258,52 @@ void cblas_ctrsm(char side, char uplo, char trans, char diag, int m, int n, floa
 void cblas_ztrsm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
                  const double_complex *a, int lda, double_complex *b, int ldb);
 
+/* GEMMT - triangular result matrix-matrix multiply */
+BLAS_L3_KERNEL void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
+                               float alpha, const float *a, int lda, const float *b, int ldb,
+                               float beta, float *c, int ldc);
+BLAS_L3_KERNEL void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
+                               double alpha, const double *a, int lda, const double *b, int ldb,
+                               double beta, double *c, int ldc);
+BLAS_L3_KERNEL void cgemmt_ref(char uplo, char transa, char transb, int n, int k,
+                               float_complex alpha, const float_complex *a, int lda,
+                               const float_complex *b, int ldb,
+                               float_complex beta, float_complex *c, int ldc);
+BLAS_L3_KERNEL void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
+                               double_complex alpha, const double_complex *a, int lda,
+                               const double_complex *b, int ldb,
+                               double_complex beta, double_complex *c, int ldc);
+
+void sgemmt(char uplo, char transa, char transb, int n, int k,
+            float alpha, const float *a, int lda, const float *b, int ldb,
+            float beta, float *c, int ldc);
+void dgemmt(char uplo, char transa, char transb, int n, int k,
+            double alpha, const double *a, int lda, const double *b, int ldb,
+            double beta, double *c, int ldc);
+void cgemmt(char uplo, char transa, char transb, int n, int k,
+            float_complex alpha, const float_complex *a, int lda,
+            const float_complex *b, int ldb,
+            float_complex beta, float_complex *c, int ldc);
+void zgemmt(char uplo, char transa, char transb, int n, int k,
+            double_complex alpha, const double_complex *a, int lda,
+            const double_complex *b, int ldb,
+            double_complex beta, double_complex *c, int ldc);
+
+void cblas_sgemmt(char uplo, char transa, char transb, int n, int k,
+                  float alpha, const float *a, int lda, const float *b, int ldb,
+                  float beta, float *c, int ldc);
+void cblas_dgemmt(char uplo, char transa, char transb, int n, int k,
+                  double alpha, const double *a, int lda, const double *b, int ldb,
+                  double beta, double *c, int ldc);
+void cblas_cgemmt(char uplo, char transa, char transb, int n, int k,
+                  float_complex alpha, const float_complex *a, int lda,
+                  const float_complex *b, int ldb,
+                  float_complex beta, float_complex *c, int ldc);
+void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
+                  double_complex alpha, const double_complex *a, int lda,
+                  const double_complex *b, int ldb,
+                  double_complex beta, double_complex *c, int ldc);
+
 #ifdef __cplusplus
 }
 #endif

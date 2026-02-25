@@ -1,0 +1,810 @@
+#include <blas_reference.h>
+
+/* ------------------------------------------------------------------------- */
+/* Existing MKL-extension implementations (already present in this repo). */
+/* ------------------------------------------------------------------------- */
+
+extern void mkl_simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb);
+extern void mkl_dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb);
+extern void mkl_cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
+                          int lda, int ldb);
+extern void mkl_zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
+                          int lda, int ldb);
+
+extern void mkl_simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
+                                int ldb, int batch_size);
+extern void mkl_dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
+                                int ldb, int batch_size);
+extern void mkl_cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                float _Complex *ab, int lda, int ldb, int batch_size);
+extern void mkl_zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                double _Complex *ab, int lda, int ldb, int batch_size);
+
+extern void mkl_simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab,
+                                        int lda, int ldb, long long stride_ab, int batch_size);
+extern void mkl_dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab,
+                                        int lda, int ldb, long long stride_ab, int batch_size);
+extern void mkl_cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                        float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+extern void mkl_zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                        double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+
+extern void mkl_somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+                          float *b, int ldb);
+extern void mkl_domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                          double *b, int ldb);
+extern void mkl_comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                          const float _Complex *a, int lda, float _Complex *b, int ldb);
+extern void mkl_zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                          const double _Complex *a, int lda, double _Complex *b, int ldb);
+
+extern void mkl_somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+                           int stridea, float *b, int ldb, int strideb);
+extern void mkl_domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                           int stridea, double *b, int ldb, int strideb);
+extern void mkl_comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                           const float _Complex *a, int lda, int stridea, float _Complex *b, int ldb,
+                           int strideb);
+extern void mkl_zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                           const double _Complex *a, int lda, int stridea, double _Complex *b, int ldb,
+                           int strideb);
+
+extern void mkl_somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+                                float *b, int ldb, int batch_size);
+extern void mkl_domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a,
+                                int lda, double *b, int ldb, int batch_size);
+extern void mkl_comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                const float _Complex *a, int lda, float _Complex *b, int ldb, int batch_size);
+extern void mkl_zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                const double _Complex *a, int lda, double _Complex *b, int ldb, int batch_size);
+
+extern void mkl_somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a,
+                                        int lda, long long stridea, float *b, int ldb, long long strideb,
+                                        int batch_size);
+extern void mkl_domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a,
+                                        int lda, long long stridea, double *b, int ldb, long long strideb,
+                                        int batch_size);
+extern void mkl_comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                        const float _Complex *a, int lda, long long stridea, float _Complex *b,
+                                        int ldb, long long strideb, int batch_size);
+extern void mkl_zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                        const double _Complex *a, int lda, long long stridea, double _Complex *b,
+                                        int ldb, long long strideb, int batch_size);
+
+extern void mkl_somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a,
+                         int lda, float beta, const float *b, int ldb, float *c, int ldc);
+extern void mkl_domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a,
+                         int lda, double beta, const double *b, int ldb, double *c, int ldc);
+extern void mkl_comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
+                         const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb,
+                         float _Complex *c, int ldc);
+extern void mkl_zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
+                         const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb,
+                         double _Complex *c, int ldc);
+
+/* ------------------------------------------------------------------------- */
+/* Helpers                                                                    */
+/* ------------------------------------------------------------------------- */
+
+static char fb_ptr_char(const char *value, char fallback) {
+    if (!value) {
+        return fallback;
+    }
+    return *value;
+}
+
+static char fb_cblas_trans_to_char(int value) {
+    if (value == 112) {
+        return 'T';
+    }
+    if (value == 113) {
+        return 'C';
+    }
+    if (value == 114) {
+        return 'P';
+    }
+    return 'N';
+}
+
+static char fb_cblas_identifier_to_char(int value) {
+    if (value == 'A' || value == 'a') {
+        return 'A';
+    }
+    if (value == 'B' || value == 'b') {
+        return 'B';
+    }
+    return (value == 0) ? 'A' : 'B';
+}
+
+static int fb_pack_elems(char identifier, int m, int n, int k) {
+    if (m <= 0 || n <= 0 || k <= 0) {
+        return 0;
+    }
+    return (identifier == 'A' || identifier == 'a') ? (m * k) : (k * n);
+}
+
+static long long fb_gemm_a_size(char transa, int lda, int m, int k) {
+    if (lda <= 0 || m <= 0 || k <= 0) {
+        return 0;
+    }
+    return (long long) lda * (long long) ((transa == 'N' || transa == 'n') ? k : m);
+}
+
+static long long fb_gemm_b_size(char transb, int ldb, int n, int k) {
+    if (ldb <= 0 || n <= 0 || k <= 0) {
+        return 0;
+    }
+    return (long long) ldb * (long long) ((transb == 'N' || transb == 'n') ? n : k);
+}
+
+static long long fb_gemm_c_size(int ldc, int n) {
+    if (ldc <= 0 || n <= 0) {
+        return 0;
+    }
+    return (long long) ldc * (long long) n;
+}
+
+/* ------------------------------------------------------------------------- */
+/* BLAS-like matcopy compatibility symbols                                    */
+/* ------------------------------------------------------------------------- */
+
+void simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb) {
+    mkl_simatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
+}
+
+void dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb) {
+    mkl_dimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
+}
+
+void cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda,
+               int ldb) {
+    mkl_cimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
+}
+
+void zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda,
+               int ldb) {
+    mkl_zimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
+}
+
+void simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
+                     int batch_size) {
+    mkl_simatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
+}
+
+void dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
+                     int batch_size) {
+    mkl_dimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
+}
+
+void cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
+                     int lda, int ldb, int batch_size) {
+    mkl_cimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
+}
+
+void zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
+                     int lda, int ldb, int batch_size) {
+    mkl_zimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
+}
+
+void simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
+                             int ldb, long long stride_ab, int batch_size) {
+    mkl_simatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
+}
+
+void dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
+                             int ldb, long long stride_ab, int batch_size) {
+    mkl_dimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
+}
+
+void cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                             float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
+    mkl_cimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
+}
+
+void zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                             double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
+    mkl_zimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
+}
+
+void somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+               int ldb) {
+    mkl_somatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
+}
+
+void domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b,
+               int ldb) {
+    mkl_domatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
+}
+
+void comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+               int lda, float _Complex *b, int ldb) {
+    mkl_comatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
+}
+
+void zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+               int lda, double _Complex *b, int ldb) {
+    mkl_zomatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
+}
+
+void somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, int stridea,
+                float *b, int ldb, int strideb) {
+    mkl_somatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
+}
+
+void domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, int stridea,
+                double *b, int ldb, int strideb) {
+    mkl_domatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
+}
+
+void comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+                int lda, int stridea, float _Complex *b, int ldb, int strideb) {
+    mkl_comatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
+}
+
+void zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+                int lda, int stridea, double _Complex *b, int ldb, int strideb) {
+    mkl_zomatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
+}
+
+void somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+                     int ldb, int batch_size) {
+    mkl_somatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
+}
+
+void domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                     double *b, int ldb, int batch_size) {
+    mkl_domatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
+}
+
+void comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+                     int lda, float _Complex *b, int ldb, int batch_size) {
+    mkl_comatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
+}
+
+void zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                     const double _Complex *a, int lda, double _Complex *b, int ldb, int batch_size) {
+    mkl_zomatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
+}
+
+void somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+                             long long stridea, float *b, int ldb, long long strideb, int batch_size) {
+    mkl_somatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
+}
+
+void domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                             long long stridea, double *b, int ldb, long long strideb, int batch_size) {
+    mkl_domatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
+}
+
+void comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                             const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb,
+                             long long strideb, int batch_size) {
+    mkl_comatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
+}
+
+void zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                             const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb,
+                             long long strideb, int batch_size) {
+    mkl_zomatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
+}
+
+void somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
+              float beta, const float *b, int ldb, float *c, int ldc) {
+    mkl_somatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
+}
+
+void domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a, int lda,
+              double beta, const double *b, int ldb, double *c, int ldc) {
+    mkl_domatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
+}
+
+void comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
+              const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb,
+              float _Complex *c, int ldc) {
+    mkl_comatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
+}
+
+void zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
+              const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb,
+              double _Complex *c, int ldc) {
+    mkl_zomatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
+}
+
+/* ------------------------------------------------------------------------- */
+/* BLAS extension symbols: gemm compute/pack/ptr                              */
+/* ------------------------------------------------------------------------- */
+
+int sgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+    int m = pm ? *pm : 0;
+    int n = pn ? *pn : 0;
+    int k = pk ? *pk : 0;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), m, n, k);
+    return elems * (int) sizeof(float);
+}
+
+int dgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+    int m = pm ? *pm : 0;
+    int n = pn ? *pn : 0;
+    int k = pk ? *pk : 0;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), m, n, k);
+    return elems * (int) sizeof(double);
+}
+
+int cgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+    int m = pm ? *pm : 0;
+    int n = pn ? *pn : 0;
+    int k = pk ? *pk : 0;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), m, n, k);
+    return elems * (int) sizeof(float _Complex);
+}
+
+int zgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+    int m = pm ? *pm : 0;
+    int n = pn ? *pn : 0;
+    int k = pk ? *pk : 0;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), m, n, k);
+    return elems * (int) sizeof(double _Complex);
+}
+
+void sgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+                const float *alpha, const float *src, const int *pld, float *dest) {
+    (void) trans;
+    (void) pld;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), mm ? *mm : 0, nn ? *nn : 0, kk ? *kk : 0);
+    float scale = alpha ? *alpha : 1.0F;
+    if (!src || !dest || elems <= 0) {
+        return;
+    }
+    for (int index = 0; index < elems; index++) {
+        dest[index] = scale * src[index];
+    }
+}
+
+void dgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+                const double *alpha, const double *src, const int *pld, double *dest) {
+    (void) trans;
+    (void) pld;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), mm ? *mm : 0, nn ? *nn : 0, kk ? *kk : 0);
+    double scale = alpha ? *alpha : 1.0;
+    if (!src || !dest || elems <= 0) {
+        return;
+    }
+    for (int index = 0; index < elems; index++) {
+        dest[index] = scale * src[index];
+    }
+}
+
+void cgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+                const float _Complex *alpha, const float _Complex *src, const int *pld, float _Complex *dest) {
+    (void) trans;
+    (void) pld;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), mm ? *mm : 0, nn ? *nn : 0, kk ? *kk : 0);
+    float _Complex scale = alpha ? *alpha : 1.0F;
+    if (!src || !dest || elems <= 0) {
+        return;
+    }
+    for (int index = 0; index < elems; index++) {
+        dest[index] = scale * src[index];
+    }
+}
+
+void zgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+                const double _Complex *alpha, const double _Complex *src, const int *pld, double _Complex *dest) {
+    (void) trans;
+    (void) pld;
+    int elems = fb_pack_elems(fb_ptr_char(identifier, 'A'), mm ? *mm : 0, nn ? *nn : 0, kk ? *kk : 0);
+    double _Complex scale = alpha ? *alpha : 1.0;
+    if (!src || !dest || elems <= 0) {
+        return;
+    }
+    for (int index = 0; index < elems; index++) {
+        dest[index] = scale * src[index];
+    }
+}
+
+void sgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+                   const float *a, const int *lda, const float *b, const int *ldb, const float *beta,
+                   float *c, const int *ldc) {
+    char ta = fb_ptr_char(transa, 'N');
+    char tb = fb_ptr_char(transb, 'N');
+    float bval = beta ? *beta : 0.0F;
+    sgemm_ref(ta, tb, m ? *m : 0, n ? *n : 0, k ? *k : 0, 1.0F, a, lda ? *lda : 0, b, ldb ? *ldb : 0, bval, c,
+              ldc ? *ldc : 0);
+}
+
+void dgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+                   const double *a, const int *lda, const double *b, const int *ldb, const double *beta,
+                   double *c, const int *ldc) {
+    char ta = fb_ptr_char(transa, 'N');
+    char tb = fb_ptr_char(transb, 'N');
+    double bval = beta ? *beta : 0.0;
+    dgemm_ref(ta, tb, m ? *m : 0, n ? *n : 0, k ? *k : 0, 1.0, a, lda ? *lda : 0, b, ldb ? *ldb : 0, bval, c,
+              ldc ? *ldc : 0);
+}
+
+void cgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+                   const float _Complex *a, const int *lda, const float _Complex *b, const int *ldb,
+                   const float _Complex *beta, float _Complex *c, const int *ldc) {
+    char ta = fb_ptr_char(transa, 'N');
+    char tb = fb_ptr_char(transb, 'N');
+    float _Complex bval = beta ? *beta : 0.0F;
+    cgemm_ref(ta, tb, m ? *m : 0, n ? *n : 0, k ? *k : 0, 1.0F, a, lda ? *lda : 0, b, ldb ? *ldb : 0, bval, c,
+              ldc ? *ldc : 0);
+}
+
+void zgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+                   const double _Complex *a, const int *lda, const double _Complex *b, const int *ldb,
+                   const double _Complex *beta, double _Complex *c, const int *ldc) {
+    char ta = fb_ptr_char(transa, 'N');
+    char tb = fb_ptr_char(transb, 'N');
+    double _Complex bval = beta ? *beta : 0.0;
+    zgemm_ref(ta, tb, m ? *m : 0, n ? *n : 0, k ? *k : 0, 1.0, a, lda ? *lda : 0, b, ldb ? *ldb : 0, bval, c,
+              ldc ? *ldc : 0);
+}
+
+void *sgemm_ptr(void) { return (void *) sgemm_compute; }
+void *dgemm_ptr(void) { return (void *) dgemm_compute; }
+void *cgemm_ptr(void) { return (void *) cgemm_compute; }
+void *zgemm_ptr(void) { return (void *) zgemm_compute; }
+
+/* ------------------------------------------------------------------------- */
+/* BLAS extension symbols: gemm3m batched                                     */
+/* ------------------------------------------------------------------------- */
+
+void sgemm3m_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+                   const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+
+    long long stride_a = fb_gemm_a_size(transa, lda, m, k);
+    long long stride_b = fb_gemm_b_size(transb, ldb, n, k);
+    long long stride_c = fb_gemm_c_size(ldc, n);
+
+    for (int batch = 0; batch < batch_count; batch++) {
+        const float *a_batch = a + (batch * stride_a);
+        const float *b_batch = b + (batch * stride_b);
+        float *c_batch = c + (batch * stride_c);
+        sgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
+    }
+}
+
+void dgemm3m_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+                   const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+
+    long long stride_a = fb_gemm_a_size(transa, lda, m, k);
+    long long stride_b = fb_gemm_b_size(transb, ldb, n, k);
+    long long stride_c = fb_gemm_c_size(ldc, n);
+
+    for (int batch = 0; batch < batch_count; batch++) {
+        const double *a_batch = a + (batch * stride_a);
+        const double *b_batch = b + (batch * stride_b);
+        double *c_batch = c + (batch * stride_c);
+        dgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
+    }
+}
+
+void cgemm3m_batch(char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a,
+                   int lda, const float _Complex *b, int ldb, float _Complex beta, float _Complex *c, int ldc,
+                   int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+
+    long long stride_a = fb_gemm_a_size(transa, lda, m, k);
+    long long stride_b = fb_gemm_b_size(transb, ldb, n, k);
+    long long stride_c = fb_gemm_c_size(ldc, n);
+
+    for (int batch = 0; batch < batch_count; batch++) {
+        const float _Complex *a_batch = a + (batch * stride_a);
+        const float _Complex *b_batch = b + (batch * stride_b);
+        float _Complex *c_batch = c + (batch * stride_c);
+        cgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
+    }
+}
+
+void zgemm3m_batch(char transa, char transb, int m, int n, int k, double _Complex alpha, const double _Complex *a,
+                   int lda, const double _Complex *b, int ldb, double _Complex beta, double _Complex *c, int ldc,
+                   int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+
+    long long stride_a = fb_gemm_a_size(transa, lda, m, k);
+    long long stride_b = fb_gemm_b_size(transb, ldb, n, k);
+    long long stride_c = fb_gemm_c_size(ldc, n);
+
+    for (int batch = 0; batch < batch_count; batch++) {
+        const double _Complex *a_batch = a + (batch * stride_a);
+        const double _Complex *b_batch = b + (batch * stride_b);
+        double _Complex *c_batch = c + (batch * stride_c);
+        zgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
+    }
+}
+
+void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+                           long long stridea, const float *b, int ldb, long long strideb, float beta, float *c,
+                           int ldc, long long stridec, int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+    for (int batch = 0; batch < batch_count; batch++) {
+        sgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
+                  c + (batch * stridec), ldc);
+    }
+}
+
+void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+                           long long stridea, const double *b, int ldb, long long strideb, double beta, double *c,
+                           int ldc, long long stridec, int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+    for (int batch = 0; batch < batch_count; batch++) {
+        dgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
+                  c + (batch * stridec), ldc);
+    }
+}
+
+void cgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float _Complex alpha,
+                           const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb,
+                           long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec,
+                           int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+    for (int batch = 0; batch < batch_count; batch++) {
+        cgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
+                  c + (batch * stridec), ldc);
+    }
+}
+
+void zgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double _Complex alpha,
+                           const double _Complex *a, int lda, long long stridea, const double _Complex *b, int ldb,
+                           long long strideb, double _Complex beta, double _Complex *c, int ldc, long long stridec,
+                           int batch_count) {
+    if (!a || !b || !c || batch_count <= 0) {
+        return;
+    }
+    for (int batch = 0; batch < batch_count; batch++) {
+        zgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
+                  c + (batch * stridec), ldc);
+    }
+}
+
+/* ------------------------------------------------------------------------- */
+/* CBLAS extension compatibility wrappers                                     */
+/* ------------------------------------------------------------------------- */
+
+int cblas_sgemm_pack_get_size(int identifier, int m, int n, int k) {
+    char id = fb_cblas_identifier_to_char(identifier);
+    return sgemm_pack_get_size(&id, &m, &n, &k);
+}
+
+int cblas_dgemm_pack_get_size(int identifier, int m, int n, int k) {
+    char id = fb_cblas_identifier_to_char(identifier);
+    return dgemm_pack_get_size(&id, &m, &n, &k);
+}
+
+int cblas_cgemm_pack_get_size(int identifier, int m, int n, int k) {
+    char id = fb_cblas_identifier_to_char(identifier);
+    return cgemm_pack_get_size(&id, &m, &n, &k);
+}
+
+int cblas_zgemm_pack_get_size(int identifier, int m, int n, int k) {
+    char id = fb_cblas_identifier_to_char(identifier);
+    return zgemm_pack_get_size(&id, &m, &n, &k);
+}
+
+void cblas_sgemm_pack(int order, int identifier, int trans, int m, int n, int k, float alpha, const float *src,
+                      int pld, float *dest) {
+    (void) order;
+    char id = fb_cblas_identifier_to_char(identifier);
+    char tr = fb_cblas_trans_to_char(trans);
+    sgemm_pack(&id, &tr, &m, &n, &k, &alpha, src, &pld, dest);
+}
+
+void cblas_dgemm_pack(int order, int identifier, int trans, int m, int n, int k, double alpha, const double *src,
+                      int pld, double *dest) {
+    (void) order;
+    char id = fb_cblas_identifier_to_char(identifier);
+    char tr = fb_cblas_trans_to_char(trans);
+    dgemm_pack(&id, &tr, &m, &n, &k, &alpha, src, &pld, dest);
+}
+
+void cblas_cgemm_pack(int order, int identifier, int trans, int m, int n, int k, float _Complex alpha,
+                      const float _Complex *src, int pld, float _Complex *dest) {
+    (void) order;
+    char id = fb_cblas_identifier_to_char(identifier);
+    char tr = fb_cblas_trans_to_char(trans);
+    cgemm_pack(&id, &tr, &m, &n, &k, &alpha, src, &pld, dest);
+}
+
+void cblas_zgemm_pack(int order, int identifier, int trans, int m, int n, int k, double _Complex alpha,
+                      const double _Complex *src, int pld, double _Complex *dest) {
+    (void) order;
+    char id = fb_cblas_identifier_to_char(identifier);
+    char tr = fb_cblas_trans_to_char(trans);
+    zgemm_pack(&id, &tr, &m, &n, &k, &alpha, src, &pld, dest);
+}
+
+void cblas_sgemm_compute(int order, int transa, int transb, int m, int n, int k, const float *a, int lda,
+                         const float *b, int ldb, float beta, float *c, int ldc) {
+    (void) order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    sgemm_compute(&ta, &tb, &m, &n, &k, a, &lda, b, &ldb, &beta, c, &ldc);
+}
+
+void cblas_dgemm_compute(int order, int transa, int transb, int m, int n, int k, const double *a, int lda,
+                         const double *b, int ldb, double beta, double *c, int ldc) {
+    (void) order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    dgemm_compute(&ta, &tb, &m, &n, &k, a, &lda, b, &ldb, &beta, c, &ldc);
+}
+
+void cblas_cgemm_compute(int order, int transa, int transb, int m, int n, int k, const float _Complex *a, int lda,
+                         const float _Complex *b, int ldb, float _Complex beta, float _Complex *c, int ldc) {
+    (void) order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    cgemm_compute(&ta, &tb, &m, &n, &k, a, &lda, b, &ldb, &beta, c, &ldc);
+}
+
+void cblas_zgemm_compute(int order, int transa, int transb, int m, int n, int k, const double _Complex *a, int lda,
+                         const double _Complex *b, int ldb, double _Complex beta, double _Complex *c, int ldc) {
+    (void) order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    zgemm_compute(&ta, &tb, &m, &n, &k, a, &lda, b, &ldb, &beta, c, &ldc);
+}
+
+void cblas_sgemm_batch(int order, char transa, char transb, int m, int n, int k, float alpha, const float *a,
+                       int lda, const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
+    (void) order;
+    sgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_dgemm_batch(int order, char transa, char transb, int m, int n, int k, double alpha, const double *a,
+                       int lda, const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
+    (void) order;
+    dgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_cgemm_batch(int order, char transa, char transb, int m, int n, int k, float _Complex alpha,
+                       const float _Complex *a, int lda, const float _Complex *b, int ldb, float _Complex beta,
+                       float _Complex *c, int ldc, int batch_count) {
+    (void) order;
+    cgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_zgemm_batch(int order, char transa, char transb, int m, int n, int k, double _Complex alpha,
+                       const double _Complex *a, int lda, const double _Complex *b, int ldb, double _Complex beta,
+                       double _Complex *c, int ldc, int batch_count) {
+    (void) order;
+    zgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_sgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, float alpha,
+                               const float *a, int lda, long long stridea, const float *b, int ldb,
+                               long long strideb, float beta, float *c, int ldc, long long stridec,
+                               int batch_count) {
+    (void) order;
+    sgemm3m_batch_strided(transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc, stridec,
+                          batch_count);
+}
+
+void cblas_dgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, double alpha,
+                               const double *a, int lda, long long stridea, const double *b, int ldb,
+                               long long strideb, double beta, double *c, int ldc, long long stridec,
+                               int batch_count) {
+    (void) order;
+    dgemm3m_batch_strided(transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc, stridec,
+                          batch_count);
+}
+
+void cblas_cgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, float _Complex alpha,
+                               const float _Complex *a, int lda, long long stridea, const float _Complex *b,
+                               int ldb, long long strideb, float _Complex beta, float _Complex *c, int ldc,
+                               long long stridec, int batch_count) {
+    (void) order;
+    cgemm3m_batch_strided(transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc, stridec,
+                          batch_count);
+}
+
+void cblas_zgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, double _Complex alpha,
+                               const double _Complex *a, int lda, long long stridea, const double _Complex *b,
+                               int ldb, long long strideb, double _Complex beta, double _Complex *c, int ldc,
+                               long long stridec, int batch_count) {
+    (void) order;
+    zgemm3m_batch_strided(transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc, stridec,
+                          batch_count);
+}
+
+void cblas_sgemm3m_batch(int order, char transa, char transb, int m, int n, int k, float alpha, const float *a,
+                         int lda, const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
+    cblas_sgemm_batch(order, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_dgemm3m_batch(int order, char transa, char transb, int m, int n, int k, double alpha, const double *a,
+                         int lda, const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
+    cblas_dgemm_batch(order, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_cgemm3m_batch(int order, char transa, char transb, int m, int n, int k, float _Complex alpha,
+                         const float _Complex *a, int lda, const float _Complex *b, int ldb, float _Complex beta,
+                         float _Complex *c, int ldc, int batch_count) {
+    cblas_cgemm_batch(order, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_zgemm3m_batch(int order, char transa, char transb, int m, int n, int k, double _Complex alpha,
+                         const double _Complex *a, int lda, const double _Complex *b, int ldb, double _Complex beta,
+                         double _Complex *c, int ldc, int batch_count) {
+    cblas_zgemm_batch(order, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+void cblas_sgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, float alpha,
+                                 const float *a, int lda, long long stridea, const float *b, int ldb,
+                                 long long strideb, float beta, float *c, int ldc, long long stridec,
+                                 int batch_count) {
+    cblas_sgemm_batch_strided(order, transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,
+                              stridec, batch_count);
+}
+
+void cblas_dgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, double alpha,
+                                 const double *a, int lda, long long stridea, const double *b, int ldb,
+                                 long long strideb, double beta, double *c, int ldc, long long stridec,
+                                 int batch_count) {
+    cblas_dgemm_batch_strided(order, transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,
+                              stridec, batch_count);
+}
+
+void cblas_cgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, float _Complex alpha,
+                                 const float _Complex *a, int lda, long long stridea, const float _Complex *b,
+                                 int ldb, long long strideb, float _Complex beta, float _Complex *c, int ldc,
+                                 long long stridec, int batch_count) {
+    cblas_cgemm_batch_strided(order, transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,
+                              stridec, batch_count);
+}
+
+void cblas_zgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, double _Complex alpha,
+                                 const double _Complex *a, int lda, long long stridea, const double _Complex *b,
+                                 int ldb, long long strideb, double _Complex beta, double _Complex *c, int ldc,
+                                 long long stridec, int batch_count) {
+    cblas_zgemm_batch_strided(order, transa, transb, m, n, k, alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,
+                              stridec, batch_count);
+}
+
+/* =========================================================================
+ * GEMMT cblas_ wrappers - triangular result matrix-matrix multiply
+ * ========================================================================= */
+
+void cblas_sgemmt(char uplo, char transa, char transb, int n, int k,
+                  float alpha, const float *a, int lda, const float *b, int ldb,
+                  float beta, float *c, int ldc) {
+    sgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+}
+
+void cblas_dgemmt(char uplo, char transa, char transb, int n, int k,
+                  double alpha, const double *a, int lda, const double *b, int ldb,
+                  double beta, double *c, int ldc) {
+    dgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+}
+
+void cblas_cgemmt(char uplo, char transa, char transb, int n, int k,
+                  float _Complex alpha, const float _Complex *a, int lda,
+                  const float _Complex *b, int ldb,
+                  float _Complex beta, float _Complex *c, int ldc) {
+    cgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+}
+
+void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
+                  double _Complex alpha, const double _Complex *a, int lda,
+                  const double _Complex *b, int ldb,
+                  double _Complex beta, double _Complex *c, int ldc) {
+    zgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+}

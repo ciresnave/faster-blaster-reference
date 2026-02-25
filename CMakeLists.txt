@@ -285,13 +285,14 @@ file(GLOB LAPACK_DRIVER_SOURCES "src/lapack/drivers/*.c")
 file(GLOB LAPACK_COMP_SOURCES "src/lapack/computational/*.c")
 file(GLOB LAPACK_AUX_SOURCES "src/lapack/auxiliary/*.c")
 
-# Phase 2: Extended operations (Math, RNG, Unified LA, Sparse, FFT, Parallel)
+# Phase 2: Extended operations (Math, RNG, Unified LA, Sparse, FFT, Parallel, ScaLAPACK)
 file(GLOB MATH_EXT_SOURCES   "src/math/*.c")
 file(GLOB RNG_SOURCES        "src/rng/*.c")
 file(GLOB UNIFIED_SOURCES    "src/unified/*.c")
 file(GLOB SPARSE_SOURCES     "src/sparse/*.c")
 file(GLOB FFT_SOURCES        "src/fft/*.c")
 file(GLOB PARALLEL_SOURCES   "src/parallel/*.c")
+file(GLOB SCALAPACK_SOURCES  "src/scalapack/*.c")
 
 # Phase 3: Advanced operations (Tensor, DNN, Stats/ML, LPGEMM, GeoDL, Chem)
 file(GLOB TENSOR_SOURCES     "src/tensor/*.c")
@@ -342,6 +343,7 @@ set(ALL_SOURCES
     ${SPARSE_SOURCES}
     ${FFT_SOURCES}
     ${PARALLEL_SOURCES}
+    ${SCALAPACK_SOURCES}
     # Phase 3: Advanced operations
     ${TENSOR_SOURCES}
     ${DNN_SOURCES}

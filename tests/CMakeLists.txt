@@ -102,6 +102,7 @@ file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
     "lpgemm/test_*.c"
     "geodl/test_*.c"
     "chem/test_*.c"
+    "scalapack/test_*.c"
 )
 message(STATUS "[DEBUG-GLOB] Found ${FB_EXTRA_TEST_C_FILES}")
 list(LENGTH FB_EXTRA_TEST_C_FILES _n_extra)
@@ -162,6 +163,8 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
         set_tests_properties(${_target} PROPERTIES LABELS "geodl")
     elseif(_c MATCHES "^chem/")
         set_tests_properties(${_target} PROPERTIES LABELS "chem")
+    elseif(_c MATCHES "^scalapack/")
+        set_tests_properties(${_target} PROPERTIES LABELS "scalapack")
     endif()
 endforeach()
 
