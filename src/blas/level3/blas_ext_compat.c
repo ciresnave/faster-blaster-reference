@@ -1,4 +1,8 @@
 #include <blas_reference.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 
 /* ------------------------------------------------------------------------- */
 /* Existing MKL-extension implementations (already present in this repo). */
@@ -1344,4 +1348,259 @@ void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alp
                         const double _Complex **a, int lda, const double _Complex **b, int ldb,
                         double _Complex beta, double _Complex **c, int ldc, int batch_count) {
     zsyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+/* =========================================================================
+ * Mixed-Precision GEMM extensions (cblas_gemm_bf16bf16f32, etc.)
+ * =========================================================================
+ * Conversion helpers for extended precision types.
+ * All BF16/FP16 inputs are uint16_t; FP8 inputs are uint8_t; INT8 are int8_t.
+ * ========================================================================= */
+
+static float ext_bf16_to_f32(uint16_t v) {
+    uint32_t u = (uint32_t)v << 16;
+    float f;
+    memcpy(&f, &u, sizeof f);
+    return f;
+}
+
+static float ext_fp16_to_f32(uint16_t h) {
+    uint32_t sign = (uint32_t)(h >> 15) & 1u;
+    uint32_t exp  = (h >> 10) & 0x1Fu;
+    uint32_t mant = h & 0x3FFu;
+    uint32_t r;
+    if (exp == 0u) {
+        if (mant == 0u) { r = sign << 31; }
+        else {
+            /* subnormal FP16 → normalised FP32 */
+            exp = 1u;
+            while (!(mant & 0x400u)) { mant <<= 1; exp--; }
+            mant &= 0x3FFu;
+            r = (sign << 31) | ((exp + 127u - 15u) << 23) | (mant << 13);
+        }
+    } else if (exp == 31u) {
+        r = (sign << 31) | 0x7F800000u | (mant << 13);   /* inf or NaN */
+    } else {
+        r = (sign << 31) | ((exp + 127u - 15u) << 23) | (mant << 13);
+    }
+    float f;
+    memcpy(&f, &r, sizeof f);
+    return f;
+}
+
+/* FP8 E4M3 (NV format: 1s 4e 3m, bias=7, no infinities, NaN=0x7F or 0xFF) */
+static float ext_fp8_e4m3_to_f32(uint8_t v) {
+    int sign = (v >> 7) & 1;
+    int exp  = (v >> 3) & 0xF;
+    int mant = v & 0x7;
+    if (exp == 0xF && mant != 0) return 0.0f / 0.0f;  /* NaN */
+    float val = (exp == 0)
+        ? (float)mant * ldexpf(1.0f, -9)                        /* subnormal: mant × 2^{-9} */
+        : ldexpf((float)(8 + mant) * (1.0f / 8.0f), exp - 7);  /* normal */
+    return sign ? -val : val;
+}
+
+/* FP8 E5M2 (1s 5e 2m, bias=15, has infinities and NaN) */
+static float ext_fp8_e5m2_to_f32(uint8_t v) {
+    int sign = (v >> 7) & 1;
+    int exp  = (v >> 2) & 0x1F;
+    int mant = v & 0x3;
+    if (exp == 0x1F) {
+        if (mant == 0) return sign ? -1.0f / 0.0f : 1.0f / 0.0f;  /* ±Inf */
+        return 0.0f / 0.0f;                                         /* NaN */
+    }
+    float val = (exp == 0)
+        ? (float)mant * ldexpf(1.0f, -16)                            /* subnormal */
+        : ldexpf((float)(4 + mant) * (1.0f / 4.0f), exp - 15);      /* normal */
+    return sign ? -val : val;
+}
+
+/* Internal scratch-pad GEMM (col-major, same convention as sgemm_ref) that
+ * operates on a pre-converted float copy.  Avoids linking against the L3
+ * sgemm_ref so we have no circular dependencies in this translation unit. */
+static void ext_sgemm(char ta, char tb, int m, int n, int k,
+                      float alpha, const float *a, int lda,
+                      const float *b, int ldb,
+                      float beta, float *c, int ldc) {
+    /* Delegate to the real sgemm_ref declared in blas_l3_reference.h */
+    sgemm_ref(ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
+}
+
+/* Allocate a float copy of a col-major uint16_t matrix (bf16 or fp16).
+ * Returns NULL on allocation failure.  Caller must free(). */
+static float *convert_u16_to_f32(const uint16_t *src, int rows, int cols, int ld,
+                                  int is_bf16) {
+    float *dst = (float *)malloc((size_t)ld * (size_t)cols * sizeof(float));
+    if (!dst) return NULL;
+    for (int j = 0; j < cols; j++)
+        for (int i = 0; i < ld; i++)
+            dst[j * ld + i] = is_bf16
+                ? ext_bf16_to_f32(src[j * ld + i])
+                : ext_fp16_to_f32(src[j * ld + i]);
+    (void)rows;
+    return dst;
+}
+
+/* Same for uint8_t FP8 input (e4m3 or e5m2). */
+static float *convert_u8_to_f32_fp8(const uint8_t *src, int rows, int cols, int ld,
+                                     int is_e4m3) {
+    float *dst = (float *)malloc((size_t)ld * (size_t)cols * sizeof(float));
+    if (!dst) return NULL;
+    for (int j = 0; j < cols; j++)
+        for (int i = 0; i < ld; i++)
+            dst[j * ld + i] = is_e4m3
+                ? ext_fp8_e4m3_to_f32(src[j * ld + i])
+                : ext_fp8_e5m2_to_f32(src[j * ld + i]);
+    (void)rows;
+    return dst;
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_bf16bf16f32 — BF16 inputs, FP32 output
+ * order: CblasRowMajor=101, CblasColMajor=102  (we honour col-major convention
+ * by ignoring row-major — same approach as cblas_sgemm_compute in this file)
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_bf16bf16f32(int order,
+                             int transa, int transb,
+                             int m, int n, int k,
+                             float alpha,
+                             const uint16_t *a, int lda,
+                             const uint16_t *b, int ldb,
+                             float beta, float *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    float *af = convert_u16_to_f32(a, m, ka, lda, /*bf16*/1);
+    float *bf = convert_u16_to_f32(b, kb, n, ldb, /*bf16*/1);
+    if (af && bf) ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, c, ldc);
+    free(af); free(bf);
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_f16f16f32 — FP16 inputs, FP32 output
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_f16f16f32(int order,
+                           int transa, int transb,
+                           int m, int n, int k,
+                           float alpha,
+                           const uint16_t *a, int lda,
+                           const uint16_t *b, int ldb,
+                           float beta, float *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    float *af = convert_u16_to_f32(a, m, ka, lda, /*fp16*/0);
+    float *bf = convert_u16_to_f32(b, kb, n, ldb, /*fp16*/0);
+    if (af && bf) ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, c, ldc);
+    free(af); free(bf);
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_s8s8s32 — INT8 × INT8 → INT32
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_s8s8s32(int order,
+                         int transa, int transb,
+                         int m, int n, int k,
+                         float alpha,
+                         const int8_t *a, int lda,
+                         const int8_t *b, int ldb,
+                         float beta, int32_t *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    /* column-major: A is lda×ka, B is ldb×kb */
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    /* Convert A, B to float then compute */
+    float *af = (float *)malloc((size_t)lda * (size_t)ka * sizeof(float));
+    float *bf = (float *)malloc((size_t)ldb * (size_t)kb * sizeof(float));
+    float *cf = (float *)malloc((size_t)ldc * (size_t)n  * sizeof(float));
+    if (!af || !bf || !cf) { free(af); free(bf); free(cf); return; }
+    for (int i = 0; i < lda * ka; i++) af[i] = (float)a[i];
+    for (int i = 0; i < ldb * kb; i++) bf[i] = (float)b[i];
+    for (int j = 0; j < n; j++)
+        for (int i = 0; i < ldc; i++)
+            cf[j * ldc + i] = (float)c[j * ldc + i];
+    ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, cf, ldc);
+    for (int j = 0; j < n; j++)
+        for (int i = 0; i < m; i++)
+            c[j * ldc + i] = (int32_t)cf[j * ldc + i];
+    free(af); free(bf); free(cf);
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_s8u8s32 — INT8 × UINT8 → INT32
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_s8u8s32(int order,
+                         int transa, int transb,
+                         int m, int n, int k,
+                         float alpha,
+                         const int8_t  *a, int lda,
+                         const uint8_t *b, int ldb,
+                         float beta, int32_t *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    float *af = (float *)malloc((size_t)lda * (size_t)ka * sizeof(float));
+    float *bf = (float *)malloc((size_t)ldb * (size_t)kb * sizeof(float));
+    float *cf = (float *)malloc((size_t)ldc * (size_t)n  * sizeof(float));
+    if (!af || !bf || !cf) { free(af); free(bf); free(cf); return; }
+    for (int i = 0; i < lda * ka; i++) af[i] = (float)a[i];
+    for (int i = 0; i < ldb * kb; i++) bf[i] = (float)(uint8_t)b[i];
+    for (int j = 0; j < n; j++)
+        for (int i = 0; i < ldc; i++)
+            cf[j * ldc + i] = (float)c[j * ldc + i];
+    ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, cf, ldc);
+    for (int j = 0; j < n; j++)
+        for (int i = 0; i < m; i++)
+            c[j * ldc + i] = (int32_t)cf[j * ldc + i];
+    free(af); free(bf); free(cf);
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_e4m3e4m3f32 — FP8 E4M3 × FP8 E4M3 → FP32
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_e4m3e4m3f32(int order,
+                              int transa, int transb,
+                              int m, int n, int k,
+                              float alpha,
+                              const uint8_t *a, int lda,
+                              const uint8_t *b, int ldb,
+                              float beta, float *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    float *af = convert_u8_to_f32_fp8(a, m, ka, lda, /*e4m3*/1);
+    float *bf = convert_u8_to_f32_fp8(b, kb, n, ldb, /*e4m3*/1);
+    if (af && bf) ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, c, ldc);
+    free(af); free(bf);
+}
+
+/* -------------------------------------------------------------------------
+ * cblas_gemm_e5m2e5m2f32 — FP8 E5M2 × FP8 E5M2 → FP32
+ * -------------------------------------------------------------------------*/
+void cblas_gemm_e5m2e5m2f32(int order,
+                              int transa, int transb,
+                              int m, int n, int k,
+                              float alpha,
+                              const uint8_t *a, int lda,
+                              const uint8_t *b, int ldb,
+                              float beta, float *c, int ldc) {
+    (void)order;
+    char ta = fb_cblas_trans_to_char(transa);
+    char tb = fb_cblas_trans_to_char(transb);
+    int ka = (ta == 'N') ? k : m;
+    int kb = (tb == 'N') ? n : k;
+    float *af = convert_u8_to_f32_fp8(a, m, ka, lda, /*e5m2*/0);
+    float *bf = convert_u8_to_f32_fp8(b, kb, n, ldb, /*e5m2*/0);
+    if (af && bf) ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, c, ldc);
+    free(af); free(bf);
 }

@@ -464,6 +464,15 @@ void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, co
 void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha, const double _Complex **a, int *lda, const double _Complex **b, int *ldb, double _Complex *beta, double _Complex **c, int *ldc, int *batch_count);
 void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 
+/* Mixed-precision GEMM extensions */
+#include <stdint.h>
+void cblas_gemm_bf16bf16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
+void cblas_gemm_f16f16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
+void cblas_gemm_s8s8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const int8_t *b, int ldb, float beta, int32_t *c, int ldc);
+void cblas_gemm_s8u8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const uint8_t *b, int ldb, float beta, int32_t *c, int ldc);
+void cblas_gemm_e4m3e4m3f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
+void cblas_gemm_e5m2e5m2f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
+
 #ifdef __cplusplus
 }
 #endif
