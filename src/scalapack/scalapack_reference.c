@@ -336,6 +336,453 @@ extern void zsyr2k_(const char *uplo, const char *trans, int *n, int *k,
                     const double _Complex *b, int *ldb,
                     double _Complex *beta, double _Complex *c, int *ldc);
 
+
+/* Band, OrmQr/UnmQr, Triangular routines (Batch 9) */
+extern void sgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   float *ab, int *ldab, int *ipiv, float *b, int *ldb, int *info);
+extern void dgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   double *ab, int *ldab, int *ipiv, double *b, int *ldb, int *info);
+extern void cgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb, int *info);
+extern void zgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   double _Complex *ab, int *ldab, int *ipiv, double _Complex *b, int *ldb, int *info);
+extern void sgbtrf_(int *m, int *n, int *kl, int *ku,
+                    float *ab, int *ldab, int *ipiv, int *info);
+extern void dgbtrf_(int *m, int *n, int *kl, int *ku,
+                    double *ab, int *ldab, int *ipiv, int *info);
+extern void cgbtrf_(int *m, int *n, int *kl, int *ku,
+                    float _Complex *ab, int *ldab, int *ipiv, int *info);
+extern void zgbtrf_(int *m, int *n, int *kl, int *ku,
+                    double _Complex *ab, int *ldab, int *ipiv, int *info);
+extern void sgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+                    const float *ab, int *ldab, const int *ipiv,
+                    float *b, int *ldb, int *info);
+extern void dgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+                    const double *ab, int *ldab, const int *ipiv,
+                    double *b, int *ldb, int *info);
+extern void cgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+                    const float _Complex *ab, int *ldab, const int *ipiv,
+                    float _Complex *b, int *ldb, int *info);
+extern void zgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+                    const double _Complex *ab, int *ldab, const int *ipiv,
+                    double _Complex *b, int *ldb, int *info);
+extern void sormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+                    const float *a, int *lda, const float *tau,
+                    float *c, int *ldc, float *work, int *lwork, int *info);
+extern void dormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+                    const double *a, int *lda, const double *tau,
+                    double *c, int *ldc, double *work, int *lwork, int *info);
+extern void cunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+                    const float _Complex *a, int *lda, const float _Complex *tau,
+                    float _Complex *c, int *ldc, float _Complex *work, int *lwork, int *info);
+extern void zunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+                    const double _Complex *a, int *lda, const double _Complex *tau,
+                    double _Complex *c, int *ldc, double _Complex *work, int *lwork, int *info);
+extern void strcon_(const char *norm, const char *uplo, const char *diag,
+                    int *n, const float *a, int *lda,
+                    float *rcond, float *work, int *iwork, int *info);
+extern void dtrcon_(const char *norm, const char *uplo, const char *diag,
+                    int *n, const double *a, int *lda,
+                    double *rcond, double *work, int *iwork, int *info);
+extern void ctrcon_(const char *norm, const char *uplo, const char *diag,
+                    int *n, const float _Complex *a, int *lda,
+                    float *rcond, float _Complex *work, float *rwork, int *info);
+extern void ztrcon_(const char *norm, const char *uplo, const char *diag,
+                    int *n, const double _Complex *a, int *lda,
+                    double *rcond, double _Complex *work, double *rwork, int *info);
+extern void strrfs_(const char *uplo, const char *trans, const char *diag,
+                    int *n, int *nrhs,
+                    const float *a, int *lda, const float *b, int *ldb,
+                    const float *x, int *ldx, float *ferr, float *berr,
+                    float *work, int *iwork, int *info);
+extern void dtrrfs_(const char *uplo, const char *trans, const char *diag,
+                    int *n, int *nrhs,
+                    const double *a, int *lda, const double *b, int *ldb,
+                    const double *x, int *ldx, double *ferr, double *berr,
+                    double *work, int *iwork, int *info);
+extern void ctrrfs_(const char *uplo, const char *trans, const char *diag,
+                    int *n, int *nrhs,
+                    const float _Complex *a, int *lda, const float _Complex *b, int *ldb,
+                    const float _Complex *x, int *ldx, float *ferr, float *berr,
+                    float _Complex *work, float *rwork, int *info);
+extern void ztrrfs_(const char *uplo, const char *trans, const char *diag,
+                    int *n, int *nrhs,
+                    const double _Complex *a, int *lda, const double _Complex *b, int *ldb,
+                    const double _Complex *x, int *ldx, double *ferr, double *berr,
+                    double _Complex *work, double *rwork, int *info);
+extern void strtri_(const char *uplo, const char *diag, int *n,
+                    float *a, int *lda, int *info);
+extern void dtrtri_(const char *uplo, const char *diag, int *n,
+                    double *a, int *lda, int *info);
+extern void ctrtri_(const char *uplo, const char *diag, int *n,
+                    float _Complex *a, int *lda, int *info);
+extern void ztrtri_(const char *uplo, const char *diag, int *n,
+                    double _Complex *a, int *lda, int *info);
+extern void stzrzf_(int *m, int *n, float *a, int *lda,
+                    float *tau, float *work, int *lwork, int *info);
+extern void dtzrzf_(int *m, int *n, double *a, int *lda,
+                    double *tau, double *work, int *lwork, int *info);
+extern void ctzrzf_(int *m, int *n, float _Complex *a, int *lda,
+                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
+extern void ztzrzf_(int *m, int *n, double _Complex *a, int *lda,
+                    double _Complex *tau, double _Complex *work, int *lwork, int *info);
+
+/* Sym/Herm equilibration + eigenvalue routines (Batch 10a) */
+extern void ssyequb_(const char *uplo, int *n, const float *a, int *lda,
+                     float *s, float *scond, float *amax, float *work, int *info);
+extern void dsyequb_(const char *uplo, int *n, const double *a, int *lda,
+                     double *s, double *scond, double *amax, double *work, int *info);
+extern void cheequb_(const char *uplo, int *n, const float _Complex *a, int *lda,
+                     float *s, float *scond, float *amax, float _Complex *work, int *info);
+extern void zheequb_(const char *uplo, int *n, const double _Complex *a, int *lda,
+                     double *s, double *scond, double *amax, double _Complex *work, int *info);
+extern void ssyevd_(const char *jobz, const char *uplo, int *n,
+                    float *a, int *lda, float *w,
+                    float *work, int *lwork, int *iwork, int *liwork, int *info);
+extern void dsyevd_(const char *jobz, const char *uplo, int *n,
+                    double *a, int *lda, double *w,
+                    double *work, int *lwork, int *iwork, int *liwork, int *info);
+extern void cheevd_(const char *jobz, const char *uplo, int *n,
+                    float _Complex *a, int *lda, float *w,
+                    float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                    int *iwork, int *liwork, int *info);
+extern void zheevd_(const char *jobz, const char *uplo, int *n,
+                    double _Complex *a, int *lda, double *w,
+                    double _Complex *work, int *lwork, double *rwork, int *lrwork,
+                    int *iwork, int *liwork, int *info);
+extern void ssyevx_(const char *jobz, const char *range, const char *uplo,
+                    int *n, float *a, int *lda, float *vl, float *vu,
+                    int *il, int *iu, float *abstol, int *m, float *w,
+                    float *z, int *ldz, float *work, int *lwork,
+                    int *iwork, int *ifail, int *info);
+extern void dsyevx_(const char *jobz, const char *range, const char *uplo,
+                    int *n, double *a, int *lda, double *vl, double *vu,
+                    int *il, int *iu, double *abstol, int *m, double *w,
+                    double *z, int *ldz, double *work, int *lwork,
+                    int *iwork, int *ifail, int *info);
+extern void cheevx_(const char *jobz, const char *range, const char *uplo,
+                    int *n, float _Complex *a, int *lda, float *vl, float *vu,
+                    int *il, int *iu, float *abstol, int *m, float *w,
+                    float _Complex *z, int *ldz, float _Complex *work, int *lwork,
+                    float *rwork, int *iwork, int *ifail, int *info);
+extern void zheevx_(const char *jobz, const char *range, const char *uplo,
+                    int *n, double _Complex *a, int *lda, double *vl, double *vu,
+                    int *il, int *iu, double *abstol, int *m, double *w,
+                    double _Complex *z, int *ldz, double _Complex *work, int *lwork,
+                    double *rwork, int *iwork, int *ifail, int *info);
+extern void ssygst_(int *itype, const char *uplo, int *n,
+                    float *a, int *lda, const float *b, int *ldb, int *info);
+extern void dsygst_(int *itype, const char *uplo, int *n,
+                    double *a, int *lda, const double *b, int *ldb, int *info);
+extern void chegst_(int *itype, const char *uplo, int *n,
+                    float _Complex *a, int *lda, const float _Complex *b, int *ldb, int *info);
+extern void zhegst_(int *itype, const char *uplo, int *n,
+                    double _Complex *a, int *lda, const double _Complex *b, int *ldb, int *info);
+extern void ssygv_(int *itype, const char *jobz, const char *uplo, int *n,
+                   float *a, int *lda, float *b, int *ldb,
+                   float *w, float *work, int *lwork, int *info);
+extern void dsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+                   double *a, int *lda, double *b, int *ldb,
+                   double *w, double *work, int *lwork, int *info);
+extern void chegv_(int *itype, const char *jobz, const char *uplo, int *n,
+                   float _Complex *a, int *lda, float _Complex *b, int *ldb,
+                   float *w, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zhegv_(int *itype, const char *jobz, const char *uplo, int *n,
+                   double _Complex *a, int *lda, double _Complex *b, int *ldb,
+                   double *w, double _Complex *work, int *lwork, double *rwork, int *info);
+
+/* Sym/Herm solve/factor + complex-sym variants (Batch 10b) */
+extern void ssysv_(const char *uplo, int *n, int *nrhs,
+                   float *a, int *lda, int *ipiv, float *b, int *ldb,
+                   float *work, int *lwork, int *info);
+extern void dsysv_(const char *uplo, int *n, int *nrhs,
+                   double *a, int *lda, int *ipiv, double *b, int *ldb,
+                   double *work, int *lwork, int *info);
+extern void chesv_(const char *uplo, int *n, int *nrhs,
+                   float _Complex *a, int *lda, int *ipiv, float _Complex *b, int *ldb,
+                   float _Complex *work, int *lwork, int *info);
+extern void zhesv_(const char *uplo, int *n, int *nrhs,
+                   double _Complex *a, int *lda, int *ipiv, double _Complex *b, int *ldb,
+                   double _Complex *work, int *lwork, int *info);
+extern void csysv_(const char *uplo, int *n, int *nrhs,
+                   float _Complex *a, int *lda, int *ipiv, float _Complex *b, int *ldb,
+                   float _Complex *work, int *lwork, int *info);
+extern void zsysv_(const char *uplo, int *n, int *nrhs,
+                   double _Complex *a, int *lda, int *ipiv, double _Complex *b, int *ldb,
+                   double _Complex *work, int *lwork, int *info);
+extern void ssytrf_(const char *uplo, int *n, float *a, int *lda,
+                    int *ipiv, float *work, int *lwork, int *info);
+extern void dsytrf_(const char *uplo, int *n, double *a, int *lda,
+                    int *ipiv, double *work, int *lwork, int *info);
+extern void chetrf_(const char *uplo, int *n, float _Complex *a, int *lda,
+                    int *ipiv, float _Complex *work, int *lwork, int *info);
+extern void zhetrf_(const char *uplo, int *n, double _Complex *a, int *lda,
+                    int *ipiv, double _Complex *work, int *lwork, int *info);
+extern void csytrf_(const char *uplo, int *n, float _Complex *a, int *lda,
+                    int *ipiv, float _Complex *work, int *lwork, int *info);
+extern void zsytrf_(const char *uplo, int *n, double _Complex *a, int *lda,
+                    int *ipiv, double _Complex *work, int *lwork, int *info);
+extern void ssytrs_(const char *uplo, int *n, int *nrhs,
+                    const float *a, int *lda, const int *ipiv, float *b, int *ldb, int *info);
+extern void dsytrs_(const char *uplo, int *n, int *nrhs,
+                    const double *a, int *lda, const int *ipiv, double *b, int *ldb, int *info);
+extern void chetrs_(const char *uplo, int *n, int *nrhs,
+                    const float _Complex *a, int *lda, const int *ipiv,
+                    float _Complex *b, int *ldb, int *info);
+extern void zhetrs_(const char *uplo, int *n, int *nrhs,
+                    const double _Complex *a, int *lda, const int *ipiv,
+                    double _Complex *b, int *ldb, int *info);
+extern void csytrs_(const char *uplo, int *n, int *nrhs,
+                    const float _Complex *a, int *lda, const int *ipiv,
+                    float _Complex *b, int *ldb, int *info);
+extern void zsytrs_(const char *uplo, int *n, int *nrhs,
+                    const double _Complex *a, int *lda, const int *ipiv,
+                    double _Complex *b, int *ldb, int *info);
+extern void chetrd_(const char *uplo, int *n, float _Complex *a, int *lda,
+                    float *d, float *e, float _Complex *tau,
+                    float _Complex *work, int *lwork, int *info);
+extern void zhetrd_(const char *uplo, int *n, double _Complex *a, int *lda,
+                    double *d, double *e, double _Complex *tau,
+                    double _Complex *work, int *lwork, int *info);
+
+/* Positive-definite band/dense routines (Batch 10c) */
+extern void spbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+                   float *ab, int *ldab, float *b, int *ldb, int *info);
+extern void dpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+                   double *ab, int *ldab, double *b, int *ldb, int *info);
+extern void cpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+                   float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
+extern void zpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+                   double _Complex *ab, int *ldab, double _Complex *b, int *ldb, int *info);
+extern void spbtrf_(const char *uplo, int *n, int *kd, float *ab, int *ldab, int *info);
+extern void dpbtrf_(const char *uplo, int *n, int *kd, double *ab, int *ldab, int *info);
+extern void cpbtrf_(const char *uplo, int *n, int *kd, float _Complex *ab, int *ldab, int *info);
+extern void zpbtrf_(const char *uplo, int *n, int *kd, double _Complex *ab, int *ldab, int *info);
+extern void spbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+                    const float *ab, int *ldab, float *b, int *ldb, int *info);
+extern void dpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+                    const double *ab, int *ldab, double *b, int *ldb, int *info);
+extern void cpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+                    const float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
+extern void zpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+                    const double _Complex *ab, int *ldab, double _Complex *b, int *ldb, int *info);
+extern void spocon_(const char *uplo, int *n, const float *a, int *lda,
+                    float *anorm, float *rcond, float *work, int *iwork, int *info);
+extern void dpocon_(const char *uplo, int *n, const double *a, int *lda,
+                    double *anorm, double *rcond, double *work, int *iwork, int *info);
+extern void cpocon_(const char *uplo, int *n, const float _Complex *a, int *lda,
+                    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
+extern void zpocon_(const char *uplo, int *n, const double _Complex *a, int *lda,
+                    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+extern void spoequ_(int *n, const float *a, int *lda,
+                    float *s, float *scond, float *amax, int *info);
+extern void dpoequ_(int *n, const double *a, int *lda,
+                    double *s, double *scond, double *amax, int *info);
+extern void cpoequ_(int *n, const float _Complex *a, int *lda,
+                    float *s, float *scond, float *amax, int *info);
+extern void zpoequ_(int *n, const double _Complex *a, int *lda,
+                    double *s, double *scond, double *amax, int *info);
+extern void sporfs_(const char *uplo, int *n, int *nrhs,
+                    const float *a, int *lda, const float *af, int *ldaf,
+                    const float *b, int *ldb, float *x, int *ldx,
+                    float *ferr, float *berr, float *work, int *iwork, int *info);
+extern void dporfs_(const char *uplo, int *n, int *nrhs,
+                    const double *a, int *lda, const double *af, int *ldaf,
+                    const double *b, int *ldb, double *x, int *ldx,
+                    double *ferr, double *berr, double *work, int *iwork, int *info);
+extern void cporfs_(const char *uplo, int *n, int *nrhs,
+                    const float _Complex *a, int *lda, const float _Complex *af, int *ldaf,
+                    const float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+                    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zporfs_(const char *uplo, int *n, int *nrhs,
+                    const double _Complex *a, int *lda, const double _Complex *af, int *ldaf,
+                    const double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+                    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+extern void sposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+                    float *a, int *lda, float *af, int *ldaf, char *equed,
+                    float *s, float *b, int *ldb, float *x, int *ldx,
+                    float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
+extern void dposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+                    double *a, int *lda, double *af, int *ldaf, char *equed,
+                    double *s, double *b, int *ldb, double *x, int *ldx,
+                    double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info);
+extern void cposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+                    float _Complex *a, int *lda, float _Complex *af, int *ldaf, char *equed,
+                    float *s, float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+                    float *rcond, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+                    double _Complex *a, int *lda, double _Complex *af, int *ldaf, char *equed,
+                    double *s, double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+                    double *rcond, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+extern void spotri_(const char *uplo, int *n, float *a, int *lda, int *info);
+extern void dpotri_(const char *uplo, int *n, double *a, int *lda, int *info);
+extern void cpotri_(const char *uplo, int *n, float _Complex *a, int *lda, int *info);
+extern void zpotri_(const char *uplo, int *n, double _Complex *a, int *lda, int *info);
+
+/* Packed pos-def + pos-def tridiagonal routines (Batch 10d) */
+extern void sppsv_(const char *uplo, int *n, int *nrhs,
+                   float *ap, float *b, int *ldb, int *info);
+extern void dppsv_(const char *uplo, int *n, int *nrhs,
+                   double *ap, double *b, int *ldb, int *info);
+extern void cppsv_(const char *uplo, int *n, int *nrhs,
+                   float _Complex *ap, float _Complex *b, int *ldb, int *info);
+extern void zppsv_(const char *uplo, int *n, int *nrhs,
+                   double _Complex *ap, double _Complex *b, int *ldb, int *info);
+extern void sptsv_(int *n, int *nrhs,
+                   float *d, float *e, float *b, int *ldb, int *info);
+extern void dptsv_(int *n, int *nrhs,
+                   double *d, double *e, double *b, int *ldb, int *info);
+extern void cptsv_(int *n, int *nrhs,
+                   float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
+extern void zptsv_(int *n, int *nrhs,
+                   double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
+extern void spttrf_(int *n, float *d, float *e, int *info);
+extern void dpttrf_(int *n, double *d, double *e, int *info);
+extern void cpttrf_(int *n, float *d, float _Complex *e, int *info);
+extern void zpttrf_(int *n, double *d, double _Complex *e, int *info);
+extern void spttrs_(int *n, int *nrhs,
+                    const float *d, const float *e, float *b, int *ldb, int *info);
+extern void dpttrs_(int *n, int *nrhs,
+                    const double *d, const double *e, double *b, int *ldb, int *info);
+extern void cpttrs_(const char *uplo, int *n, int *nrhs,
+                    const float *d, const float _Complex *e,
+                    float _Complex *b, int *ldb, int *info);
+extern void zpttrs_(const char *uplo, int *n, int *nrhs,
+                    const double *d, const double _Complex *e,
+                    double _Complex *b, int *ldb, int *info);
+
+/* GE driver routines (Batch 8) */
+extern void sgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
+                    float *tauq, float *taup, float *work, int *lwork, int *info);
+extern void dgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
+                    double *tauq, double *taup, double *work, int *lwork, int *info);
+extern void cgebrd_(int *m, int *n, float _Complex *a, int *lda, float *d, float *e,
+                    float _Complex *tauq, float _Complex *taup,
+                    float _Complex *work, int *lwork, int *info);
+extern void zgebrd_(int *m, int *n, double _Complex *a, int *lda, double *d, double *e,
+                    double _Complex *tauq, double _Complex *taup,
+                    double _Complex *work, int *lwork, int *info);
+extern void sgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+                    int *n, float *a, int *lda, float *wr, float *wi,
+                    float *vl, int *ldvl, float *vr, int *ldvr,
+                    int *ilo, int *ihi, float *scale, float *abnrm,
+                    float *rconde, float *rcondv, float *work, int *lwork, int *iwork, int *info);
+extern void dgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+                    int *n, double *a, int *lda, double *wr, double *wi,
+                    double *vl, int *ldvl, double *vr, int *ldvr,
+                    int *ilo, int *ihi, double *scale, double *abnrm,
+                    double *rconde, double *rcondv, double *work, int *lwork, int *iwork, int *info);
+extern void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+                    int *n, float _Complex *a, int *lda, float _Complex *w,
+                    float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+                    int *ilo, int *ihi, float *scale, float *abnrm,
+                    float *rconde, float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+                    int *n, double _Complex *a, int *lda, double _Complex *w,
+                    double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+                    int *ilo, int *ihi, double *scale, double *abnrm,
+                    double *rconde, double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void sgehrd_(int *n, int *ilo, int *ihi, float *a, int *lda,
+                    float *tau, float *work, int *lwork, int *info);
+extern void dgehrd_(int *n, int *ilo, int *ihi, double *a, int *lda,
+                    double *tau, double *work, int *lwork, int *info);
+extern void cgehrd_(int *n, int *ilo, int *ihi, float _Complex *a, int *lda,
+                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
+extern void zgehrd_(int *n, int *ilo, int *ihi, double _Complex *a, int *lda,
+                    double _Complex *tau, double _Complex *work, int *lwork, int *info);
+extern void sgelqf_(int *m, int *n, float *a, int *lda,
+                    float *tau, float *work, int *lwork, int *info);
+extern void dgelqf_(int *m, int *n, double *a, int *lda,
+                    double *tau, double *work, int *lwork, int *info);
+extern void cgelqf_(int *m, int *n, float _Complex *a, int *lda,
+                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
+extern void zgelqf_(int *m, int *n, double _Complex *a, int *lda,
+                    double _Complex *tau, double _Complex *work, int *lwork, int *info);
+extern void sgelss_(int *m, int *n, int *nrhs, float *a, int *lda,
+                    float *b, int *ldb, float *s, float *rcond, int *rank,
+                    float *work, int *lwork, int *info);
+extern void dgelss_(int *m, int *n, int *nrhs, double *a, int *lda,
+                    double *b, int *ldb, double *s, double *rcond, int *rank,
+                    double *work, int *lwork, int *info);
+extern void cgelss_(int *m, int *n, int *nrhs, float _Complex *a, int *lda,
+                    float _Complex *b, int *ldb, float *s, float *rcond, int *rank,
+                    float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zgelss_(int *m, int *n, int *nrhs, double _Complex *a, int *lda,
+                    double _Complex *b, int *ldb, double *s, double *rcond, int *rank,
+                    double _Complex *work, int *lwork, double *rwork, int *info);
+extern void sgelsy_(int *m, int *n, int *nrhs, float *a, int *lda,
+                    float *b, int *ldb, int *jpvt, float *rcond, int *rank,
+                    float *work, int *lwork, int *info);
+extern void dgelsy_(int *m, int *n, int *nrhs, double *a, int *lda,
+                    double *b, int *ldb, int *jpvt, double *rcond, int *rank,
+                    double *work, int *lwork, int *info);
+extern void cgelsy_(int *m, int *n, int *nrhs, float _Complex *a, int *lda,
+                    float _Complex *b, int *ldb, int *jpvt, float *rcond, int *rank,
+                    float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zgelsy_(int *m, int *n, int *nrhs, double _Complex *a, int *lda,
+                    double _Complex *b, int *ldb, int *jpvt, double *rcond, int *rank,
+                    double _Complex *work, int *lwork, double *rwork, int *info);
+extern void sgeqlf_(int *m, int *n, float *a, int *lda,
+                    float *tau, float *work, int *lwork, int *info);
+extern void dgeqlf_(int *m, int *n, double *a, int *lda,
+                    double *tau, double *work, int *lwork, int *info);
+extern void cgeqlf_(int *m, int *n, float _Complex *a, int *lda,
+                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
+extern void zgeqlf_(int *m, int *n, double _Complex *a, int *lda,
+                    double _Complex *tau, double _Complex *work, int *lwork, int *info);
+extern void sgerqf_(int *m, int *n, float *a, int *lda,
+                    float *tau, float *work, int *lwork, int *info);
+extern void dgerqf_(int *m, int *n, double *a, int *lda,
+                    double *tau, double *work, int *lwork, int *info);
+extern void cgerqf_(int *m, int *n, float _Complex *a, int *lda,
+                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
+extern void zgerqf_(int *m, int *n, double _Complex *a, int *lda,
+                    double _Complex *tau, double _Complex *work, int *lwork, int *info);
+extern void sgesdd_(const char *jobz, int *m, int *n, float *a, int *lda,
+                    float *s, float *u, int *ldu, float *vt, int *ldvt,
+                    float *work, int *lwork, int *iwork, int *info);
+extern void dgesdd_(const char *jobz, int *m, int *n, double *a, int *lda,
+                    double *s, double *u, int *ldu, double *vt, int *ldvt,
+                    double *work, int *lwork, int *iwork, int *info);
+extern void cgesdd_(const char *jobz, int *m, int *n, float _Complex *a, int *lda,
+                    float *s, float _Complex *u, int *ldu, float _Complex *vt, int *ldvt,
+                    float _Complex *work, int *lwork, float *rwork, int *iwork, int *info);
+extern void zgesdd_(const char *jobz, int *m, int *n, double _Complex *a, int *lda,
+                    double *s, double _Complex *u, int *ldu, double _Complex *vt, int *ldvt,
+                    double _Complex *work, int *lwork, double *rwork, int *iwork, int *info);
+extern void sgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+                    float *a, int *lda, float *af, int *ldaf, int *ipiv,
+                    char *equed, float *r, float *c, float *b, int *ldb,
+                    float *x, int *ldx, float *rcond, float *ferr, float *berr,
+                    float *work, int *iwork, int *info);
+extern void dgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+                    double *a, int *lda, double *af, int *ldaf, int *ipiv,
+                    char *equed, double *r, double *c, double *b, int *ldb,
+                    double *x, int *ldx, double *rcond, double *ferr, double *berr,
+                    double *work, int *iwork, int *info);
+extern void cgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+                    float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv,
+                    char *equed, float *r, float *c, float _Complex *b, int *ldb,
+                    float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+                    float _Complex *work, float *rwork, int *info);
+extern void zgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+                    double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv,
+                    char *equed, double *r, double *c, double _Complex *b, int *ldb,
+                    double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+                    double _Complex *work, double *rwork, int *info);
+extern void sgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+                    float *a, int *lda, float *b, int *ldb,
+                    float *q, int *ldq, float *z, int *ldz, int *info);
+extern void dgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+                    double *a, int *lda, double *b, int *ldb,
+                    double *q, int *ldq, double *z, int *ldz, int *info);
+extern void cgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+                    float _Complex *a, int *lda, float _Complex *b, int *ldb,
+                    float _Complex *q, int *ldq, float _Complex *z, int *ldz, int *info);
+extern void zgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+                    double _Complex *a, int *lda, double _Complex *b, int *ldb,
+                    double _Complex *q, int *ldq, double _Complex *z, int *ldz, int *info);
+
 /* =========================================================================
  * BLACS Context Management (no-op stubs)
  * ========================================================================= */
@@ -2186,4 +2633,2779 @@ void pzsyr2k(const char *uplo, const char *trans, int *n, int *k,
              double _Complex *beta,
              double _Complex *c, int *ic, int *jc, int *descc) {
     pzsyr2k_(uplo, trans, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* ========================================================================
+ * Batch 8: GE driver routines (psgebrd, psgeevx, psgehrd, psgelqf, psgelss,
+ *          psgelsy, psgeqlf, psgerqf, psgesdd, psgesvx, psgghrd + D/C/Z)
+ * ======================================================================== */
+
+/* psgebrd — bidiagonal reduction */
+void psgebrd_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+              float *d, float *e, float *tauq, float *taup,
+              float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    sgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
+}
+void psgebrd(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+             float *d, float *e, float *tauq, float *taup,
+             float *work, int *lwork, int *info) {
+    psgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
+}
+
+void pdgebrd_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+              double *d, double *e, double *tauq, double *taup,
+              double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    dgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
+}
+void pdgebrd(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+             double *d, double *e, double *tauq, double *taup,
+             double *work, int *lwork, int *info) {
+    pdgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
+}
+
+void pcgebrd_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float *d, float *e, float _Complex *tauq, float _Complex *taup,
+              float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    cgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
+}
+void pcgebrd(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+             float *d, float *e, float _Complex *tauq, float _Complex *taup,
+             float _Complex *work, int *lwork, int *info) {
+    pcgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
+}
+
+void pzgebrd_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double *d, double *e, double _Complex *tauq, double _Complex *taup,
+              double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    zgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
+}
+void pzgebrd(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+             double *d, double *e, double _Complex *tauq, double _Complex *taup,
+             double _Complex *work, int *lwork, int *info) {
+    pzgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
+}
+
+/* psgeevx — eigenvalue decomposition with balancing */
+void psgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+              int *n, float *a, int *ia, int *ja, int *desca,
+              float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
+              int *ilo, int *ihi, float *scale, float *abnrm,
+              float *rconde, float *rcondv, float *work, int *lwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    sgeevx_(balanc, jobvl, jobvr, sense, n, a, &lda, wr, wi,
+            vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
+            work, lwork, iwork, info);
+}
+void psgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+             int *n, float *a, int *ia, int *ja, int *desca,
+             float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
+             int *ilo, int *ihi, float *scale, float *abnrm,
+             float *rconde, float *rcondv, float *work, int *lwork, int *iwork, int *info) {
+    psgeevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca,
+             wr, wi, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm,
+             rconde, rcondv, work, lwork, iwork, info);
+}
+
+void pdgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+              int *n, double *a, int *ia, int *ja, int *desca,
+              double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
+              int *ilo, int *ihi, double *scale, double *abnrm,
+              double *rconde, double *rcondv, double *work, int *lwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dgeevx_(balanc, jobvl, jobvr, sense, n, a, &lda, wr, wi,
+            vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
+            work, lwork, iwork, info);
+}
+void pdgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+             int *n, double *a, int *ia, int *ja, int *desca,
+             double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
+             int *ilo, int *ihi, double *scale, double *abnrm,
+             double *rconde, double *rcondv, double *work, int *lwork, int *iwork, int *info) {
+    pdgeevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca,
+             wr, wi, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm,
+             rconde, rcondv, work, lwork, iwork, info);
+}
+
+void pcgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+              int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+              int *ilo, int *ihi, float *scale, float *abnrm,
+              float *rconde, float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    cgeevx_(balanc, jobvl, jobvr, sense, n, a, &lda, w,
+            vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
+            work, lwork, rwork, info);
+}
+void pcgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+             int *n, float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, float *scale, float *abnrm,
+             float *rconde, float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcgeevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca,
+             w, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm,
+             rconde, rcondv, work, lwork, rwork, info);
+}
+
+void pzgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+              int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+              int *ilo, int *ihi, double *scale, double *abnrm,
+              double *rconde, double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zgeevx_(balanc, jobvl, jobvr, sense, n, a, &lda, w,
+            vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
+            work, lwork, rwork, info);
+}
+void pzgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+             int *n, double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, double *scale, double *abnrm,
+             double *rconde, double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzgeevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca,
+             w, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm,
+             rconde, rcondv, work, lwork, rwork, info);
+}
+
+/* psgehrd — upper Hessenberg reduction */
+void psgehrd_(int *n, int *ilo, int *ihi,
+              float *a, int *ia, int *ja, int *desca,
+              float *tau, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    sgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
+}
+void psgehrd(int *n, int *ilo, int *ihi,
+             float *a, int *ia, int *ja, int *desca,
+             float *tau, float *work, int *lwork, int *info) {
+    psgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pdgehrd_(int *n, int *ilo, int *ihi,
+              double *a, int *ia, int *ja, int *desca,
+              double *tau, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
+}
+void pdgehrd(int *n, int *ilo, int *ihi,
+             double *a, int *ia, int *ja, int *desca,
+             double *tau, double *work, int *lwork, int *info) {
+    pdgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pcgehrd_(int *n, int *ilo, int *ihi,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    cgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
+}
+void pcgehrd(int *n, int *ilo, int *ihi,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pcgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pzgehrd_(int *n, int *ilo, int *ihi,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
+}
+void pzgehrd(int *n, int *ilo, int *ihi,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pzgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* psgelqf — LQ factorization */
+void psgelqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+              float *tau, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    sgelqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void psgelqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+             float *tau, float *work, int *lwork, int *info) {
+    psgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pdgelqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+              double *tau, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    dgelqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pdgelqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+             double *tau, double *work, int *lwork, int *info) {
+    pdgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pcgelqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    cgelqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pcgelqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pcgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pzgelqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    zgelqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pzgelqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pzgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* psgelss — minimum-norm LS solution via SVD */
+void psgelss_(int *m, int *n, int *nrhs,
+              float *a, int *ia, int *ja, int *desca,
+              float *b, int *ib, int *jb, int *descb,
+              float *s, float *rcond, int *rank,
+              float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    sgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, info);
+}
+void psgelss(int *m, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             float *s, float *rcond, int *rank,
+             float *work, int *lwork, int *info) {
+    psgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, info);
+}
+
+void pdgelss_(int *m, int *n, int *nrhs,
+              double *a, int *ia, int *ja, int *desca,
+              double *b, int *ib, int *jb, int *descb,
+              double *s, double *rcond, int *rank,
+              double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    dgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, info);
+}
+void pdgelss(int *m, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             double *s, double *rcond, int *rank,
+             double *work, int *lwork, int *info) {
+    pdgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, info);
+}
+
+void pcgelss_(int *m, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float *s, float *rcond, int *rank,
+              float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    cgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, rwork, info);
+}
+void pcgelss(int *m, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float *s, float *rcond, int *rank,
+             float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, rwork, info);
+}
+
+void pzgelss_(int *m, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double *s, double *rcond, int *rank,
+              double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    zgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, rwork, info);
+}
+void pzgelss(int *m, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double *s, double *rcond, int *rank,
+             double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, rwork, info);
+}
+
+/* psgelsy — rank-revealing QR LS solution */
+void psgelsy_(int *m, int *n, int *nrhs,
+              float *a, int *ia, int *ja, int *desca,
+              float *b, int *ib, int *jb, int *descb,
+              int *jpvt, float *rcond, int *rank,
+              float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    sgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
+}
+void psgelsy(int *m, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             int *jpvt, float *rcond, int *rank,
+             float *work, int *lwork, int *info) {
+    psgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
+}
+
+void pdgelsy_(int *m, int *n, int *nrhs,
+              double *a, int *ia, int *ja, int *desca,
+              double *b, int *ib, int *jb, int *descb,
+              int *jpvt, double *rcond, int *rank,
+              double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    dgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
+}
+void pdgelsy(int *m, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             int *jpvt, double *rcond, int *rank,
+             double *work, int *lwork, int *info) {
+    pdgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
+}
+
+void pcgelsy_(int *m, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              int *jpvt, float *rcond, int *rank,
+              float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    cgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
+}
+void pcgelsy(int *m, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             int *jpvt, float *rcond, int *rank,
+             float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, rwork, info);
+}
+
+void pzgelsy_(int *m, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              int *jpvt, double *rcond, int *rank,
+              double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *m;
+    int ldb = (*m > *n) ? *m : *n;
+    zgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
+}
+void pzgelsy(int *m, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             int *jpvt, double *rcond, int *rank,
+             double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, rwork, info);
+}
+
+/* psgeqlf — QL factorization */
+void psgeqlf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+              float *tau, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    sgeqlf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void psgeqlf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+             float *tau, float *work, int *lwork, int *info) {
+    psgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pdgeqlf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+              double *tau, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    dgeqlf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pdgeqlf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+             double *tau, double *work, int *lwork, int *info) {
+    pdgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pcgeqlf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    cgeqlf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pcgeqlf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pcgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pzgeqlf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    zgeqlf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pzgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* psgerqf — RQ factorization */
+void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+              float *tau, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    sgerqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+             float *tau, float *work, int *lwork, int *info) {
+    psgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pdgerqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+              double *tau, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    dgerqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pdgerqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+             double *tau, double *work, int *lwork, int *info) {
+    pdgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pcgerqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    cgerqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pcgerqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pcgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pzgerqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    zgerqf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pzgerqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pzgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* psgesdd — SVD (divide and conquer) */
+void psgesdd_(const char *jobz, int *m, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *s, float *u, int *iu, int *ju, int *descu,
+              float *vt, int *ivt, int *jvt, int *descvt,
+              float *work, int *lwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iu; (void)ju; (void)descu;
+    (void)ivt; (void)jvt; (void)descvt;
+    int lda = *m;
+    int ldu = *m;
+    int mn = (*m < *n) ? *m : *n;
+    int ldvt = mn;
+    sgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, iwork, info);
+}
+void psgesdd(const char *jobz, int *m, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *s, float *u, int *iu, int *ju, int *descu,
+             float *vt, int *ivt, int *jvt, int *descvt,
+             float *work, int *lwork, int *iwork, int *info) {
+    psgesdd_(jobz, m, n, a, ia, ja, desca, s, u, iu, ju, descu,
+             vt, ivt, jvt, descvt, work, lwork, iwork, info);
+}
+
+void pdgesdd_(const char *jobz, int *m, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *s, double *u, int *iu, int *ju, int *descu,
+              double *vt, int *ivt, int *jvt, int *descvt,
+              double *work, int *lwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iu; (void)ju; (void)descu;
+    (void)ivt; (void)jvt; (void)descvt;
+    int lda = *m;
+    int ldu = *m;
+    int mn = (*m < *n) ? *m : *n;
+    int ldvt = mn;
+    dgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, iwork, info);
+}
+void pdgesdd(const char *jobz, int *m, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *s, double *u, int *iu, int *ju, int *descu,
+             double *vt, int *ivt, int *jvt, int *descvt,
+             double *work, int *lwork, int *iwork, int *info) {
+    pdgesdd_(jobz, m, n, a, ia, ja, desca, s, u, iu, ju, descu,
+             vt, ivt, jvt, descvt, work, lwork, iwork, info);
+}
+
+void pcgesdd_(const char *jobz, int *m, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float *s, float _Complex *u, int *iu, int *ju, int *descu,
+              float _Complex *vt, int *ivt, int *jvt, int *descvt,
+              float _Complex *work, int *lwork, float *rwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iu; (void)ju; (void)descu;
+    (void)ivt; (void)jvt; (void)descvt;
+    int lda = *m;
+    int ldu = *m;
+    int mn = (*m < *n) ? *m : *n;
+    int ldvt = mn;
+    cgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, rwork, iwork, info);
+}
+void pcgesdd(const char *jobz, int *m, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float *s, float _Complex *u, int *iu, int *ju, int *descu,
+             float _Complex *vt, int *ivt, int *jvt, int *descvt,
+             float _Complex *work, int *lwork, float *rwork, int *iwork, int *info) {
+    pcgesdd_(jobz, m, n, a, ia, ja, desca, s, u, iu, ju, descu,
+             vt, ivt, jvt, descvt, work, lwork, rwork, iwork, info);
+}
+
+void pzgesdd_(const char *jobz, int *m, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double *s, double _Complex *u, int *iu, int *ju, int *descu,
+              double _Complex *vt, int *ivt, int *jvt, int *descvt,
+              double _Complex *work, int *lwork, double *rwork, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iu; (void)ju; (void)descu;
+    (void)ivt; (void)jvt; (void)descvt;
+    int lda = *m;
+    int ldu = *m;
+    int mn = (*m < *n) ? *m : *n;
+    int ldvt = mn;
+    zgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, rwork, iwork, info);
+}
+void pzgesdd(const char *jobz, int *m, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double *s, double _Complex *u, int *iu, int *ju, int *descu,
+             double _Complex *vt, int *ivt, int *jvt, int *descvt,
+             double _Complex *work, int *lwork, double *rwork, int *iwork, int *info) {
+    pzgesdd_(jobz, m, n, a, ia, ja, desca, s, u, iu, ju, descu,
+             vt, ivt, jvt, descvt, work, lwork, rwork, iwork, info);
+}
+
+/* psgesvx — expert LU solve with equilibration */
+void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+              float *a, int *ia, int *ja, int *desca,
+              float *af, int *iaf, int *jaf, int *descaf,
+              int *ipiv, char *equed, float *r, float *c,
+              float *b, int *ib, int *jb, int *descb,
+              float *x, int *ix, int *jx, int *descx,
+              float *rcond, float *ferr, float *berr,
+              float *work, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    sgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
+}
+void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             float *af, int *iaf, int *jaf, int *descaf,
+             int *ipiv, char *equed, float *r, float *c,
+             float *b, int *ib, int *jb, int *descb,
+             float *x, int *ix, int *jx, int *descx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *iwork, int *info) {
+    psgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
+             rcond, ferr, berr, work, iwork, info);
+}
+
+void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+              double *a, int *ia, int *ja, int *desca,
+              double *af, int *iaf, int *jaf, int *descaf,
+              int *ipiv, char *equed, double *r, double *c,
+              double *b, int *ib, int *jb, int *descb,
+              double *x, int *ix, int *jx, int *descx,
+              double *rcond, double *ferr, double *berr,
+              double *work, int *iwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    dgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
+}
+void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             double *af, int *iaf, int *jaf, int *descaf,
+             int *ipiv, char *equed, double *r, double *c,
+             double *b, int *ib, int *jb, int *descb,
+             double *x, int *ix, int *jx, int *descx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *iwork, int *info) {
+    pdgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
+             rcond, ferr, berr, work, iwork, info);
+}
+
+void pcgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *af, int *iaf, int *jaf, int *descaf,
+              int *ipiv, char *equed, float *r, float *c,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *x, int *ix, int *jx, int *descx,
+              float *rcond, float *ferr, float *berr,
+              float _Complex *work, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    cgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
+}
+void pcgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *af, int *iaf, int *jaf, int *descaf,
+             int *ipiv, char *equed, float *r, float *c,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *x, int *ix, int *jx, int *descx,
+             float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *info) {
+    pcgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
+             rcond, ferr, berr, work, rwork, info);
+}
+
+void pzgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *af, int *iaf, int *jaf, int *descaf,
+              int *ipiv, char *equed, double *r, double *c,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *x, int *ix, int *jx, int *descx,
+              double *rcond, double *ferr, double *berr,
+              double _Complex *work, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    zgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
+}
+void pzgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *af, int *iaf, int *jaf, int *descaf,
+             int *ipiv, char *equed, double *r, double *c,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *x, int *ix, int *jx, int *descx,
+             double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *info) {
+    pzgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
+             rcond, ferr, berr, work, rwork, info);
+}
+
+/* psgghrd — generalized Hessenberg reduction */
+void psgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+              float *a, int *ia, int *ja, int *desca,
+              float *b, int *ib, int *jb, int *descb,
+              float *q, int *iq, int *jq, int *descq,
+              float *z, int *iz, int *jz, int *descz, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)iq; (void)jq; (void)descq;
+    (void)iz; (void)jz; (void)descz;
+    int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
+    sgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
+}
+void psgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             float *q, int *iq, int *jq, int *descq,
+             float *z, int *iz, int *jz, int *descz, int *info) {
+    psgghrd_(compq, compz, n, ilo, ihi, a, ia, ja, desca, b, ib, jb, descb,
+             q, iq, jq, descq, z, iz, jz, descz, info);
+}
+
+void pdgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+              double *a, int *ia, int *ja, int *desca,
+              double *b, int *ib, int *jb, int *descb,
+              double *q, int *iq, int *jq, int *descq,
+              double *z, int *iz, int *jz, int *descz, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)iq; (void)jq; (void)descq;
+    (void)iz; (void)jz; (void)descz;
+    int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
+    dgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
+}
+void pdgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             double *q, int *iq, int *jq, int *descq,
+             double *z, int *iz, int *jz, int *descz, int *info) {
+    pdgghrd_(compq, compz, n, ilo, ihi, a, ia, ja, desca, b, ib, jb, descb,
+             q, iq, jq, descq, z, iz, jz, descz, info);
+}
+
+void pcgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *q, int *iq, int *jq, int *descq,
+              float _Complex *z, int *iz, int *jz, int *descz, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)iq; (void)jq; (void)descq;
+    (void)iz; (void)jz; (void)descz;
+    int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
+    cgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
+}
+void pcgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *q, int *iq, int *jq, int *descq,
+             float _Complex *z, int *iz, int *jz, int *descz, int *info) {
+    pcgghrd_(compq, compz, n, ilo, ihi, a, ia, ja, desca, b, ib, jb, descb,
+             q, iq, jq, descq, z, iz, jz, descz, info);
+}
+
+void pzgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *q, int *iq, int *jq, int *descq,
+              double _Complex *z, int *iz, int *jz, int *descz, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)iq; (void)jq; (void)descq;
+    (void)iz; (void)jz; (void)descz;
+    int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
+    zgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
+}
+void pzgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *q, int *iq, int *jq, int *descq,
+             double _Complex *z, int *iz, int *jz, int *descz, int *info) {
+    pzgghrd_(compq, compz, n, ilo, ihi, a, ia, ja, desca, b, ib, jb, descb,
+             q, iq, jq, descq, z, iz, jz, descz, info);
+}
+
+/* ========================================================================
+ * Batch 9: Band, OrmQr/UnmQr, Triangular routines
+ *   (psgbsv, psgbtrf, psgbtrs, psormqr/pdormqr/pcunmqr/pzunmqr,
+ *    pstrcon, pstrrfs, pstrtri, pstzrzf + D/C/Z variants)
+ * ======================================================================== */
+
+/* psgbsv — band system solve (simple driver) */
+void psgbsv_(int *n, int *kl, int *ku, int *nrhs,
+             float *ab, int *iab, int *jab, int *descab,
+             int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    sgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void psgbsv(int *n, int *kl, int *ku, int *nrhs,
+            float *ab, int *iab, int *jab, int *descab,
+            int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    psgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pdgbsv_(int *n, int *kl, int *ku, int *nrhs,
+             double *ab, int *iab, int *jab, int *descab,
+             int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    dgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pdgbsv(int *n, int *kl, int *ku, int *nrhs,
+            double *ab, int *iab, int *jab, int *descab,
+            int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    pdgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pcgbsv_(int *n, int *kl, int *ku, int *nrhs,
+             float _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    cgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pcgbsv(int *n, int *kl, int *ku, int *nrhs,
+            float _Complex *ab, int *iab, int *jab, int *descab,
+            int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pzgbsv_(int *n, int *kl, int *ku, int *nrhs,
+             double _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    zgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pzgbsv(int *n, int *kl, int *ku, int *nrhs,
+            double _Complex *ab, int *iab, int *jab, int *descab,
+            int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+/* psgbtrf — band LU factorization */
+void psgbtrf_(int *n, int *kl, int *ku,
+              float *ab, int *iab, int *jab, int *descab,
+              int *ipiv, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int m = *n;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    sgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
+}
+void psgbtrf(int *n, int *kl, int *ku,
+             float *ab, int *iab, int *jab, int *descab,
+             int *ipiv, int *info) {
+    psgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
+}
+
+void pdgbtrf_(int *n, int *kl, int *ku,
+              double *ab, int *iab, int *jab, int *descab,
+              int *ipiv, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int m = *n;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    dgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
+}
+void pdgbtrf(int *n, int *kl, int *ku,
+             double *ab, int *iab, int *jab, int *descab,
+             int *ipiv, int *info) {
+    pdgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
+}
+
+void pcgbtrf_(int *n, int *kl, int *ku,
+              float _Complex *ab, int *iab, int *jab, int *descab,
+              int *ipiv, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int m = *n;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    cgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
+}
+void pcgbtrf(int *n, int *kl, int *ku,
+             float _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, int *info) {
+    pcgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
+}
+
+void pzgbtrf_(int *n, int *kl, int *ku,
+              double _Complex *ab, int *iab, int *jab, int *descab,
+              int *ipiv, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int m = *n;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    zgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
+}
+void pzgbtrf(int *n, int *kl, int *ku,
+             double _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, int *info) {
+    pzgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
+}
+
+/* psgbtrs — band LU solve */
+void psgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+              float *ab, int *iab, int *jab, int *descab,
+              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    sgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void psgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+             float *ab, int *iab, int *jab, int *descab,
+             int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    psgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pdgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+              double *ab, int *iab, int *jab, int *descab,
+              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    dgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pdgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+             double *ab, int *iab, int *jab, int *descab,
+             int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    pdgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pcgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+              float _Complex *ab, int *iab, int *jab, int *descab,
+              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    cgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pcgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+             float _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+void pzgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+              double _Complex *ab, int *iab, int *jab, int *descab,
+              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = 2 * (*kl) + (*ku) + 1;
+    int ldb  = *n;
+    zgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
+}
+void pzgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+             double _Complex *ab, int *iab, int *jab, int *descab,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
+}
+
+/* psormqr / pdormqr — apply orthogonal Q from QR (real) */
+void psormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+              const float *a, int *ia, int *ja, int *desca, const float *tau,
+              float *c, int *ic, int *jc, int *descc,
+              float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = (*side == 'L' || *side == 'l') ? *m : *n;
+    int ldc = *m;
+    sormqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+}
+void psormqr(const char *side, const char *trans, int *m, int *n, int *k,
+             const float *a, int *ia, int *ja, int *desca, const float *tau,
+             float *c, int *ic, int *jc, int *descc,
+             float *work, int *lwork, int *info) {
+    psormqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
+}
+
+void pdormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+              const double *a, int *ia, int *ja, int *desca, const double *tau,
+              double *c, int *ic, int *jc, int *descc,
+              double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = (*side == 'L' || *side == 'l') ? *m : *n;
+    int ldc = *m;
+    dormqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+}
+void pdormqr(const char *side, const char *trans, int *m, int *n, int *k,
+             const double *a, int *ia, int *ja, int *desca, const double *tau,
+             double *c, int *ic, int *jc, int *descc,
+             double *work, int *lwork, int *info) {
+    pdormqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
+}
+
+/* pcunmqr / pzunmqr — apply unitary Q from QR (complex) */
+void pcunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+              const float _Complex *a, int *ia, int *ja, int *desca, const float _Complex *tau,
+              float _Complex *c, int *ic, int *jc, int *descc,
+              float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = (*side == 'L' || *side == 'l') ? *m : *n;
+    int ldc = *m;
+    cunmqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+}
+void pcunmqr(const char *side, const char *trans, int *m, int *n, int *k,
+             const float _Complex *a, int *ia, int *ja, int *desca, const float _Complex *tau,
+             float _Complex *c, int *ic, int *jc, int *descc,
+             float _Complex *work, int *lwork, int *info) {
+    pcunmqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
+}
+
+void pzunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+              const double _Complex *a, int *ia, int *ja, int *desca, const double _Complex *tau,
+              double _Complex *c, int *ic, int *jc, int *descc,
+              double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = (*side == 'L' || *side == 'l') ? *m : *n;
+    int ldc = *m;
+    zunmqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+}
+void pzunmqr(const char *side, const char *trans, int *m, int *n, int *k,
+             const double _Complex *a, int *ia, int *ja, int *desca, const double _Complex *tau,
+             double _Complex *c, int *ic, int *jc, int *descc,
+             double _Complex *work, int *lwork, int *info) {
+    pzunmqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
+}
+
+/* pstrcon — triangular condition number */
+void pstrcon_(const char *norm, const char *uplo, const char *diag,
+              int *n, const float *a, int *ia, int *ja, int *desca,
+              float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)liwork;
+    int lda = *n;
+    strcon_(norm, uplo, diag, n, a, &lda, rcond, work, iwork, info);
+}
+void pstrcon(const char *norm, const char *uplo, const char *diag,
+             int *n, const float *a, int *ia, int *ja, int *desca,
+             float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pstrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
+}
+
+void pdtrcon_(const char *norm, const char *uplo, const char *diag,
+              int *n, const double *a, int *ia, int *ja, int *desca,
+              double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)liwork;
+    int lda = *n;
+    dtrcon_(norm, uplo, diag, n, a, &lda, rcond, work, iwork, info);
+}
+void pdtrcon(const char *norm, const char *uplo, const char *diag,
+             int *n, const double *a, int *ia, int *ja, int *desca,
+             double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdtrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
+}
+
+void pctrcon_(const char *norm, const char *uplo, const char *diag,
+              int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+              float *rcond, float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)lrwork;
+    int lda = *n;
+    ctrcon_(norm, uplo, diag, n, a, &lda, rcond, work, rwork, info);
+}
+void pctrcon(const char *norm, const char *uplo, const char *diag,
+             int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+             float *rcond, float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pctrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, rwork, lrwork, info);
+}
+
+void pztrcon_(const char *norm, const char *uplo, const char *diag,
+              int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+              double *rcond, double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)lrwork;
+    int lda = *n;
+    ztrcon_(norm, uplo, diag, n, a, &lda, rcond, work, rwork, info);
+}
+void pztrcon(const char *norm, const char *uplo, const char *diag,
+             int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+             double *rcond, double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pztrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, rwork, lrwork, info);
+}
+
+/* pstrrfs — triangular refinement / error bounds */
+void pstrrfs_(const char *uplo, const char *trans, const char *diag,
+              int *n, int *nrhs,
+              const float *a, int *ia, int *ja, int *desca,
+              const float *b, int *ib, int *jb, int *descb,
+              const float *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldb = *n; int ldx = *n;
+    strrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
+}
+void pstrrfs(const char *uplo, const char *trans, const char *diag,
+             int *n, int *nrhs,
+             const float *a, int *ia, int *ja, int *desca,
+             const float *b, int *ib, int *jb, int *descb,
+             const float *x, int *ix, int *jx, int *descx,
+             float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pstrrfs_(uplo, trans, diag, n, nrhs, a, ia, ja, desca, b, ib, jb, descb,
+             x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pdtrrfs_(const char *uplo, const char *trans, const char *diag,
+              int *n, int *nrhs,
+              const double *a, int *ia, int *ja, int *desca,
+              const double *b, int *ib, int *jb, int *descb,
+              const double *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldb = *n; int ldx = *n;
+    dtrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
+}
+void pdtrrfs(const char *uplo, const char *trans, const char *diag,
+             int *n, int *nrhs,
+             const double *a, int *ia, int *ja, int *desca,
+             const double *b, int *ib, int *jb, int *descb,
+             const double *x, int *ix, int *jx, int *descx,
+             double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdtrrfs_(uplo, trans, diag, n, nrhs, a, ia, ja, desca, b, ib, jb, descb,
+             x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pctrrfs_(const char *uplo, const char *trans, const char *diag,
+              int *n, int *nrhs,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              const float _Complex *b, int *ib, int *jb, int *descb,
+              const float _Complex *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldb = *n; int ldx = *n;
+    ctrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
+}
+void pctrrfs(const char *uplo, const char *trans, const char *diag,
+             int *n, int *nrhs,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *b, int *ib, int *jb, int *descb,
+             const float _Complex *x, int *ix, int *jx, int *descx,
+             float *ferr, float *berr,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pctrrfs_(uplo, trans, diag, n, nrhs, a, ia, ja, desca, b, ib, jb, descb,
+             x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+void pztrrfs_(const char *uplo, const char *trans, const char *diag,
+              int *n, int *nrhs,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              const double _Complex *b, int *ib, int *jb, int *descb,
+              const double _Complex *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldb = *n; int ldx = *n;
+    ztrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
+}
+void pztrrfs(const char *uplo, const char *trans, const char *diag,
+             int *n, int *nrhs,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *b, int *ib, int *jb, int *descb,
+             const double _Complex *x, int *ix, int *jx, int *descx,
+             double *ferr, double *berr,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pztrrfs_(uplo, trans, diag, n, nrhs, a, ia, ja, desca, b, ib, jb, descb,
+             x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+/* pstrtri — triangular matrix inverse */
+void pstrtri_(const char *uplo, const char *diag,
+              int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    strtri_(uplo, diag, n, a, &lda, info);
+}
+void pstrtri(const char *uplo, const char *diag,
+             int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+    pstrtri_(uplo, diag, n, a, ia, ja, desca, info);
+}
+
+void pdtrtri_(const char *uplo, const char *diag,
+              int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dtrtri_(uplo, diag, n, a, &lda, info);
+}
+void pdtrtri(const char *uplo, const char *diag,
+             int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+    pdtrtri_(uplo, diag, n, a, ia, ja, desca, info);
+}
+
+void pctrtri_(const char *uplo, const char *diag,
+              int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ctrtri_(uplo, diag, n, a, &lda, info);
+}
+void pctrtri(const char *uplo, const char *diag,
+             int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pctrtri_(uplo, diag, n, a, ia, ja, desca, info);
+}
+
+void pztrtri_(const char *uplo, const char *diag,
+              int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ztrtri_(uplo, diag, n, a, &lda, info);
+}
+void pztrtri(const char *uplo, const char *diag,
+             int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pztrtri_(uplo, diag, n, a, ia, ja, desca, info);
+}
+
+/* pstzrzf — complete orthogonal factorization */
+void pstzrzf_(int *m, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *tau, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    stzrzf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pstzrzf(int *m, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *tau, float *work, int *lwork, int *info) {
+    pstzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pdtzrzf_(int *m, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *tau, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    dtzrzf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pdtzrzf(int *m, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *tau, double *work, int *lwork, int *info) {
+    pdtzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pctzrzf_(int *m, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    ctzrzf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pctzrzf(int *m, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pctzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+void pztzrzf_(int *m, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    ztzrzf_(m, n, a, &lda, tau, work, lwork, info);
+}
+void pztzrzf(int *m, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pztzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* ========================================================================
+ * Batch 10a: Sym/Herm equilibration + eigenvalue routines
+ * ======================================================================== */
+
+/* pssyequb — symmetric equilibration scaling */
+void pssyequb_(const char *uplo, int *n,
+               const float *a, int *ia, int *ja, int *desca,
+               float *s, float *scond, float *amax, float *work, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ssyequb_(uplo, n, a, &lda, s, scond, amax, work, info);
+}
+void pssyequb(const char *uplo, int *n, const float *a, int *ia, int *ja, int *desca,
+              float *s, float *scond, float *amax, float *work, int *info) {
+    pssyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
+}
+
+void pdsyequb_(const char *uplo, int *n,
+               const double *a, int *ia, int *ja, int *desca,
+               double *s, double *scond, double *amax, double *work, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dsyequb_(uplo, n, a, &lda, s, scond, amax, work, info);
+}
+void pdsyequb(const char *uplo, int *n, const double *a, int *ia, int *ja, int *desca,
+              double *s, double *scond, double *amax, double *work, int *info) {
+    pdsyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
+}
+
+void pcheequb_(const char *uplo, int *n,
+               const float _Complex *a, int *ia, int *ja, int *desca,
+               float *s, float *scond, float *amax, float _Complex *work, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    cheequb_(uplo, n, a, &lda, s, scond, amax, work, info);
+}
+void pcheequb(const char *uplo, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+              float *s, float *scond, float *amax, float _Complex *work, int *info) {
+    pcheequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
+}
+
+void pzheequb_(const char *uplo, int *n,
+               const double _Complex *a, int *ia, int *ja, int *desca,
+               double *s, double *scond, double *amax, double _Complex *work, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zheequb_(uplo, n, a, &lda, s, scond, amax, work, info);
+}
+void pzheequb(const char *uplo, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+              double *s, double *scond, double *amax, double _Complex *work, int *info) {
+    pzheequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
+}
+
+/* pssyevd — symmetric eigenvalue (divide-and-conquer) */
+void pssyevd_(const char *jobz, const char *uplo, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *w, float *z, int *iz, int *jz, int *descz,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)z; (void)iz; (void)jz; (void)descz;
+    int lda = *n;
+    ssyevd_(jobz, uplo, n, a, &lda, w, work, lwork, iwork, liwork, info);
+}
+void pssyevd(const char *jobz, const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *w, float *z, int *iz, int *jz, int *descz,
+             float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pssyevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, iwork, liwork, info);
+}
+
+void pdsyevd_(const char *jobz, const char *uplo, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *w, double *z, int *iz, int *jz, int *descz,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)z; (void)iz; (void)jz; (void)descz;
+    int lda = *n;
+    dsyevd_(jobz, uplo, n, a, &lda, w, work, lwork, iwork, liwork, info);
+}
+void pdsyevd(const char *jobz, const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *w, double *z, int *iz, int *jz, int *descz,
+             double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdsyevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, iwork, liwork, info);
+}
+
+void pcheevd_(const char *jobz, const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float *w, float _Complex *z, int *iz, int *jz, int *descz,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork,
+              int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)z; (void)iz; (void)jz; (void)descz;
+    int lda = *n;
+    cheevd_(jobz, uplo, n, a, &lda, w, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+void pcheevd(const char *jobz, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float *w, float _Complex *z, int *iz, int *jz, int *descz,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info) {
+    pcheevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+
+void pzheevd_(const char *jobz, const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double *w, double _Complex *z, int *iz, int *jz, int *descz,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork,
+              int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)z; (void)iz; (void)jz; (void)descz;
+    int lda = *n;
+    zheevd_(jobz, uplo, n, a, &lda, w, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+void pzheevd(const char *jobz, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double *w, double _Complex *z, int *iz, int *jz, int *descz,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info) {
+    pzheevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+
+/* pssyevx — symmetric eigenvalue (expert, range selection) */
+void pssyevx_(const char *jobz, const char *range, const char *uplo, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *vl, float *vu, int *il, int *iu, float *abstol,
+              int *m, int *nz, float *w, float *orfac,
+              float *z, int *iz, int *jz, int *descz,
+              float *work, int *lwork, int *iwork, int *liwork,
+              int *ifail, int *iclustr, float *gap, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)nz; (void)orfac; (void)z; (void)iz; (void)jz; (void)descz;
+    (void)iclustr; (void)gap; (void)liwork;
+    int lda = *n; int ldz = *n;
+    ssyevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
+            z, &ldz, work, lwork, iwork, ifail, info);
+}
+void pssyevx(const char *jobz, const char *range, const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, int *nz, float *w, float *orfac,
+             float *z, int *iz, int *jz, int *descz,
+             float *work, int *lwork, int *iwork, int *liwork,
+             int *ifail, int *iclustr, float *gap, int *info) {
+    pssyevx_(jobz, range, uplo, n, a, ia, ja, desca, vl, vu, il, iu, abstol,
+             m, nz, w, orfac, z, iz, jz, descz, work, lwork, iwork, liwork, ifail, iclustr, gap, info);
+}
+
+void pdsyevx_(const char *jobz, const char *range, const char *uplo, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *vl, double *vu, int *il, int *iu, double *abstol,
+              int *m, int *nz, double *w, double *orfac,
+              double *z, int *iz, int *jz, int *descz,
+              double *work, int *lwork, int *iwork, int *liwork,
+              int *ifail, int *iclustr, double *gap, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)nz; (void)orfac; (void)z; (void)iz; (void)jz; (void)descz;
+    (void)iclustr; (void)gap; (void)liwork;
+    int lda = *n; int ldz = *n;
+    dsyevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
+            z, &ldz, work, lwork, iwork, ifail, info);
+}
+void pdsyevx(const char *jobz, const char *range, const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, int *nz, double *w, double *orfac,
+             double *z, int *iz, int *jz, int *descz,
+             double *work, int *lwork, int *iwork, int *liwork,
+             int *ifail, int *iclustr, double *gap, int *info) {
+    pdsyevx_(jobz, range, uplo, n, a, ia, ja, desca, vl, vu, il, iu, abstol,
+             m, nz, w, orfac, z, iz, jz, descz, work, lwork, iwork, liwork, ifail, iclustr, gap, info);
+}
+
+void pcheevx_(const char *jobz, const char *range, const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float *vl, float *vu, int *il, int *iu, float *abstol,
+              int *m, int *nz, float *w, float *orfac,
+              float _Complex *z, int *iz, int *jz, int *descz,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork,
+              int *iwork, int *liwork, int *ifail, int *iclustr, float *gap, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)nz; (void)orfac; (void)z; (void)iz; (void)jz; (void)descz;
+    (void)iclustr; (void)gap; (void)lrwork; (void)liwork;
+    int lda = *n; int ldz = *n;
+    cheevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
+            z, &ldz, work, lwork, rwork, iwork, ifail, info);
+}
+void pcheevx(const char *jobz, const char *range, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, int *nz, float *w, float *orfac,
+             float _Complex *z, int *iz, int *jz, int *descz,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork,
+             int *iwork, int *liwork, int *ifail, int *iclustr, float *gap, int *info) {
+    pcheevx_(jobz, range, uplo, n, a, ia, ja, desca, vl, vu, il, iu, abstol,
+             m, nz, w, orfac, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, ifail, iclustr, gap, info);
+}
+
+void pzheevx_(const char *jobz, const char *range, const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double *vl, double *vu, int *il, int *iu, double *abstol,
+              int *m, int *nz, double *w, double *orfac,
+              double _Complex *z, int *iz, int *jz, int *descz,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork,
+              int *iwork, int *liwork, int *ifail, int *iclustr, double *gap, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)nz; (void)orfac; (void)z; (void)iz; (void)jz; (void)descz;
+    (void)iclustr; (void)gap; (void)lrwork; (void)liwork;
+    int lda = *n; int ldz = *n;
+    zheevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
+            z, &ldz, work, lwork, rwork, iwork, ifail, info);
+}
+void pzheevx(const char *jobz, const char *range, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, int *nz, double *w, double *orfac,
+             double _Complex *z, int *iz, int *jz, int *descz,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork,
+             int *iwork, int *liwork, int *ifail, int *iclustr, double *gap, int *info) {
+    pzheevx_(jobz, range, uplo, n, a, ia, ja, desca, vl, vu, il, iu, abstol,
+             m, nz, w, orfac, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, ifail, iclustr, gap, info);
+}
+
+/* pssygst — reduce generalized symmetric eigenproblem to standard */
+void pssygst_(int *itype, const char *uplo, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *b, int *ib, int *jb, int *descb,
+              float *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    ssygst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pssygst(int *itype, const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             float *scale, int *info) {
+    pssygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+void pdsygst_(int *itype, const char *uplo, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *b, int *ib, int *jb, int *descb,
+              double *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    dsygst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pdsygst(int *itype, const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             double *scale, int *info) {
+    pdsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+void pchegst_(int *itype, const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    chegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pchegst(int *itype, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float *scale, int *info) {
+    pchegst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+void pzhegst_(int *itype, const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    zhegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pzhegst(int *itype, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double *scale, int *info) {
+    pzhegst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+/* pssygv — generalized symmetric eigenvalue problem */
+void pssygv_(int *itype, const char *jobz, const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             float *w, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    ssygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, info);
+}
+void pssygv(int *itype, const char *jobz, const char *uplo, int *n,
+            float *a, int *ia, int *ja, int *desca,
+            float *b, int *ib, int *jb, int *descb,
+            float *w, float *work, int *lwork, int *info) {
+    pssygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, info);
+}
+
+void pdsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             double *w, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    dsygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, info);
+}
+void pdsygv(int *itype, const char *jobz, const char *uplo, int *n,
+            double *a, int *ia, int *ja, int *desca,
+            double *b, int *ib, int *jb, int *descb,
+            double *w, double *work, int *lwork, int *info) {
+    pdsygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, info);
+}
+
+void pchegv_(int *itype, const char *jobz, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    chegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+}
+void pchegv(int *itype, const char *jobz, const char *uplo, int *n,
+            float _Complex *a, int *ia, int *ja, int *desca,
+            float _Complex *b, int *ib, int *jb, int *descb,
+            float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
+    pchegv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
+}
+
+void pzhegv_(int *itype, const char *jobz, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zhegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+}
+void pzhegv(int *itype, const char *jobz, const char *uplo, int *n,
+            double _Complex *a, int *ia, int *ja, int *desca,
+            double _Complex *b, int *ib, int *jb, int *descb,
+            double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzhegv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
+}
+
+/* ========================================================================
+ * Batch 10b: Sym/Herm solve/factor + complex-sym variants
+ * ======================================================================== */
+
+/* pssysv — symmetric indefinite linear system solve */
+void pssysv_(const char *uplo, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             int *ipiv, float *b, int *ib, int *jb, int *descb,
+             float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    ssysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pssysv(const char *uplo, int *n, int *nrhs,
+            float *a, int *ia, int *ja, int *desca,
+            int *ipiv, float *b, int *ib, int *jb, int *descb,
+            float *work, int *lwork, int *info) {
+    pssysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+void pdsysv_(const char *uplo, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             int *ipiv, double *b, int *ib, int *jb, int *descb,
+             double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    dsysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pdsysv(const char *uplo, int *n, int *nrhs,
+            double *a, int *ia, int *ja, int *desca,
+            int *ipiv, double *b, int *ib, int *jb, int *descb,
+            double *work, int *lwork, int *info) {
+    pdsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+void pchesv_(const char *uplo, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    chesv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pchesv(const char *uplo, int *n, int *nrhs,
+            float _Complex *a, int *ia, int *ja, int *desca,
+            int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
+            float _Complex *work, int *lwork, int *info) {
+    pchesv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+void pzhesv_(const char *uplo, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zhesv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pzhesv(const char *uplo, int *n, int *nrhs,
+            double _Complex *a, int *ia, int *ja, int *desca,
+            int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
+            double _Complex *work, int *lwork, int *info) {
+    pzhesv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pcsysv / pzsysv — complex symmetric (not Hermitian) solve */
+void pcsysv_(const char *uplo, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    csysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pcsysv(const char *uplo, int *n, int *nrhs,
+            float _Complex *a, int *ia, int *ja, int *desca,
+            int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
+            float _Complex *work, int *lwork, int *info) {
+    pcsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+void pzsysv_(const char *uplo, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zsysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+void pzsysv(const char *uplo, int *n, int *nrhs,
+            double _Complex *a, int *ia, int *ja, int *desca,
+            int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
+            double _Complex *work, int *lwork, int *info) {
+    pzsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pssytrf — symmetric indefinite factorization */
+void pssytrf_(const char *uplo, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              int *ipiv, float *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ssytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pssytrf(const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             int *ipiv, float *work, int *lwork, int *info) {
+    pssytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+void pdsytrf_(const char *uplo, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              int *ipiv, double *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pdsytrf(const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             int *ipiv, double *work, int *lwork, int *info) {
+    pdsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+void pchetrf_(const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    chetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pchetrf(const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *work, int *lwork, int *info) {
+    pchetrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+void pzhetrf_(const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zhetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pzhetrf(const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *work, int *lwork, int *info) {
+    pzhetrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+/* pcsytrf / pzsytrf — complex symmetric (not Hermitian) factorization */
+void pcsytrf_(const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    csytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pcsytrf(const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *work, int *lwork, int *info) {
+    pcsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+void pzsytrf_(const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+}
+void pzsytrf(const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *work, int *lwork, int *info) {
+    pzsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
+}
+
+/* pssytrs — symmetric indefinite triangular solve */
+void pssytrs_(const char *uplo, int *n, int *nrhs,
+              float *a, int *ia, int *ja, int *desca,
+              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    ssytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pssytrs(const char *uplo, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
+    pssytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+void pdsytrs_(const char *uplo, int *n, int *nrhs,
+              double *a, int *ia, int *ja, int *desca,
+              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    dsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pdsytrs(const char *uplo, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
+    pdsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+void pchetrs_(const char *uplo, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    chetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pchetrs(const char *uplo, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pchetrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+void pzhetrs_(const char *uplo, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zhetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pzhetrs(const char *uplo, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzhetrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pcsytrs / pzsytrs — complex symmetric (not Hermitian) triangular solve */
+void pcsytrs_(const char *uplo, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    csytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pcsytrs(const char *uplo, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+void pzsytrs_(const char *uplo, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+}
+void pzsytrs(const char *uplo, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pcsytrd / pzsytrd — complex symmetric tridiagonalization (delegate to hetrd) */
+void pcsytrd_(const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float *d, float *e, float _Complex *tau,
+              float _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    chetrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
+}
+void pcsytrd(const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float *d, float *e, float _Complex *tau,
+             float _Complex *work, int *lwork, int *info) {
+    pcsytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+void pzsytrd_(const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double *d, double *e, double _Complex *tau,
+              double _Complex *work, int *lwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zhetrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
+}
+void pzsytrd(const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double *d, double *e, double _Complex *tau,
+             double _Complex *work, int *lwork, int *info) {
+    pzsytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+/* pcsygst / pzsygst — complex symmetric reduce to standard (delegate to hegst) */
+void pcsygst_(int *itype, const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    chegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pcsygst(int *itype, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float *scale, int *info) {
+    pcsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+void pzsygst_(int *itype, const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double *scale, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)scale;
+    int lda = *n; int ldb = *n;
+    zhegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+}
+void pzsygst(int *itype, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double *scale, int *info) {
+    pzsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
+}
+
+/* pcsygv / pzsygv — complex symmetric generalized eigenvalue (delegate to hegv) */
+void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    chegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+}
+void pcsygv(int *itype, const char *jobz, const char *uplo, int *n,
+            float _Complex *a, int *ia, int *ja, int *desca,
+            float _Complex *b, int *ib, int *jb, int *descb,
+            float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcsygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
+}
+
+void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zhegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+}
+void pzsygv(int *itype, const char *jobz, const char *uplo, int *n,
+            double _Complex *a, int *ia, int *ja, int *desca,
+            double _Complex *b, int *ib, int *jb, int *descb,
+            double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzsygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
+}
+
+/* ========================================================================
+ * Batch 10c: Positive-definite band/dense routines
+ * ======================================================================== */
+
+/* pspbsv — band Cholesky driver */
+void pspbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+             float *ab, int *iab, int *jab, int *descab,
+             float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    spbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pspbsv(const char *uplo, int *n, int *kd, int *nrhs,
+            float *ab, int *iab, int *jab, int *descab,
+            float *b, int *ib, int *jb, int *descb, int *info) {
+    pspbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pdpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+             double *ab, int *iab, int *jab, int *descab,
+             double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    dpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pdpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+            double *ab, int *iab, int *jab, int *descab,
+            double *b, int *ib, int *jb, int *descb, int *info) {
+    pdpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pcpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+             float _Complex *ab, int *iab, int *jab, int *descab,
+             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    cpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pcpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+            float _Complex *ab, int *iab, int *jab, int *descab,
+            float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pzpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+             double _Complex *ab, int *iab, int *jab, int *descab,
+             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    zpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pzpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+            double _Complex *ab, int *iab, int *jab, int *descab,
+            double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+/* pspbtrf — band Cholesky factorization */
+void pspbtrf_(const char *uplo, int *n, int *kd,
+              float *ab, int *iab, int *jab, int *descab, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int ldab = *kd + 1;
+    spbtrf_(uplo, n, kd, ab, &ldab, info);
+}
+void pspbtrf(const char *uplo, int *n, int *kd,
+             float *ab, int *iab, int *jab, int *descab, int *info) {
+    pspbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
+}
+
+void pdpbtrf_(const char *uplo, int *n, int *kd,
+              double *ab, int *iab, int *jab, int *descab, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int ldab = *kd + 1;
+    dpbtrf_(uplo, n, kd, ab, &ldab, info);
+}
+void pdpbtrf(const char *uplo, int *n, int *kd,
+             double *ab, int *iab, int *jab, int *descab, int *info) {
+    pdpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
+}
+
+void pcpbtrf_(const char *uplo, int *n, int *kd,
+              float _Complex *ab, int *iab, int *jab, int *descab, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int ldab = *kd + 1;
+    cpbtrf_(uplo, n, kd, ab, &ldab, info);
+}
+void pcpbtrf(const char *uplo, int *n, int *kd,
+             float _Complex *ab, int *iab, int *jab, int *descab, int *info) {
+    pcpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
+}
+
+void pzpbtrf_(const char *uplo, int *n, int *kd,
+              double _Complex *ab, int *iab, int *jab, int *descab, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    int ldab = *kd + 1;
+    zpbtrf_(uplo, n, kd, ab, &ldab, info);
+}
+void pzpbtrf(const char *uplo, int *n, int *kd,
+             double _Complex *ab, int *iab, int *jab, int *descab, int *info) {
+    pzpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
+}
+
+/* pspbtrs — band Cholesky solve */
+void pspbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+              float *ab, int *iab, int *jab, int *descab,
+              float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    spbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pspbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+             float *ab, int *iab, int *jab, int *descab,
+             float *b, int *ib, int *jb, int *descb, int *info) {
+    pspbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pdpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+              double *ab, int *iab, int *jab, int *descab,
+              double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    dpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pdpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+             double *ab, int *iab, int *jab, int *descab,
+             double *b, int *ib, int *jb, int *descb, int *info) {
+    pdpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pcpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+              float _Complex *ab, int *iab, int *jab, int *descab,
+              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    cpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pcpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+             float _Complex *ab, int *iab, int *jab, int *descab,
+             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+void pzpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+              double _Complex *ab, int *iab, int *jab, int *descab,
+              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iab; (void)jab; (void)descab;
+    (void)ib; (void)jb; (void)descb;
+    int ldab = *kd + 1; int ldb = *n;
+    zpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
+}
+void pzpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+             double _Complex *ab, int *iab, int *jab, int *descab,
+             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
+}
+
+/* pspocon — pos-def condition number */
+void pspocon_(const char *uplo, int *n,
+              const float *a, int *ia, int *ja, int *desca,
+              float *anorm, float *rcond,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)liwork;
+    int lda = *n;
+    spocon_(uplo, n, a, &lda, anorm, rcond, work, iwork, info);
+}
+void pspocon(const char *uplo, int *n,
+             const float *a, int *ia, int *ja, int *desca,
+             float *anorm, float *rcond,
+             float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pspocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
+}
+
+void pdpocon_(const char *uplo, int *n,
+              const double *a, int *ia, int *ja, int *desca,
+              double *anorm, double *rcond,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)liwork;
+    int lda = *n;
+    dpocon_(uplo, n, a, &lda, anorm, rcond, work, iwork, info);
+}
+void pdpocon(const char *uplo, int *n,
+             const double *a, int *ia, int *ja, int *desca,
+             double *anorm, double *rcond,
+             double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdpocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
+}
+
+void pcpocon_(const char *uplo, int *n,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              float *anorm, float *rcond,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)lrwork;
+    int lda = *n;
+    cpocon_(uplo, n, a, &lda, anorm, rcond, work, rwork, info);
+}
+void pcpocon(const char *uplo, int *n,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float *anorm, float *rcond,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pcpocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, lrwork, info);
+}
+
+void pzpocon_(const char *uplo, int *n,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              double *anorm, double *rcond,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)lwork; (void)lrwork;
+    int lda = *n;
+    zpocon_(uplo, n, a, &lda, anorm, rcond, work, rwork, info);
+}
+void pzpocon(const char *uplo, int *n,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double *anorm, double *rcond,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pzpocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, lrwork, info);
+}
+
+/* pspoequ — pos-def equilibration */
+void pspoequ_(int *n, const float *a, int *ia, int *ja, int *desca,
+              float *s, float *scond, float *amax, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    spoequ_(n, a, &lda, s, scond, amax, info);
+}
+void pspoequ(int *n, const float *a, int *ia, int *ja, int *desca,
+             float *s, float *scond, float *amax, int *info) {
+    pspoequ_(n, a, ia, ja, desca, s, scond, amax, info);
+}
+
+void pdpoequ_(int *n, const double *a, int *ia, int *ja, int *desca,
+              double *s, double *scond, double *amax, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dpoequ_(n, a, &lda, s, scond, amax, info);
+}
+void pdpoequ(int *n, const double *a, int *ia, int *ja, int *desca,
+             double *s, double *scond, double *amax, int *info) {
+    pdpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
+}
+
+void pcpoequ_(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+              float *s, float *scond, float *amax, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    cpoequ_(n, a, &lda, s, scond, amax, info);
+}
+void pcpoequ(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+             float *s, float *scond, float *amax, int *info) {
+    pcpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
+}
+
+void pzpoequ_(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+              double *s, double *scond, double *amax, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zpoequ_(n, a, &lda, s, scond, amax, info);
+}
+void pzpoequ(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+             double *s, double *scond, double *amax, int *info) {
+    pzpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
+}
+
+/* psporfs — pos-def iterative refinement */
+void psporfs_(const char *uplo, int *n, int *nrhs,
+              const float *a, int *ia, int *ja, int *desca,
+              const float *af, int *iaf, int *jaf, int *descaf,
+              const float *b, int *ib, int *jb, int *descb,
+              float *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    sporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
+}
+void psporfs(const char *uplo, int *n, int *nrhs,
+             const float *a, int *ia, int *ja, int *desca,
+             const float *af, int *iaf, int *jaf, int *descaf,
+             const float *b, int *ib, int *jb, int *descb,
+             float *x, int *ix, int *jx, int *descx,
+             float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    psporfs_(uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pdporfs_(const char *uplo, int *n, int *nrhs,
+              const double *a, int *ia, int *ja, int *desca,
+              const double *af, int *iaf, int *jaf, int *descaf,
+              const double *b, int *ib, int *jb, int *descb,
+              double *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    dporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
+}
+void pdporfs(const char *uplo, int *n, int *nrhs,
+             const double *a, int *ia, int *ja, int *desca,
+             const double *af, int *iaf, int *jaf, int *descaf,
+             const double *b, int *ib, int *jb, int *descb,
+             double *x, int *ix, int *jx, int *descx,
+             double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdporfs_(uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pcporfs_(const char *uplo, int *n, int *nrhs,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              const float _Complex *af, int *iaf, int *jaf, int *descaf,
+              const float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    cporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
+}
+void pcporfs(const char *uplo, int *n, int *nrhs,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *af, int *iaf, int *jaf, int *descaf,
+             const float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *x, int *ix, int *jx, int *descx,
+             float *ferr, float *berr,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pcporfs_(uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+void pzporfs_(const char *uplo, int *n, int *nrhs,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              const double _Complex *af, int *iaf, int *jaf, int *descaf,
+              const double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    zporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
+}
+void pzporfs(const char *uplo, int *n, int *nrhs,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *af, int *iaf, int *jaf, int *descaf,
+             const double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *x, int *ix, int *jx, int *descx,
+             double *ferr, double *berr,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pzporfs_(uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
+             b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+/* psposvx — pos-def expert driver */
+void psposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+              float *a, int *ia, int *ja, int *desca,
+              float *af, int *iaf, int *jaf, int *descaf,
+              char *equed, float *s,
+              float *b, int *ib, int *jb, int *descb,
+              float *x, int *ix, int *jx, int *descx,
+              float *rcond, float *ferr, float *berr,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    sposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
+            b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
+}
+void psposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             float *af, int *iaf, int *jaf, int *descaf,
+             char *equed, float *s,
+             float *b, int *ib, int *jb, int *descb,
+             float *x, int *ix, int *jx, int *descx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    psposvx_(fact, uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, equed, s,
+             b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pdposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+              double *a, int *ia, int *ja, int *desca,
+              double *af, int *iaf, int *jaf, int *descaf,
+              char *equed, double *s,
+              double *b, int *ib, int *jb, int *descb,
+              double *x, int *ix, int *jx, int *descx,
+              double *rcond, double *ferr, double *berr,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)liwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    dposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
+            b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
+}
+void pdposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             double *af, int *iaf, int *jaf, int *descaf,
+             char *equed, double *s,
+             double *b, int *ib, int *jb, int *descb,
+             double *x, int *ix, int *jx, int *descx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdposvx_(fact, uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, equed, s,
+             b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+void pcposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *af, int *iaf, int *jaf, int *descaf,
+              char *equed, float *s,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *x, int *ix, int *jx, int *descx,
+              float *rcond, float *ferr, float *berr,
+              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    cposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
+            b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
+}
+void pcposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *af, int *iaf, int *jaf, int *descaf,
+             char *equed, float *s,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *x, int *ix, int *jx, int *descx,
+             float *rcond, float *ferr, float *berr,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pcposvx_(fact, uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, equed, s,
+             b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+void pzposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *af, int *iaf, int *jaf, int *descaf,
+              char *equed, double *s,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *x, int *ix, int *jx, int *descx,
+              double *rcond, double *ferr, double *berr,
+              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    (void)lwork; (void)lrwork;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    zposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
+            b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
+}
+void pzposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *af, int *iaf, int *jaf, int *descaf,
+             char *equed, double *s,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *x, int *ix, int *jx, int *descx,
+             double *rcond, double *ferr, double *berr,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pzposvx_(fact, uplo, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, equed, s,
+             b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, rwork, lrwork, info);
+}
+
+/* pspotri — pos-def matrix inverse (after Cholesky) */
+void pspotri_(const char *uplo, int *n,
+              float *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    spotri_(uplo, n, a, &lda, info);
+}
+void pspotri(const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca, int *info) {
+    pspotri_(uplo, n, a, ia, ja, desca, info);
+}
+
+void pdpotri_(const char *uplo, int *n,
+              double *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dpotri_(uplo, n, a, &lda, info);
+}
+void pdpotri(const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca, int *info) {
+    pdpotri_(uplo, n, a, ia, ja, desca, info);
+}
+
+void pcpotri_(const char *uplo, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    cpotri_(uplo, n, a, &lda, info);
+}
+void pcpotri(const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pcpotri_(uplo, n, a, ia, ja, desca, info);
+}
+
+void pzpotri_(const char *uplo, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zpotri_(uplo, n, a, &lda, info);
+}
+void pzpotri(const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pzpotri_(uplo, n, a, ia, ja, desca, info);
+}
+
+/* ========================================================================
+ * Batch 10d: Packed pos-def + pos-def tridiagonal routines
+ * ======================================================================== */
+
+/* psppsv — packed pos-def solve */
+void psppsv_(const char *uplo, int *n, int *nrhs,
+             float *ap, int *iap, int *jap, int *descap,
+             float *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iap; (void)jap; (void)descap;
+    (void)ib; (void)jb; (void)descb;
+    int ldb = *n;
+    sppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+}
+void psppsv(const char *uplo, int *n, int *nrhs,
+            float *ap, int *iap, int *jap, int *descap,
+            float *b, int *ib, int *jb, int *descb, int *info) {
+    psppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
+}
+
+void pdppsv_(const char *uplo, int *n, int *nrhs,
+             double *ap, int *iap, int *jap, int *descap,
+             double *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iap; (void)jap; (void)descap;
+    (void)ib; (void)jb; (void)descb;
+    int ldb = *n;
+    dppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+}
+void pdppsv(const char *uplo, int *n, int *nrhs,
+            double *ap, int *iap, int *jap, int *descap,
+            double *b, int *ib, int *jb, int *descb, int *info) {
+    pdppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
+}
+
+void pcppsv_(const char *uplo, int *n, int *nrhs,
+             float _Complex *ap, int *iap, int *jap, int *descap,
+             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iap; (void)jap; (void)descap;
+    (void)ib; (void)jb; (void)descb;
+    int ldb = *n;
+    cppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+}
+void pcppsv(const char *uplo, int *n, int *nrhs,
+            float _Complex *ap, int *iap, int *jap, int *descap,
+            float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
+}
+
+void pzppsv_(const char *uplo, int *n, int *nrhs,
+             double _Complex *ap, int *iap, int *jap, int *descap,
+             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    (void)iap; (void)jap; (void)descap;
+    (void)ib; (void)jb; (void)descb;
+    int ldb = *n;
+    zppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+}
+void pzppsv(const char *uplo, int *n, int *nrhs,
+            double _Complex *ap, int *iap, int *jap, int *descap,
+            double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
+}
+
+/* psptsv — sym pos-def tridiagonal solve */
+void psptsv_(int *n, int *nrhs,
+             float *d, float *e, int *je,
+             float *b, int *ib, int *jb, int *descb,
+             float *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    sptsv_(n, nrhs, d, e, b, &ldb, info);
+}
+void psptsv(int *n, int *nrhs,
+            float *d, float *e, int *je,
+            float *b, int *ib, int *jb, int *descb,
+            float *work, int *lwork, int *info) {
+    psptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pdptsv_(int *n, int *nrhs,
+             double *d, double *e, int *je,
+             double *b, int *ib, int *jb, int *descb,
+             double *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    dptsv_(n, nrhs, d, e, b, &ldb, info);
+}
+void pdptsv(int *n, int *nrhs,
+            double *d, double *e, int *je,
+            double *b, int *ib, int *jb, int *descb,
+            double *work, int *lwork, int *info) {
+    pdptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pcptsv_(int *n, int *nrhs,
+             float *d, float _Complex *e, int *je,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    cptsv_(n, nrhs, d, e, b, &ldb, info);
+}
+void pcptsv(int *n, int *nrhs,
+            float *d, float _Complex *e, int *je,
+            float _Complex *b, int *ib, int *jb, int *descb,
+            float _Complex *work, int *lwork, int *info) {
+    pcptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pzptsv_(int *n, int *nrhs,
+             double *d, double _Complex *e, int *je,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    zptsv_(n, nrhs, d, e, b, &ldb, info);
+}
+void pzptsv(int *n, int *nrhs,
+            double *d, double _Complex *e, int *je,
+            double _Complex *b, int *ib, int *jb, int *descb,
+            double _Complex *work, int *lwork, int *info) {
+    pzptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pspttrf — pos-def tridiagonal Cholesky factorization */
+void pspttrf_(int *n, float *d, float *e, int *info) {
+    spttrf_(n, d, e, info);
+}
+void pspttrf(int *n, float *d, float *e, int *info) {
+    pspttrf_(n, d, e, info);
+}
+
+void pdpttrf_(int *n, double *d, double *e, int *info) {
+    dpttrf_(n, d, e, info);
+}
+void pdpttrf(int *n, double *d, double *e, int *info) {
+    pdpttrf_(n, d, e, info);
+}
+
+void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
+    cpttrf_(n, d, e, info);
+}
+void pcpttrf(int *n, float *d, float _Complex *e, int *info) {
+    pcpttrf_(n, d, e, info);
+}
+
+void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
+    zpttrf_(n, d, e, info);
+}
+void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
+    pzpttrf_(n, d, e, info);
+}
+
+/* pspttrs — pos-def tridiagonal triangular solve */
+void pspttrs_(int *n, int *nrhs,
+              const float *d, const float *e, int *je,
+              float *b, int *ib, int *jb, int *descb,
+              float *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    spttrs_(n, nrhs, d, e, b, &ldb, info);
+}
+void pspttrs(int *n, int *nrhs,
+             const float *d, const float *e, int *je,
+             float *b, int *ib, int *jb, int *descb,
+             float *work, int *lwork, int *info) {
+    pspttrs_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pdpttrs_(int *n, int *nrhs,
+              const double *d, const double *e, int *je,
+              double *b, int *ib, int *jb, int *descb,
+              double *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    dpttrs_(n, nrhs, d, e, b, &ldb, info);
+}
+void pdpttrs(int *n, int *nrhs,
+             const double *d, const double *e, int *je,
+             double *b, int *ib, int *jb, int *descb,
+             double *work, int *lwork, int *info) {
+    pdpttrs_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pcpttrs_(const char *uplo, int *n, int *nrhs,
+              const float *d, const float _Complex *e, int *je,
+              float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    cpttrs_(uplo, n, nrhs, d, e, b, &ldb, info);
+}
+void pcpttrs(const char *uplo, int *n, int *nrhs,
+             const float *d, const float _Complex *e, int *je,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *work, int *lwork, int *info) {
+    pcpttrs_(uplo, n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
+}
+
+void pzpttrs_(const char *uplo, int *n, int *nrhs,
+              const double *d, const double _Complex *e, int *je,
+              double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *work, int *lwork, int *info) {
+    (void)je; (void)ib; (void)jb; (void)descb;
+    (void)lwork; (void)work;
+    int ldb = *n;
+    zpttrs_(uplo, n, nrhs, d, e, b, &ldb, info);
+}
+void pzpttrs(const char *uplo, int *n, int *nrhs,
+             const double *d, const double _Complex *e, int *je,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *work, int *lwork, int *info) {
+    pzpttrs_(uplo, n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
