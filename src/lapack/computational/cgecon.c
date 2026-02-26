@@ -8,3 +8,7 @@ void cgecon_(int *info)
     }
 }
 
+/* cgecon: no-underscore C alias for Fortran-convention cgecon_ */
+void cgecon(int *info) {
+    cgecon_(info);
+}

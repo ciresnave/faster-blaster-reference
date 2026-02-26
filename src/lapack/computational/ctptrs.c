@@ -8,3 +8,7 @@ void ctptrs_(int *info)
     }
 }
 
+/* ctptrs: no-underscore C alias for Fortran-convention ctptrs_ */
+void ctptrs(int *info) {
+    ctptrs_(info);
+}

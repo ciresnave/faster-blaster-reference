@@ -8,3 +8,7 @@ void cstedc_(int *info)
     }
 }
 
+/* cstedc: no-underscore C alias for Fortran-convention cstedc_ */
+void cstedc(int *info) {
+    cstedc_(info);
+}

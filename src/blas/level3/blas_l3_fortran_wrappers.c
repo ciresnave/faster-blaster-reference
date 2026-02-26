@@ -276,3 +276,19 @@ void ztrmm_(char *side, char *uplo, char *transa, char *diag, int *m, int *n,
             double _Complex *alpha, double _Complex *a, int *lda, double _Complex *b, int *ldb) {
     ztrmm_ref(*side, *uplo, *transa, *diag, *m, *n, *alpha, a, *lda, b, *ldb);
 }
+
+/* dtrsm: no-underscore C alias for Fortran-convention dtrsm_ */
+void dtrsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            double *alpha, const double *a, int *lda,
+            double *b, int *ldb) {
+    dtrsm_(side, uplo, transa, diag, m, n, alpha, a, lda, b, ldb);
+}
+
+/* strsm: no-underscore C alias for Fortran-convention strsm_ */
+void strsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            float *alpha, const float *a, int *lda,
+            float *b, int *ldb) {
+    strsm_(side, uplo, transa, diag, m, n, alpha, a, lda, b, ldb);
+}

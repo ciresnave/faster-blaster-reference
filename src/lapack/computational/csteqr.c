@@ -8,3 +8,7 @@ void csteqr_(int *info)
     }
 }
 
+/* csteqr: no-underscore C alias for Fortran-convention csteqr_ */
+void csteqr(int *info) {
+    csteqr_(info);
+}

@@ -4,3 +4,7 @@ LAPACK_AUX void clagv2_(int *n, float _Complex *x, float _Complex *y, float _Com
     *info = 0;
 }
 
+/* clagv2: no-underscore C alias for Fortran-convention clagv2_ */
+void clagv2(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+    clagv2_(n, x, y, z, info);
+}

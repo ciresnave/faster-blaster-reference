@@ -17,3 +17,7 @@ LAPACK_AUX void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, 
     }
 }
 
+/* clacpy: no-underscore C alias for Fortran-convention clacpy_ */
+void clacpy(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
+    clacpy_(uplo, m, n, a, lda, b, ldb);
+}

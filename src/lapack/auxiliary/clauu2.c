@@ -36,3 +36,7 @@ LAPACK_AUX void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *in
     }
 }
 
+/* clauu2: no-underscore C alias for Fortran-convention clauu2_ */
+void clauu2(char *uplo, int *n, float _Complex *a, int *lda, int *info) {
+    clauu2_(uplo, n, a, lda, info);
+}

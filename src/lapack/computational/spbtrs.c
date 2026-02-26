@@ -14,3 +14,9 @@ void spbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, con
         *info = 0;
     } /* stub: not yet implemented */
 }
+
+/* spbtrs: no-underscore C alias for Fortran-convention spbtrs_ */
+void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab, float *b,
+             const int *ldb, int *info) {
+    spbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}

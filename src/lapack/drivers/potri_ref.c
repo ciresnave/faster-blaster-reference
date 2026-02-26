@@ -333,3 +333,13 @@ void dpbtri_(char *uplo, int *n, int *kd, double *ab, int *ldab, int *info)
      * Deferred to Phase 5b
      */
 }
+
+/* dpotri: no-underscore C alias for Fortran-convention dpotri_ */
+void dpotri(char *uplo, int *n, double *a, int *lda, int *info) {
+    dpotri_(uplo, n, a, lda, info);
+}
+
+/* spotri: no-underscore C alias for Fortran-convention spotri_ */
+void spotri(char *uplo, int *n, float *a, int *lda, int *info) {
+    spotri_(uplo, n, a, lda, info);
+}

@@ -8,3 +8,7 @@ void zgttrs_(int *info)
     }
 }
 
+/* zgttrs: no-underscore C alias for Fortran-convention zgttrs_ */
+void zgttrs(int *info) {
+    zgttrs_(info);
+}

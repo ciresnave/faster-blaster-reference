@@ -41,4 +41,8 @@ LAPACK_KERNEL void sgttrf_(const int *n, float *dl, float *d, float *du, float *
   }
 }
 
-
+/* sgttrf: no-underscore C alias for Fortran-convention sgttrf_ */
+void sgttrf(const int *n, float *dl, float *d, float *du, float *du2,
+             int *ipiv, int *info) {
+    sgttrf_(n, dl, d, du, du2, ipiv, info);
+}

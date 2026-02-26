@@ -8,3 +8,7 @@ void ztbrfs_(int *info)
     }
 }
 
+/* ztbrfs: no-underscore C alias for Fortran-convention ztbrfs_ */
+void ztbrfs(int *info) {
+    ztbrfs_(info);
+}

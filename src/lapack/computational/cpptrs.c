@@ -12,3 +12,9 @@ void cpptrs_(const char *uplo, const int *n, const int *nrhs, const float _Compl
         *info = 0;
     } /* stub: not yet implemented */
 }
+
+/* cpptrs: no-underscore C alias for Fortran-convention cpptrs_ */
+void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
+             const int *ldb, int *info) {
+    cpptrs_(uplo, n, nrhs, ap, b, ldb, info);
+}

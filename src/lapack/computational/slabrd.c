@@ -8,3 +8,7 @@ void slabrd_(int *info)
     }
 }
 
+/* slabrd: no-underscore C alias for Fortran-convention slabrd_ */
+void slabrd(int *info) {
+    slabrd_(info);
+}

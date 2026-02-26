@@ -15,3 +15,8 @@ LAPACK_AUX void clatrd_(char *uplo, int *n, int *nb, float _Complex *a, int *lda
     }
 }
 
+/* clatrd: no-underscore C alias for Fortran-convention clatrd_ */
+void clatrd(char *uplo, int *n, int *nb, float _Complex *a, int *lda, float _Complex *e,
+                        float _Complex *tau, float _Complex *w, int *ldw) {
+    clatrd_(uplo, n, nb, a, lda, e, tau, w, ldw);
+}

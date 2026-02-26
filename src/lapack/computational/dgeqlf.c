@@ -58,4 +58,8 @@ LAPACK_KERNEL void dgeqlf_(int *m, int *n, double *A, int *lda, double *tau,
   }
 }
 
-
+/* dgeqlf: no-underscore C alias for Fortran-convention dgeqlf_ */
+void dgeqlf(int *m, int *n, double *A, int *lda, double *tau,
+             double *work, int *lwork, int *info) {
+    dgeqlf_(m, n, A, lda, tau, work, lwork, info);
+}

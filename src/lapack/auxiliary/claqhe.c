@@ -25,3 +25,8 @@ LAPACK_AUX void claqhe_(char *uplo, int *n, float _Complex *a, int *lda, float *
     }
 }
 
+/* claqhe: no-underscore C alias for Fortran-convention claqhe_ */
+void claqhe(char *uplo, int *n, float _Complex *a, int *lda, float *s, float *scond, float *amax,
+                        char *equed) {
+    claqhe_(uplo, n, a, lda, s, scond, amax, equed);
+}

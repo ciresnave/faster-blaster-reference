@@ -8,3 +8,7 @@ void zherfs_(int *info)
     }
 }
 
+/* zherfs: no-underscore C alias for Fortran-convention zherfs_ */
+void zherfs(int *info) {
+    zherfs_(info);
+}

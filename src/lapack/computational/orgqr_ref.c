@@ -150,3 +150,9 @@ void zungqr_(int *m, int *n, int *k,
     /* Phase 5b: Complex orthogonal/unitary matrix generation - Deferred */
 }
 
+/* zungqr: no-underscore C alias for Fortran-convention zungqr_ */
+void zungqr(int *m, int *n, int *k,
+             double _Complex *a, int *lda, const double _Complex *tau,
+             double _Complex *work, int *lwork, int *info) {
+    zungqr_(m, n, k, a, lda, tau, work, lwork, info);
+}

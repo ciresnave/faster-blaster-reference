@@ -8,3 +8,7 @@ void ssbtrf_(int *info)
     }
 }
 
+/* ssbtrf: no-underscore C alias for Fortran-convention ssbtrf_ */
+void ssbtrf(int *info) {
+    ssbtrf_(info);
+}

@@ -8,3 +8,7 @@ void dorg2l_(int *info)
     }
 }
 
+/* dorg2l: no-underscore C alias for Fortran-convention dorg2l_ */
+void dorg2l(int *info) {
+    dorg2l_(info);
+}

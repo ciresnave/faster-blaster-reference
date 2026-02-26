@@ -17,3 +17,8 @@ LAPACK_AUX void zlartv_(int *n, double _Complex *x, int *incx, double _Complex *
     }
 }
 
+/* zlartv: no-underscore C alias for Fortran-convention zlartv_ */
+void zlartv(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy, double *c,
+                        double _Complex *s, int *incc) {
+    zlartv_(n, x, incx, y, incy, c, s, incc);
+}

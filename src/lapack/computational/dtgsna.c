@@ -8,3 +8,7 @@ void dtgsna_(int *info)
     }
 }
 
+/* dtgsna: no-underscore C alias for Fortran-convention dtgsna_ */
+void dtgsna(int *info) {
+    dtgsna_(info);
+}

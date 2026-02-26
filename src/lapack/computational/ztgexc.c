@@ -8,3 +8,7 @@ void ztgexc_(int *info)
     }
 }
 
+/* ztgexc: no-underscore C alias for Fortran-convention ztgexc_ */
+void ztgexc(int *info) {
+    ztgexc_(info);
+}

@@ -14,3 +14,9 @@ void zpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, con
         *info = 0;
     } /* stub: not yet implemented */
 }
+
+/* zpbtrs: no-underscore C alias for Fortran-convention zpbtrs_ */
+void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
+             double _Complex *b, const int *ldb, int *info) {
+    zpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}

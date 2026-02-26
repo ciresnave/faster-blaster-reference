@@ -58,4 +58,8 @@ LAPACK_KERNEL void dgerqf_(int *m, int *n, double *A, int *lda, double *tau,
   }
 }
 
-
+/* dgerqf: no-underscore C alias for Fortran-convention dgerqf_ */
+void dgerqf(int *m, int *n, double *A, int *lda, double *tau,
+             double *work, int *lwork, int *info) {
+    dgerqf_(m, n, A, lda, tau, work, lwork, info);
+}

@@ -8,3 +8,7 @@ void stgsna_(int *info)
     }
 }
 
+/* stgsna: no-underscore C alias for Fortran-convention stgsna_ */
+void stgsna(int *info) {
+    stgsna_(info);
+}

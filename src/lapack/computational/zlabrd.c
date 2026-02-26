@@ -8,3 +8,7 @@ void zlabrd_(int *info)
     }
 }
 
+/* zlabrd: no-underscore C alias for Fortran-convention zlabrd_ */
+void zlabrd(int *info) {
+    zlabrd_(info);
+}

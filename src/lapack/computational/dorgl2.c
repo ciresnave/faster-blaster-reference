@@ -8,3 +8,7 @@ void dorgl2_(int *info)
     }
 }
 
+/* dorgl2: no-underscore C alias for Fortran-convention dorgl2_ */
+void dorgl2(int *info) {
+    dorgl2_(info);
+}

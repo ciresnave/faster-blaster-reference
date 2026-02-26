@@ -114,4 +114,11 @@ LAPACK_KERNEL void slasd2_(const int *nl, const int *nr, const int *sqre, int *k
   }
 }
 
-
+/* slasd2: no-underscore C alias for Fortran-convention slasd2_ */
+void slasd2(const int *nl, const int *nr, const int *sqre, int *k, float *d,
+             float *z, float *alpha, float *beta, float *u, const int *ldu,
+             float *vt, const int *ldvt, float *dsigma, float *u2,
+             const int *ldu2, float *vt2, const int *ldvt2, int *idxp, int *idx,
+             int *idxc, int *idxq, int *coltyp, int *info) {
+    slasd2_(nl, nr, sqre, k, d, z, alpha, beta, u, ldu, vt, ldvt, dsigma, u2, ldu2, vt2, ldvt2, idxp, idx, idxc, idxq, coltyp, info);
+}

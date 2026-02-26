@@ -8,3 +8,7 @@ void chpcon_(int *info)
     }
 }
 
+/* chpcon: no-underscore C alias for Fortran-convention chpcon_ */
+void chpcon(int *info) {
+    chpcon_(info);
+}

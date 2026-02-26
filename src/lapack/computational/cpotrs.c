@@ -66,3 +66,9 @@ LAPACK_KERNEL void cpotrs_(const char *uplo, const int *n, const int *nrhs, cons
         }
     }
 }
+
+/* cpotrs: no-underscore C alias for Fortran-convention cpotrs_ */
+void cpotrs(const char *uplo, const int *n, const int *nrhs, const float_complex *A, const int *lda,
+                           float_complex *B, const int *ldb, int *info) {
+    cpotrs_(uplo, n, nrhs, A, lda, B, ldb, info);
+}

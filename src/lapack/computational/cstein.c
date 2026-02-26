@@ -8,3 +8,7 @@ void cstein_(int *info)
     }
 }
 
+/* cstein: no-underscore C alias for Fortran-convention cstein_ */
+void cstein(int *info) {
+    cstein_(info);
+}

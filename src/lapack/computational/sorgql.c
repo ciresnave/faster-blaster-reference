@@ -83,4 +83,8 @@ LAPACK_KERNEL void sorgql_(const int *m, const int *n, const int *k, float *A, c
   }
 }
 
-
+/* sorgql: no-underscore C alias for Fortran-convention sorgql_ */
+void sorgql(const int *m, const int *n, const int *k, float *A, const int *lda,
+             const float *tau, float *work, const int *lwork, int *info) {
+    sorgql_(m, n, k, A, lda, tau, work, lwork, info);
+}

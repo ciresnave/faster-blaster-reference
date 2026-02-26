@@ -155,3 +155,65 @@ void zppsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex 
         return;
     zpptrs_(uplo, n, nrhs, ap, b, ldb, info);
 }
+
+/* cpbsv: no-underscore C alias for Fortran-convention cpbsv_ */
+void cpbsv(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
+            int *info) {
+    cpbsv_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}
+
+/* cposv: no-underscore C alias for Fortran-convention cposv_ */
+void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info) {
+    cposv_(uplo, n, nrhs, a, lda, b, ldb, info);
+}
+
+/* cppsv: no-underscore C alias for Fortran-convention cppsv_ */
+void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info) {
+    cppsv_(uplo, n, nrhs, ap, b, ldb, info);
+}
+
+/* dpbsv: no-underscore C alias for Fortran-convention dpbsv_ */
+void dpbsv(char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, int *info) {
+    dpbsv_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}
+
+/* dposv: no-underscore C alias for Fortran-convention dposv_ */
+void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info) {
+    dposv_(uplo, n, nrhs, a, lda, b, ldb, info);
+}
+
+/* dppsv: no-underscore C alias for Fortran-convention dppsv_ */
+void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info) {
+    dppsv_(uplo, n, nrhs, ap, b, ldb, info);
+}
+
+/* spbsv: no-underscore C alias for Fortran-convention spbsv_ */
+void spbsv(char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info) {
+    spbsv_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}
+
+/* sposv: no-underscore C alias for Fortran-convention sposv_ */
+void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info) {
+    sposv_(uplo, n, nrhs, a, lda, b, ldb, info);
+}
+
+/* sppsv: no-underscore C alias for Fortran-convention sppsv_ */
+void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info) {
+    sppsv_(uplo, n, nrhs, ap, b, ldb, info);
+}
+
+/* zpbsv: no-underscore C alias for Fortran-convention zpbsv_ */
+void zpbsv(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b, int *ldb,
+            int *info) {
+    zpbsv_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+}
+
+/* zposv: no-underscore C alias for Fortran-convention zposv_ */
+void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
+    zposv_(uplo, n, nrhs, a, lda, b, ldb, info);
+}
+
+/* zppsv: no-underscore C alias for Fortran-convention zppsv_ */
+void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info) {
+    zppsv_(uplo, n, nrhs, ap, b, ldb, info);
+}

@@ -8,3 +8,7 @@ void zgeequ_(int *info)
     }
 }
 
+/* zgeequ: no-underscore C alias for Fortran-convention zgeequ_ */
+void zgeequ(int *info) {
+    zgeequ_(info);
+}

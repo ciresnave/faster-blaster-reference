@@ -8,3 +8,7 @@ void sbdsdc_(int *info)
     }
 }
 
+/* sbdsdc: no-underscore C alias for Fortran-convention sbdsdc_ */
+void sbdsdc(int *info) {
+    sbdsdc_(info);
+}

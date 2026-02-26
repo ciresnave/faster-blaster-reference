@@ -28,4 +28,7 @@ LAPACK_AUX void slaev2_(float *a, float *b, float *c, float *rt1, float *rt2, fl
     }
 }
 
-
+/* slaev2: no-underscore C alias for Fortran-convention slaev2_ */
+void slaev2(float *a, float *b, float *c, float *rt1, float *rt2, float *cs1, float *sn1) {
+    slaev2_(a, b, c, rt1, rt2, cs1, sn1);
+}

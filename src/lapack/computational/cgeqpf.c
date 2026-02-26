@@ -8,3 +8,7 @@ void cgeqpf_(int *info)
     }
 }
 
+/* cgeqpf: no-underscore C alias for Fortran-convention cgeqpf_ */
+void cgeqpf(int *info) {
+    cgeqpf_(info);
+}

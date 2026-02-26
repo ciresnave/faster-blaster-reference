@@ -1,4 +1,4 @@
-﻿#ifndef LAPACK_FORWARD_DECLS_H
+#ifndef LAPACK_FORWARD_DECLS_H
 #define LAPACK_FORWARD_DECLS_H
 
 /* Forward declarations for LAPACK computational routines called by drivers
@@ -100,5 +100,1304 @@ void zsteqr_(char *compz, int *n, double *d, double *e, double _Complex *z, int 
 void zlacgv_(int *n, double _Complex *x, int *incx);
 void clacgv_(int *n, float _Complex *x, int *incx);
 
-#endif /* LAPACK_FORWARD_DECLS_H */
 
+/* === Auto-generated no-underscore LAPACK C aliases === */
+void cbdsqr(int *info);
+void cgbcon(int *info);
+void cgbequ(int *info);
+void cgbmvx();
+void cgbrfs(int *info);
+void cgbsv(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb,
+            int *info);
+void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, float *r_vec, float *c_vec, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info);
+void cgbtrf(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,
+             int *info);
+void cgbtrs(int *info);
+void cgebak(int *info);
+void cgebal(int *info);
+void cgebd2(int *info);
+void cgecon(int *info);
+void cgeequ(int *info);
+void cgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, float _Complex* a, int* lda, int* sdim, float _Complex* w, float _Complex* vs, int* ldvs, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info);
+void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, float _Complex *a, int *lda, float _Complex *w,
+             float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
+             float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info);
+void cgehd2(int *info);
+void cgehrd(int *info);
+void cgelq2(int *info);
+void cgelqf(int *info);
+void cgels(char* trans, int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info);
+void cgelsd(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* iwork, int* info);
+void cgelss(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* info);
+void cgeql2(int *info);
+void cgeqlf(int *info);
+void cgeqp3(int *info);
+void cgeqpf(int *info);
+void cgerfs(int *info);
+void cgerq2(int *info);
+void cgerqf(int *info);
+void cgesvx(char* fact, char* trans, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, int* ipiv, char* equed, float* r, float* c, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info);
+void cggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* liwork, int* bwork, int* info);
+void cggev(char* jobvl, char* jobvr, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, float _Complex* work, int* lwork, float* rwork, int* info);
+void cggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, int* ilo, int* ihi, float* lscale, float* rscale, float* abnrm, float* bbnrm, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* bwork, int* info);
+void cggglm(int* n, int* m, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* d, float _Complex* x, float _Complex* y, float _Complex* work, int* lwork, int* info);
+void cgghrd(int *info);
+void cgglse(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info);
+void cgtcon(int *info);
+void cgtrfs(int *info);
+void cgtsv(int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du,
+            float _Complex *b, int *ldb, int *info);
+void cgtsvx(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl,
+             float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df,
+             float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info);
+void cgttrf(int *info);
+void cgttrs(int *info);
+void chbev(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+            float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info);
+void chbevd(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
+             float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+void chbevx(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work,
+             float *rwork, int *iwork, int *ifail, int *info);
+void chbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab, float _Complex *bb,
+            int *ldbb, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info);
+void chbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab, float _Complex *bb,
+             int *ldbb, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork, float *rwork,
+             int *lrwork, int *iwork, int *liwork, int *info);
+void chbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab,
+             float _Complex *bb, int *ldbb, float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu,
+             float *abstol, int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork,
+             int *iwork, int *ifail, int *info);
+void chbtrf(int *info);
+void checon(int *info);
+void cheevr(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float _Complex *z, int *ldz, int *isuppz,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info);
+void chegst(int *info);
+void cherfs(int *info);
+void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
+            int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
+void chetrf(int *info);
+void chetri(int *info);
+void chetrs(int *info);
+void chpcon(int *info);
+void chpev(int *n, float _Complex *a, int *lda, int *info);
+void chpevd(int *n, float _Complex *a, int *lda, int *info);
+void chpevx(int *n, float _Complex *a, int *lda, int *info);
+void chpgv(int *n, float _Complex *a, int *lda, int *info);
+void chpgvd(int *n, float _Complex *a, int *lda, int *info);
+void chpgvx(int *n, float _Complex *a, int *lda, int *info);
+void chpr2(const char *uplo, const int *n, const float _Complex *alpha, const float _Complex *x, const int *incx,
+            const float _Complex *y, const int *incy, float _Complex *ap);
+void chprfs(int *info);
+void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+void chptrf(int *info);
+void chptri(int *info);
+void chptrs(int *info);
+void clabrd(int *info);
+void cpbcon(int *info);
+void cpbequ(int *info);
+void cpbrfs(int *info);
+void cpbsv(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
+            int *info);
+void cpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float _Complex* ab, int* ldab, float _Complex* afb, int* ldafb, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cpbtrf(int *info);
+void cpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
+             float _Complex *b, const int *ldb, int *info);
+void cpocon(int *info);
+void cpoequ(int *info);
+void cporfs(int *info);
+void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info);
+void cposvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cppcon(int *info);
+void cppequ(int *info);
+void cpprfs(int *info);
+void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
+void cppsvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* ap, float _Complex* afp, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cpptrf(int *info);
+void cpptri(int *info);
+void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
+             const int *ldb, int *info);
+void cptcon(int *info);
+void cptrfs(int *info);
+void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
+void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
+             float *df, float _Complex *ef, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr,
+             float *berr, float _Complex *work, int *info);
+void cpttrf(int *info);
+void cpttrs(int *info);
+void cspcon(int *info);
+void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+void csptrf(int *info);
+void csptri(int *info);
+void csptrs(int *info);
+void cstedc(int *info);
+void cstegr(int *info);
+void cstein(int *info);
+void csycon(int *info);
+void csygst(int *info);
+void csyrfs(int *info);
+void csysv(char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, int* ipiv, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info);
+void csytrd(int *info);
+void csytrf(int *info);
+void csytri(int *info);
+void csytri2(int *info);
+void csytrs(int *info);
+void ctbcon(int *info);
+void ctbrfs(int *info);
+void ctbtrs(int *info);
+void ctgevc(int *info);
+void ctgexc(int *info);
+void ctgsen(int *info);
+void ctgsja(int *info);
+void ctgsna(int *info);
+void ctgsy2(int *info);
+void ctgsyl(int *info);
+void ctpcon(int *info);
+void ctptri(int *info);
+void ctptrs(int *info);
+void ctrcon(int *info);
+void ctrevc(int *info);
+void ctrrfs(int *info);
+void ctzrzf(int *info);
+void cung2l(int *info);
+void cungbr(int *info);
+void cunghr(int *info);
+void cungl2(int *info);
+void cunglq(int *info);
+void cungql(int *info);
+void cungqr(int *info);
+void cungr2(int *info);
+void cungrq(int *info);
+void cungtr(int *info);
+void cunmlq(int *info);
+void cunmql(int *info);
+void cunmqr(int *info);
+void cunmr3(int *info);
+void cunmrq(int *info);
+void cunmrz(int *info);
+void dbdsdc(int *info);
+void dgbequ(int *info);
+void dgebak(int *info);
+void dgebal(int *info);
+void dgebd2(int *info);
+void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
+             double *tauq, double *taup, double *work, int *lwork, int *info);
+void dgeesx();
+void dgeevx();
+void dgehd2(int *info);
+void dgelq2(int *info);
+void dgelsd(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* iwork, int* info);
+void dgelss(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* info);
+void dgeql2(int *info);
+void dgerq2(int *info);
+void dgesdd(char* jobz, int* m, int* n, double* a, int* lda, double* s, double* u, int* ldu, double* vt, int* ldvt, double* work, int* lwork, int* iwork, int* info);
+void dgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double* a, int* lda, double* b, int* ldb, int* sdim, double* alphar, double* alphai, double* beta, double* vsl, int* ldvsl, double* vsr, int* ldvsr, double* work, int* lwork, int* bwork, int* info);
+void dggglm(int* n, int* m, int* p, double* a, int* lda, double* b, int* ldb, double* d, double* x, double* y, double* work, int* lwork, int* info);
+void dgghrd(int *info);
+void dgglse(int* m, int* n, int* p, double* a, int* lda, double* b, int* ldb, double* c, double* d, double* x, double* work, int* lwork, int* info);
+void dhbmv(const char *uplo, const int *n, const int *k, const double *alpha,
+            const double *a, const int *lda, const double *x, const int *incx,
+            const double *beta, double *y, const int *incy);
+void dhseqr(char *job, char *compz, int *n, int *ilo, int *ihi, double *h, int *ldh, double *w, double *z, int *ldz, double *work, int *lwork, int *info);
+void dlabrd(int *info);
+void dlarrf();
+void dlasq1();
+void dlasq2();
+void dlasq3();
+void dorg2l(int *info);
+void dorgl2(int *info);
+void dorglq(int *m, int *n, int *k, double *a, int *lda, double *tau, double *work, int *lwork, int *info);
+void dorgr2(int *info);
+void dormr3(int *info);
+void dormrz(int *info);
+void dpbcon(int *info);
+void dpbequ(int *info);
+void dpbrfs(int *info);
+void dpbsv(char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, int *info);
+void dpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double* ab, int* ldab, double* afb, int* ldafb, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
+void dpbtrf(int *info);
+void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
+             double *b, const int *ldb, int *info);
+void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info);
+void dpotri(char *uplo, int *n, double *a, int *lda, int *info);
+void dppcon(int *info);
+void dppequ(int *info);
+void dpprfs(int *info);
+void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
+void dppsvx(char* fact, char* uplo, int* n, int* nrhs, double* ap, double* afp, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
+void dpptrf(int *info);
+void dpptri(int *info);
+void dpptrs(const char *uplo, const int *n, const int *nrhs, const double *ap, double *b, const int *ldb, int *info);
+void dptcon(int *info);
+void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info);
+void dptsvx(char *fact, int *n, int *nrhs, double *d, double *e,
+             double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr, double *work, int *info);
+void dsbev(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
+            double *w, double *z, int *ldz, double *work, int *info);
+void dsbevd(char* jobz, char* uplo, int* n, int* kd, double* ab, int* ldab, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* liwork, int* info);
+void dsbevx(char* jobz, char* range, char* uplo, int* n, int* kd, double* ab, int* ldab, double* q, int* ldq, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* iwork, int* ifail, int* info);
+void dsbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb, double *w,
+            double *z, int *ldz, double *work, int *info);
+void dsbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb, double *w,
+             double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dsbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb,
+             int *ldbb, double *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol, int *m,
+             double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dsbtrf(int *info);
+void dspcon(int *info);
+void dspev(char *jobz, char *uplo, int *n, double *ap, double *w, double *z, int *ldz, double *work, int *info);
+void dspevd(char *jobz, char *uplo, int *n, double *ap, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dspevx(char *jobz, char *range, char *uplo, int *n, double *ap, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dspgv(int *itype, char *jobz, char *uplo, int *n, double *ap, double *bp, double *w, double *z, int *ldz, double *work, int *info);
+void dspgvd(int *itype, char *jobz, char *uplo, int *n, double *ap, double *bp, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, double *ap, double *bp, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double *b, int *ldb, int *info);
+void dspsvx(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb,
+             double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info);
+void dstegr(int *info);
+void dstevd();
+void dstevr(int *info);
+void dstevx();
+void dsycon(int *info);
+void dsyevd(char *jobz, char *uplo, int *n, double *a, int *lda,
+             double *w, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dsyevr(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
+             int *iwork, int *liwork, int *info);
+void dsyevx(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double *z, int *ldz, double *work, int *lwork,
+             int *iwork, int *ifail, int *info);
+void dsygst(int *info);
+void dsygv(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* info);
+void dsygvd(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* iwork, int* liwork, int* info);
+void dsygvx(int* itype, char* jobz, char* range, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* ifail, int* info);
+void dsysv(char *uplo, int *n, int *nrhs, double *a, int *lda,
+            int *ipiv, double *b, int *ldb, double *work, int *lwork, int *info);
+void dsysvx(char *fact, char *uplo, int *n, int *nrhs,
+             double *a, int *lda, double *af, int *ldaf, int *ipiv,
+             double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *info);
+void dtbcon(int *info);
+void dtbrfs(int *info);
+void dtbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const double *a, const int *lda,
+            double *x, const int *incx);
+void dtbtrs(int *info);
+void dtgevc(int *info);
+void dtgexc(int *info);
+void dtgsen(int *info);
+void dtgsja(int *info);
+void dtgsna(int *info);
+void dtgsy2(int *info);
+void dtgsyl(int *info);
+void dtpcon(int *info);
+void dtptri(int *info);
+void dtptrs(int *info);
+void dtrcon(int *info);
+void dtrevc(int *info);
+void dtrrfs(int *info);
+void dtrsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            double *alpha, const double *a, int *lda,
+            double *b, int *ldb);
+void dtzrzf(int *info);
+void sbdsdc(int *info);
+void sgbequ(int *info);
+void sgebak(int *info);
+void sgebal(int *info);
+void sgebd2(int *info);
+void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
+             float *tauq, float *taup, float *work, int *lwork, int *info);
+void sgecon(int *info);
+void sgeesx();
+void sgeevx();
+void sgehd2(int *info);
+void sgelq2(int *info);
+void sgelsd(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* iwork, int* info);
+void sgelss(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* info);
+void sgeql2(int *info);
+void sgerq2(int *info);
+void sgesdd(char* jobz, int* m, int* n, float* a, int* lda, float* s, float* u, int* ldu, float* vt, int* ldvt, float* work, int* lwork, int* iwork, int* info);
+void sgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float* a, int* lda, float* b, int* ldb, int* sdim, float* alphar, float* alphai, float* beta, float* vsl, int* ldvsl, float* vsr, int* ldvsr, float* work, int* lwork, int* bwork, int* info);
+void sggglm(int* n, int* m, int* p, float* a, int* lda, float* b, int* ldb, float* d, float* x, float* y, float* work, int* lwork, int* info);
+void sgghrd(int *info);
+void sgglse(int* m, int* n, int* p, float* a, int* lda, float* b, int* ldb, float* c, float* d, float* x, float* work, int* lwork, int* info);
+void shbmv(const char *uplo, const int *n, const int *k, const float *alpha,
+            const float *a, const int *lda, const float *x, const int *incx,
+            const float *beta, float *y, const int *incy);
+void shseqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h, int *ldh, float *w, float *z, int *ldz, float *work, int *lwork, int *info);
+void slabrd(int *info);
+void slarrf();
+void slasq1();
+void slasq2();
+void slasq3();
+void sorg2l(int *info);
+void sorgl2(int *info);
+void sorglq(int *m, int *n, int *k, float *a, int *lda, float *tau, float *work, int *lwork, int *info);
+void sorgr2(int *info);
+void sormr3(int *info);
+void sormrz(int *info);
+void spbcon(int *info);
+void spbequ(int *info);
+void spbrfs(int *info);
+void spbsv(char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info);
+void spbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float* ab, int* ldab, float* afb, int* ldafb, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
+void spbtrf(int *info);
+void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab, float *b,
+             const int *ldb, int *info);
+void spocon(int *info);
+void sporfs(int *info);
+void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
+void spotri(char *uplo, int *n, float *a, int *lda, int *info);
+void sppcon(int *info);
+void sppequ(int *info);
+void spprfs(int *info);
+void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
+void sppsvx(char* fact, char* uplo, int* n, int* nrhs, float* ap, float* afp, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
+void spptrf(int *info);
+void spptri(int *info);
+void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info);
+void sptcon(int *info);
+void spteqr(int *info);
+void sptsv(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info);
+void sptsvx(char *fact, int *n, int *nrhs, float *d, float *e,
+             float *df, float *ef, float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr, float *work, int *info);
+void ssbev(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
+            float *w, float *z, int *ldz, float *work, int *info);
+void ssbevd(char* jobz, char* uplo, int* n, int* kd, float* ab, int* ldab, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* liwork, int* info);
+void ssbevx(char* jobz, char* range, char* uplo, int* n, int* kd, float* ab, int* ldab, float* q, int* ldq, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* iwork, int* ifail, int* info);
+void ssbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb, float *w,
+            float *z, int *ldz, float *work, int *info);
+void ssbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb, float *w,
+             float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void ssbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb,
+             float *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z,
+             int *ldz, float *work, int *iwork, int *ifail, int *info);
+void ssbtrf(int *info);
+void sspcon(int *info);
+void sspev(char *jobz, char *uplo, int *n, float *ap, float *w, float *z, int *ldz, float *work, int *info);
+void sspevd(char *jobz, char *uplo, int *n, float *ap, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void sspevx(char *jobz, char *range, char *uplo, int *n, float *ap, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
+void sspgv(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *info);
+void sspgvd(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void sspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, float *ap, float *bp, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
+void ssprfs(int *info);
+void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
+void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
+             int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
+void sstegr(int *info);
+void sstevd();
+void sstevr(int *info);
+void sstevx();
+void ssycon(int *info);
+void ssyevd(char *jobz, char *uplo, int *n, float *a, int *lda,
+             float *w, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void ssyevr(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
+             int *iwork, int *liwork, int *info);
+void ssyevx(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float *z, int *ldz, float *work, int *lwork,
+             int *iwork, int *ifail, int *info);
+void ssygst(int *info);
+void ssygv(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* info);
+void ssygvd(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* iwork, int* liwork, int* info);
+void ssygvx(int* itype, char* jobz, char* range, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* ifail, int* info);
+void ssyrfs(int *info);
+void ssysv(char *uplo, int *n, int *nrhs, float *a, int *lda,
+            int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info);
+void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
+             float *a, int *lda, float *af, int *ldaf, int *ipiv,
+             float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *info);
+void stbcon(int *info);
+void stbrfs(int *info);
+void stbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const float *a, const int *lda,
+            float *x, const int *incx);
+void stbtrs(int *info);
+void stgevc(int *info);
+void stgexc(int *info);
+void stgsen(int *info);
+void stgsja(int *info);
+void stgsna(int *info);
+void stgsy2(int *info);
+void stgsyl(int *info);
+void stpcon(int *info);
+void stptri(int *info);
+void stptrs(int *info);
+void strcon(int *info);
+void strevc(int *info);
+void strrfs(int *info);
+void strsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            float *alpha, const float *a, int *lda,
+            float *b, int *ldb);
+void stzrzf(int *info);
+void zbdsqr(int *info);
+void zgbcon(int *info);
+void zgbequ(int *info);
+void zgbrfs(int *info);
+void zgbsv(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, int *ipiv, double _Complex *b,
+            int *ldb, int *info);
+void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info);
+void zgbtrs(int *info);
+void zgebak(int *info);
+void zgebal(int *info);
+void zgebd2(int *info);
+void zgecon(int *info);
+void zgeequ(int *info);
+void zgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, double _Complex* a, int* lda, int* sdim, double _Complex* w, double _Complex* vs, int* ldvs, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info);
+void zgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, double _Complex *a, int *lda, double _Complex *w,
+             double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,
+             double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info);
+void zgehd2(int *info);
+void zgehrd(int *info);
+void zgelq2(int *info);
+void zgelqf(int *info);
+void zgels(char* trans, int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info);
+void zgelsd(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* iwork, int* info);
+void zgelss(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* info);
+void zgeql2(int *info);
+void zgeqlf(int *info);
+void zgeqp3(int *info);
+void zgeqpf(int *info);
+void zgerfs(int *info);
+void zgerq2(int *info);
+void zgerqf(int *info);
+void zgesvx(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info);
+void zggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* liwork, int* bwork, int* info);
+void zggev(char* jobvl, char* jobvr, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, double _Complex* work, int* lwork, double* rwork, int* info);
+void zggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, int* ilo, int* ihi, double* lscale, double* rscale, double* abnrm, double* bbnrm, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* bwork, int* info);
+void zggglm(int* n, int* m, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* d, double _Complex* x, double _Complex* y, double _Complex* work, int* lwork, int* info);
+void zgghrd(int *info);
+void zgglse(int* m, int* n, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* c, double _Complex* d, double _Complex* x, double _Complex* work, int* lwork, int* info);
+void zgtcon(int *info);
+void zgtrfs(int *info);
+void zgtsv(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du,
+            double _Complex *b, int *ldb, int *info);
+void zgtsvx(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
+             double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df,
+             double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info);
+void zgttrf(int *info);
+void zgttrs(int *info);
+void zhbev(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+            double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
+void zhbevd(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
+             double *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+void zhbevx(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work,
+             double *rwork, int *iwork, int *ifail, int *info);
+void zhbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab, double _Complex *bb,
+            int *ldbb, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
+void zhbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab, double _Complex *bb,
+             int *ldbb, double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork, double *rwork,
+             int *lrwork, int *iwork, int *liwork, int *info);
+void zhbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab,
+             double _Complex *bb, int *ldbb, double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu,
+             double *abstol, int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork,
+             int *iwork, int *ifail, int *info);
+void zhbtrf(int *info);
+void zhecon(int *info);
+void zheevr(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double _Complex *z, int *ldz, int *isuppz,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info);
+void zhegst(int *info);
+void zherfs(int *info);
+void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
+            int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info);
+void zhetrf(int *info);
+void zhetri(int *info);
+void zhetrs(int *info);
+void zhpcon(int *info);
+void zhpev(int *n, double _Complex *a, int *lda, int *info);
+void zhpevd(int *n, double _Complex *a, int *lda, int *info);
+void zhpevx(int *n, double _Complex *a, int *lda, int *info);
+void zhpgv(int *n, double _Complex *a, int *lda, int *info);
+void zhpgvd(int *n, double _Complex *a, int *lda, int *info);
+void zhpgvx(int *n, double _Complex *a, int *lda, int *info);
+void zhpr2(const char *uplo, const int *n, const double _Complex *alpha, const double _Complex *x, const int *incx,
+            const double _Complex *y, const int *incy, double _Complex *ap);
+void zhpsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+void zhptrf(int *info);
+void zhptri(int *info);
+void zhptrs(int *info);
+void zlabrd(int *info);
+void zlacrt(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy);
+void zpbcon(int *info);
+void zpbequ(int *info);
+void zpbrfs(int *info);
+void zpbsv(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b, int *ldb,
+            int *info);
+void zpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double _Complex* ab, int* ldab, double _Complex* afb, int* ldafb, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zpbtrf(int *info);
+void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
+             double _Complex *b, const int *ldb, int *info);
+void zpocon(int *info);
+void zpoequ(int *info);
+void zporfs(int *info);
+void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
+void zposvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zppcon(int *info);
+void zppequ(int *info);
+void zpprfs(int *info);
+void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
+void zppsvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* ap, double _Complex* afp, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zpptrf(int *info);
+void zpptri(int *info);
+void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
+             const int *ldb, int *info);
+void zptcon(int *info);
+void zptrfs(int *info);
+void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
+void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
+             double *df, double _Complex *ef, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr,
+             double *berr, double _Complex *work, int *info);
+void zpttrf(int *info);
+void zpttrs(int *info);
+void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr);
+void zspcon(int *info);
+void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+void zsptrf(int *info);
+void zsptri(int *info);
+void zsptrs(int *info);
+void zstedc(int *info);
+void zstegr(int *info);
+void zstein(int *info);
+void zsycon(int *info);
+void zsygst(int *info);
+void zsyrfs(int *info);
+void zsysv(char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, int* ipiv, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info);
+void zsytrd(int *info);
+void zsytrf(int *info);
+void zsytri(int *info);
+void zsytrs(int *info);
+void ztbcon(int *info);
+void ztbrfs(int *info);
+void ztbtrs(int *info);
+void ztgevc(int *info);
+void ztgexc(int *info);
+void ztgsen(int *info);
+void ztgsja(int *info);
+void ztgsna(int *info);
+void ztgsy2(int *info);
+void ztgsyl(int *info);
+void ztpcon(int *info);
+void ztptri(int *info);
+void ztptrs(int *info);
+void ztrcon(int *info);
+void ztrevc(int *info);
+void ztrrfs(int *info);
+void ztzrzf(int *info);
+void zung2l(int *info);
+void zungbr(int *info);
+void zunghr(int *info);
+void zungl2(int *info);
+void zunglq(int *info);
+void zungql(int *info);
+void zungqr(int *m, int *n, int *k,
+             double _Complex *a, int *lda, const double _Complex *tau,
+             double _Complex *work, int *lwork, int *info);
+void zungr2(int *info);
+void zungrq(int *info);
+void zungtr(int *info);
+void zunmlq(int *info);
+void zunmql(int *info);
+void zunmr3(int *info);
+void zunmrq(int *info);
+void zunmrz(int *info);
+/* === End auto-generated === */
+
+
+/* === Auto-generated no-underscore LAPACK C aliases === */
+void cbdsqr(int *info);
+void cgbcon(int *info);
+void cgbequ(int *info);
+void cgbmvx();
+void cgbrfs(int *info);
+void cgbsv(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb,
+            int *info);
+void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, float *r_vec, float *c_vec, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info);
+void cgbtrf(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,
+             int *info);
+void cgbtrs(int *info);
+void cgebak(int *info);
+void cgebal(int *info);
+void cgebd2(int *info);
+void cgecon(int *info);
+void cgeequ(int *info);
+void cgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, float _Complex* a, int* lda, int* sdim, float _Complex* w, float _Complex* vs, int* ldvs, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info);
+void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, float _Complex *a, int *lda, float _Complex *w,
+             float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
+             float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info);
+void cgehd2(int *info);
+void cgehrd(int *info);
+void cgelq2(int *info);
+void cgelqf(int *info);
+void cgels(char* trans, int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info);
+void cgelsd(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* iwork, int* info);
+void cgelss(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* info);
+void cgeql2(int *info);
+void cgeqlf(int *info);
+void cgeqp3(int *info);
+void cgeqpf(int *info);
+void cgerfs(int *info);
+void cgerq2(int *info);
+void cgerqf(int *info);
+void cgesvx(char* fact, char* trans, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, int* ipiv, char* equed, float* r, float* c, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info);
+void cggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* liwork, int* bwork, int* info);
+void cggev(char* jobvl, char* jobvr, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, float _Complex* work, int* lwork, float* rwork, int* info);
+void cggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, int* ilo, int* ihi, float* lscale, float* rscale, float* abnrm, float* bbnrm, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* bwork, int* info);
+void cggglm(int* n, int* m, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* d, float _Complex* x, float _Complex* y, float _Complex* work, int* lwork, int* info);
+void cgghrd(int *info);
+void cgglse(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info);
+void cgtcon(int *info);
+void cgtrfs(int *info);
+void cgtsv(int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du,
+            float _Complex *b, int *ldb, int *info);
+void cgtsvx(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl,
+             float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df,
+             float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info);
+void cgttrf(int *info);
+void cgttrs(int *info);
+void chbev(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+            float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info);
+void chbevd(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
+             float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+void chbevx(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work,
+             float *rwork, int *iwork, int *ifail, int *info);
+void chbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab, float _Complex *bb,
+            int *ldbb, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info);
+void chbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab, float _Complex *bb,
+             int *ldbb, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork, float *rwork,
+             int *lrwork, int *iwork, int *liwork, int *info);
+void chbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab,
+             float _Complex *bb, int *ldbb, float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu,
+             float *abstol, int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork,
+             int *iwork, int *ifail, int *info);
+void chbtrf(int *info);
+void checon(int *info);
+void cheevr(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float _Complex *z, int *ldz, int *isuppz,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info);
+void chegst(int *info);
+void cherfs(int *info);
+void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
+            int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
+void chetrf(int *info);
+void chetri(int *info);
+void chetrs(int *info);
+void chpcon(int *info);
+void chpev(int *n, float _Complex *a, int *lda, int *info);
+void chpevd(int *n, float _Complex *a, int *lda, int *info);
+void chpevx(int *n, float _Complex *a, int *lda, int *info);
+void chpgv(int *n, float _Complex *a, int *lda, int *info);
+void chpgvd(int *n, float _Complex *a, int *lda, int *info);
+void chpgvx(int *n, float _Complex *a, int *lda, int *info);
+void chpr2(const char *uplo, const int *n, const float _Complex *alpha, const float _Complex *x, const int *incx,
+            const float _Complex *y, const int *incy, float _Complex *ap);
+void chprfs(int *info);
+void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+void chptrf(int *info);
+void chptri(int *info);
+void chptrs(int *info);
+void clabrd(int *info);
+void cpbcon(int *info);
+void cpbequ(int *info);
+void cpbrfs(int *info);
+void cpbsv(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
+            int *info);
+void cpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float _Complex* ab, int* ldab, float _Complex* afb, int* ldafb, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cpbtrf(int *info);
+void cpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
+             float _Complex *b, const int *ldb, int *info);
+void cpocon(int *info);
+void cpoequ(int *info);
+void cporfs(int *info);
+void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info);
+void cposvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cppcon(int *info);
+void cppequ(int *info);
+void cpprfs(int *info);
+void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
+void cppsvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* ap, float _Complex* afp, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+void cpptrf(int *info);
+void cpptri(int *info);
+void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
+             const int *ldb, int *info);
+void cptcon(int *info);
+void cptrfs(int *info);
+void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
+void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
+             float *df, float _Complex *ef, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr,
+             float *berr, float _Complex *work, int *info);
+void cpttrf(int *info);
+void cpttrs(int *info);
+void cspcon(int *info);
+void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+void csptrf(int *info);
+void csptri(int *info);
+void csptrs(int *info);
+void cstedc(int *info);
+void cstegr(int *info);
+void cstein(int *info);
+void csycon(int *info);
+void csygst(int *info);
+void csyrfs(int *info);
+void csysv(char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, int* ipiv, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info);
+void csytrd(int *info);
+void csytrf(int *info);
+void csytri(int *info);
+void csytri2(int *info);
+void csytrs(int *info);
+void ctbcon(int *info);
+void ctbrfs(int *info);
+void ctbtrs(int *info);
+void ctgevc(int *info);
+void ctgexc(int *info);
+void ctgsen(int *info);
+void ctgsja(int *info);
+void ctgsna(int *info);
+void ctgsy2(int *info);
+void ctgsyl(int *info);
+void ctpcon(int *info);
+void ctptri(int *info);
+void ctptrs(int *info);
+void ctrcon(int *info);
+void ctrevc(int *info);
+void ctrrfs(int *info);
+void ctzrzf(int *info);
+void cung2l(int *info);
+void cungbr(int *info);
+void cunghr(int *info);
+void cungl2(int *info);
+void cunglq(int *info);
+void cungql(int *info);
+void cungqr(int *info);
+void cungr2(int *info);
+void cungrq(int *info);
+void cungtr(int *info);
+void cunmlq(int *info);
+void cunmql(int *info);
+void cunmqr(int *info);
+void cunmr3(int *info);
+void cunmrq(int *info);
+void cunmrz(int *info);
+void dbdsdc(int *info);
+void dgbequ(int *info);
+void dgebak(int *info);
+void dgebal(int *info);
+void dgebd2(int *info);
+void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
+             double *tauq, double *taup, double *work, int *lwork, int *info);
+void dgeesx();
+void dgeevx();
+void dgehd2(int *info);
+void dgelq2(int *info);
+void dgelsd(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* iwork, int* info);
+void dgelss(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* info);
+void dgeql2(int *info);
+void dgerq2(int *info);
+void dgesdd(char* jobz, int* m, int* n, double* a, int* lda, double* s, double* u, int* ldu, double* vt, int* ldvt, double* work, int* lwork, int* iwork, int* info);
+void dgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double* a, int* lda, double* b, int* ldb, int* sdim, double* alphar, double* alphai, double* beta, double* vsl, int* ldvsl, double* vsr, int* ldvsr, double* work, int* lwork, int* bwork, int* info);
+void dggglm(int* n, int* m, int* p, double* a, int* lda, double* b, int* ldb, double* d, double* x, double* y, double* work, int* lwork, int* info);
+void dgghrd(int *info);
+void dgglse(int* m, int* n, int* p, double* a, int* lda, double* b, int* ldb, double* c, double* d, double* x, double* work, int* lwork, int* info);
+void dhbmv(const char *uplo, const int *n, const int *k, const double *alpha,
+            const double *a, const int *lda, const double *x, const int *incx,
+            const double *beta, double *y, const int *incy);
+void dhseqr(char *job, char *compz, int *n, int *ilo, int *ihi, double *h, int *ldh, double *w, double *z, int *ldz, double *work, int *lwork, int *info);
+void dlabrd(int *info);
+void dlarrf();
+void dlasq1();
+void dlasq2();
+void dlasq3();
+void dorg2l(int *info);
+void dorgl2(int *info);
+void dorglq(int *m, int *n, int *k, double *a, int *lda, double *tau, double *work, int *lwork, int *info);
+void dorgr2(int *info);
+void dormr3(int *info);
+void dormrz(int *info);
+void dpbcon(int *info);
+void dpbequ(int *info);
+void dpbrfs(int *info);
+void dpbsv(char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, int *info);
+void dpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double* ab, int* ldab, double* afb, int* ldafb, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
+void dpbtrf(int *info);
+void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
+             double *b, const int *ldb, int *info);
+void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info);
+void dpotri(char *uplo, int *n, double *a, int *lda, int *info);
+void dppcon(int *info);
+void dppequ(int *info);
+void dpprfs(int *info);
+void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
+void dppsvx(char* fact, char* uplo, int* n, int* nrhs, double* ap, double* afp, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
+void dpptrf(int *info);
+void dpptri(int *info);
+void dpptrs(const char *uplo, const int *n, const int *nrhs, const double *ap, double *b, const int *ldb, int *info);
+void dptcon(int *info);
+void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info);
+void dptsvx(char *fact, int *n, int *nrhs, double *d, double *e,
+             double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr, double *work, int *info);
+void dsbev(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
+            double *w, double *z, int *ldz, double *work, int *info);
+void dsbevd(char* jobz, char* uplo, int* n, int* kd, double* ab, int* ldab, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* liwork, int* info);
+void dsbevx(char* jobz, char* range, char* uplo, int* n, int* kd, double* ab, int* ldab, double* q, int* ldq, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* iwork, int* ifail, int* info);
+void dsbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb, double *w,
+            double *z, int *ldz, double *work, int *info);
+void dsbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb, double *w,
+             double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dsbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb,
+             int *ldbb, double *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol, int *m,
+             double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dsbtrf(int *info);
+void dspcon(int *info);
+void dspev(char *jobz, char *uplo, int *n, double *ap, double *w, double *z, int *ldz, double *work, int *info);
+void dspevd(char *jobz, char *uplo, int *n, double *ap, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dspevx(char *jobz, char *range, char *uplo, int *n, double *ap, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dspgv(int *itype, char *jobz, char *uplo, int *n, double *ap, double *bp, double *w, double *z, int *ldz, double *work, int *info);
+void dspgvd(int *itype, char *jobz, char *uplo, int *n, double *ap, double *bp, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, double *ap, double *bp, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double *b, int *ldb, int *info);
+void dspsvx(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb,
+             double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info);
+void dstegr(int *info);
+void dstevd();
+void dstevr(int *info);
+void dstevx();
+void dsycon(int *info);
+void dsyevd(char *jobz, char *uplo, int *n, double *a, int *lda,
+             double *w, double *work, int *lwork, int *iwork, int *liwork, int *info);
+void dsyevr(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
+             int *iwork, int *liwork, int *info);
+void dsyevx(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double *z, int *ldz, double *work, int *lwork,
+             int *iwork, int *ifail, int *info);
+void dsygst(int *info);
+void dsygv(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* info);
+void dsygvd(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* iwork, int* liwork, int* info);
+void dsygvx(int* itype, char* jobz, char* range, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* ifail, int* info);
+void dsysv(char *uplo, int *n, int *nrhs, double *a, int *lda,
+            int *ipiv, double *b, int *ldb, double *work, int *lwork, int *info);
+void dsysvx(char *fact, char *uplo, int *n, int *nrhs,
+             double *a, int *lda, double *af, int *ldaf, int *ipiv,
+             double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *info);
+void dtbcon(int *info);
+void dtbrfs(int *info);
+void dtbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const double *a, const int *lda,
+            double *x, const int *incx);
+void dtbtrs(int *info);
+void dtgevc(int *info);
+void dtgexc(int *info);
+void dtgsen(int *info);
+void dtgsja(int *info);
+void dtgsna(int *info);
+void dtgsy2(int *info);
+void dtgsyl(int *info);
+void dtpcon(int *info);
+void dtptri(int *info);
+void dtptrs(int *info);
+void dtrcon(int *info);
+void dtrevc(int *info);
+void dtrrfs(int *info);
+void dtrsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            double *alpha, const double *a, int *lda,
+            double *b, int *ldb);
+void dtzrzf(int *info);
+void sbdsdc(int *info);
+void sgbequ(int *info);
+void sgebak(int *info);
+void sgebal(int *info);
+void sgebd2(int *info);
+void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
+             float *tauq, float *taup, float *work, int *lwork, int *info);
+void sgecon(int *info);
+void sgeesx();
+void sgeevx();
+void sgehd2(int *info);
+void sgelq2(int *info);
+void sgelsd(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* iwork, int* info);
+void sgelss(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* info);
+void sgeql2(int *info);
+void sgerq2(int *info);
+void sgesdd(char* jobz, int* m, int* n, float* a, int* lda, float* s, float* u, int* ldu, float* vt, int* ldvt, float* work, int* lwork, int* iwork, int* info);
+void sgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float* a, int* lda, float* b, int* ldb, int* sdim, float* alphar, float* alphai, float* beta, float* vsl, int* ldvsl, float* vsr, int* ldvsr, float* work, int* lwork, int* bwork, int* info);
+void sggglm(int* n, int* m, int* p, float* a, int* lda, float* b, int* ldb, float* d, float* x, float* y, float* work, int* lwork, int* info);
+void sgghrd(int *info);
+void sgglse(int* m, int* n, int* p, float* a, int* lda, float* b, int* ldb, float* c, float* d, float* x, float* work, int* lwork, int* info);
+void shbmv(const char *uplo, const int *n, const int *k, const float *alpha,
+            const float *a, const int *lda, const float *x, const int *incx,
+            const float *beta, float *y, const int *incy);
+void shseqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h, int *ldh, float *w, float *z, int *ldz, float *work, int *lwork, int *info);
+void slabrd(int *info);
+void slarrf();
+void slasq1();
+void slasq2();
+void slasq3();
+void sorg2l(int *info);
+void sorgl2(int *info);
+void sorglq(int *m, int *n, int *k, float *a, int *lda, float *tau, float *work, int *lwork, int *info);
+void sorgr2(int *info);
+void sormr3(int *info);
+void sormrz(int *info);
+void spbcon(int *info);
+void spbequ(int *info);
+void spbrfs(int *info);
+void spbsv(char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info);
+void spbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float* ab, int* ldab, float* afb, int* ldafb, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
+void spbtrf(int *info);
+void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab, float *b,
+             const int *ldb, int *info);
+void spocon(int *info);
+void sporfs(int *info);
+void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
+void spotri(char *uplo, int *n, float *a, int *lda, int *info);
+void sppcon(int *info);
+void sppequ(int *info);
+void spprfs(int *info);
+void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
+void sppsvx(char* fact, char* uplo, int* n, int* nrhs, float* ap, float* afp, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
+void spptrf(int *info);
+void spptri(int *info);
+void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info);
+void sptcon(int *info);
+void spteqr(int *info);
+void sptsv(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info);
+void sptsvx(char *fact, int *n, int *nrhs, float *d, float *e,
+             float *df, float *ef, float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr, float *work, int *info);
+void ssbev(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
+            float *w, float *z, int *ldz, float *work, int *info);
+void ssbevd(char* jobz, char* uplo, int* n, int* kd, float* ab, int* ldab, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* liwork, int* info);
+void ssbevx(char* jobz, char* range, char* uplo, int* n, int* kd, float* ab, int* ldab, float* q, int* ldq, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* iwork, int* ifail, int* info);
+void ssbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb, float *w,
+            float *z, int *ldz, float *work, int *info);
+void ssbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb, float *w,
+             float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void ssbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb,
+             float *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z,
+             int *ldz, float *work, int *iwork, int *ifail, int *info);
+void ssbtrf(int *info);
+void sspcon(int *info);
+void sspev(char *jobz, char *uplo, int *n, float *ap, float *w, float *z, int *ldz, float *work, int *info);
+void sspevd(char *jobz, char *uplo, int *n, float *ap, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void sspevx(char *jobz, char *range, char *uplo, int *n, float *ap, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
+void sspgv(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *info);
+void sspgvd(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void sspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, float *ap, float *bp, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
+void ssprfs(int *info);
+void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
+void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
+             int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
+void sstegr(int *info);
+void sstevd();
+void sstevr(int *info);
+void sstevx();
+void ssycon(int *info);
+void ssyevd(char *jobz, char *uplo, int *n, float *a, int *lda,
+             float *w, float *work, int *lwork, int *iwork, int *liwork, int *info);
+void ssyevr(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
+             int *iwork, int *liwork, int *info);
+void ssyevx(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
+             float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float *z, int *ldz, float *work, int *lwork,
+             int *iwork, int *ifail, int *info);
+void ssygst(int *info);
+void ssygv(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* info);
+void ssygvd(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* iwork, int* liwork, int* info);
+void ssygvx(int* itype, char* jobz, char* range, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* ifail, int* info);
+void ssyrfs(int *info);
+void ssysv(char *uplo, int *n, int *nrhs, float *a, int *lda,
+            int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info);
+void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
+             float *a, int *lda, float *af, int *ldaf, int *ipiv,
+             float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *info);
+void stbcon(int *info);
+void stbrfs(int *info);
+void stbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const float *a, const int *lda,
+            float *x, const int *incx);
+void stbtrs(int *info);
+void stgevc(int *info);
+void stgexc(int *info);
+void stgsen(int *info);
+void stgsja(int *info);
+void stgsna(int *info);
+void stgsy2(int *info);
+void stgsyl(int *info);
+void stpcon(int *info);
+void stptri(int *info);
+void stptrs(int *info);
+void strcon(int *info);
+void strevc(int *info);
+void strrfs(int *info);
+void strsm(char *side, char *uplo, char *transa, char *diag,
+            int *m, int *n,
+            float *alpha, const float *a, int *lda,
+            float *b, int *ldb);
+void stzrzf(int *info);
+void zbdsqr(int *info);
+void zgbcon(int *info);
+void zgbequ(int *info);
+void zgbrfs(int *info);
+void zgbsv(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, int *ipiv, double _Complex *b,
+            int *ldb, int *info);
+void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info);
+void zgbtrs(int *info);
+void zgebak(int *info);
+void zgebal(int *info);
+void zgebd2(int *info);
+void zgecon(int *info);
+void zgeequ(int *info);
+void zgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, double _Complex* a, int* lda, int* sdim, double _Complex* w, double _Complex* vs, int* ldvs, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info);
+void zgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, double _Complex *a, int *lda, double _Complex *w,
+             double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,
+             double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info);
+void zgehd2(int *info);
+void zgehrd(int *info);
+void zgelq2(int *info);
+void zgelqf(int *info);
+void zgels(char* trans, int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info);
+void zgelsd(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* iwork, int* info);
+void zgelss(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* info);
+void zgeql2(int *info);
+void zgeqlf(int *info);
+void zgeqp3(int *info);
+void zgeqpf(int *info);
+void zgerfs(int *info);
+void zgerq2(int *info);
+void zgerqf(int *info);
+void zgesvx(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info);
+void zggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* liwork, int* bwork, int* info);
+void zggev(char* jobvl, char* jobvr, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, double _Complex* work, int* lwork, double* rwork, int* info);
+void zggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, int* ilo, int* ihi, double* lscale, double* rscale, double* abnrm, double* bbnrm, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* bwork, int* info);
+void zggglm(int* n, int* m, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* d, double _Complex* x, double _Complex* y, double _Complex* work, int* lwork, int* info);
+void zgghrd(int *info);
+void zgglse(int* m, int* n, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* c, double _Complex* d, double _Complex* x, double _Complex* work, int* lwork, int* info);
+void zgtcon(int *info);
+void zgtrfs(int *info);
+void zgtsv(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du,
+            double _Complex *b, int *ldb, int *info);
+void zgtsvx(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
+             double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df,
+             double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info);
+void zgttrf(int *info);
+void zgttrs(int *info);
+void zhbev(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+            double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
+void zhbevd(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
+             double *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+void zhbevx(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work,
+             double *rwork, int *iwork, int *ifail, int *info);
+void zhbgv(char *jobz, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab, double _Complex *bb,
+            int *ldbb, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
+void zhbgvd(char *jobz, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab, double _Complex *bb,
+             int *ldbb, double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork, double *rwork,
+             int *lrwork, int *iwork, int *liwork, int *info);
+void zhbgvx(char *jobz, char *range, char *uplo, int *n, int *ka, int *kb, double _Complex *ab, int *ldab,
+             double _Complex *bb, int *ldbb, double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu,
+             double *abstol, int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork,
+             int *iwork, int *ifail, int *info);
+void zhbtrf(int *info);
+void zhecon(int *info);
+void zheevr(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int *lda,
+             double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double _Complex *z, int *ldz, int *isuppz,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork,
+             int *iwork, int *liwork, int *info);
+void zhegst(int *info);
+void zherfs(int *info);
+void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
+            int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info);
+void zhetrf(int *info);
+void zhetri(int *info);
+void zhetrs(int *info);
+void zhpcon(int *info);
+void zhpev(int *n, double _Complex *a, int *lda, int *info);
+void zhpevd(int *n, double _Complex *a, int *lda, int *info);
+void zhpevx(int *n, double _Complex *a, int *lda, int *info);
+void zhpgv(int *n, double _Complex *a, int *lda, int *info);
+void zhpgvd(int *n, double _Complex *a, int *lda, int *info);
+void zhpgvx(int *n, double _Complex *a, int *lda, int *info);
+void zhpr2(const char *uplo, const int *n, const double _Complex *alpha, const double _Complex *x, const int *incx,
+            const double _Complex *y, const int *incy, double _Complex *ap);
+void zhpsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+void zhptrf(int *info);
+void zhptri(int *info);
+void zhptrs(int *info);
+void zlabrd(int *info);
+void zlacrt(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy);
+void zpbcon(int *info);
+void zpbequ(int *info);
+void zpbrfs(int *info);
+void zpbsv(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b, int *ldb,
+            int *info);
+void zpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double _Complex* ab, int* ldab, double _Complex* afb, int* ldafb, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zpbtrf(int *info);
+void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
+             double _Complex *b, const int *ldb, int *info);
+void zpocon(int *info);
+void zpoequ(int *info);
+void zporfs(int *info);
+void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
+void zposvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zppcon(int *info);
+void zppequ(int *info);
+void zpprfs(int *info);
+void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
+void zppsvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* ap, double _Complex* afp, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+void zpptrf(int *info);
+void zpptri(int *info);
+void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
+             const int *ldb, int *info);
+void zptcon(int *info);
+void zptrfs(int *info);
+void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
+void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
+             double *df, double _Complex *ef, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr,
+             double *berr, double _Complex *work, int *info);
+void zpttrf(int *info);
+void zpttrs(int *info);
+void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr);
+void zspcon(int *info);
+void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+void zsptrf(int *info);
+void zsptri(int *info);
+void zsptrs(int *info);
+void zstedc(int *info);
+void zstegr(int *info);
+void zstein(int *info);
+void zsycon(int *info);
+void zsygst(int *info);
+void zsyrfs(int *info);
+void zsysv(char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, int* ipiv, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info);
+void zsytrd(int *info);
+void zsytrf(int *info);
+void zsytri(int *info);
+void zsytrs(int *info);
+void ztbcon(int *info);
+void ztbrfs(int *info);
+void ztbtrs(int *info);
+void ztgevc(int *info);
+void ztgexc(int *info);
+void ztgsen(int *info);
+void ztgsja(int *info);
+void ztgsna(int *info);
+void ztgsy2(int *info);
+void ztgsyl(int *info);
+void ztpcon(int *info);
+void ztptri(int *info);
+void ztptrs(int *info);
+void ztrcon(int *info);
+void ztrevc(int *info);
+void ztrrfs(int *info);
+void ztzrzf(int *info);
+void zung2l(int *info);
+void zungbr(int *info);
+void zunghr(int *info);
+void zungl2(int *info);
+void zunglq(int *info);
+void zungql(int *info);
+void zungqr(int *m, int *n, int *k,
+             double _Complex *a, int *lda, const double _Complex *tau,
+             double _Complex *work, int *lwork, int *info);
+void zungr2(int *info);
+void zungrq(int *info);
+void zungtr(int *info);
+void zunmlq(int *info);
+void zunmql(int *info);
+void zunmr3(int *info);
+void zunmrq(int *info);
+void zunmrz(int *info);
+/* === End auto-generated === */
+
+
+/* Auto-generated no-underscore LAPACK C aliases */
+void cgesv(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv, _Complex float *b, int *ldb, int *info);
+void csteqr(int *info);
+void dgesv(int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb, int *info);
+void dsteqr();
+void sgesv(int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
+void ssteqr();
+void zgesv(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv, _Complex double *b, int *ldb, int *info);
+void zsteqr(int *info);
+/* end Auto-generated no-underscore LAPACK C aliases */
+
+#endif

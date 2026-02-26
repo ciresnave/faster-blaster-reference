@@ -8,3 +8,7 @@ void ztgsja_(int *info)
     }
 }
 
+/* ztgsja: no-underscore C alias for Fortran-convention ztgsja_ */
+void ztgsja(int *info) {
+    ztgsja_(info);
+}

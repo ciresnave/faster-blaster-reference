@@ -33,3 +33,8 @@ LAPACK_AUX void claqge_(int *m, int *n, float _Complex *a, int *lda, float *r, f
     }
 }
 
+/* claqge: no-underscore C alias for Fortran-convention claqge_ */
+void claqge(int *m, int *n, float _Complex *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+                        float *amax, char *equed) {
+    claqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
+}

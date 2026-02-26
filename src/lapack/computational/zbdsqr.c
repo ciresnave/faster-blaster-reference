@@ -8,3 +8,7 @@ void zbdsqr_(int *info)
     }
 }
 
+/* zbdsqr: no-underscore C alias for Fortran-convention zbdsqr_ */
+void zbdsqr(int *info) {
+    zbdsqr_(info);
+}

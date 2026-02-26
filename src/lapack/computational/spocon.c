@@ -8,3 +8,7 @@ void spocon_(int *info)
     }
 }
 
+/* spocon: no-underscore C alias for Fortran-convention spocon_ */
+void spocon(int *info) {
+    spocon_(info);
+}

@@ -4,3 +4,7 @@ LAPACK_AUX void zlagv2_(int *n, double _Complex *x, double _Complex *y, double _
     *info = 0;
 }
 
+/* zlagv2: no-underscore C alias for Fortran-convention zlagv2_ */
+void zlagv2(int *n, double _Complex *x, double _Complex *y, double _Complex *z, int *info) {
+    zlagv2_(n, x, y, z, info);
+}

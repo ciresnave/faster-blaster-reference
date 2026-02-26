@@ -8,3 +8,7 @@ void cgeequ_(int *info)
     }
 }
 
+/* cgeequ: no-underscore C alias for Fortran-convention cgeequ_ */
+void cgeequ(int *info) {
+    cgeequ_(info);
+}

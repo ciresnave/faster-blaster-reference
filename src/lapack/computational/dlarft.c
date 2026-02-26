@@ -31,4 +31,8 @@ LAPACK_KERNEL void dlarft_(const char *direct, const char *storev, int *n, int *
   }
 }
 
-
+/* dlarft: no-underscore C alias for Fortran-convention dlarft_ */
+void dlarft(const char *direct, const char *storev, int *n, int *k, double *v,
+             int *ldv, double *tau, double *t, int *ldt, int *info) {
+    dlarft_(direct, storev, n, k, v, ldv, tau, t, ldt, info);
+}

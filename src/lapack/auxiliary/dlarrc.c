@@ -4,3 +4,8 @@ LAPACK_AUX void dlarrc_(char *jobt, int *n, double *vl, double *vu, double *d, d
     *m = 0;
 }
 
+/* dlarrc: no-underscore C alias for Fortran-convention dlarrc_ */
+void dlarrc(char *jobt, int *n, double *vl, double *vu, double *d, double *e, double *pivmin, int *isplit,
+                        int *m, int *tlmax, double *lam, int *iwork, int *info) {
+    dlarrc_(jobt, n, vl, vu, d, e, pivmin, isplit, m, tlmax, lam, iwork, info);
+}

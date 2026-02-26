@@ -8,3 +8,7 @@ void zhetrs_(int *info)
     }
 }
 
+/* zhetrs: no-underscore C alias for Fortran-convention zhetrs_ */
+void zhetrs(int *info) {
+    zhetrs_(info);
+}

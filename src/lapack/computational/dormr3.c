@@ -8,3 +8,7 @@ void dormr3_(int *info)
     }
 }
 
+/* dormr3: no-underscore C alias for Fortran-convention dormr3_ */
+void dormr3(int *info) {
+    dormr3_(info);
+}

@@ -8,3 +8,7 @@ void chptri_(int *info)
     }
 }
 
+/* chptri: no-underscore C alias for Fortran-convention chptri_ */
+void chptri(int *info) {
+    chptri_(info);
+}

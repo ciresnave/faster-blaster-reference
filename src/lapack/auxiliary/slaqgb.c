@@ -13,4 +13,8 @@ LAPACK_AUX void slaqgb_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, 
     *equed = 'B';
 }
 
-
+/* slaqgb: no-underscore C alias for Fortran-convention slaqgb_ */
+void slaqgb(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd,
+                        float *colcnd, float *amax, char *equed) {
+    slaqgb_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, equed);
+}

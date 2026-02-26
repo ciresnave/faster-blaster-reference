@@ -7,3 +7,7 @@ LAPACK_AUX void clauum_(char *uplo, int *n, float _Complex *a, int *lda, int *in
     clauu2_(uplo, n, a, lda, info);
 }
 
+/* clauum: no-underscore C alias for Fortran-convention clauum_ */
+void clauum(char *uplo, int *n, float _Complex *a, int *lda, int *info) {
+    clauum_(uplo, n, a, lda, info);
+}

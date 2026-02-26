@@ -8,3 +8,7 @@ void csytrf_(int *info)
     }
 }
 
+/* csytrf: no-underscore C alias for Fortran-convention csytrf_ */
+void csytrf(int *info) {
+    csytrf_(info);
+}

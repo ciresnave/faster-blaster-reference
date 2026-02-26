@@ -8,3 +8,7 @@ void cgbequ_(int *info)
     }
 }
 
+/* cgbequ: no-underscore C alias for Fortran-convention cgbequ_ */
+void cgbequ(int *info) {
+    cgbequ_(info);
+}

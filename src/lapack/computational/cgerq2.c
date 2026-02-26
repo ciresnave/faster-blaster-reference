@@ -8,3 +8,7 @@ void cgerq2_(int *info)
     }
 }
 
+/* cgerq2: no-underscore C alias for Fortran-convention cgerq2_ */
+void cgerq2(int *info) {
+    cgerq2_(info);
+}

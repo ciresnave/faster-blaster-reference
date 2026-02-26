@@ -33,3 +33,8 @@ LAPACK_AUX void zlaqge_(int *m, int *n, double _Complex *a, int *lda, double *r,
     }
 }
 
+/* zlaqge: no-underscore C alias for Fortran-convention zlaqge_ */
+void zlaqge(int *m, int *n, double _Complex *a, int *lda, double *r, double *c, double *rowcnd,
+                        double *colcnd, double *amax, char *equed) {
+    zlaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
+}

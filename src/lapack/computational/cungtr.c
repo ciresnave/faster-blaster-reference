@@ -8,3 +8,7 @@ void cungtr_(int *info)
     }
 }
 
+/* cungtr: no-underscore C alias for Fortran-convention cungtr_ */
+void cungtr(int *info) {
+    cungtr_(info);
+}

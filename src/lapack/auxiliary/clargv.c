@@ -18,3 +18,8 @@ LAPACK_AUX void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y,
     }
 }
 
+/* clargv: no-underscore C alias for Fortran-convention clargv_ */
+void clargv(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
+                        int *incc) {
+    clargv_(n, x, incx, y, incy, c, s, incc);
+}

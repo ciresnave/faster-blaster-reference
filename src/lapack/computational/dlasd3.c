@@ -75,4 +75,10 @@ LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, doubl
   }
 }
 
-
+/* dlasd3: no-underscore C alias for Fortran-convention dlasd3_ */
+void dlasd3(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
+             int *ldq, double *dsigma, double *u, int *ldu, double *u2,
+             int *ldu2, double *vt, int *ldvt, double *vt2, int *ldvt2,
+             int *idxc, int *ctot, double *z, int *info) {
+    dlasd3_(nl, nr, sqre, k, d, q, ldq, dsigma, u, ldu, u2, ldu2, vt, ldvt, vt2, ldvt2, idxc, ctot, z, info);
+}

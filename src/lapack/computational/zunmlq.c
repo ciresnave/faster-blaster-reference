@@ -8,3 +8,7 @@ void zunmlq_(int *info)
     }
 }
 
+/* zunmlq: no-underscore C alias for Fortran-convention zunmlq_ */
+void zunmlq(int *info) {
+    zunmlq_(info);
+}

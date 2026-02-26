@@ -17,3 +17,8 @@ LAPACK_AUX void dlagts_(int *job, int *n, double *a, double *b, double *c, doubl
     }
 }
 
+/* dlagts: no-underscore C alias for Fortran-convention dlagts_ */
+void dlagts(int *job, int *n, double *a, double *b, double *c, double *d, int *in, double *y, double *tol,
+                        int *info) {
+    dlagts_(job, n, a, b, c, d, in, y, tol, info);
+}

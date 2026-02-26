@@ -100,4 +100,9 @@ LAPACK_KERNEL void slasd0_(const int *n, const int *sqre, float *d, const float 
           &iwork[nval], work, info);
 }
 
-
+/* slasd0: no-underscore C alias for Fortran-convention slasd0_ */
+void slasd0(const int *n, const int *sqre, float *d, const float *e, float *u,
+             const int *ldu, float *vt, const int *ldvt, const int *smlsiz,
+             int *iwork, float *work, int *info) {
+    slasd0_(n, sqre, d, e, u, ldu, vt, ldvt, smlsiz, iwork, work, info);
+}

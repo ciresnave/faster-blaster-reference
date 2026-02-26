@@ -86,4 +86,9 @@ LAPACK_KERNEL void dgehrd_(const int *n, const int *ilo, const int *ihi, double 
   }
 }
 
-
+/* dgehrd: no-underscore C alias for Fortran-convention dgehrd_ */
+void dgehrd(const int *n, const int *ilo, const int *ihi, double *A,
+             const int *lda, double *tau, double *work, const int *lwork,
+             int *info) {
+    dgehrd_(n, ilo, ihi, A, lda, tau, work, lwork, info);
+}

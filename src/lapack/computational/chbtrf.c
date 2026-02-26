@@ -8,3 +8,7 @@ void chbtrf_(int *info)
     }
 }
 
+/* chbtrf: no-underscore C alias for Fortran-convention chbtrf_ */
+void chbtrf(int *info) {
+    chbtrf_(info);
+}

@@ -8,3 +8,7 @@ void zpbequ_(int *info)
     }
 }
 
+/* zpbequ: no-underscore C alias for Fortran-convention zpbequ_ */
+void zpbequ(int *info) {
+    zpbequ_(info);
+}

@@ -339,3 +339,51 @@ void zgtsvx_(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
     *info = 0;
     /* Stub: Complex tridiagonal expert solver - Phase 5b */
 }
+
+/* cgbsvx: no-underscore C alias for Fortran-convention cgbsvx_ */
+void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, float *r_vec, float *c_vec, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info) {
+    cgbsvx_(fact, trans, n, kl, ku, nrhs, ab, ldab, afb, ldafb, ipiv, equed, r_vec, c_vec, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, iwork, info);
+}
+
+/* cgtsv: no-underscore C alias for Fortran-convention cgtsv_ */
+void cgtsv(int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du,
+            float _Complex *b, int *ldb, int *info) {
+    cgtsv_(n, nrhs, dl, d, du, b, ldb, info);
+}
+
+/* cgtsvx: no-underscore C alias for Fortran-convention cgtsvx_ */
+void cgtsvx(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl,
+             float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df,
+             float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb,
+             float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+             float _Complex *work, float *rwork, int *iwork, int *info) {
+    cgtsvx_(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, iwork, info);
+}
+
+/* zgbsvx: no-underscore C alias for Fortran-convention zgbsvx_ */
+void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+             double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv,
+             char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info) {
+    zgbsvx_(fact, trans, n, kl, ku, nrhs, ab, ldab, afb, ldafb, ipiv, equed, r_vec, c_vec, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, iwork, info);
+}
+
+/* zgtsv: no-underscore C alias for Fortran-convention zgtsv_ */
+void zgtsv(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du,
+            double _Complex *b, int *ldb, int *info) {
+    zgtsv_(n, nrhs, dl, d, du, b, ldb, info);
+}
+
+/* zgtsvx: no-underscore C alias for Fortran-convention zgtsvx_ */
+void zgtsvx(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
+             double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df,
+             double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb,
+             double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+             double _Complex *work, double *rwork, int *iwork, int *info) {
+    zgtsvx_(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, iwork, info);
+}

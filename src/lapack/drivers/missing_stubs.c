@@ -390,3 +390,283 @@ void zggsvd3_(char* jobu, char* jobv, char* jobq, int* m, int* n, int* p, int* k
 {
     *info = 0;
 }
+
+/* cgeesx: no-underscore C alias for Fortran-convention cgeesx_ */
+void cgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, float _Complex* a, int* lda, int* sdim, float _Complex* w, float _Complex* vs, int* ldvs, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info) {
+    cgeesx_(jobvs, sort, select, sense, n, a, lda, sdim, w, vs, ldvs, rconde, rcondv, work, lwork, rwork, bwork, info);
+}
+
+/* cgels: no-underscore C alias for Fortran-convention cgels_ */
+void cgels(char* trans, int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info) {
+    cgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
+}
+
+/* cgelsd: no-underscore C alias for Fortran-convention cgelsd_ */
+void cgelsd(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* iwork, int* info) {
+    cgelsd_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, iwork, info);
+}
+
+/* cgelss: no-underscore C alias for Fortran-convention cgelss_ */
+void cgelss(int* m, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* s, float* rcond, int* rank, float _Complex* work, int* lwork, float* rwork, int* info) {
+    cgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, info);
+}
+
+/* cgesvx: no-underscore C alias for Fortran-convention cgesvx_ */
+void cgesvx(char* fact, char* trans, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, int* ipiv, char* equed, float* r, float* c, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
+    cgesvx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* cgges: no-underscore C alias for Fortran-convention cgges_ */
+void cgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info) {
+    cgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, rwork, bwork, info);
+}
+
+/* cggesx: no-underscore C alias for Fortran-convention cggesx_ */
+void cggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* liwork, int* bwork, int* info) {
+    cggesx_(jobvsl, jobvsr, sort, selctg, sense, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, rconde, rcondv, work, lwork, rwork, iwork, liwork, bwork, info);
+}
+
+/* cggev: no-underscore C alias for Fortran-convention cggev_ */
+void cggev(char* jobvl, char* jobvr, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, float _Complex* work, int* lwork, float* rwork, int* info) {
+    cggev_(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
+}
+
+/* cggevx: no-underscore C alias for Fortran-convention cggevx_ */
+void cggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, int* ilo, int* ihi, float* lscale, float* rscale, float* abnrm, float* bbnrm, float* rconde, float* rcondv, float _Complex* work, int* lwork, float* rwork, int* iwork, int* bwork, int* info) {
+    cggevx_(balanc, jobvl, jobvr, sense, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv, work, lwork, rwork, iwork, bwork, info);
+}
+
+/* cggglm: no-underscore C alias for Fortran-convention cggglm_ */
+void cggglm(int* n, int* m, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* d, float _Complex* x, float _Complex* y, float _Complex* work, int* lwork, int* info) {
+    cggglm_(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info);
+}
+
+/* cgglse: no-underscore C alias for Fortran-convention cgglse_ */
+void cgglse(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info) {
+    cgglse_(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+}
+
+/* cpbsvx: no-underscore C alias for Fortran-convention cpbsvx_ */
+void cpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float _Complex* ab, int* ldab, float _Complex* afb, int* ldafb, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
+    cpbsvx_(fact, uplo, n, kd, nrhs, ab, ldab, afb, ldafb, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* cposvx: no-underscore C alias for Fortran-convention cposvx_ */
+void cposvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
+    cposvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* cppsvx: no-underscore C alias for Fortran-convention cppsvx_ */
+void cppsvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* ap, float _Complex* afp, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
+    cppsvx_(fact, uplo, n, nrhs, ap, afp, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* csysv: no-underscore C alias for Fortran-convention csysv_ */
+void csysv(char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, int* ipiv, float _Complex* b, int* ldb, float _Complex* work, int* lwork, int* info) {
+    csysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}
+
+/* dgelsd: no-underscore C alias for Fortran-convention dgelsd_ */
+void dgelsd(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* iwork, int* info) {
+    dgelsd_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, iwork, info);
+}
+
+/* dgelss: no-underscore C alias for Fortran-convention dgelss_ */
+void dgelss(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* info) {
+    dgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info);
+}
+
+/* dgesdd: no-underscore C alias for Fortran-convention dgesdd_ */
+void dgesdd(char* jobz, int* m, int* n, double* a, int* lda, double* s, double* u, int* ldu, double* vt, int* ldvt, double* work, int* lwork, int* iwork, int* info) {
+    dgesdd_(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
+}
+
+/* dgges: no-underscore C alias for Fortran-convention dgges_ */
+void dgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double* a, int* lda, double* b, int* ldb, int* sdim, double* alphar, double* alphai, double* beta, double* vsl, int* ldvsl, double* vsr, int* ldvsr, double* work, int* lwork, int* bwork, int* info) {
+    dgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alphar, alphai, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, bwork, info);
+}
+
+/* dggglm: no-underscore C alias for Fortran-convention dggglm_ */
+void dggglm(int* n, int* m, int* p, double* a, int* lda, double* b, int* ldb, double* d, double* x, double* y, double* work, int* lwork, int* info) {
+    dggglm_(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info);
+}
+
+/* dgglse: no-underscore C alias for Fortran-convention dgglse_ */
+void dgglse(int* m, int* n, int* p, double* a, int* lda, double* b, int* ldb, double* c, double* d, double* x, double* work, int* lwork, int* info) {
+    dgglse_(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+}
+
+/* dpbsvx: no-underscore C alias for Fortran-convention dpbsvx_ */
+void dpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double* ab, int* ldab, double* afb, int* ldafb, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info) {
+    dpbsvx_(fact, uplo, n, kd, nrhs, ab, ldab, afb, ldafb, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* dppsvx: no-underscore C alias for Fortran-convention dppsvx_ */
+void dppsvx(char* fact, char* uplo, int* n, int* nrhs, double* ap, double* afp, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info) {
+    dppsvx_(fact, uplo, n, nrhs, ap, afp, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* dsbevd: no-underscore C alias for Fortran-convention dsbevd_ */
+void dsbevd(char* jobz, char* uplo, int* n, int* kd, double* ab, int* ldab, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* liwork, int* info) {
+    dsbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, iwork, liwork, info);
+}
+
+/* dsbevx: no-underscore C alias for Fortran-convention dsbevx_ */
+void dsbevx(char* jobz, char* range, char* uplo, int* n, int* kd, double* ab, int* ldab, double* q, int* ldq, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* iwork, int* ifail, int* info) {
+    dsbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, iwork, ifail, info);
+}
+
+/* dsygv: no-underscore C alias for Fortran-convention dsygv_ */
+void dsygv(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* info) {
+    dsygv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info);
+}
+
+/* dsygvd: no-underscore C alias for Fortran-convention dsygvd_ */
+void dsygvd(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* iwork, int* liwork, int* info) {
+    dsygvd_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info);
+}
+
+/* dsygvx: no-underscore C alias for Fortran-convention dsygvx_ */
+void dsygvx(int* itype, char* jobz, char* range, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* lwork, int* iwork, int* ifail, int* info) {
+    dsygvx_(itype, jobz, range, uplo, n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
+}
+
+/* sgelsd: no-underscore C alias for Fortran-convention sgelsd_ */
+void sgelsd(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* iwork, int* info) {
+    sgelsd_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, iwork, info);
+}
+
+/* sgelss: no-underscore C alias for Fortran-convention sgelss_ */
+void sgelss(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* info) {
+    sgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info);
+}
+
+/* sgesdd: no-underscore C alias for Fortran-convention sgesdd_ */
+void sgesdd(char* jobz, int* m, int* n, float* a, int* lda, float* s, float* u, int* ldu, float* vt, int* ldvt, float* work, int* lwork, int* iwork, int* info) {
+    sgesdd_(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
+}
+
+/* sgges: no-underscore C alias for Fortran-convention sgges_ */
+void sgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float* a, int* lda, float* b, int* ldb, int* sdim, float* alphar, float* alphai, float* beta, float* vsl, int* ldvsl, float* vsr, int* ldvsr, float* work, int* lwork, int* bwork, int* info) {
+    sgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alphar, alphai, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, bwork, info);
+}
+
+/* sggglm: no-underscore C alias for Fortran-convention sggglm_ */
+void sggglm(int* n, int* m, int* p, float* a, int* lda, float* b, int* ldb, float* d, float* x, float* y, float* work, int* lwork, int* info) {
+    sggglm_(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info);
+}
+
+/* sgglse: no-underscore C alias for Fortran-convention sgglse_ */
+void sgglse(int* m, int* n, int* p, float* a, int* lda, float* b, int* ldb, float* c, float* d, float* x, float* work, int* lwork, int* info) {
+    sgglse_(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+}
+
+/* spbsvx: no-underscore C alias for Fortran-convention spbsvx_ */
+void spbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, float* ab, int* ldab, float* afb, int* ldafb, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info) {
+    spbsvx_(fact, uplo, n, kd, nrhs, ab, ldab, afb, ldafb, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* sppsvx: no-underscore C alias for Fortran-convention sppsvx_ */
+void sppsvx(char* fact, char* uplo, int* n, int* nrhs, float* ap, float* afp, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info) {
+    sppsvx_(fact, uplo, n, nrhs, ap, afp, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* ssbevd: no-underscore C alias for Fortran-convention ssbevd_ */
+void ssbevd(char* jobz, char* uplo, int* n, int* kd, float* ab, int* ldab, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* liwork, int* info) {
+    ssbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, iwork, liwork, info);
+}
+
+/* ssbevx: no-underscore C alias for Fortran-convention ssbevx_ */
+void ssbevx(char* jobz, char* range, char* uplo, int* n, int* kd, float* ab, int* ldab, float* q, int* ldq, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* iwork, int* ifail, int* info) {
+    ssbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, iwork, ifail, info);
+}
+
+/* ssygv: no-underscore C alias for Fortran-convention ssygv_ */
+void ssygv(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* info) {
+    ssygv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info);
+}
+
+/* ssygvd: no-underscore C alias for Fortran-convention ssygvd_ */
+void ssygvd(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* iwork, int* liwork, int* info) {
+    ssygvd_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info);
+}
+
+/* ssygvx: no-underscore C alias for Fortran-convention ssygvx_ */
+void ssygvx(int* itype, char* jobz, char* range, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* ifail, int* info) {
+    ssygvx_(itype, jobz, range, uplo, n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
+}
+
+/* zgeesx: no-underscore C alias for Fortran-convention zgeesx_ */
+void zgeesx(char* jobvs, char* sort, void* select, char* sense, int* n, double _Complex* a, int* lda, int* sdim, double _Complex* w, double _Complex* vs, int* ldvs, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info) {
+    zgeesx_(jobvs, sort, select, sense, n, a, lda, sdim, w, vs, ldvs, rconde, rcondv, work, lwork, rwork, bwork, info);
+}
+
+/* zgels: no-underscore C alias for Fortran-convention zgels_ */
+void zgels(char* trans, int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info) {
+    zgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
+}
+
+/* zgelsd: no-underscore C alias for Fortran-convention zgelsd_ */
+void zgelsd(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* iwork, int* info) {
+    zgelsd_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, iwork, info);
+}
+
+/* zgelss: no-underscore C alias for Fortran-convention zgelss_ */
+void zgelss(int* m, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* b, int* ldb, double* s, double* rcond, int* rank, double _Complex* work, int* lwork, double* rwork, int* info) {
+    zgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, info);
+}
+
+/* zgesvx: no-underscore C alias for Fortran-convention zgesvx_ */
+void zgesvx(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
+    zgesvx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* zgges: no-underscore C alias for Fortran-convention zgges_ */
+void zgges(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double _Complex* work, int* lwork, double* rwork, int* bwork, int* info) {
+    zgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, rwork, bwork, info);
+}
+
+/* zggesx: no-underscore C alias for Fortran-convention zggesx_ */
+void zggesx(char* jobvsl, char* jobvsr, char* sort, void* selctg, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* liwork, int* bwork, int* info) {
+    zggesx_(jobvsl, jobvsr, sort, selctg, sense, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, rconde, rcondv, work, lwork, rwork, iwork, liwork, bwork, info);
+}
+
+/* zggev: no-underscore C alias for Fortran-convention zggev_ */
+void zggev(char* jobvl, char* jobvr, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, double _Complex* work, int* lwork, double* rwork, int* info) {
+    zggev_(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
+}
+
+/* zggevx: no-underscore C alias for Fortran-convention zggevx_ */
+void zggevx(char* balanc, char* jobvl, char* jobvr, char* sense, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, int* ilo, int* ihi, double* lscale, double* rscale, double* abnrm, double* bbnrm, double* rconde, double* rcondv, double _Complex* work, int* lwork, double* rwork, int* iwork, int* bwork, int* info) {
+    zggevx_(balanc, jobvl, jobvr, sense, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv, work, lwork, rwork, iwork, bwork, info);
+}
+
+/* zggglm: no-underscore C alias for Fortran-convention zggglm_ */
+void zggglm(int* n, int* m, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* d, double _Complex* x, double _Complex* y, double _Complex* work, int* lwork, int* info) {
+    zggglm_(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info);
+}
+
+/* zgglse: no-underscore C alias for Fortran-convention zgglse_ */
+void zgglse(int* m, int* n, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* c, double _Complex* d, double _Complex* x, double _Complex* work, int* lwork, int* info) {
+    zgglse_(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info);
+}
+
+/* zpbsvx: no-underscore C alias for Fortran-convention zpbsvx_ */
+void zpbsvx(char* fact, char* uplo, int* n, int* kd, int* nrhs, double _Complex* ab, int* ldab, double _Complex* afb, int* ldafb, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
+    zpbsvx_(fact, uplo, n, kd, nrhs, ab, ldab, afb, ldafb, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* zposvx: no-underscore C alias for Fortran-convention zposvx_ */
+void zposvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
+    zposvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* zppsvx: no-underscore C alias for Fortran-convention zppsvx_ */
+void zppsvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* ap, double _Complex* afp, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
+    zppsvx_(fact, uplo, n, nrhs, ap, afp, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+}
+
+/* zsysv: no-underscore C alias for Fortran-convention zsysv_ */
+void zsysv(char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, int* ipiv, double _Complex* b, int* ldb, double _Complex* work, int* lwork, int* info) {
+    zsysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}

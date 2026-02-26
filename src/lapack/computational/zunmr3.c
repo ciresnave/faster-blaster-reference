@@ -8,3 +8,7 @@ void zunmr3_(int *info)
     }
 }
 
+/* zunmr3: no-underscore C alias for Fortran-convention zunmr3_ */
+void zunmr3(int *info) {
+    zunmr3_(info);
+}

@@ -8,3 +8,7 @@ void zpoequ_(int *info)
     }
 }
 
+/* zpoequ: no-underscore C alias for Fortran-convention zpoequ_ */
+void zpoequ(int *info) {
+    zpoequ_(info);
+}

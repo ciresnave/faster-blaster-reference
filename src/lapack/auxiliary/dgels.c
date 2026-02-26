@@ -98,3 +98,9 @@ LAPACK_AUX void dgels_(char *trans, int *m, int *n, int *nrhs, double *a, int *l
         }
     }
 }
+
+/* dgels: no-underscore C alias for Fortran-convention dgels_ */
+void dgels(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
+                       int *lwork, int *info) {
+    dgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
+}

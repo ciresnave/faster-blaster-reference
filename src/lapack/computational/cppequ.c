@@ -8,3 +8,7 @@ void cppequ_(int *info)
     }
 }
 
+/* cppequ: no-underscore C alias for Fortran-convention cppequ_ */
+void cppequ(int *info) {
+    cppequ_(info);
+}

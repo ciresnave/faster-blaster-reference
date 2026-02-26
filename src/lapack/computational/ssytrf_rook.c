@@ -285,4 +285,8 @@ LAPACK_KERNEL void ssytrf_rook_(const char *uplo, const int *n, float *a, const 
   }
 }
 
-
+/* ssytrf_rook: no-underscore C alias for Fortran-convention ssytrf_rook_ */
+void ssytrf_rook(const char *uplo, const int *n, float *a, const int *lda,
+                  int *ipiv, float *work, const int *lwork, int *info) {
+    ssytrf_rook_(uplo, n, a, lda, ipiv, work, lwork, info);
+}

@@ -10,3 +10,7 @@ LAPACK_AUX void dlatrz_(int *m, int *n, int *l, double *a, int *lda, double *tau
     }
 }
 
+/* dlatrz: no-underscore C alias for Fortran-convention dlatrz_ */
+void dlatrz(int *m, int *n, int *l, double *a, int *lda, double *tau, double *work) {
+    dlatrz_(m, n, l, a, lda, tau, work);
+}

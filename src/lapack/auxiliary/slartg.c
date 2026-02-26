@@ -32,4 +32,7 @@ LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
     }
 }
 
-
+/* slartg: no-underscore C alias for Fortran-convention slartg_ */
+void slartg(float *f, float *g, float *cs, float *sn, float *r) {
+    slartg_(f, g, cs, sn, r);
+}

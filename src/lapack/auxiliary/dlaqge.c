@@ -33,4 +33,8 @@ LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *
     }
 }
 
-
+/* dlaqge: no-underscore C alias for Fortran-convention dlaqge_ */
+void dlaqge(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
+                        double *amax, char *equed) {
+    dlaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
+}

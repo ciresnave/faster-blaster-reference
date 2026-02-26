@@ -8,3 +8,7 @@ void ssyrfs_(int *info)
     }
 }
 
+/* ssyrfs: no-underscore C alias for Fortran-convention ssyrfs_ */
+void ssyrfs(int *info) {
+    ssyrfs_(info);
+}

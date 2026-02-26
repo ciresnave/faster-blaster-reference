@@ -17,3 +17,7 @@ LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx
     }
 }
 
+/* clapmt: no-underscore C alias for Fortran-convention clapmt_ */
+void clapmt(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
+    clapmt_(forwrd, m, n, x, ldx, k);
+}

@@ -8,3 +8,7 @@ void ssygst_(int *info)
     }
 }
 
+/* ssygst: no-underscore C alias for Fortran-convention ssygst_ */
+void ssygst(int *info) {
+    ssygst_(info);
+}

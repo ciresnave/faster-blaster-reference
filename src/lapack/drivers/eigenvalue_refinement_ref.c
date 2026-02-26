@@ -67,4 +67,12 @@ void ztrexc_(char *compz, int *n, double _Complex *t, int *ldt, double _Complex 
     *info = 0;
 }
 
+/* dhseqr: no-underscore C alias for Fortran-convention dhseqr_ */
+void dhseqr(char *job, char *compz, int *n, int *ilo, int *ihi, double *h, int *ldh, double *w, double *z, int *ldz, double *work, int *lwork, int *info) {
+    dhseqr_(job, compz, n, ilo, ihi, h, ldh, w, z, ldz, work, lwork, info);
+}
 
+/* shseqr: no-underscore C alias for Fortran-convention shseqr_ */
+void shseqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h, int *ldh, float *w, float *z, int *ldz, float *work, int *lwork, int *info) {
+    shseqr_(job, compz, n, ilo, ihi, h, ldh, w, z, ldz, work, lwork, info);
+}

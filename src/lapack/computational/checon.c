@@ -8,3 +8,7 @@ void checon_(int *info)
     }
 }
 
+/* checon: no-underscore C alias for Fortran-convention checon_ */
+void checon(int *info) {
+    checon_(info);
+}

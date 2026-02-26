@@ -8,3 +8,7 @@ void dtgsyl_(int *info)
     }
 }
 
+/* dtgsyl: no-underscore C alias for Fortran-convention dtgsyl_ */
+void dtgsyl(int *info) {
+    dtgsyl_(info);
+}

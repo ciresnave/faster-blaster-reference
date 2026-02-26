@@ -8,3 +8,7 @@ void zsptri_(int *info)
     }
 }
 
+/* zsptri: no-underscore C alias for Fortran-convention zsptri_ */
+void zsptri(int *info) {
+    zsptri_(info);
+}

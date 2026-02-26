@@ -8,3 +8,7 @@ void sorgl2_(int *info)
     }
 }
 
+/* sorgl2: no-underscore C alias for Fortran-convention sorgl2_ */
+void sorgl2(int *info) {
+    sorgl2_(info);
+}

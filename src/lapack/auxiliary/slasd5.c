@@ -4,3 +4,7 @@ LAPACK_AUX void slasd5_(int *i, float *d, float *z, float *delta, float *rho, fl
     *dsigma = 0.0f;
 }
 
+/* slasd5: no-underscore C alias for Fortran-convention slasd5_ */
+void slasd5(int *i, float *d, float *z, float *delta, float *rho, float *dsigma, float *work) {
+    slasd5_(i, d, z, delta, rho, dsigma, work);
+}

@@ -8,3 +8,7 @@ void sporfs_(int *info)
     }
 }
 
+/* sporfs: no-underscore C alias for Fortran-convention sporfs_ */
+void sporfs(int *info) {
+    sporfs_(info);
+}

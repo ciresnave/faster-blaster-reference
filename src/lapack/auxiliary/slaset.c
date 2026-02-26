@@ -30,5 +30,8 @@ LAPACK_AUX void slaset_(char *uplo, int *m, int *n, float *alpha,
   }
 }
 
-
-
+/* slaset: no-underscore C alias for Fortran-convention slaset_ */
+void slaset(char *uplo, int *m, int *n, float *alpha,
+                           float *beta, float *a, int *lda) {
+    slaset_(uplo, m, n, alpha, beta, a, lda);
+}

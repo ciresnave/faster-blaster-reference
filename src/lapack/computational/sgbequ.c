@@ -8,3 +8,7 @@ void sgbequ_(int *info)
     }
 }
 
+/* sgbequ: no-underscore C alias for Fortran-convention sgbequ_ */
+void sgbequ(int *info) {
+    sgbequ_(info);
+}

@@ -484,3 +484,20 @@ void zgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
     /* Stub: Expert complex general eigenvalue solver - Phase 5b */
 }
 
+/* cgeevx: no-underscore C alias for Fortran-convention cgeevx_ */
+void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, float _Complex *a, int *lda, float _Complex *w,
+             float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
+             float *rcondv, float _Complex *work, int *lwork, float *rwork, int *info) {
+    cgeevx_(balanc, jobvl, jobvr, sense, n, a, lda, w, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv, work, lwork, rwork, info);
+}
+
+/* zgeevx: no-underscore C alias for Fortran-convention zgeevx_ */
+void zgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+             int *n, double _Complex *a, int *lda, double _Complex *w,
+             double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
+             int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,
+             double *rcondv, double _Complex *work, int *lwork, double *rwork, int *info) {
+    zgeevx_(balanc, jobvl, jobvr, sense, n, a, lda, w, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv, work, lwork, rwork, info);
+}

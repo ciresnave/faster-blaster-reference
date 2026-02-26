@@ -68,4 +68,10 @@ LAPACK_KERNEL void stprfs_(const char *uplo, const char *trans, const char *diag
   }
 }
 
-
+/* stprfs: no-underscore C alias for Fortran-convention stprfs_ */
+void stprfs(const char *uplo, const char *trans, const char *diag, int *n,
+             int *nrhs, float *ap, float *b, int *ldb, float *x, int *ldx,
+             float *ferr, float *berr, float *work, int *lwork, int *iwork,
+             int *info) {
+    stprfs_(uplo, trans, diag, n, nrhs, ap, b, ldb, x, ldx, ferr, berr, work, lwork, iwork, info);
+}

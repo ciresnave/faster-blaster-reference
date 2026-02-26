@@ -8,3 +8,7 @@ void sgebd2_(int *info)
     }
 }
 
+/* sgebd2: no-underscore C alias for Fortran-convention sgebd2_ */
+void sgebd2(int *info) {
+    sgebd2_(info);
+}

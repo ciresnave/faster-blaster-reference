@@ -73,3 +73,14 @@ LAPACK_AUX void dlascl_(const char *type, const int *kl, const int *ku, const do
     }
 }
 
+/* dlascl: no-underscore C alias for Fortran-convention dlascl_ */
+void dlascl(const char *type, const int *kl, const int *ku, const double *cfrom, const double *cto,
+                        const int *m, const int *n, double *A, const int *lda, int *info) {
+    dlascl_(type, kl, ku, cfrom, cto, m, n, A, lda, info);
+}
+
+/* slascl: no-underscore C alias for Fortran-convention slascl_ */
+void slascl(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
+                        const int *m, const int *n, float *A, const int *lda, int *info) {
+    slascl_(type, kl, ku, cfrom, cto, m, n, A, lda, info);
+}

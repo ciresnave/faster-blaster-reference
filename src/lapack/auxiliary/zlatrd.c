@@ -15,3 +15,8 @@ LAPACK_AUX void zlatrd_(char *uplo, int *n, int *nb, double _Complex *a, int *ld
     }
 }
 
+/* zlatrd: no-underscore C alias for Fortran-convention zlatrd_ */
+void zlatrd(char *uplo, int *n, int *nb, double _Complex *a, int *lda, double _Complex *e,
+                        double _Complex *tau, double _Complex *w, int *ldw) {
+    zlatrd_(uplo, n, nb, a, lda, e, tau, w, ldw);
+}

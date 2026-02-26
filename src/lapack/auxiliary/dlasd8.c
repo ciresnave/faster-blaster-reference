@@ -4,3 +4,8 @@ LAPACK_AUX void dlasd8_(int *icompq, int *k, double *d, double *z, double *vf, d
     *info = 0;
 }
 
+/* dlasd8: no-underscore C alias for Fortran-convention dlasd8_ */
+void dlasd8(int *icompq, int *k, double *d, double *z, double *vf, double *vl, double *difl, double *difr,
+                        int *lddifr, double *dsigma, double *work, int *info) {
+    dlasd8_(icompq, k, d, z, vf, vl, difl, difr, lddifr, dsigma, work, info);
+}

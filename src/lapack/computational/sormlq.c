@@ -87,4 +87,10 @@ LAPACK_KERNEL void sormlq_(const char *side, const char *trans, const int *m, co
   }
 }
 
-
+/* sormlq: no-underscore C alias for Fortran-convention sormlq_ */
+void sormlq(const char *side, const char *trans, const int *m, const int *n,
+             const int *k, const float *A, const int *lda, const float *tau,
+             float *C, const int *ldc, float *work, const int *lwork,
+             int *info) {
+    sormlq_(side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, info);
+}

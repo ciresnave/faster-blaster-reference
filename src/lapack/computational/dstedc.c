@@ -136,4 +136,9 @@ LAPACK_KERNEL void dstedc_(const char *compz, const int *n, double *d, double *e
   }
 }
 
-
+/* dstedc: no-underscore C alias for Fortran-convention dstedc_ */
+void dstedc(const char *compz, const int *n, double *d, double *e, double *z,
+             const int *ldz, double *work, const int *lwork, int *iwork,
+             const int *liwork, int *info) {
+    dstedc_(compz, n, d, e, z, ldz, work, lwork, iwork, liwork, info);
+}

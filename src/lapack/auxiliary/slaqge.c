@@ -33,4 +33,8 @@ LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r, float *c, 
     }
 }
 
-
+/* slaqge: no-underscore C alias for Fortran-convention slaqge_ */
+void slaqge(int *m, int *n, float *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+                        float *amax, char *equed) {
+    slaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
+}

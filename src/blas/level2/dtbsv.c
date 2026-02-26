@@ -11,3 +11,9 @@ void dtbsv_(const char *uplo, const char *trans, const char *diag,
     dtbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
 }
 
+/* dtbsv: no-underscore C alias for Fortran-convention dtbsv_ */
+void dtbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const double *a, const int *lda,
+            double *x, const int *incx) {
+    dtbsv_(uplo, trans, diag, n, k, a, lda, x, incx);
+}

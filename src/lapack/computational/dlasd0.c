@@ -87,4 +87,9 @@ LAPACK_KERNEL void dlasd0_(const int *n, const int *sqre, double *d, const doubl
           &iwork[nval], work, info);
 }
 
-
+/* dlasd0: no-underscore C alias for Fortran-convention dlasd0_ */
+void dlasd0(const int *n, const int *sqre, double *d, const double *e,
+             double *u, const int *ldu, double *vt, const int *ldvt,
+             const int *smlsiz, int *iwork, double *work, int *info) {
+    dlasd0_(n, sqre, d, e, u, ldu, vt, ldvt, smlsiz, iwork, work, info);
+}

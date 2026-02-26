@@ -39,4 +39,9 @@ LAPACK_KERNEL void dlartv_(const int *n, double *x, const int *incx, double *y,
   }
 }
 
-
+/* dlartv: no-underscore C alias for Fortran-convention dlartv_ */
+void dlartv(const int *n, double *x, const int *incx, double *y,
+             const int *incy, const double *c, const int *incc, const double *s,
+             const int *incs) {
+    dlartv_(n, x, incx, y, incy, c, incc, s, incs);
+}

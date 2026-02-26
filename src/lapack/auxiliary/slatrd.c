@@ -13,3 +13,7 @@ LAPACK_AUX void slatrd_(char *uplo, int *n, int *nb, float *a, int *lda, float *
     }
 }
 
+/* slatrd: no-underscore C alias for Fortran-convention slatrd_ */
+void slatrd(char *uplo, int *n, int *nb, float *a, int *lda, float *e, float *tau, float *w, int *ldw) {
+    slatrd_(uplo, n, nb, a, lda, e, tau, w, ldw);
+}

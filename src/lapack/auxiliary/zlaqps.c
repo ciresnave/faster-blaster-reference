@@ -5,3 +5,8 @@ LAPACK_AUX void zlaqps_(char *uplo, int *n, double _Complex *a, int *lda, double
     *equed = 'N';
 }
 
+/* zlaqps: no-underscore C alias for Fortran-convention zlaqps_ */
+void zlaqps(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+                        double _Complex *amax, char *equed) {
+    zlaqps_(uplo, n, a, lda, s, scond, amax, equed);
+}

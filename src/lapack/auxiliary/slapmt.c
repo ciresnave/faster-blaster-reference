@@ -16,3 +16,7 @@ LAPACK_AUX void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k)
     }
 }
 
+/* slapmt: no-underscore C alias for Fortran-convention slapmt_ */
+void slapmt(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
+    slapmt_(forwrd, m, n, x, ldx, k);
+}

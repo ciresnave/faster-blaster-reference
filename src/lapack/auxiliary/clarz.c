@@ -4,3 +4,8 @@ LAPACK_AUX void clarz_(char *side, char *trans, int *m, int *n, int *l, float _C
                        float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work, int *lwork) {
 }
 
+/* clarz: no-underscore C alias for Fortran-convention clarz_ */
+void clarz(char *side, char *trans, int *m, int *n, int *l, float _Complex *a, int *lda,
+                       float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work, int *lwork) {
+    clarz_(side, trans, m, n, l, a, lda, tau, c, ldc, work, lwork);
+}

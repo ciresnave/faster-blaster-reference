@@ -60,4 +60,8 @@ LAPACK_KERNEL void dlarfg_(int *n, double *alpha, double *x, int *incx,
   *alpha = beta;
 }
 
-
+/* dlarfg: no-underscore C alias for Fortran-convention dlarfg_ */
+void dlarfg(int *n, double *alpha, double *x, int *incx,
+             double *tau) {
+    dlarfg_(n, alpha, x, incx, tau);
+}

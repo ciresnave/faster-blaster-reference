@@ -19,5 +19,8 @@ LAPACK_AUX void slarge_(int *n, float *a, int *lda, int *iseed, float *work,
   *info = 0;
 }
 
-
-
+/* slarge: no-underscore C alias for Fortran-convention slarge_ */
+void slarge(int *n, float *a, int *lda, int *iseed, float *work,
+                           int *info) {
+    slarge_(n, a, lda, iseed, work, info);
+}

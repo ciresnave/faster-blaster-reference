@@ -8,3 +8,7 @@ void ctgsy2_(int *info)
     }
 }
 
+/* ctgsy2: no-underscore C alias for Fortran-convention ctgsy2_ */
+void ctgsy2(int *info) {
+    ctgsy2_(info);
+}

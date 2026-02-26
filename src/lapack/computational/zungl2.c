@@ -8,3 +8,7 @@ void zungl2_(int *info)
     }
 }
 
+/* zungl2: no-underscore C alias for Fortran-convention zungl2_ */
+void zungl2(int *info) {
+    zungl2_(info);
+}

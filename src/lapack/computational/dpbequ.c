@@ -8,3 +8,7 @@ void dpbequ_(int *info)
     }
 }
 
+/* dpbequ: no-underscore C alias for Fortran-convention dpbequ_ */
+void dpbequ(int *info) {
+    dpbequ_(info);
+}

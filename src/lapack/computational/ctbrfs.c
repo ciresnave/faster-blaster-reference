@@ -8,3 +8,7 @@ void ctbrfs_(int *info)
     }
 }
 
+/* ctbrfs: no-underscore C alias for Fortran-convention ctbrfs_ */
+void ctbrfs(int *info) {
+    ctbrfs_(info);
+}

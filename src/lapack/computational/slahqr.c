@@ -35,4 +35,9 @@ LAPACK_KERNEL void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, f
   *info = 0;
 }
 
-
+/* slahqr: no-underscore C alias for Fortran-convention slahqr_ */
+void slahqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
+             int *ldh, float *wr, float *wi, int *iloz, int *ihiz, float *z,
+             int *ldz, int *info) {
+    slahqr_(job, compz, n, ilo, ihi, h, ldh, wr, wi, iloz, ihiz, z, ldz, info);
+}

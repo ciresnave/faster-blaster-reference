@@ -8,3 +8,7 @@ void cunghr_(int *info)
     }
 }
 
+/* cunghr: no-underscore C alias for Fortran-convention cunghr_ */
+void cunghr(int *info) {
+    cunghr_(info);
+}

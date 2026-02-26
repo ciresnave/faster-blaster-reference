@@ -84,4 +84,9 @@ LAPACK_KERNEL void dorgql_(const int *m, const int *n, const int *k, double *A,
   }
 }
 
-
+/* dorgql: no-underscore C alias for Fortran-convention dorgql_ */
+void dorgql(const int *m, const int *n, const int *k, double *A,
+             const int *lda, const double *tau, double *work, const int *lwork,
+             int *info) {
+    dorgql_(m, n, k, A, lda, tau, work, lwork, info);
+}

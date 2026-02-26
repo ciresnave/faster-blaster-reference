@@ -10,3 +10,8 @@ LAPACK_AUX void slagtm_(char *trans, int *n, int *nrhs, float *alpha, float *dl,
     }
 }
 
+/* slagtm: no-underscore C alias for Fortran-convention slagtm_ */
+void slagtm(char *trans, int *n, int *nrhs, float *alpha, float *dl, float *d, float *du, float *x,
+                        int *ldx, float *beta, float *b, int *ldb) {
+    slagtm_(trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb);
+}

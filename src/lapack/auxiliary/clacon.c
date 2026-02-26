@@ -88,3 +88,17 @@ LAPACK_AUX void dlacon_(int *n, double *v, double *x, double *est, int *kase) {
     }
 }
 
+/* clacon: no-underscore C alias for Fortran-convention clacon_ */
+void clacon(int *n, float_complex *v, float_complex *x, float *est, int *kase) {
+    clacon_(n, v, x, est, kase);
+}
+
+/* dlacon: no-underscore C alias for Fortran-convention dlacon_ */
+void dlacon(int *n, double *v, double *x, double *est, int *kase) {
+    dlacon_(n, v, x, est, kase);
+}
+
+/* slacon: no-underscore C alias for Fortran-convention slacon_ */
+void slacon(int *n, float *v, float *x, float *est, int *kase) {
+    slacon_(n, v, x, est, kase);
+}

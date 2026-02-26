@@ -95,4 +95,11 @@ LAPACK_KERNEL void sstebz_(const char *range, const char *order, const int *n,
   isplit[0] = n_val;
 }
 
-
+/* sstebz: no-underscore C alias for Fortran-convention sstebz_ */
+void sstebz(const char *range, const char *order, const int *n,
+             const float *vl, const float *vu, const int *il, const int *iu,
+             const float *abstol, const float *d, const float *e, int *m,
+             int *nsplit, float *w, int *iblock, int *isplit, float *work,
+             int *iwork, int *info) {
+    sstebz_(range, order, n, vl, vu, il, iu, abstol, d, e, m, nsplit, w, iblock, isplit, work, iwork, info);
+}

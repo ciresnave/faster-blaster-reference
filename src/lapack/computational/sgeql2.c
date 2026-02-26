@@ -8,3 +8,7 @@ void sgeql2_(int *info)
     }
 }
 
+/* sgeql2: no-underscore C alias for Fortran-convention sgeql2_ */
+void sgeql2(int *info) {
+    sgeql2_(info);
+}

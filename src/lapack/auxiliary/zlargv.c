@@ -18,3 +18,8 @@ LAPACK_AUX void zlargv_(int *n, double _Complex *x, int *incx, double _Complex *
     }
 }
 
+/* zlargv: no-underscore C alias for Fortran-convention zlargv_ */
+void zlargv(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy, double *c,
+                        double _Complex *s, int *incc) {
+    zlargv_(n, x, incx, y, incy, c, s, incc);
+}

@@ -8,3 +8,7 @@ void chetrs_(int *info)
     }
 }
 
+/* chetrs: no-underscore C alias for Fortran-convention chetrs_ */
+void chetrs(int *info) {
+    chetrs_(info);
+}

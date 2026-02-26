@@ -30,4 +30,8 @@ LAPACK_KERNEL void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml,
   }
 }
 
-
+/* dlasdt: no-underscore C alias for Fortran-convention dlasdt_ */
+void dlasdt(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
+             int *msub) {
+    dlasdt_(n, lvl, lnode, inode, ndiml, ndimr, msub);
+}

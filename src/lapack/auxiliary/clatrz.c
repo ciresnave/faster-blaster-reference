@@ -12,3 +12,8 @@ LAPACK_AUX void clatrz_(int *m, int *n, int *l, float _Complex *a, int *lda, flo
     }
 }
 
+/* clatrz: no-underscore C alias for Fortran-convention clatrz_ */
+void clatrz(int *m, int *n, int *l, float _Complex *a, int *lda, float _Complex *tau,
+                        float _Complex *work) {
+    clatrz_(m, n, l, a, lda, tau, work);
+}

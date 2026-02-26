@@ -8,3 +8,7 @@ void zstedc_(int *info)
     }
 }
 
+/* zstedc: no-underscore C alias for Fortran-convention zstedc_ */
+void zstedc(int *info) {
+    zstedc_(info);
+}

@@ -8,3 +8,7 @@ void sormrz_(int *info)
     }
 }
 
+/* sormrz: no-underscore C alias for Fortran-convention sormrz_ */
+void sormrz(int *info) {
+    sormrz_(info);
+}

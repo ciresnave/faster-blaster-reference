@@ -8,3 +8,7 @@ void sormr3_(int *info)
     }
 }
 
+/* sormr3: no-underscore C alias for Fortran-convention sormr3_ */
+void sormr3(int *info) {
+    sormr3_(info);
+}

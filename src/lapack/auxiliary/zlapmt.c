@@ -17,3 +17,7 @@ LAPACK_AUX void zlapmt_(int *forwrd, int *m, int *n, double _Complex *x, int *ld
     }
 }
 
+/* zlapmt: no-underscore C alias for Fortran-convention zlapmt_ */
+void zlapmt(int *forwrd, int *m, int *n, double _Complex *x, int *ldx, int *k) {
+    zlapmt_(forwrd, m, n, x, ldx, k);
+}

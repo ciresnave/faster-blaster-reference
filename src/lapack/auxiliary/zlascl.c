@@ -17,3 +17,8 @@ LAPACK_AUX void zlascl_(char *type, int *kl, int *ku, double _Complex *cfrom, do
     }
 }
 
+/* zlascl: no-underscore C alias for Fortran-convention zlascl_ */
+void zlascl(char *type, int *kl, int *ku, double _Complex *cfrom, double _Complex *cto, int *m, int *n,
+                        double _Complex *a, int *lda, int *info) {
+    zlascl_(type, kl, ku, cfrom, cto, m, n, a, lda, info);
+}

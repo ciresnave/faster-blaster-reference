@@ -88,4 +88,9 @@ LAPACK_KERNEL void sorgbr_(const char *vect, const int *m, const int *n, const i
   }
 }
 
-
+/* sorgbr: no-underscore C alias for Fortran-convention sorgbr_ */
+void sorgbr(const char *vect, const int *m, const int *n, const int *k,
+             float *a, const int *lda, const float *tau, float *work,
+             const int *lwork, int *info) {
+    sorgbr_(vect, m, n, k, a, lda, tau, work, lwork, info);
+}

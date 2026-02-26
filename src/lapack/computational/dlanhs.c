@@ -34,4 +34,8 @@ LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double
   }
 }
 
-
+/* dlanhs: no-underscore C alias for Fortran-convention dlanhs_ */
+void dlanhs(const char *norm, int *n, double *a, int *lda, double *work,
+             double *result) {
+    dlanhs_(norm, n, a, lda, work, result);
+}

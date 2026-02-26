@@ -8,3 +8,7 @@ void dsbtrf_(int *info)
     }
 }
 
+/* dsbtrf: no-underscore C alias for Fortran-convention dsbtrf_ */
+void dsbtrf(int *info) {
+    dsbtrf_(info);
+}

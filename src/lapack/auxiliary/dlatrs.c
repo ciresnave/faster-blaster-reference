@@ -13,3 +13,8 @@ LAPACK_AUX void dlatrs_(char *uplo, char *trans, char *diag, char *normin, int *
     }
 }
 
+/* dlatrs: no-underscore C alias for Fortran-convention dlatrs_ */
+void dlatrs(char *uplo, char *trans, char *diag, char *normin, int *n, double *a, int *lda, double *x,
+                        double *scale, double *cnorm, int *info) {
+    dlatrs_(uplo, trans, diag, normin, n, a, lda, x, scale, cnorm, info);
+}

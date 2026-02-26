@@ -8,3 +8,7 @@ void dtgexc_(int *info)
     }
 }
 
+/* dtgexc: no-underscore C alias for Fortran-convention dtgexc_ */
+void dtgexc(int *info) {
+    dtgexc_(info);
+}

@@ -8,3 +8,7 @@ void clabrd_(int *info)
     }
 }
 
+/* clabrd: no-underscore C alias for Fortran-convention clabrd_ */
+void clabrd(int *info) {
+    clabrd_(info);
+}

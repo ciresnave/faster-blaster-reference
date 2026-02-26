@@ -88,4 +88,10 @@ LAPACK_KERNEL void dormrq_(const char *side, const char *trans, const int *m, co
   }
 }
 
-
+/* dormrq: no-underscore C alias for Fortran-convention dormrq_ */
+void dormrq(const char *side, const char *trans, const int *m, const int *n,
+             const int *k, const double *A, const int *lda, const double *tau,
+             double *C, const int *ldc, double *work, const int *lwork,
+             int *info) {
+    dormrq_(side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, info);
+}

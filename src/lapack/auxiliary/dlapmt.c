@@ -16,3 +16,7 @@ LAPACK_AUX void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k
     }
 }
 
+/* dlapmt: no-underscore C alias for Fortran-convention dlapmt_ */
+void dlapmt(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
+    dlapmt_(forwrd, m, n, x, ldx, k);
+}

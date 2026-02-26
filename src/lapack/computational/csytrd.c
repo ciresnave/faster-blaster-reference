@@ -8,3 +8,7 @@ void csytrd_(int *info)
     }
 }
 
+/* csytrd: no-underscore C alias for Fortran-convention csytrd_ */
+void csytrd(int *info) {
+    csytrd_(info);
+}

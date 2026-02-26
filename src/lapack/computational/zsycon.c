@@ -8,3 +8,7 @@ void zsycon_(int *info)
     }
 }
 
+/* zsycon: no-underscore C alias for Fortran-convention zsycon_ */
+void zsycon(int *info) {
+    zsycon_(info);
+}

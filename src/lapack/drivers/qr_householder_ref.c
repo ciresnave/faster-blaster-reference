@@ -67,4 +67,12 @@ void zungqr_(int *n, double _Complex *a, int *lda, int *info)
     *info = 0;
 }
 
+/* dorglq: no-underscore C alias for Fortran-convention dorglq_ */
+void dorglq(int *m, int *n, int *k, double *a, int *lda, double *tau, double *work, int *lwork, int *info) {
+    dorglq_(m, n, k, a, lda, tau, work, lwork, info);
+}
 
+/* sorglq: no-underscore C alias for Fortran-convention sorglq_ */
+void sorglq(int *m, int *n, int *k, float *a, int *lda, float *tau, float *work, int *lwork, int *info) {
+    sorglq_(m, n, k, a, lda, tau, work, lwork, info);
+}

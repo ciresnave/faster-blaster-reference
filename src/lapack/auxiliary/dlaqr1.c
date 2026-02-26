@@ -4,3 +4,7 @@ LAPACK_AUX void dlaqr1_(int *n, double *h, int *ldh, double *sr, double *si, dou
     *ci = 0.0;
 }
 
+/* dlaqr1: no-underscore C alias for Fortran-convention dlaqr1_ */
+void dlaqr1(int *n, double *h, int *ldh, double *sr, double *si, double *cr, double *ci) {
+    dlaqr1_(n, h, ldh, sr, si, cr, ci);
+}

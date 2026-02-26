@@ -41,4 +41,9 @@ LAPACK_KERNEL void dlasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *
   }
 }
 
-
+/* dlasdq: no-underscore C alias for Fortran-convention dlasdq_ */
+void dlasdq(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
+             double *d, double *e, double *vt, int *ldvt, double *u, int *ldu,
+             double *c, int *ldc, double *work, int *info) {
+    dlasdq_(uplo, sqre, n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info);
+}

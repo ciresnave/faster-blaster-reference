@@ -5,3 +5,7 @@ LAPACK_AUX void slauum_(char *uplo, int *n, float *a, int *lda, int *info) {
     slauu2_(uplo, n, a, lda, info);
 }
 
+/* slauum: no-underscore C alias for Fortran-convention slauum_ */
+void slauum(char *uplo, int *n, float *a, int *lda, int *info) {
+    slauum_(uplo, n, a, lda, info);
+}

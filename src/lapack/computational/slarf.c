@@ -72,4 +72,9 @@ LAPACK_KERNEL void slarf_(const char *side, const int *m, const int *n, const fl
   }
 }
 
-
+/* slarf: no-underscore C alias for Fortran-convention slarf_ */
+void slarf(const char *side, const int *m, const int *n, const float *v,
+            const int *incv, const float *tau, float *c, const int *ldc,
+            float *work) {
+    slarf_(side, m, n, v, incv, tau, c, ldc, work);
+}

@@ -4,3 +4,7 @@ LAPACK_AUX void clags2_(int *n, float _Complex *x, float _Complex *y, float _Com
     *info = 0;
 }
 
+/* clags2: no-underscore C alias for Fortran-convention clags2_ */
+void clags2(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+    clags2_(n, x, y, z, info);
+}

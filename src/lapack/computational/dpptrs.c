@@ -11,3 +11,8 @@ void dpptrs_(const char *uplo, const int *n, const int *nrhs, const double *ap, 
         *info = 0;
     } /* stub: not yet implemented */
 }
+
+/* dpptrs: no-underscore C alias for Fortran-convention dpptrs_ */
+void dpptrs(const char *uplo, const int *n, const int *nrhs, const double *ap, double *b, const int *ldb, int *info) {
+    dpptrs_(uplo, n, nrhs, ap, b, ldb, info);
+}

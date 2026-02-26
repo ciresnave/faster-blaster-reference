@@ -218,3 +218,44 @@ void zhpsvx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *ap, dou
     /* Stub: Expert variant - Phase 5b */
 }
 
+/* chpsv: no-underscore C alias for Fortran-convention chpsv_ */
+void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
+    chpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}
+
+/* cspsv: no-underscore C alias for Fortran-convention cspsv_ */
+void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
+    cspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}
+
+/* dspsv: no-underscore C alias for Fortran-convention dspsv_ */
+void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double *b, int *ldb, int *info) {
+    dspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}
+
+/* dspsvx: no-underscore C alias for Fortran-convention dspsvx_ */
+void dspsvx(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb,
+             double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info) {
+    dspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* sspsv: no-underscore C alias for Fortran-convention sspsv_ */
+void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info) {
+    sspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}
+
+/* sspsvx: no-underscore C alias for Fortran-convention sspsvx_ */
+void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
+             int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info) {
+    sspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+}
+
+/* zhpsv: no-underscore C alias for Fortran-convention zhpsv_ */
+void zhpsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
+    zhpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}
+
+/* zspsv: no-underscore C alias for Fortran-convention zspsv_ */
+void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
+    zspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+}

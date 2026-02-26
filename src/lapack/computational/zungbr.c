@@ -8,3 +8,7 @@ void zungbr_(int *info)
     }
 }
 
+/* zungbr: no-underscore C alias for Fortran-convention zungbr_ */
+void zungbr(int *info) {
+    zungbr_(info);
+}

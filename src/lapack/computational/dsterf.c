@@ -123,4 +123,7 @@ LAPACK_KERNEL void dsterf_(const int *n, double *d, double *e, int *info) {
   }
 }
 
-
+/* dsterf: no-underscore C alias for Fortran-convention dsterf_ */
+void dsterf(const int *n, double *d, double *e, int *info) {
+    dsterf_(n, d, e, info);
+}

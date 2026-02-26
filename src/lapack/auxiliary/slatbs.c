@@ -9,3 +9,8 @@ LAPACK_AUX void slatbs_(char *uplo, char *trans, char *diag, char *normin, int *
         return;
 }
 
+/* slatbs: no-underscore C alias for Fortran-convention slatbs_ */
+void slatbs(char *uplo, char *trans, char *diag, char *normin, int *n, int *kd, float *ab, int *ldab,
+                        float *x, float *scale, float *cnorm, int *info) {
+    slatbs_(uplo, trans, diag, normin, n, kd, ab, ldab, x, scale, cnorm, info);
+}

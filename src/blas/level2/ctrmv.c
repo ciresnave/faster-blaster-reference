@@ -96,3 +96,8 @@ BLAS_L2_KERNEL void ctrmv_(char *uplo, char *trans, char *diag, int *n, float_co
     ctrmv_ref(*uplo, *trans, *diag, *n, a, *lda, x, *incx);
 }
 
+/* ctrmv: no-underscore C alias for Fortran-convention ctrmv_ */
+void ctrmv(char *uplo, char *trans, char *diag, int *n, float_complex *a, int *lda, float_complex *x,
+                           int *incx) {
+    ctrmv_(uplo, trans, diag, n, a, lda, x, incx);
+}

@@ -59,3 +59,15 @@ void zgbsv_(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab,
         return;
     zgbtrs_(&trans, n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
 }
+
+/* cgbsv: no-underscore C alias for Fortran-convention cgbsv_ */
+void cgbsv(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb,
+            int *info) {
+    cgbsv_(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
+}
+
+/* zgbsv: no-underscore C alias for Fortran-convention zgbsv_ */
+void zgbsv(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, int *ipiv, double _Complex *b,
+            int *ldb, int *info) {
+    zgbsv_(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
+}

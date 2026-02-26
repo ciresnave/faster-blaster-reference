@@ -14,3 +14,8 @@ LAPACK_AUX void clacrt_(int *n, float _Complex *cx, int *incx, float _Complex *c
     }
 }
 
+/* clacrt: no-underscore C alias for Fortran-convention clacrt_ */
+void clacrt(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, float _Complex *c,
+                        float _Complex *s) {
+    clacrt_(n, cx, incx, cy, incy, c, s);
+}

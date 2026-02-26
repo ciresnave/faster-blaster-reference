@@ -8,3 +8,7 @@ void dstevr_(int *info)
     }
 }
 
+/* dstevr: no-underscore C alias for Fortran-convention dstevr_ */
+void dstevr(int *info) {
+    dstevr_(info);
+}

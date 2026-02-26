@@ -35,4 +35,10 @@ LAPACK_KERNEL void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d
   }
 }
 
-
+/* slasda: no-underscore C alias for Fortran-convention slasda_ */
+void slasda(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e,
+             float *u, int *ldu, float *vt, int *ldvt, int *k, float *difl,
+             float *difr, float *z, float *zw, float *work, int *iwork,
+             int *info) {
+    slasda_(icompq, smlsiz, n, sqre, d, e, u, ldu, vt, ldvt, k, difl, difr, z, zw, work, iwork, info);
+}

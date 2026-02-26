@@ -58,3 +58,7 @@ LAPACK_KERNEL void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau
     *alpha = beta;
 }
 
+/* slarfg: no-underscore C alias for Fortran-convention slarfg_ */
+void slarfg(int *n, float *alpha, float *x, int *incx, float *tau) {
+    slarfg_(n, alpha, x, incx, tau);
+}

@@ -85,3 +85,9 @@ LAPACK_AUX void sgels_(char *trans, int *m, int *n, int *nrhs, float *a, int *ld
         }
     }
 }
+
+/* sgels: no-underscore C alias for Fortran-convention sgels_ */
+void sgels(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
+                       int *lwork, int *info) {
+    sgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
+}

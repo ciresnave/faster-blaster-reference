@@ -36,3 +36,7 @@ LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
     }
 }
 
+/* slauu2: no-underscore C alias for Fortran-convention slauu2_ */
+void slauu2(char *uplo, int *n, float *a, int *lda, int *info) {
+    slauu2_(uplo, n, a, lda, info);
+}

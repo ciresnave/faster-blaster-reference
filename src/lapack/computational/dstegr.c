@@ -8,3 +8,7 @@ void dstegr_(int *info)
     }
 }
 
+/* dstegr: no-underscore C alias for Fortran-convention dstegr_ */
+void dstegr(int *info) {
+    dstegr_(info);
+}

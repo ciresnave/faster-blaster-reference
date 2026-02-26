@@ -8,3 +8,7 @@ void cpoequ_(int *info)
     }
 }
 
+/* cpoequ: no-underscore C alias for Fortran-convention cpoequ_ */
+void cpoequ(int *info) {
+    cpoequ_(info);
+}

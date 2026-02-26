@@ -8,3 +8,7 @@ void ssycon_(int *info)
     }
 }
 
+/* ssycon: no-underscore C alias for Fortran-convention ssycon_ */
+void ssycon(int *info) {
+    ssycon_(info);
+}

@@ -8,3 +8,7 @@ void zhegst_(int *info)
     }
 }
 
+/* zhegst: no-underscore C alias for Fortran-convention zhegst_ */
+void zhegst(int *info) {
+    zhegst_(info);
+}

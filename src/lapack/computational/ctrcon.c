@@ -8,3 +8,7 @@ void ctrcon_(int *info)
     }
 }
 
+/* ctrcon: no-underscore C alias for Fortran-convention ctrcon_ */
+void ctrcon(int *info) {
+    ctrcon_(info);
+}

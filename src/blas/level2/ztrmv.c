@@ -96,3 +96,8 @@ BLAS_L2_KERNEL void ztrmv_(char *uplo, char *trans, char *diag, int *n, double_c
     ztrmv_ref(*uplo, *trans, *diag, *n, a, *lda, x, *incx);
 }
 
+/* ztrmv: no-underscore C alias for Fortran-convention ztrmv_ */
+void ztrmv(char *uplo, char *trans, char *diag, int *n, double_complex *a, int *lda, double_complex *x,
+                           int *incx) {
+    ztrmv_(uplo, trans, diag, n, a, lda, x, incx);
+}

@@ -4,3 +4,7 @@ LAPACK_AUX void claein_(int *n, float _Complex *x, float _Complex *y, float _Com
     *info = 0;
 }
 
+/* claein: no-underscore C alias for Fortran-convention claein_ */
+void claein(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+    claein_(n, x, y, z, info);
+}

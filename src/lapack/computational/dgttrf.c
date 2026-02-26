@@ -41,4 +41,8 @@ LAPACK_KERNEL void dgttrf_(const int *n, double *dl, double *d, double *du, doub
   }
 }
 
-
+/* dgttrf: no-underscore C alias for Fortran-convention dgttrf_ */
+void dgttrf(const int *n, double *dl, double *d, double *du, double *du2,
+             int *ipiv, int *info) {
+    dgttrf_(n, dl, d, du, du2, ipiv, info);
+}

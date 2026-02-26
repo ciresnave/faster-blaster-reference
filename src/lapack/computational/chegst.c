@@ -8,3 +8,7 @@ void chegst_(int *info)
     }
 }
 
+/* chegst: no-underscore C alias for Fortran-convention chegst_ */
+void chegst(int *info) {
+    chegst_(info);
+}

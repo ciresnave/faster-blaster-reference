@@ -5409,3 +5409,871 @@ void pzpttrs(const char *uplo, int *n, int *nrhs,
              double _Complex *work, int *lwork, int *info) {
     pzpttrs_(uplo, n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
+
+/* pcamax: no-underscore C alias for Fortran-convention pcamax_ */
+void pcamax(int *n, float *amax, int *indx, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pcamax_(n, amax, indx, x, ix, jx, descx, incx);
+}
+
+/* pcasum: no-underscore C alias for Fortran-convention pcasum_ */
+void pcasum(int *n, float *asum, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pcasum_(n, asum, x, ix, jx, descx, incx);
+}
+
+/* pcaxpy: no-underscore C alias for Fortran-convention pcaxpy_ */
+void pcaxpy(int *n, float _Complex *alpha, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pcaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pccopy: no-underscore C alias for Fortran-convention pccopy_ */
+void pccopy(int *n, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pccopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pcgecon: no-underscore C alias for Fortran-convention pcgecon_ */
+void pcgecon(const char *norm, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+              float *anorm, float *rcond, float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, info);
+}
+
+/* pcgeequ: no-underscore C alias for Fortran-convention pcgeequ_ */
+void pcgeequ(int *m, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+              float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    pcgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* pcgels: no-underscore C alias for Fortran-convention pcgels_ */
+void pcgels(const char *trans, int *m, int *n, int *nrhs,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *work, int *lwork, int *info) {
+    pcgels_(trans, m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pcgemm: no-underscore C alias for Fortran-convention pcgemm_ */
+void pcgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+             float _Complex *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *beta, float _Complex *c, int *ic, int *jc, int *descc) {
+    pcgemm_(transa, transb, m, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pcgemv: no-underscore C alias for Fortran-convention pcgemv_ */
+void pcgemv(const char *trans, int *m, int *n, float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             float _Complex *beta, float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pcgemv_(trans, m, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* pcgerfs: no-underscore C alias for Fortran-convention pcgerfs_ */
+void pcgerfs(const char *trans, int *n, int *nrhs,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              const float _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
+              const float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float _Complex *work, int *lwork, float *rwork, int *iwork, int *liwork, int *info) {
+    pcgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, iwork, liwork, info);
+}
+
+/* pcgesv: no-underscore C alias for Fortran-convention pcgesv_ */
+void pcgesv(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pcgesvd: no-underscore C alias for Fortran-convention pcgesvd_ */
+void pcgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+              float _Complex *a, int *ia, int *ja, int *desca,
+              float *s, float _Complex *u, int *iu, int *ju, int *descu,
+              float _Complex *vt, int *ivt, int *jvt, int *descvt,
+              float _Complex *work, int *lwork, float *rwork, int *info) {
+    pcgesvd_(jobu, jobvt, m, n, a, ia, ja, desca, s, u, iu, ju, descu, vt, ivt, jvt, descvt, work, lwork, rwork, info);
+}
+
+/* pcgetrf: no-underscore C alias for Fortran-convention pcgetrf_ */
+void pcgetrf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+    pcgetrf_(m, n, a, ia, ja, desca, ipiv, info);
+}
+
+/* pcgetri: no-underscore C alias for Fortran-convention pcgetri_ */
+void pcgetri(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+              float _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pcgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
+}
+
+/* pcgetrs: no-underscore C alias for Fortran-convention pcgetrs_ */
+void pcgetrs(const char *trans, int *n, int *nrhs,
+              const float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pcheev: no-underscore C alias for Fortran-convention pcheev_ */
+void pcheev(const char *jobz, const char *uplo, int *n,
+             float _Complex *a, int *ia, int *ja, int *desca,
+             float *w, float _Complex *z, int *iz, int *jz, int *descz,
+             float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
+    pcheev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, rwork, lrwork, info);
+}
+
+/* pchetrd: no-underscore C alias for Fortran-convention pchetrd_ */
+void pchetrd(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+              float *d, float *e, float _Complex *tau,
+              float _Complex *work, int *lwork, int *info) {
+    pchetrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+/* pcnrm2: no-underscore C alias for Fortran-convention pcnrm2_ */
+void pcnrm2(int *n, float *norm, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pcnrm2_(n, norm, x, ix, jx, descx, incx);
+}
+
+/* pcposv: no-underscore C alias for Fortran-convention pcposv_ */
+void pcposv(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pcpotrf: no-underscore C alias for Fortran-convention pcpotrf_ */
+void pcpotrf(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pcpotrf_(uplo, n, a, ia, ja, desca, info);
+}
+
+/* pcpotrs: no-underscore C alias for Fortran-convention pcpotrs_ */
+void pcpotrs(const char *uplo, int *n, int *nrhs,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pcpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pcscal: no-underscore C alias for Fortran-convention pcscal_ */
+void pcscal(int *n, float _Complex *alpha, float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pcscal_(n, alpha, x, ix, jx, descx, incx);
+}
+
+/* pcswap: no-underscore C alias for Fortran-convention pcswap_ */
+void pcswap(int *n, float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pcswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pctrmm: no-underscore C alias for Fortran-convention pctrmm_ */
+void pctrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb) {
+    pctrmm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pctrmv: no-underscore C alias for Fortran-convention pctrmv_ */
+void pctrmv(const char *uplo, const char *trans, const char *diag, int *n,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pctrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pctrsm: no-underscore C alias for Fortran-convention pctrsm_ */
+void pctrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *b, int *ib, int *jb, int *descb) {
+    pctrsm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pctrsv: no-underscore C alias for Fortran-convention pctrsv_ */
+void pctrsv(const char *uplo, const char *trans, const char *diag, int *n,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pctrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pcungqr: no-underscore C alias for Fortran-convention pcungqr_ */
+void pcungqr(int *m, int *n, int *k, float _Complex *a, int *ia, int *ja, int *desca,
+              const float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    pcungqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* pdamax: no-underscore C alias for Fortran-convention pdamax_ */
+void pdamax(int *n, double *amax, int *indx, const double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdamax_(n, amax, indx, x, ix, jx, descx, incx);
+}
+
+/* pdasum: no-underscore C alias for Fortran-convention pdasum_ */
+void pdasum(int *n, double *asum, const double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdasum_(n, asum, x, ix, jx, descx, incx);
+}
+
+/* pdaxpy: no-underscore C alias for Fortran-convention pdaxpy_ */
+void pdaxpy(int *n, double *alpha, const double *x, int *ix, int *jx, int *descx, int *incx,
+             double *y, int *iy, int *jy, int *descy, int *incy) {
+    pdaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pdcopy: no-underscore C alias for Fortran-convention pdcopy_ */
+void pdcopy(int *n, const double *x, int *ix, int *jx, int *descx, int *incx,
+             double *y, int *iy, int *jy, int *descy, int *incy) {
+    pdcopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pddot: no-underscore C alias for Fortran-convention pddot_ */
+void pddot(int *n, double *dot, const double *x, int *ix, int *jx, int *descx, int *incx,
+            const double *y, int *iy, int *jy, int *descy, int *incy) {
+    pddot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pdgecon: no-underscore C alias for Fortran-convention pdgecon_ */
+void pdgecon(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca,
+              double *anorm, double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
+}
+
+/* pdgeequ: no-underscore C alias for Fortran-convention pdgeequ_ */
+void pdgeequ(int *m, int *n, const double *a, int *ia, int *ja, int *desca,
+              double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
+    pdgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* pdgels: no-underscore C alias for Fortran-convention pdgels_ */
+void pdgels(const char *trans, int *m, int *n, int *nrhs,
+             double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb,
+             double *work, int *lwork, int *info) {
+    pdgels_(trans, m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pdgemm: no-underscore C alias for Fortran-convention pdgemm_ */
+void pdgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+             double *alpha, const double *a, int *ia, int *ja, int *desca,
+             const double *b, int *ib, int *jb, int *descb,
+             double *beta, double *c, int *ic, int *jc, int *descc) {
+    pdgemm_(transa, transb, m, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pdgemv: no-underscore C alias for Fortran-convention pdgemv_ */
+void pdgemv(const char *trans, int *m, int *n, double *alpha,
+             const double *a, int *ia, int *ja, int *desca,
+             const double *x, int *ix, int *jx, int *descx, int *incx,
+             double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
+    pdgemv_(trans, m, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* pdger: no-underscore C alias for Fortran-convention pdger_ */
+void pdger(int *m, int *n, double *alpha,
+            const double *x, int *ix, int *jx, int *descx, int *incx,
+            const double *y, int *iy, int *jy, int *descy, int *incy,
+            double *a, int *ia, int *ja, int *desca) {
+    pdger_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* pdgerfs: no-underscore C alias for Fortran-convention pdgerfs_ */
+void pdgerfs(const char *trans, int *n, int *nrhs,
+              const double *a, int *ia, int *ja, int *desca,
+              const double *af, int *iaf, int *jaf, int *descaf, int *ipiv,
+              const double *b, int *ib, int *jb, int *descb,
+              double *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+/* pdgesv: no-underscore C alias for Fortran-convention pdgesv_ */
+void pdgesv(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ipiv,
+             double *b, int *ib, int *jb, int *descb, int *info) {
+    pdgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pdgesvd: no-underscore C alias for Fortran-convention pdgesvd_ */
+void pdgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+              double *a, int *ia, int *ja, int *desca,
+              double *s, double *u, int *iu, int *ju, int *descu,
+              double *vt, int *ivt, int *jvt, int *descvt,
+              double *work, int *lwork, int *info) {
+    pdgesvd_(jobu, jobvt, m, n, a, ia, ja, desca, s, u, iu, ju, descu, vt, ivt, jvt, descvt, work, lwork, info);
+}
+
+/* pdgetrf: no-underscore C alias for Fortran-convention pdgetrf_ */
+void pdgetrf(int *m, int *n, double *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+    pdgetrf_(m, n, a, ia, ja, desca, ipiv, info);
+}
+
+/* pdgetri: no-underscore C alias for Fortran-convention pdgetri_ */
+void pdgetri(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
+              double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pdgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
+}
+
+/* pdgetrs: no-underscore C alias for Fortran-convention pdgetrs_ */
+void pdgetrs(const char *trans, int *n, int *nrhs,
+              const double *a, int *ia, int *ja, int *desca, int *ipiv,
+              double *b, int *ib, int *jb, int *descb, int *info) {
+    pdgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pdnrm2: no-underscore C alias for Fortran-convention pdnrm2_ */
+void pdnrm2(int *n, double *norm, const double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdnrm2_(n, norm, x, ix, jx, descx, incx);
+}
+
+/* pdorgqr: no-underscore C alias for Fortran-convention pdorgqr_ */
+void pdorgqr(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
+              const double *tau, double *work, int *lwork, int *info) {
+    pdorgqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* pdposv: no-underscore C alias for Fortran-convention pdposv_ */
+void pdposv(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb, int *info) {
+    pdposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pdpotrf: no-underscore C alias for Fortran-convention pdpotrf_ */
+void pdpotrf(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+    pdpotrf_(uplo, n, a, ia, ja, desca, info);
+}
+
+/* pdpotrs: no-underscore C alias for Fortran-convention pdpotrs_ */
+void pdpotrs(const char *uplo, int *n, int *nrhs,
+              const double *a, int *ia, int *ja, int *desca,
+              double *b, int *ib, int *jb, int *descb, int *info) {
+    pdpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pdscal: no-underscore C alias for Fortran-convention pdscal_ */
+void pdscal(int *n, double *alpha, double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdscal_(n, alpha, x, ix, jx, descx, incx);
+}
+
+/* pdswap: no-underscore C alias for Fortran-convention pdswap_ */
+void pdswap(int *n, double *x, int *ix, int *jx, int *descx, int *incx,
+             double *y, int *iy, int *jy, int *descy, int *incy) {
+    pdswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pdsyev: no-underscore C alias for Fortran-convention pdsyev_ */
+void pdsyev(const char *jobz, const char *uplo, int *n,
+             double *a, int *ia, int *ja, int *desca,
+             double *w, double *z, int *iz, int *jz, int *descz,
+             double *work, int *lwork, int *info) {
+    pdsyev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, info);
+}
+
+/* pdsymm: no-underscore C alias for Fortran-convention pdsymm_ */
+void pdsymm(const char *side, const char *uplo, int *m, int *n,
+             double *alpha, const double *a, int *ia, int *ja, int *desca,
+             const double *b, int *ib, int *jb, int *descb,
+             double *beta, double *c, int *ic, int *jc, int *descc) {
+    pdsymm_(side, uplo, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pdsymv: no-underscore C alias for Fortran-convention pdsymv_ */
+void pdsymv(const char *uplo, int *n, double *alpha,
+             const double *a, int *ia, int *ja, int *desca,
+             const double *x, int *ix, int *jx, int *descx, int *incx,
+             double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
+    pdsymv_(uplo, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* pdsyr: no-underscore C alias for Fortran-convention pdsyr_ */
+void pdsyr(const char *uplo, int *n, double *alpha,
+            const double *x, int *ix, int *jx, int *descx, int *incx,
+            double *a, int *ia, int *ja, int *desca) {
+    pdsyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
+}
+
+/* pdsyr2: no-underscore C alias for Fortran-convention pdsyr2_ */
+void pdsyr2(const char *uplo, int *n, double *alpha,
+             const double *x, int *ix, int *jx, int *descx, int *incx,
+             const double *y, int *iy, int *jy, int *descy, int *incy,
+             double *a, int *ia, int *ja, int *desca) {
+    pdsyr2_(uplo, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* pdsyr2k: no-underscore C alias for Fortran-convention pdsyr2k_ */
+void pdsyr2k(const char *uplo, const char *trans, int *n, int *k,
+              double *alpha, const double *a, int *ia, int *ja, int *desca,
+              const double *b, int *ib, int *jb, int *descb,
+              double *beta, double *c, int *ic, int *jc, int *descc) {
+    pdsyr2k_(uplo, trans, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pdsyrk: no-underscore C alias for Fortran-convention pdsyrk_ */
+void pdsyrk(const char *uplo, const char *trans, int *n, int *k,
+             double *alpha, const double *a, int *ia, int *ja, int *desca,
+             double *beta, double *c, int *ic, int *jc, int *descc) {
+    pdsyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
+}
+
+/* pdsytrd: no-underscore C alias for Fortran-convention pdsytrd_ */
+void pdsytrd(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
+              double *d, double *e, double *tau,
+              double *work, int *lwork, int *info) {
+    pdsytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+/* pdtrmm: no-underscore C alias for Fortran-convention pdtrmm_ */
+void pdtrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, double *alpha,
+             const double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb) {
+    pdtrmm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pdtrmv: no-underscore C alias for Fortran-convention pdtrmv_ */
+void pdtrmv(const char *uplo, const char *trans, const char *diag, int *n,
+             const double *a, int *ia, int *ja, int *desca,
+             double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdtrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pdtrsm: no-underscore C alias for Fortran-convention pdtrsm_ */
+void pdtrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, double *alpha,
+             const double *a, int *ia, int *ja, int *desca,
+             double *b, int *ib, int *jb, int *descb) {
+    pdtrsm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pdtrsv: no-underscore C alias for Fortran-convention pdtrsv_ */
+void pdtrsv(const char *uplo, const char *trans, const char *diag, int *n,
+             const double *a, int *ia, int *ja, int *desca,
+             double *x, int *ix, int *jx, int *descx, int *incx) {
+    pdtrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* psamax: no-underscore C alias for Fortran-convention psamax_ */
+void psamax(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, int *descx, int *incx) {
+    psamax_(n, amax, indx, x, ix, jx, descx, incx);
+}
+
+/* psasum: no-underscore C alias for Fortran-convention psasum_ */
+void psasum(int *n, float *asum, const float *x, int *ix, int *jx, int *descx, int *incx) {
+    psasum_(n, asum, x, ix, jx, descx, incx);
+}
+
+/* psaxpy: no-underscore C alias for Fortran-convention psaxpy_ */
+void psaxpy(int *n, float *alpha, const float *x, int *ix, int *jx, int *descx, int *incx,
+             float *y, int *iy, int *jy, int *descy, int *incy) {
+    psaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pscopy: no-underscore C alias for Fortran-convention pscopy_ */
+void pscopy(int *n, const float *x, int *ix, int *jx, int *descx, int *incx,
+             float *y, int *iy, int *jy, int *descy, int *incy) {
+    pscopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* psdot: no-underscore C alias for Fortran-convention psdot_ */
+void psdot(int *n, float *dot, const float *x, int *ix, int *jx, int *descx, int *incx,
+            const float *y, int *iy, int *jy, int *descy, int *incy) {
+    psdot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* psgecon: no-underscore C alias for Fortran-convention psgecon_ */
+void psgecon(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca,
+              float *anorm, float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    psgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
+}
+
+/* psgeequ: no-underscore C alias for Fortran-convention psgeequ_ */
+void psgeequ(int *m, int *n, const float *a, int *ia, int *ja, int *desca,
+              float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    psgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* psgels: no-underscore C alias for Fortran-convention psgels_ */
+void psgels(const char *trans, int *m, int *n, int *nrhs,
+             float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb,
+             float *work, int *lwork, int *info) {
+    psgels_(trans, m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, work, lwork, info);
+}
+
+/* psgemm: no-underscore C alias for Fortran-convention psgemm_ */
+void psgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+             float *alpha, const float *a, int *ia, int *ja, int *desca,
+             const float *b, int *ib, int *jb, int *descb,
+             float *beta, float *c, int *ic, int *jc, int *descc) {
+    psgemm_(transa, transb, m, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* psgemv: no-underscore C alias for Fortran-convention psgemv_ */
+void psgemv(const char *trans, int *m, int *n, float *alpha,
+             const float *a, int *ia, int *ja, int *desca,
+             const float *x, int *ix, int *jx, int *descx, int *incx,
+             float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
+    psgemv_(trans, m, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* psger: no-underscore C alias for Fortran-convention psger_ */
+void psger(int *m, int *n, float *alpha,
+            const float *x, int *ix, int *jx, int *descx, int *incx,
+            const float *y, int *iy, int *jy, int *descy, int *incy,
+            float *a, int *ia, int *ja, int *desca) {
+    psger_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* psgerfs: no-underscore C alias for Fortran-convention psgerfs_ */
+void psgerfs(const char *trans, int *n, int *nrhs,
+              const float *a, int *ia, int *ja, int *desca,
+              const float *af, int *iaf, int *jaf, int *descaf, int *ipiv,
+              const float *b, int *ib, int *jb, int *descb,
+              float *x, int *ix, int *jx, int *descx,
+              float *ferr, float *berr,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    psgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
+}
+
+/* psgesv: no-underscore C alias for Fortran-convention psgesv_ */
+void psgesv(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipiv,
+             float *b, int *ib, int *jb, int *descb, int *info) {
+    psgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* psgesvd: no-underscore C alias for Fortran-convention psgesvd_ */
+void psgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+              float *a, int *ia, int *ja, int *desca,
+              float *s, float *u, int *iu, int *ju, int *descu,
+              float *vt, int *ivt, int *jvt, int *descvt,
+              float *work, int *lwork, int *info) {
+    psgesvd_(jobu, jobvt, m, n, a, ia, ja, desca, s, u, iu, ju, descu, vt, ivt, jvt, descvt, work, lwork, info);
+}
+
+/* psgetrf: no-underscore C alias for Fortran-convention psgetrf_ */
+void psgetrf(int *m, int *n, float *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+    psgetrf_(m, n, a, ia, ja, desca, ipiv, info);
+}
+
+/* psgetri: no-underscore C alias for Fortran-convention psgetri_ */
+void psgetri(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
+              float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    psgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
+}
+
+/* psgetrs: no-underscore C alias for Fortran-convention psgetrs_ */
+void psgetrs(const char *trans, int *n, int *nrhs,
+              const float *a, int *ia, int *ja, int *desca, int *ipiv,
+              float *b, int *ib, int *jb, int *descb, int *info) {
+    psgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* psnrm2: no-underscore C alias for Fortran-convention psnrm2_ */
+void psnrm2(int *n, float *norm, const float *x, int *ix, int *jx, int *descx, int *incx) {
+    psnrm2_(n, norm, x, ix, jx, descx, incx);
+}
+
+/* psorgqr: no-underscore C alias for Fortran-convention psorgqr_ */
+void psorgqr(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
+              const float *tau, float *work, int *lwork, int *info) {
+    psorgqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
+}
+
+/* psposv: no-underscore C alias for Fortran-convention psposv_ */
+void psposv(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb, int *info) {
+    psposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pspotrf: no-underscore C alias for Fortran-convention pspotrf_ */
+void pspotrf(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+    pspotrf_(uplo, n, a, ia, ja, desca, info);
+}
+
+/* pspotrs: no-underscore C alias for Fortran-convention pspotrs_ */
+void pspotrs(const char *uplo, int *n, int *nrhs,
+              const float *a, int *ia, int *ja, int *desca,
+              float *b, int *ib, int *jb, int *descb, int *info) {
+    pspotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* psscal: no-underscore C alias for Fortran-convention psscal_ */
+void psscal(int *n, float *alpha, float *x, int *ix, int *jx, int *descx, int *incx) {
+    psscal_(n, alpha, x, ix, jx, descx, incx);
+}
+
+/* psswap: no-underscore C alias for Fortran-convention psswap_ */
+void psswap(int *n, float *x, int *ix, int *jx, int *descx, int *incx,
+             float *y, int *iy, int *jy, int *descy, int *incy) {
+    psswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pssyev: no-underscore C alias for Fortran-convention pssyev_ */
+void pssyev(const char *jobz, const char *uplo, int *n,
+             float *a, int *ia, int *ja, int *desca,
+             float *w, float *z, int *iz, int *jz, int *descz,
+             float *work, int *lwork, int *info) {
+    pssyev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, info);
+}
+
+/* pssymm: no-underscore C alias for Fortran-convention pssymm_ */
+void pssymm(const char *side, const char *uplo, int *m, int *n,
+             float *alpha, const float *a, int *ia, int *ja, int *desca,
+             const float *b, int *ib, int *jb, int *descb,
+             float *beta, float *c, int *ic, int *jc, int *descc) {
+    pssymm_(side, uplo, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pssymv: no-underscore C alias for Fortran-convention pssymv_ */
+void pssymv(const char *uplo, int *n, float *alpha,
+             const float *a, int *ia, int *ja, int *desca,
+             const float *x, int *ix, int *jx, int *descx, int *incx,
+             float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
+    pssymv_(uplo, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* pssyr: no-underscore C alias for Fortran-convention pssyr_ */
+void pssyr(const char *uplo, int *n, float *alpha,
+            const float *x, int *ix, int *jx, int *descx, int *incx,
+            float *a, int *ia, int *ja, int *desca) {
+    pssyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
+}
+
+/* pssyr2: no-underscore C alias for Fortran-convention pssyr2_ */
+void pssyr2(const char *uplo, int *n, float *alpha,
+             const float *x, int *ix, int *jx, int *descx, int *incx,
+             const float *y, int *iy, int *jy, int *descy, int *incy,
+             float *a, int *ia, int *ja, int *desca) {
+    pssyr2_(uplo, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* pssyr2k: no-underscore C alias for Fortran-convention pssyr2k_ */
+void pssyr2k(const char *uplo, const char *trans, int *n, int *k,
+              float *alpha, const float *a, int *ia, int *ja, int *desca,
+              const float *b, int *ib, int *jb, int *descb,
+              float *beta, float *c, int *ic, int *jc, int *descc) {
+    pssyr2k_(uplo, trans, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pssyrk: no-underscore C alias for Fortran-convention pssyrk_ */
+void pssyrk(const char *uplo, const char *trans, int *n, int *k,
+             float *alpha, const float *a, int *ia, int *ja, int *desca,
+             float *beta, float *c, int *ic, int *jc, int *descc) {
+    pssyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
+}
+
+/* pssytrd: no-underscore C alias for Fortran-convention pssytrd_ */
+void pssytrd(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
+              float *d, float *e, float *tau,
+              float *work, int *lwork, int *info) {
+    pssytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+/* pstrmm: no-underscore C alias for Fortran-convention pstrmm_ */
+void pstrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, float *alpha,
+             const float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb) {
+    pstrmm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pstrmv: no-underscore C alias for Fortran-convention pstrmv_ */
+void pstrmv(const char *uplo, const char *trans, const char *diag, int *n,
+             const float *a, int *ia, int *ja, int *desca,
+             float *x, int *ix, int *jx, int *descx, int *incx) {
+    pstrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pstrsm: no-underscore C alias for Fortran-convention pstrsm_ */
+void pstrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, float *alpha,
+             const float *a, int *ia, int *ja, int *desca,
+             float *b, int *ib, int *jb, int *descb) {
+    pstrsm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pstrsv: no-underscore C alias for Fortran-convention pstrsv_ */
+void pstrsv(const char *uplo, const char *trans, const char *diag, int *n,
+             const float *a, int *ia, int *ja, int *desca,
+             float *x, int *ix, int *jx, int *descx, int *incx) {
+    pstrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pzamax: no-underscore C alias for Fortran-convention pzamax_ */
+void pzamax(int *n, double *amax, int *indx, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pzamax_(n, amax, indx, x, ix, jx, descx, incx);
+}
+
+/* pzasum: no-underscore C alias for Fortran-convention pzasum_ */
+void pzasum(int *n, double *asum, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pzasum_(n, asum, x, ix, jx, descx, incx);
+}
+
+/* pzaxpy: no-underscore C alias for Fortran-convention pzaxpy_ */
+void pzaxpy(int *n, double _Complex *alpha, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pzcopy: no-underscore C alias for Fortran-convention pzcopy_ */
+void pzcopy(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzcopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pzgecon: no-underscore C alias for Fortran-convention pzgecon_ */
+void pzgecon(const char *norm, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+              double *anorm, double *rcond, double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, info);
+}
+
+/* pzgeequ: no-underscore C alias for Fortran-convention pzgeequ_ */
+void pzgeequ(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+              double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
+    pzgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* pzgels: no-underscore C alias for Fortran-convention pzgels_ */
+void pzgels(const char *trans, int *m, int *n, int *nrhs,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *work, int *lwork, int *info) {
+    pzgels_(trans, m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, work, lwork, info);
+}
+
+/* pzgemm: no-underscore C alias for Fortran-convention pzgemm_ */
+void pzgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+             double _Complex *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *beta, double _Complex *c, int *ic, int *jc, int *descc) {
+    pzgemm_(transa, transb, m, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* pzgemv: no-underscore C alias for Fortran-convention pzgemv_ */
+void pzgemv(const char *trans, int *m, int *n, double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             double _Complex *beta, double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzgemv_(trans, m, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* pzgerfs: no-underscore C alias for Fortran-convention pzgerfs_ */
+void pzgerfs(const char *trans, int *n, int *nrhs,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              const double _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
+              const double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *x, int *ix, int *jx, int *descx,
+              double *ferr, double *berr,
+              double _Complex *work, int *lwork, double *rwork, int *iwork, int *liwork, int *info) {
+    pzgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, iwork, liwork, info);
+}
+
+/* pzgesv: no-underscore C alias for Fortran-convention pzgesv_ */
+void pzgesv(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pzgesvd: no-underscore C alias for Fortran-convention pzgesvd_ */
+void pzgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+              double _Complex *a, int *ia, int *ja, int *desca,
+              double *s, double _Complex *u, int *iu, int *ju, int *descu,
+              double _Complex *vt, int *ivt, int *jvt, int *descvt,
+              double _Complex *work, int *lwork, double *rwork, int *info) {
+    pzgesvd_(jobu, jobvt, m, n, a, ia, ja, desca, s, u, iu, ju, descu, vt, ivt, jvt, descvt, work, lwork, rwork, info);
+}
+
+/* pzgetrf: no-underscore C alias for Fortran-convention pzgetrf_ */
+void pzgetrf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+    pzgetrf_(m, n, a, ia, ja, desca, ipiv, info);
+}
+
+/* pzgetri: no-underscore C alias for Fortran-convention pzgetri_ */
+void pzgetri(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+              double _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
+    pzgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
+}
+
+/* pzgetrs: no-underscore C alias for Fortran-convention pzgetrs_ */
+void pzgetrs(const char *trans, int *n, int *nrhs,
+              const double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
+}
+
+/* pzheev: no-underscore C alias for Fortran-convention pzheev_ */
+void pzheev(const char *jobz, const char *uplo, int *n,
+             double _Complex *a, int *ia, int *ja, int *desca,
+             double *w, double _Complex *z, int *iz, int *jz, int *descz,
+             double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
+    pzheev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, rwork, lrwork, info);
+}
+
+/* pzhetrd: no-underscore C alias for Fortran-convention pzhetrd_ */
+void pzhetrd(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+              double *d, double *e, double _Complex *tau,
+              double _Complex *work, int *lwork, int *info) {
+    pzhetrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
+}
+
+/* pznrm2: no-underscore C alias for Fortran-convention pznrm2_ */
+void pznrm2(int *n, double *norm, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pznrm2_(n, norm, x, ix, jx, descx, incx);
+}
+
+/* pzposv: no-underscore C alias for Fortran-convention pzposv_ */
+void pzposv(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pzpotrf: no-underscore C alias for Fortran-convention pzpotrf_ */
+void pzpotrf(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    pzpotrf_(uplo, n, a, ia, ja, desca, info);
+}
+
+/* pzpotrs: no-underscore C alias for Fortran-convention pzpotrs_ */
+void pzpotrs(const char *uplo, int *n, int *nrhs,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
+    pzpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
+}
+
+/* pzscal: no-underscore C alias for Fortran-convention pzscal_ */
+void pzscal(int *n, double _Complex *alpha, double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pzscal_(n, alpha, x, ix, jx, descx, incx);
+}
+
+/* pzswap: no-underscore C alias for Fortran-convention pzswap_ */
+void pzswap(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* pztrmm: no-underscore C alias for Fortran-convention pztrmm_ */
+void pztrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb) {
+    pztrmm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pztrmv: no-underscore C alias for Fortran-convention pztrmv_ */
+void pztrmv(const char *uplo, const char *trans, const char *diag, int *n,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pztrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pztrsm: no-underscore C alias for Fortran-convention pztrsm_ */
+void pztrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+             int *m, int *n, double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *b, int *ib, int *jb, int *descb) {
+    pztrsm_(side, uplo, trans, diag, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb);
+}
+
+/* pztrsv: no-underscore C alias for Fortran-convention pztrsv_ */
+void pztrsv(const char *uplo, const char *trans, const char *diag, int *n,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+    pztrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
+}
+
+/* pzungqr: no-underscore C alias for Fortran-convention pzungqr_ */
+void pzungqr(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int *desca,
+              const double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    pzungqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
+}

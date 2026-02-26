@@ -4,3 +4,7 @@ LAPACK_AUX void claic1_(int *n, float _Complex *x, float _Complex *y, float _Com
     *info = 0;
 }
 
+/* claic1: no-underscore C alias for Fortran-convention claic1_ */
+void claic1(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+    claic1_(n, x, y, z, info);
+}

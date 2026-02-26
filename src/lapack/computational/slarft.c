@@ -30,4 +30,8 @@ LAPACK_KERNEL void slarft_(const char *direct, const char *storev, int *n, int *
   }
 }
 
-
+/* slarft: no-underscore C alias for Fortran-convention slarft_ */
+void slarft(const char *direct, const char *storev, int *n, int *k, float *v,
+             int *ldv, float *tau, float *t, int *ldt, int *info) {
+    slarft_(direct, storev, n, k, v, ldv, tau, t, ldt, info);
+}

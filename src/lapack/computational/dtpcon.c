@@ -8,3 +8,7 @@ void dtpcon_(int *info)
     }
 }
 
+/* dtpcon: no-underscore C alias for Fortran-convention dtpcon_ */
+void dtpcon(int *info) {
+    dtpcon_(info);
+}

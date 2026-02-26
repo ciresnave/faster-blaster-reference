@@ -8,3 +8,7 @@ void dtgsen_(int *info)
     }
 }
 
+/* dtgsen: no-underscore C alias for Fortran-convention dtgsen_ */
+void dtgsen(int *info) {
+    dtgsen_(info);
+}

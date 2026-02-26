@@ -99,4 +99,11 @@ LAPACK_KERNEL void dlasd2_(const int *nl, const int *nr, const int *sqre, int *k
     d[i] = dsigma[i];
 }
 
-
+/* dlasd2: no-underscore C alias for Fortran-convention dlasd2_ */
+void dlasd2(const int *nl, const int *nr, const int *sqre, int *k, double *d,
+             double *z, double *alpha, double *beta, double *u, const int *ldu,
+             double *vt, const int *ldvt, double *dsigma, double *u2,
+             const int *ldu2, double *vt2, const int *ldvt2, int *idxp,
+             int *idx, int *idxc, int *idxq, int *coltyp, int *info) {
+    dlasd2_(nl, nr, sqre, k, d, z, alpha, beta, u, ldu, vt, ldvt, dsigma, u2, ldu2, vt2, ldvt2, idxp, idx, idxc, idxq, coltyp, info);
+}

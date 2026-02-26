@@ -12,3 +12,8 @@ LAPACK_AUX void slatdf_(int *ijob, int *n, float *z, int *ldz, float *rhs, float
     }
 }
 
+/* slatdf: no-underscore C alias for Fortran-convention slatdf_ */
+void slatdf(int *ijob, int *n, float *z, int *ldz, float *rhs, float *rdsum, float *rdscal, int *ipiv,
+                        int *jpiv) {
+    slatdf_(ijob, n, z, ldz, rhs, rdsum, rdscal, ipiv, jpiv);
+}

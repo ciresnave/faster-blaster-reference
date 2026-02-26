@@ -408,3 +408,44 @@ void dsysv_rk_(char *uplo, int *n, int *nrhs, double *a, int *lda,
      */
 }
 
+/* chesv: no-underscore C alias for Fortran-convention chesv_ */
+void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
+            int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info) {
+    chesv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}
+
+/* dsysv: no-underscore C alias for Fortran-convention dsysv_ */
+void dsysv(char *uplo, int *n, int *nrhs, double *a, int *lda,
+            int *ipiv, double *b, int *ldb, double *work, int *lwork, int *info) {
+    dsysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}
+
+/* dsysvx: no-underscore C alias for Fortran-convention dsysvx_ */
+void dsysvx(char *fact, char *uplo, int *n, int *nrhs,
+             double *a, int *lda, double *af, int *ldaf, int *ipiv,
+             double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr,
+             double *work, int *lwork, int *iwork, int *info) {
+    dsysvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, lwork, iwork, info);
+}
+
+/* ssysv: no-underscore C alias for Fortran-convention ssysv_ */
+void ssysv(char *uplo, int *n, int *nrhs, float *a, int *lda,
+            int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info) {
+    ssysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}
+
+/* ssysvx: no-underscore C alias for Fortran-convention ssysvx_ */
+void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
+             float *a, int *lda, float *af, int *ldaf, int *ipiv,
+             float *b, int *ldb, float *x, int *ldx,
+             float *rcond, float *ferr, float *berr,
+             float *work, int *lwork, int *iwork, int *info) {
+    ssysvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, lwork, iwork, info);
+}
+
+/* zhesv: no-underscore C alias for Fortran-convention zhesv_ */
+void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
+            int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info) {
+    zhesv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
+}

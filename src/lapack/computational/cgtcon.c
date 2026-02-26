@@ -8,3 +8,7 @@ void cgtcon_(int *info)
     }
 }
 
+/* cgtcon: no-underscore C alias for Fortran-convention cgtcon_ */
+void cgtcon(int *info) {
+    cgtcon_(info);
+}

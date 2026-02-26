@@ -12,3 +12,8 @@ LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, do
     }
 }
 
+/* zlatrz: no-underscore C alias for Fortran-convention zlatrz_ */
+void zlatrz(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
+                        double _Complex *work) {
+    zlatrz_(m, n, l, a, lda, tau, work);
+}

@@ -32,4 +32,7 @@ LAPACK_AUX void dlartg_(double *f, double *g, double *cs, double *sn, double *r)
     }
 }
 
-
+/* dlartg: no-underscore C alias for Fortran-convention dlartg_ */
+void dlartg(double *f, double *g, double *cs, double *sn, double *r) {
+    dlartg_(f, g, cs, sn, r);
+}

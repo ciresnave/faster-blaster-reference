@@ -8,3 +8,7 @@ void zgebak_(int *info)
     }
 }
 
+/* zgebak: no-underscore C alias for Fortran-convention zgebak_ */
+void zgebak(int *info) {
+    zgebak_(info);
+}

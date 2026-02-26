@@ -8,3 +8,7 @@ void cunmql_(int *info)
     }
 }
 
+/* cunmql: no-underscore C alias for Fortran-convention cunmql_ */
+void cunmql(int *info) {
+    cunmql_(info);
+}

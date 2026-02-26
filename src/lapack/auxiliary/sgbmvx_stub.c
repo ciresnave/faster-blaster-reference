@@ -6,3 +6,8 @@ LAPACK_AUX void sgbmvx_(int *n, int *info) {
     (void)n;
     *info = 0;
 }
+
+/* sgbmvx: no-underscore C alias for Fortran-convention sgbmvx_ */
+void sgbmvx(int *n, int *info) {
+    sgbmvx_(n, info);
+}

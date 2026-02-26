@@ -8,3 +8,7 @@ void zgecon_(int *info)
     }
 }
 
+/* zgecon: no-underscore C alias for Fortran-convention zgecon_ */
+void zgecon(int *info) {
+    zgecon_(info);
+}

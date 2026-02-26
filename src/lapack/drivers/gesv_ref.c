@@ -373,3 +373,26 @@ void sgesv_mixed_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
      */
 }
 
+/* cgesv: no-underscore C alias for Fortran-convention cgesv_ */
+void cgesv(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv,
+            _Complex float *b, int *ldb, int *info) {
+    cgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+/* dgesv: no-underscore C alias for Fortran-convention dgesv_ */
+void dgesv(int *n, int *nrhs, double *a, int *lda, int *ipiv,
+            double *b, int *ldb, int *info) {
+    dgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+/* sgesv: no-underscore C alias for Fortran-convention sgesv_ */
+void sgesv(int *n, int *nrhs, float *a, int *lda, int *ipiv,
+            float *b, int *ldb, int *info) {
+    sgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+/* zgesv: no-underscore C alias for Fortran-convention zgesv_ */
+void zgesv(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv,
+            _Complex double *b, int *ldb, int *info) {
+    zgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}

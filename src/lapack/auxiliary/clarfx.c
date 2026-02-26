@@ -4,3 +4,8 @@ LAPACK_AUX void clarfx_(char *side, char *trans, int *m, int *n, int *k, float _
                         float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work) {
 }
 
+/* clarfx: no-underscore C alias for Fortran-convention clarfx_ */
+void clarfx(char *side, char *trans, int *m, int *n, int *k, float _Complex *v, int *incv,
+                        float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work) {
+    clarfx_(side, trans, m, n, k, v, incv, tau, c, ldc, work);
+}

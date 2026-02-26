@@ -80,3 +80,9 @@ void shbmv_(const char *uplo, const int *n, const int *k, const float *alpha,
     }
 }
 
+/* shbmv: no-underscore C alias for Fortran-convention shbmv_ */
+void shbmv(const char *uplo, const int *n, const int *k, const float *alpha,
+            const float *a, const int *lda, const float *x, const int *incx,
+            const float *beta, float *y, const int *incy) {
+    shbmv_(uplo, n, k, alpha, a, lda, x, incx, beta, y, incy);
+}

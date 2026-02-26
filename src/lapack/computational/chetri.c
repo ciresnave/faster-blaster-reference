@@ -8,3 +8,7 @@ void chetri_(int *info)
     }
 }
 
+/* chetri: no-underscore C alias for Fortran-convention chetri_ */
+void chetri(int *info) {
+    chetri_(info);
+}

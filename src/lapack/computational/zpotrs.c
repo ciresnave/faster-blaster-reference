@@ -66,3 +66,9 @@ LAPACK_KERNEL void zpotrs_(const char *uplo, const int *n, const int *nrhs, cons
         }
     }
 }
+
+/* zpotrs: no-underscore C alias for Fortran-convention zpotrs_ */
+void zpotrs(const char *uplo, const int *n, const int *nrhs, const double_complex *A, const int *lda,
+                           double_complex *B, const int *ldb, int *info) {
+    zpotrs_(uplo, n, nrhs, A, lda, B, ldb, info);
+}

@@ -8,3 +8,7 @@ void spbrfs_(int *info)
     }
 }
 
+/* spbrfs: no-underscore C alias for Fortran-convention spbrfs_ */
+void spbrfs(int *info) {
+    spbrfs_(info);
+}

@@ -8,3 +8,7 @@ void strevc_(int *info)
     }
 }
 
+/* strevc: no-underscore C alias for Fortran-convention strevc_ */
+void strevc(int *info) {
+    strevc_(info);
+}

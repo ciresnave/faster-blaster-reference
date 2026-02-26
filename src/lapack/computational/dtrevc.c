@@ -8,3 +8,7 @@ void dtrevc_(int *info)
     }
 }
 
+/* dtrevc: no-underscore C alias for Fortran-convention dtrevc_ */
+void dtrevc(int *info) {
+    dtrevc_(info);
+}

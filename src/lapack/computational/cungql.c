@@ -8,3 +8,7 @@ void cungql_(int *info)
     }
 }
 
+/* cungql: no-underscore C alias for Fortran-convention cungql_ */
+void cungql(int *info) {
+    cungql_(info);
+}

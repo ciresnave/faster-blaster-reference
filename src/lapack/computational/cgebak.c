@@ -8,3 +8,7 @@ void cgebak_(int *info)
     }
 }
 
+/* cgebak: no-underscore C alias for Fortran-convention cgebak_ */
+void cgebak(int *info) {
+    cgebak_(info);
+}

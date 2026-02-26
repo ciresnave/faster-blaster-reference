@@ -88,4 +88,9 @@ LAPACK_KERNEL void dorgbr_(const char *vect, const int *m, const int *n, const i
   }
 }
 
-
+/* dorgbr: no-underscore C alias for Fortran-convention dorgbr_ */
+void dorgbr(const char *vect, const int *m, const int *n, const int *k,
+             double *a, const int *lda, const double *tau, double *work,
+             const int *lwork, int *info) {
+    dorgbr_(vect, m, n, k, a, lda, tau, work, lwork, info);
+}

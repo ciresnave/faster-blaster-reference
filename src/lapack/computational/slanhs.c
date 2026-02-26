@@ -33,4 +33,8 @@ LAPACK_KERNEL void slanhs_(const char *norm, int *n, float *a, int *lda, float *
   }
 }
 
-
+/* slanhs: no-underscore C alias for Fortran-convention slanhs_ */
+void slanhs(const char *norm, int *n, float *a, int *lda, float *work,
+             float *result) {
+    slanhs_(norm, n, a, lda, work, result);
+}

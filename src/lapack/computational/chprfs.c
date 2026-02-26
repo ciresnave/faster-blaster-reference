@@ -8,3 +8,7 @@ void chprfs_(int *info)
     }
 }
 
+/* chprfs: no-underscore C alias for Fortran-convention chprfs_ */
+void chprfs(int *info) {
+    chprfs_(info);
+}

@@ -81,4 +81,8 @@ LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float
   *tau = lambda;
 }
 
-
+/* slaed6: no-underscore C alias for Fortran-convention slaed6_ */
+void slaed6(int *kniter, int *orgati, float *rho, float *d, float *z,
+             float *finit, float *tau, int *info) {
+    slaed6_(kniter, orgati, rho, d, z, finit, tau, info);
+}

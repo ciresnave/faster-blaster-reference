@@ -50,4 +50,9 @@ LAPACK_KERNEL void sgttrs_(const char *trans, const int *n, const int *nrhs, flo
   }
 }
 
-
+/* sgttrs: no-underscore C alias for Fortran-convention sgttrs_ */
+void sgttrs(const char *trans, const int *n, const int *nrhs, float *dl,
+             float *d, float *du, float *du2, const int *ipiv, float *B,
+             const int *ldb, int *info) {
+    sgttrs_(trans, n, nrhs, dl, d, du, du2, ipiv, B, ldb, info);
+}

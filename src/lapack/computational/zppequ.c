@@ -8,3 +8,7 @@ void zppequ_(int *info)
     }
 }
 
+/* zppequ: no-underscore C alias for Fortran-convention zppequ_ */
+void zppequ(int *info) {
+    zppequ_(info);
+}

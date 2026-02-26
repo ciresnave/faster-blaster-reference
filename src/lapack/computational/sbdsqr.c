@@ -152,4 +152,10 @@ LAPACK_KERNEL void sbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
   }
 }
 
-
+/* sbdsqr: no-underscore C alias for Fortran-convention sbdsqr_ */
+void sbdsqr(const char *uplo, const int *n, const int *ncvt, const int *nru,
+             const int *ncc, float *d, float *e, float *VT, const int *ldvt,
+             float *U, const int *ldu, float *C, const int *ldc, float *work,
+             int *info) {
+    sbdsqr_(uplo, n, ncvt, nru, ncc, d, e, VT, ldvt, U, ldu, C, ldc, work, info);
+}

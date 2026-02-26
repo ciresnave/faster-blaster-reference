@@ -13,3 +13,8 @@ LAPACK_AUX void zlaqgb_(int *m, int *n, int *kl, int *ku, double _Complex *ab, i
     *equed = 'B';
 }
 
+/* zlaqgb: no-underscore C alias for Fortran-convention zlaqgb_ */
+void zlaqgb(int *m, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, double *r, double *c,
+                        double *rowcnd, double *colcnd, double *amax, char *equed) {
+    zlaqgb_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, equed);
+}

@@ -13,4 +13,8 @@ LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab,
     *equed = 'B';
 }
 
-
+/* dlaqgb: no-underscore C alias for Fortran-convention dlaqgb_ */
+void dlaqgb(int *m, int *n, int *kl, int *ku, double *ab, int *ldab, double *r, double *c, double *rowcnd,
+                        double *colcnd, double *amax, char *equed) {
+    dlaqgb_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, equed);
+}

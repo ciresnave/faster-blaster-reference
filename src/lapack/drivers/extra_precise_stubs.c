@@ -67,3 +67,63 @@ BLAS_LAPACK_DRIVER void zhesvxx_(int *n, int *info) {
     (void)n;
     *info = 0;
 }
+
+/* cgesvxx: no-underscore C alias for Fortran-convention cgesvxx_ */
+void cgesvxx(int *n, int *info) {
+    cgesvxx_(n, info);
+}
+
+/* chesvxx: no-underscore C alias for Fortran-convention chesvxx_ */
+void chesvxx(int *n, int *info) {
+    chesvxx_(n, info);
+}
+
+/* cposvxx: no-underscore C alias for Fortran-convention cposvxx_ */
+void cposvxx(int *n, int *info) {
+    cposvxx_(n, info);
+}
+
+/* csysvxx: no-underscore C alias for Fortran-convention csysvxx_ */
+void csysvxx(int *n, int *info) {
+    csysvxx_(n, info);
+}
+
+/* dposvxx: no-underscore C alias for Fortran-convention dposvxx_ */
+void dposvxx(int *n, int *info) {
+    dposvxx_(n, info);
+}
+
+/* dsysvxx: no-underscore C alias for Fortran-convention dsysvxx_ */
+void dsysvxx(int *n, int *info) {
+    dsysvxx_(n, info);
+}
+
+/* sposvxx: no-underscore C alias for Fortran-convention sposvxx_ */
+void sposvxx(int *n, int *info) {
+    sposvxx_(n, info);
+}
+
+/* ssysvxx: no-underscore C alias for Fortran-convention ssysvxx_ */
+void ssysvxx(int *n, int *info) {
+    ssysvxx_(n, info);
+}
+
+/* zgesvxx: no-underscore C alias for Fortran-convention zgesvxx_ */
+void zgesvxx(int *n, int *info) {
+    zgesvxx_(n, info);
+}
+
+/* zhesvxx: no-underscore C alias for Fortran-convention zhesvxx_ */
+void zhesvxx(int *n, int *info) {
+    zhesvxx_(n, info);
+}
+
+/* zposvxx: no-underscore C alias for Fortran-convention zposvxx_ */
+void zposvxx(int *n, int *info) {
+    zposvxx_(n, info);
+}
+
+/* zsysvxx: no-underscore C alias for Fortran-convention zsysvxx_ */
+void zsysvxx(int *n, int *info) {
+    zsysvxx_(n, info);
+}

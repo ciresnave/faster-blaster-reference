@@ -12,3 +12,8 @@ LAPACK_AUX void clahrd_(int *n, int *k, int *nb, float _Complex *a, int *lda, fl
     }
 }
 
+/* clahrd: no-underscore C alias for Fortran-convention clahrd_ */
+void clahrd(int *n, int *k, int *nb, float _Complex *a, int *lda, float _Complex *tau, float _Complex *t,
+                        int *ldt, float _Complex *y, int *ldy) {
+    clahrd_(n, k, nb, a, lda, tau, t, ldt, y, ldy);
+}

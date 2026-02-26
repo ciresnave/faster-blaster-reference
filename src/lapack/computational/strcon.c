@@ -8,3 +8,7 @@ void strcon_(int *info)
     }
 }
 
+/* strcon: no-underscore C alias for Fortran-convention strcon_ */
+void strcon(int *info) {
+    strcon_(info);
+}

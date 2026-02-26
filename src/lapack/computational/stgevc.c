@@ -8,3 +8,7 @@ void stgevc_(int *info)
     }
 }
 
+/* stgevc: no-underscore C alias for Fortran-convention stgevc_ */
+void stgevc(int *info) {
+    stgevc_(info);
+}

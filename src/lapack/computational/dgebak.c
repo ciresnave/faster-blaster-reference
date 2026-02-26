@@ -8,3 +8,7 @@ void dgebak_(int *info)
     }
 }
 
+/* dgebak: no-underscore C alias for Fortran-convention dgebak_ */
+void dgebak(int *info) {
+    dgebak_(info);
+}

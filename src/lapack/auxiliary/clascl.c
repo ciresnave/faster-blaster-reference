@@ -17,3 +17,8 @@ LAPACK_AUX void clascl_(char *type, int *kl, int *ku, float _Complex *cfrom, flo
     }
 }
 
+/* clascl: no-underscore C alias for Fortran-convention clascl_ */
+void clascl(char *type, int *kl, int *ku, float _Complex *cfrom, float _Complex *cto, int *m, int *n,
+                        float _Complex *a, int *lda, int *info) {
+    clascl_(type, kl, ku, cfrom, cto, m, n, a, lda, info);
+}

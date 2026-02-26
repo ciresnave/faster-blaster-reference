@@ -8,3 +8,7 @@ void dpbrfs_(int *info)
     }
 }
 
+/* dpbrfs: no-underscore C alias for Fortran-convention dpbrfs_ */
+void dpbrfs(int *info) {
+    dpbrfs_(info);
+}

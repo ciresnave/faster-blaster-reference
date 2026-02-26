@@ -8,3 +8,7 @@ void cgghrd_(int *info)
     }
 }
 
+/* cgghrd: no-underscore C alias for Fortran-convention cgghrd_ */
+void cgghrd(int *info) {
+    cgghrd_(info);
+}

@@ -12,3 +12,9 @@ void zpptrs_(const char *uplo, const int *n, const int *nrhs, const double _Comp
         *info = 0;
     } /* stub: not yet implemented */
 }
+
+/* zpptrs: no-underscore C alias for Fortran-convention zpptrs_ */
+void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
+             const int *ldb, int *info) {
+    zpptrs_(uplo, n, nrhs, ap, b, ldb, info);
+}

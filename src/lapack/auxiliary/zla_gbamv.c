@@ -71,3 +71,9 @@ LAPACK_AUX void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double 
         }
     }
 }
+
+/* zla_gbamv: no-underscore C alias for Fortran-convention zla_gbamv_ */
+void zla_gbamv(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
+                           double _Complex *x, int *incx, double *beta, double *y, int *incy) {
+    zla_gbamv_(trans, m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy);
+}

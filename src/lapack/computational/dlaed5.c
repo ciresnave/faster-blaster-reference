@@ -56,4 +56,8 @@ LAPACK_KERNEL void dlaed5_(int *i, double *d, double *z, double *delta, double *
     *delta = *dlam - (ival == 1 ? d1 : d2);
 }
 
-
+/* dlaed5: no-underscore C alias for Fortran-convention dlaed5_ */
+void dlaed5(int *i, double *d, double *z, double *delta, double *rho,
+             double *dlam) {
+    dlaed5_(i, d, z, delta, rho, dlam);
+}

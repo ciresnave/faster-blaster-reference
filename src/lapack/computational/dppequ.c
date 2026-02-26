@@ -8,3 +8,7 @@ void dppequ_(int *info)
     }
 }
 
+/* dppequ: no-underscore C alias for Fortran-convention dppequ_ */
+void dppequ(int *info) {
+    dppequ_(info);
+}

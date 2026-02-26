@@ -115,4 +115,9 @@ LAPACK_KERNEL void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double
   }
 }
 
-
+/* dlaqps: no-underscore C alias for Fortran-convention dlaqps_ */
+void dlaqps(int *m, int *n, int *offset, int *nb, int *kb, double *a, int *lda,
+             int *jpvt, double *tau, double *vn1, double *vn2, double *auxv,
+             double *f, int *ldf, int *info) {
+    dlaqps_(m, n, offset, nb, kb, a, lda, jpvt, tau, vn1, vn2, auxv, f, ldf, info);
+}

@@ -25,3 +25,8 @@ LAPACK_AUX void zlaqhe_(char *uplo, int *n, double _Complex *a, int *lda, double
     }
 }
 
+/* zlaqhe: no-underscore C alias for Fortran-convention zlaqhe_ */
+void zlaqhe(char *uplo, int *n, double _Complex *a, int *lda, double *s, double *scond, double *amax,
+                        char *equed) {
+    zlaqhe_(uplo, n, a, lda, s, scond, amax, equed);
+}

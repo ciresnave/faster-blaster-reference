@@ -4,3 +4,8 @@ LAPACK_AUX void zlatdf_(int *ijob, int *n, double _Complex *z, int *ldz, double 
                         double _Complex *rdscal, int *ipiv, int *jpiv) {
 }
 
+/* zlatdf: no-underscore C alias for Fortran-convention zlatdf_ */
+void zlatdf(int *ijob, int *n, double _Complex *z, int *ldz, double _Complex *rhs, double _Complex *rdsum,
+                        double _Complex *rdscal, int *ipiv, int *jpiv) {
+    zlatdf_(ijob, n, z, ldz, rhs, rdsum, rdscal, ipiv, jpiv);
+}

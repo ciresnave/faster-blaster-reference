@@ -59,3 +59,14 @@ LAPACK_AUX void dlaswp_(const int *n, double *A, const int *lda, const int *k1, 
     }
 }
 
+/* dlaswp: no-underscore C alias for Fortran-convention dlaswp_ */
+void dlaswp(const int *n, double *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
+                        const int *incx) {
+    dlaswp_(n, A, lda, k1, k2, ipiv, incx);
+}
+
+/* slaswp: no-underscore C alias for Fortran-convention slaswp_ */
+void slaswp(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
+                        const int *incx) {
+    slaswp_(n, A, lda, k1, k2, ipiv, incx);
+}

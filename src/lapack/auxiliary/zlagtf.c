@@ -15,3 +15,8 @@ LAPACK_AUX void zlagtf_(int *n, double _Complex *a, double _Complex *lambda, dou
     }
 }
 
+/* zlagtf: no-underscore C alias for Fortran-convention zlagtf_ */
+void zlagtf(int *n, double _Complex *a, double _Complex *lambda, double _Complex *b, double _Complex *c,
+                        double _Complex *tol, double _Complex *d, int *in, int *info) {
+    zlagtf_(n, a, lambda, b, c, tol, d, in, info);
+}

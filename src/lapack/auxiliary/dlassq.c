@@ -23,4 +23,7 @@ LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sum
     *sumsq = ssq;
 }
 
-
+/* dlassq: no-underscore C alias for Fortran-convention dlassq_ */
+void dlassq(int *n, double *x, int *incx, double *scale, double *sumsq) {
+    dlassq_(n, x, incx, scale, sumsq);
+}

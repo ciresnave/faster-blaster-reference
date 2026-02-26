@@ -71,3 +71,9 @@ void dhbmv_(const char *uplo, const int *n, const int *k, const double *alpha,
     }
 }
 
+/* dhbmv: no-underscore C alias for Fortran-convention dhbmv_ */
+void dhbmv(const char *uplo, const int *n, const int *k, const double *alpha,
+            const double *a, const int *lda, const double *x, const int *incx,
+            const double *beta, double *y, const int *incy) {
+    dhbmv_(uplo, n, k, alpha, a, lda, x, incx, beta, y, incy);
+}

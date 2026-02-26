@@ -8,3 +8,7 @@ void sgghrd_(int *info)
     }
 }
 
+/* sgghrd: no-underscore C alias for Fortran-convention sgghrd_ */
+void sgghrd(int *info) {
+    sgghrd_(info);
+}

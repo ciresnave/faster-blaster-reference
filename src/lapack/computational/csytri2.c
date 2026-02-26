@@ -8,3 +8,7 @@ void csytri2_(int *info)
     }
 }
 
+/* csytri2: no-underscore C alias for Fortran-convention csytri2_ */
+void csytri2(int *info) {
+    csytri2_(info);
+}

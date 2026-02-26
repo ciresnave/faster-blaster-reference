@@ -75,3 +75,8 @@ void cgbtrf_(const int *m, const int *n, const int *kl, const int *ku, float _Co
     }
 }
 
+/* cgbtrf: no-underscore C alias for Fortran-convention cgbtrf_ */
+void cgbtrf(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,
+             int *info) {
+    cgbtrf_(m, n, kl, ku, ab, ldab, ipiv, info);
+}

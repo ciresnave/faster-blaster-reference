@@ -8,3 +8,7 @@ void cungl2_(int *info)
     }
 }
 
+/* cungl2: no-underscore C alias for Fortran-convention cungl2_ */
+void cungl2(int *info) {
+    cungl2_(info);
+}

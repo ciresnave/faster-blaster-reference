@@ -23,3 +23,7 @@ LAPACK_AUX void zlassq_(int *n, double _Complex *x, int *incx, double *scale, do
     *sumsq = ssq;
 }
 
+/* zlassq: no-underscore C alias for Fortran-convention zlassq_ */
+void zlassq(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
+    zlassq_(n, x, incx, scale, sumsq);
+}

@@ -440,4 +440,14 @@ void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
     *info = -1;
 }
 
+/* dgebrd: no-underscore C alias for Fortran-convention dgebrd_ */
+void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
+             double *tauq, double *taup, double *work, int *lwork, int *info) {
+    dgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
+}
 
+/* sgebrd: no-underscore C alias for Fortran-convention sgebrd_ */
+void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
+             float *tauq, float *taup, float *work, int *lwork, int *info) {
+    sgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
+}

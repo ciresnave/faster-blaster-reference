@@ -8,3 +8,7 @@ void ztrevc_(int *info)
     }
 }
 
+/* ztrevc: no-underscore C alias for Fortran-convention ztrevc_ */
+void ztrevc(int *info) {
+    ztrevc_(info);
+}

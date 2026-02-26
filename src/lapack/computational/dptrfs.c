@@ -20,4 +20,10 @@ LAPACK_KERNEL void dptrfs_(const char *uplo, const char *trans, const char *diag
   }
 }
 
-
+/* dptrfs: no-underscore C alias for Fortran-convention dptrfs_ */
+void dptrfs(const char *uplo, const char *trans, const char *diag,
+             const int *n, const int *nrhs, const double *ap, const double *b,
+             const int *ldb, double *x, const int *ldx, double *ferr,
+             double *berr, double *work, int *info) {
+    dptrfs_(uplo, trans, diag, n, nrhs, ap, b, ldb, x, ldx, ferr, berr, work, info);
+}

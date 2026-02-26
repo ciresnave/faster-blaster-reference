@@ -66,3 +66,17 @@ LAPACK_AUX void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
     }
 }
 
+/* clarnv: no-underscore C alias for Fortran-convention clarnv_ */
+void clarnv(int *idist, unsigned int *iseed, int *n, float_complex *x) {
+    clarnv_(idist, iseed, n, x);
+}
+
+/* dlarnv: no-underscore C alias for Fortran-convention dlarnv_ */
+void dlarnv(int *idist, unsigned int *iseed, int *n, double *x) {
+    dlarnv_(idist, iseed, n, x);
+}
+
+/* slarnv: no-underscore C alias for Fortran-convention slarnv_ */
+void slarnv(int *idist, unsigned int *iseed, int *n, float *x) {
+    slarnv_(idist, iseed, n, x);
+}

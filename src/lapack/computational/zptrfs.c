@@ -8,3 +8,7 @@ void zptrfs_(int *info)
     }
 }
 
+/* zptrfs: no-underscore C alias for Fortran-convention zptrfs_ */
+void zptrfs(int *info) {
+    zptrfs_(info);
+}

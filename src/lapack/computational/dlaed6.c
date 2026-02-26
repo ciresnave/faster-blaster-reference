@@ -69,4 +69,8 @@ LAPACK_KERNEL void dlaed6_(int *kniter, int *orgati, double *rho, double *d, dou
   *tau = lambda;
 }
 
-
+/* dlaed6: no-underscore C alias for Fortran-convention dlaed6_ */
+void dlaed6(int *kniter, int *orgati, double *rho, double *d, double *z,
+             double *finit, double *tau, int *info) {
+    dlaed6_(kniter, orgati, rho, d, z, finit, tau, info);
+}

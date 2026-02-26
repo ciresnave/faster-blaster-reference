@@ -84,3 +84,8 @@ void chpr2_(const char *uplo, const int *n, const float_complex *alpha, const fl
     chpr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, ap);
 }
 
+/* chpr2: no-underscore C alias for Fortran-convention chpr2_ */
+void chpr2(const char *uplo, const int *n, const float_complex *alpha, const float_complex *x, const int *incx,
+            const float_complex *y, const int *incy, float_complex *ap) {
+    chpr2_(uplo, n, alpha, x, incx, y, incy, ap);
+}

@@ -55,3 +55,7 @@ LAPACK_KERNEL void sgelqf_(int *m, int *n, float *A, int *lda, float *tau, float
     }
 }
 
+/* sgelqf: no-underscore C alias for Fortran-convention sgelqf_ */
+void sgelqf(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
+    sgelqf_(m, n, A, lda, tau, work, lwork, info);
+}

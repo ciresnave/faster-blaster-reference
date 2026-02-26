@@ -8,3 +8,7 @@ void zgeqpf_(int *info)
     }
 }
 
+/* zgeqpf: no-underscore C alias for Fortran-convention zgeqpf_ */
+void zgeqpf(int *info) {
+    zgeqpf_(info);
+}

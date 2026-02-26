@@ -8,3 +8,7 @@ void cgtrfs_(int *info)
     }
 }
 
+/* cgtrfs: no-underscore C alias for Fortran-convention cgtrfs_ */
+void cgtrfs(int *info) {
+    cgtrfs_(info);
+}

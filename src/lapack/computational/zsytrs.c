@@ -8,3 +8,7 @@ void zsytrs_(int *info)
     }
 }
 
+/* zsytrs: no-underscore C alias for Fortran-convention zsytrs_ */
+void zsytrs(int *info) {
+    zsytrs_(info);
+}

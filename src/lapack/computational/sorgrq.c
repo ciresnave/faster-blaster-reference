@@ -81,4 +81,8 @@ LAPACK_KERNEL void sorgrq_(const int *m, const int *n, const int *k, float *A, c
   }
 }
 
-
+/* sorgrq: no-underscore C alias for Fortran-convention sorgrq_ */
+void sorgrq(const int *m, const int *n, const int *k, float *A, const int *lda,
+             const float *tau, float *work, const int *lwork, int *info) {
+    sorgrq_(m, n, k, A, lda, tau, work, lwork, info);
+}

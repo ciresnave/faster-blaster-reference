@@ -10,3 +10,9 @@ LAPACK_AUX void clarfb_(char *side, char *trans, char *direct, char *storev, int
         return;
 }
 
+/* clarfb: no-underscore C alias for Fortran-convention clarfb_ */
+void clarfb(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, float _Complex *v,
+                        int *ldv, float _Complex *t, int *ldt, float _Complex *c, int *ldc, float _Complex *work,
+                        int *ldwork) {
+    clarfb_(side, trans, direct, storev, m, n, k, v, ldv, t, ldt, c, ldc, work, ldwork);
+}

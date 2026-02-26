@@ -10,3 +10,8 @@ LAPACK_AUX void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *d
     }
 }
 
+/* dlagtm: no-underscore C alias for Fortran-convention dlagtm_ */
+void dlagtm(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
+                        int *ldx, double *beta, double *b, int *ldb) {
+    dlagtm_(trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb);
+}

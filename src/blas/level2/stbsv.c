@@ -12,3 +12,9 @@ void stbsv_(const char *uplo, const char *trans, const char *diag,
     stbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
 }
 
+/* stbsv: no-underscore C alias for Fortran-convention stbsv_ */
+void stbsv(const char *uplo, const char *trans, const char *diag,
+            const int *n, const int *k, const float *a, const int *lda,
+            float *x, const int *incx) {
+    stbsv_(uplo, trans, diag, n, k, a, lda, x, incx);
+}

@@ -4,3 +4,7 @@ LAPACK_AUX void zlaesy_(int *n, double _Complex *x, double _Complex *y, double _
     *info = 0;
 }
 
+/* zlaesy: no-underscore C alias for Fortran-convention zlaesy_ */
+void zlaesy(int *n, double _Complex *x, double _Complex *y, double _Complex *z, int *info) {
+    zlaesy_(n, x, y, z, info);
+}

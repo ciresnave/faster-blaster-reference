@@ -8,3 +8,7 @@ void zgelq2_(int *info)
     }
 }
 
+/* zgelq2: no-underscore C alias for Fortran-convention zgelq2_ */
+void zgelq2(int *info) {
+    zgelq2_(info);
+}

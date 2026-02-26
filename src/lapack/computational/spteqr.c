@@ -8,3 +8,7 @@ void spteqr_(int *info)
     }
 }
 
+/* spteqr: no-underscore C alias for Fortran-convention spteqr_ */
+void spteqr(int *info) {
+    spteqr_(info);
+}

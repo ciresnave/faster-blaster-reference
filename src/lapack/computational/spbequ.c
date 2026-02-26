@@ -8,3 +8,7 @@ void spbequ_(int *info)
     }
 }
 
+/* spbequ: no-underscore C alias for Fortran-convention spbequ_ */
+void spbequ(int *info) {
+    spbequ_(info);
+}

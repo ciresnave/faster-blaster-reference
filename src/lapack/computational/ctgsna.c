@@ -8,3 +8,7 @@ void ctgsna_(int *info)
     }
 }
 
+/* ctgsna: no-underscore C alias for Fortran-convention ctgsna_ */
+void ctgsna(int *info) {
+    ctgsna_(info);
+}

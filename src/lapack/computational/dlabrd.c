@@ -8,3 +8,7 @@ void dlabrd_(int *info)
     }
 }
 
+/* dlabrd: no-underscore C alias for Fortran-convention dlabrd_ */
+void dlabrd(int *info) {
+    dlabrd_(info);
+}

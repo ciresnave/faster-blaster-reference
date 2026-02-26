@@ -356,3 +356,56 @@ void zhbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Compl
     /* Stub: RRR banded Hermitian solver - Phase 5b */
 }
 
+/* chbev: no-underscore C alias for Fortran-convention chbev_ */
+void chbev(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+            float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info) {
+    chbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info);
+}
+
+/* chbevd: no-underscore C alias for Fortran-convention chbevd_ */
+void chbevd(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
+             float *rwork, int *lrwork, int *iwork, int *liwork, int *info) {
+    chbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+
+/* chbevx: no-underscore C alias for Fortran-convention chbevx_ */
+void chbevx(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
+             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work,
+             float *rwork, int *iwork, int *ifail, int *info) {
+    chbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, rwork, iwork, ifail, info);
+}
+
+/* dsbev: no-underscore C alias for Fortran-convention dsbev_ */
+void dsbev(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
+            double *w, double *z, int *ldz, double *work, int *info) {
+    dsbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
+}
+
+/* ssbev: no-underscore C alias for Fortran-convention ssbev_ */
+void ssbev(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
+            float *w, float *z, int *ldz, float *work, int *info) {
+    ssbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
+}
+
+/* zhbev: no-underscore C alias for Fortran-convention zhbev_ */
+void zhbev(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+            double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info) {
+    zhbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info);
+}
+
+/* zhbevd: no-underscore C alias for Fortran-convention zhbevd_ */
+void zhbevd(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
+             double *rwork, int *lrwork, int *iwork, int *liwork, int *info) {
+    zhbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, rwork, lrwork, iwork, liwork, info);
+}
+
+/* zhbevx: no-underscore C alias for Fortran-convention zhbevx_ */
+void zhbevx(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
+             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work,
+             double *rwork, int *iwork, int *ifail, int *info) {
+    zhbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, rwork, iwork, ifail, info);
+}

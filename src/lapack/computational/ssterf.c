@@ -123,4 +123,7 @@ LAPACK_KERNEL void ssterf_(const int *n, float *d, float *e, int *info) {
   }
 }
 
-
+/* ssterf: no-underscore C alias for Fortran-convention ssterf_ */
+void ssterf(const int *n, float *d, float *e, int *info) {
+    ssterf_(n, d, e, info);
+}

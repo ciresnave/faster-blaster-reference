@@ -8,3 +8,7 @@ void dspcon_(int *info)
     }
 }
 
+/* dspcon: no-underscore C alias for Fortran-convention dspcon_ */
+void dspcon(int *info) {
+    dspcon_(info);
+}

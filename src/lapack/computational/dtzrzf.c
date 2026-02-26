@@ -8,3 +8,7 @@ void dtzrzf_(int *info)
     }
 }
 
+/* dtzrzf: no-underscore C alias for Fortran-convention dtzrzf_ */
+void dtzrzf(int *info) {
+    dtzrzf_(info);
+}

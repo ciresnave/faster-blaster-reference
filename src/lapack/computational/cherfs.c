@@ -8,3 +8,7 @@ void cherfs_(int *info)
     }
 }
 
+/* cherfs: no-underscore C alias for Fortran-convention cherfs_ */
+void cherfs(int *info) {
+    cherfs_(info);
+}

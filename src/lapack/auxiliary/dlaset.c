@@ -30,5 +30,8 @@ LAPACK_AUX void dlaset_(char *uplo, int *m, int *n, double *alpha,
   }
 }
 
-
-
+/* dlaset: no-underscore C alias for Fortran-convention dlaset_ */
+void dlaset(char *uplo, int *m, int *n, double *alpha,
+                           double *beta, double *a, int *lda) {
+    dlaset_(uplo, m, n, alpha, beta, a, lda);
+}

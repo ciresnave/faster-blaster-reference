@@ -26,4 +26,8 @@ LAPACK_KERNEL void slasd4_(int *n, float *d, float *z, float *delta, float *rho,
   }
 }
 
-
+/* slasd4: no-underscore C alias for Fortran-convention slasd4_ */
+void slasd4(int *n, float *d, float *z, float *delta, float *rho, float *sigma,
+             float *work, int *info) {
+    slasd4_(n, d, z, delta, rho, sigma, work, info);
+}

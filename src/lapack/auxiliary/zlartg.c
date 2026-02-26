@@ -31,3 +31,7 @@ LAPACK_AUX void zlartg_(double _Complex *f, double _Complex *g, double *cs, doub
     }
 }
 
+/* zlartg: no-underscore C alias for Fortran-convention zlartg_ */
+void zlartg(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
+    zlartg_(f, g, cs, sn, r);
+}

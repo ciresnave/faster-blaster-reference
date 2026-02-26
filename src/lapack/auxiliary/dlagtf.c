@@ -14,3 +14,8 @@ LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c,
     }
 }
 
+/* dlagtf: no-underscore C alias for Fortran-convention dlagtf_ */
+void dlagtf(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
+                        int *info) {
+    dlagtf_(n, a, lambda, b, c, tol, d, in, info);
+}

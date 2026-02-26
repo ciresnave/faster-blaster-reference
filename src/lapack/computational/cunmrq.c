@@ -8,3 +8,7 @@ void cunmrq_(int *info)
     }
 }
 
+/* cunmrq: no-underscore C alias for Fortran-convention cunmrq_ */
+void cunmrq(int *info) {
+    cunmrq_(info);
+}

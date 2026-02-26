@@ -8,3 +8,7 @@ void zptcon_(int *info)
     }
 }
 
+/* zptcon: no-underscore C alias for Fortran-convention zptcon_ */
+void zptcon(int *info) {
+    zptcon_(info);
+}

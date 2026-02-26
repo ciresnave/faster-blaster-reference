@@ -84,3 +84,8 @@ void zhpr2_(const char *uplo, const int *n, const double_complex *alpha, const d
     zhpr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, ap);
 }
 
+/* zhpr2: no-underscore C alias for Fortran-convention zhpr2_ */
+void zhpr2(const char *uplo, const int *n, const double_complex *alpha, const double_complex *x, const int *incx,
+            const double_complex *y, const int *incy, double_complex *ap) {
+    zhpr2_(uplo, n, alpha, x, incx, y, incy, ap);
+}

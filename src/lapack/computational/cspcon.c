@@ -8,3 +8,7 @@ void cspcon_(int *info)
     }
 }
 
+/* cspcon: no-underscore C alias for Fortran-convention cspcon_ */
+void cspcon(int *info) {
+    cspcon_(info);
+}

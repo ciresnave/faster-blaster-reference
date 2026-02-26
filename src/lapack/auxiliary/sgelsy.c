@@ -5,3 +5,8 @@ LAPACK_AUX void sgelsy_(int *m, int *n, int *nrhs, float *a, int *lda, float *b,
     *rank = 0;
 }
 
+/* sgelsy: no-underscore C alias for Fortran-convention sgelsy_ */
+void sgelsy(int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *jpvt, float *rcond,
+                        int *rank, float *work, int *lwork, int *info) {
+    sgelsy_(m, n, nrhs, a, lda, b, ldb, jpvt, rcond, rank, work, lwork, info);
+}

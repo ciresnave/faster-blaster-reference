@@ -63,4 +63,8 @@ LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
   }
 }
 
-
+/* slaed5: no-underscore C alias for Fortran-convention slaed5_ */
+void slaed5(int *i, float *d, float *z, float *delta, float *rho,
+             float *dlam) {
+    slaed5_(i, d, z, delta, rho, dlam);
+}

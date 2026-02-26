@@ -8,3 +8,7 @@ void dbdsdc_(int *info)
     }
 }
 
+/* dbdsdc: no-underscore C alias for Fortran-convention dbdsdc_ */
+void dbdsdc(int *info) {
+    dbdsdc_(info);
+}
