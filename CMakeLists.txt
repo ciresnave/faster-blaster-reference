@@ -1364,3 +1364,17 @@ endif()
 # ============================================================================
 enable_testing()
 add_subdirectory(tests)
+
+# Register root-level test executables with CTest
+# These are compiled in the root build dir and must be registered separately
+# from the auto-discovered per-operation tests in tests/
+add_test(NAME test_blas_level1 COMMAND test_blas_level1)
+set_tests_properties(test_blas_level1 PROPERTIES LABELS "blas_level1")
+add_test(NAME test_blas_level1_extended COMMAND test_blas_level1_extended)
+set_tests_properties(test_blas_level1_extended PROPERTIES LABELS "blas_level1")
+add_test(NAME test_blas_level2 COMMAND test_blas_level2)
+set_tests_properties(test_blas_level2 PROPERTIES LABELS "blas_level2")
+add_test(NAME test_blas_level2_extended COMMAND test_blas_level2_extended)
+set_tests_properties(test_blas_level2_extended PROPERTIES LABELS "blas_level2")
+add_test(NAME test_blas_level3_extended COMMAND test_blas_level3_extended)
+set_tests_properties(test_blas_level3_extended PROPERTIES LABELS "blas_level3")
