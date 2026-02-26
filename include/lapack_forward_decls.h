@@ -1400,4 +1400,44 @@ void zgesv(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv, _Complex 
 void zsteqr(int *info);
 /* end Auto-generated no-underscore LAPACK C aliases */
 
+/* Non-void return type LAPACK aliases (norm, machine param functions) */
+double clangb(char *norm, char *uplo, int *n, float _Complex *a, int *lda);
+float clanhe(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work);
+float clansy(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work);
+double clantb(char *norm, char *uplo, int *n, float _Complex *a, int *lda);
+double clantp(char *norm, char *uplo, int *n, float _Complex *a, int *lda);
+double dlamch(const char *cmach);
+double dlangb(char *norm, char *uplo, int *n, double *a, int *lda);
+double dlansb(char *norm, char *uplo, int *n, int *k, double *ab, int *ldab, double *work);
+double dlansp(char *norm, char *uplo, int *n, double *ap, double *work);
+double dlansy(const char *norm, const char *uplo, const int *n, const double *A, const int *lda, double *work);
+double dlantb(char *norm, char *uplo, int *n, double *a, int *lda);
+double dlantp(char *norm, char *uplo, int *n, double *a, int *lda);
+double dlantr(const char *norm, const char *uplo, const char *diag, const int *m, const int *n, const double *A, const int *lda, double *work);
+double dlapy2(double *x, double *y);
+double dlapy3(double *x, double *y, double *z);
+int dlasq6(int *i0, int *n0, double *z, int *pp);
+float slamch(const char *cmach);
+float slangb(char *norm, char *uplo, int *n, float *a, int *lda);
+float slansb(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work);
+float slansp(char *norm, char *uplo, int *n, float *ap, float *work);
+float slansy(const char *norm, const char *uplo, const int *n, const float *A, const int *lda, float *work);
+float slantb(char *norm, char *uplo, int *n, float *a, int *lda);
+float slantp(char *norm, char *uplo, int *n, float *a, int *lda);
+float slantr(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int *lda, float *work);
+float slapy2(float *x, float *y);
+float slapy3(float *x, float *y, float *z);
+int slasq6(int *i0, int *n0, float *z, int *pp);
+double zlangb(char *norm, char *uplo, int *n, double _Complex *a, int *lda);
+double zlanhb(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work);
+double zlanhp(char *norm, char *uplo, int *n, double _Complex *ap, double *work);
+double zlanhs(char *norm, int *n, double _Complex *a, int *lda, double *work);
+double zlansb(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work);
+double zlansp(char *norm, char *uplo, int *n, double _Complex *ap, double *work);
+double zlantb(char *norm, char *uplo, int *n, double _Complex *a, int *lda);
+double zlantp(char *norm, char *uplo, int *n, double _Complex *a, int *lda);
+double zlantr(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work);
+double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr);
+/* end non-void LAPACK aliases */
+
 #endif
