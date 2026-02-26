@@ -12,9 +12,31 @@ def collect_text(root):
             except: pass
     return '\n'.join(parts)
 
+def augment_tokens(raw_tokens):
+    """Augment token set to handle common naming conventions:
+    - 'NAME_' (Fortran convention) covers 'NAME'
+    - 'test_NAME_xxx' covers 'NAME' and 'NAME_xxx'
+    - 'NAME_ref' covers 'NAME'
+    - 'cblas_NAME' / 'NAME_batch' etc. don't cover plain 'NAME' (intentional)
+    """
+    aug = set(raw_tokens)
+    for t in raw_tokens:
+        # Fortran trailing underscore: caxpy_ → caxpy
+        if t.endswith('_') and len(t) > 1:
+            aug.add(t[:-1])
+        # test_ prefix: test_caxpy_basic → caxpy, caxpy_basic
+        if t.startswith('test_'):
+            parts = t.split('_')
+            for i in range(1, len(parts)):
+                aug.add('_'.join(parts[1:i+1]))
+        # _ref suffix: caxpy_ref → caxpy
+        if t.endswith('_ref') and len(t) > 4:
+            aug.add(t[:-4])
+    return aug
+
 print("Scanning...", flush=True)
-src_tokens  = set(re.findall(r'\b(\w+)\b', collect_text('src')))
-test_tokens = set(re.findall(r'\b(\w+)\b', collect_text('tests')))
+src_tokens  = augment_tokens(set(re.findall(r'\b(\w+)\b', collect_text('src'))))
+test_tokens = augment_tokens(set(re.findall(r'\b(\w+)\b', collect_text('tests'))))
 
 missing_impl  = [o for o in ops if o not in src_tokens]
 missing_tests = [o for o in ops if o not in test_tokens]
