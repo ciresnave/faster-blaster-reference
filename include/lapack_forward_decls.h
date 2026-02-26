@@ -61,10 +61,10 @@ void sggev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b, int 
             float *beta, float *vl, int *ldvl, float *vr, int *ldvr, float *work, int *lwork, int *info);
 
 /* Eigenvalue solver with select function */
-void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), char *sense, int *n, double *a,
+void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), int *n, double *a,
             int *lda, int *sdim, double *wr, double *wi, double *vs, int *ldvs, double *work, int *lwork, int *bwork,
             int *info);
-void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), char *sense, int *n, float *a,
+void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), int *n, float *a,
             int *lda, int *sdim, float *wr, float *wi, float *vs, int *ldvs, float *work, int *lwork, int *bwork,
             int *info);
 

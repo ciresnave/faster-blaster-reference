@@ -68,13 +68,13 @@ int main(void) {
     float xy0[1] = {1.0f};
     float yy0[1];
     fb_vsy0(1, xy0, yy0);
-    ASSERT_EQ_FLT(yy0[0], (float)y0(1.0), 1e-5f, "y0(1)");
+    ASSERT_EQ_FLT(yy0[0], 0.08825696f, 1e-5f, "y0(1)"); /* y0(1.0) = 0.08825696421567695 */
 
     /* y1: y1 at positive value */
     float xy1[1] = {1.0f};
     float yy1[1];
     fb_vsy1(1, xy1, yy1);
-    ASSERT_EQ_FLT(yy1[0], (float)y1(1.0), 1e-5f, "y1(1)");
+    ASSERT_EQ_FLT(yy1[0], -0.78121282f, 1e-5f, "y1(1)"); /* y1(1.0) = -0.7812128213002887 */
 
     printf("Results: %d/%d passed\n", global_stats.passed_tests, global_stats.total_tests);
     return global_stats.failed_tests > 0 ? 1 : 0;

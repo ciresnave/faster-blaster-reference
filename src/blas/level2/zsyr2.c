@@ -26,21 +26,21 @@ void zsyr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, 
     if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) return;
     
     if (uplo == 'U' || uplo == 'u') {
-        int ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            double_complex xi = x[ix];
-            double_complex yi = y[iy];
-            
-            int jx = 0, jy = 0;
-            for (int j = 0; j <= i; j++) {
-                double_complex term1 = cmul_d(alpha, cmul_d(xi, y[jy]));
-                double_complex term2 = cmul_d(alpha, cmul_d(yi, x[jx]));
+        /* Upper triangle: A[i + j*lda] for i <= j (row <= col) */
+        int jx = 0, jy = 0;
+        for (int j = 0; j < n; j++) {
+            double_complex xj = x[jx];
+            double_complex yj = y[jy];
+            int ix = 0, iy = 0;
+            for (int i = 0; i <= j; i++) {
+                double_complex term1 = cmul_d(alpha, cmul_d(x[ix], yj));
+                double_complex term2 = cmul_d(alpha, cmul_d(y[iy], xj));
                 A[i + j * lda] = cadd_d(A[i + j * lda], cadd_d(term1, term2));
-                jx += incx;
-                jy += incy;
+                ix += incx;
+                iy += incy;
             }
-            ix += incx;
-            iy += incy;
+            jx += incx;
+            jy += incy;
         }
     } else {
         int ix = 0, iy = 0;

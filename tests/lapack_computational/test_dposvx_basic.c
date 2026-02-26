@@ -3,28 +3,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void dposvx_(const int *m, const int *n, double *A, const int *lda, double *work, const int *lwork, int *info);
+extern void dposvx_(char *fact, char *uplo, int *n, int *nrhs,
+                    double *a, int *lda, double *af, int *ldaf,
+                    char *equed, double *s, double *b, int *ldb,
+                    double *x, int *ldx, double *rcond,
+                    double *ferr, double *berr, double *work, int *iwork, int *info);
 
 static void test_dposvx_basic(void) {
     TEST_SUITE("dposvx_ basic");
     TEST_CASE("Smoke test (n=0 or trivial)");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_A[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_work[4] = {0.0};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        dposvx_(
-        &_p_m,
-        &_p_n,
-        _buf_A,
-        &_p_lda,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
+        char fact = 'N', uplo = 'U', equed = 'N';
+        int n = 0, nrhs = 0, lda = 1, ldaf = 1, ldb = 1, ldx = 1, info = 0;
+        double a[1] = {0}, af[1] = {0}, s[1] = {0};
+        double b[1] = {0}, x_[1] = {0}, rcond = 0;
+        double ferr[1] = {0}, berr[1] = {0}, work[1] = {0};
+        int iwork[1] = {0};
+        dposvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf,
+                &equed, s, b, &ldb, x_, &ldx, &rcond,
+                ferr, berr, work, iwork, &info);
         ASSERT_TRUE(1, "dposvx_ smoke test");
     }
 }

@@ -3,28 +3,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void sposvx_(const int *m, const int *n, float *A, const int *lda, float *work, const int *lwork, int *info);
+extern void sposvx_(char *fact, char *uplo, int *n, int *nrhs,
+                    float *a, int *lda, float *af, int *ldaf,
+                    char *equed, float *s, float *b, int *ldb,
+                    float *x, int *ldx, float *rcond,
+                    float *ferr, float *berr, float *work, int *iwork, int *info);
 
 static void test_sposvx_basic(void) {
     TEST_SUITE("sposvx_ basic");
     TEST_CASE("Smoke test (n=0 or trivial)");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_A[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sposvx_(
-        &_p_m,
-        &_p_n,
-        _buf_A,
-        &_p_lda,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
+        char fact = 'N', uplo = 'U', equed = 'N';
+        int n = 0, nrhs = 0, lda = 1, ldaf = 1, ldb = 1, ldx = 1, info = 0;
+        float a[1] = {0}, af[1] = {0}, s[1] = {0};
+        float b[1] = {0}, x_[1] = {0}, rcond = 0;
+        float ferr[1] = {0}, berr[1] = {0}, work[1] = {0};
+        int iwork[1] = {0};
+        sposvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf,
+                &equed, s, b, &ldb, x_, &ldx, &rcond,
+                ferr, berr, work, iwork, &info);
         ASSERT_TRUE(1, "sposvx_ smoke test");
     }
 }

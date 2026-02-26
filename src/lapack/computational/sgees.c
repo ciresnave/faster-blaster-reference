@@ -2,13 +2,12 @@
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), char *sense, int *n,
+LAPACK_KERNEL void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), int *n,
                           float *a, int *lda, int *sdim, float *wr, float *wi, float *vs, int *ldvs, float *work,
                           int *lwork, int *bwork, int *info) {
     (void)jobvs;
     (void)sort;
     (void)select;
-    (void)sense;
     (void)n;
     (void)a;
     (void)lda;
