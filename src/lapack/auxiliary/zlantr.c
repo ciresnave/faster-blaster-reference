@@ -1,4 +1,4 @@
-﻿#include "blas_complex.h"
+#include "blas_complex.h"
 
 double zlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
     int mm = *m, nn = *n, ldav = *lda;
@@ -28,3 +28,7 @@ double zlantr_(char *norm, char *uplo, char *diag, int *m, int *n, double _Compl
     return value;
 }
 
+/* zlantr: no-underscore C alias for Fortran-convention zlantr_ */
+double zlantr(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
+    return zlantr_(norm, uplo, diag, m, n, a, lda, work);
+}

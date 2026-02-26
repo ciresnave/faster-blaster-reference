@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int *lda, float *work) {
     int mm = *m, nn = *n, ldav = *lda;
     float value = 0.0f;
@@ -27,4 +27,7 @@ float slantr_(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int 
     return value;
 }
 
-
+/* slantr: no-underscore C alias for Fortran-convention slantr_ */
+float slantr(char *norm, char *uplo, char *diag, int *m, int *n, float *a, int *lda, float *work) {
+    return slantr_(norm, uplo, diag, m, n, a, lda, work);
+}

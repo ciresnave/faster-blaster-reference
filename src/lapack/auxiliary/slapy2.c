@@ -1,4 +1,4 @@
-﻿/**
+/**
  * SLAPY2 - Return sqrt(x^2 + y^2) avoiding overflow/underflow (single
  * precision)
  *
@@ -29,5 +29,7 @@ LAPACK_AUX float slapy2_(float *x, float *y) {
   return w * sqrtf(1.0f + ratio * ratio);
 }
 
-
-
+/* slapy2: no-underscore C alias for Fortran-convention slapy2_ */
+float slapy2(float *x, float *y) {
+    return slapy2_(x, y);
+}

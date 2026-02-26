@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DLAPY2 - Return sqrt(x^2 + y^2) avoiding overflow/underflow (double
  * precision)
  *
@@ -29,5 +29,7 @@ LAPACK_AUX double dlapy2_(double *x, double *y) {
   return w * sqrt(1.0 + ratio * ratio);
 }
 
-
-
+/* dlapy2: no-underscore C alias for Fortran-convention dlapy2_ */
+double dlapy2(double *x, double *y) {
+    return dlapy2_(x, y);
+}

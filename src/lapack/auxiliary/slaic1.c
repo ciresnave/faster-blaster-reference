@@ -1,4 +1,8 @@
-﻿void slaic1_(int *n, float *x, float *y, float *z, int *info) {
+void slaic1_(int *n, float *x, float *y, float *z, int *info) {
     *info = 0;
 }
 
+/* slaic1: no-underscore C alias for Fortran-convention slaic1_ */
+void slaic1(int *n, float *x, float *y, float *z, int *info) {
+    slaic1_(n, x, y, z, info);
+}

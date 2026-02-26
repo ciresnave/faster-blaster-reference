@@ -1,4 +1,4 @@
-﻿/* Symmetric matrix norm */
+/* Symmetric matrix norm */
 #include "blas_complex.h"
 #include <blas_reference.h>
 
@@ -43,3 +43,7 @@ LAPACK_AUX float clansy_(char *norm, char *uplo, int *n, float_complex *a, int *
     return 0.0f;
 }
 
+/* clansy: no-underscore C alias for Fortran-convention clansy_ */
+float clansy(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work) {
+    return clansy_(norm, uplo, n, a, lda, work);
+}

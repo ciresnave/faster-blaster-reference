@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
     int nn = *n;
     double value = 0.0;
@@ -35,4 +35,7 @@ double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
     return value;
 }
 
-
+/* dlansp: no-underscore C alias for Fortran-convention dlansp_ */
+double dlansp(char *norm, char *uplo, int *n, double *ap, double *work) {
+    return dlansp_(norm, uplo, n, ap, work);
+}

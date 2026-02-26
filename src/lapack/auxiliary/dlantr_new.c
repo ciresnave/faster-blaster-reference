@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
@@ -101,6 +101,9 @@ LAPACK_AUX double dlantr_(const char *norm, const char *uplo, const char *diag,
   return result;
 }
 
-
-
-
+/* dlantr: no-underscore C alias for Fortran-convention dlantr_ */
+double dlantr(const char *norm, const char *uplo, const char *diag,
+               const int *m, const int *n, const double *A, const int *lda,
+               double *work) {
+    return dlantr_(norm, uplo, diag, m, n, A, lda, work);
+}

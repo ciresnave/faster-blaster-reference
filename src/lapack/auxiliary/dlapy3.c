@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DLAPY3 - Return sqrt(x^2 + y^2 + z^2) avoiding overflow/underflow (double
  * precision)
  *
@@ -29,5 +29,7 @@ LAPACK_AUX double dlapy3_(double *x, double *y, double *z) {
   return w * sqrt(x_w * x_w + y_w * y_w + z_w * z_w);
 }
 
-
-
+/* dlapy3: no-underscore C alias for Fortran-convention dlapy3_ */
+double dlapy3(double *x, double *y, double *z) {
+    return dlapy3_(x, y, z);
+}

@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
     int nn = *n;
     float value = 0.0f;
@@ -35,4 +35,7 @@ float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
     return value;
 }
 
-
+/* slansp: no-underscore C alias for Fortran-convention slansp_ */
+float slansp(char *norm, char *uplo, int *n, float *ap, float *work) {
+    return slansp_(norm, uplo, n, ap, work);
+}

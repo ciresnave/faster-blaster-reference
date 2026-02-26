@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
     float value = 0.0f;
@@ -17,4 +17,7 @@ float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, floa
     return value;
 }
 
-
+/* slansb: no-underscore C alias for Fortran-convention slansb_ */
+float slansb(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
+    return slansb_(norm, uplo, n, k, ab, ldab, work);
+}

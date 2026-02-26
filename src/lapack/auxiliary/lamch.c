@@ -51,3 +51,12 @@ double dlamch_(const char *cmach)
     }}
 }}
 
+/* dlamch: no-underscore C alias for Fortran-convention dlamch_ */
+double dlamch(const char *cmach) {
+    return dlamch_(cmach);
+}
+
+/* slamch: no-underscore C alias for Fortran-convention slamch_ */
+float slamch(const char *cmach) {
+    return slamch_(cmach);
+}

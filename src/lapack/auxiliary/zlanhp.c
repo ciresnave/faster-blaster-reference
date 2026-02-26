@@ -1,4 +1,4 @@
-﻿#include "blas_complex.h"
+#include "blas_complex.h"
 
 double zlanhp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
     int nn = *n;
@@ -19,3 +19,7 @@ double zlanhp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work
     return value;
 }
 
+/* zlanhp: no-underscore C alias for Fortran-convention zlanhp_ */
+double zlanhp(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
+    return zlanhp_(norm, uplo, n, ap, work);
+}

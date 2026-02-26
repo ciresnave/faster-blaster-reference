@@ -1,4 +1,4 @@
-﻿/* Hermitian matrix norm */
+/* Hermitian matrix norm */
 #include "blas_complex.h"
 #include <blas_reference.h>
 
@@ -44,3 +44,7 @@ LAPACK_AUX float clanhe_(char *norm, char *uplo, int *n, float_complex *a, int *
     return 0.0f;
 }
 
+/* clanhe: no-underscore C alias for Fortran-convention clanhe_ */
+float clanhe(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work) {
+    return clanhe_(norm, uplo, n, a, lda, work);
+}

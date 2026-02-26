@@ -1,4 +1,4 @@
-﻿/**
+/**
  * SLAPY3 - Return sqrt(x^2 + y^2 + z^2) avoiding overflow/underflow (single
  * precision)
  *
@@ -29,5 +29,7 @@ LAPACK_AUX float slapy3_(float *x, float *y, float *z) {
   return w * sqrtf(x_w * x_w + y_w * y_w + z_w * z_w);
 }
 
-
-
+/* slapy3: no-underscore C alias for Fortran-convention slapy3_ */
+float slapy3(float *x, float *y, float *z) {
+    return slapy3_(x, y, z);
+}

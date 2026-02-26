@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
@@ -134,6 +134,8 @@ LAPACK_AUX double dlansy_(const char *norm, const char *uplo, const int *n,
   return result;
 }
 
-
-
-
+/* dlansy: no-underscore C alias for Fortran-convention dlansy_ */
+double dlansy(const char *norm, const char *uplo, const int *n,
+               const double *A, const int *lda, double *work) {
+    return dlansy_(norm, uplo, n, A, lda, work);
+}
