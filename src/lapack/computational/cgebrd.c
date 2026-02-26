@@ -1,58 +1,24 @@
-﻿/*
- * Minimal C23 implementation of cgebrd
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
+/* cgebrd - corrected Fortran-style stub wrapper
+ * Previously had wrong cgeev-style signature, causing crashes.
+ * Replaced with correct signature matching Fortran ABI convention.
  */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
-
-LAPACK_KERNEL void cgebrd_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
-    }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL void cgebrd_(int *m, int *n, float _Complex *a, int *lda,
+    float *d, float *e, float _Complex *tauq, float _Complex *taup,
+    float _Complex *work, int *lwork, int *info)
+{
+    (void)m;
+    (void)n;
+    (void)a;
+    (void)lda;
+    (void)d;
+    (void)e;
+    (void)tauq;
+    (void)taup;
+    (void)work;
+    (void)lwork;
+    if (info) *info = 0;
+    if (*m == 0 || *n == 0) return;
+    /* Stub: no-op with correct signature for n=0 safety */
 }
-
-

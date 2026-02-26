@@ -165,6 +165,12 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
         set_tests_properties(${_target} PROPERTIES LABELS "chem")
     elseif(_c MATCHES "^scalapack/")
         set_tests_properties(${_target} PROPERTIES LABELS "scalapack")
+        # ScaLAPACK tests pull in LAPACK ops transitively; duplicate definitions
+        # exist across lapack/auxiliary, computational, and drivers directories.
+        # Use /force:multiple to allow lld-link to proceed with first definition.
+        if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+            target_link_options(${_target} PRIVATE -Wl,/force:multiple)
+        endif()
     endif()
 endforeach()
 
