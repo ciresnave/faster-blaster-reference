@@ -1,4 +1,4 @@
-/*
+﻿/*
  * sparse_iterative2.c — Additional iterative linear solvers
  *
  * BiCG, MINRES, QMR, TFQMR, FGMRES for sparse linear systems A*x = b.
@@ -7,7 +7,7 @@
  * Single-precision (float) and double-precision (double) variants for each.
  */
 #include "fb_sparse.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 

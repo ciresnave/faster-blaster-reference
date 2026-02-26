@@ -1,11 +1,11 @@
-/**
+﻿/**
  * fb_stats.c — Data Fitting, Statistics & ML Reference Implementation (Sections 14+15)
  *
  * Sequential CPU reference. Prioritizes correctness.
  */
 
 #include "../include/fb_stats.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

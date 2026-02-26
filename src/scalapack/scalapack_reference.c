@@ -1,4 +1,4 @@
-/*
+﻿/*
  * scalapack_reference.c - ScaLAPACK Reference Implementation
  * 
  * Single-node reference for ScaLAPACK distributed linear algebra.
@@ -17,7 +17,7 @@
 #include "lapack_computational_reference.h"
 #include "lapack_auxiliary_reference.h"
 #include <string.h>
-#include <math.h>
+#include "complex_math_builtins.h"
 
 /* Forward declarations for BLAS/LAPACK Fortran wrappers not in headers */
 extern void sswap_(int *n, float *x, int *incx, float *y, int *incy);
@@ -293,6 +293,48 @@ extern void cgerfs_(const char *trans, int *n, int *nrhs, const float _Complex *
                     const float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *iwork, int *info);
 extern void zgerfs_(const char *trans, int *n, int *nrhs, const double _Complex *a, int *lda, const double _Complex *af, int *ldaf, const int *ipiv,
                     const double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *iwork, int *info);
+
+/* Complex symmetric BLAS Level 2/3 (Batch 7 extensions) */
+extern void csymm_(const char *side, const char *uplo, int *m, int *n,
+                   float _Complex *alpha, const float _Complex *a, int *lda,
+                   const float _Complex *b, int *ldb,
+                   float _Complex *beta, float _Complex *c, int *ldc);
+extern void zsymm_(const char *side, const char *uplo, int *m, int *n,
+                   double _Complex *alpha, const double _Complex *a, int *lda,
+                   const double _Complex *b, int *ldb,
+                   double _Complex *beta, double _Complex *c, int *ldc);
+extern void csymv_(const char *uplo, int *n, float _Complex *alpha,
+                   const float _Complex *a, int *lda,
+                   const float _Complex *x, int *incx,
+                   float _Complex *beta, float _Complex *y, int *incy);
+extern void zsymv_(const char *uplo, int *n, double _Complex *alpha,
+                   const double _Complex *a, int *lda,
+                   const double _Complex *x, int *incx,
+                   double _Complex *beta, double _Complex *y, int *incy);
+extern void csyr_(const char *uplo, int *n, float _Complex *alpha,
+                  const float _Complex *x, int *incx, float _Complex *a, int *lda);
+extern void zsyr_(const char *uplo, int *n, double _Complex *alpha,
+                  const double _Complex *x, int *incx, double _Complex *a, int *lda);
+extern void csyr2_(const char *uplo, int *n, float _Complex *alpha,
+                   const float _Complex *x, int *incx,
+                   const float _Complex *y, int *incy, float _Complex *a, int *lda);
+extern void zsyr2_(const char *uplo, int *n, double _Complex *alpha,
+                   const double _Complex *x, int *incx,
+                   const double _Complex *y, int *incy, double _Complex *a, int *lda);
+extern void csyrk_(const char *uplo, const char *trans, int *n, int *k,
+                   float _Complex *alpha, const float _Complex *a, int *lda,
+                   float _Complex *beta, float _Complex *c, int *ldc);
+extern void zsyrk_(const char *uplo, const char *trans, int *n, int *k,
+                   double _Complex *alpha, const double _Complex *a, int *lda,
+                   double _Complex *beta, double _Complex *c, int *ldc);
+extern void csyr2k_(const char *uplo, const char *trans, int *n, int *k,
+                    float _Complex *alpha, const float _Complex *a, int *lda,
+                    const float _Complex *b, int *ldb,
+                    float _Complex *beta, float _Complex *c, int *ldc);
+extern void zsyr2k_(const char *uplo, const char *trans, int *n, int *k,
+                    double _Complex *alpha, const double _Complex *a, int *lda,
+                    const double _Complex *b, int *ldb,
+                    double _Complex *beta, double _Complex *c, int *ldc);
 
 /* =========================================================================
  * BLACS Context Management (no-op stubs)
@@ -1845,4 +1887,303 @@ void pzgerfs_(const char *trans, int *n, int *nrhs,
     int ldb = *n;
     int ldx = *n;
     zgerfs_(trans, n, nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, iwork, info);
+}
+
+/* =========================================================================
+ * BATCH 7: PBLAS Complex Symmetric Level 2/3 + dot/ger additions
+ * ========================================================================= */
+
+/* PCDOT / PZDOT — complex dot product (conjugate form) */
+void pcdot_(int *n, float _Complex *dot,
+            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    /* Use conjugate dot product as the default complex dot */
+    extern float _Complex cdotc_(const int *, const float _Complex *, const int *,
+                                  const float _Complex *, const int *);
+    *dot = cdotc_(n, x, incx, y, incy);
+}
+void pcdot(int *n, float _Complex *dot,
+           const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           const float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pcdot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+void pzdot_(int *n, double _Complex *dot,
+            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    extern double _Complex zdotc_(const int *, const double _Complex *, const int *,
+                                   const double _Complex *, const int *);
+    *dot = zdotc_(n, x, incx, y, incy);
+}
+void pzdot(int *n, double _Complex *dot,
+           const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           const double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzdot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
+}
+
+/* PCGER / PZGER — complex rank-1 update (unconjugated) */
+void pcger_(int *m, int *n, float _Complex *alpha,
+            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
+            float _Complex *a, int *ia, int *ja, int *desca) {
+    pcgeru_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+void pcger(int *m, int *n, float _Complex *alpha,
+           const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
+           float _Complex *a, int *ia, int *ja, int *desca) {
+    pcger_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+void pzger_(int *m, int *n, double _Complex *alpha,
+            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
+            double _Complex *a, int *ia, int *ja, int *desca) {
+    pzgeru_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+void pzger(int *m, int *n, double _Complex *alpha,
+           const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
+           double _Complex *a, int *ia, int *ja, int *desca) {
+    pzger_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* PCSYMM / PZSYMM — complex symmetric matrix multiply */
+void pcsymm_(const char *side, const char *uplo, int *m, int *n,
+             float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *beta,
+             float _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*side == 'L' || *side == 'l') ? *m : *n);
+    int ldb = *m;
+    int ldc = *m;
+    csymm_(side, uplo, m, n, alpha, a, &lda, b, &ldb, beta, c, &ldc);
+}
+void pcsymm(const char *side, const char *uplo, int *m, int *n,
+            float _Complex *alpha,
+            const float _Complex *a, int *ia, int *ja, int *desca,
+            const float _Complex *b, int *ib, int *jb, int *descb,
+            float _Complex *beta,
+            float _Complex *c, int *ic, int *jc, int *descc) {
+    pcsymm_(side, uplo, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+void pzsymm_(const char *side, const char *uplo, int *m, int *n,
+             double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *beta,
+             double _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*side == 'L' || *side == 'l') ? *m : *n);
+    int ldb = *m;
+    int ldc = *m;
+    zsymm_(side, uplo, m, n, alpha, a, &lda, b, &ldb, beta, c, &ldc);
+}
+void pzsymm(const char *side, const char *uplo, int *m, int *n,
+            double _Complex *alpha,
+            const double _Complex *a, int *ia, int *ja, int *desca,
+            const double _Complex *b, int *ib, int *jb, int *descb,
+            double _Complex *beta,
+            double _Complex *c, int *ic, int *jc, int *descc) {
+    pzsymm_(side, uplo, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+/* PCSYMV / PZSYMV — complex symmetric matrix-vector multiply */
+void pcsymv_(const char *uplo, int *n, float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             float _Complex *beta,
+             float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    int lda = *n;
+    csymv_(uplo, n, alpha, a, &lda, x, incx, beta, y, incy);
+}
+void pcsymv(const char *uplo, int *n, float _Complex *alpha,
+            const float _Complex *a, int *ia, int *ja, int *desca,
+            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            float _Complex *beta,
+            float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pcsymv_(uplo, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+void pzsymv_(const char *uplo, int *n, double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             double _Complex *beta,
+             double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    int lda = *n;
+    zsymv_(uplo, n, alpha, a, &lda, x, incx, beta, y, incy);
+}
+void pzsymv(const char *uplo, int *n, double _Complex *alpha,
+            const double _Complex *a, int *ia, int *ja, int *desca,
+            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            double _Complex *beta,
+            double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
+    pzsymv_(uplo, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
+}
+
+/* PCSYR / PZSYR — complex symmetric rank-1 update */
+void pcsyr_(const char *uplo, int *n, float _Complex *alpha,
+            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            float _Complex *a, int *ia, int *ja, int *desca) {
+    (void)ix; (void)jx; (void)descx;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    csyr_(uplo, n, alpha, x, incx, a, &lda);
+}
+void pcsyr(const char *uplo, int *n, float _Complex *alpha,
+           const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           float _Complex *a, int *ia, int *ja, int *desca) {
+    pcsyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
+}
+
+void pzsyr_(const char *uplo, int *n, double _Complex *alpha,
+            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            double _Complex *a, int *ia, int *ja, int *desca) {
+    (void)ix; (void)jx; (void)descx;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zsyr_(uplo, n, alpha, x, incx, a, &lda);
+}
+void pzsyr(const char *uplo, int *n, double _Complex *alpha,
+           const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+           double _Complex *a, int *ia, int *ja, int *desca) {
+    pzsyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
+}
+
+/* PCSYR2 / PZSYR2 — complex symmetric rank-2 update */
+void pcsyr2_(const char *uplo, int *n, float _Complex *alpha,
+             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
+             float _Complex *a, int *ia, int *ja, int *desca) {
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    csyr2_(uplo, n, alpha, x, incx, y, incy, a, &lda);
+}
+void pcsyr2(const char *uplo, int *n, float _Complex *alpha,
+            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
+            float _Complex *a, int *ia, int *ja, int *desca) {
+    pcsyr2_(uplo, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+void pzsyr2_(const char *uplo, int *n, double _Complex *alpha,
+             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+             const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
+             double _Complex *a, int *ia, int *ja, int *desca) {
+    (void)ix; (void)jx; (void)descx;
+    (void)iy; (void)jy; (void)descy;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    zsyr2_(uplo, n, alpha, x, incx, y, incy, a, &lda);
+}
+void pzsyr2(const char *uplo, int *n, double _Complex *alpha,
+            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+            const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
+            double _Complex *a, int *ia, int *ja, int *desca) {
+    pzsyr2_(uplo, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
+}
+
+/* PCSYRK / PZSYRK — complex symmetric rank-k update */
+void pcsyrk_(const char *uplo, const char *trans, int *n, int *k,
+             float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             float _Complex *beta,
+             float _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*trans == 'N' || *trans == 'n') ? *n : *k);
+    int ldc = *n;
+    csyrk_(uplo, trans, n, k, alpha, a, &lda, beta, c, &ldc);
+}
+void pcsyrk(const char *uplo, const char *trans, int *n, int *k,
+            float _Complex *alpha,
+            const float _Complex *a, int *ia, int *ja, int *desca,
+            float _Complex *beta,
+            float _Complex *c, int *ic, int *jc, int *descc) {
+    pcsyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
+}
+
+void pzsyrk_(const char *uplo, const char *trans, int *n, int *k,
+             double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             double _Complex *beta,
+             double _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*trans == 'N' || *trans == 'n') ? *n : *k);
+    int ldc = *n;
+    zsyrk_(uplo, trans, n, k, alpha, a, &lda, beta, c, &ldc);
+}
+void pzsyrk(const char *uplo, const char *trans, int *n, int *k,
+            double _Complex *alpha,
+            const double _Complex *a, int *ia, int *ja, int *desca,
+            double _Complex *beta,
+            double _Complex *c, int *ic, int *jc, int *descc) {
+    pzsyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
+}
+
+/* PCSYR2K / PZSYR2K — complex symmetric rank-2k update */
+void pcsyr2k_(const char *uplo, const char *trans, int *n, int *k,
+              float _Complex *alpha,
+              const float _Complex *a, int *ia, int *ja, int *desca,
+              const float _Complex *b, int *ib, int *jb, int *descb,
+              float _Complex *beta,
+              float _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*trans == 'N' || *trans == 'n') ? *n : *k);
+    int ldb = lda;
+    int ldc = *n;
+    csyr2k_(uplo, trans, n, k, alpha, a, &lda, b, &ldb, beta, c, &ldc);
+}
+void pcsyr2k(const char *uplo, const char *trans, int *n, int *k,
+             float _Complex *alpha,
+             const float _Complex *a, int *ia, int *ja, int *desca,
+             const float _Complex *b, int *ib, int *jb, int *descb,
+             float _Complex *beta,
+             float _Complex *c, int *ic, int *jc, int *descc) {
+    pcsyr2k_(uplo, trans, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
+}
+
+void pzsyr2k_(const char *uplo, const char *trans, int *n, int *k,
+              double _Complex *alpha,
+              const double _Complex *a, int *ia, int *ja, int *desca,
+              const double _Complex *b, int *ib, int *jb, int *descb,
+              double _Complex *beta,
+              double _Complex *c, int *ic, int *jc, int *descc) {
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    (void)ic; (void)jc; (void)descc;
+    int lda = ((*trans == 'N' || *trans == 'n') ? *n : *k);
+    int ldb = lda;
+    int ldc = *n;
+    zsyr2k_(uplo, trans, n, k, alpha, a, &lda, b, &ldb, beta, c, &ldc);
+}
+void pzsyr2k(const char *uplo, const char *trans, int *n, int *k,
+             double _Complex *alpha,
+             const double _Complex *a, int *ia, int *ja, int *desca,
+             const double _Complex *b, int *ib, int *jb, int *descb,
+             double _Complex *beta,
+             double _Complex *c, int *ic, int *jc, int *descc) {
+    pzsyr2k_(uplo, trans, n, k, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
 }

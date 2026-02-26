@@ -1,4 +1,4 @@
-/*
+﻿/*
  * sparse_precond.c — Preconditioner utilities
  *
  * fb_sparse_precond_apply_{s,d}: Jacobi (diagonal) preconditioner
@@ -11,7 +11,7 @@
  *   matrix (caller must fb_sparse_destroy it).
  */
 #include "fb_sparse.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 

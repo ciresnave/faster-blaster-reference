@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_norm_unified_basic.c — layer norm on [1,2,3,4]
  */
 #include "fb_unified.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

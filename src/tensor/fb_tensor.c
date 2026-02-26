@@ -1,11 +1,11 @@
-/**
+﻿/**
  * fb_tensor.c — Tensor Operations Reference Implementation (Section 10)
  *
  * Sequential CPU reference implementations of hipTensor / cuTENSOR API.
  */
 
 #include "../include/fb_tensor.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 

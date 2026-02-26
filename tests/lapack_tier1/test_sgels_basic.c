@@ -1,7 +1,7 @@
-
+﻿
 /* Test for sgels_ - overdetermined/underdetermined least squares (single) */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * sparse_extras.c — Remaining sparse utility functions
  *
  * Provides implementations for:
@@ -12,7 +12,7 @@
  *  - Solver object API (delegates to iterative solvers)
  */
 #include "fb_sparse.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 

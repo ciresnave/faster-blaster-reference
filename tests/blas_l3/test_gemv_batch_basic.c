@@ -1,4 +1,4 @@
-/**
+﻿/**
  * test_gemv_batch_basic.c - Tests for batched GEMV operations
  * Covers sgemv_batch, dgemv_batch, and their strided and cblas_ variants.
  *
@@ -9,7 +9,7 @@
  */
 
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 /* Helper function for complex values */

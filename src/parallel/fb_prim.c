@@ -1,11 +1,11 @@
-/**
+﻿/**
  * fb_prim.c — Parallel Primitives Reference Implementation (Section 11)
  *
  * Sequential CPU reference for rocPRIM / CUB / Thrust style operations.
  */
 
 #include "../include/fb_prim.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

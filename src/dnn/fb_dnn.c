@@ -1,11 +1,11 @@
-/**
+﻿/**
  * fb_dnn.c — Deep Neural Network Primitives Reference Implementation (Section 13)
  *
  * Sequential CPU reference. Prioritizes correctness over performance.
  */
 
 #include "../include/fb_dnn.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

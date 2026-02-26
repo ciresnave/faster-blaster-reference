@@ -1,8 +1,8 @@
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
+#include "complex_math_builtins.h"
 
 /* ------------------------------------------------------------------------- */
 /* Existing MKL-extension implementations (already present in this repo). */

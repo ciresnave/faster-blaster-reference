@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_fft_2d_basic.c — 4×4 2D FFT smoke test
  */
 #include "fb_fft.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

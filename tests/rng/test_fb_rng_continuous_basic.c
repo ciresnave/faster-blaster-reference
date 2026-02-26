@@ -1,11 +1,11 @@
-/*
+﻿/*
  * test_fb_rng_continuous_basic.c — Continuous probability distribution tests
  *
  * Covers: exponential, cauchy, beta, gamma, lognormal, skip_ahead
  */
 #include "fb_rng.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 
 int main(void) {

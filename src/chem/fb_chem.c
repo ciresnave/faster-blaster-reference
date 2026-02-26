@@ -1,4 +1,4 @@
-/**
+﻿/**
  * fb_chem.c — Computational Chemistry Reference Implementation (Section 18)
  *
  * Sequential CPU reference. Prioritizes correctness over performance.
@@ -6,7 +6,7 @@
  */
 
 #include "../include/fb_chem.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

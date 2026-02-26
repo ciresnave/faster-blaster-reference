@@ -1,4 +1,4 @@
-/**
+﻿/**
  * test_gemmt_basic.c - Tests for GEMMT (triangular result matrix-matrix multiply)
  * Covers sgemmt, dgemmt, cgemmt, zgemmt and their cblas_ / Fortran wrappers.
  *
@@ -11,7 +11,7 @@
  */
 
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 /* Helper to build complex values without complex.h */

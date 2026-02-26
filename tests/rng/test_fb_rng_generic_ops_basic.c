@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_rng_generic_ops_basic.c — generic fb_rng_* alias API coverage
  */
 #include "fb_rng.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 
 static void test_rng_uniform(fb_rng_state_t *rng) {

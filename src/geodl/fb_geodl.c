@@ -1,4 +1,4 @@
-/**
+﻿/**
  * fb_geodl.c — Geometric Deep Learning Reference Implementation (Section 17)
  *
  * Sequential CPU reference for equivariant neural network primitives
@@ -12,7 +12,7 @@
  */
 
 #include "../include/fb_geodl.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

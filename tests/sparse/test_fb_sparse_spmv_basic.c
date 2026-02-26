@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_sparse_spmv_basic.c — 3×3 CSR SpMV with known values
  */
 #include "fb_sparse.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

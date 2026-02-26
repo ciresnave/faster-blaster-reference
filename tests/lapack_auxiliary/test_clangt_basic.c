@@ -1,6 +1,6 @@
 ﻿/* Tests for clangt_ - norm of complex general tridiagonal matrix */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 extern float clangt_(char *norm, int *n, float _Complex *dl,

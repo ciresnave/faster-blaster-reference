@@ -10,11 +10,11 @@
 
 /*
    CRITICAL DESIGN:
-   - NO system headers included (especially NOT <math.h> - that's a Windows SDK header)
+   - NO system headers included (especially NOT <math.h> or <complex.h> - Windows SDK versions)
    - Instead, forward declare ONLY the C standard math functions we need
    - This gives us complete control over the complex math API
    - All real math (hypot, sin, cos, etc.) functions are linked from libc
-   - Caller .c files include their own <math.h> when they use these functions
+   - This header IS the math.h replacement: all source files include this instead
 */
 
 /* Forward declarations for C standard math library functions
@@ -92,6 +92,42 @@ extern float remainderf(float x, float y);
 extern double remainder(double x, double y);
 extern float fmodf(float x, float y);
 extern double fmod(double x, double y);
+extern float ldexpf(float x, int exp);
+extern double ldexp(double x, int exp);
+extern float log1pf(float x);
+extern double log1p(double x);
+extern float expm1f(float x);
+extern double expm1(double x);
+extern float frexpf(float x, int *exp);
+extern double frexp(double x, int *exp);
+extern float modff(float x, float *iptr);
+extern double modf(double x, double *iptr);
+extern float scalbnf(float x, int n);
+extern double scalbn(double x, int n);
+extern float logbf(float x);
+extern double logb(double x);
+extern int ilogbf(float x);
+extern int ilogb(double x);
+extern float nextafterf(float x, float y);
+extern double nextafter(double x, double y);
+extern float fdimf(float x, float y);
+extern double fdim(double x, double y);
+extern float fmaf(float x, float y, float z);
+extern double fma(double x, double y, double z);
+extern float rintf(float x);
+extern double rint(double x);
+extern float nearbyintf(float x);
+extern double nearbyint(double x);
+extern long int lroundf(float x);
+extern long int lround(double x);
+extern long long int llroundf(float x);
+extern long long int llround(double x);
+extern long int lrintf(float x);
+extern long int lrint(double x);
+extern long long int llrintf(float x);
+extern long long int llrint(double x);
+extern float significandf(float x);
+extern double significand(double x);
 /* Complex math functions */
 extern float _Complex ctanf(float _Complex z);
 extern double _Complex ctan(double _Complex z);

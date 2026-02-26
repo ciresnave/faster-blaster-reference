@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_vmath_power_basic.c
  */
 #include "fb_math.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

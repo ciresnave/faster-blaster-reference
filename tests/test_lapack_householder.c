@@ -1,7 +1,8 @@
-﻿#include <stdio.h>
+﻿#include "complex_math_builtins.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <complex.h>
+
 
 /* Forward declarations of reference implementations */
 void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau);

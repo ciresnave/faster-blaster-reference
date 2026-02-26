@@ -1,11 +1,11 @@
-/*
+﻿/*
  * test_fb_chem_basic.c — Computational Chemistry (Section 18)
  *
  * Tests neighbor-list construction, Coulomb energy, and DFT-D3 dispersion.
  */
 #include "fb_chem.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <string.h>
 
 /* -------------------------------------------------------------------------

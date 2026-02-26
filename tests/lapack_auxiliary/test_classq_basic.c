@@ -1,6 +1,6 @@
 ﻿/* Tests for classq_ - update sum of squares in scaled form */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 extern void classq_(int *n, float _Complex *x, int *incx, float *scale,

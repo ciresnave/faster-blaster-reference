@@ -1,4 +1,4 @@
-/**
+﻿/**
  * test_scalapack_basic.c - Basic ScaLAPACK Reference Implementation Tests
  * 
  * Test single-process ScaLAPACK reference operations delegating to local BLAS/LAPACK.
@@ -8,7 +8,7 @@
 #include "scalapack_reference.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
+#include "complex_math_builtins.h"
 
 #define TEST_TOLERANCE 1e-5f
 #define TEST_TOLERANCE_DOUBLE 1e-10

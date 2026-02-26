@@ -1,6 +1,6 @@
 ﻿/* Tests for BLAS Level 1 Reduction Operations (sum, max, min, product) */
-#include <complex.h>
 #include <stdio.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 
 /* Declare the operation functions we'll test */

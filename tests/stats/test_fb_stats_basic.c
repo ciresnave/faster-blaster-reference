@@ -1,10 +1,10 @@
-/*
+﻿/*
  * test_fb_stats_basic.c — Data Fitting & Statistics (Section 14) and
  *                          Data Analytics & ML Algorithms (Section 15)
  */
 #include "fb_stats.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 /* Forward declarations — actual symbol names in fb_stats.c
  * (fb_stats.h declares _fit/_predict variants not yet implemented) */

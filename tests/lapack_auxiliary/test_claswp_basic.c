@@ -1,6 +1,6 @@
 ﻿/* Tests for claswp_ - row interchanges on complex matrix */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 extern void claswp_(int *n, float _Complex *a, int *lda, int *k1, int *k2,

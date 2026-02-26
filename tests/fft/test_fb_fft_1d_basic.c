@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_fft_1d_basic.c — 8-point FFT: output[0] = sum(input)
  */
 #include "fb_fft.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

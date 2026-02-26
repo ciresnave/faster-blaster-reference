@@ -1,6 +1,5 @@
-﻿#include <complex.h>
-#include <stdio.h>
-
+﻿#include <stdio.h>
+#include "complex_math_builtins.h"
 
 /* Fortran calling convention function declarations */
 extern void saxpy_(int *n, float *sa, float *sx, int *incx, float *sy, int *incy);

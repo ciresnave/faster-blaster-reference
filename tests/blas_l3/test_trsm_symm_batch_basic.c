@@ -1,10 +1,10 @@
-/**
+﻿/**
  * @file test_trsm_symm_batch_basic.c
  * @brief Basic tests for TRSM/SYMM/SYRK/SYR2K batch operations (s/d/c/z)
  */
 
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 static float _Complex fc(float r, float i) {
     float _Complex v = 0.0f;

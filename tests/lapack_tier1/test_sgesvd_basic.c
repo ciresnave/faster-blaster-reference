@@ -1,7 +1,7 @@
-
+﻿
 /* Test for sgesvd_ - single precision SVD */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_fb_dnn_basic.c — Deep Learning Primitives (Section 13)
  *
  * Covers activations, pooling, normalization, softmax, and a simple
@@ -12,7 +12,7 @@
  */
 #include "fb_dnn.h"       /* fb_dnn_conv_desc_t, fb_dnn_pool_desc_t, fb_status_t */
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <string.h>
 
 /* -------------------------------------------------------------------------

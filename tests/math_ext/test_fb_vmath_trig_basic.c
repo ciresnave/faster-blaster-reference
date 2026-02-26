@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_vmath_trig_basic.c — Basic tests for vectorised trig ops
  */
 #include "fb_math.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif

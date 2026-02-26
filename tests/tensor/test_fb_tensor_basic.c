@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_fb_tensor_basic.c — Tensor Operations (Section 10)
  *
  * Tests core tensor contractions, matrix multiply wrappers, element-wise
@@ -6,7 +6,7 @@
  */
 #include "fb_tensor.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <string.h>
 
 /* -------------------------------------------------------------------------

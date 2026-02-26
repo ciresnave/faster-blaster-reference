@@ -1,7 +1,7 @@
-
+﻿
 /* Test for dgeev_ - non-symmetric eigenvalue decomposition */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 

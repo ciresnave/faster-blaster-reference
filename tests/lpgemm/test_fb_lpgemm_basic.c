@@ -1,11 +1,11 @@
-/*
+﻿/*
  * test_fb_lpgemm_basic.c — Low-Precision GEMM & Quantization (Section 16)
  *
  * Tests FP32, INT8, batch, and fused (bias+activation) GEMM variants.
  */
 #include "fb_lpgemm.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <string.h>
 

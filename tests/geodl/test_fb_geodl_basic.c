@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_fb_geodl_basic.c — Geometric Deep Learning (Section 17)
  *
  * Smoke tests for spherical harmonics, Wigner D-matrices and related
@@ -7,7 +7,7 @@
  */
 #include "fb_geodl.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <string.h>
 
 #ifndef M_PI

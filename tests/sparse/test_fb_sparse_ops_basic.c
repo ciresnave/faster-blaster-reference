@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_fb_sparse_ops_basic.c — Broad coverage of sparse utility functions
  *
  * Covers: copy, convert_csr/coo/bsr, create_csc, add, mm, sm, sv,
@@ -12,7 +12,7 @@
  */
 #include "fb_sparse.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdlib.h>
 #include <string.h>
 

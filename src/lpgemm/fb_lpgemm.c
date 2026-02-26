@@ -1,4 +1,4 @@
-/**
+﻿/**
  * fb_lpgemm.c — Low-Precision GEMM Reference Implementation (Section 16)
  *
  * Thin wrappers calling an internal SGEMM reference after precision conversion.
@@ -7,7 +7,7 @@
  */
 
 #include "../include/fb_lpgemm.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

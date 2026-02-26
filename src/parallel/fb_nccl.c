@@ -1,11 +1,11 @@
-/**
+﻿/**
  * fb_nccl.c — Collective Communications Reference Implementation (Section 12)
  *
  * Single-rank CPU reference. All collectives operate on local arrays only.
  */
 
 #include "../include/fb_nccl.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <string.h>
 #include <stdint.h>
 

@@ -1,4 +1,4 @@
-/* tests/blas_l3/test_mixed_precision_gemm_basic.c
+﻿/* tests/blas_l3/test_mixed_precision_gemm_basic.c
  * Basic correctness tests for mixed-precision GEMM extensions:
  *   cblas_gemm_bf16bf16f32, cblas_gemm_f16f16f32,
  *   cblas_gemm_s8s8s32, cblas_gemm_s8u8s32,
@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 #include <string.h>
-#include <math.h>
+#include "complex_math_builtins.h"
 #include "../test_common.h"
 
 /* Bring in declarations */

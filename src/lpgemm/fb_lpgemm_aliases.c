@@ -1,10 +1,10 @@
-/*
+﻿/*
  * fb_lpgemm_aliases.c — Generic fb_other GEMM aliases.
  */
 
 #include <stdint.h>
 #include "../include/fb_lpgemm.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 static float fb_silu_scalar(float x) {
     return x / (1.0f + expf(-x));

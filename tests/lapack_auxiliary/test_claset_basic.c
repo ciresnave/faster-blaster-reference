@@ -1,6 +1,6 @@
 ﻿/* Tests for claset_ - initialize complex matrix to constants */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 #ifndef I
 #  define I _Complex_I

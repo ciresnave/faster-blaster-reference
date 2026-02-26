@@ -1,4 +1,4 @@
-/*
+﻿/*
  * test_fb_sparse_solvers_basic.c — Iterative solver and solver-API tests
  *
  * Covers: cg, bicg, bicgstab, gmres, fgmres, minres, qmr, tfqmr,
@@ -9,7 +9,7 @@
  */
 #include "fb_sparse.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 #include <stdlib.h>
 #include <string.h>

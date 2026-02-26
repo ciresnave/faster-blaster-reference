@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_rng_gaussian_basic.c — verify basic Gaussian distribution properties
  */
 #include "fb_rng.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

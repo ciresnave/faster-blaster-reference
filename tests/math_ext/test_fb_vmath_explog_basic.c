@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_vmath_explog_basic.c
  */
 #include "fb_math.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #ifndef M_E
 #define M_E 2.71828182845904523536
 #endif

@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_rng_discrete_basic.c — smoke tests for Poisson, Binomial, Bernoulli
  */
 #include "fb_rng.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 
 int main(void) {

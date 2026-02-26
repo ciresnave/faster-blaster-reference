@@ -1,9 +1,9 @@
-/*
+﻿/*
  * test_fb_fft_stride_basic.c — Tests fb_fft_set_stride
  */
 #include "fb_fft.h"
 #include "test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 
 int main(void) {
     printf("=== fb_fft set_stride tests ===\n");

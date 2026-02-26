@@ -1,6 +1,6 @@
 ﻿/* Tests for clartg_ - generate complex Givens plane rotation */
 #include "../test_common.h"
-#include <math.h>
+#include "complex_math_builtins.h"
 #include <stdio.h>
 
 extern void clartg_(float _Complex *f, float _Complex *g, float *cs,
