@@ -13,7 +13,7 @@ int cgesvd_ref(char jobu, char jobvt, int m, int n, float _Complex *a, int lda, 
 {
     int i, j, k, minmn, wantq, wantt;
     int ncvt, ncu, nru, ncc;
-    float dummy;
+    int dummy;
     int status;
 
     *info = 0;

@@ -13,7 +13,7 @@ int cgesdd_ref(char jobz, int m, int n, float _Complex *a, int lda, float *s, fl
 {
     int i, j, k, minmn, wantq, wantt;
     int status;
-    float dummy;
+    int dummy;
 
     *info = 0;
     minmn = (m < n) ? m : n;

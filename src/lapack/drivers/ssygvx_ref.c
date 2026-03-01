@@ -53,15 +53,15 @@ int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int
         return *info;
     }
 
-    status = sstebz_ref(range, 'E', n, vl, vu, il, iu, abstol, w, work, m, iwork, w + n, 
-                        work + n, work + 2*n, work + 3*n, iwork + n, &iwork_temp);
+    status = sstebz_ref(range, 'E', n, vl, vu, il, iu, abstol, w, work, m, iwork, w + n,
+                        iwork + n, iwork + 2*n, work + 3*n, iwork + 3*n, &iwork_temp);
     if (status != 0) {
         *info = status;
         return *info;
     }
 
     if (jobz == 'V' || jobz == 'v') {
-        status = sstein_ref(n, w, work, *m, w + n, iwork, work + n, z, ldz, work + 2*n, iwork + n, ifail, &iwork_temp);
+        status = sstein_ref(n, w, work, *m, w + n, iwork + n, iwork + 2*n, z, ldz, work + 2*n, iwork + 3*n, ifail, &iwork_temp);
         if (status != 0) {
             *info = status;
             return *info;

@@ -13,7 +13,7 @@ int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *
     int i, j, k, minmn, wantq, wantt;
     int ncvt, ncu, nru, ncc;
     int iwork_idx;
-    double dummy;
+    int dummy;
     int status;
 
     *info = 0;

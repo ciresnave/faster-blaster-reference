@@ -13,7 +13,7 @@ int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, 
 {
     int i, j, k, minmn, wantq, wantt;
     int status;
-    double dummy;
+    int dummy;
 
     *info = 0;
     minmn = (m < n) ? m : n;

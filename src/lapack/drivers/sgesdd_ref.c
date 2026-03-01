@@ -12,7 +12,7 @@ int sgesdd_ref(char jobz, int m, int n, float *a, int lda, float *s, float *u, i
 {
     int i, j, k, minmn, wantq, wantt;
     int status;
-    float dummy;
+    int dummy;
 
     *info = 0;
     minmn = (m < n) ? m : n;

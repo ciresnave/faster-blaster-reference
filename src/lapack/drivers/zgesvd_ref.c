@@ -13,7 +13,7 @@ int zgesvd_ref(char jobu, char jobvt, int m, int n, double _Complex *a, int lda,
 {
     int i, j, k, minmn, wantq, wantt;
     int ncvt, ncu, nru, ncc;
-    double dummy;
+    int dummy;
     int status;
 
     *info = 0;

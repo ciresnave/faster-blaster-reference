@@ -13,7 +13,7 @@ int sgesvd_ref(char jobu, char jobvt, int m, int n, float *a, int lda, float *s,
     int i, j, k, minmn, wantq, wantt;
     int ncvt, ncu, nru, ncc;
     int iwork_idx;
-    float dummy;
+    int dummy;
     int status;
 
     *info = 0;
