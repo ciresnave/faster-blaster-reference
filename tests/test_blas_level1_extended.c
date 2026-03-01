@@ -22,6 +22,7 @@
 
 #include "test_common.h"
 #include <blas_complex.h>
+#include <blas_reference.h>
 
 /* Complex number types using C23 _Complex */
 typedef struct {
@@ -52,68 +53,7 @@ static int compare_dcomplex(dcomplex a, dcomplex b, double tol) {
     return (diff_real < tol) && (diff_imag < tol);
 }
 
-/* Forward declarations of BLAS Level 1 functions - Real */
-extern int isamax_(int *n, float *sx, int *incx);
-extern int idamax_(int *n, double *dx, int *incx);
-extern int icamax_(int *n, void *cx, int *incx);
-extern int izamax_(int *n, void *zx, int *incx);
-
-extern float sasum_(int *n, float *sx, int *incx);
-extern double dasum_(int *n, double *dx, int *incx);
-extern float scasum_(int *n, void *cx, int *incx);
-extern double dzasum_(int *n, void *zx, int *incx);
-
-extern float snrm2_(int *n, float *sx, int *incx);
-extern double dnrm2_(int *n, double *dx, int *incx);
-extern float scnrm2_(int *n, void *cx, int *incx);
-extern double dznrm2_(int *n, void *zx, int *incx);
-
-/* Forward declarations for real operations */
-extern void saxpy_(int *n, float *sa, float *sx, int *incx, float *sy, int *incy);
-extern void daxpy_(int *n, double *da, double *dx, int *incx, double *dy, int *incy);
-
-extern void scal_(int *n, float *sa, float *sx, int *incx);
-extern void dscal_(int *n, double *da, double *dx, int *incx);
-
-extern void scopy_(int *n, float *sx, int *incx, float *sy, int *incy);
-extern void dcopy_(int *n, double *dx, int *incx, double *dy, int *incy);
-
-extern void sswap_(int *n, float *sx, int *incx, float *sy, int *incy);
-extern void dswap_(int *n, double *dx, int *incx, double *dy, int *incy);
-
-extern float sdot_(int *n, float *sx, int *incx, float *sy, int *incy);
-extern double ddot_(int *n, double *dx, int *incx, double *dy, int *incy);
-
-extern void srot_(int *n, float *sx, int *incx, float *sy, int *incy, float *c, float *s);
-extern void drot_(int *n, double *dx, int *incx, double *dy, int *incy, double *c, double *s);
-
-extern void srotg_(float *da, float *db, float *c, float *s);
-extern void drotg_(double *da, double *db, double *c, double *s);
-
-/* Forward declarations for complex operations */
-extern void caxpy_(int *n, void *ca, void *cx, int *incx, void *cy, int *incy);
-extern void zaxpy_(int *n, void *za, void *zx, int *incx, void *zy, int *incy);
-
-extern void cscal_(int *n, void *ca, void *cx, int *incx);
-extern void zscal_(int *n, void *za, void *zx, int *incx);
-
-extern void ccopy_(int *n, void *cx, int *incx, void *cy, int *incy);
-extern void zcopy_(int *n, void *zx, int *incx, void *zy, int *incy);
-
-extern void cswap_(int *n, void *cx, int *incx, void *cy, int *incy);
-extern void zswap_(int *n, void *zx, int *incx, void *zy, int *incy);
-
-/* Complex dot products return complex values directly, not via output parameter */
-extern float _Complex cdotu_(const int *n, const float _Complex *cx, const int *incx, const float _Complex *cy, const int *incy);
-extern double _Complex zdotu_(const int *n, const double _Complex *zx, const int *incx, const double _Complex *zy, const int *incy);
-extern float _Complex cdotc_(const int *n, const float _Complex *cx, const int *incx, const float _Complex *cy, const int *incy);
-extern double _Complex zdotc_(const int *n, const double _Complex *zx, const int *incx, const double _Complex *zy, const int *incy);
-
-extern void csrot_(int *n, void *cx, int *incx, void *cy, int *incy, float *c, float *s);
-extern void zdrot_(int *n, void *zx, int *incx, void *zy, int *incy, double *c, double *s);
-
-extern void crotg_(void *ca, void *cb, float *c, void *s);
-extern void zrotg_(void *za, void *zb, double *c, void *s);
+/* CBLAS declarations are provided by blas_reference.h (included above) */
 
 /* Test BLAS Level 1 - Vector Scaling (SCAL) */
 static void test_scal_operations(void) {
@@ -127,7 +67,7 @@ static void test_scal_operations(void) {
         float alpha = 2.0f;
         float expected[] = {2.0f, 4.0f, 6.0f, 8.0f, 10.0f};
 
-        scal_(&n, &alpha, x, &incx);
+        cblas_sscal(n, alpha, x, incx);
         ASSERT_TRUE(compare_float_array(x, expected, n, 1e-6f), "SSCAL result correct");
     }
 
@@ -139,7 +79,7 @@ static void test_scal_operations(void) {
         double alpha = 2.0;
         double expected[] = {2.0, 4.0, 6.0, 8.0, 10.0};
 
-        dscal_(&n, &alpha, x, &incx);
+        cblas_dscal(n, alpha, x, incx);
         ASSERT_TRUE(compare_double_array(x, expected, n, 1e-14), "DSCAL result correct");
     }
 
@@ -151,7 +91,7 @@ static void test_scal_operations(void) {
         scomplex alpha = MAKE_SCOMPLEX(2.0f, 0.0f);
         scomplex expected[] = {MAKE_SCOMPLEX(2.0f, 1.0f), MAKE_SCOMPLEX(4.0f, 2.0f), MAKE_SCOMPLEX(6.0f, 3.0f)};
 
-        cscal_(&n, (void *)&alpha, (void *)x, &incx);
+        cblas_cscal(n, (float_complex *)&alpha, (float_complex *)x, incx);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_scomplex(x[i], expected[i], 1e-5f), "CSCAL element correct");
         }
@@ -165,7 +105,7 @@ static void test_scal_operations(void) {
         dcomplex alpha = MAKE_DCOMPLEX(2.0, 0.0);
         dcomplex expected[] = {MAKE_DCOMPLEX(2.0, 1.0), MAKE_DCOMPLEX(4.0, 2.0), MAKE_DCOMPLEX(6.0, 3.0)};
 
-        zscal_(&n, (void *)&alpha, (void *)x, &incx);
+        cblas_zscal(n, (double_complex *)&alpha, (double_complex *)x, incx);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_dcomplex(x[i], expected[i], 1e-14), "ZSCAL element correct");
         }
@@ -184,7 +124,7 @@ static void test_copy_operations(void) {
         float y[] = {0.0f, 0.0f, 0.0f, 0.0f};
         float expected[] = {1.0f, 2.0f, 3.0f, 4.0f};
 
-        scopy_(&n, x, &incx, y, &incy);
+        cblas_scopy(n, x, incx, y, incy);
         ASSERT_TRUE(compare_float_array(y, expected, n, 1e-6f), "SCOPY result correct");
     }
 
@@ -196,7 +136,7 @@ static void test_copy_operations(void) {
         double y[] = {0.0, 0.0, 0.0, 0.0};
         double expected[] = {1.0, 2.0, 3.0, 4.0};
 
-        dcopy_(&n, x, &incx, y, &incy);
+        cblas_dcopy(n, x, incx, y, incy);
         ASSERT_TRUE(compare_double_array(y, expected, n, 1e-14), "DCOPY result correct");
     }
 
@@ -208,7 +148,7 @@ static void test_copy_operations(void) {
         scomplex y[] = {MAKE_SCOMPLEX(0.0f, 0.0f), MAKE_SCOMPLEX(0.0f, 0.0f), MAKE_SCOMPLEX(0.0f, 0.0f)};
         scomplex expected[] = {MAKE_SCOMPLEX(1.0f, 0.5f), MAKE_SCOMPLEX(2.0f, 1.0f), MAKE_SCOMPLEX(3.0f, 1.5f)};
 
-        ccopy_(&n, (void *)x, &incx, (void *)y, &incy);
+        cblas_ccopy(n, (float_complex *)x, incx, (float_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_scomplex(y[i], expected[i], 1e-5f), "CCOPY element correct");
         }
@@ -222,7 +162,7 @@ static void test_copy_operations(void) {
         dcomplex y[] = {MAKE_DCOMPLEX(0.0, 0.0), MAKE_DCOMPLEX(0.0, 0.0), MAKE_DCOMPLEX(0.0, 0.0)};
         dcomplex expected[] = {MAKE_DCOMPLEX(1.0, 0.5), MAKE_DCOMPLEX(2.0, 1.0), MAKE_DCOMPLEX(3.0, 1.5)};
 
-        zcopy_(&n, (void *)x, &incx, (void *)y, &incy);
+        cblas_zcopy(n, (double_complex *)x, incx, (double_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_dcomplex(y[i], expected[i], 1e-14), "ZCOPY element correct");
         }
@@ -242,7 +182,7 @@ static void test_swap_operations(void) {
         float exp_x[] = {4.0f, 5.0f, 6.0f};
         float exp_y[] = {1.0f, 2.0f, 3.0f};
 
-        sswap_(&n, x, &incx, y, &incy);
+        cblas_sswap(n, x, incx, y, incy);
         ASSERT_TRUE(compare_float_array(x, exp_x, n, 1e-6f), "SSWAP x result");
         ASSERT_TRUE(compare_float_array(y, exp_y, n, 1e-6f), "SSWAP y result");
     }
@@ -256,7 +196,7 @@ static void test_swap_operations(void) {
         double exp_x[] = {4.0, 5.0, 6.0};
         double exp_y[] = {1.0, 2.0, 3.0};
 
-        dswap_(&n, x, &incx, y, &incy);
+        cblas_dswap(n, x, incx, y, incy);
         ASSERT_TRUE(compare_double_array(x, exp_x, n, 1e-14), "DSWAP x result");
         ASSERT_TRUE(compare_double_array(y, exp_y, n, 1e-14), "DSWAP y result");
     }
@@ -270,7 +210,7 @@ static void test_swap_operations(void) {
         scomplex exp_x[] = {MAKE_SCOMPLEX(3.0f, 1.5f), MAKE_SCOMPLEX(4.0f, 2.0f)};
         scomplex exp_y[] = {MAKE_SCOMPLEX(1.0f, 0.5f), MAKE_SCOMPLEX(2.0f, 1.0f)};
 
-        cswap_(&n, (void *)x, &incx, (void *)y, &incy);
+        cblas_cswap(n, (float_complex *)x, incx, (float_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_scomplex(x[i], exp_x[i], 1e-5f), "CSWAP x correct");
             ASSERT_TRUE(compare_scomplex(y[i], exp_y[i], 1e-5f), "CSWAP y correct");
@@ -286,7 +226,7 @@ static void test_swap_operations(void) {
         dcomplex exp_x[] = {MAKE_DCOMPLEX(3.0, 1.5), MAKE_DCOMPLEX(4.0, 2.0)};
         dcomplex exp_y[] = {MAKE_DCOMPLEX(1.0, 0.5), MAKE_DCOMPLEX(2.0, 1.0)};
 
-        zswap_(&n, (void *)x, &incx, (void *)y, &incy);
+        cblas_zswap(n, (double_complex *)x, incx, (double_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_dcomplex(x[i], exp_x[i], 1e-14), "ZSWAP x correct");
             ASSERT_TRUE(compare_dcomplex(y[i], exp_y[i], 1e-14), "ZSWAP y correct");
@@ -304,7 +244,7 @@ static void test_dot_operations(void) {
         int n = 3, incx = 1, incy = 1;
         float x[] = {1.0f, 2.0f, 3.0f};
         float y[] = {1.0f, 1.0f, 1.0f};
-        float result = sdot_(&n, x, &incx, y, &incy);
+        float result = cblas_sdot(n, x, incx, y, incy);
         float expected = 6.0f;
 
         ASSERT_EQ_FLT(result, expected, 1e-6f, "SDOT result");
@@ -316,7 +256,7 @@ static void test_dot_operations(void) {
         int n = 4, incx = 1, incy = 1;
         double x[] = {1.0, 2.0, 3.0, 4.0};
         double y[] = {2.0, 3.0, 4.0, 5.0};
-        double result = ddot_(&n, x, &incx, y, &incy);
+        double result = cblas_ddot(n, x, incx, y, incy);
         double expected = 1 * 2 + 2 * 3 + 3 * 4 + 4 * 5; /* = 40.0 */
 
         ASSERT_EQ_DBL(result, expected, 1e-14, "DDOT result");
@@ -332,8 +272,8 @@ static void test_dot_operations(void) {
         scomplex expected = MAKE_SCOMPLEX(8.0f, 0.0f); /* 1*2 + 2*3 = 8 */
 
         /* Call returns float _Complex, store in union for compatibility */
-        float _Complex result_native = cdotu_(&n, (float _Complex *)x, &incx, (float _Complex *)y, &incy);
-        scomplex result = {__real__ result_native, __imag__ result_native};
+        float_complex result_native = cblas_cdotu(n, (float_complex *)x, incx, (float_complex *)y, incy);
+        scomplex result = {crealf(result_native), cimagf(result_native)};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTU result");
     }
 
@@ -347,8 +287,8 @@ static void test_dot_operations(void) {
            = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         scomplex expected = MAKE_SCOMPLEX(3.0f, 1.0f);
 
-        float _Complex result_native = cdotc_(&n, (float _Complex *)x, &incx, (float _Complex *)y, &incy);
-        scomplex result = {__real__ result_native, __imag__ result_native};
+        float_complex result_native = cblas_cdotc(n, (float_complex *)x, incx, (float_complex *)y, incy);
+        scomplex result = {crealf(result_native), cimagf(result_native)};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTC result");
     }
 
@@ -360,8 +300,8 @@ static void test_dot_operations(void) {
         dcomplex y[] = {MAKE_DCOMPLEX(2.0, 0.0), MAKE_DCOMPLEX(3.0, 0.0)};
         dcomplex expected = MAKE_DCOMPLEX(8.0, 0.0); /* 1*2 + 2*3 = 8 */
 
-        double _Complex result_native = zdotu_(&n, (double _Complex *)x, &incx, (double _Complex *)y, &incy);
-        dcomplex result = {__real__ result_native, __imag__ result_native};
+        double_complex result_native = cblas_zdotu(n, (double_complex *)x, incx, (double_complex *)y, incy);
+        dcomplex result = {creal(result_native), cimag(result_native)};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTU result");
     }
 
@@ -375,8 +315,8 @@ static void test_dot_operations(void) {
            = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         dcomplex expected = MAKE_DCOMPLEX(3.0, 1.0);
 
-        double _Complex result_native = zdotc_(&n, (double _Complex *)x, &incx, (double _Complex *)y, &incy);
-        dcomplex result = {__real__ result_native, __imag__ result_native};
+        double_complex result_native = cblas_zdotc(n, (double_complex *)x, incx, (double_complex *)y, incy);
+        dcomplex result = {creal(result_native), cimag(result_native)};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTC result");
     }
 }
@@ -390,7 +330,7 @@ static void test_norm_operations(void) {
     {
         int n = 2, incx = 1;
         float x[] = {1.0f, 1.0f};
-        float result = snrm2_(&n, x, &incx);
+        float result = cblas_snrm2(n, x, incx);
         float expected = 1.41421356f; /* sqrt(2) */
 
         ASSERT_EQ_FLT(result, expected, 1e-6f, "SNRM2 result");
@@ -401,7 +341,7 @@ static void test_norm_operations(void) {
     {
         int n = 3, incx = 1;
         double x[] = {3.0, 4.0, 0.0};
-        double result = dnrm2_(&n, x, &incx);
+        double result = cblas_dnrm2(n, x, incx);
         double expected = 5.0; /* sqrt(3^2 + 4^2) */
 
         ASSERT_EQ_DBL(result, expected, 1e-14, "DNRM2 result");
@@ -412,7 +352,7 @@ static void test_norm_operations(void) {
     {
         int n = 2, incx = 1;
         scomplex x[] = {MAKE_SCOMPLEX(3.0f, 0.0f), MAKE_SCOMPLEX(0.0f, 4.0f)};
-        float result = scnrm2_(&n, x, &incx);
+        float result = cblas_scnrm2(n, (float_complex *)x, incx);
         float expected = 5.0f; /* sqrt(3^2 + 4^2) */
 
         ASSERT_EQ_FLT(result, expected, 1e-6f, "SCNRM2 result");
@@ -423,7 +363,7 @@ static void test_norm_operations(void) {
     {
         int n = 2, incx = 1;
         dcomplex x[] = {MAKE_DCOMPLEX(3.0, 0.0), MAKE_DCOMPLEX(0.0, 4.0)};
-        double result = dznrm2_(&n, x, &incx);
+        double result = cblas_dznrm2(n, (double_complex *)x, incx);
         double expected = 5.0; /* sqrt(3^2 + 4^2) */
 
         ASSERT_EQ_DBL(result, expected, 1e-14, "DZNRM2 result");
@@ -439,7 +379,7 @@ static void test_asum_operations(void) {
     {
         int n = 3, incx = 1;
         float x[] = {-1.5f, 2.5f, -1.0f};
-        float result = sasum_(&n, x, &incx);
+        float result = cblas_sasum(n, x, incx);
         float expected = 5.0f; /* 1.5 + 2.5 + 1.0 */
 
         ASSERT_EQ_FLT(result, expected, 1e-6f, "SASUM result");
@@ -450,7 +390,7 @@ static void test_asum_operations(void) {
     {
         int n = 4, incx = 1;
         double x[] = {-1.0, 2.0, -3.0, 4.0};
-        double result = dasum_(&n, x, &incx);
+        double result = cblas_dasum(n, x, incx);
         double expected = 10.0; /* 1 + 2 + 3 + 4 */
 
         ASSERT_EQ_DBL(result, expected, 1e-14, "DASUM result");
@@ -461,7 +401,7 @@ static void test_asum_operations(void) {
     {
         int n = 2, incx = 1;
         scomplex x[] = {MAKE_SCOMPLEX(3.0f, 4.0f), MAKE_SCOMPLEX(0.0f, 5.0f)};
-        float result = scasum_(&n, x, &incx);
+        float result = cblas_scasum(n, (float_complex *)x, incx);
         /* SCASUM sums |Re| + |Im| for each element: |3| + |4| + |0| + |5| = 12 */
         float expected = 12.0f;
 
@@ -473,7 +413,7 @@ static void test_asum_operations(void) {
     {
         int n = 2, incx = 1;
         dcomplex x[] = {MAKE_DCOMPLEX(3.0, 4.0), MAKE_DCOMPLEX(0.0, 5.0)};
-        double result = dzasum_(&n, x, &incx);
+        double result = cblas_dzasum(n, (double_complex *)x, incx);
         /* DZASUM sums |Re| + |Im| for each element: |3| + |4| + |0| + |5| = 12 */
         double expected = 12.0;
 
@@ -490,8 +430,8 @@ static void test_amax_operations(void) {
     {
         int n = 4, incx = 1;
         float x[] = {1.5f, 2.5f, -3.5f, 2.0f};
-        int result = isamax_(&n, x, &incx);
-        int expected = 3; /* 1-based index */
+        int result = (int)cblas_isamax(n, x, incx);
+        int expected = 2; /* 0-based index */
 
         ASSERT_EQ_INT(result, expected, "ISAMAX finds correct index");
     }
@@ -501,8 +441,8 @@ static void test_amax_operations(void) {
     {
         int n = 5, incx = 1;
         double x[] = {1.0, -4.0, 3.0, 2.0, 1.5};
-        int result = idamax_(&n, x, &incx);
-        int expected = 2; /* 1-based index of -4.0 */
+        int result = (int)cblas_idamax(n, x, incx);
+        int expected = 1; /* 0-based index of -4.0 */
 
         ASSERT_EQ_INT(result, expected, "IDAMAX finds correct index");
     }
@@ -516,8 +456,8 @@ static void test_amax_operations(void) {
             MAKE_SCOMPLEX(2.0f, 2.0f), /* mag = 2*sqrt(2) = max */
             MAKE_SCOMPLEX(1.0f, 0.0f)  /* mag = 1 */
         };
-        int result = icamax_(&n, x, &incx);
-        int expected = 2; /* 1-based index */
+        int result = (int)cblas_icamax(n, (float_complex *)x, incx);
+        int expected = 1; /* 0-based index */
 
         ASSERT_EQ_INT(result, expected, "ICAMAX finds correct index");
     }
@@ -531,8 +471,8 @@ static void test_amax_operations(void) {
             MAKE_DCOMPLEX(2.0, 2.0), /* mag = 2*sqrt(2) = max */
             MAKE_DCOMPLEX(1.0, 0.0)  /* mag = 1 */
         };
-        int result = izamax_(&n, x, &incx);
-        int expected = 2; /* 1-based index */
+        int result = (int)cblas_izamax(n, (double_complex *)x, incx);
+        int expected = 1; /* 0-based index */
 
         ASSERT_EQ_INT(result, expected, "IZAMAX finds correct index");
     }
@@ -551,7 +491,7 @@ static void test_axpy_operations(void) {
         float alpha = -1.0f;
         float expected[] = {0.0f, -1.0f, -2.0f};
 
-        saxpy_(&n, &alpha, x, &incx, y, &incy);
+        cblas_saxpy(n, alpha, x, incx, y, incy);
         ASSERT_TRUE(compare_float_array(y, expected, n, 1e-6f), "SAXPY result");
     }
 
@@ -564,7 +504,7 @@ static void test_axpy_operations(void) {
         double alpha = 2.0;
         double expected[] = {7.0, 10.0, 13.0, 16.0}; /* y = 2*x + y */
 
-        daxpy_(&n, &alpha, x, &incx, y, &incy);
+        cblas_daxpy(n, alpha, x, incx, y, incy);
         ASSERT_TRUE(compare_double_array(y, expected, n, 1e-14), "DAXPY result");
     }
 
@@ -580,7 +520,7 @@ static void test_axpy_operations(void) {
             MAKE_SCOMPLEX(6.0f, 2.0f)  /* 2*(2+1i) + (2+0i) = 6 + 2i */
         };
 
-        caxpy_(&n, (void *)&alpha, (void *)x, &incx, (void *)y, &incy);
+        cblas_caxpy(n, (float_complex *)&alpha, (float_complex *)x, incx, (float_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_scomplex(y[i], expected[i], 1e-5f), "CAXPY element correct");
         }
@@ -598,7 +538,7 @@ static void test_axpy_operations(void) {
             MAKE_DCOMPLEX(6.0, 2.0)  /* 2*(2+1i) + (2+0i) = 6 + 2i */
         };
 
-        zaxpy_(&n, (void *)&alpha, (void *)x, &incx, (void *)y, &incy);
+        cblas_zaxpy(n, (double_complex *)&alpha, (double_complex *)x, incx, (double_complex *)y, incy);
         for (int i = 0; i < n; i++) {
             ASSERT_TRUE(compare_dcomplex(y[i], expected[i], 1e-14), "ZAXPY element correct");
         }
@@ -620,7 +560,7 @@ static void test_rot_operations(void) {
         float exp_x[] = {0.6f, 0.8f};
         float exp_y[] = {-0.8f, 0.6f};
 
-        srot_(&n, x, &incx, y, &incy, &c, &s);
+        cblas_srot(n, x, incx, y, incy, c, s);
         ASSERT_TRUE(compare_float_array(x, exp_x, n, 1e-6f), "SROT x result");
         ASSERT_TRUE(compare_float_array(y, exp_y, n, 1e-6f), "SROT y result");
     }
@@ -636,7 +576,7 @@ static void test_rot_operations(void) {
         double exp_x[] = {0.6, 0.8};
         double exp_y[] = {-0.8, 0.6};
 
-        drot_(&n, x, &incx, y, &incy, &c, &s);
+        cblas_drot(n, x, incx, y, incy, c, s);
         ASSERT_TRUE(compare_double_array(x, exp_x, n, 1e-14), "DROT x result");
         ASSERT_TRUE(compare_double_array(y, exp_y, n, 1e-14), "DROT y result");
     }
@@ -653,7 +593,7 @@ static void test_rot_operations(void) {
         scomplex exp_x[] = {MAKE_SCOMPLEX(0.6f, 0.8f)};
         scomplex exp_y[] = {MAKE_SCOMPLEX(-0.8f, 0.6f)};
 
-        csrot_(&n, (void *)x, &incx, (void *)y, &incy, &c, &s);
+        cblas_csrot(n, (float_complex *)x, incx, (float_complex *)y, incy, c, s);
         ASSERT_TRUE(compare_scomplex(x[0], exp_x[0], 1e-5f), "CSROT x result");
         ASSERT_TRUE(compare_scomplex(y[0], exp_y[0], 1e-5f), "CSROT y result");
     }
@@ -670,7 +610,7 @@ static void test_rot_operations(void) {
         dcomplex exp_x[] = {MAKE_DCOMPLEX(0.6, 0.8)};
         dcomplex exp_y[] = {MAKE_DCOMPLEX(-0.8, 0.6)};
 
-        zdrot_(&n, x, &incx, y, &incy, &c, &s);
+        cblas_zdrot(n, (double_complex *)x, incx, (double_complex *)y, incy, c, s);
         ASSERT_TRUE(compare_dcomplex(x[0], exp_x[0], 1e-14), "ZDROT x result");
         ASSERT_TRUE(compare_dcomplex(y[0], exp_y[0], 1e-14), "ZDROT y result");
     }
@@ -687,7 +627,7 @@ static void test_rotg_operations(void) {
         float b = 4.0f;
         float c, s;
 
-        srotg_(&a, &b, &c, &s);
+        cblas_srotg(&a, &b, &c, &s);
 
         ASSERT_EQ_FLT(a, 5.0f, 1e-6f, "SROTG a (radius)");
         ASSERT_EQ_FLT(c, 0.6f, 1e-6f, "SROTG c (cosine)");
@@ -701,7 +641,7 @@ static void test_rotg_operations(void) {
         double b = 4.0;
         double c, s;
 
-        drotg_(&a, &b, &c, &s);
+        cblas_drotg(&a, &b, &c, &s);
 
         ASSERT_EQ_DBL(a, 5.0, 1e-14, "DROTG a (radius)");
         ASSERT_EQ_DBL(c, 0.6, 1e-14, "DROTG c (cosine)");
@@ -717,7 +657,7 @@ static void test_rotg_operations(void) {
         scomplex s;
         float s_mag;
 
-        crotg_(&a, &b, &c, &s);
+        cblas_crotg((float_complex *)&a, (float_complex *)&b, &c, (float_complex *)&s);
 
         ASSERT_EQ_FLT(c, 0.6f, 1e-5f, "CROTG c (cosine)");
         /* s should be complex; we verify its magnitude */
@@ -734,7 +674,7 @@ static void test_rotg_operations(void) {
         dcomplex s;
         double s_mag;
 
-        zrotg_(&a, &b, &c, &s);
+        cblas_zrotg((double_complex *)&a, (double_complex *)&b, &c, (double_complex *)&s);
 
         ASSERT_EQ_DBL(c, 0.6, 1e-14, "ZROTG c (cosine)");
         /* s should be complex; we verify its magnitude */

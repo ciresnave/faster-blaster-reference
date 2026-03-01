@@ -72,6 +72,6 @@ int isamax_(const int *n_ptr, const float *x, const int *incx_ptr) {
  * @return      1-based index of maximum
  */
 int cblas_isamax(int n, const float *x, int incx) {
-    return isamax_ref(n, x, incx);
+    return isamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }
 

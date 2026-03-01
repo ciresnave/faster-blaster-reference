@@ -38,5 +38,5 @@ int idamax_(const int *n_ptr, const double *x, const int *incx_ptr) {
 }
 
 int cblas_idamax(int n, const double *x, int incx) {
-    return idamax_ref(n, x, incx);
+    return idamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }

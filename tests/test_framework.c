@@ -1,5 +1,6 @@
 ﻿#include "test_framework.h"
 #include <assert.h>
+#include <blas_reference.h>
 #include <float.h>
 
 /* Define M_PI for non-POSIX platforms */
@@ -446,21 +447,16 @@ extern void sswap_ref(int n, float *x, int incx, float *y, int incy);
    (_ref, Fortran wrapper, and CBLAS). This file keeps extern declarations
    only for use by the test framework. */
 
-/* Generic single-precision Fortran wrappers (forward to sscal_, scopy_, sswap_) */
-extern void sscal_(int *n, float *sa, float *sx, int *incx);
-extern void scopy_(int *n, const float *sx, int *incx, float *sy, int *incy);
-extern void sswap_(int *n, float *sx, int *incx, float *sy, int *incy);
-
-/* Thin wrapper functions that the test calls */
+/* Thin wrapper functions using cblas_* (no Fortran symbols needed) */
 void scal_(int *n, float *sa, float *sx, int *incx) {
-    sscal_(n, sa, sx, incx);
+    cblas_sscal(*n, *sa, sx, *incx);
 }
 
 void copy_(int *n, const float *sx, int *incx, float *sy, int *incy) {
-    scopy_(n, sx, incx, sy, incy);
+    cblas_scopy(*n, sx, *incx, sy, *incy);
 }
 
 void swap_(int *n, float *sx, int *incx, float *sy, int *incy) {
-    sswap_(n, sx, incx, sy, incy);
+    cblas_sswap(*n, sx, *incx, sy, *incy);
 }
 

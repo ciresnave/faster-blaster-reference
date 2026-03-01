@@ -55,14 +55,20 @@ BLAS_L1_KERNEL void scopy_ref(int n, const float *x, int incx, float *y, int inc
 
 /* DOT product operations */
 BLAS_L1_KERNEL float sdot_ref(int n, const float *x, int incx, const float *y, int incy);
+float cblas_sdot(int n, const float *x, int incx, const float *y, int incy); /* CBLAS */
 BLAS_L1_KERNEL float sdsdot_ref(int n, float b, const float *x, int incx, const float *y, int incy);
 float cblas_sdsdot(int n, float b, const float *x, int incx, const float *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL float sasum_ref(int n, const float *x, int incx);
+float cblas_sasum(int n, const float *x, int incx); /* CBLAS */
 
 /* NRM2 operations */
 BLAS_L1_KERNEL float snrm2_ref(int n, const float *x, int incx);
+float cblas_snrm2(int n, const float *x, int incx); /* CBLAS */
+
+/* AMAX operations */
+int cblas_isamax(int n, const float *x, int incx); /* CBLAS - 0-based index */
 
 /* SCAL operations */
 BLAS_L1_KERNEL void sscal_ref(int n, float alpha, float *x, int incx);
@@ -116,14 +122,20 @@ BLAS_L1_KERNEL void dcopy_ref(int n, const double *x, int incx, double *y, int i
 
 /* DOT product operations */
 BLAS_L1_KERNEL double ddot_ref(int n, const double *x, int incx, const double *y, int incy);
+double cblas_ddot(int n, const double *x, int incx, const double *y, int incy); /* CBLAS */
 BLAS_L1_KERNEL double dsdot_ref(int n, double b, const double *x, int incx, const double *y, int incy);
 double cblas_dsdot(int n, double b, const double *x, int incx, const double *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL double dasum_ref(int n, const double *x, int incx);
+double cblas_dasum(int n, const double *x, int incx); /* CBLAS */
 
 /* NRM2 operations */
 BLAS_L1_KERNEL double dnrm2_ref(int n, const double *x, int incx);
+double cblas_dnrm2(int n, const double *x, int incx); /* CBLAS */
+
+/* AMAX operations */
+int cblas_idamax(int n, const double *x, int incx); /* CBLAS - 0-based index */
 
 /* SCAL operations */
 BLAS_L1_KERNEL void dscal_ref(int n, double alpha, double *x, int incx);
@@ -180,13 +192,20 @@ BLAS_L1_KERNEL void ccopy_ref(int n, const float_complex *x, int incx, float_com
 
 /* DOT product operations */
 BLAS_L1_KERNEL float_complex cdotu_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
+float_complex cblas_cdotu(int n, const float_complex *x, int incx, const float_complex *y, int incy); /* CBLAS */
 BLAS_L1_KERNEL float_complex cdotc_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
+float_complex cblas_cdotc(int n, const float_complex *x, int incx, const float_complex *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL float scasum_ref(int n, const float_complex *x, int incx);
+float cblas_scasum(int n, const float_complex *x, int incx); /* CBLAS */
 
 /* NRM2 operations */
 BLAS_L1_KERNEL float scnrm2_ref(int n, const float_complex *x, int incx);
+float cblas_scnrm2(int n, const float_complex *x, int incx); /* CBLAS */
+
+/* AMAX operations */
+int cblas_icamax(int n, const float_complex *x, int incx); /* CBLAS - 0-based index */
 
 /* NRM2 wrappers - complex variants */
 float cblas_cnrm2(int n, const float_complex *x, int incx); /* CBLAS */
@@ -238,15 +257,21 @@ BLAS_L1_KERNEL void zcopy_ref(int n, const double_complex *x, int incx, double_c
 
 /* DOT product operations */
 BLAS_L1_KERNEL double_complex zdotu_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
+double_complex cblas_zdotu(int n, const double_complex *x, int incx, const double_complex *y, int incy); /* CBLAS */
 BLAS_L1_KERNEL double_complex zdotc_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
+double_complex cblas_zdotc(int n, const double_complex *x, int incx, const double_complex *y, int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL double dzasum_ref(int n, const double_complex *x, int incx);
+double cblas_dzasum(int n, const double_complex *x, int incx); /* CBLAS */
 
 /* NRM2 operations */
 BLAS_L1_KERNEL double dznrm2_ref(int n, const double_complex *x, int incx);
 double cblas_dznrm2(int n, const double_complex *x, int incx); /* CBLAS */
 BLAS_L1_KERNEL double znrm2_ref(int n, const double_complex *x, int incx);
+
+/* AMAX operations */
+int cblas_izamax(int n, const double_complex *x, int incx); /* CBLAS - 0-based index */
 
 /* NRM2 wrappers - complex double variants */
 

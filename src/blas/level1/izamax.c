@@ -39,6 +39,6 @@ int izamax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
 }
 
 int cblas_izamax(int n, const double _Complex *x, int incx) {
-    return izamax_ref(n, x, incx);
+    return izamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }
 
