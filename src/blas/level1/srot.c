@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file srot.c
  * @brief Reference implementation of SROT (Single precision Givens rotation)
  *
@@ -34,14 +34,6 @@ void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
             iy += incy;
         }
     }
-}
-
-/**
- * Fortran-style wrapper for SROT
- */
-void srot_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
-          const float *c_ptr, const float *s_ptr) {
-    srot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
 }
 
 /**

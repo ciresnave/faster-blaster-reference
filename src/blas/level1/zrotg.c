@@ -1,4 +1,4 @@
-﻿/**
+/**
 #include "blas_complex.h"
  * @file zrotg.c
  * @brief ZROTG: compute complex Givens rotation
@@ -25,11 +25,6 @@ void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *
         *s = (*b) / r;
         *a = (double _Complex){r, 0.0};
     }
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-void zrotg_(double_complex *a, double_complex *b, double *c, double_complex *s) {
-    zrotg_ref(a, b, c, s);
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */

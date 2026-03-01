@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* SSTRIDE - AXPY operation with stride offset (single precision) */
@@ -27,11 +27,6 @@ static inline void sstride_ref(int n, float alpha, const float *x, int incx, flo
         x_offset += n * incx;
         y_offset += n * incy;
     }
-}
-
-/* Fortran interface: SSTRIDE_(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-void sstride_(const int *n_ptr, const float *alpha_ptr, const float *x, const int *incx_ptr, float *y, const int *incy_ptr, const int *stride_ptr) {
-    sstride_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr, *stride_ptr);
 }
 
 /* CBLAS interface: cblas_sstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */

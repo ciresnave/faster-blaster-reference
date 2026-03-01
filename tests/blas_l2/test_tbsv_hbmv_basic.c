@@ -1,7 +1,7 @@
 /* tests/blas_l2/test_tbsv_hbmv_basic.c
  * Basic correctness tests for:
  *   stbsv_ref / dtbsv_ref  — triangular banded solve
- *   shbmv_ / dhbmv_        — symmetric banded matrix-vector multiply
+ *   ssbmv_ref / dsbmv_ref  — symmetric banded matrix-vector multiply
  */
 
 #include "../test_common.h"
@@ -115,7 +115,7 @@ static void test_dtbsv_basic(void) {
 /* ------------------------------------------------------------------ */
 
 static void test_shbmv_upper(void) {
-    TEST_CASE("shbmv_: upper band, n=3 k=1, y=alpha*A*x+beta*y");
+    TEST_CASE("ssbmv_ref: upper band, n=3 k=1, y=alpha*A*x+beta*y");
     {
         /* A = [[2,1,0],[1,3,2],[0,2,4]], k=1, upper storage, lda=2
          * Upper band (k=1, lda=2):
@@ -130,12 +130,12 @@ static void test_shbmv_upper(void) {
         float y[3] = {0.0f, 0.0f, 0.0f};
         int n = 3, k = 1, lda = 2, inc = 1;
         float alpha = 1.0f, beta = 0.0f;
-        shbmv_("U", &n, &k, &alpha, a, &lda, x, &inc, &beta, y, &inc);
+        ssbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
         ASSERT_EQ_FLT(y[0], 3.0f, 0.01f, "y[0] should be 3");
         ASSERT_EQ_FLT(y[1], 6.0f, 0.01f, "y[1] should be 6");
         ASSERT_EQ_FLT(y[2], 6.0f, 0.01f, "y[2] should be 6");
     }
-    TEST_CASE("shbmv_: upper band, alpha scaling and beta accumulate");
+    TEST_CASE("ssbmv_ref: upper band, alpha scaling and beta accumulate");
     {
         /* Same A and x; alpha=2, beta=1, y_init={1,0,0}
          * y[0] = 2*3 + 1*1 = 7
@@ -147,7 +147,7 @@ static void test_shbmv_upper(void) {
         float y[3] = {1.0f, 0.0f, 0.0f};
         int n = 3, k = 1, lda = 2, inc = 1;
         float alpha = 2.0f, beta = 1.0f;
-        shbmv_("U", &n, &k, &alpha, a, &lda, x, &inc, &beta, y, &inc);
+        ssbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
         ASSERT_EQ_FLT(y[0], 7.0f, 0.01f, "y[0] should be 7");
         ASSERT_EQ_FLT(y[1], 12.0f, 0.01f, "y[1] should be 12");
         ASSERT_EQ_FLT(y[2], 12.0f, 0.01f, "y[2] should be 12");
@@ -155,7 +155,7 @@ static void test_shbmv_upper(void) {
 }
 
 static void test_shbmv_lower(void) {
-    TEST_CASE("shbmv_: lower band, n=3 k=1");
+    TEST_CASE("ssbmv_ref: lower band, n=3 k=1");
     {
         /* Same symmetric A = [[2,1,0],[1,3,2],[0,2,4]], lower storage
          * Lower band (k=1, lda=2):
@@ -170,7 +170,7 @@ static void test_shbmv_lower(void) {
         float y[3] = {0.0f, 0.0f, 0.0f};
         int n = 3, k = 1, lda = 2, inc = 1;
         float alpha = 1.0f, beta = 0.0f;
-        shbmv_("L", &n, &k, &alpha, a, &lda, x, &inc, &beta, y, &inc);
+        ssbmv_ref('L', n, k, alpha, a, lda, x, inc, beta, y, inc);
         ASSERT_EQ_FLT(y[0], 3.0f, 0.01f, "y[0] should be 3");
         ASSERT_EQ_FLT(y[1], 6.0f, 0.01f, "y[1] should be 6");
         ASSERT_EQ_FLT(y[2], 6.0f, 0.01f, "y[2] should be 6");
@@ -182,35 +182,17 @@ static void test_shbmv_lower(void) {
 /* ------------------------------------------------------------------ */
 
 static void test_dhbmv_basic(void) {
-    TEST_CASE("dhbmv_: upper band, n=3 k=1, double");
+    TEST_CASE("dsbmv_ref: upper band, n=3 k=1, double");
     {
         const double a[6] = {0.0, 2.0, 1.0, 3.0, 2.0, 4.0};
         const double x[3] = {1.0, 1.0, 1.0};
         double y[3] = {0.0, 0.0, 0.0};
         int n = 3, k = 1, lda = 2, inc = 1;
         double alpha = 1.0, beta = 0.0;
-        dhbmv_("U", &n, &k, &alpha, a, &lda, x, &inc, &beta, y, &inc);
+        dsbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
         ASSERT_EQ_DBL(y[0], 3.0, 0.001, "y[0] should be 3");
         ASSERT_EQ_DBL(y[1], 6.0, 0.001, "y[1] should be 6");
         ASSERT_EQ_DBL(y[2], 6.0, 0.001, "y[2] should be 6");
-    }
-}
-
-/* ------------------------------------------------------------------ */
-/* Fortran ABI wrappers test                                           */
-/* ------------------------------------------------------------------ */
-
-static void test_stbsv_fortran_wrapper(void) {
-    TEST_CASE("stbsv_ Fortran wrapper: upper unit k=1 (delegates to stbsv_ref)");
-    {
-        const float a[6] = {0.0f, 1.0f, 2.0f, 1.0f, 3.0f, 1.0f};
-        float x[3] = {5.0f, 7.0f, 9.0f};
-        char uplo = 'U', trans = 'N', diag = 'U';
-        int n = 3, k = 1, lda = 2, incx = 1;
-        stbsv_(&uplo, &trans, &diag, &n, &k, a, &lda, x, &incx);
-        ASSERT_EQ_FLT(x[0], 45.0f, 0.01f, "x[0] should be 45");
-        ASSERT_EQ_FLT(x[1], -20.0f, 0.01f, "x[1] should be -20");
-        ASSERT_EQ_FLT(x[2], 9.0f, 0.01f, "x[2] should be 9");
     }
 }
 
@@ -224,7 +206,6 @@ int main(void) {
     test_shbmv_upper();
     test_shbmv_lower();
     test_dhbmv_basic();
-    test_stbsv_fortran_wrapper();
     print_test_summary("TBSV/HBMV Basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

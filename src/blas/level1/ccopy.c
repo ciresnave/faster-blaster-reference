@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file ccopy.c
  * @brief Reference implementation of CCOPY (Complex single precision copy vector)
  *
@@ -27,10 +27,6 @@ void ccopy_ref(int n, const float _Complex *x, int incx, float _Complex *y, int 
             iy += incy;
         }
     }
-}
-
-void ccopy_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, float _Complex *y, const int *incy_ptr) {
-    ccopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cblas_ccopy(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {

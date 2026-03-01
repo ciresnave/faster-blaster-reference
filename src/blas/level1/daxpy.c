@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file daxpy.c
  * @brief Reference implementation of DAXPY (Double precision AXPy)
  *
@@ -32,11 +32,6 @@ void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int in
             iy += incy;
         }
     }
-}
-
-void daxpy_(const int *n_ptr, const double *alpha_ptr, const double *x, const int *incx_ptr, double *y,
-            const int *incy_ptr) {
-    daxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy) {

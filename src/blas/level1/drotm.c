@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file drotm.c
  * @brief Reference implementation of DROTM (Double precision modified Givens rotation)
  *
@@ -55,14 +55,6 @@ void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *pa
         }
     }
 }
-/**
- * Fortran-style wrapper for DROTM
- */
-void drotm_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const int *incy_ptr,
-           const double *param) {
-    drotm_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
-}
-
 /**
  * CBLAS-style wrapper for DROTM
  */

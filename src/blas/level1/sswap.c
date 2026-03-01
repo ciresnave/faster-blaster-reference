@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file sswap.c
  * @brief Reference implementation of SSWAP (Single precision swap vectors)
  *
@@ -65,10 +65,6 @@ void sswap_ref(int n, float *x, int incx, float *y, int incy) {
  * @param y        Second vector
  * @param incy_ptr  Pointer to second stride
  */
-void sswap_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr) {
-    sswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
-}
-
 /**
  * C99 CBLAS calling convention wrapper
  *

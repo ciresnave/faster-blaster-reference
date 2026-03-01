@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DRANGE - Generate arithmetic sequence in vector (double precision) */
@@ -8,11 +8,6 @@ static inline void drange_ref(int n, double start, double step, double *x) {
     for (int i = 0; i < n; i++) {
         x[i] = start + i * step;
     }
-}
-
-/* Fortran interface: DRANGE_(N, START, STEP, X) */
-void drange_(const int *n_ptr, const double *start_ptr, const double *step_ptr, double *x) {
-    drange_ref(*n_ptr, *start_ptr, *step_ptr, x);
 }
 
 /* CBLAS interface: cblas_drange(N, START, STEP, X) */

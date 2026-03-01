@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DMASK - Filter vector elements by mask (double precision) */
@@ -20,11 +20,6 @@ static inline void dmask_ref(int n, const double *x, int incx, const int *mask, 
             iy += incy;
         }
     }
-}
-
-/* Fortran interface: DMASK_(N, X, INCX, MASK, Y, INCY) */
-void dmask_(const int *n_ptr, const double *x, const int *incx_ptr, const int *mask, double *y, const int *incy_ptr) {
-    dmask_ref(*n_ptr, x, *incx_ptr, mask, y, *incy_ptr);
 }
 
 /* CBLAS interface: cblas_dmask(N, X, INCX, MASK, Y, INCY) */

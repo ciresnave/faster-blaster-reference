@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* csrot - Apply real plane rotation to complex vectors (single) */
@@ -26,11 +26,6 @@ static inline void csrot_ref(int n, float_complex *cx, int incx, float_complex *
             iy += incy;
         }
     }
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-void csrot_(const int *n_ptr, float_complex *cx, const int *incx_ptr, float_complex *cy, const int *incy_ptr, const float *c_ptr, const float *s_ptr) {
-    csrot_ref(*n_ptr, cx, *incx_ptr, cy, *incy_ptr, *c_ptr, *s_ptr);
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */

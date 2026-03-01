@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* crot - Apply plane rotation (complex single) */
@@ -25,11 +25,6 @@ static inline void crot_ref(int n, float_complex *cx, int incx, float_complex *c
             iy += incy;
         }
     }
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-void crot_(const int *n_ptr, float_complex *cx, const int *incx_ptr, float_complex *cy, const int *incy_ptr, const float *c_ptr, const float_complex *s_ptr) {
-    crot_ref(*n_ptr, cx, *incx_ptr, cy, *incy_ptr, *c_ptr, *s_ptr);
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */

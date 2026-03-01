@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file drot.c
  * @brief Reference implementation of DROT (Double precision Givens rotation)
  *
@@ -40,11 +40,6 @@ void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double 
  * Fortran-style wrapper for DROT
  * Parameters: all by reference
  */
-void drot_(const int *n_ptr, double *x, const int *incx_ptr, double *y, const int *incy_ptr, 
-          const double *c_ptr, const double *s_ptr) {
-    drot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
-}
-
 /**
  * CBLAS-style wrapper for DROT
  * Parameters: by value

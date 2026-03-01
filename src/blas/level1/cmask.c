@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* CMASK - Filter vector elements by mask (complex single) */
@@ -20,11 +20,6 @@ static inline void cmask_ref(int n, const float _Complex *x, int incx, const int
             iy += incy;
         }
     }
-}
-
-/* Fortran interface: CMASK_(N, X, INCX, MASK, Y, INCY) */
-void cmask_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, const int *mask, float _Complex *y, const int *incy_ptr) {
-    cmask_ref(*n_ptr, x, *incx_ptr, mask, y, *incy_ptr);
 }
 
 /* CBLAS interface: cblas_cmask(N, X, INCX, MASK, Y, INCY) */

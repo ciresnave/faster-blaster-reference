@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* ZBATCH - AXPY operation repeated for batch_count vector pairs (complex double) */
@@ -23,11 +23,6 @@ static inline void zbatch_ref(int n, double _Complex alpha, const double _Comple
             }
         }
     }
-}
-
-/* Fortran interface: ZBATCH_(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
-void zbatch_(const int *n_ptr, const double _Complex *alpha_ptr, const double _Complex *x, const int *incx_ptr, double _Complex *y, const int *incy_ptr, const int *batch_count_ptr) {
-    zbatch_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr, *batch_count_ptr);
 }
 
 /* CBLAS interface: cblas_zbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */

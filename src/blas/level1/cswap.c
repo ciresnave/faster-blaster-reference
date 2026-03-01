@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file cswap.c
  * @brief Reference implementation of CSWAP (Complex single precision swap vectors)
  *
@@ -24,10 +24,6 @@ void cswap_ref(int n, float _Complex *x, int incx, float _Complex *y, int incy) 
         ix += incx;
         iy += incy;
     }
-}
-
-void cswap_(const int *n_ptr, float _Complex *x, const int *incx_ptr, float _Complex *y, const int *incy_ptr) {
-    cswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cblas_cswap(int n, float _Complex *x, int incx, float _Complex *y, int incy) {

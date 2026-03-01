@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* ZMASK - Filter vector elements by mask (complex double) */
@@ -20,11 +20,6 @@ static inline void zmask_ref(int n, const double _Complex *x, int incx, const in
             iy += incy;
         }
     }
-}
-
-/* Fortran interface: ZMASK_(N, X, INCX, MASK, Y, INCY) */
-void zmask_(const int *n_ptr, const double _Complex *x, const int *incx_ptr, const int *mask, double _Complex *y, const int *incy_ptr) {
-    zmask_ref(*n_ptr, x, *incx_ptr, mask, y, *incy_ptr);
 }
 
 /* CBLAS interface: cblas_zmask(N, X, INCX, MASK, Y, INCY) */

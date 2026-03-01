@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file scopy.c
  * @brief Reference implementation of SCOPY (Single precision copy vector)
  *
@@ -60,10 +60,6 @@ void scopy_ref(int n, const float *x, int incx, float *y, int incy) {
  * @param y       Destination vector
  * @param incy_ptr Pointer to destination stride
  */
-void scopy_(const int *n_ptr, const float *x, const int *incx_ptr, float *y, const int *incy_ptr) {
-    scopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
-}
-
 /**
  * C99 CBLAS calling convention wrapper
  *

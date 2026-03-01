@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file sscal.c
  * @brief Reference implementation of SSCAL (Single precision scale vector)
  *
@@ -80,10 +80,6 @@ void sscal_ref(int n, float alpha, float *x, int incx) {
  * @param x        Vector to scale
  * @param incx_ptr  Pointer to stride
  */
-void sscal_(const int *n_ptr, const float *alpha_ptr, float *x, const int *incx_ptr) {
-    sscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
-}
-
 /**
  * C99 CBLAS calling convention wrapper
  *

@@ -30,10 +30,6 @@ static inline void sranges_ref(int n, const float *x, int incx, float *minval, f
     *range = *maxval - *minval;
 }
 
-void sranges_(const int *n_ptr, const float *x, const int *incx_ptr, float *minval, float *maxval, float *range) {
-    sranges_ref(*n_ptr, x, *incx_ptr, minval, maxval, range);
-}
-
 void cblas_sranges(int n, const float *x, int incx, float *minval, float *maxval, float *range) {
     sranges_ref(n, x, incx, minval, maxval, range);
 }

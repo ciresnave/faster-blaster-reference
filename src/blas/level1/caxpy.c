@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file caxpy.c
  * @brief Reference implementation of CAXPY (Complex single precision AXPy)
  *
@@ -37,11 +37,6 @@ void caxpy_ref(int n, float _Complex alpha, const float _Complex *x, int incx, f
             iy += incy;
         }
     }
-}
-
-void caxpy_(const int *n_ptr, const float _Complex *alpha_ptr, const float _Complex *x, const int *incx_ptr,
-            float _Complex *y, const int *incy_ptr) {
-    caxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cblas_caxpy(int n, const float _Complex *alpha, const float _Complex *x, int incx, float _Complex *y, int incy) {

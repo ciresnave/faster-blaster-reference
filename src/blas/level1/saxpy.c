@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file saxpy.c
  * @brief Reference implementation of SAXPY (Single precision AXPy)
  *
@@ -42,14 +42,6 @@ void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy)
             iy += incy;
         }
     }
-}
-
-/* ============================================================================
-   Fortran77 Compatibility: saxpy_
-   ============================================================================ */
-void saxpy_(const int *n_ptr, const float *alpha_ptr, const float *x, const int *incx_ptr, float *y,
-            const int *incy_ptr) {
-    saxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 /* ============================================================================

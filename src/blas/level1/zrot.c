@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* ZROT - Apply plane rotation to a pair of double-complex vectors
@@ -28,17 +28,9 @@ static inline void zrot_ref(int n, double _Complex *zx, int incx, double _Comple
     }
 }
 
-/* Fortran interface: ZROT_(N, ZX, INCX, ZY, INCY, C, S) */
-void zrot_(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr) {
-    zrot_ref(*n_ptr, zx, *incx_ptr, zy, *incy_ptr, *c_ptr, *s_ptr);
-}
-
 /* CBLAS interface: cblas_zrot(N, ZX, INCX, ZY, INCY, C, S) */
 void cblas_zrot(int n, double _Complex *zx, int incx, double _Complex *zy, int incy, double c, double _Complex s) {
     zrot_ref(n, zx, incx, zy, incy, c, s);
 }
 
-/* zrot: no-underscore C alias for Fortran-convention zrot_ */
-void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr) {
-    zrot_(n_ptr, zx, incx_ptr, zy, incy_ptr, c_ptr, s_ptr);
-}
+

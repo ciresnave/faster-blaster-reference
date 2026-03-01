@@ -434,24 +434,6 @@ void cblas_cspmv(char uplo, int n, float_complex alpha, const float_complex *ap,
 void cblas_zspmv(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x, int incx,
                  double_complex beta, double_complex *y, int incy);
 
-/* Fortran ABI wrappers for operations with updated implementations */
-
-/* TBSV Fortran ABI: solve triangular banded system op(A)*x = b */
-void stbsv_(const char *uplo, const char *trans, const char *diag,
-            const int *n, const int *k, const float *a, const int *lda,
-            float *x, const int *incx);
-void dtbsv_(const char *uplo, const char *trans, const char *diag,
-            const int *n, const int *k, const double *a, const int *lda,
-            double *x, const int *incx);
-
-/* HBMV Fortran ABI: symmetric/Hermitian banded matrix-vector multiply (real) */
-void shbmv_(const char *uplo, const int *n, const int *k, const float *alpha,
-            const float *a, const int *lda, const float *x, const int *incx,
-            const float *beta, float *y, const int *incy);
-void dhbmv_(const char *uplo, const int *n, const int *k, const double *alpha,
-            const double *a, const int *lda, const double *x, const int *incx,
-            const double *beta, double *y, const int *incy);
-
 #ifdef __cplusplus
 }
 #endif

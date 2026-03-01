@@ -40,10 +40,6 @@ static inline void cranges_ref(int n, const float _Complex *x, int incx, float *
     *range = *maxval - *minval;
 }
 
-void cranges_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, float *minval, float *maxval, float *range) {
-    cranges_ref(*n_ptr, x, *incx_ptr, minval, maxval, range);
-}
-
 void cblas_cranges(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
     cranges_ref(n, x, incx, minval, maxval, range);
 }

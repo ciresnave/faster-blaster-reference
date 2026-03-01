@@ -23,12 +23,6 @@ static inline void dvec_op_ref(int n, const double *x, int incx, const double *y
     }
 }
 
-/* Fortran interface: DVEC_OP_(N, X, INCX, Y, INCY, Z, INCZ, OP) */
-void dvec_op_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr, double *z, const int *incz_ptr,
-               double (*op)(double, double)) {
-    dvec_op_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, z, *incz_ptr, op);
-}
-
 /* CBLAS interface: cblas_dvec_op(N, X, INCX, Y, INCY, Z, INCZ, OP) */
 void cblas_dvec_op(int n, const double *x, int incx, const double *y, int incy, double *z, int incz,
                     double (*op)(double, double)) {

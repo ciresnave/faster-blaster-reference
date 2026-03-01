@@ -1,4 +1,4 @@
-﻿/**
+/**
 #include "blas_complex.h"
  * @file zdscal.c
  * @brief ZDSCAL: x := alpha*x (complex vector scaled by real scalar)
@@ -21,11 +21,6 @@ void zdscal_ref(int n, double alpha, double_complex *x, int incx) {
             ix += incx;
         }
     }
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-void zdscal_(const int *n_ptr, const double *alpha_ptr, double_complex *x, const int *incx_ptr) {
-    zdscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */

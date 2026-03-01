@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DBATCH - AXPY operation repeated for batch_count vector pairs (double precision) */
@@ -23,11 +23,6 @@ static inline void dbatch_ref(int n, double alpha, const double *x, int incx, do
             }
         }
     }
-}
-
-/* Fortran interface: DBATCH_(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
-void dbatch_(const int *n_ptr, const double *alpha_ptr, const double *x, const int *incx_ptr, double *y, const int *incy_ptr, const int *batch_count_ptr) {
-    dbatch_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr, *batch_count_ptr);
 }
 
 /* CBLAS interface: cblas_dbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */

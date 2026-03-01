@@ -1,4 +1,4 @@
-﻿/**
+/**
 #include "blas_complex.h"
  * @file csscal.c
  * @brief CSSCAL: x := alpha*x (complex vector scaled by real scalar)
@@ -21,11 +21,6 @@ void csscal_ref(int n, float alpha, float_complex *x, int incx) {
             ix += incx;
         }
     }
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-void csscal_(const int *n_ptr, const float *alpha_ptr, float_complex *x, const int *incx_ptr) {
-    csscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */

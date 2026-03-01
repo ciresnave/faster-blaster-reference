@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file srotm.c
  * @brief Reference implementation of SROTM (Single precision modified Givens rotation)
  *
@@ -64,14 +64,6 @@ void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param
         }
     }
 }
-/**
- * Fortran-style wrapper for SROTM
- */
-void srotm_(const int *n_ptr, float *x, const int *incx_ptr, float *y, const int *incy_ptr,
-           const float *param) {
-    srotm_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
-}
-
 /**
  * CBLAS-style wrapper for SROTM
  */

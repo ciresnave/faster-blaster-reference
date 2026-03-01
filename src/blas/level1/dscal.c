@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dscal.c
  * @brief Reference implementation of DSCAL (Double precision scale vector)
  *
@@ -26,10 +26,6 @@ void dscal_ref(int n, double alpha, double *x, int incx) {
             ix += incx;
         }
     }
-}
-
-void dscal_(const int *n_ptr, const double *alpha_ptr, double *x, const int *incx_ptr) {
-    dscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 void cblas_dscal(int n, double alpha, double *x, int incx) {

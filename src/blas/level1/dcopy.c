@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dcopy.c
  * @brief Reference implementation of DCOPY (Double precision copy vector)
  *
@@ -36,10 +36,6 @@ void dcopy_ref(int n, const double *x, int incx, double *y, int incy) {
             iy += incy;
         }
     }
-}
-
-void dcopy_(const int *n_ptr, const double *x, const int *incx_ptr, double *y, const int *incy_ptr) {
-    dcopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cblas_dcopy(int n, const double *x, int incx, double *y, int incy) {

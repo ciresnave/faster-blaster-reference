@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* SMASK - Filter vector elements by mask (single precision) */
@@ -20,11 +20,6 @@ static inline void smask_ref(int n, const float *x, int incx, const int *mask, f
             iy += incy;
         }
     }
-}
-
-/* Fortran interface: SMASK_(N, X, INCX, MASK, Y, INCY) */
-void smask_(const int *n_ptr, const float *x, const int *incx_ptr, const int *mask, float *y, const int *incy_ptr) {
-    smask_ref(*n_ptr, x, *incx_ptr, mask, y, *incy_ptr);
 }
 
 /* CBLAS interface: cblas_smask(N, X, INCX, MASK, Y, INCY) */

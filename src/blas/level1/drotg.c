@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file drotg.c
  * @brief Reference implementation of DROTG (Double precision Givens rotation generator)
  *
@@ -76,22 +76,6 @@ void drotg_ref(double *a, double *b, double *c, double *s) {
 
     *a = r;
     *b = z;
-}
-
-/**
- * Double precision Givens rotation generator - Fortran wrapper (with underscore)
- *
- * Fortran calling convention: all parameters by reference
- */
-void drotg_(double *a, double *b, double *c, double *s) {
-    drotg_ref(a, b, c, s);
-}
-
-/**
- * Double precision Givens rotation generator - Backward compatibility alias
- */
-void drotg(double *a, double *b, double *c, double *s) {
-    drotg_(a, b, c, s);
 }
 
 /**
