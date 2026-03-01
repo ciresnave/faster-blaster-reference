@@ -3,7 +3,10 @@
  * @brief Fortran ABI wrappers for BLAS Level 1 operations (consolidated)
  *
  * These thin wrappers translate Fortran calling conventions (all params by pointer,
- * trailing underscore names) to the C reference implementations (*_ref).
+ * trailing underscore names) to the public CBLAS API (cblas_*), which in turn
+ * calls the _ref implementation.  Never call _ref directly here — always go
+ * through cblas_* so that any future instrumentation or validation in the CBLAS
+ * layer is exercised.
  *
  * Covered precisions: S (float), D (double), C (complex float), Z (complex double)
  *
@@ -20,7 +23,7 @@
 
 void saxpy_(const int *n_ptr, const float *alpha_ptr, const float *x,
             const int *incx_ptr, float *y, const int *incy_ptr) {
-    saxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_saxpy(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void sbatch_(const int *n_ptr, const float *alpha_ptr, const float *x,
@@ -31,7 +34,7 @@ void sbatch_(const int *n_ptr, const float *alpha_ptr, const float *x,
 
 void scopy_(const int *n_ptr, const float *x, const int *incx_ptr,
             float *y, const int *incy_ptr) {
-    scopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_scopy(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void smask_(const int *n_ptr, const float *x, const int *incx_ptr,
@@ -52,26 +55,26 @@ void sranges_(const int *n_ptr, const float *x, const int *incx_ptr,
 void srot_(const int *n_ptr, float *x, const int *incx_ptr,
            float *y, const int *incy_ptr,
            const float *c_ptr, const float *s_ptr) {
-    srot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
+    cblas_srot(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
 }
 
 void srotg_(float *a, float *b, float *c, float *s) {
-    srotg_ref(a, b, c, s);
+    cblas_srotg(a, b, c, s);
 }
 
 void srotm_(const int *n_ptr, float *x, const int *incx_ptr,
             float *y, const int *incy_ptr, const float *param) {
-    srotm_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
+    cblas_srotm(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
 }
 
 void srotmg_(float *d1, float *d2, float *x1, const float *y1_ptr,
              float *param) {
-    srotmg_ref(d1, d2, x1, *y1_ptr, param);
+    cblas_srotmg(d1, d2, x1, *y1_ptr, param);
 }
 
 void sscal_(const int *n_ptr, const float *alpha_ptr, float *x,
             const int *incx_ptr) {
-    sscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_sscal(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 void sstride_(const int *n_ptr, const float *alpha_ptr, const float *x,
@@ -82,7 +85,7 @@ void sstride_(const int *n_ptr, const float *alpha_ptr, const float *x,
 
 void sswap_(const int *n_ptr, float *x, const int *incx_ptr,
             float *y, const int *incy_ptr) {
-    sswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_sswap(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void svec_op_(const int *n_ptr, const float *x, const int *incx_ptr,
@@ -97,7 +100,7 @@ void svec_op_(const int *n_ptr, const float *x, const int *incx_ptr,
 
 void daxpy_(const int *n_ptr, const double *alpha_ptr, const double *x,
             const int *incx_ptr, double *y, const int *incy_ptr) {
-    daxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_daxpy(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void dbatch_(const int *n_ptr, const double *alpha_ptr, const double *x,
@@ -108,7 +111,7 @@ void dbatch_(const int *n_ptr, const double *alpha_ptr, const double *x,
 
 void dcopy_(const int *n_ptr, const double *x, const int *incx_ptr,
             double *y, const int *incy_ptr) {
-    dcopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_dcopy(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void dmask_(const int *n_ptr, const double *x, const int *incx_ptr,
@@ -129,26 +132,26 @@ void dranges_(const int *n_ptr, const double *x, const int *incx_ptr,
 void drot_(const int *n_ptr, double *x, const int *incx_ptr,
            double *y, const int *incy_ptr,
            const double *c_ptr, const double *s_ptr) {
-    drot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
+    cblas_drot(*n_ptr, x, *incx_ptr, y, *incy_ptr, *c_ptr, *s_ptr);
 }
 
 void drotg_(double *a, double *b, double *c, double *s) {
-    drotg_ref(a, b, c, s);
+    cblas_drotg(a, b, c, s);
 }
 
 void drotm_(const int *n_ptr, double *x, const int *incx_ptr,
             double *y, const int *incy_ptr, const double *param) {
-    drotm_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
+    cblas_drotm(*n_ptr, x, *incx_ptr, y, *incy_ptr, param);
 }
 
 void drotmg_(double *d1, double *d2, double *x1, const double *y1_ptr,
              double *param) {
-    drotmg_ref(d1, d2, x1, *y1_ptr, param);
+    cblas_drotmg(d1, d2, x1, *y1_ptr, param);
 }
 
 void dscal_(const int *n_ptr, const double *alpha_ptr, double *x,
             const int *incx_ptr) {
-    dscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_dscal(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 void dstride_(const int *n_ptr, const double *alpha_ptr, const double *x,
@@ -159,7 +162,7 @@ void dstride_(const int *n_ptr, const double *alpha_ptr, const double *x,
 
 void dswap_(const int *n_ptr, double *x, const int *incx_ptr,
             double *y, const int *incy_ptr) {
-    dswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_dswap(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void dvec_op_(const int *n_ptr, const double *x, const int *incx_ptr,
@@ -175,7 +178,7 @@ void dvec_op_(const int *n_ptr, const double *x, const int *incx_ptr,
 void caxpy_(const int *n_ptr, const float _Complex *alpha_ptr,
             const float _Complex *x, const int *incx_ptr,
             float _Complex *y, const int *incy_ptr) {
-    caxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_caxpy(*n_ptr, alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cbatch_(const int *n_ptr, const float _Complex *alpha_ptr,
@@ -187,7 +190,7 @@ void cbatch_(const int *n_ptr, const float _Complex *alpha_ptr,
 
 void ccopy_(const int *n_ptr, const float _Complex *x, const int *incx_ptr,
             float _Complex *y, const int *incy_ptr) {
-    ccopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_ccopy(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cmask_(const int *n_ptr, const float _Complex *x, const int *incx_ptr,
@@ -212,12 +215,12 @@ void crot_(const int *n_ptr, float_complex *cx, const int *incx_ptr,
 }
 
 void crotg_(float_complex *a, float_complex *b, float *c, float_complex *s) {
-    crotg_ref(a, b, c, s);
+    cblas_crotg(a, b, c, s);
 }
 
 void cscal_(const int *n_ptr, const float _Complex *alpha_ptr,
             float _Complex *x, const int *incx_ptr) {
-    cscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_cscal(*n_ptr, alpha_ptr, x, *incx_ptr);
 }
 
 void csrot_(const int *n_ptr, float_complex *cx, const int *incx_ptr,
@@ -228,7 +231,7 @@ void csrot_(const int *n_ptr, float_complex *cx, const int *incx_ptr,
 
 void csscal_(const int *n_ptr, const float *alpha_ptr,
              float_complex *x, const int *incx_ptr) {
-    csscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_csscal(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 void cstride_(const int *n_ptr, const float _Complex *alpha_ptr,
@@ -240,7 +243,7 @@ void cstride_(const int *n_ptr, const float _Complex *alpha_ptr,
 
 void cswap_(const int *n_ptr, float _Complex *x, const int *incx_ptr,
             float _Complex *y, const int *incy_ptr) {
-    cswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_cswap(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void cvec_op_(const int *n_ptr, const float _Complex *x, const int *incx_ptr,
@@ -257,7 +260,7 @@ void cvec_op_(const int *n_ptr, const float _Complex *x, const int *incx_ptr,
 void zaxpy_(const int *n_ptr, const double _Complex *alpha_ptr,
             const double _Complex *x, const int *incx_ptr,
             double _Complex *y, const int *incy_ptr) {
-    zaxpy_ref(*n_ptr, *alpha_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_zaxpy(*n_ptr, alpha_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void zbatch_(const int *n_ptr, const double _Complex *alpha_ptr,
@@ -269,7 +272,7 @@ void zbatch_(const int *n_ptr, const double _Complex *alpha_ptr,
 
 void zcopy_(const int *n_ptr, const double _Complex *x, const int *incx_ptr,
             double _Complex *y, const int *incy_ptr) {
-    zcopy_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_zcopy(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void zdrot_(const int *n_ptr, double_complex *zx, const int *incx_ptr,
@@ -280,7 +283,7 @@ void zdrot_(const int *n_ptr, double_complex *zx, const int *incx_ptr,
 
 void zdscal_(const int *n_ptr, const double *alpha_ptr,
              double_complex *x, const int *incx_ptr) {
-    zdscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_zdscal(*n_ptr, *alpha_ptr, x, *incx_ptr);
 }
 
 void zmask_(const int *n_ptr, const double _Complex *x, const int *incx_ptr,
@@ -305,12 +308,12 @@ void zrot_(const int *n_ptr, double _Complex *zx, const int *incx_ptr,
 }
 
 void zrotg_(double_complex *a, double_complex *b, double *c, double_complex *s) {
-    zrotg_ref(a, b, c, s);
+    cblas_zrotg(a, b, c, s);
 }
 
 void zscal_(const int *n_ptr, const double _Complex *alpha_ptr,
             double _Complex *x, const int *incx_ptr) {
-    zscal_ref(*n_ptr, *alpha_ptr, x, *incx_ptr);
+    cblas_zscal(*n_ptr, alpha_ptr, x, *incx_ptr);
 }
 
 void zstride_(const int *n_ptr, const double _Complex *alpha_ptr,
@@ -322,7 +325,7 @@ void zstride_(const int *n_ptr, const double _Complex *alpha_ptr,
 
 void zswap_(const int *n_ptr, double _Complex *x, const int *incx_ptr,
             double _Complex *y, const int *incy_ptr) {
-    zswap_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+    cblas_zswap(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
 void zvec_op_(const int *n_ptr, const double _Complex *x, const int *incx_ptr,

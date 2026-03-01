@@ -69,6 +69,10 @@ BLAS_L1_KERNEL void sscal_ref(int n, float alpha, float *x, int incx);
 
 /* SWAP operations */
 BLAS_L1_KERNEL void sswap_ref(int n, float *x, int incx, float *y, int incy);
+void cblas_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy); /* CBLAS */
+void cblas_scopy(int n, const float *x, int incx, float *y, int incy); /* CBLAS */
+void cblas_sscal(int n, float alpha, float *x, int incx); /* CBLAS */
+void cblas_sswap(int n, float *x, int incx, float *y, int incy); /* CBLAS */
 
 /* ROT operations */
 BLAS_L1_KERNEL void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s);
@@ -80,6 +84,7 @@ BLAS_L1_KERNEL void srotmg_ref(float *d1, float *d2, float *b1, float b2, float 
 void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s); /* CBLAS */
 
 /* ROT wrappers - SROTG */
+void cblas_srotg(float *a, float *b, float *c, float *s); /* CBLAS */
 
 /* ROT wrappers - SROTM */
 void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param); /* CBLAS */
@@ -125,6 +130,10 @@ BLAS_L1_KERNEL void dscal_ref(int n, double alpha, double *x, int incx);
 
 /* SWAP operations */
 BLAS_L1_KERNEL void dswap_ref(int n, double *x, int incx, double *y, int incy);
+void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy); /* CBLAS */
+void cblas_dcopy(int n, const double *x, int incx, double *y, int incy); /* CBLAS */
+void cblas_dscal(int n, double alpha, double *x, int incx); /* CBLAS */
+void cblas_dswap(int n, double *x, int incx, double *y, int incy); /* CBLAS */
 
 /* ROT operations */
 BLAS_L1_KERNEL void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double s);
@@ -137,6 +146,7 @@ void cblas_drot(int n, double *x, int incx, double *y, int incy,
                 double c, double s); /* CBLAS */
 
 /* ROT wrappers - DROTG */
+void cblas_drotg(double *a, double *b, double *c, double *s); /* CBLAS */
 
 /* ROT wrappers - DROTM */
 void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param); /* CBLAS */
@@ -188,6 +198,10 @@ void cblas_csscal(int n, float alpha, float_complex *x, int incx); /* CBLAS */
 
 /* SWAP operations */
 BLAS_L1_KERNEL void cswap_ref(int n, float_complex *x, int incx, float_complex *y, int incy);
+void cblas_caxpy(int n, const float_complex *alpha, const float_complex *x, int incx, float_complex *y, int incy); /* CBLAS */
+void cblas_ccopy(int n, const float_complex *x, int incx, float_complex *y, int incy); /* CBLAS */
+void cblas_cscal(int n, const float_complex *alpha, float_complex *x, int incx); /* CBLAS */
+void cblas_cswap(int n, float_complex *x, int incx, float_complex *y, int incy); /* CBLAS */
 
 /* ROT operations */
 BLAS_L1_KERNEL void crot_ref(int n, float_complex *x, int incx, float_complex *y, int incy, float c, float_complex s);
@@ -243,6 +257,10 @@ void cblas_zdscal(int n, double alpha, double_complex *x, int incx); /* CBLAS */
 
 /* SWAP operations */
 BLAS_L1_KERNEL void zswap_ref(int n, double_complex *x, int incx, double_complex *y, int incy);
+void cblas_zaxpy(int n, const double_complex *alpha, const double_complex *x, int incx, double_complex *y, int incy); /* CBLAS */
+void cblas_zcopy(int n, const double_complex *x, int incx, double_complex *y, int incy); /* CBLAS */
+void cblas_zscal(int n, const double_complex *alpha, double_complex *x, int incx); /* CBLAS */
+void cblas_zswap(int n, double_complex *x, int incx, double_complex *y, int incy); /* CBLAS */
 
 /* ROT operations */
 BLAS_L1_KERNEL void zrot_ref(int n, double_complex *x, int incx, double_complex *y, int incy, double c,
