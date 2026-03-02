@@ -65,7 +65,7 @@ int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d,
                             long a_idx = ((long)jj * (long)lda) + (long)kk;
                             double v_re = *(double *)&a[v_idx];
                             double v_im = *((double *)&a[v_idx] + 1);
-                            sum += (v_re - v_im * I) * a[a_idx];
+                            sum += (v_re - v_im * _Complex_I) * a[a_idx];
                         }
                         sum *= tau;
                         for (int kk = i; kk < m; ++kk) {
@@ -159,5 +159,4 @@ int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d,
     }
 
     return 0;
-
-
+}

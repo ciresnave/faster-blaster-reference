@@ -5,6 +5,7 @@
  */
 
 #include <string.h>
+#include <math.h>
 
 int sgebrd_ref(int m, int n, float *a, int lda, float *d, float *e,
                float *tauq, float *taup) {
