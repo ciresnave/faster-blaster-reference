@@ -24,7 +24,7 @@
  */
 int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
     
-    if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) {
+    if (m < 0 || n < 0 || lda < (n > 1 ? n : 1)) {
         return 1;  /* Invalid dimensions */
     }
     
@@ -36,14 +36,14 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
     int k = (m < n) ? m : n;
     
     for (int i = 0; i < k; i++) {
-        /* Find pivot: max abs (magnitude) element in A[i:m, i] */
-        long idx_diag = ((long)i) + (((long)i) * ((long)lda));
+        /* Find pivot: max abs (magnitude) element in A[i:m, i] — row-major: a[row,col] = a[row*lda+col] */
+        long idx_diag = (((long)i) * ((long)lda)) + ((long)i);  /* a[i,i] */
         int pivot_row = i;
         double pivot_val = sqrt(((__real__ a[idx_diag]) * (__real__ a[idx_diag])) + 
                                 ((__imag__ a[idx_diag]) * (__imag__ a[idx_diag])));
         
         for (int j = i + 1; j < m; j++) {
-            long idx_below = ((long)j) + (((long)i) * ((long)lda));
+            long idx_below = (((long)j) * ((long)lda)) + ((long)i);  /* a[j,i] */
             double abs_val = sqrt(((__real__ a[idx_below]) * (__real__ a[idx_below])) + 
                                   ((__imag__ a[idx_below]) * (__imag__ a[idx_below])));
             if (abs_val > pivot_val) {
@@ -58,8 +58,8 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
         /* Swap rows i and pivot_row if needed */
         if (pivot_row != i) {
             for (int j = 0; j < n; j++) {
-                long idx_i = ((long)i) + (((long)j) * ((long)lda));
-                long idx_p = ((long)pivot_row) + (((long)j) * ((long)lda));
+                long idx_i = (((long)i)         * ((long)lda)) + ((long)j);  /* a[i,j] */
+                long idx_p = (((long)pivot_row) * ((long)lda)) + ((long)j);  /* a[pivot_row,j] */
                 double _Complex tmp = a[idx_i];
                 a[idx_i] = a[idx_p];
                 a[idx_p] = tmp;
@@ -82,7 +82,7 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
         (__imag__ pivot_inv) = -((__imag__ diag)) / diag_mag_sq;
         
         for (int j = i + 1; j < m; j++) {
-            long idx = ((long)j) + (((long)i) * ((long)lda));
+            long idx = (((long)j) * ((long)lda)) + ((long)i);  /* a[j,i] */
             double _Complex prod;
             double lij_re = (__real__ a[idx]);
             double lij_im = (__imag__ a[idx]);
@@ -95,10 +95,10 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
         
         /* Update trailing submatrix A[i+1:m, i+1:n] -= L[i+1:m, i] * U[i, i+1:n] */
         for (int j = i + 1; j < n; j++) {
-            double _Complex u_ij = a[((long)i) + (((long)j) * ((long)lda))];
+            double _Complex u_ij = a[(((long)i) * ((long)lda)) + ((long)j)];  /* a[i,j] */
             for (int row = i + 1; row < m; row++) {
-                long idx_a = ((long)row) + (((long)j) * ((long)lda));
-                long idx_l = ((long)row) + (((long)i) * ((long)lda));
+                long idx_a = (((long)row) * ((long)lda)) + ((long)j);  /* a[row,j] */
+                long idx_l = (((long)row) * ((long)lda)) + ((long)i);  /* a[row,i] */
                 
                 double lij_re = (__real__ a[idx_l]);
                 double lij_im = (__imag__ a[idx_l]);
