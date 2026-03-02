@@ -12,7 +12,7 @@ static size_t fb_tensor_total_elems(int ndim, const int *shape) {
     return total;
 }
 
-fb_status_t fb_einsum(
+FBR_EXPORT fb_status_t fb_einsum(
     int ndim_A, const int *shape_A, const float *A,
     int ndim_B, const int *shape_B, const float *B,
     int ndim_C, const int *shape_C, float *C,
@@ -24,7 +24,7 @@ fb_status_t fb_einsum(
                               modes_A, modes_B, modes_C);
 }
 
-fb_status_t fb_tensor_contract_batched(
+FBR_EXPORT fb_status_t fb_tensor_contract_batched(
     int batch,
     int ndim_A, const int *shape_A, const float *A, size_t stride_A,
     int ndim_B, const int *shape_B, const float *B, size_t stride_B,
@@ -50,7 +50,7 @@ fb_status_t fb_tensor_contract_batched(
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
                                        const float *input, int dim1, int dim2,
                                        float scale, float *output) {
     fb_status_t status = fb_tensor_transpose(ndim, shape, input, dim1, dim2, output);

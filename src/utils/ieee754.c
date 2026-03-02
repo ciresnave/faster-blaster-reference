@@ -5,26 +5,27 @@
  * Used for handling special values and ensuring strict compliance.
  */
 
-#include <string.h>
+#include "fbr_export.h"
+#include <math.h>
 
 /**
  * Check if a double is NaN
  */
-int fb_isnan(double x) {
+FBR_EXPORT int fb_isnan(double x) {
     return isnan(x);
 }
 
 /**
  * Check if a double is infinite
  */
-int fb_isinf(double x) {
+FBR_EXPORT int fb_isinf(double x) {
     return isinf(x);
 }
 
 /**
  * Check if a double is denormalized
  */
-int fb_isdenormal(double x) {
+FBR_EXPORT int fb_isdenormal(double x) {
     // Denormal numbers have exponent == 0 and mantissa != 0
     if (x == 0.0) return 0;  // Zero is not denormal
     return fabs(x) < 2.2250738585072014e-308;  // Smallest normal double
@@ -33,7 +34,7 @@ int fb_isdenormal(double x) {
 /**
  * Get the next representable double (towards +infinity)
  */
-double fb_nextafter(double x, int direction) {
+FBR_EXPORT double fb_nextafter(double x, int direction) {
     unsigned char *bits = (unsigned char *)&x;
     unsigned long long *u64 = (unsigned long long *)bits;
     
@@ -53,15 +54,15 @@ double fb_nextafter(double x, int direction) {
  * Additional IEEE 754 utility functions
  */
 
-int fb_isfinite(double x) {
+FBR_EXPORT int fb_isfinite(double x) {
     return isfinite(x);
 }
 
-int fb_isnormal(double x) {
+FBR_EXPORT int fb_isnormal(double x) {
     return isnormal(x);
 }
 
-double fb_copysign(double x, double y) {
+FBR_EXPORT double fb_copysign(double x, double y) {
     return copysign(x, y);
 }
 

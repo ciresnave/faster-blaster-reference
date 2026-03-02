@@ -11,6 +11,8 @@
 #ifndef FB_PRECISION_DISPATCH_H
 #define FB_PRECISION_DISPATCH_H
 
+#include "fbr_export.h"
+
 #include "precision_config.h"
 #include "precision_types.h"
 
@@ -43,7 +45,7 @@ typedef enum {
  * Called once at library initialization. Sets up function tables and
  * validates GMP/MPFR availability.
  */
-fb_blas_status_t fb_precision_init(void);
+FBR_EXPORT fb_blas_status_t fb_precision_init(void);
 
 /**
  * @brief Cleanup precision dispatch infrastructure
@@ -51,13 +53,13 @@ fb_blas_status_t fb_precision_init(void);
  *
  * Called at library shutdown. Frees internal resources.
  */
-fb_blas_status_t fb_precision_cleanup(void);
+FBR_EXPORT fb_blas_status_t fb_precision_cleanup(void);
 
 /**
  * @brief Check if precision dispatch is initialized
  * @return 1 if initialized, 0 otherwise
  */
-int fb_precision_is_initialized(void);
+FBR_EXPORT int fb_precision_is_initialized(void);
 
 /* ============================================================================
  * CAPABILITY QUERIES
@@ -79,7 +81,7 @@ unsigned long fb_precision_max_bits(void);
  *
  * Note: Returns 0,0,0 if USE_GMP_MPFR not defined
  */
-void fb_mpfr_version(int *major, int *minor, int *patch);
+FBR_EXPORT void fb_mpfr_version(int *major, int *minor, int *patch);
 
 /**
  * @brief Query GMP library version
@@ -89,7 +91,7 @@ void fb_mpfr_version(int *major, int *minor, int *patch);
  *
  * Note: Returns 0,0,0 if USE_GMP_MPFR not defined
  */
-void fb_gmp_version(int *major, int *minor, int *patch);
+FBR_EXPORT void fb_gmp_version(int *major, int *minor, int *patch);
 
 /* ============================================================================
  * ERROR HANDLING
@@ -112,7 +114,7 @@ const char *fb_blas_status_message(fb_blas_status_t status);
  * Default: No error handler (silent failures, check return status)
  */
 typedef void (*fb_error_handler_t)(fb_blas_status_t status, const char *msg);
-void fb_precision_set_error_handler(fb_error_handler_t handler);
+FBR_EXPORT void fb_precision_set_error_handler(fb_error_handler_t handler);
 
 /* ============================================================================
  * PRECISION-AWARE MEMORY MANAGEMENT (for MPFR arrays)
@@ -137,7 +139,7 @@ void *fb_mpfr_array_alloc(size_t count, unsigned long precision);
  * Clears all MPFR variables and frees memory.
  * Safe to call with NULL array.
  */
-void fb_mpfr_array_free(void *array, size_t count);
+FBR_EXPORT void fb_mpfr_array_free(void *array, size_t count);
 
 /**
  * @brief Convert IEEE 754 array to MPFR array
@@ -151,7 +153,7 @@ void fb_mpfr_array_free(void *array, size_t count);
  * Converts IEEE 754 values to MPFR with specified precision.
  * Useful for setup: initialize with IEEE, then convert to MPFR.
  */
-fb_blas_status_t fb_mpfr_convert_from_ieee754(const void *src_ieee754, size_t count, fb_precision_t src_precision,
+FBR_EXPORT fb_blas_status_t fb_mpfr_convert_from_ieee754(const void *src_ieee754, size_t count, fb_precision_t src_precision,
                                               void *dst_mpfr, unsigned long dst_precision);
 
 /**
@@ -165,7 +167,7 @@ fb_blas_status_t fb_mpfr_convert_from_ieee754(const void *src_ieee754, size_t co
  * Converts MPFR values to IEEE 754 with specified precision.
  * Useful for output: compute with MPFR, then convert to IEEE for display.
  */
-fb_blas_status_t fb_mpfr_convert_to_ieee754(const void *src_mpfr, size_t count, void *dst_ieee754,
+FBR_EXPORT fb_blas_status_t fb_mpfr_convert_to_ieee754(const void *src_mpfr, size_t count, void *dst_ieee754,
                                             fb_precision_t dst_precision);
 
 /* ============================================================================
@@ -183,7 +185,7 @@ fb_blas_status_t fb_mpfr_convert_to_ieee754(const void *src_mpfr, size_t count, 
  * Useful for demonstrating precision improvement.
  * Example: 0.1 + 0.2 should differ by ~5.55e-17 in IEEE 754 vs 0.0 in MPFR
  */
-double fb_precision_compare(double ieee754_result, const void *mpfr_result, unsigned long mpfr_precision,
+FBR_EXPORT double fb_precision_compare(double ieee754_result, const void *mpfr_result, unsigned long mpfr_precision,
                             unsigned long *ulp_difference);
 
 /**
@@ -193,7 +195,7 @@ double fb_precision_compare(double ieee754_result, const void *mpfr_result, unsi
  * When enabled, prints details about dispatcher decisions, MPFR operations,
  * conversions, etc. to stderr.
  */
-void fb_precision_debug_enable(int enable);
+FBR_EXPORT void fb_precision_debug_enable(int enable);
 
 #endif /* FB_PRECISION_DISPATCH_H */
 

@@ -140,7 +140,7 @@ static void apply_fusion_d(int mn, double *C, fb_fusion_t fusion, const fb_fusio
 /* =========================================================================
  * Public API
  * ========================================================================= */
-fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode, size_t batch_count,
+FBR_EXPORT fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode, size_t batch_count,
                             fb_fusion_t fusion, fb_fusion_t fusion2, fb_layout_t layout, fb_transpose_t trans_a,
                             fb_transpose_t trans_b, size_t m, size_t n, size_t k, const void *alpha, const void *a_data,
                             size_t lda, size_t stride_a, const void *b_data, size_t ldb, size_t stride_b,

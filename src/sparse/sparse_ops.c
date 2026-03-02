@@ -37,7 +37,7 @@ struct fb_sparse_mat {
         }                                                                                                              \
     } while (0)
 
-fb_status_t fb_sparse_s_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float alpha, const float *x, float beta,
+FBR_EXPORT fb_status_t fb_sparse_s_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float alpha, const float *x, float beta,
                            float *y) {
     if (!mat || !x || !y || mat->dtype != FB_DTYPE_S)
         return FB_STATUS_INVALID_ARG;
@@ -60,7 +60,7 @@ fb_status_t fb_sparse_s_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, double alpha, const double *x, double beta,
+FBR_EXPORT fb_status_t fb_sparse_d_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, double alpha, const double *x, double beta,
                            double *y) {
     if (!mat || !x || !y || mat->dtype != FB_DTYPE_D)
         return FB_STATUS_INVALID_ARG;
@@ -81,7 +81,7 @@ fb_status_t fb_sparse_d_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, doubl
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_c_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_c_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float _Complex alpha,
                            const float _Complex *x, float _Complex beta, float _Complex *y) {
     if (!mat || !x || !y || mat->dtype != FB_DTYPE_C)
         return FB_STATUS_INVALID_ARG;
@@ -111,7 +111,7 @@ fb_status_t fb_sparse_c_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, float
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_z_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, double _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_z_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, double _Complex alpha,
                            const double _Complex *x, double _Complex beta, double _Complex *y) {
     if (!mat || !x || !y || mat->dtype != FB_DTYPE_Z)
         return FB_STATUS_INVALID_ARG;
@@ -143,7 +143,7 @@ fb_status_t fb_sparse_z_mv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, doubl
 /* =========================================================================
  * SpMM — col-by-col SpMV
  * ========================================================================= */
-fb_status_t fb_sparse_s_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, float alpha, const float *B,
+FBR_EXPORT fb_status_t fb_sparse_s_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, float alpha, const float *B,
                            int ldB, float beta, float *C, int ldC) {
     if (!mat || !B || !C)
         return FB_STATUS_INVALID_ARG;
@@ -177,7 +177,7 @@ fb_status_t fb_sparse_s_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, double alpha, const double *B,
+FBR_EXPORT fb_status_t fb_sparse_d_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, double alpha, const double *B,
                            int ldB, double beta, double *C, int ldC) {
     if (!mat || !B || !C)
         return FB_STATUS_INVALID_ARG;
@@ -206,7 +206,7 @@ fb_status_t fb_sparse_d_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_c_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, float _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_c_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, float _Complex alpha,
                            const float _Complex *B, int ldB, float _Complex beta, float _Complex *C, int ldC) {
     (void)op;
     (void)n_cols;
@@ -221,7 +221,7 @@ fb_status_t fb_sparse_c_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n
     return FB_STATUS_NOT_SUPPORTED; /* complex SpMM: not implemented in reference */
 }
 
-fb_status_t fb_sparse_z_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, double _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_z_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, double _Complex alpha,
                            const double _Complex *B, int ldB, double _Complex beta, double _Complex *C, int ldC) {
     (void)op;
     (void)n_cols;
@@ -240,7 +240,7 @@ fb_status_t fb_sparse_z_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n
  * SpSV — sparse triangular solve op(A)*x = alpha*y
  * Forward (lower) or backward (upper) substitution via CSR row iteration.
  * ========================================================================= */
-fb_status_t fb_sparse_s_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_s_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, float alpha, const float *y, float *x) {
     if (!mat || !y || !x || mat->dtype != FB_DTYPE_S)
         return FB_STATUS_INVALID_ARG;
@@ -280,7 +280,7 @@ fb_status_t fb_sparse_s_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_d_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, double alpha, const double *y, double *x) {
     if (!mat || !y || !x || mat->dtype != FB_DTYPE_D)
         return FB_STATUS_INVALID_ARG;
@@ -317,7 +317,7 @@ fb_status_t fb_sparse_d_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_c_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_c_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, float _Complex alpha, const float _Complex *y,
                            float _Complex *x) {
     (void)mat;
@@ -330,7 +330,7 @@ fb_status_t fb_sparse_c_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
     return FB_STATUS_NOT_SUPPORTED;
 }
 
-fb_status_t fb_sparse_z_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_z_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, double _Complex alpha, const double _Complex *y,
                            double _Complex *x) {
     (void)mat;
@@ -346,7 +346,7 @@ fb_status_t fb_sparse_z_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
 /* =========================================================================
  * SpSM — sparse triangular matrix-matrix solve (col-by-col SpSV)
  * ========================================================================= */
-fb_status_t fb_sparse_s_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_s_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, int n_cols, float alpha, const float *B, int ldB, float *X,
                            int ldX) {
     if (!mat || !B || !X)
@@ -361,7 +361,7 @@ fb_status_t fb_sparse_s_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_d_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, int n_cols, double alpha, const double *B, int ldB, double *X,
                            int ldX) {
     if (!mat || !B || !X)
@@ -381,7 +381,7 @@ fb_status_t fb_sparse_d_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sp
  * =========================================================================
  * CG: for symmetric positive-definite systems
  * ========================================================================= */
-fb_status_t fb_sparse_cg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol, int *iters_out,
+FBR_EXPORT fb_status_t fb_sparse_cg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol, int *iters_out,
                            float *resid_out) {
     if (!A || !x || !b || n <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -444,7 +444,7 @@ fb_status_t fb_sparse_cg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_cg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_cg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                            int *iters_out, double *resid_out) {
     if (!A || !x || !b || n <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -498,7 +498,7 @@ fb_status_t fb_sparse_cg_d(fb_sparse_mat_t *A, int n, double *x, const double *b
 /* =========================================================================
  * BiCGSTAB — for non-symmetric systems
  * ========================================================================= */
-fb_status_t fb_sparse_bicgstab_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_bicgstab_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                                  int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -581,7 +581,7 @@ fb_status_t fb_sparse_bicgstab_s(fb_sparse_mat_t *A, int n, float *x, const floa
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_bicgstab_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_bicgstab_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                                  int *iters_out, double *resid_out) {
     /* Identical algorithm with double precision */
     if (!A || !x || !b || n <= 0)
@@ -655,7 +655,7 @@ fb_status_t fb_sparse_bicgstab_d(fb_sparse_mat_t *A, int n, double *x, const dou
  * GMRES — Arnoldi-based, with restart
  * Simple single-restart (restart==max_iter) reference implementation.
  * ========================================================================= */
-fb_status_t fb_sparse_gmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_gmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter, float tol,
                               int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -778,7 +778,7 @@ fb_status_t fb_sparse_gmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_gmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
+FBR_EXPORT fb_status_t fb_sparse_gmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
                               double tol, int *iters_out, double *resid_out) {
     /* Same algorithm, double precision */
     if (!A || !x || !b || n <= 0)

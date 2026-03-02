@@ -32,7 +32,7 @@ struct fb_sparse_mat {
 /* =========================================================================
  * SpHMV — complex single precision
  * ========================================================================= */
-fb_status_t fb_sparse_c_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, float _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_c_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, float _Complex alpha,
                               const float _Complex *x, float _Complex beta, float _Complex *y) {
     if (!mat || !x || !y)
         return FB_STATUS_INVALID_ARG;
@@ -63,7 +63,7 @@ fb_status_t fb_sparse_c_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, 
 /* =========================================================================
  * SpHMV — complex double precision
  * ========================================================================= */
-fb_status_t fb_sparse_z_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, double _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_z_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, double _Complex alpha,
                               const double _Complex *x, double _Complex beta, double _Complex *y) {
     if (!mat || !x || !y)
         return FB_STATUS_INVALID_ARG;
@@ -90,7 +90,7 @@ fb_status_t fb_sparse_z_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, 
 /* =========================================================================
  * SpHMM — complex single precision (dense B/C, column-major)
  * ========================================================================= */
-fb_status_t fb_sparse_c_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, float _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_c_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, float _Complex alpha,
                               const float _Complex *B, int ldB, float _Complex beta, float _Complex *C, int ldC) {
     if (!mat || !B || !C)
         return FB_STATUS_INVALID_ARG;
@@ -122,7 +122,7 @@ fb_status_t fb_sparse_c_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, 
 /* =========================================================================
  * SpHMM — complex double precision
  * ========================================================================= */
-fb_status_t fb_sparse_z_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double _Complex alpha,
+FBR_EXPORT fb_status_t fb_sparse_z_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double _Complex alpha,
                               const double _Complex *B, int ldB, double _Complex beta, double _Complex *C, int ldC) {
     if (!mat || !B || !C)
         return FB_STATUS_INVALID_ARG;

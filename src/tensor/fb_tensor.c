@@ -50,7 +50,7 @@ static size_t _multiidx_to_flat(const int *idx, int ndim, const int *shape) {
  * 10.1 Contractions
  * ========================================================================= */
 
-fb_status_t fb_tensor_gemm(int M, int K, int N,
+FBR_EXPORT fb_status_t fb_tensor_gemm(int M, int K, int N,
                             float alpha, const float *A, const float *B,
                             float beta, float *C) {
     if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
@@ -66,7 +66,7 @@ fb_status_t fb_tensor_gemm(int M, int K, int N,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_gemm_d(int M, int K, int N,
+FBR_EXPORT fb_status_t fb_tensor_gemm_d(int M, int K, int N,
                               double alpha, const double *A, const double *B,
                               double beta, double *C) {
     if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
@@ -85,7 +85,7 @@ fb_status_t fb_tensor_gemm_d(int M, int K, int N,
  * General contraction: iterate over all output indices, compute dot product
  * over contracted (shared) modes.
  */
-fb_status_t fb_tensor_contract(
+FBR_EXPORT fb_status_t fb_tensor_contract(
     int ndim_A, const int *shape_A, const float *A,
     int ndim_B, const int *shape_B, const float *B,
     int ndim_C, const int *shape_C, float *C,
@@ -173,7 +173,7 @@ fb_status_t fb_tensor_contract(
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_contract_d(
+FBR_EXPORT fb_status_t fb_tensor_contract_d(
     int ndim_A, const int *shape_A, const double *A,
     int ndim_B, const int *shape_B, const double *B,
     int ndim_C, const int *shape_C, double *C,
@@ -233,7 +233,7 @@ fb_status_t fb_tensor_contract_d(
 }
 
 /* Tensor-times-matrix: mode product */
-fb_status_t fb_tensor_ttm(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttm(int ndim, const int *shape,
                            float alpha, const float *A,
                            const float *M, int mode, int new_dim,
                            float beta, float *C) {
@@ -264,7 +264,7 @@ fb_status_t fb_tensor_ttm(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               const double *M, int mode, int new_dim,
                               double beta, double *C) {
@@ -291,7 +291,7 @@ fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
 }
 
 /* Tensor-times-vector: contracts one mode */
-fb_status_t fb_tensor_ttv(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttv(int ndim, const int *shape,
                            float alpha, const float *A,
                            const float *v, int mode,
                            float beta, float *C) {
@@ -318,7 +318,7 @@ fb_status_t fb_tensor_ttv(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               const double *v, int mode,
                               double beta, double *C) {
@@ -345,7 +345,7 @@ fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
 }
 
 /* MTTKRP — reference implementation via Tucker unfolding */
-fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
                               const float *A,
                               const float *const *matrices,
                               int rank, int mode,
@@ -408,7 +408,7 @@ fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
 }
 
 /* Hadamard (element-wise multiply) */
-fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
                                 float alpha, const float *A, const float *B,
                                 float beta, float *C) {
     if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
@@ -418,7 +418,7 @@ fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
                                   double alpha, const double *A, const double *B,
                                   double beta, double *C) {
     if (!A || !B || !C) return FB_STATUS_INVALID_ARG;
@@ -432,7 +432,7 @@ fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
  * 10.2 Permutation
  * ========================================================================= */
 
-fb_status_t fb_tensor_permute(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_permute(int ndim, const int *shape,
                                const float *input, const int *perm,
                                float *output) {
     if (!input || !output || !perm) return FB_STATUS_INVALID_ARG;
@@ -457,7 +457,7 @@ fb_status_t fb_tensor_permute(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
                                  const double *input, const int *perm,
                                  double *output) {
     if (!input || !output || !perm) return FB_STATUS_INVALID_ARG;
@@ -478,7 +478,7 @@ fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
 }
 
 /* Swap two dimensions */
-fb_status_t fb_tensor_transpose(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose(int ndim, const int *shape,
                                  const float *input, int dim1, int dim2,
                                  float *output) {
     if (!input || !output || dim1<0 || dim2<0 || dim1>=ndim || dim2>=ndim)
@@ -489,7 +489,7 @@ fb_status_t fb_tensor_transpose(int ndim, const int *shape,
     return fb_tensor_permute(ndim, shape, input, perm, output);
 }
 
-fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
                                    const double *input, int dim1, int dim2,
                                    double *output) {
     if (!input || !output || dim1<0 || dim2<0 || dim1>=ndim || dim2>=ndim)
@@ -552,13 +552,13 @@ static fb_status_t _tensor_reduce_f(int ndim, const int *shape, const float *inp
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_reduce_sum(int ndim, const int *shape, const float *input,
+FBR_EXPORT fb_status_t fb_tensor_reduce_sum(int ndim, const int *shape, const float *input,
                                   int n_axes, const int *axes, float *output) {
     if (!input || !output) return FB_STATUS_INVALID_ARG;
     return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_SUM, output);
 }
 
-fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape, const double *input,
+FBR_EXPORT fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape, const double *input,
                                     int n_axes, const int *axes, double *output) {
     if (!input || !output) return FB_STATUS_INVALID_ARG;
     /* Build output */
@@ -581,26 +581,26 @@ fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape, const double *inp
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_reduce_max(int ndim, const int *shape, const float *input,
+FBR_EXPORT fb_status_t fb_tensor_reduce_max(int ndim, const int *shape, const float *input,
                                   int n_axes, const int *axes, float *output) {
     if (!input || !output) return FB_STATUS_INVALID_ARG;
     return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_MAX, output);
 }
 
-fb_status_t fb_tensor_reduce_min(int ndim, const int *shape, const float *input,
+FBR_EXPORT fb_status_t fb_tensor_reduce_min(int ndim, const int *shape, const float *input,
                                   int n_axes, const int *axes, float *output) {
     if (!input || !output) return FB_STATUS_INVALID_ARG;
     return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_MIN, output);
 }
 
-fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape, const float *input,
+FBR_EXPORT fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape, const float *input,
                                    int n_axes, const int *axes, float *output) {
     if (!input || !output) return FB_STATUS_INVALID_ARG;
     return _tensor_reduce_f(ndim, shape, input, n_axes, axes, _REDUCE_NORM2, output);
 }
 
 /* Unified reduce (used by higher-level aliases) */
-fb_status_t fb_reduce_unified(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_reduce_unified(int ndim, const int *shape,
                                const float *input,
                                int n_axes, const int *axes,
                                int reduce_op,
@@ -621,21 +621,21 @@ fb_status_t fb_reduce_unified(int ndim, const int *shape,
  * 10.4 Element-wise ops
  * ========================================================================= */
 
-fb_status_t fb_tensor_scale(int ndim, const int *shape, float alpha, float *A) {
+FBR_EXPORT fb_status_t fb_tensor_scale(int ndim, const int *shape, float alpha, float *A) {
     if (!A) return FB_STATUS_INVALID_ARG;
     size_t total = _tensor_total(ndim, shape);
     for (size_t i = 0; i < total; i++) A[i] *= alpha;
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_scale_d(int ndim, const int *shape, double alpha, double *A) {
+FBR_EXPORT fb_status_t fb_tensor_scale_d(int ndim, const int *shape, double alpha, double *A) {
     if (!A) return FB_STATUS_INVALID_ARG;
     size_t total = _tensor_total(ndim, shape);
     for (size_t i = 0; i < total; i++) A[i] *= alpha;
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_add(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_add(int ndim, const int *shape,
                            float alpha, const float *A,
                            float beta,  const float *B,
                            float *C) {
@@ -645,7 +645,7 @@ fb_status_t fb_tensor_add(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_add_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_add_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               double beta,  const double *B,
                               double *C) {
@@ -655,7 +655,7 @@ fb_status_t fb_tensor_add_d(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_copy(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_copy(int ndim, const int *shape,
                             const float *src, float *dst) {
     if (!src || !dst) return FB_STATUS_INVALID_ARG;
     size_t total = _tensor_total(ndim, shape);
@@ -663,7 +663,7 @@ fb_status_t fb_tensor_copy(int ndim, const int *shape,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
                                const double *src, double *dst) {
     if (!src || !dst) return FB_STATUS_INVALID_ARG;
     size_t total = _tensor_total(ndim, shape);
@@ -675,7 +675,7 @@ fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
  * 10.5 Reshape / View
  * ========================================================================= */
 
-fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
+FBR_EXPORT fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
                                int ndim_out, const int *new_shape) {
     if (!src || !dst || !new_shape) return FB_STATUS_INVALID_ARG;
     size_t expected = _tensor_total(ndim_out, new_shape);
@@ -684,7 +684,7 @@ fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape) {
+FBR_EXPORT fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape) {
     if (!new_shape) return FB_STATUS_INVALID_ARG;
     size_t expected = _tensor_total(ndim_out, new_shape);
     return (expected == total) ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;

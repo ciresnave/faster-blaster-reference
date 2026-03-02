@@ -11,6 +11,8 @@
 #ifndef FB_PRECISION_CONFIG_H
 #define FB_PRECISION_CONFIG_H
 
+#include "fbr_export.h"
+
 #include "precision_types.h"
 
 #ifdef USE_GMP_MPFR
@@ -66,7 +68,7 @@ typedef struct {
  *
  * Note: Safe to call even if USE_GMP_MPFR not defined (returns dummy config)
  */
-fb_mpfr_config_t fb_mpfr_config_default(void);
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_default(void);
 
 /**
  * @brief Create custom MPFR configuration
@@ -76,14 +78,14 @@ fb_mpfr_config_t fb_mpfr_config_default(void);
  *
  * Note: If USE_GMP_MPFR not defined, returns dummy config (ignored by dispatcher)
  */
-fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mode);
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mode);
 
 /**
  * @brief Create default operation configuration
  * @param[in] precision Target precision type
  * @return fb_operation_config_t with default MPFR settings
  */
-fb_operation_config_t fb_operation_config_default(fb_precision_t precision);
+FBR_EXPORT fb_operation_config_t fb_operation_config_default(fb_precision_t precision);
 
 /**
  * @brief Create custom operation configuration
@@ -91,7 +93,7 @@ fb_operation_config_t fb_operation_config_default(fb_precision_t precision);
  * @param[in] mpfr_precision MPFR precision in bits (ignored if not arbitrary)
  * @return fb_operation_config_t with specified settings
  */
-fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsigned long mpfr_precision);
+FBR_EXPORT fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsigned long mpfr_precision);
 
 /* ============================================================================
  * CONFIGURATION VALIDATION
@@ -104,7 +106,7 @@ fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsig
  *
  * Checks precision is within valid range and rounding mode is recognized
  */
-int fb_mpfr_config_validate(const fb_mpfr_config_t *config);
+FBR_EXPORT int fb_mpfr_config_validate(const fb_mpfr_config_t *config);
 
 /**
  * @brief Validate operation configuration
@@ -113,7 +115,7 @@ int fb_mpfr_config_validate(const fb_mpfr_config_t *config);
  *
  * Checks precision type exists and MPFR config is valid (if applicable)
  */
-int fb_operation_config_validate(const fb_operation_config_t *config);
+FBR_EXPORT int fb_operation_config_validate(const fb_operation_config_t *config);
 
 /* ============================================================================
  * CONFIGURATION PRESETS
@@ -138,7 +140,7 @@ typedef struct {
  * - "EXTENDED": FB_PRECISION_ARBITRARY with 1024 bits (for Phase 0 Day 3)
  * - "MAXIMUM": FB_PRECISION_ARBITRARY with FB_MPFR_PREC_MAXIMUM bits
  */
-fb_operation_config_t fb_precision_get_preset(const char *preset_name);
+FBR_EXPORT fb_operation_config_t fb_precision_get_preset(const char *preset_name);
 
 /**
  * @brief List all available presets
@@ -148,7 +150,7 @@ fb_operation_config_t fb_precision_get_preset(const char *preset_name);
  *
  * Use case: Discovery of available precision configurations
  */
-int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count);
+FBR_EXPORT int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count);
 
 #endif /* FB_PRECISION_CONFIG_H */
 

@@ -338,7 +338,7 @@ static fb_status_t coulomb_forces_ref(const float *positions, const float *charg
 
 /* ---- Neighbor lists: output as flat pair array (neighbors[2k]=i, [2k+1]=j) ---- */
 
-fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
                                        float cutoff,
                                        int *neighbors, int *num_pairs,
                                        int max_pairs) {
@@ -362,7 +362,7 @@ fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
                                        float cutoff, const float *cell,
                                        int *neighbors, int *num_pairs,
                                        int max_pairs) {
@@ -371,7 +371,7 @@ fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
                                      neighbors, num_pairs, max_pairs);
 }
 
-fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
                                      float cutoff, float skin,
                                      int *neighbors, int *num_pairs,
                                      int max_pairs) {
@@ -381,7 +381,7 @@ fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
 
 /* ---- DFT-D3: user-provided C6 matrix ---- */
 
-fb_status_t fb_dftd3_dispersion_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd3_dispersion_energy(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params, float *energy) {
     if (!positions || !atomic_numbers || !c6_params || !energy || n_atoms <= 0)
@@ -405,7 +405,7 @@ fb_status_t fb_dftd3_dispersion_energy(const float *positions,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_dftd3_dispersion_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd3_dispersion_forces(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params, float *forces) {
     if (!positions || !atomic_numbers || !c6_params || !forces || n_atoms <= 0)
@@ -431,7 +431,7 @@ fb_status_t fb_dftd3_dispersion_forces(const float *positions,
 
 /* ---- DFT-D4: adds polarizability correction ---- */
 
-fb_status_t fb_dftd4_dispersion_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd4_dispersion_energy(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params,
                                         const float *polarizabilities,
@@ -441,7 +441,7 @@ fb_status_t fb_dftd4_dispersion_energy(const float *positions,
                                       c6_params, energy);
 }
 
-fb_status_t fb_dftd4_dispersion_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd4_dispersion_forces(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params,
                                         const float *polarizabilities,
@@ -453,7 +453,7 @@ fb_status_t fb_dftd4_dispersion_forces(const float *positions,
 
 /* ---- Ewald: cell is 3x3 matrix (use diagonal for orthorhombic) ---- */
 
-fb_status_t fb_ewald_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_ewald_energy(const float *positions, const float *charges,
                              int n_atoms, const float *cell,
                              float alpha, int kmax, float *energy) {
     if (!positions || !charges || !cell || !energy || n_atoms <= 0)
@@ -463,7 +463,7 @@ fb_status_t fb_ewald_energy(const float *positions, const float *charges,
     return ewald_energy_ref(positions, charges, n_atoms, box, alpha, kmax, energy);
 }
 
-fb_status_t fb_ewald_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_ewald_forces(const float *positions, const float *charges,
                              int n_atoms, const float *cell,
                              float alpha, int kmax, float *forces) {
     if (!positions || !charges || !cell || !forces || n_atoms <= 0)
@@ -474,7 +474,7 @@ fb_status_t fb_ewald_forces(const float *positions, const float *charges,
 
 /* ---- PME: grid_size is int[3] ---- */
 
-fb_status_t fb_pme_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_energy(const float *positions, const float *charges,
                            int n_atoms, const float *cell,
                            const int *grid_size, int spline_order,
                            float alpha, float *energy) {
@@ -482,7 +482,7 @@ fb_status_t fb_pme_energy(const float *positions, const float *charges,
     return fb_ewald_energy(positions, charges, n_atoms, cell, alpha, 5, energy);
 }
 
-fb_status_t fb_pme_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_forces(const float *positions, const float *charges,
                            int n_atoms, const float *cell,
                            const int *grid_size, int spline_order,
                            float alpha, float *forces) {
@@ -490,14 +490,14 @@ fb_status_t fb_pme_forces(const float *positions, const float *charges,
     return fb_ewald_forces(positions, charges, n_atoms, cell, alpha, 5, forces);
 }
 
-fb_status_t fb_pme_auto_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_auto_energy(const float *positions, const float *charges,
                                 int n_atoms, const float *cell,
                                 float accuracy, float *energy) {
     (void)accuracy;
     return fb_ewald_energy(positions, charges, n_atoms, cell, 0.3f, 8, energy);
 }
 
-fb_status_t fb_pme_auto_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_auto_forces(const float *positions, const float *charges,
                                 int n_atoms, const float *cell,
                                 float accuracy, float *forces) {
     (void)accuracy;
@@ -506,7 +506,7 @@ fb_status_t fb_pme_auto_forces(const float *positions, const float *charges,
 
 /* ---- Coulomb direct: no cutoff (full all-pairs sum) ---- */
 
-fb_status_t fb_coulomb_direct_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_coulomb_direct_energy(const float *positions,
                                       const float *charges, int n_atoms,
                                       float *energy) {
     if (!positions || !charges || !energy || n_atoms <= 0) return FB_STATUS_INVALID_ARG;
@@ -524,7 +524,7 @@ fb_status_t fb_coulomb_direct_energy(const float *positions,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_coulomb_direct_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_coulomb_direct_forces(const float *positions,
                                       const float *charges, int n_atoms,
                                       float *forces) {
     if (!positions || !charges || !forces || n_atoms <= 0) return FB_STATUS_INVALID_ARG;

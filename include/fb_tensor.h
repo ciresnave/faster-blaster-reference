@@ -12,6 +12,8 @@
 #ifndef FB_TENSOR_H
 #define FB_TENSOR_H
 
+#include "fbr_export.h"
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -44,7 +46,7 @@ extern "C" {
  * @param modes_B  mode labels for B dimensions (length ndim_B)
  * @param modes_C  mode labels for C dimensions (length ndim_C)
  */
-fb_status_t fb_tensor_contract(
+FBR_EXPORT fb_status_t fb_tensor_contract(
     int ndim_A, const int *shape_A, const float *A,
     int ndim_B, const int *shape_B, const float *B,
     int ndim_C, const int *shape_C, float *C,
@@ -52,7 +54,7 @@ fb_status_t fb_tensor_contract(
     const int *modes_A, const int *modes_B, const int *modes_C);
 
 /** Double-precision variant */
-fb_status_t fb_tensor_contract_d(
+FBR_EXPORT fb_status_t fb_tensor_contract_d(
     int ndim_A, const int *shape_A, const double *A,
     int ndim_B, const int *shape_B, const double *B,
     int ndim_C, const int *shape_C, double *C,
@@ -63,10 +65,10 @@ fb_status_t fb_tensor_contract_d(
  * fb_tensor_gemm — 2-D matrix contraction (special case of fb_tensor_contract).
  * C = alpha*A*B + beta*C  (all row-major, M×K, K×N → M×N)
  */
-fb_status_t fb_tensor_gemm(int M, int K, int N,
+FBR_EXPORT fb_status_t fb_tensor_gemm(int M, int K, int N,
                             float alpha, const float *A, const float *B,
                             float beta, float *C);
-fb_status_t fb_tensor_gemm_d(int M, int K, int N,
+FBR_EXPORT fb_status_t fb_tensor_gemm_d(int M, int K, int N,
                               double alpha, const double *A, const double *B,
                               double beta, double *C);
 
@@ -81,11 +83,11 @@ fb_status_t fb_tensor_gemm_d(int M, int K, int N,
  * @param new_dim number of columns in M (output size in that mode)
  * @param C      output tensor
  */
-fb_status_t fb_tensor_ttm(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttm(int ndim, const int *shape,
                            float alpha, const float *A,
                            const float *M, int mode, int new_dim,
                            float beta, float *C);
-fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               const double *M, int mode, int new_dim,
                               double beta, double *C);
@@ -95,11 +97,11 @@ fb_status_t fb_tensor_ttm_d(int ndim, const int *shape,
  * C = alpha * (A contracted along mode with v) + beta * C
  * Result C has one fewer dimension than A.
  */
-fb_status_t fb_tensor_ttv(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttv(int ndim, const int *shape,
                            float alpha, const float *A,
                            const float *v, int mode,
                            float beta, float *C);
-fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               const double *v, int mode,
                               double beta, double *C);
@@ -116,7 +118,7 @@ fb_status_t fb_tensor_ttv_d(int ndim, const int *shape,
  * @param mode    target mode (output matrix rows = shape[mode], cols = rank)
  * @param output  output matrix (shape[mode] × rank)
  */
-fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
                               const float *A,
                               const float *const *matrices,
                               int rank, int mode,
@@ -126,10 +128,10 @@ fb_status_t fb_tensor_mttkrp(int ndim, const int *shape,
  * fb_tensor_hadamard — element-wise multiplication.
  * C = alpha*A ⊙ B + beta*C   (all tensors same shape)
  */
-fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_hadamard(int ndim, const int *shape,
                                 float alpha, const float *A, const float *B,
                                 float beta, float *C);
-fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
                                   double alpha, const double *A, const double *B,
                                   double beta, double *C);
 
@@ -146,20 +148,20 @@ fb_status_t fb_tensor_hadamard_d(int ndim, const int *shape,
  * @param perm   permutation array (length ndim); perm[i] = source axis for output axis i
  * @param output destination buffer (same total elements, reordered shape)
  */
-fb_status_t fb_tensor_permute(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_permute(int ndim, const int *shape,
                                const float *input, const int *perm,
                                float *output);
-fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_permute_d(int ndim, const int *shape,
                                  const double *input, const int *perm,
                                  double *output);
 
 /**
  * fb_tensor_transpose — swap two dimensions dim1 and dim2.
  */
-fb_status_t fb_tensor_transpose(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose(int ndim, const int *shape,
                                  const float *input, int dim1, int dim2,
                                  float *output);
-fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
                                    const double *input, int dim1, int dim2,
                                    double *output);
 
@@ -176,29 +178,29 @@ fb_status_t fb_tensor_transpose_d(int ndim, const int *shape,
  * @param axes     axis indices to reduce (length n_axes)
  * @param output   result buffer (shape with reduced axes removed / set to 1)
  */
-fb_status_t fb_tensor_reduce_sum(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_reduce_sum(int ndim, const int *shape,
                                   const float *input,
                                   int n_axes, const int *axes,
                                   float *output);
-fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape,
                                     const double *input,
                                     int n_axes, const int *axes,
                                     double *output);
 
 /** fb_tensor_reduce_max — per-axis maximum */
-fb_status_t fb_tensor_reduce_max(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_reduce_max(int ndim, const int *shape,
                                   const float *input,
                                   int n_axes, const int *axes,
                                   float *output);
 
 /** fb_tensor_reduce_min — per-axis minimum */
-fb_status_t fb_tensor_reduce_min(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_reduce_min(int ndim, const int *shape,
                                   const float *input,
                                   int n_axes, const int *axes,
                                   float *output);
 
 /** fb_tensor_reduce_norm — per-axis L2 norm */
-fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape,
                                    const float *input,
                                    int n_axes, const int *axes,
                                    float *output);
@@ -208,23 +210,23 @@ fb_status_t fb_tensor_reduce_norm(int ndim, const int *shape,
  * ========================================================================= */
 
 /** fb_tensor_scale — A ← alpha * A  (in-place) */
-fb_status_t fb_tensor_scale(int ndim, const int *shape, float alpha, float *A);
-fb_status_t fb_tensor_scale_d(int ndim, const int *shape, double alpha, double *A);
+FBR_EXPORT fb_status_t fb_tensor_scale(int ndim, const int *shape, float alpha, float *A);
+FBR_EXPORT fb_status_t fb_tensor_scale_d(int ndim, const int *shape, double alpha, double *A);
 
 /** fb_tensor_add — C = alpha*A + beta*B */
-fb_status_t fb_tensor_add(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_add(int ndim, const int *shape,
                            float alpha, const float *A,
                            float beta,  const float *B,
                            float *C);
-fb_status_t fb_tensor_add_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_add_d(int ndim, const int *shape,
                               double alpha, const double *A,
                               double beta,  const double *B,
                               double *C);
 
 /** fb_tensor_copy — deep copy src → dst (total_elements inferred from shape) */
-fb_status_t fb_tensor_copy(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_copy(int ndim, const int *shape,
                             const float *src, float *dst);
-fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
                                const double *src, double *dst);
 
 /* =========================================================================
@@ -240,7 +242,7 @@ fb_status_t fb_tensor_copy_d(int ndim, const int *shape,
  *                differs only in shape interpretation)
  * Returns FB_STATUS_INVALID_ARG if product(new_shape) != total.
  */
-fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
+FBR_EXPORT fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
                                int ndim_out, const int *new_shape);
 
 /**
@@ -248,19 +250,19 @@ fb_status_t fb_tensor_reshape(size_t total, const float *src, float *dst,
  * In the reference implementation this simply checks compatibility and
  * returns FB_STATUS_SUCCESS — no data movement is performed.
  */
-fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape);
+FBR_EXPORT fb_status_t fb_tensor_view(size_t total, int ndim_out, const int *new_shape);
 
 /* =========================================================================
  * Generic convenience aliases (appendix symbols)
  * ========================================================================= */
 
-fb_status_t fb_einsum(
+FBR_EXPORT fb_status_t fb_einsum(
     int ndim_A, const int *shape_A, const float *A,
     int ndim_B, const int *shape_B, const float *B,
     int ndim_C, const int *shape_C, float *C,
     const int *modes_A, const int *modes_B, const int *modes_C);
 
-fb_status_t fb_tensor_contract_batched(
+FBR_EXPORT fb_status_t fb_tensor_contract_batched(
     int batch,
     int ndim_A, const int *shape_A, const float *A, size_t stride_A,
     int ndim_B, const int *shape_B, const float *B, size_t stride_B,
@@ -268,14 +270,14 @@ fb_status_t fb_tensor_contract_batched(
     const int *modes_A, const int *modes_B, const int *modes_C,
     float alpha, float beta);
 
-fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
                                        const float *input, int dim1, int dim2,
                                        float scale, float *output);
 
 /* =========================================================================
  * Unified reduce alias (used by tensor reduce wrappers and prim aliases)
  * ========================================================================= */
-fb_status_t fb_reduce_unified(int ndim, const int *shape,
+FBR_EXPORT fb_status_t fb_reduce_unified(int ndim, const int *shape,
                                const float *input,
                                int n_axes, const int *axes,
                                int reduce_op,   /* fb_reduce_op_t */

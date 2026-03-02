@@ -36,7 +36,7 @@ static float _elu(float x, float alpha) { return x >= 0.0f ? x : alpha * (expf(x
  * 13.1 Convolution forward
  * ========================================================================= */
 
-fb_status_t fb_conv2d_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv2d_forward(const float *input, const float *weight,
                                const float *bias, float *output,
                                const fb_dnn_conv_desc_t *d) {
     if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
@@ -74,14 +74,14 @@ fb_status_t fb_conv2d_forward(const float *input, const float *weight,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_conv3d_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv3d_forward(const float *input, const float *weight,
                                const float *bias, float *output,
                                const fb_dnn_conv_desc_t *d) {
     if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
     return FB_STATUS_NOT_SUPPORTED; /* reserved for 3-D overload */
 }
 
-fb_status_t fb_conv2d_grouped_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv2d_grouped_forward(const float *input, const float *weight,
                                        const float *bias, float *output,
                                        const fb_dnn_conv_desc_t *d) {
     if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
@@ -107,7 +107,7 @@ fb_status_t fb_conv2d_grouped_forward(const float *input, const float *weight,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_conv2d_depthwise_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv2d_depthwise_forward(const float *input, const float *weight,
                                          const float *bias, float *output,
                                          const fb_dnn_conv_desc_t *d) {
     fb_dnn_conv_desc_t g = *d;
@@ -115,13 +115,13 @@ fb_status_t fb_conv2d_depthwise_forward(const float *input, const float *weight,
     return fb_conv2d_grouped_forward(input, weight, bias, output, &g);
 }
 
-fb_status_t fb_conv2d_dilated_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv2d_dilated_forward(const float *input, const float *weight,
                                        const float *bias, float *output,
                                        const fb_dnn_conv_desc_t *d) {
     return fb_conv2d_forward(input, weight, bias, output, d);
 }
 
-fb_status_t fb_conv2d_transposed_forward(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_conv2d_transposed_forward(const float *input, const float *weight,
                                           const float *bias, float *output,
                                           const fb_dnn_conv_desc_t *d) {
     if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
@@ -166,15 +166,15 @@ fb_status_t fb_conv2d_transposed_forward(const float *input, const float *weight
 }
 
 /* Backward stubs — return NOT_SUPPORTED for now */
-fb_status_t fb_conv2d_backward_data  (const float *g, const float *w, float *di, const fb_dnn_conv_desc_t *d) { (void)g;(void)w;(void)di;(void)d; return FB_STATUS_NOT_SUPPORTED; }
-fb_status_t fb_conv2d_backward_weight(const float *g, const float *x, float *dw, const fb_dnn_conv_desc_t *d) { (void)g;(void)x;(void)dw;(void)d; return FB_STATUS_NOT_SUPPORTED; }
-fb_status_t fb_conv2d_backward_bias  (const float *g, float *db, int k)                                        { (void)g;(void)db;(void)k; return FB_STATUS_NOT_SUPPORTED; }
+FBR_EXPORT fb_status_t fb_conv2d_backward_data  (const float *g, const float *w, float *di, const fb_dnn_conv_desc_t *d) { (void)g;(void)w;(void)di;(void)d; return FB_STATUS_NOT_SUPPORTED; }
+FBR_EXPORT fb_status_t fb_conv2d_backward_weight(const float *g, const float *x, float *dw, const fb_dnn_conv_desc_t *d) { (void)g;(void)x;(void)dw;(void)d; return FB_STATUS_NOT_SUPPORTED; }
+FBR_EXPORT fb_status_t fb_conv2d_backward_bias  (const float *g, float *db, int k)                                        { (void)g;(void)db;(void)k; return FB_STATUS_NOT_SUPPORTED; }
 
 /* =========================================================================
  * 13.2 Pooling
  * ========================================================================= */
 
-fb_status_t fb_maxpool2d_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_maxpool2d_forward(const float *input, float *output,
                                   const fb_dnn_pool_desc_t *d) {
     if (!input || !output || !d) { return FB_STATUS_INVALID_ARG; }
     int N = d->batch, C = d->channels, H = d->height, W = d->width;
@@ -206,7 +206,7 @@ fb_status_t fb_maxpool2d_forward(const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_avgpool2d_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_avgpool2d_forward(const float *input, float *output,
                                   const fb_dnn_pool_desc_t *d) {
     if (!input || !output || !d) { return FB_STATUS_INVALID_ARG; }
     int N = d->batch, C = d->channels, H = d->height, W = d->width;
@@ -240,7 +240,7 @@ fb_status_t fb_avgpool2d_forward(const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_globalavgpool2d_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_globalavgpool2d_forward(const float *input, float *output,
                                         int batch, int channels, int height, int width) {
     if (!input || !output || batch <= 0 || channels <= 0) { return FB_STATUS_INVALID_ARG; }
     int HW = height * width;
@@ -255,7 +255,7 @@ fb_status_t fb_globalavgpool2d_forward(const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_adaptiveavgpool2d_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_adaptiveavgpool2d_forward(const float *input, float *output,
                                           int batch, int channels,
                                           int in_h, int in_w,
                                           int out_h, int out_w) {
@@ -288,33 +288,33 @@ fb_status_t fb_adaptiveavgpool2d_forward(const float *input, float *output,
  * 13.3 Activations
  * ========================================================================= */
 
-fb_status_t fb_relu_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_relu(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_leaky_relu_forward(int n, const float *x, float *y, float neg_slope) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_leaky_relu(x[i],neg_slope); return FB_STATUS_SUCCESS; }
-fb_status_t fb_elu_forward       (int n, const float *x, float *y, float alpha) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_elu(x[i],alpha); return FB_STATUS_SUCCESS; }
-fb_status_t fb_gelu_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_gelu(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_swish_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_swish(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_mish_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_mish(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_sigmoid_forward   (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_sigmoid(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_tanh_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_tanh_f(x[i]); return FB_STATUS_SUCCESS; }
-fb_status_t fb_softplus_forward  (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_softplus(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_relu_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_relu(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_leaky_relu_forward(int n, const float *x, float *y, float neg_slope) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_leaky_relu(x[i],neg_slope); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_elu_forward       (int n, const float *x, float *y, float alpha) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_elu(x[i],alpha); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_gelu_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_gelu(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_swish_forward     (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_swish(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_mish_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_mish(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_sigmoid_forward   (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_sigmoid(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_tanh_forward      (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_tanh_f(x[i]); return FB_STATUS_SUCCESS; }
+FBR_EXPORT fb_status_t fb_softplus_forward  (int n, const float *x, float *y) { if(!x||!y||n<=0) return FB_STATUS_INVALID_ARG; for(int i=0;i<n;i++) y[i]=_softplus(x[i]); return FB_STATUS_SUCCESS; }
 
 /* Activation backward (dL/dx = dL/dy * activation'(x)) */
-fb_status_t fb_relu_backward(int n, const float *dy, const float *x, float *dx) {
+FBR_EXPORT fb_status_t fb_relu_backward(int n, const float *dy, const float *x, float *dx) {
     if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
     for(int i=0;i<n;i++) dx[i] = (x[i]>0.0f) ? dy[i] : 0.0f;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_leaky_relu_backward(int n, const float *dy, const float *x, float *dx, float neg_slope) {
+FBR_EXPORT fb_status_t fb_leaky_relu_backward(int n, const float *dy, const float *x, float *dx, float neg_slope) {
     if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
     for(int i=0;i<n;i++) dx[i] = dy[i] * ((x[i]>=0.0f) ? 1.0f : neg_slope);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sigmoid_backward(int n, const float *dy, const float *y, float *dx) {
+FBR_EXPORT fb_status_t fb_sigmoid_backward(int n, const float *dy, const float *y, float *dx) {
     if(!dy||!y||!dx||n<=0) return FB_STATUS_INVALID_ARG;
     for(int i=0;i<n;i++) dx[i] = dy[i] * y[i] * (1.0f - y[i]);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_tanh_backward(int n, const float *dy, const float *y, float *dx) {
+FBR_EXPORT fb_status_t fb_tanh_backward(int n, const float *dy, const float *y, float *dx) {
     if(!dy||!y||!dx||n<=0) return FB_STATUS_INVALID_ARG;
     for(int i=0;i<n;i++) dx[i] = dy[i] * (1.0f - y[i] * y[i]);
     return FB_STATUS_SUCCESS;
@@ -324,7 +324,7 @@ fb_status_t fb_tanh_backward(int n, const float *dy, const float *y, float *dx) 
  * 13.4 Normalization
  * ========================================================================= */
 
-fb_status_t fb_batch_norm_forward(const float *input, const float *gamma,
+FBR_EXPORT fb_status_t fb_batch_norm_forward(const float *input, const float *gamma,
                                    const float *beta, const float *running_mean,
                                    const float *running_var, float *output,
                                    int batch, int channels, int hw, float eps) {
@@ -346,7 +346,7 @@ fb_status_t fb_batch_norm_forward(const float *input, const float *gamma,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_layer_norm_forward(const float *input, const float *gamma,
+FBR_EXPORT fb_status_t fb_layer_norm_forward(const float *input, const float *gamma,
                                    const float *beta, float *output,
                                    int n_outer, int n_inner, float eps) {
     if(!input||!output||n_outer<=0||n_inner<=0) return FB_STATUS_INVALID_ARG;
@@ -370,7 +370,7 @@ fb_status_t fb_layer_norm_forward(const float *input, const float *gamma,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_instance_norm_forward(const float *input, const float *gamma,
+FBR_EXPORT fb_status_t fb_instance_norm_forward(const float *input, const float *gamma,
                                       const float *beta, float *output,
                                       int batch, int channels, int hw, float eps) {
     if(!input||!output||batch<=0||channels<=0||hw<=0) return FB_STATUS_INVALID_ARG;
@@ -395,7 +395,7 @@ fb_status_t fb_instance_norm_forward(const float *input, const float *gamma,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_group_norm_forward(const float *input, const float *gamma,
+FBR_EXPORT fb_status_t fb_group_norm_forward(const float *input, const float *gamma,
                                    const float *beta, float *output,
                                    int batch, int channels, int hw,
                                    int groups, float eps) {
@@ -431,7 +431,7 @@ fb_status_t fb_group_norm_forward(const float *input, const float *gamma,
  * 13.5 Dropout
  * ========================================================================= */
 
-fb_status_t fb_dropout_forward(const float *input, float *output, int n,
+FBR_EXPORT fb_status_t fb_dropout_forward(const float *input, float *output, int n,
                                 float p, const float *mask) {
     if(!input||!output||n<=0) return FB_STATUS_INVALID_ARG;
     float scale = (p < 1.0f) ? (1.0f / (1.0f - p)) : 0.0f;
@@ -446,7 +446,7 @@ fb_status_t fb_dropout_forward(const float *input, float *output, int n,
  * 13.6 Softmax / LogSoftmax
  * ========================================================================= */
 
-fb_status_t fb_softmax_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_softmax_forward(const float *input, float *output,
                                 int batch, int n_classes) {
     if(!input||!output||batch<=0||n_classes<=0) return FB_STATUS_INVALID_ARG;
     for(int b = 0; b < batch; b++) {
@@ -461,7 +461,7 @@ fb_status_t fb_softmax_forward(const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_log_softmax_forward(const float *input, float *output,
+FBR_EXPORT fb_status_t fb_log_softmax_forward(const float *input, float *output,
                                     int batch, int n_classes) {
     if(!input||!output||batch<=0||n_classes<=0) return FB_STATUS_INVALID_ARG;
     for(int b = 0; b < batch; b++) {
@@ -482,7 +482,7 @@ fb_status_t fb_log_softmax_forward(const float *input, float *output,
  * ========================================================================= */
 
 /* Simple tanh-RNN: h_t = tanh(W_ih * x_t + W_hh * h_{t-1} + b) */
-fb_status_t fb_rnn_forward(const float *input, const float *h0,
+FBR_EXPORT fb_status_t fb_rnn_forward(const float *input, const float *h0,
                             const float *w_ih, const float *w_hh,
                             const float *bias, float *output,
                             float *h_n,
@@ -514,7 +514,7 @@ fb_status_t fb_rnn_forward(const float *input, const float *h0,
 }
 
 /* LSTM and GRU forward — simplified single-batch reference */
-fb_status_t fb_lstm_forward(const float *input, const float *h0, const float *c0,
+FBR_EXPORT fb_status_t fb_lstm_forward(const float *input, const float *h0, const float *c0,
                              const float *weights, const float *bias,
                              float *output, float *h_n, float *c_n,
                              int seq_len, int batch, int input_size,
@@ -525,7 +525,7 @@ fb_status_t fb_lstm_forward(const float *input, const float *h0, const float *c0
     return FB_STATUS_NOT_SUPPORTED; /* full LSTM needs 4 gate weights — left for extension */
 }
 
-fb_status_t fb_gru_forward(const float *input, const float *h0,
+FBR_EXPORT fb_status_t fb_gru_forward(const float *input, const float *h0,
                             const float *weights, const float *bias,
                             float *output, float *h_n,
                             int seq_len, int batch, int input_size,
@@ -540,7 +540,7 @@ fb_status_t fb_gru_forward(const float *input, const float *h0,
  * 13.8 Attention
  * ========================================================================= */
 
-fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
+FBR_EXPORT fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
                                              const float *V, float *output,
                                              int batch, int heads,
                                              int seq_len, int head_dim) {
@@ -588,7 +588,7 @@ fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_multi_head_attention(const float *Q, const float *K, const float *V,
+FBR_EXPORT fb_status_t fb_multi_head_attention(const float *Q, const float *K, const float *V,
                                      const float *w_q, const float *w_k,
                                      const float *w_v, const float *w_o,
                                      float *output,
@@ -600,7 +600,7 @@ fb_status_t fb_multi_head_attention(const float *Q, const float *K, const float 
     return fb_scaled_dot_product_attention(Q, K, V, output, batch, num_heads, seq_len, head_dim);
 }
 
-fb_status_t fb_flash_attention_forward(const float *Q, const float *K,
+FBR_EXPORT fb_status_t fb_flash_attention_forward(const float *Q, const float *K,
                                         const float *V, float *output,
                                         int batch, int heads,
                                         int seq_len, int head_dim) {
@@ -612,7 +612,7 @@ fb_status_t fb_flash_attention_forward(const float *Q, const float *K,
  * 13.9 Fused ops
  * ========================================================================= */
 
-fb_status_t fb_fused_conv_bias_relu(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_fused_conv_bias_relu(const float *input, const float *weight,
                                      const float *bias, float *output,
                                      const fb_dnn_conv_desc_t *d) {
     fb_status_t s = fb_conv2d_forward(input, weight, bias, output, d);
@@ -626,7 +626,7 @@ fb_status_t fb_fused_conv_bias_relu(const float *input, const float *weight,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fused_conv_batchnorm_relu(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_fused_conv_batchnorm_relu(const float *input, const float *weight,
                                           const float *bias,
                                           const float *gamma, const float *beta,
                                           const float *mean, const float *var,
@@ -647,7 +647,7 @@ fb_status_t fb_fused_conv_batchnorm_relu(const float *input, const float *weight
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fused_linear_relu(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_fused_linear_relu(const float *input, const float *weight,
                                   const float *bias, float *output,
                                   int batch, int in_features, int out_features) {
     if(!input||!weight||!output) return FB_STATUS_INVALID_ARG;
@@ -664,7 +664,7 @@ fb_status_t fb_fused_linear_relu(const float *input, const float *weight,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fused_linear_gelu(const float *input, const float *weight,
+FBR_EXPORT fb_status_t fb_fused_linear_gelu(const float *input, const float *weight,
                                   const float *bias, float *output,
                                   int batch, int in_features, int out_features) {
     if(!input||!weight||!output) return FB_STATUS_INVALID_ARG;
@@ -681,7 +681,7 @@ fb_status_t fb_fused_linear_gelu(const float *input, const float *weight,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fused_residual_block(const float *input, const float *weight1,
+FBR_EXPORT fb_status_t fb_fused_residual_block(const float *input, const float *weight1,
                                      const float *weight2, float *output,
                                      const fb_dnn_conv_desc_t *d) {
     if(!input||!weight1||!weight2||!output||!d) return FB_STATUS_INVALID_ARG;

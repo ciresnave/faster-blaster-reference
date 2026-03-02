@@ -11,6 +11,8 @@
 #ifndef FB_PRECISION_TYPES_H
 #define FB_PRECISION_TYPES_H
 
+#include "fbr_export.h"
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -130,7 +132,7 @@ const fb_precision_info_t *fb_precision_get_info(fb_precision_t precision);
  *
  * Note: FB_PRECISION_ARBITRARY only available if compiled with USE_GMP_MPFR
  */
-int fb_precision_is_available(fb_precision_t precision);
+FBR_EXPORT int fb_precision_is_available(fb_precision_t precision);
 
 /**
  * @brief Convert precision type to human-readable string
@@ -144,21 +146,21 @@ const char *fb_precision_name(fb_precision_t precision);
  * @param[in] precision Precision type
  * @return Number of bytes per element, or 0 if invalid
  */
-size_t fb_precision_element_size(fb_precision_t precision);
+FBR_EXPORT size_t fb_precision_element_size(fb_precision_t precision);
 
 /**
  * @brief Check if precision type is complex
  * @param[in] precision Precision type
  * @return 1 if complex type (COMPLEX_FLOAT or COMPLEX_DOUBLE), 0 if real
  */
-int fb_precision_is_complex(fb_precision_t precision);
+FBR_EXPORT int fb_precision_is_complex(fb_precision_t precision);
 
 /**
  * @brief Check if precision type is arbitrary
  * @param[in] precision Precision type
  * @return 1 if arbitrary precision (requires MPFR), 0 if IEEE 754
  */
-int fb_precision_is_arbitrary(fb_precision_t precision);
+FBR_EXPORT int fb_precision_is_arbitrary(fb_precision_t precision);
 
 /* ============================================================================
  * VALIDATION MACROS

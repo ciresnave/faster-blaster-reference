@@ -7,6 +7,8 @@
 #ifndef FB_CHEM_H
 #define FB_CHEM_H
 
+#include "fbr_export.h"
+
 #include "fb_rng.h" /* fb_status_t */
 #include <stddef.h>
 
@@ -27,7 +29,7 @@ extern "C" {
  * @param num_pairs    output: number of pairs found
  * @param max_pairs    capacity of neighbors array (pairs)
  */
-fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
                                        float cutoff,
                                        int *neighbors, int *num_pairs,
                                        int max_pairs);
@@ -35,7 +37,7 @@ fb_status_t fb_neighbor_list_allpairs(const float *positions, int n_atoms,
 /**
  * fb_neighbor_list_celllist — cell-list algorithm (~O(N)) neighbor list.
  */
-fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
                                        float cutoff,
                                        const float *cell, /* 3x3 */
                                        int *neighbors, int *num_pairs,
@@ -44,7 +46,7 @@ fb_status_t fb_neighbor_list_celllist(const float *positions, int n_atoms,
 /**
  * fb_neighbor_list_verlet — Verlet list with skin distance.
  */
-fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
                                      float cutoff, float skin,
                                      int *neighbors, int *num_pairs,
                                      int max_pairs);
@@ -61,22 +63,22 @@ fb_status_t fb_neighbor_list_verlet(const float *positions, int n_atoms,
  * @param c6_params      C6 coefficients, shape n_atoms * n_atoms
  * @param energy         output: dispersion energy (scalar)
  */
-fb_status_t fb_dftd3_dispersion_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd3_dispersion_energy(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params, float *energy);
 
-fb_status_t fb_dftd3_dispersion_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd3_dispersion_forces(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params,
                                         float *forces /* n_atoms * 3 */);
 
-fb_status_t fb_dftd4_dispersion_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd4_dispersion_energy(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params,
                                         const float *polarizabilities,
                                         float *energy);
 
-fb_status_t fb_dftd4_dispersion_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_dftd4_dispersion_forces(const float *positions,
                                         const int *atomic_numbers, int n_atoms,
                                         const float *c6_params,
                                         const float *polarizabilities,
@@ -96,11 +98,11 @@ fb_status_t fb_dftd4_dispersion_forces(const float *positions,
  * @param kmax        maximum reciprocal space wave vector
  * @param energy      output: total electrostatic energy
  */
-fb_status_t fb_ewald_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_ewald_energy(const float *positions, const float *charges,
                              int n_atoms, const float *cell,
                              float alpha, int kmax, float *energy);
 
-fb_status_t fb_ewald_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_ewald_forces(const float *positions, const float *charges,
                              int n_atoms, const float *cell,
                              float alpha, int kmax,
                              float *forces /* n_atoms * 3 */);
@@ -110,12 +112,12 @@ fb_status_t fb_ewald_forces(const float *positions, const float *charges,
  * @param grid_size   array of 3 ints for the PME grid
  * @param spline_order order of charge spreading spline (typically 4-6)
  */
-fb_status_t fb_pme_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_energy(const float *positions, const float *charges,
                            int n_atoms, const float *cell,
                            const int *grid_size, int spline_order,
                            float alpha, float *energy);
 
-fb_status_t fb_pme_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_forces(const float *positions, const float *charges,
                            int n_atoms, const float *cell,
                            const int *grid_size, int spline_order,
                            float alpha, float *forces);
@@ -124,22 +126,22 @@ fb_status_t fb_pme_forces(const float *positions, const float *charges,
  * fb_pme_auto_energy / fb_pme_auto_forces — PME with automatic parameter tuning.
  * @param accuracy  target relative energy accuracy (e.g. 1e-5)
  */
-fb_status_t fb_pme_auto_energy(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_auto_energy(const float *positions, const float *charges,
                                 int n_atoms, const float *cell,
                                 float accuracy, float *energy);
 
-fb_status_t fb_pme_auto_forces(const float *positions, const float *charges,
+FBR_EXPORT fb_status_t fb_pme_auto_forces(const float *positions, const float *charges,
                                 int n_atoms, const float *cell,
                                 float accuracy, float *forces);
 
 /**
  * fb_coulomb_direct_energy — direct Coulomb sum (for small/non-periodic systems).
  */
-fb_status_t fb_coulomb_direct_energy(const float *positions,
+FBR_EXPORT fb_status_t fb_coulomb_direct_energy(const float *positions,
                                       const float *charges, int n_atoms,
                                       float *energy);
 
-fb_status_t fb_coulomb_direct_forces(const float *positions,
+FBR_EXPORT fb_status_t fb_coulomb_direct_forces(const float *positions,
                                       const float *charges, int n_atoms,
                                       float *forces);
 

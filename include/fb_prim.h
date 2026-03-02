@@ -7,6 +7,8 @@
 #ifndef FB_PRIM_H
 #define FB_PRIM_H
 
+#include "fbr_export.h"
+
 #include "fb_rng.h" /* fb_status_t */
 #include <stddef.h>
 #include <stdint.h>
@@ -25,23 +27,23 @@ typedef void *(*fb_prim_binop_f)(const void *, const void *); /* binary reduce o
  * ========================================================================= */
 
 /** fb_prim_reduce — sum reduction of float array */
-fb_status_t fb_prim_reduce(int n, const float *input, float *result);
+FBR_EXPORT fb_status_t fb_prim_reduce(int n, const float *input, float *result);
 
 /** fb_prim_reduce_by_key — segmented reduction (int keys, float values) */
-fb_status_t fb_prim_reduce_by_key(int n, const int *keys, const float *values, int *unique_keys, float *results,
+FBR_EXPORT fb_status_t fb_prim_reduce_by_key(int n, const int *keys, const float *values, int *unique_keys, float *results,
                                   int *out_n);
 
 /** device / block / warp scope aliases (same as reduce in reference impl) */
-fb_status_t fb_prim_reduce_device(int n, const float *input, float *result);
-fb_status_t fb_prim_reduce_block(int n, const float *input, float *result);
-fb_status_t fb_prim_reduce_warp(int n, const float *input, float *result);
+FBR_EXPORT fb_status_t fb_prim_reduce_device(int n, const float *input, float *result);
+FBR_EXPORT fb_status_t fb_prim_reduce_block(int n, const float *input, float *result);
+FBR_EXPORT fb_status_t fb_prim_reduce_warp(int n, const float *input, float *result);
 
 /** Scan variants (inclusive / exclusive prefix-sum) */
-fb_status_t fb_prim_scan_inclusive(int n, const float *input, float *output);
-fb_status_t fb_prim_scan_exclusive(int n, const float *input, float *output, float init);
+FBR_EXPORT fb_status_t fb_prim_scan_inclusive(int n, const float *input, float *output);
+FBR_EXPORT fb_status_t fb_prim_scan_exclusive(int n, const float *input, float *output, float init);
 
 /** Segmented scan */
-fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values, float *output);
+FBR_EXPORT fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values, float *output);
 
 /* =========================================================================
  * 11.2 Transform
@@ -50,83 +52,83 @@ fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values, flo
 typedef float (*fb_prim_unary_f)(float);
 typedef int (*fb_prim_pred_float_f)(float);
 
-fb_status_t fb_prim_transform(int n, const float *input, float *output, fb_prim_unary_f op);
-fb_status_t fb_prim_transform_if(int n, const float *input, float *output, fb_prim_unary_f op,
+FBR_EXPORT fb_status_t fb_prim_transform(int n, const float *input, float *output, fb_prim_unary_f op);
+FBR_EXPORT fb_status_t fb_prim_transform_if(int n, const float *input, float *output, fb_prim_unary_f op,
                                  fb_prim_pred_float_f pred);
 
 /* =========================================================================
  * 11.3 Select / Filter
  * ========================================================================= */
 
-fb_status_t fb_prim_select_flagged(int n, const float *input, const int *flags, float *output, int *out_n);
-fb_status_t fb_prim_select_if(int n, const float *input, float *output, int *out_n, fb_prim_pred_float_f pred);
+FBR_EXPORT fb_status_t fb_prim_select_flagged(int n, const float *input, const int *flags, float *output, int *out_n);
+FBR_EXPORT fb_status_t fb_prim_select_if(int n, const float *input, float *output, int *out_n, fb_prim_pred_float_f pred);
 
 /* =========================================================================
  * 11.4 Unique
  * ========================================================================= */
 
-fb_status_t fb_prim_unique(int n, const float *input, float *output, int *out_n);
-fb_status_t fb_prim_unique_by_key(int n, const float *keys, const float *values, float *keys_out, float *values_out,
+FBR_EXPORT fb_status_t fb_prim_unique(int n, const float *input, float *output, int *out_n);
+FBR_EXPORT fb_status_t fb_prim_unique_by_key(int n, const float *keys, const float *values, float *keys_out, float *values_out,
                                   int *out_n);
 
 /* =========================================================================
  * 11.5 Histogram
  * ========================================================================= */
 
-fb_status_t fb_prim_histogram_even(int n, const float *samples, int num_bins, float lower, float upper, int *histogram);
-fb_status_t fb_prim_histogram_range(int n, const float *samples, int num_levels, const float *level_boundaries,
+FBR_EXPORT fb_status_t fb_prim_histogram_even(int n, const float *samples, int num_bins, float lower, float upper, int *histogram);
+FBR_EXPORT fb_status_t fb_prim_histogram_range(int n, const float *samples, int num_levels, const float *level_boundaries,
                                     int *histogram);
 
 /* =========================================================================
  * 11.6 Sort
  * ========================================================================= */
 
-fb_status_t fb_prim_sort_keys(int n, float *keys);
-fb_status_t fb_prim_sort_pairs(int n, float *keys, float *values);
-fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output, int begin_bit, int end_bit);
-fb_status_t fb_prim_merge_sort(int n, float *input);
-fb_status_t fb_prim_partial_sort(int n, float *input, int k);
-fb_status_t fb_prim_nth_element(int n, float *input, int nth);
+FBR_EXPORT fb_status_t fb_prim_sort_keys(int n, float *keys);
+FBR_EXPORT fb_status_t fb_prim_sort_pairs(int n, float *keys, float *values);
+FBR_EXPORT fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output, int begin_bit, int end_bit);
+FBR_EXPORT fb_status_t fb_prim_merge_sort(int n, float *input);
+FBR_EXPORT fb_status_t fb_prim_partial_sort(int n, float *input, int k);
+FBR_EXPORT fb_status_t fb_prim_nth_element(int n, float *input, int nth);
 
 /* =========================================================================
  * 11.7 Partition
  * ========================================================================= */
 
-fb_status_t fb_prim_partition(int n, const float *input, float *output, int *n_selected, fb_prim_pred_float_f pred);
-fb_status_t fb_prim_partition_three_way(int n, const float *input, float *output, float pivot, int *n_less,
+FBR_EXPORT fb_status_t fb_prim_partition(int n, const float *input, float *output, int *n_selected, fb_prim_pred_float_f pred);
+FBR_EXPORT fb_status_t fb_prim_partition_three_way(int n, const float *input, float *output, float pivot, int *n_less,
                                         int *n_equal);
 
 /* =========================================================================
  * 11.8 Merge
  * ========================================================================= */
 
-fb_status_t fb_prim_merge(const float *in1, int n1, const float *in2, int n2, float *output);
-fb_status_t fb_prim_merge_by_key(const float *keys1, const float *vals1, int n1, const float *keys2, const float *vals2,
+FBR_EXPORT fb_status_t fb_prim_merge(const float *in1, int n1, const float *in2, int n2, float *output);
+FBR_EXPORT fb_status_t fb_prim_merge_by_key(const float *keys1, const float *vals1, int n1, const float *keys2, const float *vals2,
                                  int n2, float *keys_out, float *vals_out);
 
 /* =========================================================================
  * 11.9 Adjacent Difference / Discontinuity
  * ========================================================================= */
 
-fb_status_t fb_prim_adjacent_difference(int n, const float *input, float *output);
-fb_status_t fb_prim_discontinuity(int n, const float *input, int *flags);
+FBR_EXPORT fb_status_t fb_prim_adjacent_difference(int n, const float *input, float *output);
+FBR_EXPORT fb_status_t fb_prim_discontinuity(int n, const float *input, int *flags);
 
 /* =========================================================================
  * 11.10 Data Exchange / Shuffle
  * ========================================================================= */
 
-fb_status_t fb_prim_exchange_block_to_striped(int n, const float *input, float *output, int block_size);
-fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input, float *output, int block_size);
-fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int offset);
-fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output, int offset);
+FBR_EXPORT fb_status_t fb_prim_exchange_block_to_striped(int n, const float *input, float *output, int block_size);
+FBR_EXPORT fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input, float *output, int block_size);
+FBR_EXPORT fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int offset);
+FBR_EXPORT fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output, int offset);
 
 /* =========================================================================
  * 11.11 Copy / Gather / Scatter
  * ========================================================================= */
 
-fb_status_t fb_prim_copy_if(int n, const float *input, float *output, int *out_n, fb_prim_pred_float_f pred);
-fb_status_t fb_prim_gather(int n, const float *input, const int *indices, float *output);
-fb_status_t fb_prim_scatter(int n, const float *input, const int *indices, float *output, int out_size);
+FBR_EXPORT fb_status_t fb_prim_copy_if(int n, const float *input, float *output, int *out_n, fb_prim_pred_float_f pred);
+FBR_EXPORT fb_status_t fb_prim_gather(int n, const float *input, const int *indices, float *output);
+FBR_EXPORT fb_status_t fb_prim_scatter(int n, const float *input, const int *indices, float *output, int out_size);
 
 #ifdef __cplusplus
 }

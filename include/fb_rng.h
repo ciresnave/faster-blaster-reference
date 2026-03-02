@@ -9,6 +9,8 @@
 #ifndef FB_RNG_H
 #define FB_RNG_H
 
+#include "fbr_export.h"
+
 #include "blas_c23.h"
 #include "complex_math_builtins.h"
 #include <stddef.h>
@@ -44,14 +46,14 @@ typedef struct fb_rng_state fb_rng_state_t;
 /* -------------------------------------------------------------------------
  * State management (8 operations)
  * ------------------------------------------------------------------------- */
-fb_status_t fb_rng_create_philox(fb_rng_state_t **state, uint64_t seed);
-fb_status_t fb_rng_create_mt19937(fb_rng_state_t **state, uint64_t seed);
-fb_status_t fb_rng_create_pcg(fb_rng_state_t **state, uint64_t seed);
-fb_status_t fb_rng_create(fb_rng_state_t **state, fb_rng_type_t type, uint64_t seed);
-fb_status_t fb_rng_set_seed(fb_rng_state_t *state, uint64_t seed);
-fb_status_t fb_rng_skip_ahead(fb_rng_state_t *state, uint64_t n);
-void fb_rng_destroy(fb_rng_state_t *state);
-size_t fb_rng_get_state_size(fb_rng_type_t type);
+FBR_EXPORT fb_status_t fb_rng_create_philox(fb_rng_state_t **state, uint64_t seed);
+FBR_EXPORT fb_status_t fb_rng_create_mt19937(fb_rng_state_t **state, uint64_t seed);
+FBR_EXPORT fb_status_t fb_rng_create_pcg(fb_rng_state_t **state, uint64_t seed);
+FBR_EXPORT fb_status_t fb_rng_create(fb_rng_state_t **state, fb_rng_type_t type, uint64_t seed);
+FBR_EXPORT fb_status_t fb_rng_set_seed(fb_rng_state_t *state, uint64_t seed);
+FBR_EXPORT fb_status_t fb_rng_skip_ahead(fb_rng_state_t *state, uint64_t n);
+FBR_EXPORT void fb_rng_destroy(fb_rng_state_t *state);
+FBR_EXPORT size_t fb_rng_get_state_size(fb_rng_type_t type);
 
 /* -------------------------------------------------------------------------
  * Continuous distributions (28 ops: 7 distributions × s/d/c/z)
@@ -59,52 +61,52 @@ size_t fb_rng_get_state_size(fb_rng_type_t type);
  * ------------------------------------------------------------------------- */
 
 /* Uniform: U[a, b] */
-fb_status_t fb_rng_suniform(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_duniform(fb_rng_state_t *s, int n, double *x, double a, double b);
-fb_status_t fb_rng_cuniform(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
-fb_status_t fb_rng_zuniform(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_suniform(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_duniform(fb_rng_state_t *s, int n, double *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_cuniform(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_zuniform(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
 
 /* Gaussian N(mean, sigma) */
-fb_status_t fb_rng_sgaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
-fb_status_t fb_rng_dgaussian(fb_rng_state_t *s, int n, double *x, double mean, double sigma);
-fb_status_t fb_rng_cgaussian(fb_rng_state_t *s, int n, float _Complex *x, float mean, float sigma);
-fb_status_t fb_rng_zgaussian(fb_rng_state_t *s, int n, double _Complex *x, double mean, double sigma);
+FBR_EXPORT fb_status_t fb_rng_sgaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_dgaussian(fb_rng_state_t *s, int n, double *x, double mean, double sigma);
+FBR_EXPORT fb_status_t fb_rng_cgaussian(fb_rng_state_t *s, int n, float _Complex *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_zgaussian(fb_rng_state_t *s, int n, double _Complex *x, double mean, double sigma);
 
 /* LogNormal: exp(N(mean, sigma)) */
-fb_status_t fb_rng_slognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
-fb_status_t fb_rng_dlognormal(fb_rng_state_t *s, int n, double *x, double mean, double sigma);
-fb_status_t fb_rng_clognormal(fb_rng_state_t *s, int n, float _Complex *x, float mean, float sigma);
-fb_status_t fb_rng_zlognormal(fb_rng_state_t *s, int n, double _Complex *x, double mean, double sigma);
+FBR_EXPORT fb_status_t fb_rng_slognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_dlognormal(fb_rng_state_t *s, int n, double *x, double mean, double sigma);
+FBR_EXPORT fb_status_t fb_rng_clognormal(fb_rng_state_t *s, int n, float _Complex *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_zlognormal(fb_rng_state_t *s, int n, double _Complex *x, double mean, double sigma);
 
 /* Exponential: Exp(lambda) */
-fb_status_t fb_rng_sexponential(fb_rng_state_t *s, int n, float *x, float lambda);
-fb_status_t fb_rng_dexponential(fb_rng_state_t *s, int n, double *x, double lambda);
-fb_status_t fb_rng_cexponential(fb_rng_state_t *s, int n, float _Complex *x, float lambda);
-fb_status_t fb_rng_zexponential(fb_rng_state_t *s, int n, double _Complex *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_sexponential(fb_rng_state_t *s, int n, float *x, float lambda);
+FBR_EXPORT fb_status_t fb_rng_dexponential(fb_rng_state_t *s, int n, double *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_cexponential(fb_rng_state_t *s, int n, float _Complex *x, float lambda);
+FBR_EXPORT fb_status_t fb_rng_zexponential(fb_rng_state_t *s, int n, double _Complex *x, double lambda);
 
 /* Cauchy: Cauchy(x0, gamma) */
-fb_status_t fb_rng_scauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2);
-fb_status_t fb_rng_dcauchy(fb_rng_state_t *s, int n, double *x, double x0, double gamma2);
-fb_status_t fb_rng_ccauchy(fb_rng_state_t *s, int n, float _Complex *x, float x0, float gamma2);
-fb_status_t fb_rng_zcauchy(fb_rng_state_t *s, int n, double _Complex *x, double x0, double gamma2);
+FBR_EXPORT fb_status_t fb_rng_scauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2);
+FBR_EXPORT fb_status_t fb_rng_dcauchy(fb_rng_state_t *s, int n, double *x, double x0, double gamma2);
+FBR_EXPORT fb_status_t fb_rng_ccauchy(fb_rng_state_t *s, int n, float _Complex *x, float x0, float gamma2);
+FBR_EXPORT fb_status_t fb_rng_zcauchy(fb_rng_state_t *s, int n, double _Complex *x, double x0, double gamma2);
 
 /* Beta(a, b) via Johnk / Cheng method */
-fb_status_t fb_rng_sbeta(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_dbeta(fb_rng_state_t *s, int n, double *x, double a, double b);
-fb_status_t fb_rng_cbeta(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
-fb_status_t fb_rng_zbeta(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_sbeta(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_dbeta(fb_rng_state_t *s, int n, double *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_cbeta(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_zbeta(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
 
 /* Gamma(a, b) = shape a, rate b via Marsaglia-Tsang */
-fb_status_t fb_rng_sgamma_dist(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_dgamma_dist(fb_rng_state_t *s, int n, double *x, double a, double b);
-fb_status_t fb_rng_cgamma_dist(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
-fb_status_t fb_rng_zgamma_dist(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_sgamma_dist(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_dgamma_dist(fb_rng_state_t *s, int n, double *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_cgamma_dist(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_zgamma_dist(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
 
 /* Aliases matching spec name fb_rng_gamma (== fb_rng_*gamma_dist) */
-fb_status_t fb_rng_sgamma(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_dgamma(fb_rng_state_t *s, int n, double *x, double a, double b);
-fb_status_t fb_rng_cgamma(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
-fb_status_t fb_rng_zgamma(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_sgamma(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_dgamma(fb_rng_state_t *s, int n, double *x, double a, double b);
+FBR_EXPORT fb_status_t fb_rng_cgamma(fb_rng_state_t *s, int n, float _Complex *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_zgamma(fb_rng_state_t *s, int n, double _Complex *x, double a, double b);
 
 /* -------------------------------------------------------------------------
  * Discrete distributions (12 ops: 3 distributions × s/d/c/z)
@@ -112,36 +114,36 @@ fb_status_t fb_rng_zgamma(fb_rng_state_t *s, int n, double _Complex *x, double a
  * ------------------------------------------------------------------------- */
 
 /* Poisson(lambda) */
-fb_status_t fb_rng_spoisson(fb_rng_state_t *s, int n, float *x, double lambda);
-fb_status_t fb_rng_dpoisson(fb_rng_state_t *s, int n, double *x, double lambda);
-fb_status_t fb_rng_cpoisson(fb_rng_state_t *s, int n, float _Complex *x, double lambda);
-fb_status_t fb_rng_zpoisson(fb_rng_state_t *s, int n, double _Complex *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_spoisson(fb_rng_state_t *s, int n, float *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_dpoisson(fb_rng_state_t *s, int n, double *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_cpoisson(fb_rng_state_t *s, int n, float _Complex *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_zpoisson(fb_rng_state_t *s, int n, double _Complex *x, double lambda);
 
 /* Binomial(n_trials, p) */
-fb_status_t fb_rng_sbinomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p);
-fb_status_t fb_rng_dbinomial(fb_rng_state_t *s, int n, double *x, int n_trials, double p);
-fb_status_t fb_rng_cbinomial(fb_rng_state_t *s, int n, float _Complex *x, int n_trials, double p);
-fb_status_t fb_rng_zbinomial(fb_rng_state_t *s, int n, double _Complex *x, int n_trials, double p);
+FBR_EXPORT fb_status_t fb_rng_sbinomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p);
+FBR_EXPORT fb_status_t fb_rng_dbinomial(fb_rng_state_t *s, int n, double *x, int n_trials, double p);
+FBR_EXPORT fb_status_t fb_rng_cbinomial(fb_rng_state_t *s, int n, float _Complex *x, int n_trials, double p);
+FBR_EXPORT fb_status_t fb_rng_zbinomial(fb_rng_state_t *s, int n, double _Complex *x, int n_trials, double p);
 
 /* Bernoulli(p): outputs 0 or 1 */
-fb_status_t fb_rng_sbernoulli(fb_rng_state_t *s, int n, float *x, double p);
-fb_status_t fb_rng_dbernoulli(fb_rng_state_t *s, int n, double *x, double p);
-fb_status_t fb_rng_cbernoulli(fb_rng_state_t *s, int n, float _Complex *x, double p);
-fb_status_t fb_rng_zbernoulli(fb_rng_state_t *s, int n, double _Complex *x, double p);
+FBR_EXPORT fb_status_t fb_rng_sbernoulli(fb_rng_state_t *s, int n, float *x, double p);
+FBR_EXPORT fb_status_t fb_rng_dbernoulli(fb_rng_state_t *s, int n, double *x, double p);
+FBR_EXPORT fb_status_t fb_rng_cbernoulli(fb_rng_state_t *s, int n, float _Complex *x, double p);
+FBR_EXPORT fb_status_t fb_rng_zbernoulli(fb_rng_state_t *s, int n, double _Complex *x, double p);
 
 /* -------------------------------------------------------------------------
  * Generic convenience aliases (appendix symbols)
  * ------------------------------------------------------------------------- */
-fb_status_t fb_rng_uniform(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_gaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
-fb_status_t fb_rng_lognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
-fb_status_t fb_rng_exponential(fb_rng_state_t *s, int n, float *x, float lambda);
-fb_status_t fb_rng_cauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2);
-fb_status_t fb_rng_beta(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_gamma(fb_rng_state_t *s, int n, float *x, float a, float b);
-fb_status_t fb_rng_poisson(fb_rng_state_t *s, int n, float *x, double lambda);
-fb_status_t fb_rng_binomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p);
-fb_status_t fb_rng_bernoulli(fb_rng_state_t *s, int n, float *x, double p);
+FBR_EXPORT fb_status_t fb_rng_uniform(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_gaussian(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_lognormal(fb_rng_state_t *s, int n, float *x, float mean, float sigma);
+FBR_EXPORT fb_status_t fb_rng_exponential(fb_rng_state_t *s, int n, float *x, float lambda);
+FBR_EXPORT fb_status_t fb_rng_cauchy(fb_rng_state_t *s, int n, float *x, float x0, float gamma2);
+FBR_EXPORT fb_status_t fb_rng_beta(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_gamma(fb_rng_state_t *s, int n, float *x, float a, float b);
+FBR_EXPORT fb_status_t fb_rng_poisson(fb_rng_state_t *s, int n, float *x, double lambda);
+FBR_EXPORT fb_status_t fb_rng_binomial(fb_rng_state_t *s, int n, float *x, int n_trials, double p);
+FBR_EXPORT fb_status_t fb_rng_bernoulli(fb_rng_state_t *s, int n, float *x, double p);
 
 #ifdef __cplusplus
 }

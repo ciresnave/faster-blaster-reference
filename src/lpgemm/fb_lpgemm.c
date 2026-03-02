@@ -78,7 +78,7 @@ static void apply_act(float *C, int n, int act) {
  * 16.1 Single GEMM variants
  * ========================================================================= */
 
-fb_status_t fb_lpgemm_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_lpgemm_fp32(int M, int N, int K,
                             float alpha, const float *A, const float *B,
                             float beta, float *C) {
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -86,7 +86,7 @@ fb_status_t fb_lpgemm_fp32(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_lpgemm_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_lpgemm_bf16(int M, int N, int K,
                             float alpha, const void *A, const void *B,
                             float beta, float *C) {
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -102,7 +102,7 @@ fb_status_t fb_lpgemm_bf16(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_lpgemm_bf16_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_lpgemm_bf16_bf16(int M, int N, int K,
                                  float alpha, const void *A, const void *B,
                                  float beta, void *C) {
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -117,7 +117,7 @@ fb_status_t fb_lpgemm_bf16_bf16(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_lpgemm_int8(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_lpgemm_int8(int M, int N, int K,
                             float alpha, const int8_t *A, const int8_t *B,
                             float beta, int32_t *C) {
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -131,7 +131,7 @@ fb_status_t fb_lpgemm_int8(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K,
                                  float alpha, const int8_t *A, const int8_t *B,
                                  float beta, float *C, float scale) {
     if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -149,7 +149,7 @@ fb_status_t fb_lpgemm_int8_fp32(int M, int N, int K,
  * 16.1b Batch GEMM (array-of-pointers, batch is first parameter)
  * ========================================================================= */
 
-fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
                                 float alpha, const float **A, const float **B,
                                 float beta, float **C) {
     if (!A || !B || !C || batch <= 0) return FB_STATUS_INVALID_ARG;
@@ -158,7 +158,7 @@ fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
                                 float alpha, const void **A, const void **B,
                                 float beta, void **C) {
     if (!A || !B || !C || batch <= 0) return FB_STATUS_INVALID_ARG;
@@ -170,7 +170,7 @@ fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
                                 float alpha, const int8_t **A, const int8_t **B,
                                 float beta, int32_t **C) {
     if (!A || !B || !C || batch <= 0) return FB_STATUS_INVALID_ARG;
@@ -185,7 +185,7 @@ fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
  * 16.1c Batched strided GEMM (batch first)
  * ========================================================================= */
 
-fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
                                         float alpha, const float *A, int strideA,
                                         const float *B, int strideB,
                                         float beta, float *C, int strideC) {
@@ -195,7 +195,7 @@ fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
                                         float alpha, const void *A, int strideA,
                                         const void *B, int strideB,
                                         float beta, void *C, int strideC) {
@@ -212,7 +212,7 @@ fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
+FBR_EXPORT fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
                                         float alpha, const int8_t *A, int strideA,
                                         const int8_t *B, int strideB,
                                         float beta, int32_t *C, int strideC) {
@@ -230,7 +230,7 @@ fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
  * 16.4 Asymmetric quantized GEMM
  * ========================================================================= */
 
-fb_status_t fb_qgemm_int8_asymmetric(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_qgemm_int8_asymmetric(int M, int N, int K,
                                       const int8_t *A, const int8_t *B,
                                       int32_t *C,
                                       float scale_A, float scale_B,
@@ -254,7 +254,7 @@ fb_status_t fb_qgemm_int8_asymmetric(int M, int N, int K,
  * 16.5 GEMM with bias
  * ========================================================================= */
 
-fb_status_t fb_gemm_bias_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_fp32(int M, int N, int K,
                                float alpha, const float *A, const float *B,
                                float beta, float *C, const float *bias) {
     if (!A || !B || !C || !bias || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -263,7 +263,7 @@ fb_status_t fb_gemm_bias_fp32(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_gemm_bias_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_bf16(int M, int N, int K,
                                float alpha, const void *A, const void *B,
                                float beta, void *C, const void *bias) {
     if (!A || !B || !C || !bias || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -280,7 +280,7 @@ fb_status_t fb_gemm_bias_bf16(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_int8(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_int8(int M, int N, int K,
                                float alpha, const int8_t *A, const int8_t *B,
                                float beta, int32_t *C, const int32_t *bias) {
     if (!A || !B || !C || !bias || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
@@ -296,7 +296,7 @@ fb_status_t fb_gemm_bias_int8(int M, int N, int K,
  * 16.6 Fused bias + activation — FP32
  * ========================================================================= */
 
-fb_status_t fb_gemm_bias_relu_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_relu_fp32(int M, int N, int K,
                                     float alpha, const float *A, const float *B,
                                     float beta, float *C, const float *bias) {
     fb_status_t s = fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
@@ -304,7 +304,7 @@ fb_status_t fb_gemm_bias_relu_fp32(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_gelu_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_gelu_fp32(int M, int N, int K,
                                     float alpha, const float *A, const float *B,
                                     float beta, float *C, const float *bias) {
     fb_status_t s = fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
@@ -312,7 +312,7 @@ fb_status_t fb_gemm_bias_gelu_fp32(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_sigmoid_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_sigmoid_fp32(int M, int N, int K,
                                        float alpha, const float *A, const float *B,
                                        float beta, float *C, const float *bias) {
     fb_status_t s = fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
@@ -320,7 +320,7 @@ fb_status_t fb_gemm_bias_sigmoid_fp32(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_tanh_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_tanh_fp32(int M, int N, int K,
                                     float alpha, const float *A, const float *B,
                                     float beta, float *C, const float *bias) {
     fb_status_t s = fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
@@ -332,7 +332,7 @@ fb_status_t fb_gemm_bias_tanh_fp32(int M, int N, int K,
  * 16.7 Fused bias + activation — BF16
  * ========================================================================= */
 
-fb_status_t fb_gemm_bias_relu_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_relu_bf16(int M, int N, int K,
                                     float alpha, const void *A, const void *B,
                                     float beta, void *C, const void *bias) {
     fb_status_t s = fb_gemm_bias_bf16(M, N, K, alpha, A, B, beta, C, bias);
@@ -340,7 +340,7 @@ fb_status_t fb_gemm_bias_relu_bf16(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_gelu_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_gelu_bf16(int M, int N, int K,
                                     float alpha, const void *A, const void *B,
                                     float beta, void *C, const void *bias) {
     fb_status_t s = fb_gemm_bias_bf16(M, N, K, alpha, A, B, beta, C, bias);
@@ -348,7 +348,7 @@ fb_status_t fb_gemm_bias_gelu_bf16(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_sigmoid_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_sigmoid_bf16(int M, int N, int K,
                                        float alpha, const void *A, const void *B,
                                        float beta, void *C, const void *bias) {
     fb_status_t s = fb_gemm_bias_bf16(M, N, K, alpha, A, B, beta, C, bias);
@@ -356,7 +356,7 @@ fb_status_t fb_gemm_bias_sigmoid_bf16(int M, int N, int K,
     return s;
 }
 
-fb_status_t fb_gemm_bias_tanh_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_tanh_bf16(int M, int N, int K,
                                     float alpha, const void *A, const void *B,
                                     float beta, void *C, const void *bias) {
     fb_status_t s = fb_gemm_bias_bf16(M, N, K, alpha, A, B, beta, C, bias);
@@ -368,7 +368,7 @@ fb_status_t fb_gemm_bias_tanh_bf16(int M, int N, int K,
  * 16.8 Quantized fused bias + activation
  * ========================================================================= */
 
-fb_status_t fb_qgemm_bias_relu_int8(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_qgemm_bias_relu_int8(int M, int N, int K,
                                      const int8_t *A, const int8_t *B,
                                      const int32_t *bias, int32_t *C,
                                      float scale) {
@@ -386,7 +386,7 @@ fb_status_t fb_qgemm_bias_relu_int8(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_qgemm_bias_gelu_int8(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_qgemm_bias_gelu_int8(int M, int N, int K,
                                      const int8_t *A, const int8_t *B,
                                      const int32_t *bias, int32_t *C,
                                      float scale) {
@@ -407,7 +407,7 @@ fb_status_t fb_qgemm_bias_gelu_int8(int M, int N, int K,
  * 16.9 Fused GEMM + bias + residual + ReLU
  * ========================================================================= */
 
-fb_status_t fb_gemm_bias_residual_relu_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_residual_relu_fp32(int M, int N, int K,
                                              float alpha, const float *A,
                                              const float *B, float beta,
                                              float *C, const float *bias,
@@ -422,7 +422,7 @@ fb_status_t fb_gemm_bias_residual_relu_fp32(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_gemm_bias_residual_relu_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_residual_relu_bf16(int M, int N, int K,
                                              float alpha, const void *A,
                                              const void *B, float beta,
                                              void *C, const void *bias,
@@ -445,7 +445,7 @@ fb_status_t fb_gemm_bias_residual_relu_bf16(int M, int N, int K,
  * 16.10 Fused GEMM + bias + LayerNorm
  * ========================================================================= */
 
-fb_status_t fb_gemm_bias_layernorm_fp32(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_layernorm_fp32(int M, int N, int K,
                                          float alpha, const float *A,
                                          const float *B, float beta,
                                          float *C, const float *bias,
@@ -474,7 +474,7 @@ fb_status_t fb_gemm_bias_layernorm_fp32(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_gemm_bias_layernorm_bf16(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_bias_layernorm_bf16(int M, int N, int K,
                                          float alpha, const void *A,
                                          const void *B, float beta,
                                          void *C, const void *bias,

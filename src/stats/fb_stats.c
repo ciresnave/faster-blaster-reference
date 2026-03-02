@@ -131,7 +131,7 @@ static fb_status_t spline_eval_deriv_ref(const fb_spline_t *sp, float t,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_eval_integral(const fb_spline_t *sp, float a, float b,
+FBR_EXPORT fb_status_t fb_spline_eval_integral(const fb_spline_t *sp, float a, float b,
                                  float *result) {
     if(!sp||!result) return FB_STATUS_INVALID_ARG;
     /* Simpson's 1/3 rule with 1000 intervals */
@@ -154,7 +154,7 @@ fb_status_t fb_spline_eval_integral(const fb_spline_t *sp, float a, float b,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_find_roots(const fb_spline_t *sp, float *roots, int *n_roots) {
+FBR_EXPORT fb_status_t fb_spline_find_roots(const fb_spline_t *sp, float *roots, int *n_roots) {
     if(!sp||!roots||!n_roots) return FB_STATUS_INVALID_ARG;
     /* Bisection root finding */
     int cnt = 0;
@@ -177,7 +177,7 @@ fb_status_t fb_spline_find_roots(const fb_spline_t *sp, float *roots, int *n_roo
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_min_max(const fb_spline_t *sp, float *min_v, float *max_v) {
+FBR_EXPORT fb_status_t fb_spline_min_max(const fb_spline_t *sp, float *min_v, float *max_v) {
     if(!sp||!min_v||!max_v) return FB_STATUS_INVALID_ARG;
     *min_v = sp->y[0]; *max_v = sp->y[0];
     for(int i = 1; i < sp->n; i++) {
@@ -187,7 +187,7 @@ fb_status_t fb_spline_min_max(const fb_spline_t *sp, float *min_v, float *max_v)
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_destroy(fb_spline_t *sp) {
+FBR_EXPORT fb_status_t fb_spline_destroy(fb_spline_t *sp) {
     if(!sp) return FB_STATUS_INVALID_ARG;
     free(sp->x); free(sp->y); free(sp->c2); free(sp);
     return FB_STATUS_SUCCESS;
@@ -197,7 +197,7 @@ fb_status_t fb_spline_destroy(fb_spline_t *sp) {
  * 14.2 Descriptive statistics
  * ========================================================================= */
 
-fb_status_t fb_stats_mean(const float *x, int n, float *mean) {
+FBR_EXPORT fb_status_t fb_stats_mean(const float *x, int n, float *mean) {
     if(!x||!mean||n<=0) return FB_STATUS_INVALID_ARG;
     double s = 0.0, kc = 0.0;
     for(int i = 0; i < n; i++) { KAHAN_STEP(s, kc, x[i]); }
@@ -205,7 +205,7 @@ fb_status_t fb_stats_mean(const float *x, int n, float *mean) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_sum(const float *data, int n, float *result) {
+FBR_EXPORT fb_status_t fb_stats_sum(const float *data, int n, float *result) {
     if(!data||!result||n<=0) return FB_STATUS_INVALID_ARG;
     double s = 0.0, kc = 0.0;
     for(int i = 0; i < n; i++) { KAHAN_STEP(s, kc, data[i]); }
@@ -252,7 +252,7 @@ static fb_status_t stats_kurtosis_ref(const float *x, int n, float *kurt, int ex
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_moments(const float *x, int n, float *moments, int order) {
+FBR_EXPORT fb_status_t fb_stats_moments(const float *x, int n, float *moments, int order) {
     if(!x||!moments||n<=0||order<=0) return FB_STATUS_INVALID_ARG;
     float mu; fb_stats_mean(x, n, &mu);
     for(int p = 1; p <= order; p++) {
@@ -263,7 +263,7 @@ fb_status_t fb_stats_moments(const float *x, int n, float *moments, int order) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float *moments) {
+FBR_EXPORT fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float *moments) {
     if(!data||!moments||n<=0||max_order<=0) return FB_STATUS_INVALID_ARG;
     for(int p = 1; p <= max_order; p++) {
         double m = 0.0, kc = 0.0;
@@ -275,7 +275,7 @@ fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int max_order, float *moments) {
+FBR_EXPORT fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int max_order, float *moments) {
     if(!data||!moments||n<=0||max_order<=0) return FB_STATUS_INVALID_ARG;
     for(int p = 1; p <= max_order; p++) {
         double m = 0.0, kc = 0.0;
@@ -287,7 +287,7 @@ fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int m
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_min_max(const float *x, int n, float *mn, float *mx) {
+FBR_EXPORT fb_status_t fb_stats_min_max(const float *x, int n, float *mn, float *mx) {
     if(!x||!mn||!mx||n<=0) return FB_STATUS_INVALID_ARG;
     *mn = x[0]; *mx = x[0];
     for(int i = 1; i < n; i++) {
@@ -302,7 +302,7 @@ static int _cmp_float_ref(const void *a, const void *b) {
     return (fa > fb2) - (fa < fb2);
 }
 
-fb_status_t fb_stats_median(const float *x, int n, float *median) {
+FBR_EXPORT fb_status_t fb_stats_median(const float *x, int n, float *median) {
     if(!x||!median||n<=0) return FB_STATUS_INVALID_ARG;
     float *tmp = (float *)malloc((size_t)n * sizeof(float));
     if(!tmp) return FB_STATUS_ALLOC_FAILED;
@@ -313,7 +313,7 @@ fb_status_t fb_stats_median(const float *x, int n, float *median) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_quantile(const float *x, int n, float q, float *result) {
+FBR_EXPORT fb_status_t fb_stats_quantile(const float *x, int n, float q, float *result) {
     if(!x||!result||n<=0||q<0.0f||q>1.0f) return FB_STATUS_INVALID_ARG;
     float *tmp = (float *)malloc((size_t)n * sizeof(float));
     if(!tmp) return FB_STATUS_ALLOC_FAILED;
@@ -327,7 +327,7 @@ fb_status_t fb_stats_quantile(const float *x, int n, float q, float *result) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_quartiles(const float *x, int n, float *q1, float *q2, float *q3) {
+FBR_EXPORT fb_status_t fb_stats_quartiles(const float *x, int n, float *q1, float *q2, float *q3) {
     if(!x||!q1||!q2||!q3) return FB_STATUS_INVALID_ARG;
     fb_status_t s;
     s = fb_stats_quantile(x, n, 0.25f, q1); if(s!=FB_STATUS_SUCCESS) return s;
@@ -336,7 +336,7 @@ fb_status_t fb_stats_quartiles(const float *x, int n, float *q1, float *q2, floa
     return s;
 }
 
-fb_status_t fb_stats_percentile(const float *x, int n, float p, float *result) {
+FBR_EXPORT fb_status_t fb_stats_percentile(const float *x, int n, float p, float *result) {
     return fb_stats_quantile(x, n, p * 0.01f, result);
 }
 
@@ -351,7 +351,7 @@ static fb_status_t stats_cov_ref(const float *x, const float *y, int n, float *c
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_correlation(const float *x, const float *y, int n, float *corr) {
+FBR_EXPORT fb_status_t fb_stats_correlation(const float *x, const float *y, int n, float *corr) {
     if(!x||!y||!corr||n<2) return FB_STATUS_INVALID_ARG;
     float cov, sx, sy;
     stats_cov_ref(x, y, n, &cov, 1);
@@ -361,7 +361,7 @@ fb_status_t fb_stats_correlation(const float *x, const float *y, int n, float *c
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_covariance_matrix(const float *data, int n_samples, int n_features, float *cov) {
+FBR_EXPORT fb_status_t fb_stats_covariance_matrix(const float *data, int n_samples, int n_features, float *cov) {
     if(!data||!cov||n_samples<2||n_features<=0) return FB_STATUS_INVALID_ARG;
 
     float *means = (float *)calloc((size_t)n_features, sizeof(float));
@@ -393,7 +393,7 @@ fb_status_t fb_stats_covariance_matrix(const float *data, int n_samples, int n_f
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_correlation_matrix(const float *data, int n_samples, int n_features, float *corr) {
+FBR_EXPORT fb_status_t fb_stats_correlation_matrix(const float *data, int n_samples, int n_features, float *corr) {
     if(!data||!corr||n_samples<2||n_features<=0) return FB_STATUS_INVALID_ARG;
 
     float *cov = (float *)malloc((size_t)n_features * (size_t)n_features * sizeof(float));
@@ -463,7 +463,7 @@ static fb_status_t stats_kde_ref(const float *x, int n, const float *eval,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_zscore(const float *x, int n, float *z) {
+FBR_EXPORT fb_status_t fb_stats_zscore(const float *x, int n, float *z) {
     if(!x||!z||n<=0) return FB_STATUS_INVALID_ARG;
     float mu, sigma;
     fb_stats_mean(x, n, &mu);
@@ -473,7 +473,7 @@ fb_status_t fb_stats_zscore(const float *x, int n, float *z) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output) {
+FBR_EXPORT fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output) {
     if(!data||!output||n<=0) return FB_STATUS_INVALID_ARG;
 
     float median = 0.0f;
@@ -503,7 +503,7 @@ fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, int *outlier_flags) {
+FBR_EXPORT fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, int *outlier_flags) {
     if(!data||!outlier_flags||n<=0||iqr_factor<0.0f) return FB_STATUS_INVALID_ARG;
 
     float q1 = 0.0f, q2 = 0.0f, q3 = 0.0f;
@@ -522,7 +522,7 @@ fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, in
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_iqr(const float *x, int n, float *iqr_val) {
+FBR_EXPORT fb_status_t fb_stats_iqr(const float *x, int n, float *iqr_val) {
     if(!x||!iqr_val||n<=0) return FB_STATUS_INVALID_ARG;
     float q1, q2, q3;
     fb_stats_quartiles(x, n, &q1, &q2, &q3);
@@ -679,7 +679,7 @@ static fb_status_t pca_destroy_ref(fb_pca_model_t *model) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_svd_truncated(const float *A, int m, int n, int k,
+FBR_EXPORT fb_status_t fb_svd_truncated(const float *A, int m, int n, int k,
                               float *U, float *S, float *Vt) {
     /* Power method for truncated SVD — correctness reference only */
     if(!A||!U||!S||!Vt||m<=0||n<=0||k<=0) return FB_STATUS_INVALID_ARG;
@@ -765,19 +765,19 @@ static fb_status_t solve_normal_equations(const float *X, const float *y,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_linear_regression(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_linear_regression(const float *X, const float *y,
                                    int n, int p, float *beta) {
     if(!X||!y||!beta||n<=0||p<=0) return FB_STATUS_INVALID_ARG;
     return solve_normal_equations(X, y, n, p, beta, 0.0f);
 }
 
-fb_status_t fb_ridge_regression(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_ridge_regression(const float *X, const float *y,
                                   int n, int p, float *beta, float lambda) {
     if(!X||!y||!beta||n<=0||p<=0) return FB_STATUS_INVALID_ARG;
     return solve_normal_equations(X, y, n, p, beta, lambda);
 }
 
-fb_status_t fb_lasso_regression(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_lasso_regression(const float *X, const float *y,
                                   int n, int p, float *beta,
                                   float lambda, int max_iter) {
     if(!X||!y||!beta||n<=0||p<=0) return FB_STATUS_INVALID_ARG;
@@ -809,7 +809,7 @@ fb_status_t fb_lasso_regression(const float *X, const float *y,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_elastic_net_regression(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_elastic_net_regression(const float *X, const float *y,
                                         int n, int p, float *beta,
                                         float lambda1, float lambda2,
                                         int max_iter) {
@@ -840,7 +840,7 @@ fb_status_t fb_elastic_net_regression(const float *X, const float *y,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_logistic_regression(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_logistic_regression(const float *X, const float *y,
                                      int n, int p, float *beta,
                                      float lambda, int max_iter) {
     if(!X||!y||!beta||n<=0||p<=0) return FB_STATUS_INVALID_ARG;
@@ -870,7 +870,7 @@ fb_status_t fb_logistic_regression(const float *X, const float *y,
  * 15.3 Clustering
  * ========================================================================= */
 
-fb_status_t fb_kmeans(const float *X, int n, int d, int k, int max_iter,
+FBR_EXPORT fb_status_t fb_kmeans(const float *X, int n, int d, int k, int max_iter,
                        float *centroids, int *labels) {
     if(!X||!centroids||!labels||n<=0||d<=0||k<=0) return FB_STATUS_INVALID_ARG;
     /* Init centroids from first k points */
@@ -907,7 +907,7 @@ fb_status_t fb_kmeans(const float *X, int n, int d, int k, int max_iter,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_dbscan(const float *X, int n, int d,
+FBR_EXPORT fb_status_t fb_dbscan(const float *X, int n, int d,
                        float eps2, int min_pts, int *labels) {
     if(!X||!labels||n<=0||d<=0) return FB_STATUS_INVALID_ARG;
     int *visited = (int *)calloc((size_t)n, sizeof(int));
@@ -962,7 +962,7 @@ fb_status_t fb_dbscan(const float *X, int n, int d,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_hierarchical_clustering(const float *X, int n, int d,
+FBR_EXPORT fb_status_t fb_hierarchical_clustering(const float *X, int n, int d,
                                          int *labels, int n_clusters) {
     if(!X||!labels||n<=0||d<=0||n_clusters<=0) return FB_STATUS_INVALID_ARG;
     /* Simple agglomerative (single linkage) */
@@ -1000,7 +1000,7 @@ fb_status_t fb_hierarchical_clustering(const float *X, int n, int d,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_agglomerative_clustering(const float *X, int n, int d,
+FBR_EXPORT fb_status_t fb_agglomerative_clustering(const float *X, int n, int d,
                                           int *labels, int n_clusters) {
     return fb_hierarchical_clustering(X, n, d, labels, n_clusters);
 }
@@ -1087,7 +1087,7 @@ static fb_status_t standardize_ref(const float *X, float *X_out,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_normalize_l2(const float *X, float *X_out, int n, int p) {
+FBR_EXPORT fb_status_t fb_normalize_l2(const float *X, float *X_out, int n, int p) {
     if(!X||!X_out||n<=0||p<=0) return FB_STATUS_INVALID_ARG;
     for(int i = 0; i < n; i++) {
         double norm = 0.0;
@@ -1348,49 +1348,49 @@ static fb_status_t normalize_unified_ref(const float *input, float *output, int 
 
 /* ---- Spline creation ---- */
 
-fb_status_t fb_spline_create_1d_linear(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_spline_create_1d_linear(const float *x, const float *y, int n,
                                         fb_spline_t **handle) {
     return spline_create_linear_ref(handle, x, y, n);
 }
 
-fb_status_t fb_spline_create_1d_quadratic(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_spline_create_1d_quadratic(const float *x, const float *y, int n,
                                            int boundary_type,
                                            fb_spline_t **handle) {
     (void)boundary_type;
     return spline_create_cubic_ref(handle, x, y, n); /* delegate to cubic reference */
 }
 
-fb_status_t fb_spline_create_1d_cubic(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_spline_create_1d_cubic(const float *x, const float *y, int n,
                                        int boundary_type, fb_spline_t **handle) {
     (void)boundary_type; /* natural boundary used in reference */
     return spline_create_cubic_ref(handle, x, y, n);
 }
 
-fb_status_t fb_spline_create_1d_hermite(const float *x, const float *y,
+FBR_EXPORT fb_status_t fb_spline_create_1d_hermite(const float *x, const float *y,
                                          const float *dy, int n,
                                          fb_spline_t **handle) {
     (void)dy; /* reference ignores derivative constraints */
     return spline_create_cubic_ref(handle, x, y, n);
 }
 
-fb_status_t fb_spline_create_1d_bessel(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_spline_create_1d_bessel(const float *x, const float *y, int n,
                                         fb_spline_t **handle) {
     return spline_create_cubic_ref(handle, x, y, n);
 }
 
-fb_status_t fb_spline_create_1d_akima(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_spline_create_1d_akima(const float *x, const float *y, int n,
                                        fb_spline_t **handle) {
     return spline_create_akima_ref(handle, x, y, n);
 }
 
-fb_status_t fb_spline_create_2d_linear(const float *x, const float *y,
+FBR_EXPORT fb_status_t fb_spline_create_2d_linear(const float *x, const float *y,
                                         const float *z, int nx, int ny,
                                         fb_spline_t **handle) {
     (void)x; (void)y; (void)z; (void)nx; (void)ny; (void)handle;
     return FB_STATUS_NOT_SUPPORTED; /* 2D splines not implemented in reference */
 }
 
-fb_status_t fb_spline_create_2d_cubic(const float *x, const float *y,
+FBR_EXPORT fb_status_t fb_spline_create_2d_cubic(const float *x, const float *y,
                                        const float *z, int nx, int ny,
                                        int boundary_type, fb_spline_t **handle) {
     (void)x; (void)y; (void)z; (void)nx; (void)ny; (void)boundary_type; (void)handle;
@@ -1399,7 +1399,7 @@ fb_status_t fb_spline_create_2d_cubic(const float *x, const float *y,
 
 /* ---- Spline evaluation (batch interface) ---- */
 
-fb_status_t fb_spline_eval(const fb_spline_t *handle, const float *query,
+FBR_EXPORT fb_status_t fb_spline_eval(const fb_spline_t *handle, const float *query,
                             float *output, int n_queries) {
     if (!handle || !query || !output || n_queries <= 0) return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n_queries; i++) {
@@ -1409,7 +1409,7 @@ fb_status_t fb_spline_eval(const fb_spline_t *handle, const float *query,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_eval_derivative(const fb_spline_t *handle,
+FBR_EXPORT fb_status_t fb_spline_eval_derivative(const fb_spline_t *handle,
                                        const float *query, float *output,
                                        int order, int n_queries) {
     if (!handle || !query || !output || n_queries <= 0) return FB_STATUS_INVALID_ARG;
@@ -1420,7 +1420,7 @@ fb_status_t fb_spline_eval_derivative(const fb_spline_t *handle,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_eval_batch(const fb_spline_t *handle, const float *query,
+FBR_EXPORT fb_status_t fb_spline_eval_batch(const fb_spline_t *handle, const float *query,
                                   float *output, int n_queries, int n_sites) {
     (void)n_sites; /* n_sites used for multi-site 2D; ignored in 1D reference */
     return fb_spline_eval(handle, query, output, n_queries);
@@ -1428,7 +1428,7 @@ fb_status_t fb_spline_eval_batch(const fb_spline_t *handle, const float *query,
 
 /* ---- Spline utilities ---- */
 
-fb_status_t fb_spline_get_coefficients(const fb_spline_t *handle,
+FBR_EXPORT fb_status_t fb_spline_get_coefficients(const fb_spline_t *handle,
                                         float *coefficients, int *n) {
     if (!handle || !n) return FB_STATUS_INVALID_ARG;
     /* Return c2 (second-derivative) array as coefficients */
@@ -1440,7 +1440,7 @@ fb_status_t fb_spline_get_coefficients(const fb_spline_t *handle,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_get_breakpoints(const fb_spline_t *handle,
+FBR_EXPORT fb_status_t fb_spline_get_breakpoints(const fb_spline_t *handle,
                                        float *breakpoints, int *n) {
     if (!handle || !n) return FB_STATUS_INVALID_ARG;
     *n = handle->n;
@@ -1449,7 +1449,7 @@ fb_status_t fb_spline_get_breakpoints(const fb_spline_t *handle,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_spline_search_cell(const fb_spline_t *handle, float x,
+FBR_EXPORT fb_status_t fb_spline_search_cell(const fb_spline_t *handle, float x,
                                    int *cell_index) {
     if (!handle || !cell_index) return FB_STATUS_INVALID_ARG;
     int lo = 0, hi = handle->n - 2;
@@ -1463,7 +1463,7 @@ fb_status_t fb_spline_search_cell(const fb_spline_t *handle, float x,
 
 /* ---- Summary statistics with pre-computed parameters ---- */
 
-fb_status_t fb_stats_variance(const float *data, int n, float mean,
+FBR_EXPORT fb_status_t fb_stats_variance(const float *data, int n, float mean,
                                float *result) {
     if (!data || !result || n <= 0) return FB_STATUS_INVALID_ARG;
     double s = 0.0, kc = 0.0;
@@ -1472,7 +1472,7 @@ fb_status_t fb_stats_variance(const float *data, int n, float mean,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_std(const float *data, int n, float mean, float *result) {
+FBR_EXPORT fb_status_t fb_stats_std(const float *data, int n, float mean, float *result) {
     float var;
     fb_status_t s = fb_stats_variance(data, n, mean, &var);
     if (s != FB_STATUS_SUCCESS) return s;
@@ -1480,7 +1480,7 @@ fb_status_t fb_stats_std(const float *data, int n, float mean, float *result) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_skewness(const float *data, int n, float mean,
+FBR_EXPORT fb_status_t fb_stats_skewness(const float *data, int n, float mean,
                                float variance, float *result) {
     if (!data || !result || n < 3) return FB_STATUS_INVALID_ARG;
     double m3 = 0.0, kc = 0.0;
@@ -1491,7 +1491,7 @@ fb_status_t fb_stats_skewness(const float *data, int n, float mean,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_stats_kurtosis(const float *data, int n, float mean,
+FBR_EXPORT fb_status_t fb_stats_kurtosis(const float *data, int n, float mean,
                                float variance, float *result) {
     if (!data || !result || n < 4) return FB_STATUS_INVALID_ARG;
     double m4 = 0.0, kc = 0.0;
@@ -1506,12 +1506,12 @@ fb_status_t fb_stats_kurtosis(const float *data, int n, float mean,
  * Public API wrappers for internally-renamed implementations
  * ========================================================================= */
 
-fb_status_t fb_stats_covariance(const float *x, const float *y, int n,
+FBR_EXPORT fb_status_t fb_stats_covariance(const float *x, const float *y, int n,
                                  float *result) {
     return stats_cov_ref(x, y, n, result, 1);
 }
 
-fb_status_t fb_stats_histogram(const float *data, int n, const float *bins,
+FBR_EXPORT fb_status_t fb_stats_histogram(const float *data, int n, const float *bins,
                                 int n_bins, float *histogram) {
     if (!data || !bins || !histogram || n <= 0 || n_bins <= 0) return FB_STATUS_INVALID_ARG;
     float lo = bins[0], hi = bins[n_bins]; /* n_bins+1 edges */
@@ -1524,23 +1524,23 @@ fb_status_t fb_stats_histogram(const float *data, int n, const float *bins,
     return s;
 }
 
-fb_status_t fb_stats_kde(const float *data, int n, float bandwidth, int kernel_type,
+FBR_EXPORT fb_status_t fb_stats_kde(const float *data, int n, float bandwidth, int kernel_type,
                           const float *eval_points, int n_eval, float *result) {
     (void)kernel_type;
     return stats_kde_ref(data, n, eval_points, n_eval, bandwidth, result);
 }
 
-fb_status_t fb_pca_fit(const float *data, int n_samples, int n_features,
+FBR_EXPORT fb_status_t fb_pca_fit(const float *data, int n_samples, int n_features,
                         int n_components, fb_pca_model_t **model) {
     return pca_fit_ref(model, data, n_samples, n_features, n_components);
 }
 
-fb_status_t fb_pca_transform(const float *data, const fb_pca_model_t *model,
+FBR_EXPORT fb_status_t fb_pca_transform(const float *data, const fb_pca_model_t *model,
                                int n_samples, float *transformed) {
     return pca_transform_ref(model, data, transformed, n_samples);
 }
 
-fb_status_t fb_pca_fit_transform(const float *data, int n_samples, int n_features,
+FBR_EXPORT fb_status_t fb_pca_fit_transform(const float *data, int n_samples, int n_features,
                                   int n_components, float *transformed) {
     fb_pca_model_t *tmp = NULL;
     fb_status_t s = pca_fit_ref(&tmp, data, n_samples, n_features, n_components);
@@ -1550,23 +1550,23 @@ fb_status_t fb_pca_fit_transform(const float *data, int n_samples, int n_feature
     return s;
 }
 
-fb_status_t fb_pca_inverse_transform(const float *transformed,
+FBR_EXPORT fb_status_t fb_pca_inverse_transform(const float *transformed,
                                       const fb_pca_model_t *model,
                                       int n_samples, float *reconstructed) {
     return pca_inverse_transform_ref(model, transformed, reconstructed, n_samples);
 }
 
-fb_status_t fb_pca_explained_variance(const fb_pca_model_t *model,
+FBR_EXPORT fb_status_t fb_pca_explained_variance(const fb_pca_model_t *model,
                                        float *variances, int n_components) {
     (void)n_components;
     return pca_explained_var_ref(model, variances);
 }
 
-fb_status_t fb_pca_destroy(fb_pca_model_t *model) {
+FBR_EXPORT fb_status_t fb_pca_destroy(fb_pca_model_t *model) {
     return pca_destroy_ref(model);
 }
 
-fb_status_t fb_decision_tree_fit(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_decision_tree_fit(const float *X, const float *y,
                                   int n_samples, int n_features,
                                   int max_depth, int min_samples_split,
                                   fb_tree_model_t **model) {
@@ -1574,7 +1574,7 @@ fb_status_t fb_decision_tree_fit(const float *X, const float *y,
     return tree_fit_ref(model, X, y, n_samples, n_features, max_depth);
 }
 
-fb_status_t fb_decision_tree_predict(const float *X,
+FBR_EXPORT fb_status_t fb_decision_tree_predict(const float *X,
                                       const fb_tree_model_t *model,
                                       int n_samples, int n_features,
                                       float *predictions) {
@@ -1582,7 +1582,7 @@ fb_status_t fb_decision_tree_predict(const float *X,
     return tree_predict_ref(model, X, predictions, n_samples);
 }
 
-fb_status_t fb_decision_tree_feature_importance(const fb_tree_model_t *model,
+FBR_EXPORT fb_status_t fb_decision_tree_feature_importance(const fb_tree_model_t *model,
                                                  float *importances,
                                                  int n_features) {
     if (!model || !importances || n_features <= 0) return FB_STATUS_INVALID_ARG;
@@ -1592,11 +1592,11 @@ fb_status_t fb_decision_tree_feature_importance(const fb_tree_model_t *model,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_decision_tree_destroy(fb_tree_model_t *model) {
+FBR_EXPORT fb_status_t fb_decision_tree_destroy(fb_tree_model_t *model) {
     return tree_destroy_ref(model);
 }
 
-fb_status_t fb_standardize(const float *data, int n, float *output) {
+FBR_EXPORT fb_status_t fb_standardize(const float *data, int n, float *output) {
     if (!data || !output || n <= 0) return FB_STATUS_INVALID_ARG;
     float mu = 0.0f;
     for (int i = 0; i < n; i++) mu += data[i];
@@ -1608,7 +1608,7 @@ fb_status_t fb_standardize(const float *data, int n, float *output) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_min_max_scale(const float *data, int n, float min_val,
+FBR_EXPORT fb_status_t fb_min_max_scale(const float *data, int n, float min_val,
                                float max_val, float *output) {
     if (!data || !output || n <= 0 || min_val >= max_val) return FB_STATUS_INVALID_ARG;
     float mn = data[0], mx = data[0];
@@ -1625,7 +1625,7 @@ fb_status_t fb_min_max_scale(const float *data, int n, float min_val,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_impute_mean(const float *data, const int *mask, int n_samples,
+FBR_EXPORT fb_status_t fb_impute_mean(const float *data, const int *mask, int n_samples,
                             int n_features, float *imputed) {
     if (!data || !mask || !imputed || n_samples <= 0 || n_features <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -1644,7 +1644,7 @@ fb_status_t fb_impute_mean(const float *data, const int *mask, int n_samples,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_impute_median(const float *data, const int *mask, int n_samples,
+FBR_EXPORT fb_status_t fb_impute_median(const float *data, const int *mask, int n_samples,
                               int n_features, float *imputed) {
     if (!data || !mask || !imputed || n_samples <= 0 || n_features <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -1667,7 +1667,7 @@ fb_status_t fb_impute_median(const float *data, const int *mask, int n_samples,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_impute_knn(const float *data, const int *mask, int n_samples,
+FBR_EXPORT fb_status_t fb_impute_knn(const float *data, const int *mask, int n_samples,
                            int n_features, int k, float *imputed) {
     if (!data || !mask || !imputed || n_samples <= 0 || n_features <= 0 || k <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -1708,7 +1708,7 @@ fb_status_t fb_impute_knn(const float *data, const int *mask, int n_samples,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_feature_variance_threshold(const float *data, int n_samples,
+FBR_EXPORT fb_status_t fb_feature_variance_threshold(const float *data, int n_samples,
                                            int n_features, float threshold,
                                            int *selected_indices, int *n_selected) {
     if (!data || !selected_indices || !n_selected || n_samples <= 0 || n_features <= 0)
@@ -1728,7 +1728,7 @@ fb_status_t fb_feature_variance_threshold(const float *data, int n_samples,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_feature_univariate_selection(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_feature_univariate_selection(const float *X, const float *y,
                                              int n_samples, int n_features,
                                              int k_best, int *selected_indices,
                                              float *scores) {
@@ -1764,7 +1764,7 @@ fb_status_t fb_feature_univariate_selection(const float *X, const float *y,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_feature_recursive_elimination(const float *X, const float *y,
+FBR_EXPORT fb_status_t fb_feature_recursive_elimination(const float *X, const float *y,
                                               int n_samples, int n_features,
                                               int n_to_select, int *selected_indices) {
     if (!selected_indices || n_to_select <= 0 || n_features <= 0) return FB_STATUS_INVALID_ARG;
@@ -1776,7 +1776,7 @@ fb_status_t fb_feature_recursive_elimination(const float *X, const float *y,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_train_test_split(const float *data, const float *labels,
+FBR_EXPORT fb_status_t fb_train_test_split(const float *data, const float *labels,
                                  int n_samples, float test_size, int shuffle,
                                  float *train_data, float *test_data,
                                  float *train_labels, float *test_labels,
@@ -1809,7 +1809,7 @@ fb_status_t fb_train_test_split(const float *data, const float *labels,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_kfold_split(const float *data, int n_samples, int n_folds,
+FBR_EXPORT fb_status_t fb_kfold_split(const float *data, int n_samples, int n_folds,
                             int *fold_indices) {
     (void)data;
     if (!fold_indices || n_samples <= 0 || n_folds <= 0) return FB_STATUS_INVALID_ARG;
@@ -1817,7 +1817,7 @@ fb_status_t fb_kfold_split(const float *data, int n_samples, int n_folds,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_normalize_unified(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_normalize_unified(int n, const float *input, float *output,
                                   int norm_type, int mode, float eps,
                                   const float *gamma, const float *beta_norm,
                                   int num_groups) {
@@ -1883,7 +1883,7 @@ static int fb_find_root(int *parent, int node) {
     return node;
 }
 
-fb_status_t fb_linear_regression_fit(const float *X, const float *y, int n_samples, int n_features, float *coef,
+FBR_EXPORT fb_status_t fb_linear_regression_fit(const float *X, const float *y, int n_samples, int n_features, float *coef,
                                      float *intercept) {
     if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -1913,7 +1913,7 @@ fb_status_t fb_linear_regression_fit(const float *X, const float *y, int n_sampl
     return status;
 }
 
-fb_status_t fb_linear_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+FBR_EXPORT fb_status_t fb_linear_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
                                          int n_features, float *predictions) {
     if (!X || !coef || !predictions || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -1930,7 +1930,7 @@ fb_status_t fb_linear_regression_predict(const float *X, const float *coef, floa
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_linear_regression_score(const float *X, const float *y, const float *coef, float intercept,
+FBR_EXPORT fb_status_t fb_linear_regression_score(const float *X, const float *y, const float *coef, float intercept,
                                        int n_samples, int n_features, float *r_squared) {
     if (!X || !y || !coef || !r_squared || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -1968,7 +1968,7 @@ fb_status_t fb_linear_regression_score(const float *X, const float *y, const flo
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+FBR_EXPORT fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
                                     float *coef, float *intercept) {
     if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -1998,7 +1998,7 @@ fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_sample
     return status;
 }
 
-fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+FBR_EXPORT fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
                                     float *coef, float *intercept) {
     if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2028,7 +2028,7 @@ fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_sample
     return status;
 }
 
-fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
+FBR_EXPORT fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
                                float l1_ratio, float *coef, float *intercept) {
     if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2060,7 +2060,7 @@ fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, in
     return status;
 }
 
-fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_samples, int n_features, int max_iter,
+FBR_EXPORT fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_samples, int n_features, int max_iter,
                                        float *coef, float *intercept) {
     if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0 || max_iter <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2090,7 +2090,7 @@ fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_sam
     return status;
 }
 
-fb_status_t fb_logistic_regression_predict_proba(const float *X, const float *coef, float intercept, int n_samples,
+FBR_EXPORT fb_status_t fb_logistic_regression_predict_proba(const float *X, const float *coef, float intercept, int n_samples,
                                                  int n_features, float *probabilities) {
     if (!X || !coef || !probabilities || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2107,7 +2107,7 @@ fb_status_t fb_logistic_regression_predict_proba(const float *X, const float *co
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
+FBR_EXPORT fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
                                            int n_features, int *predictions) {
     if (!X || !coef || !predictions || n_samples <= 0 || n_features <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2132,12 +2132,12 @@ fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, fl
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_kmeans_fit(const float *data, int n_samples, int n_features, int k, int max_iter, float *centroids,
+FBR_EXPORT fb_status_t fb_kmeans_fit(const float *data, int n_samples, int n_features, int k, int max_iter, float *centroids,
                           int *labels) {
     return fb_kmeans(data, n_samples, n_features, k, max_iter, centroids, labels);
 }
 
-fb_status_t fb_kmeans_predict(const float *data, const float *centroids, int k, int n_features, int n_samples,
+FBR_EXPORT fb_status_t fb_kmeans_predict(const float *data, const float *centroids, int k, int n_features, int n_samples,
                               int *labels) {
     if (!data || !centroids || !labels || k <= 0 || n_features <= 0 || n_samples <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2164,7 +2164,7 @@ fb_status_t fb_kmeans_predict(const float *data, const float *centroids, int k, 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const int *labels, int n_samples,
+FBR_EXPORT fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const int *labels, int n_samples,
                               int n_features, int k, float *inertia) {
     (void)k;
     if (!data || !centroids || !labels || !inertia || n_samples <= 0 || n_features <= 0) {
@@ -2188,7 +2188,7 @@ fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const i
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, float eps, int min_samples, int *labels,
+FBR_EXPORT fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, float eps, int min_samples, int *labels,
                           int *n_clusters) {
     if (!data || !labels || !n_clusters || n_samples <= 0 || n_features <= 0 || eps <= 0.0f || min_samples <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -2209,7 +2209,7 @@ fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, floa
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features, int linkage_type,
+FBR_EXPORT fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features, int linkage_type,
                                 float *distance_matrix) {
     (void)linkage_type;
     if (!data || !distance_matrix || n_samples <= 0 || n_features <= 0) {
@@ -2235,7 +2235,7 @@ fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int n_clusters, int *labels) {
+FBR_EXPORT fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int n_clusters, int *labels) {
     if (!distance_matrix || !labels || n_samples <= 0 || n_clusters <= 0 || n_clusters > n_samples) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -2302,13 +2302,13 @@ fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
                                  int *labels) {
     (void)linkage;
     return fb_agglomerative_clustering(data, n_samples, n_features, labels, n_clusters);
 }
 
-fb_status_t fb_normalize(const float *data, int n, int norm_type, float *output) {
+FBR_EXPORT fb_status_t fb_normalize(const float *data, int n, int norm_type, float *output) {
     return fb_normalize_unified(n, data, output, norm_type, 0, 1e-12f, NULL, NULL, 1);
 }
 

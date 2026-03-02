@@ -1,139 +1,98 @@
-﻿#include "../../../include/complex_math_builtins.h"
-
+#include "../../../include/complex_math_builtins.h"
 /**
  * ZPOTRS - Solve system using Cholesky factorization (double complex)
- *
- * Solves A*X = B where A = L*L^H (or U^H*U) from Cholesky factorization
- *
- * Parameters:
- *  uplo  - 'L' for lower, 'U' for upper
- *  n     - Order of matrix A
- *  a     - Cholesky factor (L or U), dimension (lda, n)
- *  lda   - Leading dimension of A
- *  b     - Right-hand side matrix B, dimension (ldb, nrhs)
- *  ldb   - Leading dimension of B
- *  nrhs  - Number of right-hand sides
- *
- * Returns:
- *  0 on success
+ * Row-major storage: element (row,col) at a[row*lda+col], b[row*ldb+col].
+ * Solves A*X=B where A=L*L^H (lower) or A=U^H*U (upper).
  */
 int zpotrs_ref(char uplo, int n, const double _Complex *a, int lda, double _Complex *b, int ldb, int nrhs) {
-    if (uplo != 'L' && uplo != 'U') {
-        return -1;
-    }
-    
-    if (n < 0 || nrhs < 0) {
-        return -2;
-    }
-    
-    if (lda < ((n > 1) ? n : 1)) {
-        return -4;
-    }
-    
-    if (ldb < ((n > 1) ? n : 1)) {
-        return -6;
-    }
-    
-    if (n == 0 || nrhs == 0) {
-        return 0;
-    }
-    
+    if (uplo != 'L' && uplo != 'U') { return -1; }
+    if (n < 0 || nrhs < 0) { return -2; }
+    if (lda < ((n > 1) ? n : 1)) { return -4; }
+    if (ldb < ((n > 1) ? n : 1)) { return -6; }
+    if (n == 0 || nrhs == 0) { return 0; }
+
     if (uplo == 'L') {
-        // Solve L*Y = B (forward substitution)
+        /* Forward: solve L*Y = B */
         for (int j = 0; j < nrhs; j++) {
             for (int i = 0; i < n; i++) {
-                double _Complex sum = b[i + (((long)j) * ((long)ldb))];
-                
+                double _Complex sum = b[(((long)i) * ((long)ldb)) + j];
                 for (int k = 0; k < i; k++) {
-                    double _Complex aik = a[i + (((long)k) * ((long)lda))];
-                    double _Complex bkj = b[k + (((long)j) * ((long)ldb))];
-                    double re = ((__real__ aik) * (__real__ bkj)) - ((__imag__ aik) * (__imag__ bkj));
-                    double im = ((__imag__ aik) * (__real__ bkj)) + ((__real__ aik) * (__imag__ bkj));
-                    (__real__ sum) = (__real__ sum) - re;
-                    (__imag__ sum) = (__imag__ sum) - im;
+                    double _Complex lik = a[(((long)i) * ((long)lda)) + k];
+                    double _Complex ykj = b[(((long)k) * ((long)ldb)) + j];
+                    double re = ((__real__ lik) * (__real__ ykj)) - ((__imag__ lik) * (__imag__ ykj));
+                    double im = ((__imag__ lik) * (__real__ ykj)) + ((__real__ lik) * (__imag__ ykj));
+                    (__real__ sum) -= re;
+                    (__imag__ sum) -= im;
                 }
-                
-                double _Complex aii = a[i + (((long)i) * ((long)lda))];
-                double mag_sq = ((__real__ aii) * (__real__ aii)) + ((__imag__ aii) * (__imag__ aii));
-                double re = ((__real__ sum) * (__real__ aii)) + ((__imag__ sum) * (__imag__ aii));
-                double im = ((__imag__ sum) * (__real__ aii)) - ((__real__ sum) * (__imag__ aii));
-                (__real__ b[i + (((long)j) * ((long)ldb))]) = re / mag_sq;
-                (__imag__ b[i + (((long)j) * ((long)ldb))]) = im / mag_sq;
+                double _Complex lii = a[(((long)i) * ((long)lda)) + i];
+                double mag_sq = ((__real__ lii) * (__real__ lii)) + ((__imag__ lii) * (__imag__ lii));
+                double re_b = ((__real__ sum) * (__real__ lii)) + ((__imag__ sum) * (__imag__ lii));
+                double im_b = ((__imag__ sum) * (__real__ lii)) - ((__real__ sum) * (__imag__ lii));
+                (__real__ b[(((long)i) * ((long)ldb)) + j]) = re_b / mag_sq;
+                (__imag__ b[(((long)i) * ((long)ldb)) + j]) = im_b / mag_sq;
             }
         }
-        
-        // Solve L^H*X = Y (back substitution)
+        /* Back: solve L^H*X = Y */
         for (int j = 0; j < nrhs; j++) {
             for (int i = n - 1; i >= 0; i--) {
-                double _Complex sum = b[i + (((long)j) * ((long)ldb))];
-                
+                double _Complex sum = b[(((long)i) * ((long)ldb)) + j];
                 for (int k = i + 1; k < n; k++) {
-                    double _Complex aki = a[k + (((long)i) * ((long)lda))];
-                    double _Complex bkj = b[k + (((long)j) * ((long)ldb))];
-                    // aki_conj * bkj
-                    double re = ((__real__ aki) * (__real__ bkj)) + ((__imag__ aki) * (__imag__ bkj));
-                    double im = ((__real__ aki) * (__imag__ bkj)) - ((__imag__ aki) * (__real__ bkj));
-                    (__real__ sum) = (__real__ sum) - re;
-                    (__imag__ sum) = (__imag__ sum) - im;
+                    double _Complex lki = a[(((long)k) * ((long)lda)) + i];
+                    double _Complex xkj = b[(((long)k) * ((long)ldb)) + j];
+                    double re = ((__real__ lki) * (__real__ xkj)) + ((__imag__ lki) * (__imag__ xkj));
+                    double im = ((__real__ lki) * (__imag__ xkj)) - ((__imag__ lki) * (__real__ xkj));
+                    (__real__ sum) -= re;
+                    (__imag__ sum) -= im;
                 }
-                
-                double _Complex aii = a[i + (((long)i) * ((long)lda))];
-                double mag_sq = ((__real__ aii) * (__real__ aii)) + ((__imag__ aii) * (__imag__ aii));
-                double re = ((__real__ sum) * (__real__ aii)) + ((__imag__ sum) * (__imag__ aii));
-                double im = ((__imag__ sum) * (__real__ aii)) - ((__real__ sum) * (__imag__ aii));
-                (__real__ b[i + (((long)j) * ((long)ldb))]) = re / mag_sq;
-                (__imag__ b[i + (((long)j) * ((long)ldb))]) = im / mag_sq;
+                double _Complex lii = a[(((long)i) * ((long)lda)) + i];
+                double mag_sq = ((__real__ lii) * (__real__ lii)) + ((__imag__ lii) * (__imag__ lii));
+                double re_b = ((__real__ sum) * (__real__ lii)) + ((__imag__ sum) * (__imag__ lii));
+                double im_b = ((__imag__ sum) * (__real__ lii)) - ((__real__ sum) * (__imag__ lii));
+                (__real__ b[(((long)i) * ((long)ldb)) + j]) = re_b / mag_sq;
+                (__imag__ b[(((long)i) * ((long)ldb)) + j]) = im_b / mag_sq;
             }
         }
     } else {
-        // Solve U^H*Y = B (back substitution)
+        /* Forward: solve U^H*Y = B */
         for (int j = 0; j < nrhs; j++) {
-            for (int i = n - 1; i >= 0; i--) {
-                double _Complex sum = b[i + (((long)j) * ((long)ldb))];
-                
-                for (int k = i + 1; k < n; k++) {
-                    double _Complex aik = a[i + (((long)k) * ((long)lda))];
-                    double _Complex bkj = b[k + (((long)j) * ((long)ldb))];
-                    // aik_conj * bkj
-                    double re = ((__real__ aik) * (__real__ bkj)) + ((__imag__ aik) * (__imag__ bkj));
-                    double im = ((__real__ aik) * (__imag__ bkj)) - ((__imag__ aik) * (__real__ bkj));
-                    (__real__ sum) = (__real__ sum) - re;
-                    (__imag__ sum) = (__imag__ sum) - im;
+            for (int i = 0; i < n; i++) {
+                double _Complex sum = b[(((long)i) * ((long)ldb)) + j];
+                for (int k = 0; k < i; k++) {
+                    double _Complex uki = a[(((long)k) * ((long)lda)) + i];
+                    double _Complex ykj = b[(((long)k) * ((long)ldb)) + j];
+                    double re = ((__real__ uki) * (__real__ ykj)) + ((__imag__ uki) * (__imag__ ykj));
+                    double im = ((__real__ uki) * (__imag__ ykj)) - ((__imag__ uki) * (__real__ ykj));
+                    (__real__ sum) -= re;
+                    (__imag__ sum) -= im;
                 }
-                
-                double _Complex aii = a[i + (((long)i) * ((long)lda))];
-                double mag_sq = ((__real__ aii) * (__real__ aii)) + ((__imag__ aii) * (__imag__ aii));
-                double re = ((__real__ sum) * (__real__ aii)) + ((__imag__ sum) * (__imag__ aii));
-                double im = ((__imag__ sum) * (__real__ aii)) - ((__real__ sum) * (__imag__ aii));
-                (__real__ b[i + (((long)j) * ((long)ldb))]) = re / mag_sq;
-                (__imag__ b[i + (((long)j) * ((long)ldb))]) = im / mag_sq;
+                double _Complex uii = a[(((long)i) * ((long)lda)) + i];
+                double mag_sq = ((__real__ uii) * (__real__ uii)) + ((__imag__ uii) * (__imag__ uii));
+                double re_b = ((__real__ sum) * (__real__ uii)) + ((__imag__ sum) * (__imag__ uii));
+                double im_b = ((__imag__ sum) * (__real__ uii)) - ((__real__ sum) * (__imag__ uii));
+                (__real__ b[(((long)i) * ((long)ldb)) + j]) = re_b / mag_sq;
+                (__imag__ b[(((long)i) * ((long)ldb)) + j]) = im_b / mag_sq;
             }
         }
-        
-        // Solve U*X = Y (forward substitution)
+        /* Back: solve U*X = Y */
         for (int j = 0; j < nrhs; j++) {
             for (int i = n - 1; i >= 0; i--) {
-                double _Complex sum = b[i + (((long)j) * ((long)ldb))];
-                
-                for (int k = 0; k < i; k++) {
-                    double _Complex aki = a[k + (((long)i) * ((long)lda))];
-                    double _Complex bkj = b[k + (((long)j) * ((long)ldb))];
-                    double re = ((__real__ aki) * (__real__ bkj)) - ((__imag__ aki) * (__imag__ bkj));
-                    double im = ((__imag__ aki) * (__real__ bkj)) + ((__real__ aki) * (__imag__ bkj));
-                    (__real__ sum) = (__real__ sum) - re;
-                    (__imag__ sum) = (__imag__ sum) - im;
+                double _Complex sum = b[(((long)i) * ((long)ldb)) + j];
+                for (int k = i + 1; k < n; k++) {
+                    double _Complex uik = a[(((long)i) * ((long)lda)) + k];
+                    double _Complex xkj = b[(((long)k) * ((long)ldb)) + j];
+                    double re = ((__real__ uik) * (__real__ xkj)) - ((__imag__ uik) * (__imag__ xkj));
+                    double im = ((__imag__ uik) * (__real__ xkj)) + ((__real__ uik) * (__imag__ xkj));
+                    (__real__ sum) -= re;
+                    (__imag__ sum) -= im;
                 }
-                
-                double _Complex aii = a[i + (((long)i) * ((long)lda))];
-                double mag_sq = ((__real__ aii) * (__real__ aii)) + ((__imag__ aii) * (__imag__ aii));
-                double re = ((__real__ sum) * (__real__ aii)) + ((__imag__ sum) * (__imag__ aii));
-                double im = ((__imag__ sum) * (__real__ aii)) - ((__real__ sum) * (__imag__ aii));
-                (__real__ b[i + (((long)j) * ((long)ldb))]) = re / mag_sq;
-                (__imag__ b[i + (((long)j) * ((long)ldb))]) = im / mag_sq;
+                double _Complex uii = a[(((long)i) * ((long)lda)) + i];
+                double mag_sq = ((__real__ uii) * (__real__ uii)) + ((__imag__ uii) * (__imag__ uii));
+                double re_b = ((__real__ sum) * (__real__ uii)) + ((__imag__ sum) * (__imag__ uii));
+                double im_b = ((__imag__ sum) * (__real__ uii)) - ((__real__ sum) * (__imag__ uii));
+                (__real__ b[(((long)i) * ((long)ldb)) + j]) = re_b / mag_sq;
+                (__imag__ b[(((long)i) * ((long)ldb)) + j]) = im_b / mag_sq;
             }
         }
     }
-    
     return 0;
 }
-

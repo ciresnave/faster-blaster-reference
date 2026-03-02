@@ -47,7 +47,7 @@ static double bm_normal_d(fb_rng_state_t *state, double mu, double sigma) {
 /* =========================================================================
  * Uniform distribution
  * ========================================================================= */
-fb_status_t fb_rng_s_uniform(fb_rng_state_t *s, int n, float a, float b, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_uniform(fb_rng_state_t *s, int n, float a, float b, float *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     float range = b - a;
@@ -55,7 +55,7 @@ fb_status_t fb_rng_s_uniform(fb_rng_state_t *s, int n, float a, float b, float *
         out[i] = a + range * fb_rng_next_float(s);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_uniform(fb_rng_state_t *s, int n, double a, double b, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_uniform(fb_rng_state_t *s, int n, double a, double b, double *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     double range = b - a;
@@ -63,7 +63,7 @@ fb_status_t fb_rng_d_uniform(fb_rng_state_t *s, int n, double a, double b, doubl
         out[i] = a + range * fb_rng_next_double(s);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_uniform(fb_rng_state_t *s, int n, float _Complex a, float _Complex b, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_uniform(fb_rng_state_t *s, int n, float _Complex a, float _Complex b, float _Complex *out) {
     (void)b;
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
@@ -72,7 +72,7 @@ fb_status_t fb_rng_c_uniform(fb_rng_state_t *s, int n, float _Complex a, float _
                  (float _Complex)(cimagf(a) + fb_rng_next_float(s)) * _Complex_I;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_uniform(fb_rng_state_t *s, int n, double _Complex a, double _Complex b, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_uniform(fb_rng_state_t *s, int n, double _Complex a, double _Complex b, double _Complex *out) {
     (void)b;
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
@@ -85,21 +85,21 @@ fb_status_t fb_rng_z_uniform(fb_rng_state_t *s, int n, double _Complex a, double
 /* =========================================================================
  * Gaussian (Normal) distribution
  * ========================================================================= */
-fb_status_t fb_rng_s_gaussian(fb_rng_state_t *s, int n, float mu, float sigma, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_gaussian(fb_rng_state_t *s, int n, float mu, float sigma, float *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (float)bm_normal_d(s, (double)mu, (double)sigma);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_gaussian(fb_rng_state_t *s, int n, double mu, double sigma, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_gaussian(fb_rng_state_t *s, int n, double mu, double sigma, double *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = bm_normal_d(s, mu, sigma);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_gaussian(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_gaussian(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -109,7 +109,7 @@ fb_status_t fb_rng_c_gaussian(fb_rng_state_t *s, int n, float _Complex mu, float
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_gaussian(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
+FBR_EXPORT fb_status_t fb_rng_z_gaussian(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
                               double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
@@ -124,7 +124,7 @@ fb_status_t fb_rng_z_gaussian(fb_rng_state_t *s, int n, double _Complex mu, doub
 /* =========================================================================
  * Lognormal
  * ========================================================================= */
-fb_status_t fb_rng_s_lognormal(fb_rng_state_t *s, int n, float mu, float sigma, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_lognormal(fb_rng_state_t *s, int n, float mu, float sigma, float *out) {
     fb_status_t st = fb_rng_s_gaussian(s, n, mu, sigma, out);
     if (st != FB_STATUS_SUCCESS)
         return st;
@@ -132,7 +132,7 @@ fb_status_t fb_rng_s_lognormal(fb_rng_state_t *s, int n, float mu, float sigma, 
         out[i] = expf(out[i]);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_lognormal(fb_rng_state_t *s, int n, double mu, double sigma, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_lognormal(fb_rng_state_t *s, int n, double mu, double sigma, double *out) {
     fb_status_t st = fb_rng_d_gaussian(s, n, mu, sigma, out);
     if (st != FB_STATUS_SUCCESS)
         return st;
@@ -140,7 +140,7 @@ fb_status_t fb_rng_d_lognormal(fb_rng_state_t *s, int n, double mu, double sigma
         out[i] = exp(out[i]);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_lognormal(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_lognormal(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma, float _Complex *out) {
     fb_status_t st = fb_rng_c_gaussian(s, n, mu, sigma, out);
     if (st != FB_STATUS_SUCCESS)
         return st;
@@ -148,7 +148,7 @@ fb_status_t fb_rng_c_lognormal(fb_rng_state_t *s, int n, float _Complex mu, floa
         out[i] = cexpf(out[i]);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_lognormal(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
+FBR_EXPORT fb_status_t fb_rng_z_lognormal(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
                                double _Complex *out) {
     fb_status_t st = fb_rng_z_gaussian(s, n, mu, sigma, out);
     if (st != FB_STATUS_SUCCESS)
@@ -161,7 +161,7 @@ fb_status_t fb_rng_z_lognormal(fb_rng_state_t *s, int n, double _Complex mu, dou
 /* =========================================================================
  * Exponential:  f(x) = lambda * exp(-lambda * x),  x > 0
  * ========================================================================= */
-fb_status_t fb_rng_s_exponential(fb_rng_state_t *s, int n, float lambda, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_exponential(fb_rng_state_t *s, int n, float lambda, float *out) {
     if (!s || !out || n < 0 || lambda <= 0.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -173,7 +173,7 @@ fb_status_t fb_rng_s_exponential(fb_rng_state_t *s, int n, float lambda, float *
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_exponential(fb_rng_state_t *s, int n, double lambda, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_exponential(fb_rng_state_t *s, int n, double lambda, double *out) {
     if (!s || !out || n < 0 || lambda <= 0.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -185,7 +185,7 @@ fb_status_t fb_rng_d_exponential(fb_rng_state_t *s, int n, double lambda, double
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_exponential(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_exponential(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -200,7 +200,7 @@ fb_status_t fb_rng_c_exponential(fb_rng_state_t *s, int n, float _Complex lambda
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_exponential(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_exponential(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -224,7 +224,7 @@ fb_status_t fb_rng_z_exponential(fb_rng_state_t *s, int n, double _Complex lambd
 /* =========================================================================
  * Cauchy:  x = x0 + gamma * tan(pi * (U - 0.5))
  * ========================================================================= */
-fb_status_t fb_rng_s_cauchy(fb_rng_state_t *s, int n, float x0, float gamma, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_cauchy(fb_rng_state_t *s, int n, float x0, float gamma, float *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -233,7 +233,7 @@ fb_status_t fb_rng_s_cauchy(fb_rng_state_t *s, int n, float x0, float gamma, flo
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_cauchy(fb_rng_state_t *s, int n, double x0, double gamma, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_cauchy(fb_rng_state_t *s, int n, double x0, double gamma, double *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -242,7 +242,7 @@ fb_status_t fb_rng_d_cauchy(fb_rng_state_t *s, int n, double x0, double gamma, d
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_cauchy(fb_rng_state_t *s, int n, float _Complex x0, float _Complex gamma, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_cauchy(fb_rng_state_t *s, int n, float _Complex x0, float _Complex gamma, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     static const float PI = 3.14159265358979323846f;
@@ -253,7 +253,7 @@ fb_status_t fb_rng_c_cauchy(fb_rng_state_t *s, int n, float _Complex x0, float _
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_cauchy(fb_rng_state_t *s, int n, double _Complex x0, double _Complex gamma, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_cauchy(fb_rng_state_t *s, int n, double _Complex x0, double _Complex gamma, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     static const double PI = 3.14159265358979323846;
@@ -294,21 +294,21 @@ static double beta_sample(fb_rng_state_t *s, double a, double b) {
     return x;
 }
 
-fb_status_t fb_rng_s_beta(fb_rng_state_t *s, int n, float alpha, float beta, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_beta(fb_rng_state_t *s, int n, float alpha, float beta, float *out) {
     if (!s || !out || n < 0 || alpha <= 0.0f || beta <= 0.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (float)beta_sample(s, alpha, beta);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_beta(fb_rng_state_t *s, int n, double alpha, double beta_p, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_beta(fb_rng_state_t *s, int n, double alpha, double beta_p, double *out) {
     if (!s || !out || n < 0 || alpha <= 0.0 || beta_p <= 0.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = beta_sample(s, alpha, beta_p);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex alpha, float _Complex beta, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex alpha, float _Complex beta, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -318,7 +318,7 @@ fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex alpha, float 
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_beta(fb_rng_state_t *s, int n, double _Complex alpha, double _Complex beta, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_beta(fb_rng_state_t *s, int n, double _Complex alpha, double _Complex beta, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -358,21 +358,21 @@ static double gamma_sample(fb_rng_state_t *s, double shape, double scale) {
     }
 }
 
-fb_status_t fb_rng_s_gamma_dist(fb_rng_state_t *s, int n, float shape, float scale, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_gamma_dist(fb_rng_state_t *s, int n, float shape, float scale, float *out) {
     if (!s || !out || n < 0 || shape <= 0.0f || scale <= 0.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (float)gamma_sample(s, shape, scale);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_gamma_dist(fb_rng_state_t *s, int n, double shape, double scale, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_gamma_dist(fb_rng_state_t *s, int n, double shape, double scale, double *out) {
     if (!s || !out || n < 0 || shape <= 0.0 || scale <= 0.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = gamma_sample(s, shape, scale);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_gamma_dist(fb_rng_state_t *s, int n, float _Complex shape, float _Complex scale,
+FBR_EXPORT fb_status_t fb_rng_c_gamma_dist(fb_rng_state_t *s, int n, float _Complex shape, float _Complex scale,
                                 float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
@@ -383,7 +383,7 @@ fb_status_t fb_rng_c_gamma_dist(fb_rng_state_t *s, int n, float _Complex shape, 
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_gamma_dist(fb_rng_state_t *s, int n, double _Complex shape, double _Complex scale,
+FBR_EXPORT fb_status_t fb_rng_z_gamma_dist(fb_rng_state_t *s, int n, double _Complex shape, double _Complex scale,
                                 double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;

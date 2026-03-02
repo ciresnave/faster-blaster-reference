@@ -9,6 +9,8 @@
 #ifndef FB_NCCL_H
 #define FB_NCCL_H
 
+#include "fbr_export.h"
+
 #include "fb_rng.h" /* fb_status_t */
 #include <stddef.h>
 #include <stdint.h>
@@ -30,47 +32,47 @@ typedef enum { FB_NCCL_SUM = 0, FB_NCCL_PROD = 1, FB_NCCL_MAX = 2, FB_NCCL_MIN =
  * fb_nccl_allreduce — sum/min/max across all ranks; result placed in recvbuf
  * on every rank.  Reference: single-rank, so sendbuf is copied to recvbuf.
  */
-fb_status_t fb_nccl_allreduce(const float *sendbuf, float *recvbuf, int count, fb_nccl_op_t op);
+FBR_EXPORT fb_status_t fb_nccl_allreduce(const float *sendbuf, float *recvbuf, int count, fb_nccl_op_t op);
 
 /** fb_nccl_reduce — reduce to root (reference: single rank, same as allreduce) */
-fb_status_t fb_nccl_reduce(const float *sendbuf, float *recvbuf, int count, fb_nccl_op_t op, int root);
+FBR_EXPORT fb_status_t fb_nccl_reduce(const float *sendbuf, float *recvbuf, int count, fb_nccl_op_t op, int root);
 
 /** fb_nccl_reducescatter — reduce + scatter chunks */
-fb_status_t fb_nccl_reducescatter(const float *sendbuf, float *recvbuf, int recvcount, fb_nccl_op_t op);
+FBR_EXPORT fb_status_t fb_nccl_reducescatter(const float *sendbuf, float *recvbuf, int recvcount, fb_nccl_op_t op);
 
 /* =========================================================================
  * 12.2 Non-reduction collectives
  * ========================================================================= */
 
 /** fb_nccl_broadcast — copy root's buffer to all ranks */
-fb_status_t fb_nccl_broadcast(const float *sendbuf, float *recvbuf, int count, int root);
+FBR_EXPORT fb_status_t fb_nccl_broadcast(const float *sendbuf, float *recvbuf, int count, int root);
 
 /** fb_nccl_allgather — concatenate each rank's chunk; reference: identity */
-fb_status_t fb_nccl_allgather(const float *sendbuf, float *recvbuf, int sendcount);
+FBR_EXPORT fb_status_t fb_nccl_allgather(const float *sendbuf, float *recvbuf, int sendcount);
 
 /** fb_nccl_gather — collect all chunks on root */
-fb_status_t fb_nccl_gather(const float *sendbuf, float *recvbuf, int sendcount, int root);
+FBR_EXPORT fb_status_t fb_nccl_gather(const float *sendbuf, float *recvbuf, int sendcount, int root);
 
 /** fb_nccl_scatter — distribute root's chunks to all ranks */
-fb_status_t fb_nccl_scatter(const float *sendbuf, float *recvbuf, int recvcount, int root);
+FBR_EXPORT fb_status_t fb_nccl_scatter(const float *sendbuf, float *recvbuf, int recvcount, int root);
 
 /** fb_nccl_alltoall — each rank sends/receives different data */
-fb_status_t fb_nccl_alltoall(const float *sendbuf, float *recvbuf, int count);
+FBR_EXPORT fb_status_t fb_nccl_alltoall(const float *sendbuf, float *recvbuf, int count);
 
 /* =========================================================================
  * 12.3 Point-to-point
  * ========================================================================= */
 
-fb_status_t fb_nccl_send(const float *buf, int count, int peer);
-fb_status_t fb_nccl_recv(float *buf, int count, int peer);
+FBR_EXPORT fb_status_t fb_nccl_send(const float *buf, int count, int peer);
+FBR_EXPORT fb_status_t fb_nccl_recv(float *buf, int count, int peer);
 
 /* =========================================================================
  * 12.4 Group operations
  * ========================================================================= */
 
-fb_status_t fb_nccl_group_start(void);
-fb_status_t fb_nccl_group_end(void);
-fb_status_t fb_nccl_comm_split(int color, int key, void **new_comm);
+FBR_EXPORT fb_status_t fb_nccl_group_start(void);
+FBR_EXPORT fb_status_t fb_nccl_group_end(void);
+FBR_EXPORT fb_status_t fb_nccl_comm_split(int color, int key, void **new_comm);
 
 #ifdef __cplusplus
 }

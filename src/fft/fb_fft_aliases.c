@@ -155,15 +155,15 @@ fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision) {
     return fb_fft_create_plan_1d(n, transform_type, precision);
 }
 
-fb_status_t fb_fft_commit(fb_fft_plan_t *plan) {
+FBR_EXPORT fb_status_t fb_fft_commit(fb_fft_plan_t *plan) {
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-void fb_fft_destroy(fb_fft_plan_t *plan) {
+FBR_EXPORT void fb_fft_destroy(fb_fft_plan_t *plan) {
     fb_fft_plan_destroy(plan);
 }
 
-fb_status_t fb_fft_estimate_workspace_1d(int n, int precision, size_t *workspace_bytes) {
+FBR_EXPORT fb_status_t fb_fft_estimate_workspace_1d(int n, int precision, size_t *workspace_bytes) {
     if (n <= 0 || !workspace_bytes) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -174,7 +174,7 @@ fb_status_t fb_fft_estimate_workspace_1d(int n, int precision, size_t *workspace
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fft_get_workspace_size(fb_fft_plan_t *plan, size_t *workspace_bytes) {
+FBR_EXPORT fb_status_t fb_fft_get_workspace_size(fb_fft_plan_t *plan, size_t *workspace_bytes) {
     if (!plan || !workspace_bytes) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -194,7 +194,7 @@ static fb_status_t fb_fft_alias_set_dir(fb_fft_plan_t *plan, fb_fft_direction_t 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_fft_execute_forward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_forward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
     fb_status_t status = fb_fft_alias_set_dir(plan, FB_FFT_FORWARD);
     if (status != FB_STATUS_SUCCESS) {
         return status;
@@ -202,7 +202,7 @@ fb_status_t fb_fft_execute_forward_c2c(fb_fft_plan_t *plan, const double _Comple
     return fb_fft_execute_c2c(plan, (double _Complex *)in, out);
 }
 
-fb_status_t fb_fft_execute_backward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_backward_c2c(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
     fb_status_t status = fb_fft_alias_set_dir(plan, FB_FFT_BACKWARD);
     if (status != FB_STATUS_SUCCESS) {
         return status;
@@ -210,7 +210,7 @@ fb_status_t fb_fft_execute_backward_c2c(fb_fft_plan_t *plan, const double _Compl
     return fb_fft_execute_c2c(plan, (double _Complex *)in, out);
 }
 
-fb_status_t fb_fft_execute_forward_r2c(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex) {
+FBR_EXPORT fb_status_t fb_fft_execute_forward_r2c(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex) {
     if (!plan || !in_real || !out_complex) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -220,7 +220,7 @@ fb_status_t fb_fft_execute_forward_r2c(fb_fft_plan_t *plan, const double *in_rea
     return fb_fft_execute_r2c(plan, (double *)in_real, out_complex);
 }
 
-fb_status_t fb_fft_execute_backward_c2r(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real) {
+FBR_EXPORT fb_status_t fb_fft_execute_backward_c2r(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real) {
     if (!plan || !in_complex || !out_real) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -230,27 +230,27 @@ fb_status_t fb_fft_execute_backward_c2r(fb_fft_plan_t *plan, const double _Compl
     return fb_fft_execute_c2r(plan, (double _Complex *)in_complex, out_real);
 }
 
-fb_status_t fb_fft_execute_forward_d2z(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex) {
+FBR_EXPORT fb_status_t fb_fft_execute_forward_d2z(fb_fft_plan_t *plan, const double *in_real, double _Complex *out_complex) {
     return fb_fft_execute_forward_r2c(plan, in_real, out_complex);
 }
 
-fb_status_t fb_fft_execute_backward_z2d(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real) {
+FBR_EXPORT fb_status_t fb_fft_execute_backward_z2d(fb_fft_plan_t *plan, const double _Complex *in_complex, double *out_real) {
     return fb_fft_execute_backward_c2r(plan, in_complex, out_real);
 }
 
-fb_status_t fb_fft_execute_forward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_forward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
     return fb_fft_execute_forward_c2c(plan, in, out);
 }
 
-fb_status_t fb_fft_execute_backward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_backward_z2z(fb_fft_plan_t *plan, const double _Complex *in, double _Complex *out) {
     return fb_fft_execute_backward_c2c(plan, in, out);
 }
 
-fb_status_t fb_fft_execute_multi_gpu(fb_fft_plan_t *plan) {
+FBR_EXPORT fb_status_t fb_fft_execute_multi_gpu(fb_fft_plan_t *plan) {
     return fb_fft_execute(plan);
 }
 
-fb_status_t fb_fft_execute_round_trip_r2c2r(int n, const double *in_real, double *out_real) {
+FBR_EXPORT fb_status_t fb_fft_execute_round_trip_r2c2r(int n, const double *in_real, double *out_real) {
     if (n <= 0 || !in_real || !out_real) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -296,7 +296,7 @@ fb_status_t fb_fft_execute_round_trip_r2c2r(int n, const double *in_real, double
     return status;
 }
 
-fb_status_t fb_fft_execute_round_trip_d2z2d(int n, const double *in_real, double *out_real) {
+FBR_EXPORT fb_status_t fb_fft_execute_round_trip_d2z2d(int n, const double *in_real, double *out_real) {
     return fb_fft_execute_round_trip_r2c2r(n, in_real, out_real);
 }
 
@@ -308,7 +308,7 @@ const char *fb_fft_get_version(void) {
     return "1.0";
 }
 
-int fb_fft_get_max_dimensions(void) {
+FBR_EXPORT int fb_fft_get_max_dimensions(void) {
     return 3;
 }
 
@@ -316,11 +316,11 @@ const char *fb_fft_get_supported_transforms(void) {
     return "c2c,r2c,c2r,d2z,z2d,z2z";
 }
 
-int fb_fft_get_optimal_size(int n) {
+FBR_EXPORT int fb_fft_get_optimal_size(int n) {
     return fb_fft_next_fast_size(n);
 }
 
-int fb_fft_is_size_optimal(int n) {
+FBR_EXPORT int fb_fft_is_size_optimal(int n) {
     if (n <= 0) {
         return 0;
     }
@@ -331,33 +331,33 @@ void *fb_fft_malloc_distributed(size_t bytes) {
     return malloc(bytes);
 }
 
-void fb_fft_free_distributed(void *ptr) {
+FBR_EXPORT void fb_fft_free_distributed(void *ptr) {
     free(ptr);
 }
 
-fb_status_t fb_fft_set_gpus(fb_fft_plan_t *plan, const int *gpu_ids, int num_gpus) {
+FBR_EXPORT fb_status_t fb_fft_set_gpus(fb_fft_plan_t *plan, const int *gpu_ids, int num_gpus) {
     (void)gpu_ids;
     (void)num_gpus;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_load_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data) {
+FBR_EXPORT fb_status_t fb_fft_set_load_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data) {
     (void)callback_fn;
     (void)user_data;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_store_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data) {
+FBR_EXPORT fb_status_t fb_fft_set_store_callback(fb_fft_plan_t *plan, void *callback_fn, void *user_data) {
     (void)callback_fn;
     (void)user_data;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_clear_callbacks(fb_fft_plan_t *plan) {
+FBR_EXPORT fb_status_t fb_fft_clear_callbacks(fb_fft_plan_t *plan) {
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_normalization(fb_fft_plan_t *plan, int norm_mode) {
+FBR_EXPORT fb_status_t fb_fft_set_normalization(fb_fft_plan_t *plan, int norm_mode) {
     if (!plan) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -367,27 +367,27 @@ fb_status_t fb_fft_set_normalization(fb_fft_plan_t *plan, int norm_mode) {
     return fb_fft_set_normalise(plan, (fb_fft_normalise_t)norm_mode);
 }
 
-fb_status_t fb_fft_set_parameter(fb_fft_plan_t *plan, const char *key, const void *value) {
+FBR_EXPORT fb_status_t fb_fft_set_parameter(fb_fft_plan_t *plan, const char *key, const void *value) {
     (void)key;
     (void)value;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_placement(fb_fft_plan_t *plan, int placement_mode) {
+FBR_EXPORT fb_status_t fb_fft_set_placement(fb_fft_plan_t *plan, int placement_mode) {
     (void)placement_mode;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_scale(fb_fft_plan_t *plan, double scale) {
+FBR_EXPORT fb_status_t fb_fft_set_scale(fb_fft_plan_t *plan, double scale) {
     (void)scale;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_set_stream(fb_fft_plan_t *plan, void *stream_handle) {
+FBR_EXPORT fb_status_t fb_fft_set_stream(fb_fft_plan_t *plan, void *stream_handle) {
     (void)stream_handle;
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }
 
-fb_status_t fb_fft_wait_stream(fb_fft_plan_t *plan) {
+FBR_EXPORT fb_status_t fb_fft_wait_stream(fb_fft_plan_t *plan) {
     return plan ? FB_STATUS_SUCCESS : FB_STATUS_INVALID_ARG;
 }

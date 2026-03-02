@@ -33,7 +33,7 @@
  * 17.1 Spherical harmonics (real solid harmonics, l = 0 .. l_max)
  * ========================================================================= */
 
-fb_status_t fb_spherical_harmonics(int l_max, const float *positions,
+FBR_EXPORT fb_status_t fb_spherical_harmonics(int l_max, const float *positions,
                                     int n_points, float *Y_lm) {
     if (!positions || !Y_lm || n_points <= 0 || l_max < 0) return FB_STATUS_INVALID_ARG;
     int n_sh = (l_max + 1) * (l_max + 1);
@@ -70,7 +70,7 @@ fb_status_t fb_spherical_harmonics(int l_max, const float *positions,
  * 17.2 Clebsch-Gordan coefficients
  * ========================================================================= */
 
-fb_status_t fb_clebsch_gordan_coefficients(int l1, int l2, int l3,
+FBR_EXPORT fb_status_t fb_clebsch_gordan_coefficients(int l1, int l2, int l3,
                                             float *cg_coeffs) {
     if (!cg_coeffs || l1 < 0 || l2 < 0 || l3 < 0) return FB_STATUS_INVALID_ARG;
     int n1 = 2*l1+1, n2 = 2*l2+1, no = 2*l3+1;
@@ -98,7 +98,7 @@ fb_status_t fb_clebsch_gordan_coefficients(int l1, int l2, int l3,
  * 17.3 Wigner D-matrix
  * ========================================================================= */
 
-fb_status_t fb_wigner_d_matrix(int l, float alpha, float beta, float gamma,
+FBR_EXPORT fb_status_t fb_wigner_d_matrix(int l, float alpha, float beta, float gamma,
                                 float *D) {
     if (!D || l < 0) return FB_STATUS_INVALID_ARG;
     int n = 2*l+1;
@@ -134,7 +134,7 @@ fb_status_t fb_wigner_d_matrix(int l, float alpha, float beta, float gamma,
  * 17.4 Irrep tensor product
  * ========================================================================= */
 
-fb_status_t fb_irrep_tensor_product(const float *x1, int l1,
+FBR_EXPORT fb_status_t fb_irrep_tensor_product(const float *x1, int l1,
                                      const float *x2, int l2,
                                      const float *cg_coeffs, int l3,
                                      float *result) {
@@ -157,7 +157,7 @@ fb_status_t fb_irrep_tensor_product(const float *x1, int l1,
  * Edge e connects source neighbors[e] → destination floor(e*n_nodes/n_edges)
  * ========================================================================= */
 
-fb_status_t fb_se3_convolution(int n_nodes, int n_edges, int in_channels,
+FBR_EXPORT fb_status_t fb_se3_convolution(int n_nodes, int n_edges, int in_channels,
                                 int out_channels, int edge_dim,
                                 const float *features_in,
                                 const float *positions,
@@ -195,7 +195,7 @@ fb_status_t fb_se3_convolution(int n_nodes, int n_edges, int in_channels,
  * edge_features: n_edges × edge_dim  (first component used as edge weight)
  * ========================================================================= */
 
-fb_status_t fb_geometric_message_passing(int n_nodes, int n_edges,
+FBR_EXPORT fb_status_t fb_geometric_message_passing(int n_nodes, int n_edges,
                                           int node_dim, int edge_dim,
                                           const float *node_features,
                                           const int *edge_index,
@@ -221,7 +221,7 @@ fb_status_t fb_geometric_message_passing(int n_nodes, int n_edges,
  * 17.7 Equivariant MLP (single vector: n_in → n_out)
  * ========================================================================= */
 
-fb_status_t fb_equivariant_mlp(const float *input, int n_in,
+FBR_EXPORT fb_status_t fb_equivariant_mlp(const float *input, int n_in,
                                 const float *weights, const float *biases,
                                 int n_out, float *output) {
     if (!input || !weights || !output || n_in <= 0 || n_out <= 0)
@@ -243,7 +243,7 @@ fb_status_t fb_equivariant_mlp(const float *input, int n_in,
  * Returns a 3-vector (l=1 case) or identity mapping for reference.
  * ========================================================================= */
 
-fb_status_t fb_spherical_to_cartesian(const float *Y_lm, int l_max,
+FBR_EXPORT fb_status_t fb_spherical_to_cartesian(const float *Y_lm, int l_max,
                                        float *cartesian_tensor) {
     if (!Y_lm || !cartesian_tensor || l_max < 0) return FB_STATUS_INVALID_ARG;
     /* For l=1 (3 components): Y_lm[1..3] = {Y_{-1}, Y_0, Y_{+1}}
@@ -267,7 +267,7 @@ fb_status_t fb_spherical_to_cartesian(const float *Y_lm, int l_max,
  * 17.9 Symmetry operations
  * ========================================================================= */
 
-fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
+FBR_EXPORT fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
                               const float *rotation_matrix,
                               float *rotated_features) {
     if (!features || !rotation_matrix || !rotated_features)
@@ -306,7 +306,7 @@ fb_status_t fb_rotate_irreps(const float *features, int l_max, int n_channels,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_rotate_spherical_harmonics(const float *Y_lm, int l,
+FBR_EXPORT fb_status_t fb_rotate_spherical_harmonics(const float *Y_lm, int l,
                                            float alpha, float beta, float gamma,
                                            float *rotated_Y_lm) {
     if (!Y_lm || !rotated_Y_lm || l < 0) return FB_STATUS_INVALID_ARG;
@@ -329,7 +329,7 @@ fb_status_t fb_rotate_spherical_harmonics(const float *Y_lm, int l,
  * 17.10 Geometry utilities
  * ========================================================================= */
 
-fb_status_t fb_center_of_mass(const float *positions, const float *masses,
+FBR_EXPORT fb_status_t fb_center_of_mass(const float *positions, const float *masses,
                                int n_atoms, float *com) {
     if (!positions || !com || n_atoms <= 0) return FB_STATUS_INVALID_ARG;
     double mx = 0, my = 0, mz = 0, mt = 0;
@@ -345,7 +345,7 @@ fb_status_t fb_center_of_mass(const float *positions, const float *masses,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_translate_positions(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_translate_positions(const float *positions, int n_atoms,
                                     const float *translation, float *translated) {
     if (!positions || !translation || !translated || n_atoms <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -357,7 +357,7 @@ fb_status_t fb_translate_positions(const float *positions, int n_atoms,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_reflect_positions(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_reflect_positions(const float *positions, int n_atoms,
                                   const float *plane_normal, float *reflected) {
     if (!positions || !plane_normal || !reflected || n_atoms <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -376,7 +376,7 @@ fb_status_t fb_reflect_positions(const float *positions, int n_atoms,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_parity_transform(const float *features, const int *parity,
+FBR_EXPORT fb_status_t fb_parity_transform(const float *features, const int *parity,
                                  int n, float *reflected_features) {
     if (!features || !parity || !reflected_features || n <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -392,7 +392,7 @@ fb_status_t fb_parity_transform(const float *features, const int *parity,
  * 17.11 Aggregation / Attention
  * ========================================================================= */
 
-fb_status_t fb_permutation_invariant_aggregation(const float *features,
+FBR_EXPORT fb_status_t fb_permutation_invariant_aggregation(const float *features,
                                                   int n_atoms, int feat_dim,
                                                   float *aggregated) {
     if (!features || !aggregated || n_atoms <= 0 || feat_dim <= 0)
@@ -404,7 +404,7 @@ fb_status_t fb_permutation_invariant_aggregation(const float *features,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_permutation_equivariant_attention(const float *query,
+FBR_EXPORT fb_status_t fb_permutation_equivariant_attention(const float *query,
                                                   const float *key,
                                                   const float *value,
                                                   int n_atoms, int dim,
@@ -435,7 +435,7 @@ fb_status_t fb_permutation_equivariant_attention(const float *query,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_group_action(const float *features, const float *group_element,
+FBR_EXPORT fb_status_t fb_group_action(const float *features, const float *group_element,
                              int n, int dim, float *transformed_features) {
     if (!features || !group_element || !transformed_features || n <= 0 || dim <= 0)
         return FB_STATUS_INVALID_ARG;
@@ -451,7 +451,7 @@ fb_status_t fb_group_action(const float *features, const float *group_element,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_equivariant_pooling(const float *features, const float *positions,
+FBR_EXPORT fb_status_t fb_equivariant_pooling(const float *features, const float *positions,
                                     int n_atoms, int feat_dim, int l_max,
                                     float *pooled_features) {
     if (!features || !pooled_features || n_atoms <= 0 || feat_dim <= 0)
@@ -460,7 +460,7 @@ fb_status_t fb_equivariant_pooling(const float *features, const float *positions
     return fb_permutation_invariant_aggregation(features, n_atoms, feat_dim, pooled_features);
 }
 
-fb_status_t fb_covariance_matrix_equivariant(const float *positions, int n_atoms,
+FBR_EXPORT fb_status_t fb_covariance_matrix_equivariant(const float *positions, int n_atoms,
                                               float *cov_matrix) {
     if (!positions || !cov_matrix || n_atoms <= 0) return FB_STATUS_INVALID_ARG;
     double com[3] = {0, 0, 0};
@@ -489,7 +489,7 @@ fb_status_t fb_covariance_matrix_equivariant(const float *positions, int n_atoms
  * 17.12 Radial basis functions
  * ========================================================================= */
 
-fb_status_t fb_radial_basis_functions(const float *distances, int n_distances,
+FBR_EXPORT fb_status_t fb_radial_basis_functions(const float *distances, int n_distances,
                                        int n_basis, float cutoff, float *rbf) {
     if (!distances || !rbf || n_distances <= 0 || n_basis <= 0 || cutoff <= 0)
         return FB_STATUS_INVALID_ARG;

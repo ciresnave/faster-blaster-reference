@@ -5,6 +5,7 @@
  * Phase 0 Day 3: Precision Infrastructure Implementation
  */
 
+#include "fbr_export.h"
 #include "faster-blaster/precision_types.h"
 #include <stdio.h>
 #include <string.h>
@@ -13,7 +14,7 @@
  * PRECISION SIZE QUERY
  * ============================================================================ */
 
-size_t fb_precision_size(fb_precision_t prec) {
+FBR_EXPORT size_t fb_precision_size(fb_precision_t prec) {
     switch (prec) {
     case FB_PRECISION_FLOAT:
         return sizeof(float);
@@ -55,7 +56,7 @@ const char *fb_precision_name(fb_precision_t prec) {
  * COMPLEX TYPE CHECK
  * ============================================================================ */
 
-int fb_precision_is_complex(fb_precision_t prec) {
+FBR_EXPORT int fb_precision_is_complex(fb_precision_t prec) {
     return (prec == FB_PRECISION_COMPLEX_FLOAT || prec == FB_PRECISION_COMPLEX_DOUBLE);
 }
 
@@ -63,7 +64,7 @@ int fb_precision_is_complex(fb_precision_t prec) {
  * BASE PRECISION (FOR COMPLEX TYPES)
  * ============================================================================ */
 
-fb_precision_t fb_precision_base(fb_precision_t prec) {
+FBR_EXPORT fb_precision_t fb_precision_base(fb_precision_t prec) {
     switch (prec) {
     case FB_PRECISION_COMPLEX_FLOAT:
         return FB_PRECISION_FLOAT;

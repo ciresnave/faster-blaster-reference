@@ -17,7 +17,7 @@
  * For non-symmetric A.  Uses A (SpMV) and A^T (transpose SpMV).
  * Iterates until ||r||_2 / ||b||_2 < tol or max_iter reached.
  * ========================================================================= */
-fb_status_t fb_sparse_bicg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_bicg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                              int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -112,7 +112,7 @@ fb_status_t fb_sparse_bicg_s(fb_sparse_mat_t *A, int n, float *x, const float *b
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_bicg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_bicg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                              int *iters_out, double *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -204,7 +204,7 @@ fb_status_t fb_sparse_bicg_d(fb_sparse_mat_t *A, int n, double *x, const double 
  * where CG may fail (negative curvature).  This is a simplified 3-term
  * recurrence variant; for production use see MINRES-QLP.
  * ========================================================================= */
-fb_status_t fb_sparse_minres_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_minres_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                                int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -335,7 +335,7 @@ fb_status_t fb_sparse_minres_s(fb_sparse_mat_t *A, int n, float *x, const float 
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_minres_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_minres_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                                int *iters_out, double *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -459,7 +459,7 @@ fb_status_t fb_sparse_minres_d(fb_sparse_mat_t *A, int n, double *x, const doubl
  * Minimizes a quasi-residual norm at each step.
  * This is the simplified (no look-ahead) variant.
  * ========================================================================= */
-fb_status_t fb_sparse_qmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_qmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                             int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -624,7 +624,7 @@ fb_status_t fb_sparse_qmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_qmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_qmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                             int *iters_out, double *resid_out) {
     /* Use double-precision BiCGSTAB as fallback QMR approximation for reference */
     if (!A || !x || !b || n <= 0) {
@@ -774,7 +774,7 @@ fb_status_t fb_sparse_qmr_d(fb_sparse_mat_t *A, int n, double *x, const double *
  *
  * No A^T required; suitable for general non-symmetric systems.
  * ========================================================================= */
-fb_status_t fb_sparse_tfqmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
+FBR_EXPORT fb_status_t fb_sparse_tfqmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                               int *iters_out, float *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -938,7 +938,7 @@ fb_status_t fb_sparse_tfqmr_s(fb_sparse_mat_t *A, int n, float *x, const float *
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_tfqmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
+FBR_EXPORT fb_status_t fb_sparse_tfqmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                               int *iters_out, double *resid_out) {
     if (!A || !x || !b || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -1088,13 +1088,13 @@ fb_status_t fb_sparse_tfqmr_d(fb_sparse_mat_t *A, int n, double *x, const double
  * For the (unpreconditioned) reference implementation this behaves identically
  * to standard GMRES with restart.
  * ========================================================================= */
-fb_status_t fb_sparse_fgmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter,
+FBR_EXPORT fb_status_t fb_sparse_fgmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter,
                                float tol, int *iters_out, float *resid_out) {
     /* For reference: delegate to GMRES (same algorithm without preconditioner) */
     return fb_sparse_gmres_s(A, n, restart, x, b, max_iter, tol, iters_out, resid_out);
 }
 
-fb_status_t fb_sparse_fgmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
+FBR_EXPORT fb_status_t fb_sparse_fgmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
                                double tol, int *iters_out, double *resid_out) {
     return fb_sparse_gmres_d(A, n, restart, x, b, max_iter, tol, iters_out, resid_out);
 }

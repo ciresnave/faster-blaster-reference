@@ -34,7 +34,7 @@ struct fb_sparse_mat {
 /* =========================================================================
  * Jacobi preconditioner: y[i] = x[i] / A[i][i]
  * ========================================================================= */
-fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, float *y) {
+FBR_EXPORT fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, float *y) {
     if (!mat || !x || !y) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -63,7 +63,7 @@ fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, floa
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_precond_apply_d(fb_sparse_mat_t *mat, const double *x, double *y) {
+FBR_EXPORT fb_status_t fb_sparse_precond_apply_d(fb_sparse_mat_t *mat, const double *x, double *y) {
     if (!mat || !x || !y) {
         return FB_STATUS_INVALID_ARG;
     }
@@ -250,10 +250,10 @@ static fb_status_t prune_to_2_4_generic(fb_sparse_mat_t *in, fb_sparse_mat_t **o
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_prune_to_2_4_s(fb_sparse_mat_t **out, fb_sparse_mat_t *in) {
+FBR_EXPORT fb_status_t fb_sparse_prune_to_2_4_s(fb_sparse_mat_t **out, fb_sparse_mat_t *in) {
     return prune_to_2_4_generic(in, out, FB_DTYPE_S);
 }
 
-fb_status_t fb_sparse_prune_to_2_4_d(fb_sparse_mat_t **out, fb_sparse_mat_t *in) {
+FBR_EXPORT fb_status_t fb_sparse_prune_to_2_4_d(fb_sparse_mat_t **out, fb_sparse_mat_t *in) {
     return prune_to_2_4_generic(in, out, FB_DTYPE_D);
 }

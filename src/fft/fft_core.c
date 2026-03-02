@@ -22,7 +22,7 @@
 /* =========================================================================
  * Utilities
  * ========================================================================= */
-int fb_fft_next_fast_size(int n) {
+FBR_EXPORT int fb_fft_next_fast_size(int n) {
     if (n <= 1)
         return 1;
     int p = 1;
@@ -467,7 +467,7 @@ static fb_status_t exec_c2c_d_2d(fb_fft_plan_t *plan, double _Complex *in, doubl
 /* =========================================================================
  * Public: Execute
  * ========================================================================= */
-fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
+FBR_EXPORT fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     switch (plan->kind) {
@@ -525,42 +525,42 @@ fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
     return FB_STATUS_NOT_SUPPORTED;
 }
 
-fb_status_t fb_fft_execute_c2c(fb_fft_plan_t *plan, double _Complex *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_c2c(fb_fft_plan_t *plan, double _Complex *in, double _Complex *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
     plan->out_ptr = out;
     return fb_fft_execute(plan);
 }
-fb_status_t fb_ffts_execute_c2c(fb_fft_plan_t *plan, float _Complex *in, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_ffts_execute_c2c(fb_fft_plan_t *plan, float _Complex *in, float _Complex *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
     plan->out_ptr = out;
     return fb_fft_execute(plan);
 }
-fb_status_t fb_fft_execute_r2c(fb_fft_plan_t *plan, double *in, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_r2c(fb_fft_plan_t *plan, double *in, double _Complex *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
     plan->out_ptr = out;
     return fb_fft_execute(plan);
 }
-fb_status_t fb_ffts_execute_r2c(fb_fft_plan_t *plan, float *in, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_ffts_execute_r2c(fb_fft_plan_t *plan, float *in, float _Complex *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
     plan->out_ptr = out;
     return fb_fft_execute(plan);
 }
-fb_status_t fb_fft_execute_c2r(fb_fft_plan_t *plan, double _Complex *in, double *out) {
+FBR_EXPORT fb_status_t fb_fft_execute_c2r(fb_fft_plan_t *plan, double _Complex *in, double *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
     plan->out_ptr = out;
     return fb_fft_execute(plan);
 }
-fb_status_t fb_ffts_execute_c2r(fb_fft_plan_t *plan, float _Complex *in, float *out) {
+FBR_EXPORT fb_status_t fb_ffts_execute_c2r(fb_fft_plan_t *plan, float _Complex *in, float *out) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_ptr = in;
@@ -568,7 +568,7 @@ fb_status_t fb_ffts_execute_c2r(fb_fft_plan_t *plan, float _Complex *in, float *
     return fb_fft_execute(plan);
 }
 
-fb_status_t fb_fft_set_normalise(fb_fft_plan_t *plan, fb_fft_normalise_t norm) {
+FBR_EXPORT fb_status_t fb_fft_set_normalise(fb_fft_plan_t *plan, fb_fft_normalise_t norm) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->norm = norm;
@@ -577,7 +577,7 @@ fb_status_t fb_fft_set_normalise(fb_fft_plan_t *plan, fb_fft_normalise_t norm) {
 
 /* Override per-element strides for non-contiguous batched transforms.
  * A stride of 0 retains the default (transform size = contiguous). */
-fb_status_t fb_fft_set_stride(fb_fft_plan_t *plan, int input_stride, int output_stride) {
+FBR_EXPORT fb_status_t fb_fft_set_stride(fb_fft_plan_t *plan, int input_stride, int output_stride) {
     if (!plan)
         return FB_STATUS_INVALID_ARG;
     plan->in_stride = input_stride;
@@ -585,7 +585,7 @@ fb_status_t fb_fft_set_stride(fb_fft_plan_t *plan, int input_stride, int output_
     return FB_STATUS_SUCCESS;
 }
 
-void fb_fft_plan_destroy(fb_fft_plan_t *plan) {
+FBR_EXPORT void fb_fft_plan_destroy(fb_fft_plan_t *plan) {
     if (!plan)
         return;
     free(plan->work);
@@ -595,7 +595,7 @@ void fb_fft_plan_destroy(fb_fft_plan_t *plan) {
 /* =========================================================================
  * Plan-free convenience functions
  * ========================================================================= */
-fb_status_t fb_fft_c2c_1d(int n, double _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm) {
+FBR_EXPORT fb_status_t fb_fft_c2c_1d(int n, double _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm) {
     fb_fft_plan_t *p = fb_fft_plan_c2c_1d(n, inout, inout, dir, FB_FFT_ESTIMATE);
     if (!p)
         return FB_STATUS_ALLOC_FAILED;
@@ -605,7 +605,7 @@ fb_status_t fb_fft_c2c_1d(int n, double _Complex *inout, fb_fft_direction_t dir,
     return st;
 }
 
-fb_status_t fb_ffts_c2c_1d(int n, float _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm) {
+FBR_EXPORT fb_status_t fb_ffts_c2c_1d(int n, float _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm) {
     fb_fft_plan_t *p = fb_ffts_plan_c2c_1d(n, inout, inout, dir, FB_FFT_ESTIMATE);
     if (!p)
         return FB_STATUS_ALLOC_FAILED;
@@ -615,7 +615,7 @@ fb_status_t fb_ffts_c2c_1d(int n, float _Complex *inout, fb_fft_direction_t dir,
     return st;
 }
 
-fb_status_t fb_fft_power_spectrum(int n, const double *x, double *power_out) {
+FBR_EXPORT fb_status_t fb_fft_power_spectrum(int n, const double *x, double *power_out) {
     int out_n = n / 2 + 1;
     double _Complex *tmp = (double _Complex *)malloc((size_t)out_n * sizeof(double _Complex));
     double *xm = (double *)malloc((size_t)n * sizeof(double));
@@ -641,7 +641,7 @@ fb_status_t fb_fft_power_spectrum(int n, const double *x, double *power_out) {
     return st;
 }
 
-fb_status_t fb_ffts_power_spectrum(int n, const float *x, float *power_out) {
+FBR_EXPORT fb_status_t fb_ffts_power_spectrum(int n, const float *x, float *power_out) {
     int out_n = n / 2 + 1;
     float _Complex *tmp = (float _Complex *)malloc((size_t)out_n * sizeof(float _Complex));
     float *xm = (float *)malloc((size_t)n * sizeof(float));

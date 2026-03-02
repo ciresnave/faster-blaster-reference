@@ -77,7 +77,7 @@ static void coo_to_csr(int rows, int nnz, const int *row_ind, int *row_ptr_out) 
 /* =========================================================================
  * Public: Create from CSR (no copy — user owns arrays)
  * ========================================================================= */
-fb_status_t fb_sparse_s_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_s_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
                                    float *values) {
     fb_sparse_mat_t *m = alloc_mat(rows, cols, nnz, FB_DTYPE_S, row_ptr, col_ind, values, 0);
     if (!m)
@@ -85,7 +85,7 @@ fb_status_t fb_sparse_s_create_csr(fb_sparse_mat_t **mat, int rows, int cols, in
     *mat = m;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_d_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_d_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
                                    double *values) {
     fb_sparse_mat_t *m = alloc_mat(rows, cols, nnz, FB_DTYPE_D, row_ptr, col_ind, values, 0);
     if (!m)
@@ -93,7 +93,7 @@ fb_status_t fb_sparse_d_create_csr(fb_sparse_mat_t **mat, int rows, int cols, in
     *mat = m;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_c_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_c_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
                                    float _Complex *values) {
     fb_sparse_mat_t *m = alloc_mat(rows, cols, nnz, FB_DTYPE_C, row_ptr, col_ind, values, 0);
     if (!m)
@@ -101,7 +101,7 @@ fb_status_t fb_sparse_c_create_csr(fb_sparse_mat_t **mat, int rows, int cols, in
     *mat = m;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_z_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_z_create_csr(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ptr, int *col_ind,
                                    double _Complex *values) {
     fb_sparse_mat_t *m = alloc_mat(rows, cols, nnz, FB_DTYPE_Z, row_ptr, col_ind, values, 0);
     if (!m)
@@ -113,7 +113,7 @@ fb_status_t fb_sparse_z_create_csr(fb_sparse_mat_t **mat, int rows, int cols, in
 /* =========================================================================
  * Public: Create from COO (we convert to CSR, owns copy of data)
  * ========================================================================= */
-fb_status_t fb_sparse_s_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_s_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
                                    float *values) {
     int *rp = (int *)malloc((rows + 1) * sizeof(int));
     int *ci = (int *)malloc(nnz * sizeof(int));
@@ -153,7 +153,7 @@ fb_status_t fb_sparse_s_create_coo(fb_sparse_mat_t **mat, int rows, int cols, in
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_d_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
                                    double *values) {
     int *rp = (int *)malloc((rows + 1) * sizeof(int));
     int *ci = (int *)malloc(nnz * sizeof(int));
@@ -189,7 +189,7 @@ fb_status_t fb_sparse_d_create_coo(fb_sparse_mat_t **mat, int rows, int cols, in
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_c_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_c_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
                                    float _Complex *values) {
     int *rp = (int *)malloc((rows + 1) * sizeof(int));
     int *ci = (int *)malloc(nnz * sizeof(int));
@@ -225,7 +225,7 @@ fb_status_t fb_sparse_c_create_coo(fb_sparse_mat_t **mat, int rows, int cols, in
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_z_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
+FBR_EXPORT fb_status_t fb_sparse_z_create_coo(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *row_ind, int *col_ind,
                                    double _Complex *values) {
     int *rp = (int *)malloc((rows + 1) * sizeof(int));
     int *ci = (int *)malloc(nnz * sizeof(int));
@@ -264,7 +264,7 @@ fb_status_t fb_sparse_z_create_coo(fb_sparse_mat_t **mat, int rows, int cols, in
 /* =========================================================================
  * BSR creation (convert to flat CSR of scalar entries)
  * ========================================================================= */
-fb_status_t fb_sparse_s_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
+FBR_EXPORT fb_status_t fb_sparse_s_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
                                    int *row_ptr, int *col_ind, float *values) {
     int rows = block_rows * block_size;
     int cols = block_cols * block_size;
@@ -308,7 +308,7 @@ fb_status_t fb_sparse_s_create_bsr(fb_sparse_mat_t **mat, int block_rows, int bl
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_d_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
+FBR_EXPORT fb_status_t fb_sparse_d_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
                                    int *row_ptr, int *col_ind, double *values) {
     int rows = block_rows * block_size;
     int cols = block_cols * block_size;
@@ -352,20 +352,20 @@ fb_status_t fb_sparse_d_create_bsr(fb_sparse_mat_t **mat, int block_rows, int bl
 /* =========================================================================
  * Hints and optimize (no-ops for reference)
  * ========================================================================= */
-fb_status_t fb_sparse_set_mv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int expected_calls) {
+FBR_EXPORT fb_status_t fb_sparse_set_mv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int expected_calls) {
     (void)mat;
     (void)op;
     (void)expected_calls;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_set_mm_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, int expected_calls) {
+FBR_EXPORT fb_status_t fb_sparse_set_mm_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int n_cols, int expected_calls) {
     (void)mat;
     (void)op;
     (void)n_cols;
     (void)expected_calls;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_set_sv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+FBR_EXPORT fb_status_t fb_sparse_set_sv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                                   fb_sparse_diag_type_t diag, int expected_calls) {
     (void)mat;
     (void)op;
@@ -374,7 +374,7 @@ fb_status_t fb_sparse_set_sv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op
     (void)expected_calls;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_optimize(fb_sparse_mat_t *mat) {
+FBR_EXPORT fb_status_t fb_sparse_optimize(fb_sparse_mat_t *mat) {
     if (!mat)
         return FB_STATUS_INVALID_ARG;
     return FB_STATUS_SUCCESS;
@@ -383,7 +383,7 @@ fb_status_t fb_sparse_optimize(fb_sparse_mat_t *mat) {
 /* =========================================================================
  * Export CSR
  * ========================================================================= */
-fb_status_t fb_sparse_export_csr_s(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
+FBR_EXPORT fb_status_t fb_sparse_export_csr_s(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
                                    float **values) {
     if (!mat || mat->dtype != FB_DTYPE_S)
         return FB_STATUS_INVALID_ARG;
@@ -395,7 +395,7 @@ fb_status_t fb_sparse_export_csr_s(fb_sparse_mat_t *mat, int *rows, int *cols, i
     *values = mat->val.vs;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_export_csr_d(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
+FBR_EXPORT fb_status_t fb_sparse_export_csr_d(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
                                    double **values) {
     if (!mat || mat->dtype != FB_DTYPE_D)
         return FB_STATUS_INVALID_ARG;
@@ -412,7 +412,7 @@ fb_status_t fb_sparse_export_csr_d(fb_sparse_mat_t *mat, int *rows, int *cols, i
  * Utility: COO→CSR / CSR→COO
  * =========================================================================
  */
-fb_status_t fb_sparse_coo_to_csr(int rows, int nnz, const int *row_ind, const int *col_ind, int *row_ptr_out) {
+FBR_EXPORT fb_status_t fb_sparse_coo_to_csr(int rows, int nnz, const int *row_ind, const int *col_ind, int *row_ptr_out) {
     (void)col_ind;
     memset(row_ptr_out, 0, (rows + 1) * sizeof(int));
     for (int i = 0; i < nnz; ++i)
@@ -421,7 +421,7 @@ fb_status_t fb_sparse_coo_to_csr(int rows, int nnz, const int *row_ind, const in
         row_ptr_out[r + 1] += row_ptr_out[r];
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sparse_csr_to_coo(int rows, const int *row_ptr, int nnz, int *row_ind_out) {
+FBR_EXPORT fb_status_t fb_sparse_csr_to_coo(int rows, const int *row_ptr, int nnz, int *row_ind_out) {
     for (int r = 0; r < rows; ++r)
         for (int p = row_ptr[r]; p < row_ptr[r + 1]; ++p)
             row_ind_out[p] = r;
@@ -432,7 +432,7 @@ fb_status_t fb_sparse_csr_to_coo(int rows, const int *row_ptr, int nnz, int *row
 /* =========================================================================
  * Properties: get size and format
  * ========================================================================= */
-fb_status_t fb_sparse_get_size(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz) {
+FBR_EXPORT fb_status_t fb_sparse_get_size(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz) {
     if (!mat || !rows || !cols || !nnz)
         return FB_STATUS_INVALID_ARG;
     *rows = mat->rows;
@@ -443,7 +443,7 @@ fb_status_t fb_sparse_get_size(fb_sparse_mat_t *mat, int *rows, int *cols, int *
 
 /* Returns one of FB_SPARSE_FORMAT_CSR / _COO / _BSR.
  * Reference impl stores everything as CSR internally. */
-fb_status_t fb_sparse_get_format(fb_sparse_mat_t *mat, int *format_out) {
+FBR_EXPORT fb_status_t fb_sparse_get_format(fb_sparse_mat_t *mat, int *format_out) {
     if (!mat || !format_out)
         return FB_STATUS_INVALID_ARG;
     *format_out = 0; /* 0 = CSR (reference impl always uses CSR internally) */
@@ -454,7 +454,7 @@ fb_status_t fb_sparse_get_format(fb_sparse_mat_t *mat, int *format_out) {
  * Generic export: copies scalar arrays to user-owned buffers.
  * Works for s/d dtypes; returns INVALID_ARG for complex.
  * ========================================================================= */
-fb_status_t fb_sparse_export(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
+FBR_EXPORT fb_status_t fb_sparse_export(fb_sparse_mat_t *mat, int *rows, int *cols, int *nnz, int **row_ptr, int **col_ind,
                              void **values) {
     if (!mat)
         return FB_STATUS_INVALID_ARG;
@@ -486,7 +486,7 @@ fb_status_t fb_sparse_export(fb_sparse_mat_t *mat, int *rows, int *cols, int *nn
  * Sparse matrix addition: C = alpha*A + beta*B  (CSR, same pattern)
  * Reference: O(nnz_A + nnz_B) per row, allocates output.
  * ========================================================================= */
-fb_status_t fb_sparse_add_s(fb_sparse_mat_t **C_out, float alpha, fb_sparse_mat_t *A, float beta, fb_sparse_mat_t *B) {
+FBR_EXPORT fb_status_t fb_sparse_add_s(fb_sparse_mat_t **C_out, float alpha, fb_sparse_mat_t *A, float beta, fb_sparse_mat_t *B) {
     if (!A || !B || !C_out)
         return FB_STATUS_INVALID_ARG;
     if (A->rows != B->rows || A->cols != B->cols)
@@ -545,7 +545,7 @@ fb_status_t fb_sparse_add_s(fb_sparse_mat_t **C_out, float alpha, fb_sparse_mat_
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb_sparse_mat_t *A, double beta,
+FBR_EXPORT fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb_sparse_mat_t *A, double beta,
                             fb_sparse_mat_t *B) {
     if (!A || !B || !C_out)
         return FB_STATUS_INVALID_ARG;
@@ -607,7 +607,7 @@ fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb_sparse_mat
 /* =========================================================================
  * Destroy
  * ========================================================================= */
-void fb_sparse_destroy(fb_sparse_mat_t *mat) {
+FBR_EXPORT void fb_sparse_destroy(fb_sparse_mat_t *mat) {
     if (!mat)
         if (mat->owns_data) {
             free(mat->row_ptr);

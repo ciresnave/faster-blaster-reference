@@ -778,6 +778,9 @@ set_target_properties(test_blas_level1 PROPERTIES
     VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
 )
 
+# Tests link statically against .a; FBR_STATIC_LIB prevents dllimport in headers
+target_compile_definitions(test_blas_level1 PRIVATE FBR_STATIC_LIB)
+
 # Link libraries - use FULL absolute path to ensure linker can find library
 # CRITICAL: Ninja generates libraries in root build directory, NOT in config subdirectories
 # Visual Studio generator creates config subdirs (Release/, Debug/, etc.)
@@ -937,6 +940,9 @@ set_target_properties(test_blas_level1_extended PROPERTIES
     VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
 )
 
+# Tests link statically against .a; FBR_STATIC_LIB prevents dllimport in headers
+target_compile_definitions(test_blas_level1_extended PRIVATE FBR_STATIC_LIB)
+
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     target_link_libraries(test_blas_level1_extended PRIVATE 
@@ -1092,6 +1098,9 @@ set_target_properties(test_blas_level2 PROPERTIES
     VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
 )
 
+# Tests link statically against .a; FBR_STATIC_LIB prevents dllimport in headers
+target_compile_definitions(test_blas_level2 PRIVATE FBR_STATIC_LIB)
+
 # Link libraries
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     # Visual Studio generator: libraries are in config subdirs
@@ -1188,6 +1197,9 @@ target_link_directories(test_blas_level2_extended PRIVATE
 set_target_properties(test_blas_level2_extended PROPERTIES
     VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
 )
+
+# Tests link statically against .a; FBR_STATIC_LIB prevents dllimport in headers
+target_compile_definitions(test_blas_level2_extended PRIVATE FBR_STATIC_LIB)
 
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
@@ -1288,6 +1300,9 @@ target_link_directories(test_blas_level3_extended PRIVATE
 set_target_properties(test_blas_level3_extended PROPERTIES
     VS_GLOBAL_IGNOREDEFAULTLIBRARYDIRS "kernel32;user32;gdi32;winspool;shell32;ole32;oleaut32;uuid;comdlg32;advapi32"
 )
+
+# Tests link statically against .a; FBR_STATIC_LIB prevents dllimport in headers
+target_compile_definitions(test_blas_level3_extended PRIVATE FBR_STATIC_LIB)
 
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")

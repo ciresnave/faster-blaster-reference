@@ -1,114 +1,75 @@
-﻿#include "../../../include/complex_math_builtins.h"
-
+#include "../../../include/complex_math_builtins.h"
 /**
- * CPOTRF - Compute Cholesky factorization of Hermitian positive-definite matrix (single complex)
- *
- * Computes the Cholesky factorization A = L*L^H where L is lower triangular
- * Input matrix A is overwritten with L
- *
- * Parameters:
- *  uplo  - 'L' for lower, 'U' for upper factorization
- *  n     - Order of matrix A
- *  a     - Matrix A, dimension (lda, n)
- *  lda   - Leading dimension of A
- *
- * Returns:
- *  0 on success
- *  k > 0 if A is not positive definite (real part of diagonal at position k is not positive)
+ * CPOTRF - Cholesky factorization of Hermitian positive-definite matrix (single complex)
+ * Row-major storage: element (row,col) at a[row*lda + col].
+ * Computes A = L*L^H (lower) or A = U^H*U (upper).
  */
 int cpotrf_ref(char uplo, int n, float _Complex *a, int lda) {
-    if (uplo != 'L' && uplo != 'U') {
-        return -1;  // Invalid uplo
-    }
-    
-    if (n < 0) {
-        return -2;  // Invalid n
-    }
-    
-    if (lda < ((n > 1) ? n : 1)) {
-        return -4;  // Invalid lda
-    }
-    
-    if (n == 0) {
-        return 0;
-    }
-    
+    if (uplo != 'L' && uplo != 'U') { return -1; }
+    if (n < 0) { return -2; }
+    if (lda < ((n > 1) ? n : 1)) { return -4; }
+    if (n == 0) { return 0; }
+
     if (uplo == 'L') {
-        // Lower triangular Cholesky: A = L*L^H
+        /* Lower: A = L*L^H */
         for (int j = 0; j < n; j++) {
-            // Compute diagonal: A[j,j] = sqrt(A[j,j] - sum(A[j,k] * conj(A[j,k]) for k=0..j-1))
-            float _Complex ajj = a[j + (((long)j) * ((long)lda))];
-            float diag = (__real__ ajj);
-            
+            /* Compute L[j][j] = sqrt(real(A[j][j]) - sum_k |L[j][k]|^2) */
+            float diag = (__real__ a[(((long)j) * ((long)lda)) + j]);
             for (int k = 0; k < j; k++) {
-                float _Complex ajk = a[j + (((long)k) * ((long)lda))];
-                float prod_re = ((__real__ ajk) * (__real__ ajk)) + ((__imag__ ajk) * (__imag__ ajk));
-                diag = diag - prod_re;
+                float _Complex ljk = a[(((long)j) * ((long)lda)) + k];  /* L[j][k] */
+                diag -= ((__real__ ljk) * (__real__ ljk)) + ((__imag__ ljk) * (__imag__ ljk));
             }
-            
-            if (diag <= 0.0F) {
-                return j + 1;  // Not positive definite
-            }
-            
+            if (diag <= 0.0F) { return j + 1; }
             float ljj = sqrtf(diag);
-            (__real__ a[j + (((long)j) * ((long)lda))]) = ljj;
-            (__imag__ a[j + (((long)j) * ((long)lda))]) = 0.0F;
-            
-            // Compute below-diagonal: A[i,j] = (A[i,j] - sum(A[i,k] * conj(A[j,k]) for k=0..j-1)) / A[j,j]
+            (__real__ a[(((long)j) * ((long)lda)) + j]) = ljj;
+            (__imag__ a[(((long)j) * ((long)lda)) + j]) = 0.0F;
+
+            /* Compute L[i][j] for i > j:
+             *   L[i][j] = (A[i][j] - sum_k L[i][k]*conj(L[j][k])) / L[j][j]  */
             for (int i = j + 1; i < n; i++) {
-                float _Complex aij = a[i + (((long)j) * ((long)lda))];
-                
+                float _Complex aij = a[(((long)i) * ((long)lda)) + j];   /* A[i][j] */
                 for (int k = 0; k < j; k++) {
-                    float _Complex aik = a[i + (((long)k) * ((long)lda))];
-                    float _Complex ajk = a[j + (((long)k) * ((long)lda))];
-                    float re = ((__real__ aik) * (__real__ ajk)) + ((__imag__ aik) * (__imag__ ajk));
-                    float im = ((__imag__ aik) * (__real__ ajk)) - ((__real__ aik) * (__imag__ ajk));
-                    (__real__ aij) = (__real__ aij) - re;
-                    (__imag__ aij) = (__imag__ aij) - im;
+                    float _Complex lik = a[(((long)i) * ((long)lda)) + k];  /* L[i][k] */
+                    float _Complex ljk = a[(((long)j) * ((long)lda)) + k];  /* L[j][k] */
+                    /* aij -= lik * conj(ljk) */
+                    float re = ((__real__ lik) * (__real__ ljk)) + ((__imag__ lik) * (__imag__ ljk));
+                    float im = ((__imag__ lik) * (__real__ ljk)) - ((__real__ lik) * (__imag__ ljk));
+                    (__real__ aij) -= re;
+                    (__imag__ aij) -= im;
                 }
-                
-                a[i + (((long)j) * ((long)lda))] = aij / ljj;
+                a[(((long)i) * ((long)lda)) + j] = aij / ljj;
             }
         }
     } else {
-        // Upper triangular Cholesky: A = U^H*U
+        /* Upper: A = U^H*U */
         for (int j = 0; j < n; j++) {
-            // Compute diagonal: A[j,j] = sqrt(A[j,j] - sum(A[k,j] * conj(A[k,j]) for k=0..j-1))
-            float _Complex ajj = a[j + (((long)j) * ((long)lda))];
-            float diag = (__real__ ajj);
-            
+            /* Compute U[j][j] = sqrt(real(A[j][j]) - sum_k |U[k][j]|^2) */
+            float diag = (__real__ a[(((long)j) * ((long)lda)) + j]);
             for (int k = 0; k < j; k++) {
-                float _Complex akj = a[k + (((long)j) * ((long)lda))];
-                float prod_re = ((__real__ akj) * (__real__ akj)) + ((__imag__ akj) * (__imag__ akj));
-                diag = diag - prod_re;
+                float _Complex ukj = a[(((long)k) * ((long)lda)) + j];  /* U[k][j] */
+                diag -= ((__real__ ukj) * (__real__ ukj)) + ((__imag__ ukj) * (__imag__ ukj));
             }
-            
-            if (diag <= 0.0F) {
-                return j + 1;  // Not positive definite
-            }
-            
+            if (diag <= 0.0F) { return j + 1; }
             float ujj = sqrtf(diag);
-            (__real__ a[j + (((long)j) * ((long)lda))]) = ujj;
-            (__imag__ a[j + (((long)j) * ((long)lda))]) = 0.0F;
-            
-            // Compute to the right: A[j,i] = (A[j,i] - sum(A[k,j] * conj(A[k,i]) for k=0..j-1)) / A[j,j]
+            (__real__ a[(((long)j) * ((long)lda)) + j]) = ujj;
+            (__imag__ a[(((long)j) * ((long)lda)) + j]) = 0.0F;
+
+            /* Compute U[j][i] for i > j:
+             *   U[j][i] = (A[j][i] - sum_k conj(U[k][j])*U[k][i]) / U[j][j]  */
             for (int i = j + 1; i < n; i++) {
-                float _Complex aji = a[j + (((long)i) * ((long)lda))];
-                
+                float _Complex aji = a[(((long)j) * ((long)lda)) + i];   /* A[j][i] */
                 for (int k = 0; k < j; k++) {
-                    float _Complex akj = a[k + (((long)j) * ((long)lda))];
-                    float _Complex aki = a[k + (((long)i) * ((long)lda))];
-                    float re = ((__real__ akj) * (__real__ aki)) + ((__imag__ akj) * (__imag__ aki));
-                    float im = ((__imag__ akj) * (__real__ aki)) - ((__real__ akj) * (__imag__ aki));
-                    (__real__ aji) = (__real__ aji) - re;
-                    (__imag__ aji) = (__imag__ aji) - im;
+                    float _Complex ukj = a[(((long)k) * ((long)lda)) + j];  /* U[k][j] */
+                    float _Complex uki = a[(((long)k) * ((long)lda)) + i];  /* U[k][i] */
+                    /* aji -= conj(ukj) * uki */
+                    float re = ((__real__ ukj) * (__real__ uki)) + ((__imag__ ukj) * (__imag__ uki));
+                    float im = ((__real__ ukj) * (__imag__ uki)) - ((__imag__ ukj) * (__real__ uki));
+                    (__real__ aji) -= re;
+                    (__imag__ aji) -= im;
                 }
-                
-                a[j + (((long)i) * ((long)lda))] = aji / ujj;
+                a[(((long)j) * ((long)lda)) + i] = aji / ujj;
             }
         }
     }
-    
     return 0;
 }
-

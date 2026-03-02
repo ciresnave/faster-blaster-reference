@@ -5,6 +5,7 @@
  * Phase 0 Day 3: Precision Infrastructure Implementation
  */
 
+#include "fbr_export.h"
 #include "faster-blaster/precision_config.h"
 #include <stdlib.h>
 #include <string.h>
@@ -13,7 +14,7 @@
  * MPFR CONFIGURATION INITIALIZATION
  * ============================================================================ */
 
-fb_mpfr_config_t fb_mpfr_config_default(void) {
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_default(void) {
     fb_mpfr_config_t config;
 
 #ifdef USE_GMP_MPFR
@@ -27,7 +28,7 @@ fb_mpfr_config_t fb_mpfr_config_default(void) {
     return config;
 }
 
-fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mode) {
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mode) {
     fb_mpfr_config_t config;
 
 #ifdef USE_GMP_MPFR
@@ -52,7 +53,7 @@ fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mod
  * HIGH PRECISION CONFIGURATION (Common use case)
  * ============================================================================ */
 
-fb_mpfr_config_t fb_mpfr_config_high(void) {
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_high(void) {
     /* Use extended precision (1024 bits) for ill-conditioned problems */
 #ifdef USE_GMP_MPFR
     return fb_mpfr_config_custom(1024, 0); /* FB_MPFR_PREC_EXTENDED */
@@ -65,14 +66,14 @@ fb_mpfr_config_t fb_mpfr_config_high(void) {
  * OPERATION CONFIGURATION FUNCTIONS (STUBS for Phase 0 Day 3)
  * ============================================================================ */
 
-fb_operation_config_t fb_operation_config_default(fb_precision_t precision) {
+FBR_EXPORT fb_operation_config_t fb_operation_config_default(fb_precision_t precision) {
     fb_operation_config_t config;
     config.precision = precision;
     config.mpfr_config = fb_mpfr_config_default();
     return config;
 }
 
-fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsigned long mpfr_precision) {
+FBR_EXPORT fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsigned long mpfr_precision) {
     fb_operation_config_t config;
     config.precision = precision;
     config.mpfr_config = fb_mpfr_config_custom(mpfr_precision, 0);
@@ -83,14 +84,14 @@ fb_operation_config_t fb_operation_config_custom(fb_precision_t precision, unsig
  * VALIDATION FUNCTIONS (STUBS for Phase 0 Day 3)
  * ============================================================================ */
 
-int fb_mpfr_config_validate(const fb_mpfr_config_t *config) {
+FBR_EXPORT int fb_mpfr_config_validate(const fb_mpfr_config_t *config) {
     if (!config)
         return 0;
     /* Basic validation: precision should be reasonable (53-4096 bits) */
     return (config->precision >= 53);
 }
 
-int fb_operation_config_validate(const fb_operation_config_t *config) {
+FBR_EXPORT int fb_operation_config_validate(const fb_operation_config_t *config) {
     if (!config)
         return 0;
     /* Validate precision type is valid and MPFR config if applicable */
@@ -104,7 +105,7 @@ int fb_operation_config_validate(const fb_operation_config_t *config) {
  * PRESET FUNCTIONS (STUBS for Phase 0 Day 3)
  * ============================================================================ */
 
-fb_operation_config_t fb_precision_get_preset(const char *preset_name) {
+FBR_EXPORT fb_operation_config_t fb_precision_get_preset(const char *preset_name) {
     fb_operation_config_t config = fb_operation_config_default(0);
 
     if (!preset_name) {
@@ -129,7 +130,7 @@ fb_operation_config_t fb_precision_get_preset(const char *preset_name) {
     return config;
 }
 
-int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count) {
+FBR_EXPORT int fb_precision_list_presets(fb_precision_preset_t *presets, int max_count) {
     if (!presets || max_count <= 0) {
         return 0;
     }

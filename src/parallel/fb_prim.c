@@ -14,7 +14,7 @@
  * 11.1 Aggregation — reduce / scan
  * ========================================================================= */
 
-fb_status_t fb_prim_reduce(int n, const float *input, float *result) {
+FBR_EXPORT fb_status_t fb_prim_reduce(int n, const float *input, float *result) {
     if (!input || !result || n <= 0) { return FB_STATUS_INVALID_ARG; }
     float sum = 0.0f, c = 0.0f; /* Kahan */
     for (int i = 0; i < n; i++) {
@@ -27,17 +27,17 @@ fb_status_t fb_prim_reduce(int n, const float *input, float *result) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_reduce_device(int n, const float *input, float *result) {
+FBR_EXPORT fb_status_t fb_prim_reduce_device(int n, const float *input, float *result) {
     return fb_prim_reduce(n, input, result);
 }
-fb_status_t fb_prim_reduce_block(int n, const float *input, float *result) {
+FBR_EXPORT fb_status_t fb_prim_reduce_block(int n, const float *input, float *result) {
     return fb_prim_reduce(n, input, result);
 }
-fb_status_t fb_prim_reduce_warp(int n, const float *input, float *result) {
+FBR_EXPORT fb_status_t fb_prim_reduce_warp(int n, const float *input, float *result) {
     return fb_prim_reduce(n, input, result);
 }
 
-fb_status_t fb_prim_reduce_by_key(int n, const int *keys, const float *values,
+FBR_EXPORT fb_status_t fb_prim_reduce_by_key(int n, const int *keys, const float *values,
                                    int *unique_keys, float *results, int *out_n) {
     if (!keys || !values || !unique_keys || !results || !out_n || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -59,14 +59,14 @@ fb_status_t fb_prim_reduce_by_key(int n, const int *keys, const float *values,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_scan_inclusive(int n, const float *input, float *output) {
+FBR_EXPORT fb_status_t fb_prim_scan_inclusive(int n, const float *input, float *output) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     output[0] = input[0];
     for (int i = 1; i < n; i++) { output[i] = output[i - 1] + input[i]; }
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_scan_exclusive(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_scan_exclusive(int n, const float *input, float *output,
                                     float init) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     output[0] = init;
@@ -74,7 +74,7 @@ fb_status_t fb_prim_scan_exclusive(int n, const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values,
+FBR_EXPORT fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values,
                                  float *output) {
     if (!keys || !values || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     output[0] = values[0];
@@ -88,14 +88,14 @@ fb_status_t fb_prim_scan_by_key(int n, const int *keys, const float *values,
  * 11.2 Transform
  * ========================================================================= */
 
-fb_status_t fb_prim_transform(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_transform(int n, const float *input, float *output,
                                fb_prim_unary_f op) {
     if (!input || !output || !op || n <= 0) { return FB_STATUS_INVALID_ARG; }
     for (int i = 0; i < n; i++) { output[i] = op(input[i]); }
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_transform_if(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_transform_if(int n, const float *input, float *output,
                                   fb_prim_unary_f op,
                                   fb_prim_pred_float_f pred) {
     if (!input || !output || !op || !pred || n <= 0) { return FB_STATUS_INVALID_ARG; }
@@ -109,7 +109,7 @@ fb_status_t fb_prim_transform_if(int n, const float *input, float *output,
  * 11.3 Select / Filter
  * ========================================================================= */
 
-fb_status_t fb_prim_select_flagged(int n, const float *input, const int *flags,
+FBR_EXPORT fb_status_t fb_prim_select_flagged(int n, const float *input, const int *flags,
                                     float *output, int *out_n) {
     if (!input || !flags || !output || !out_n || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -122,7 +122,7 @@ fb_status_t fb_prim_select_flagged(int n, const float *input, const int *flags,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_select_if(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_select_if(int n, const float *input, float *output,
                                int *out_n, fb_prim_pred_float_f pred) {
     if (!input || !output || !out_n || !pred || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -139,7 +139,7 @@ fb_status_t fb_prim_select_if(int n, const float *input, float *output,
  * 11.4 Unique
  * ========================================================================= */
 
-fb_status_t fb_prim_unique(int n, const float *input, float *output, int *out_n) {
+FBR_EXPORT fb_status_t fb_prim_unique(int n, const float *input, float *output, int *out_n) {
     if (!input || !output || !out_n || n <= 0) { return FB_STATUS_INVALID_ARG; }
     output[0] = input[0];
     int cnt = 1;
@@ -150,7 +150,7 @@ fb_status_t fb_prim_unique(int n, const float *input, float *output, int *out_n)
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_unique_by_key(int n, const float *keys, const float *values,
+FBR_EXPORT fb_status_t fb_prim_unique_by_key(int n, const float *keys, const float *values,
                                    float *keys_out, float *values_out, int *out_n) {
     if (!keys || !values || !keys_out || !values_out || !out_n || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -173,7 +173,7 @@ fb_status_t fb_prim_unique_by_key(int n, const float *keys, const float *values,
  * 11.5 Histogram
  * ========================================================================= */
 
-fb_status_t fb_prim_histogram_even(int n, const float *samples,
+FBR_EXPORT fb_status_t fb_prim_histogram_even(int n, const float *samples,
                                     int num_bins, float lower, float upper,
                                     int *histogram) {
     if (!samples || !histogram || n <= 0 || num_bins <= 0) {
@@ -191,7 +191,7 @@ fb_status_t fb_prim_histogram_even(int n, const float *samples,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_histogram_range(int n, const float *samples,
+FBR_EXPORT fb_status_t fb_prim_histogram_range(int n, const float *samples,
                                      int num_levels,
                                      const float *level_boundaries,
                                      int *histogram) {
@@ -222,7 +222,7 @@ static int _cmp_float_asc(const void *a, const void *b) {
     return (fa > fb) - (fa < fb);
 }
 
-fb_status_t fb_prim_sort_keys(int n, float *keys) {
+FBR_EXPORT fb_status_t fb_prim_sort_keys(int n, float *keys) {
     if (!keys || n <= 0) { return FB_STATUS_INVALID_ARG; }
     qsort(keys, (size_t)n, sizeof(float), _cmp_float_asc);
     return FB_STATUS_SUCCESS;
@@ -235,7 +235,7 @@ static int _cmp_pairs(const void *ai, const void *bi) {
     return (fa > fb2) - (fa < fb2);
 }
 
-fb_status_t fb_prim_sort_pairs(int n, float *keys, float *values) {
+FBR_EXPORT fb_status_t fb_prim_sort_pairs(int n, float *keys, float *values) {
     if (!keys || !values || n <= 0) { return FB_STATUS_INVALID_ARG; }
     int *idx = (int *)malloc((size_t)n * sizeof(int));
     if (!idx) { return FB_STATUS_ALLOC_FAILED; }
@@ -257,7 +257,7 @@ static int _cmp_u32(const void *a, const void *b) {
     return (int)(ua > ub) - (int)(ua < ub);
 }
 
-fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output,
+FBR_EXPORT fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output,
                                 int begin_bit, int end_bit) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     (void)begin_bit; (void)end_bit; /* reference ignores bit range */
@@ -266,20 +266,20 @@ fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_merge_sort(int n, float *input) {
+FBR_EXPORT fb_status_t fb_prim_merge_sort(int n, float *input) {
     if (!input || n <= 0) { return FB_STATUS_INVALID_ARG; }
     qsort(input, (size_t)n, sizeof(float), _cmp_float_asc);
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_partial_sort(int n, float *input, int k) {
+FBR_EXPORT fb_status_t fb_prim_partial_sort(int n, float *input, int k) {
     if (!input || n <= 0 || k <= 0) { return FB_STATUS_INVALID_ARG; }
     qsort(input, (size_t)n, sizeof(float), _cmp_float_asc);
     (void)k;
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_nth_element(int n, float *input, int nth) {
+FBR_EXPORT fb_status_t fb_prim_nth_element(int n, float *input, int nth) {
     if (!input || n <= 0 || nth < 0 || nth >= n) { return FB_STATUS_INVALID_ARG; }
     qsort(input, (size_t)n, sizeof(float), _cmp_float_asc);
     return FB_STATUS_SUCCESS;
@@ -289,7 +289,7 @@ fb_status_t fb_prim_nth_element(int n, float *input, int nth) {
  * 11.7 Partition
  * ========================================================================= */
 
-fb_status_t fb_prim_partition(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_partition(int n, const float *input, float *output,
                                int *n_selected, fb_prim_pred_float_f pred) {
     if (!input || !output || !n_selected || !pred || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -307,7 +307,7 @@ fb_status_t fb_prim_partition(int n, const float *input, float *output,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_partition_three_way(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_partition_three_way(int n, const float *input, float *output,
                                          float pivot, int *n_less, int *n_equal) {
     if (!input || !output || !n_less || !n_equal || n <= 0) {
         return FB_STATUS_INVALID_ARG;
@@ -340,7 +340,7 @@ fb_status_t fb_prim_partition_three_way(int n, const float *input, float *output
  * 11.8 Merge
  * ========================================================================= */
 
-fb_status_t fb_prim_merge(const float *in1, int n1,
+FBR_EXPORT fb_status_t fb_prim_merge(const float *in1, int n1,
                            const float *in2, int n2,
                            float *output) {
     if (!in1 || !in2 || !output || n1 < 0 || n2 < 0) { return FB_STATUS_INVALID_ARG; }
@@ -353,7 +353,7 @@ fb_status_t fb_prim_merge(const float *in1, int n1,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_merge_by_key(const float *keys1, const float *vals1, int n1,
+FBR_EXPORT fb_status_t fb_prim_merge_by_key(const float *keys1, const float *vals1, int n1,
                                   const float *keys2, const float *vals2, int n2,
                                   float *keys_out, float *vals_out) {
     if (!keys1 || !vals1 || !keys2 || !vals2 || !keys_out || !vals_out) {
@@ -376,14 +376,14 @@ fb_status_t fb_prim_merge_by_key(const float *keys1, const float *vals1, int n1,
  * 11.9 Adjacent Difference / Discontinuity
  * ========================================================================= */
 
-fb_status_t fb_prim_adjacent_difference(int n, const float *input, float *output) {
+FBR_EXPORT fb_status_t fb_prim_adjacent_difference(int n, const float *input, float *output) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     output[0] = input[0];
     for (int i = 1; i < n; i++) { output[i] = input[i] - input[i - 1]; }
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_discontinuity(int n, const float *input, int *flags) {
+FBR_EXPORT fb_status_t fb_prim_discontinuity(int n, const float *input, int *flags) {
     if (!input || !flags || n <= 0) { return FB_STATUS_INVALID_ARG; }
     flags[0] = 1; /* first element always starts a segment */
     for (int i = 1; i < n; i++) {
@@ -396,7 +396,7 @@ fb_status_t fb_prim_discontinuity(int n, const float *input, int *flags) {
  * 11.10 Data Exchange / Shuffle
  * ========================================================================= */
 
-fb_status_t fb_prim_exchange_block_to_striped(int n, const float *input,
+FBR_EXPORT fb_status_t fb_prim_exchange_block_to_striped(int n, const float *input,
                                                float *output, int block_size) {
     if (!input || !output || n <= 0 || block_size <= 0) { return FB_STATUS_INVALID_ARG; }
     int n_blocks = (n + block_size - 1) / block_size;
@@ -409,7 +409,7 @@ fb_status_t fb_prim_exchange_block_to_striped(int n, const float *input,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input,
+FBR_EXPORT fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input,
                                                float *output, int block_size) {
     if (!input || !output || n <= 0 || block_size <= 0) { return FB_STATUS_INVALID_ARG; }
     int n_blocks = (n + block_size - 1) / block_size;
@@ -422,7 +422,7 @@ fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int offset) {
+FBR_EXPORT fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int offset) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     for (int i = 0; i < n; i++) {
         int src = i - offset;
@@ -431,7 +431,7 @@ fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int off
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output,
                                     int offset) {
     if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     for (int i = 0; i < n; i++) {
@@ -445,19 +445,19 @@ fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output,
  * 11.11 Copy / Gather / Scatter
  * ========================================================================= */
 
-fb_status_t fb_prim_copy_if(int n, const float *input, float *output,
+FBR_EXPORT fb_status_t fb_prim_copy_if(int n, const float *input, float *output,
                              int *out_n, fb_prim_pred_float_f pred) {
     return fb_prim_select_if(n, input, output, out_n, pred);
 }
 
-fb_status_t fb_prim_gather(int n, const float *input, const int *indices,
+FBR_EXPORT fb_status_t fb_prim_gather(int n, const float *input, const int *indices,
                             float *output) {
     if (!input || !indices || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     for (int i = 0; i < n; i++) { output[i] = input[indices[i]]; }
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_prim_scatter(int n, const float *input, const int *indices,
+FBR_EXPORT fb_status_t fb_prim_scatter(int n, const float *input, const int *indices,
                              float *output, int out_size) {
     if (!input || !indices || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
     for (int i = 0; i < n; i++) {

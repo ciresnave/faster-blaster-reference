@@ -5,6 +5,7 @@
  * Phase 0 Day 3: Precision Infrastructure Implementation
  */
 
+#include "fbr_export.h"
 #include "faster-blaster/precision_dispatch.h"
 #include "faster-blaster/precision_types.h"
 #include <stdio.h>
@@ -19,7 +20,7 @@ static int dispatcher_initialized = 0;
  * INITIALIZATION & CLEANUP
  * ============================================================================ */
 
-fb_blas_status_t fb_precision_init(void) {
+FBR_EXPORT fb_blas_status_t fb_precision_init(void) {
     if (dispatcher_initialized) {
         return FB_SUCCESS;
     }
@@ -32,7 +33,7 @@ fb_blas_status_t fb_precision_init(void) {
     return FB_SUCCESS;
 }
 
-fb_blas_status_t fb_precision_cleanup(void) {
+FBR_EXPORT fb_blas_status_t fb_precision_cleanup(void) {
     if (!dispatcher_initialized) {
         return FB_SUCCESS;
     }
@@ -41,7 +42,7 @@ fb_blas_status_t fb_precision_cleanup(void) {
     return FB_SUCCESS;
 }
 
-int fb_precision_is_initialized(void) {
+FBR_EXPORT int fb_precision_is_initialized(void) {
     return dispatcher_initialized;
 }
 
@@ -57,7 +58,7 @@ unsigned long fb_precision_max_bits(void) {
 #endif
 }
 
-void fb_mpfr_version(int *major, int *minor, int *patch) {
+FBR_EXPORT void fb_mpfr_version(int *major, int *minor, int *patch) {
 #ifdef USE_GMP_MPFR
     if (major)
         *major = MPFR_VERSION_MAJOR;
@@ -75,7 +76,7 @@ void fb_mpfr_version(int *major, int *minor, int *patch) {
 #endif
 }
 
-void fb_gmp_version(int *major, int *minor, int *patch) {
+FBR_EXPORT void fb_gmp_version(int *major, int *minor, int *patch) {
 #ifdef USE_GMP_MPFR
     /* GMP doesn't provide version macros like these, so use 0 as placeholder */
     /* The actual version is available at runtime via __gmp_version string */
@@ -95,7 +96,7 @@ void fb_gmp_version(int *major, int *minor, int *patch) {
 #endif
 }
 
-int fb_precision_is_gmp_mpfr_enabled(void) {
+FBR_EXPORT int fb_precision_is_gmp_mpfr_enabled(void) {
 #ifdef USE_GMP_MPFR
     return 1;
 #else

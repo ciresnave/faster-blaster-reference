@@ -14,37 +14,37 @@ static float fb_gelu_scalar(float x) {
     return 0.5f * x * (1.0f + erff(x * 0.70710678f));
 }
 
-fb_status_t fb_gemm_fp8_e4m3(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fp8_e4m3(int M, int N, int K,
                               float alpha, const float *A, const float *B,
                               float beta, float *C) {
     return fb_lpgemm_fp32(M, N, K, alpha, A, B, beta, C);
 }
 
-fb_status_t fb_gemm_int4(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_int4(int M, int N, int K,
                           float alpha, const float *A, const float *B,
                           float beta, float *C) {
     return fb_lpgemm_fp32(M, N, K, alpha, A, B, beta, C);
 }
 
-fb_status_t fb_gemm_fused_bias_add(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_bias_add(int M, int N, int K,
                                     float alpha, const float *A, const float *B,
                                     float beta, float *C, const float *bias) {
     return fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
 }
 
-fb_status_t fb_gemm_fused_relu(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_relu(int M, int N, int K,
                                 float alpha, const float *A, const float *B,
                                 float beta, float *C, const float *bias) {
     return fb_gemm_bias_relu_fp32(M, N, K, alpha, A, B, beta, C, bias);
 }
 
-fb_status_t fb_gemm_fused_gelu(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_gelu(int M, int N, int K,
                                 float alpha, const float *A, const float *B,
                                 float beta, float *C, const float *bias) {
     return fb_gemm_bias_gelu_fp32(M, N, K, alpha, A, B, beta, C, bias);
 }
 
-fb_status_t fb_gemm_fused_silu(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_silu(int M, int N, int K,
                                 float alpha, const float *A, const float *B,
                                 float beta, float *C, const float *bias) {
     fb_status_t status = fb_gemm_bias_fp32(M, N, K, alpha, A, B, beta, C, bias);
@@ -57,13 +57,13 @@ fb_status_t fb_gemm_fused_silu(int M, int N, int K,
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_gemm_fused_swish(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_swish(int M, int N, int K,
                                  float alpha, const float *A, const float *B,
                                  float beta, float *C, const float *bias) {
     return fb_gemm_fused_silu(M, N, K, alpha, A, B, beta, C, bias);
 }
 
-fb_status_t fb_gemm_fused_scale_act(int M, int N, int K,
+FBR_EXPORT fb_status_t fb_gemm_fused_scale_act(int M, int N, int K,
                                      float alpha, const float *A, const float *B,
                                      float beta, float *C, const float *bias,
                                      float scale, int activation_type) {

@@ -8,6 +8,8 @@
 #ifndef FB_UNIFIED_H
 #define FB_UNIFIED_H
 
+#include "fbr_export.h"
+
 #include "blas_c23.h"
 #include "fb_rng.h" /* reuse fb_status_t */
 #include <stddef.h>
@@ -130,7 +132,7 @@ typedef enum {
  * @param c_data,ldc,stride_c  C matrix (output)
  * @param fparams     Optional fused operation parameters (may be NULL)
  */
-fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode, size_t batch_count,
+FBR_EXPORT fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode, size_t batch_count,
                             fb_fusion_t fusion, fb_fusion_t fusion2, fb_layout_t layout, fb_transpose_t trans_a,
                             fb_transpose_t trans_b, size_t m, size_t n, size_t k, const void *alpha, const void *a_data,
                             size_t lda, size_t stride_a, const void *b_data, size_t ldb, size_t stride_b,
@@ -157,7 +159,7 @@ fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode
  * @param mean_out    Optional output for computed mean (may be NULL)
  * @param var_out     Optional output for computed variance (may be NULL)
  */
-fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
+FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
                             size_t rows, size_t cols, size_t num_groups, float eps, const void *gamma,
                             const void *beta_p, void *mean_out, void *var_out);
 
@@ -177,7 +179,7 @@ fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, 
  * @param rows        Number of rows (for matrix reductions)
  * @param cols        Number of columns (for matrix reductions)
  */
-fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t precision, const void *input, size_t n, void *result,
+FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t precision, const void *input, size_t n, void *result,
                                  int axis, size_t rows, size_t cols);
 
 #ifdef __cplusplus

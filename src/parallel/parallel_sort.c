@@ -19,7 +19,7 @@ static void radix_sort_u32_pass(uint32_t *in, uint32_t *out, int n, int shift) {
     for (int i = 0; i < n; ++i) out[pfx[(in[i] >> shift) & 0xFF]++] = in[i];
 }
 
-fb_status_t fb_sort_u32(int n, uint32_t *keys) {
+FBR_EXPORT fb_status_t fb_sort_u32(int n, uint32_t *keys) {
     uint32_t *tmp = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
     radix_sort_u32_pass(keys, tmp, n, 0);
@@ -39,7 +39,7 @@ static void radix_sort_u64_pass(uint64_t *in, uint64_t *out, int n, int shift) {
     for (int i = 0; i < n; ++i) out[pfx[(in[i] >> shift) & 0xFF]++] = in[i];
 }
 
-fb_status_t fb_sort_u64(int n, uint64_t *keys) {
+FBR_EXPORT fb_status_t fb_sort_u64(int n, uint64_t *keys) {
     uint64_t *tmp = (uint64_t *)malloc((size_t)n * sizeof(uint64_t));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
     uint64_t *src = keys, *dst = tmp;
@@ -77,7 +77,7 @@ static int cmp_kv_ii(const void *a, const void *b) {
     return (ka > kb) - (ka < kb);
 }
 
-fb_status_t fb_sort_by_key_s(int n, float *keys, float *values) {
+FBR_EXPORT fb_status_t fb_sort_by_key_s(int n, float *keys, float *values) {
     kv_ff *kv = (kv_ff *)malloc((size_t)n * sizeof(kv_ff));
     if (!kv) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { kv[i].key = keys[i]; kv[i].val = values[i]; }
@@ -86,7 +86,7 @@ fb_status_t fb_sort_by_key_s(int n, float *keys, float *values) {
     free(kv);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sort_by_key_d(int n, double *keys, double *values) {
+FBR_EXPORT fb_status_t fb_sort_by_key_d(int n, double *keys, double *values) {
     kv_dd *kv = (kv_dd *)malloc((size_t)n * sizeof(kv_dd));
     if (!kv) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { kv[i].key = keys[i]; kv[i].val = values[i]; }
@@ -95,7 +95,7 @@ fb_status_t fb_sort_by_key_d(int n, double *keys, double *values) {
     free(kv);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sort_by_key_u32(int n, uint32_t *keys, uint32_t *values) {
+FBR_EXPORT fb_status_t fb_sort_by_key_u32(int n, uint32_t *keys, uint32_t *values) {
     kv_uu *kv = (kv_uu *)malloc((size_t)n * sizeof(kv_uu));
     if (!kv) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { kv[i].key = keys[i]; kv[i].val = values[i]; }
@@ -104,7 +104,7 @@ fb_status_t fb_sort_by_key_u32(int n, uint32_t *keys, uint32_t *values) {
     free(kv);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_sort_by_key_i32(int n, int32_t *keys, int32_t *values) {
+FBR_EXPORT fb_status_t fb_sort_by_key_i32(int n, int32_t *keys, int32_t *values) {
     kv_ii *kv = (kv_ii *)malloc((size_t)n * sizeof(kv_ii));
     if (!kv) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { kv[i].key = keys[i]; kv[i].val = values[i]; }
@@ -129,7 +129,7 @@ static int cmp_idx_sd(const void *a, const void *b) {
     return (va > vb) - (va < vb);
 }
 
-fb_status_t fb_argsort_s(int n, const float *x, int *idx_out) {
+FBR_EXPORT fb_status_t fb_argsort_s(int n, const float *x, int *idx_out) {
     idx_sf *tmp = (idx_sf *)malloc((size_t)n * sizeof(idx_sf));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { tmp[i].idx = i; tmp[i].sv = x[i]; }
@@ -138,7 +138,7 @@ fb_status_t fb_argsort_s(int n, const float *x, int *idx_out) {
     free(tmp);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_argsort_d(int n, const double *x, int *idx_out) {
+FBR_EXPORT fb_status_t fb_argsort_d(int n, const double *x, int *idx_out) {
     idx_sd *tmp = (idx_sd *)malloc((size_t)n * sizeof(idx_sd));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
     for (int i = 0; i < n; ++i) { tmp[i].idx = i; tmp[i].sd = x[i]; }
@@ -165,7 +165,7 @@ static int cmp_topk_d_desc(const void *a, const void *b) {
     return (va < vb) - (va > vb); /* descending */
 }
 
-fb_status_t fb_topk_s(int n, int k, const float *x, float *k_vals, int *k_idx) {
+FBR_EXPORT fb_status_t fb_topk_s(int n, int k, const float *x, float *k_vals, int *k_idx) {
     if (k <= 0 || k > n || !x || !k_vals || !k_idx) return FB_STATUS_INVALID_ARG;
     kv_topk_s *tmp = (kv_topk_s *)malloc((size_t)n * sizeof(kv_topk_s));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
@@ -175,7 +175,7 @@ fb_status_t fb_topk_s(int n, int k, const float *x, float *k_vals, int *k_idx) {
     free(tmp);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_topk_d(int n, int k, const double *x, double *k_vals, int *k_idx) {
+FBR_EXPORT fb_status_t fb_topk_d(int n, int k, const double *x, double *k_vals, int *k_idx) {
     if (k <= 0 || k > n || !x || !k_vals || !k_idx) return FB_STATUS_INVALID_ARG;
     kv_topk_d *tmp = (kv_topk_d *)malloc((size_t)n * sizeof(kv_topk_d));
     if (!tmp) return FB_STATUS_ALLOC_FAILED;
@@ -190,7 +190,7 @@ fb_status_t fb_topk_d(int n, int k, const double *x, double *k_vals, int *k_idx)
  * Unique: copy sorted array to out, deduplicating consecutively equal items.
  * Returns count in *out_n.
  * ========================================================================= */
-fb_status_t fb_unique_u32(int n, const uint32_t *in, uint32_t *out, int *out_n) {
+FBR_EXPORT fb_status_t fb_unique_u32(int n, const uint32_t *in, uint32_t *out, int *out_n) {
     if (!in || !out || !out_n || n < 0) return FB_STATUS_INVALID_ARG;
     if (n == 0) { *out_n = 0; return FB_STATUS_SUCCESS; }
     int cnt = 0;
@@ -200,7 +200,7 @@ fb_status_t fb_unique_u32(int n, const uint32_t *in, uint32_t *out, int *out_n) 
     *out_n = cnt;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_unique_i32(int n, const int32_t *in, int32_t *out, int *out_n) {
+FBR_EXPORT fb_status_t fb_unique_i32(int n, const int32_t *in, int32_t *out, int *out_n) {
     if (!in || !out || !out_n || n < 0) return FB_STATUS_INVALID_ARG;
     if (n == 0) { *out_n = 0; return FB_STATUS_SUCCESS; }
     int cnt = 0;

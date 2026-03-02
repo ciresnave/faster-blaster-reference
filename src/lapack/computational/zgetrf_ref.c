@@ -66,20 +66,36 @@ int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
             }
         }
         
-        /* Check for zero pivot */
-        if (pivot_val < 1e-30) {  /* Tolerance for zero pivot */
+        /* Check for zero pivot — test the actual diagonal element directly to
+         * avoid false positives from magnitude underflow: for scale ~1e-280 F64
+         * values, re*re underflows to 0.0 before sqrt(), giving pivot_val == 0
+         * even though the element is nonzero.  Match dgetrf_ref behaviour. */
+        if (__real__ a[idx_diag] == 0.0 && __imag__ a[idx_diag] == 0.0) {
             if (info == 0) {
                 info = i + 1;  /* Record first singular column */
             }
             continue;
         }
         
-        /* Compute multipliers L[i+1:m, i] = A[i+1:m, i] / A[i, i] */
+        /* Compute multipliers L[i+1:m, i] = A[i+1:m, i] / A[i, i]
+         * Use Kahan-style robust complex inversion to avoid underflow from
+         * squaring: if |re| >= |im|, t=im/re, inv = (1 - t*j) / (re*(1+t^2))
+         * else t=re/im, inv = (t - j) / (im*(1+t^2)).  No squaring of tiny
+         * values; intermediate results stay representable as double. */
         double _Complex pivot_inv;
         double _Complex diag = a[idx_diag];
-        double diag_mag_sq = ((__real__ diag) * (__real__ diag)) + ((__imag__ diag) * (__imag__ diag));
-        (__real__ pivot_inv) = (__real__ diag) / diag_mag_sq;
-        (__imag__ pivot_inv) = -((__imag__ diag)) / diag_mag_sq;
+        double dr = __real__ diag, di = __imag__ diag;
+        if (fabs(dr) >= fabs(di)) {
+            double t = di / dr;
+            double s = 1.0 / (dr * (1.0 + t * t));
+            __real__ pivot_inv =  s;
+            __imag__ pivot_inv = -t * s;
+        } else {
+            double t = dr / di;
+            double s = 1.0 / (di * (1.0 + t * t));
+            __real__ pivot_inv =  t * s;
+            __imag__ pivot_inv = -s;
+        }
         
         for (int j = i + 1; j < m; j++) {
             long idx = (((long)j) * ((long)lda)) + ((long)i);  /* a[j,i] */

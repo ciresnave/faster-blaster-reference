@@ -31,7 +31,7 @@ static void mean_var_d(const double *x, int n, double *mu_out, double *var_out) 
     *var_out = s2 / n - mu * mu;
 }
 
-fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
+FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
                             size_t rows, size_t cols, size_t num_groups, float eps, const void *gamma,
                             const void *beta_p, void *mean_out, void *var_out) {
     /* Adapt to internal variable names used by the body below */

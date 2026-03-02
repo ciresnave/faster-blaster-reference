@@ -42,21 +42,21 @@ static int poisson_sample(fb_rng_state_t *s, double lambda) {
     }
 }
 
-fb_status_t fb_rng_s_poisson(fb_rng_state_t *s, int n, float lambda, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_poisson(fb_rng_state_t *s, int n, float lambda, float *out) {
     if (!s || !out || n < 0 || lambda < 0.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (float)poisson_sample(s, (double)lambda);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_poisson(fb_rng_state_t *s, int n, double lambda, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_poisson(fb_rng_state_t *s, int n, double lambda, double *out) {
     if (!s || !out || n < 0 || lambda < 0.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (double)poisson_sample(s, lambda);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_poisson(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_poisson(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -68,7 +68,7 @@ fb_status_t fb_rng_c_poisson(fb_rng_state_t *s, int n, float _Complex lambda, fl
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_poisson(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_poisson(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -114,21 +114,21 @@ static int binomial_sample(fb_rng_state_t *s, int n_trials, double p) {
     return k;
 }
 
-fb_status_t fb_rng_s_binomial(fb_rng_state_t *s, int n, int n_trials, float p, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_binomial(fb_rng_state_t *s, int n, int n_trials, float p, float *out) {
     if (!s || !out || n < 0 || p < 0.0f || p > 1.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (float)binomial_sample(s, n_trials, (double)p);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_binomial(fb_rng_state_t *s, int n, int n_trials, double p, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_binomial(fb_rng_state_t *s, int n, int n_trials, double p, double *out) {
     if (!s || !out || n < 0 || p < 0.0 || p > 1.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (double)binomial_sample(s, n_trials, p);
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_binomial(fb_rng_state_t *s, int n, int n_trials, float _Complex p, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_binomial(fb_rng_state_t *s, int n, int n_trials, float _Complex p, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -138,7 +138,7 @@ fb_status_t fb_rng_c_binomial(fb_rng_state_t *s, int n, int n_trials, float _Com
     }
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_binomial(fb_rng_state_t *s, int n, int n_trials, double _Complex p, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_binomial(fb_rng_state_t *s, int n, int n_trials, double _Complex p, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
@@ -151,28 +151,28 @@ fb_status_t fb_rng_z_binomial(fb_rng_state_t *s, int n, int n_trials, double _Co
 /* =========================================================================
  * Bernoulli:  X = 1 if U < p, else 0
  * ========================================================================= */
-fb_status_t fb_rng_s_bernoulli(fb_rng_state_t *s, int n, float p, float *out) {
+FBR_EXPORT fb_status_t fb_rng_s_bernoulli(fb_rng_state_t *s, int n, float p, float *out) {
     if (!s || !out || n < 0 || p < 0.0f || p > 1.0f)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (fb_rng_next_float(s) < p) ? 1.0f : 0.0f;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_d_bernoulli(fb_rng_state_t *s, int n, double p, double *out) {
+FBR_EXPORT fb_status_t fb_rng_d_bernoulli(fb_rng_state_t *s, int n, double p, double *out) {
     if (!s || !out || n < 0 || p < 0.0 || p > 1.0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (fb_rng_next_double(s) < p) ? 1.0 : 0.0;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_c_bernoulli(fb_rng_state_t *s, int n, float _Complex p, float _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_c_bernoulli(fb_rng_state_t *s, int n, float _Complex p, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)
         out[i] = (fb_rng_next_float(s) < crealf(p)) ? 1.0f : 0.0f;
     return FB_STATUS_SUCCESS;
 }
-fb_status_t fb_rng_z_bernoulli(fb_rng_state_t *s, int n, double _Complex p, double _Complex *out) {
+FBR_EXPORT fb_status_t fb_rng_z_bernoulli(fb_rng_state_t *s, int n, double _Complex p, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i)

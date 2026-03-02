@@ -64,7 +64,7 @@ static void philox4x32_bump_key(uint32_t key[2]) {
 }
 
 /* Generate next 4 uint32 from Philox state */
-void fb_rng_philox_next4(fb_rng_impl_t *s, uint32_t out[4]) {
+FBR_EXPORT void fb_rng_philox_next4(fb_rng_impl_t *s, uint32_t out[4]) {
     uint32_t key[2] = {s->philox.key[0], s->philox.key[1]};
     memcpy(out, s->philox.ctr, 4 * sizeof(uint32_t));
     for (int round = 0; round < 10; ++round) {
@@ -140,7 +140,7 @@ uint32_t fb_rng_next_u32(fb_rng_state_t *state) {
 }
 
 /* 52-bit mantissa population for double U[0,1) */
-double fb_rng_next_double(fb_rng_state_t *state) {
+FBR_EXPORT double fb_rng_next_double(fb_rng_state_t *state) {
     uint64_t hi = fb_rng_next_u32(state);
     uint64_t lo = fb_rng_next_u32(state);
     uint64_t bits = (hi << 20) | (lo >> 12);
@@ -153,7 +153,7 @@ double fb_rng_next_double(fb_rng_state_t *state) {
     return u.d - 1.0;
 }
 
-float fb_rng_next_float(fb_rng_state_t *state) {
+FBR_EXPORT float fb_rng_next_float(fb_rng_state_t *state) {
     uint32_t bits = fb_rng_next_u32(state) >> 9;
     union {
         uint32_t u;
@@ -166,7 +166,7 @@ float fb_rng_next_float(fb_rng_state_t *state) {
 /* =========================================================================
  * Public API
  * ========================================================================= */
-fb_status_t fb_rng_create_philox(fb_rng_state_t **out, uint64_t seed) {
+FBR_EXPORT fb_status_t fb_rng_create_philox(fb_rng_state_t **out, uint64_t seed) {
     fb_rng_impl_t *s = (fb_rng_impl_t *)calloc(1, sizeof *s);
     if (!s)
         return FB_STATUS_ALLOC_FAILED;
@@ -177,7 +177,7 @@ fb_status_t fb_rng_create_philox(fb_rng_state_t **out, uint64_t seed) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_rng_create_mt19937(fb_rng_state_t **out, uint64_t seed) {
+FBR_EXPORT fb_status_t fb_rng_create_mt19937(fb_rng_state_t **out, uint64_t seed) {
     fb_rng_impl_t *s = (fb_rng_impl_t *)calloc(1, sizeof *s);
     if (!s)
         return FB_STATUS_ALLOC_FAILED;
@@ -187,7 +187,7 @@ fb_status_t fb_rng_create_mt19937(fb_rng_state_t **out, uint64_t seed) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_rng_create_pcg(fb_rng_state_t **out, uint64_t seed) {
+FBR_EXPORT fb_status_t fb_rng_create_pcg(fb_rng_state_t **out, uint64_t seed) {
     fb_rng_impl_t *s = (fb_rng_impl_t *)calloc(1, sizeof *s);
     if (!s)
         return FB_STATUS_ALLOC_FAILED;
@@ -201,7 +201,7 @@ fb_status_t fb_rng_create_pcg(fb_rng_state_t **out, uint64_t seed) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_rng_create(fb_rng_state_t **out, fb_rng_type_t type, uint64_t seed) {
+FBR_EXPORT fb_status_t fb_rng_create(fb_rng_state_t **out, fb_rng_type_t type, uint64_t seed) {
     switch (type) {
     case FB_RNG_PHILOX4X32_10:
         return fb_rng_create_philox(out, seed);
@@ -213,7 +213,7 @@ fb_status_t fb_rng_create(fb_rng_state_t **out, fb_rng_type_t type, uint64_t see
     return FB_STATUS_NOT_SUPPORTED;
 }
 
-fb_status_t fb_rng_set_seed(fb_rng_state_t *state, uint64_t seed) {
+FBR_EXPORT fb_status_t fb_rng_set_seed(fb_rng_state_t *state, uint64_t seed) {
     fb_rng_impl_t *s = IMPL(state);
     switch (s->type) {
     case FB_RNG_PHILOX4X32_10:
@@ -236,7 +236,7 @@ fb_status_t fb_rng_set_seed(fb_rng_state_t *state, uint64_t seed) {
     return FB_STATUS_SUCCESS;
 }
 
-fb_status_t fb_rng_skip_ahead(fb_rng_state_t *state, uint64_t count) {
+FBR_EXPORT fb_status_t fb_rng_skip_ahead(fb_rng_state_t *state, uint64_t count) {
     /* For Philox, advance counter directly (exact) */
     fb_rng_impl_t *s = IMPL(state);
     if (s->type == FB_RNG_PHILOX4X32_10) {
@@ -254,11 +254,11 @@ fb_status_t fb_rng_skip_ahead(fb_rng_state_t *state, uint64_t count) {
     return FB_STATUS_SUCCESS;
 }
 
-size_t fb_rng_get_state_size(fb_rng_type_t type) {
+FBR_EXPORT size_t fb_rng_get_state_size(fb_rng_type_t type) {
     (void)type;
     return sizeof(fb_rng_impl_t);
 }
 
-void fb_rng_destroy(fb_rng_state_t *state) {
+FBR_EXPORT void fb_rng_destroy(fb_rng_state_t *state) {
     free(state);
 }

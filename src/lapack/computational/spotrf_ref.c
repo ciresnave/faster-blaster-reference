@@ -1,104 +1,63 @@
-﻿#include "../include/complex_math_builtins.h"
+#include <math.h>
+#include "../../../include/complex_math_builtins.h"
 /**
- * SPOTRF - Compute Cholesky factorization of symmetric positive-definite matrix (single precision)
- *
- * Computes the Cholesky factorization A = L*L^T where L is lower triangular
- * Input matrix A is overwritten with L
- *
- * Parameters:
- *  uplo  - 'L' for lower, 'U' for upper factorization
- *  n     - Order of matrix A
- *  a     - Matrix A, dimension (lda, n)
- *  lda   - Leading dimension of A
- *
- * Returns:
- *  0 on success
- *  k > 0 if A is not positive definite (diagonal at position k is not positive)
+ * SPOTRF - Cholesky factorization of symmetric positive-definite matrix (single precision)
+ * Row-major storage: element (row,col) at a[row*lda + col].
  */
 int spotrf_ref(char uplo, int n, float *a, int lda) {
-    if (uplo != 'L' && uplo != 'U') {
-        return -1;  // Invalid uplo
-    }
-    
-    if (n < 0) {
-        return -2;  // Invalid n
-    }
-    
-    if (lda < ((n > 1) ? n : 1)) {
-        return -4;  // Invalid lda
-    }
-    
-    if (n == 0) {
-        return 0;
-    }
-    
+    if (uplo != 'L' && uplo != 'U') { return -1; }
+    if (n < 0) { return -2; }
+    if (lda < ((n > 1) ? n : 1)) { return -4; }
+    if (n == 0) { return 0; }
+
     if (uplo == 'L') {
-        // Lower triangular Cholesky: A = L*L^T
+        /* Lower triangular: A = L*L^T, store L in lower triangle */
         for (int j = 0; j < n; j++) {
-            // Compute A[j,j] = sqrt(A[j,j] - sum(A[j,k]^2 for k=0..j-1))
-            float diag = a[j + (((long)j) * ((long)lda))];
-            
+            /* Compute L[j][j] = sqrt(A[j][j] - sum_k L[j][k]^2) */
+            float diag = a[(((long)j) * ((long)lda)) + j];
             for (int k = 0; k < j; k++) {
-                float ajk = a[j + (((long)k) * ((long)lda))];
-                diag = diag - (ajk * ajk);
+                float ljk = a[(((long)j) * ((long)lda)) + k];  /* L[j][k] */
+                diag = diag - (ljk * ljk);
             }
-            
-            if (diag <= 0.0F) {
-                return j + 1;  // Not positive definite
-            }
-            
+            if (diag <= 0.0F) { return j + 1; }
             float ljj = sqrtf(diag);
-            a[j + (((long)j) * ((long)lda))] = ljj;
-            
-            // Compute A[i,j] = (A[i,j] - sum(A[i,k] * A[j,k] for k=0..j-1)) / A[j,j]
-            // for i = j+1 .. n-1
+            a[(((long)j) * ((long)lda)) + j] = ljj;
+
+            /* Compute L[i][j] for i > j */
             for (int i = j + 1; i < n; i++) {
-                float aij = a[i + (((long)j) * ((long)lda))];
-                
+                float aij = a[(((long)i) * ((long)lda)) + j];  /* A[i][j] */
                 for (int k = 0; k < j; k++) {
-                    float aik = a[i + (((long)k) * ((long)lda))];
-                    float ajk = a[j + (((long)k) * ((long)lda))];
-                    aij = aij - (aik * ajk);
+                    float lik = a[(((long)i) * ((long)lda)) + k];  /* L[i][k] */
+                    float ljk = a[(((long)j) * ((long)lda)) + k];  /* L[j][k] */
+                    aij = aij - (lik * ljk);
                 }
-                
-                a[i + (((long)j) * ((long)lda))] = aij / ljj;
+                a[(((long)i) * ((long)lda)) + j] = aij / ljj;
             }
         }
     } else {
-        // Upper triangular Cholesky: A = U^T*U
+        /* Upper triangular: A = U^T*U, store U in upper triangle */
         for (int j = 0; j < n; j++) {
-            // Compute A[j,j] = sqrt(A[j,j] - sum(A[k,j]^2 for k=0..j-1))
-            float diag = a[j + (((long)j) * ((long)lda))];
-            
+            /* Compute U[j][j] = sqrt(A[j][j] - sum_k U[k][j]^2) */
+            float diag = a[(((long)j) * ((long)lda)) + j];
             for (int k = 0; k < j; k++) {
-                float akj = a[k + (((long)j) * ((long)lda))];
-                diag = diag - (akj * akj);
+                float ukj = a[(((long)k) * ((long)lda)) + j];  /* U[k][j] */
+                diag = diag - (ukj * ukj);
             }
-            
-            if (diag <= 0.0F) {
-                return j + 1;  // Not positive definite
-            }
-            
+            if (diag <= 0.0F) { return j + 1; }
             float ujj = sqrtf(diag);
-            a[j + (((long)j) * ((long)lda))] = ujj;
-            
-            // Compute A[j,i] = (A[j,i] - sum(A[k,j] * A[k,i] for k=0..j-1)) / A[j,j]
-            // for i = j+1 .. n-1
+            a[(((long)j) * ((long)lda)) + j] = ujj;
+
+            /* Compute U[j][i] for i > j */
             for (int i = j + 1; i < n; i++) {
-                float aji = a[j + (((long)i) * ((long)lda))];
-                
+                float aji = a[(((long)j) * ((long)lda)) + i];  /* A[j][i] */
                 for (int k = 0; k < j; k++) {
-                    float akj = a[k + (((long)j) * ((long)lda))];
-                    float aki = a[k + (((long)i) * ((long)lda))];
-                    aji = aji - (akj * aki);
+                    float ukj = a[(((long)k) * ((long)lda)) + j];  /* U[k][j] */
+                    float uki = a[(((long)k) * ((long)lda)) + i];  /* U[k][i] */
+                    aji = aji - (ukj * uki);
                 }
-                
-                a[j + (((long)i) * ((long)lda))] = aji / ujj;
+                a[(((long)j) * ((long)lda)) + i] = aji / ujj;
             }
         }
     }
-    
     return 0;
 }
-
-

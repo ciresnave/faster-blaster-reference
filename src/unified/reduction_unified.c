@@ -8,7 +8,7 @@
 #include "fb_unified.h"
 #include <float.h>
 
-fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t precision, const void *input, size_t n, void *result,
+FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t precision, const void *input, size_t n, void *result,
                                  int axis, size_t rows, size_t cols) {
     const void *x = input;
     void *y = result;

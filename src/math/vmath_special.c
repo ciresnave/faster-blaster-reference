@@ -68,16 +68,16 @@ static float fb_erfinvf_scalar(float x) {
 }
 
 /* -------- erf -------- */
-void fb_vserf(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vserf(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = erff(x[i]);
 }
-void fb_vderf(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vderf(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = erf(x[i]);
 }
 /* Complex erf: w(z) formulation — real part is erf on real axis, use Faddeeva-style approx */
-void fb_vcerf(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcerf(int n, const float _Complex *x, float _Complex *y) {
     for (int i = 0; i < n; i++) {
         float re = crealf(x[i]), im = cimagf(x[i]);
         /* For purely real input, use erff directly */
@@ -99,7 +99,7 @@ void fb_vcerf(int n, const float _Complex *x, float _Complex *y) {
         y[i] = (float)creal(result) + (float)cimag(result) * _Complex_I;
     }
 }
-void fb_vzerf(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzerf(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++) {
         double re = creal(x[i]), im = cimag(x[i]);
         if (im == 0.0) {
@@ -118,21 +118,21 @@ void fb_vzerf(int n, const double _Complex *x, double _Complex *y) {
 }
 
 /* -------- erfc -------- */
-void fb_vserfc(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vserfc(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = erfcf(x[i]);
 }
-void fb_vderfc(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vderfc(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = erfc(x[i]);
 }
-void fb_vcerfc(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcerfc(int n, const float _Complex *x, float _Complex *y) {
     float _Complex one = 1.0f + 0.0f * _Complex_I;
     fb_vcerf(n, x, y);
     for (int i = 0; i < n; i++)
         y[i] = one - y[i];
 }
-void fb_vzerfc(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzerfc(int n, const double _Complex *x, double _Complex *y) {
     double _Complex one = 1.0 + 0.0 * _Complex_I;
     fb_vzerf(n, x, y);
     for (int i = 0; i < n; i++)
@@ -140,15 +140,15 @@ void fb_vzerfc(int n, const double _Complex *x, double _Complex *y) {
 }
 
 /* -------- erfinv -------- */
-void fb_vserfinv(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vserfinv(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_erfinvf_scalar(x[i]);
 }
-void fb_vderfinv(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vderfinv(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_erfinv_scalar(x[i]);
 }
-void fb_vcerfinv(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcerfinv(int n, const float _Complex *x, float _Complex *y) {
     /* Newton: z_{k+1} = z_k - (erf(z_k)-x) / (2/sqrt(pi) * exp(-z_k^2)) */
     for (int i = 0; i < n; i++) {
         float _Complex z = crealf(x[i]) + 0.0f * _Complex_I; /* initial guess from real part */
@@ -163,7 +163,7 @@ void fb_vcerfinv(int n, const float _Complex *x, float _Complex *y) {
         y[i] = z;
     }
 }
-void fb_vzerfinv(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzerfinv(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++) {
         double _Complex z = creal(x[i]) + 0.0 * _Complex_I;
         double sq_pi = 1.7724538509055159;
@@ -200,42 +200,42 @@ static double_complex lanczos_gamma(double_complex z) {
     return sqrt(2.0 * 3.14159265358979323846) * cpow(t, z + 0.5) * cexp(-t) * x2;
 }
 
-void fb_vsgamma(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vsgamma(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)tgamma((double)x[i]);
 }
-void fb_vdgamma(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdgamma(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = tgamma(x[i]);
 }
-void fb_vcgamma(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcgamma(int n, const float _Complex *x, float _Complex *y) {
     for (int i = 0; i < n; i++) {
         double_complex z = (double)crealf(x[i]) + (double)cimagf(x[i]) * _Complex_I;
         double_complex g = lanczos_gamma(z);
         y[i] = (float)creal(g) + (float)cimag(g) * _Complex_I;
     }
 }
-void fb_vzgamma(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzgamma(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++)
         y[i] = lanczos_gamma(x[i]);
 }
 
-void fb_vslgamma(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vslgamma(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)lgamma((double)x[i]);
 }
-void fb_vdlgamma(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdlgamma(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = lgamma(x[i]);
 }
-void fb_vclgamma(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vclgamma(int n, const float _Complex *x, float _Complex *y) {
     for (int i = 0; i < n; i++) {
         double_complex z = (double)crealf(x[i]) + (double)cimagf(x[i]) * _Complex_I;
         double_complex g = clog(lanczos_gamma(z));
         y[i] = (float)creal(g) + (float)cimag(g) * _Complex_I;
     }
 }
-void fb_vzlgamma(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzlgamma(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++)
         y[i] = clog(lanczos_gamma(x[i]));
 }
@@ -322,15 +322,15 @@ static double fb_y1_f(double x) {
     return sqrt(0.636619772367581343 / x) * (sin(xx) * p1 + z * cos(xx) * q1);
 }
 
-void fb_vsj0(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vsj0(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)fb_j0_f((double)x[i]);
 }
-void fb_vdj0(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdj0(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_j0_f(x[i]);
 }
-void fb_vcj0(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcj0(int n, const float _Complex *x, float _Complex *y) {
     /* J0(z) = sum_{k=0}^inf (-1)^k (z/2)^(2k) / (k!)^2 */
     for (int i = 0; i < n; i++) {
         double _Complex z = (double)crealf(x[i]) + (double)cimagf(x[i]) * _Complex_I;
@@ -343,7 +343,7 @@ void fb_vcj0(int n, const float _Complex *x, float _Complex *y) {
         y[i] = (float)creal(s) + (float)cimag(s) * _Complex_I;
     }
 }
-void fb_vzj0(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzj0(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++) {
         double _Complex s = 1.0, term = 1.0;
         double _Complex zh = -x[i] * x[i] * 0.25;
@@ -354,15 +354,15 @@ void fb_vzj0(int n, const double _Complex *x, double _Complex *y) {
         y[i] = s;
     }
 }
-void fb_vsj1(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vsj1(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)fb_j1_f((double)x[i]);
 }
-void fb_vdj1(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdj1(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_j1_f(x[i]);
 }
-void fb_vcj1(int n, const float _Complex *x, float _Complex *y) {
+FBR_EXPORT void fb_vcj1(int n, const float _Complex *x, float _Complex *y) {
     /* J1(z) = (z/2) * sum_{k=0}^inf (-1)^k (z/2)^(2k) / (k! (k+1)!) */
     for (int i = 0; i < n; i++) {
         double _Complex z = (double)crealf(x[i]) + (double)cimagf(x[i]) * _Complex_I;
@@ -376,7 +376,7 @@ void fb_vcj1(int n, const float _Complex *x, float _Complex *y) {
         y[i] = (float)creal(r) + (float)cimag(r) * _Complex_I;
     }
 }
-void fb_vzj1(int n, const double _Complex *x, double _Complex *y) {
+FBR_EXPORT void fb_vzj1(int n, const double _Complex *x, double _Complex *y) {
     for (int i = 0; i < n; i++) {
         double _Complex s = 1.0, term = 1.0;
         double _Complex zh = -x[i] * x[i] * 0.25;
@@ -388,19 +388,19 @@ void fb_vzj1(int n, const double _Complex *x, double _Complex *y) {
     }
 }
 
-void fb_vsy0(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vsy0(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)fb_y0_f((double)x[i]);
 }
-void fb_vdy0(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdy0(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_y0_f(x[i]);
 }
-void fb_vsy1(int n, const float *x, float *y) {
+FBR_EXPORT void fb_vsy1(int n, const float *x, float *y) {
     for (int i = 0; i < n; i++)
         y[i] = (float)fb_y1_f((double)x[i]);
 }
-void fb_vdy1(int n, const double *x, double *y) {
+FBR_EXPORT void fb_vdy1(int n, const double *x, double *y) {
     for (int i = 0; i < n; i++)
         y[i] = fb_y1_f(x[i]);
 }
