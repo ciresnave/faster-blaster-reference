@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.15)
 
 # ============================================================================
 # CRITICAL SECTION 1: Pre-toolchain Setup (BEFORE vcpkg.cmake loads)
@@ -237,6 +237,26 @@ endif()
 # ============================================================================
 # Post-project Setup
 # ============================================================================
+
+# Fix SHARED library link rule for Clang+lld on Windows (Ninja generator).
+# CMake emits GNU-style --out-implib and --major-image-version flags that
+# lld-link (COFF mode) does not accept.  Convert to COFF-style equivalents.
+if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    if(DEFINED CMAKE_C_CREATE_SHARED_LIBRARY)
+        # Replace --out-implib with /IMPLIB: (COFF linker convention)
+        string(REPLACE
+            "-Wl,--out-implib,<TARGET_IMPLIB>"
+            "-Wl,/IMPLIB:<TARGET_IMPLIB>"
+            CMAKE_C_CREATE_SHARED_LIBRARY "${CMAKE_C_CREATE_SHARED_LIBRARY}")
+        # Remove GNU-style image version flags (not meaningful for our DLL)
+        string(REGEX REPLACE
+            "-Wl,--major-image-version,<TARGET_VERSION_MAJOR>,--minor-image-version,<TARGET_VERSION_MINOR>"
+            ""
+            CMAKE_C_CREATE_SHARED_LIBRARY "${CMAKE_C_CREATE_SHARED_LIBRARY}")
+        message(STATUS "[SHARED LIB FIX] Patched CMAKE_C_CREATE_SHARED_LIBRARY for lld COFF mode")
+    endif()
+endif()
+
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 message(STATUS "📦 CMAKE_MODULE_PATH: ${CMAKE_MODULE_PATH}")
 
@@ -325,6 +345,38 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "placeholder")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX "auxiliary/(dscal|sscal|zscal|daxpy|saxpy|dswap|sswap|ddot|sdot|daxpy|dnrm2|snrm2|dasum|sasum|isamax|idamax)\\.c$")  # Level1 duplicates
 
+# ============================================================================
+# SHARED DLL DUPLICATE / UNDEFINED SYMBOL EXCLUSIONS
+# When building as SHARED, lld-link rejects duplicate symbols AND requires all
+# referenced symbols to be defined (unlike static .a which defers resolution).
+#
+# Root cause: The LAPACK layers (drivers, computational, auxiliary) have two
+# interlocked problems:
+#   1. Duplicate symbols: *_ref.c aggregators + individual files both define
+#      the same Fortran-style names (e.g. sgecon_, dorgqr_, clange_...)
+#   2. Undefined symbols: LAPACK computational code calls BLAS via Fortran-
+#      style names (dgemv_, dscal_, dlarfg_...) that are NOT exported by the
+#      CBLAS-only BLAS layer (only cblas_dgemv, dscal_ref are defined).
+#
+# Fix: exclude ALL LAPACK source layers from the DLL. The DLL's primary purpose
+# is exporting cblas_* BLAS symbols for fb_enumerate_and_populate() scanning.
+# BLAS Level 1/2/3 is what the stem map recognises; LAPACK uses Fortran names
+# (e.g. sgecon_) which the classifier already skips.
+#
+# BLAS Level 2: zsymv_ref.c conflicts with zsymv.c (also defines zsymv_ref)
+list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "zsymv_ref\\.c")
+#
+# Exclude ALL LAPACK layers — BLAS-only DLL, no duplicate/undefined issues
+set(LAPACK_DRIVER_SOURCES "")
+set(LAPACK_COMP_SOURCES "")
+set(LAPACK_AUX_SOURCES "")
+# ScaLAPACK: calls BLAS via Fortran names (sgemm_, dswap_...) not defined in DLL
+# Also scalapack_no_underscore_aliases.c duplicates scalapack_reference.c
+set(SCALAPACK_SOURCES "")
+# Unified GEMM: gemm_unified.c calls sgemm_/dgemm_/cgemm_/zgemm_ Fortran-style
+list(FILTER UNIFIED_SOURCES EXCLUDE REGEX "gemm_unified\\.c")
+# ============================================================================
+
 # Combine all sources - BLAS stable and complete
 # LAPACK enabled: Custom complex math library in place
 set(ALL_SOURCES
@@ -405,12 +457,14 @@ message(STATUS "  LAPACK Computational: ${COMP_COUNT}")
 message(STATUS "  LAPACK Auxiliary: ${AUX_COUNT}")
 
 
-# Add library as STATIC to avoid DLL export complications
-# Static linking is simpler for testing and reference implementations
-add_library(blas_lapack_reference STATIC ${ALL_SOURCES})
+# Build as SHARED so fb_enumerate_and_populate() can scan the export table and
+# auto-wire cblas_* symbols into the faster-blaster vtable at runtime.
+add_library(faster_blaster_reference SHARED ${ALL_SOURCES})
+set_target_properties(faster_blaster_reference PROPERTIES
+    WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 # Include directories
-target_include_directories(blas_lapack_reference PUBLIC
+target_include_directories(faster_blaster_reference PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
@@ -424,18 +478,64 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang" AND DEFINED CLANG_STDLIB_INCLUD
     message(STATUS "[TARGET] Applying header priority: clang C23 headers first")
     
     # Apply -isystem to prioritize clang's headers (no -nostdinc, so system headers still work)
-    target_compile_options(blas_lapack_reference PRIVATE
+    target_compile_options(faster_blaster_reference PRIVATE
         ${CLANG_STDLIB_INCLUDE_FLAGS}
     )
 endif()
 
 # Platform-specific libraries
 if(UNIX)
-    target_link_libraries(blas_lapack_reference PUBLIC m)
+    target_link_libraries(faster_blaster_reference PUBLIC m)
+endif()
+
+# Link clang_rt.builtins so complex-math intrinsics (__mulsc3, __muldc3, etc.)
+# are available when the DLL performs C99/C23 complex arithmetic.
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    execute_process(
+        COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name
+        OUTPUT_VARIABLE _FBR_CLANG_RT_BUILTINS
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        message(STATUS "[FBR DLL] Linking clang_rt builtins: ${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(faster_blaster_reference PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
+endif()
+
+# Generate Windows DLL export definition file.
+# WINDOWS_EXPORT_ALL_SYMBOLS target property silently does nothing with clang+lld-link
+# (it is only supported for MSVC). Instead, scan ALL_SOURCES at configure time for every
+# "cblas_*" function definition and write an explicit /DEF: file for lld-link.
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    set(_DEF_FILE "${CMAKE_CURRENT_BINARY_DIR}/faster_blaster_reference_exports.def")
+    set(_DEF_LINES "EXPORTS")
+    foreach(_src ${ALL_SOURCES})
+        if(EXISTS "${_src}")
+            file(STRINGS "${_src}" _src_lines
+                 REGEX "^(void|float|double|int|CBLAS_INDEX)[ \t]+cblas_")
+            foreach(_line ${_src_lines})
+                string(REGEX MATCH "cblas_[A-Za-z0-9_]+" _sym "${_line}")
+                if(_sym)
+                    list(APPEND _DEF_LINES "    ${_sym}")
+                endif()
+            endforeach()
+        endif()
+    endforeach()
+    list(REMOVE_DUPLICATES _DEF_LINES)
+    list(LENGTH _DEF_LINES _def_count)
+    math(EXPR _def_count "${_def_count} - 1")  # subtract "EXPORTS" header line
+    string(JOIN "\n" _DEF_CONTENT ${_DEF_LINES})
+    file(WRITE "${_DEF_FILE}" "${_DEF_CONTENT}\n")
+    message(STATUS "[FBR DLL] exports.def: ${_def_count} cblas_* symbols → ${_DEF_FILE}")
+    # clang driver → lld-link (COFF mode):
+    # "-Wl,/DEF:path" tells clang to forward "/DEF:path" to lld-link.
+    # Plain "/DEF:path" fails because clang treats it as a file argument.
+    # "--input-def" fails because that's a GNU-ld flag unknown to lld-link COFF mode.
+    target_link_options(faster_blaster_reference PRIVATE
+        "-Wl,/DEF:${_DEF_FILE}")
 endif()
 
 # Installation
-install(TARGETS blas_lapack_reference
+install(TARGETS faster_blaster_reference
     LIBRARY DESTINATION lib
     ARCHIVE DESTINATION lib
     RUNTIME DESTINATION bin
@@ -579,7 +679,7 @@ if(GMP_FOUND AND MPFR_FOUND)
         target_link_libraries(test_gmp_precision PRIVATE 
             "C:/msys64/mingw64/lib/libgmp.dll.a"        # Import lib for libgmp-10.dll
             "C:/msys64/mingw64/lib/libmpfr.dll.a"       # Import lib for libmpfr-6.dll
-            "blas_lapack_reference"
+            "faster_blaster_reference"
         )
         # Add the DLL bin directory to PATH so runtime can find the DLLs
         # This is handled by Windows runtime loader using import library
@@ -588,12 +688,12 @@ if(GMP_FOUND AND MPFR_FOUND)
         target_link_libraries(test_gmp_precision PRIVATE 
             "C:/msys64/mingw64/lib/libgmp.a"
             "C:/msys64/mingw64/lib/libmpfr.a"
-            "blas_lapack_reference"
+            "faster_blaster_reference"
         )
     else()
         # Fallback to library names
         target_link_directories(test_gmp_precision PRIVATE "C:/msys64/mingw64/lib")
-        target_link_libraries(test_gmp_precision PRIVATE gmp mpfr blas_lapack_reference)
+        target_link_libraries(test_gmp_precision PRIVATE gmp mpfr faster_blaster_reference)
     endif()
     message(STATUS "✅ Precision Test: Arbitrary Precision ENABLED (GMP/MPFR)")
 else()
@@ -610,7 +710,7 @@ else()
     message(STATUS "     .\\vcpkg install mpfr:x64-windows")
     message(STATUS "   ")
     
-    target_link_libraries(test_gmp_precision PRIVATE blas_lapack_reference)
+    target_link_libraries(test_gmp_precision PRIVATE faster_blaster_reference)
     message(STATUS "⚠️  Precision Test: IEEE 754 Only (no GMP/MPFR arbitrary precision)")
 endif()
 
@@ -712,20 +812,20 @@ set_target_properties(test_blas_level1 PROPERTIES
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     # Visual Studio generator: libraries are in config subdirs
     target_link_libraries(test_blas_level1 PRIVATE 
-        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
-        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
-        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
-        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libfaster_blaster_reference.a>"
     )
 elseif(CMAKE_GENERATOR STREQUAL "Ninja")
     # Ninja generator: libraries are in root build directory
     target_link_libraries(test_blas_level1 PRIVATE 
-        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/libfaster_blaster_reference.a
     )
 else()
     # GCC/Unix: use config subdirs
     target_link_libraries(test_blas_level1 PRIVATE 
-        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libfaster_blaster_reference.a
     )
 endif()
 
@@ -867,18 +967,18 @@ set_target_properties(test_blas_level1_extended PROPERTIES
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     target_link_libraries(test_blas_level1_extended PRIVATE 
-        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
-        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
-        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
-        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libfaster_blaster_reference.a>"
     )
 elseif(CMAKE_GENERATOR STREQUAL "Ninja")
     target_link_libraries(test_blas_level1_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/libfaster_blaster_reference.a
     )
 else()
     target_link_libraries(test_blas_level1_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libfaster_blaster_reference.a
     )
 endif()
 
@@ -1023,15 +1123,15 @@ set_target_properties(test_blas_level2 PROPERTIES
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     # Visual Studio generator: libraries are in config subdirs
     target_link_libraries(test_blas_level2 PRIVATE 
-        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
-        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
-        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
-        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libfaster_blaster_reference.a>"
     )
 else()
     # Ninja/Unix generators: libraries in root build directory
     target_link_libraries(test_blas_level2 PRIVATE 
-        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/libfaster_blaster_reference.a
     )
 endif()
 
@@ -1119,18 +1219,18 @@ set_target_properties(test_blas_level2_extended PROPERTIES
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     target_link_libraries(test_blas_level2_extended PRIVATE 
-        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
-        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
-        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
-        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libfaster_blaster_reference.a>"
     )
 elseif(CMAKE_GENERATOR STREQUAL "Ninja")
     target_link_libraries(test_blas_level2_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/libfaster_blaster_reference.a
     )
 else()
     target_link_libraries(test_blas_level2_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libfaster_blaster_reference.a
     )
 endif()
 
@@ -1219,18 +1319,18 @@ set_target_properties(test_blas_level3_extended PROPERTIES
 # Link libraries - use FULL absolute path to ensure linker can find library
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     target_link_libraries(test_blas_level3_extended PRIVATE 
-        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libblas_lapack_reference.a>"
-        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libblas_lapack_reference.a>"
-        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libblas_lapack_reference.a>"
-        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libblas_lapack_reference.a>"
+        "$<$<CONFIG:Debug>:${CMAKE_BINARY_DIR}/Debug/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:Release>:${CMAKE_BINARY_DIR}/Release/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:MinSizeRel>:${CMAKE_BINARY_DIR}/MinSizeRel/libfaster_blaster_reference.a>"
+        "$<$<CONFIG:RelWithDebInfo>:${CMAKE_BINARY_DIR}/RelWithDebInfo/libfaster_blaster_reference.a>"
     )
 elseif(CMAKE_GENERATOR STREQUAL "Ninja")
     target_link_libraries(test_blas_level3_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/libfaster_blaster_reference.a
     )
 else()
     target_link_libraries(test_blas_level3_extended PRIVATE 
-        ${CMAKE_BINARY_DIR}/$<CONFIG>/libblas_lapack_reference.a
+        ${CMAKE_BINARY_DIR}/$<CONFIG>/libfaster_blaster_reference.a
     )
 endif()
 
