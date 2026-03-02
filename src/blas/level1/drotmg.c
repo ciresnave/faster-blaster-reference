@@ -55,6 +55,6 @@ void drotmg_ref(double *d1, double *d2, double *x1, double y1, double *param) {
 /**
  * CBLAS-style wrapper for DROTMG
  */
-void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param) {
+FBR_EXPORT void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param) {
     drotmg_ref(d1, d2, x1, y1, param);
 }

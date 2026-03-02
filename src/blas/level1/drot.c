@@ -44,6 +44,6 @@ void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double 
  * CBLAS-style wrapper for DROT
  * Parameters: by value
  */
-void cblas_drot(const int n, double *x, const int incx, double *y, const int incy,
+FBR_EXPORT void cblas_drot(const int n, double *x, const int incx, double *y, const int incy,
                const double c, const double s) {
     drot_ref(n, x, incx, y, incy, c, s);}

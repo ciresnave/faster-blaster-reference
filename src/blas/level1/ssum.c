@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* SSUM - Sum of vector elements (single precision) */
@@ -29,7 +29,7 @@ float ssum_(const int *n_ptr, const float *x, const int *incx_ptr) {
 }
 
 /* CBLAS interface: cblas_ssum(N, X, INCX) */
-float cblas_ssum(int n, const float *x, int incx) {
+FBR_EXPORT float cblas_ssum(int n, const float *x, int incx) {
     return ssum_ref(n, x, incx);
 }
 

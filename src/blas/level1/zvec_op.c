@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* ZVEC_OP - Apply function to vector pairs (complex double) */
@@ -24,7 +24,7 @@ static inline void zvec_op_ref(int n, const double _Complex *x, int incx, const 
 }
 
 /* CBLAS interface: cblas_zvec_op(N, X, INCX, Y, INCY, Z, INCZ, OP) */
-void cblas_zvec_op(int n, const double _Complex *x, int incx, const double _Complex *y, int incy, double _Complex *z, int incz,
+FBR_EXPORT void cblas_zvec_op(int n, const double _Complex *x, int incx, const double _Complex *y, int incy, double _Complex *z, int incz,
                     double _Complex (*op)(double _Complex, double _Complex)) {
     zvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }

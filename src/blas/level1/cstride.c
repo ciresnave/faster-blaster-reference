@@ -30,7 +30,7 @@ static inline void cstride_ref(int n, float _Complex alpha, const float _Complex
 }
 
 /* CBLAS interface: cblas_cstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-void cblas_cstride(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int stride) {
+FBR_EXPORT void cblas_cstride(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int stride) {
     cstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 

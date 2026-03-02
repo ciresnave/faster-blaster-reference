@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dnrm2.c
  * @brief Reference implementation of DNRM2 (Double precision Euclidean norm)
  *
@@ -46,6 +46,6 @@ double dnrm2_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dnrm2_ref(*n_ptr, x, *incx_ptr);
 }
 
-double cblas_dnrm2(int n, const double *x, int incx) {
+FBR_EXPORT double cblas_dnrm2(int n, const double *x, int incx) {
     return dnrm2_ref(n, x, incx);
 }

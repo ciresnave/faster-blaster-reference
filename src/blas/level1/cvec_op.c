@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* CVEC_OP - Apply function to vector pairs (complex single) */
@@ -24,7 +24,7 @@ static inline void cvec_op_ref(int n, const float _Complex *x, int incx, const f
 }
 
 /* CBLAS interface: cblas_cvec_op(N, X, INCX, Y, INCY, Z, INCZ, OP) */
-void cblas_cvec_op(int n, const float _Complex *x, int incx, const float _Complex *y, int incy, float _Complex *z, int incz,
+FBR_EXPORT void cblas_cvec_op(int n, const float _Complex *x, int incx, const float _Complex *y, int incy, float _Complex *z, int incz,
                     float _Complex (*op)(float _Complex, float _Complex)) {
     cvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }

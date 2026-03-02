@@ -1,3 +1,0 @@
-﻿/* zrotg */
-void zrotg_() { }
-

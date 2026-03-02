@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* SMIN - Minimum element (single precision) */
@@ -31,7 +31,7 @@ float smin_(const int *n_ptr, const float *x, const int *incx_ptr) {
 }
 
 /* CBLAS interface: cblas_smin(N, X, INCX) */
-float cblas_smin(int n, const float *x, int incx) {
+FBR_EXPORT float cblas_smin(int n, const float *x, int incx) {
     return smin_ref(n, x, incx);
 }
 

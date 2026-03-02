@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* CMIN - Minimum magnitude element (complex single) */
@@ -33,7 +33,7 @@ float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
 }
 
 /* CBLAS interface: cblas_cmin(N, X, INCX) */
-float cblas_cmin(int n, const float _Complex *x, int incx) {
+FBR_EXPORT float cblas_cmin(int n, const float _Complex *x, int incx) {
     return cmin_ref(n, x, incx);
 }
 

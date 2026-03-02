@@ -23,7 +23,7 @@ static inline void zmask_ref(int n, const double _Complex *x, int incx, const in
 }
 
 /* CBLAS interface: cblas_zmask(N, X, INCX, MASK, Y, INCY) */
-void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
+FBR_EXPORT void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
     zmask_ref(n, x, incx, mask, y, incy);
 }
 

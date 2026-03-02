@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file scnrm2.c
  * @brief Reference implementation of SCNRM2 (Single precision Complex Euclidean norm)
  *
@@ -113,7 +113,7 @@ float scnrm2(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
  * @param incx  Stride for vector
  * @return      Euclidean norm ||x||_2
  */
-float cblas_scnrm2(int n, const float _Complex *x, int incx) {
+FBR_EXPORT float cblas_scnrm2(int n, const float _Complex *x, int incx) {
     return scnrm2_ref(n, x, incx);
 }
 /**

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file izamax.c
  * @brief Reference implementation of IZAMAX (Complex double precision index of maximum absolute value)
  *
@@ -38,7 +38,7 @@ int izamax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return izamax_ref(*n_ptr, x, *incx_ptr);
 }
 
-int cblas_izamax(int n, const double _Complex *x, int incx) {
+FBR_EXPORT int cblas_izamax(int n, const double _Complex *x, int incx) {
     return izamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }
 

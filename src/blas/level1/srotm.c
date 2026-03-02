@@ -67,6 +67,6 @@ void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param
 /**
  * CBLAS-style wrapper for SROTM
  */
-void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param) {
+FBR_EXPORT void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param) {
     srotm_ref(n, x, incx, y, incy, param);
 }

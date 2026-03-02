@@ -28,7 +28,7 @@ void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
+FBR_EXPORT void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
     zrotg_ref(a, b, c, s);
 }
 

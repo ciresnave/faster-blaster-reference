@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DMAX - Maximum element (double precision) */
@@ -31,7 +31,7 @@ double dmax_(const int *n_ptr, const double *x, const int *incx_ptr) {
 }
 
 /* CBLAS interface: cblas_dmax(N, X, INCX) */
-double cblas_dmax(int n, const double *x, int incx) {
+FBR_EXPORT double cblas_dmax(int n, const double *x, int incx) {
     return dmax_ref(n, x, incx);
 }
 

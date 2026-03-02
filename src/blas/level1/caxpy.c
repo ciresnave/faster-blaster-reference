@@ -39,7 +39,7 @@ void caxpy_ref(int n, float _Complex alpha, const float _Complex *x, int incx, f
     }
 }
 
-void cblas_caxpy(int n, const float _Complex *alpha, const float _Complex *x, int incx, float _Complex *y, int incy) {
+FBR_EXPORT void cblas_caxpy(int n, const float _Complex *alpha, const float _Complex *x, int incx, float _Complex *y, int incy) {
     caxpy_ref(n, *alpha, x, incx, y, incy);
 }
 

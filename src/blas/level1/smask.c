@@ -23,7 +23,7 @@ static inline void smask_ref(int n, const float *x, int incx, const int *mask, f
 }
 
 /* CBLAS interface: cblas_smask(N, X, INCX, MASK, Y, INCY) */
-void cblas_smask(int n, const float *x, int incx, const int *mask, float *y, int incy) {
+FBR_EXPORT void cblas_smask(int n, const float *x, int incx, const int *mask, float *y, int incy) {
     smask_ref(n, x, incx, mask, y, incy);
 }
 

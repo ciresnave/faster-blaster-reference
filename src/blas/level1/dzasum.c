@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dzasum.c
  * @brief Reference implementation of DZASUM (Complex double precision absolute value sum)
  *
@@ -31,7 +31,7 @@ double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) 
     return dzasum_ref(*n_ptr, x, *incx_ptr);
 }
 
-double cblas_dzasum(int n, const double _Complex *x, int incx) {
+FBR_EXPORT double cblas_dzasum(int n, const double _Complex *x, int incx) {
     return dzasum_ref(n, x, incx);
 }
 

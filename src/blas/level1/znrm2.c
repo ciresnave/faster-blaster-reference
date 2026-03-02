@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file znrm2.c
  * @brief Reference implementation of ZNRM2 (Double precision Complex Euclidean norm)
  *
@@ -120,7 +120,7 @@ double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
  * @param incx  Stride for vector
  * @return      Euclidean norm ||x||_2
  */
-double cblas_znrm2(int n, const double _Complex *x, int incx) {
+FBR_EXPORT double cblas_znrm2(int n, const double _Complex *x, int incx) {
     return znrm2_ref(n, x, incx);
 }
 

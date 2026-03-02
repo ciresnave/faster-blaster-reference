@@ -40,7 +40,7 @@ static inline void zranges_ref(int n, const double _Complex *x, int incx, double
     *range = *maxval - *minval;
 }
 
-void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
+FBR_EXPORT void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
     zranges_ref(n, x, incx, minval, maxval, range);
 }
 

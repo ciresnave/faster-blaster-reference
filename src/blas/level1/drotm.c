@@ -58,6 +58,6 @@ void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *pa
 /**
  * CBLAS-style wrapper for DROTM
  */
-void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param) {
+FBR_EXPORT void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param) {
     drotm_ref(n, x, incx, y, incy, param);
 }

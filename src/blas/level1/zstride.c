@@ -30,7 +30,7 @@ static inline void zstride_ref(int n, double _Complex alpha, const double _Compl
 }
 
 /* CBLAS interface: cblas_zstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
+FBR_EXPORT void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
     zstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 

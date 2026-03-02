@@ -39,5 +39,5 @@ void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
 /**
  * CBLAS-style wrapper for SROT
  */
-void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s) {
+FBR_EXPORT void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s) {
     srot_ref(n, x, incx, y, incy, c, s);}

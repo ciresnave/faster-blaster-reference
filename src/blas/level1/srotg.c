@@ -87,7 +87,7 @@ void srotg_ref(float *a, float *b, float *c, float *s) {
  *
  * CBLAS calling convention: scalar parameters by value
  */
-void cblas_srotg(float *a, float *b, float *c, float *s) {
+FBR_EXPORT void cblas_srotg(float *a, float *b, float *c, float *s) {
     srotg_ref(a, b, c, s);
 }
 

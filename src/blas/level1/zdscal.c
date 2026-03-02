@@ -24,7 +24,7 @@ void zdscal_ref(int n, double alpha, double_complex *x, int incx) {
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_zdscal(int n, double alpha, double_complex *x, int incx) {
+FBR_EXPORT void cblas_zdscal(int n, double alpha, double_complex *x, int incx) {
     zdscal_ref(n, alpha, x, incx);
 }
 

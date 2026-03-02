@@ -1,6 +1,7 @@
 ﻿#ifndef BLAS_LAPACK_REFERENCE_H
 #define BLAS_LAPACK_REFERENCE_H
 
+#include "fbr_export.h"           /* FBR_EXPORT: dllexport/dllimport/visibility */
 #include "blas_attributes.h"      /* C23 compiler optimization hints */
 #include "blas_complex.h"         /* Complex type definitions */
 #include "lapack_forward_decls.h" /* Forward declarations for LAPACK functions */

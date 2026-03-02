@@ -30,7 +30,7 @@ static inline void dranges_ref(int n, const double *x, int incx, double *minval,
     *range = *maxval - *minval;
 }
 
-void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
+FBR_EXPORT void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
     dranges_ref(n, x, incx, minval, maxval, range);
 }
 

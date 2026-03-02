@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file blas_l3_reference.h
  * @brief BLAS Level 3: Matrix-Matrix Operations Reference Implementation
  *
@@ -181,81 +181,81 @@ BLAS_L3_KERNEL void ztrsm_ref(char side, char uplo, char trans, char diag, int m
    ==================================================================== */
 
 /* GEMM */
-void cblas_sgemm(char trans_a, char trans_b, int m, int n, int k, float alpha, const float *a, int lda,
+FBR_EXPORT void cblas_sgemm(char trans_a, char trans_b, int m, int n, int k, float alpha, const float *a, int lda,
                  const float *b, int ldb, float beta, float *c, int ldc);
-void cblas_dgemm(char trans_a, char trans_b, int m, int n, int k, double alpha, const double *a, int lda,
+FBR_EXPORT void cblas_dgemm(char trans_a, char trans_b, int m, int n, int k, double alpha, const double *a, int lda,
                  const double *b, int ldb, double beta, double *c, int ldc);
-void cblas_cgemm(char trans_a, char trans_b, int m, int n, int k, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_cgemm(char trans_a, char trans_b, int m, int n, int k, float_complex alpha, const float_complex *a, int lda,
                  const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-void cblas_zgemm(char trans_a, char trans_b, int m, int n, int k, double_complex alpha, const double_complex *a,
+FBR_EXPORT void cblas_zgemm(char trans_a, char trans_b, int m, int n, int k, double_complex alpha, const double_complex *a,
                  int lda, const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
 
 /* SYMM */
-void cblas_ssymm(char side, char uplo, int m, int n, float alpha, const float *a, int lda, const float *b, int ldb,
+FBR_EXPORT void cblas_ssymm(char side, char uplo, int m, int n, float alpha, const float *a, int lda, const float *b, int ldb,
                  float beta, float *c, int ldc);
-void cblas_dsymm(char side, char uplo, int m, int n, double alpha, const double *a, int lda, const double *b, int ldb,
+FBR_EXPORT void cblas_dsymm(char side, char uplo, int m, int n, double alpha, const double *a, int lda, const double *b, int ldb,
                  double beta, double *c, int ldc);
-void cblas_csymm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_csymm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
                  const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-void cblas_zsymm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zsymm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
                  const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
 
 /* HEMM (complex only) */
-void cblas_chemm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_chemm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
                  const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-void cblas_zhemm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zhemm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
                  const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
 
 /* SYRK */
-void cblas_ssyrk(char uplo, char trans, int n, int k, float alpha, const float *a, int lda,
+FBR_EXPORT void cblas_ssyrk(char uplo, char trans, int n, int k, float alpha, const float *a, int lda,
                  float beta, float *c, int ldc);
-void cblas_dsyrk(char uplo, char trans, int n, int k, double alpha, const double *a, int lda,
+FBR_EXPORT void cblas_dsyrk(char uplo, char trans, int n, int k, double alpha, const double *a, int lda,
                  double beta, double *c, int ldc);
-void cblas_csyrk(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_csyrk(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
                  float_complex beta, float_complex *c, int ldc);
-void cblas_zsyrk(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zsyrk(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
                  double_complex beta, double_complex *c, int ldc);
 
 /* HERK (complex only; alpha/beta are real) */
-void cblas_cherk(char uplo, char trans, int n, int k, float alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_cherk(char uplo, char trans, int n, int k, float alpha, const float_complex *a, int lda,
                  float beta, float_complex *c, int ldc);
-void cblas_zherk(char uplo, char trans, int n, int k, double alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zherk(char uplo, char trans, int n, int k, double alpha, const double_complex *a, int lda,
                  double beta, double_complex *c, int ldc);
 
 /* SYR2K */
-void cblas_ssyr2k(char uplo, char trans, int n, int k, float alpha, const float *a, int lda, const float *b, int ldb,
+FBR_EXPORT void cblas_ssyr2k(char uplo, char trans, int n, int k, float alpha, const float *a, int lda, const float *b, int ldb,
                   float beta, float *c, int ldc);
-void cblas_dsyr2k(char uplo, char trans, int n, int k, double alpha, const double *a, int lda, const double *b,
+FBR_EXPORT void cblas_dsyr2k(char uplo, char trans, int n, int k, double alpha, const double *a, int lda, const double *b,
                   int ldb, double beta, double *c, int ldc);
-void cblas_csyr2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_csyr2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
                   const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-void cblas_zsyr2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zsyr2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
                   const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
 
 /* HER2K (complex only; beta is real) */
-void cblas_cher2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
+FBR_EXPORT void cblas_cher2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
                   const float_complex *b, int ldb, float beta, float_complex *c, int ldc);
-void cblas_zher2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
+FBR_EXPORT void cblas_zher2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
                   const double_complex *b, int ldb, double beta, double_complex *c, int ldc);
 
 /* TRMM */
-void cblas_strmm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
+FBR_EXPORT void cblas_strmm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
                  float *b, int ldb);
-void cblas_dtrmm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
+FBR_EXPORT void cblas_dtrmm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
                  double *b, int ldb);
-void cblas_ctrmm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
+FBR_EXPORT void cblas_ctrmm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
                  const float_complex *a, int lda, float_complex *b, int ldb);
-void cblas_ztrmm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
+FBR_EXPORT void cblas_ztrmm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
                  const double_complex *a, int lda, double_complex *b, int ldb);
 
 /* TRSM */
-void cblas_strsm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
+FBR_EXPORT void cblas_strsm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
                  float *b, int ldb);
-void cblas_dtrsm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
+FBR_EXPORT void cblas_dtrsm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
                  double *b, int ldb);
-void cblas_ctrsm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
+FBR_EXPORT void cblas_ctrsm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
                  const float_complex *a, int lda, float_complex *b, int ldb);
-void cblas_ztrsm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
+FBR_EXPORT void cblas_ztrsm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
                  const double_complex *a, int lda, double_complex *b, int ldb);
 
 /* GEMMT - triangular result matrix-matrix multiply */
@@ -289,17 +289,17 @@ void zgemmt(char uplo, char transa, char transb, int n, int k,
             const double_complex *b, int ldb,
             double_complex beta, double_complex *c, int ldc);
 
-void cblas_sgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cblas_sgemmt(char uplo, char transa, char transb, int n, int k,
                   float alpha, const float *a, int lda, const float *b, int ldb,
                   float beta, float *c, int ldc);
-void cblas_dgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cblas_dgemmt(char uplo, char transa, char transb, int n, int k,
                   double alpha, const double *a, int lda, const double *b, int ldb,
                   double beta, double *c, int ldc);
-void cblas_cgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cblas_cgemmt(char uplo, char transa, char transb, int n, int k,
                   float_complex alpha, const float_complex *a, int lda,
                   const float_complex *b, int ldb,
                   float_complex beta, float_complex *c, int ldc);
-void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
                   double_complex alpha, const double_complex *a, int lda,
                   const double_complex *b, int ldb,
                   double_complex beta, double_complex *c, int ldc);
@@ -314,7 +314,7 @@ void sgemv_batch(char trans, int m, int n, float alpha,
 void sgemv_batch_(char *trans, int *m, int *n, float *alpha,
                   const float **a, int *lda, const float **x, int *incx,
                   float *beta, float **y, int *incy, int *batch_count);
-void cblas_sgemv_batch(char trans, int m, int n, float alpha,
+FBR_EXPORT void cblas_sgemv_batch(char trans, int m, int n, float alpha,
                        const float **a, int lda, const float **x, int incx,
                        float beta, float **y, int incy, int batch_count);
 void sgemv_batch_strided(char trans, int m, int n, float alpha,
@@ -325,7 +325,7 @@ void sgemv_batch_strided_(char *trans, int *m, int *n, float *alpha,
                           const float *a, int *lda, long long *stridea,
                           const float *x, int *incx, long long *stridex,
                           float *beta, float *y, int *incy, long long *stridey, int *batch_count);
-void cblas_sgemv_batch_strided(char trans, int m, int n, float alpha,
+FBR_EXPORT void cblas_sgemv_batch_strided(char trans, int m, int n, float alpha,
                                const float *a, int lda, long long stridea,
                                const float *x, int incx, long long stridex,
                                float beta, float *y, int incy, long long stridey, int batch_count);
@@ -336,7 +336,7 @@ void dgemv_batch(char trans, int m, int n, double alpha,
 void dgemv_batch_(char *trans, int *m, int *n, double *alpha,
                   const double **a, int *lda, const double **x, int *incx,
                   double *beta, double **y, int *incy, int *batch_count);
-void cblas_dgemv_batch(char trans, int m, int n, double alpha,
+FBR_EXPORT void cblas_dgemv_batch(char trans, int m, int n, double alpha,
                        const double **a, int lda, const double **x, int incx,
                        double beta, double **y, int incy, int batch_count);
 void dgemv_batch_strided(char trans, int m, int n, double alpha,
@@ -347,7 +347,7 @@ void dgemv_batch_strided_(char *trans, int *m, int *n, double *alpha,
                           const double *a, int *lda, long long *stridea,
                           const double *x, int *incx, long long *stridex,
                           double *beta, double *y, int *incy, long long *stridey, int *batch_count);
-void cblas_dgemv_batch_strided(char trans, int m, int n, double alpha,
+FBR_EXPORT void cblas_dgemv_batch_strided(char trans, int m, int n, double alpha,
                                const double *a, int lda, long long stridea,
                                const double *x, int incx, long long stridex,
                                double beta, double *y, int incy, long long stridey, int batch_count);
@@ -358,7 +358,7 @@ void cgemv_batch(char trans, int m, int n, float _Complex alpha,
 void cgemv_batch_(char *trans, int *m, int *n, float _Complex *alpha,
                   const float _Complex **a, int *lda, const float _Complex **x, int *incx,
                   float _Complex *beta, float _Complex **y, int *incy, int *batch_count);
-void cblas_cgemv_batch(char trans, int m, int n, float _Complex alpha,
+FBR_EXPORT void cblas_cgemv_batch(char trans, int m, int n, float _Complex alpha,
                        const float _Complex **a, int lda, const float _Complex **x, int incx,
                        float _Complex beta, float _Complex **y, int incy, int batch_count);
 void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
@@ -369,7 +369,7 @@ void cgemv_batch_strided_(char *trans, int *m, int *n, float _Complex *alpha,
                           const float _Complex *a, int *lda, long long *stridea,
                           const float _Complex *x, int *incx, long long *stridex,
                           float _Complex *beta, float _Complex *y, int *incy, long long *stridey, int *batch_count);
-void cblas_cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
+FBR_EXPORT void cblas_cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
                                const float _Complex *a, int lda, long long stridea,
                                const float _Complex *x, int incx, long long stridex,
                                float _Complex beta, float _Complex *y, int incy, long long stridey, int batch_count);
@@ -380,7 +380,7 @@ void zgemv_batch(char trans, int m, int n, double _Complex alpha,
 void zgemv_batch_(char *trans, int *m, int *n, double _Complex *alpha,
                   const double _Complex **a, int *lda, const double _Complex **x, int *incx,
                   double _Complex *beta, double _Complex **y, int *incy, int *batch_count);
-void cblas_zgemv_batch(char trans, int m, int n, double _Complex alpha,
+FBR_EXPORT void cblas_zgemv_batch(char trans, int m, int n, double _Complex alpha,
                        const double _Complex **a, int lda, const double _Complex **x, int incx,
                        double _Complex beta, double _Complex **y, int incy, int batch_count);
 void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
@@ -391,7 +391,7 @@ void zgemv_batch_strided_(char *trans, int *m, int *n, double _Complex *alpha,
                           const double _Complex *a, int *lda, long long *stridea,
                           const double _Complex *x, int *incx, long long *stridex,
                           double _Complex *beta, double _Complex *y, int *incy, long long *stridey, int *batch_count);
-void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
+FBR_EXPORT void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
                                const double _Complex *a, int lda, long long stridea,
                                const double _Complex *x, int incx, long long stridex,
                                double _Complex beta, double _Complex *y, int incy, long long stridey, int batch_count);
@@ -399,79 +399,79 @@ void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
 /* TRSM batch */
 void strsm_batch(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float **a, int lda, float **b, int ldb, int batch_count);
 void strsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, float *alpha, const float **a, int *lda, float **b, int *ldb, int *batch_count);
-void cblas_strsm_batch(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float **a, int lda, float **b, int ldb, int batch_count);
+FBR_EXPORT void cblas_strsm_batch(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float **a, int lda, float **b, int ldb, int batch_count);
 void strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda, long long stridea, float *b, int ldb, long long strideb, int batch_count);
 void strsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, float *alpha, const float *a, int *lda, long long *stridea, float *b, int *ldb, long long *strideb, int *batch_count);
-void cblas_strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda, long long stridea, float *b, int ldb, long long strideb, int batch_count);
+FBR_EXPORT void cblas_strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda, long long stridea, float *b, int ldb, long long strideb, int batch_count);
 void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double **a, int lda, double **b, int ldb, int batch_count);
 void dtrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, double *alpha, const double **a, int *lda, double **b, int *ldb, int *batch_count);
-void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double **a, int lda, double **b, int ldb, int batch_count);
+FBR_EXPORT void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double **a, int lda, double **b, int ldb, int batch_count);
 void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda, long long stridea, double *b, int ldb, long long strideb, int batch_count);
 void dtrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, double *alpha, const double *a, int *lda, long long *stridea, double *b, int *ldb, long long *strideb, int *batch_count);
-void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda, long long stridea, double *b, int ldb, long long strideb, int batch_count);
+FBR_EXPORT void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda, long long stridea, double *b, int ldb, long long strideb, int batch_count);
 void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex **a, int lda, float _Complex **b, int ldb, int batch_count);
 void ctrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, float _Complex *alpha, const float _Complex **a, int *lda, float _Complex **b, int *ldb, int *batch_count);
-void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex **a, int lda, float _Complex **b, int ldb, int batch_count);
+FBR_EXPORT void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex **a, int lda, float _Complex **b, int ldb, int batch_count);
 void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb, long long strideb, int batch_count);
 void ctrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, float _Complex *alpha, const float _Complex *a, int *lda, long long *stridea, float _Complex *b, int *ldb, long long *strideb, int *batch_count);
-void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb, long long strideb, int batch_count);
+FBR_EXPORT void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb, long long strideb, int batch_count);
 void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex **a, int lda, double _Complex **b, int ldb, int batch_count);
 void ztrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, double _Complex *alpha, const double _Complex **a, int *lda, double _Complex **b, int *ldb, int *batch_count);
-void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex **a, int lda, double _Complex **b, int ldb, int batch_count);
+FBR_EXPORT void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex **a, int lda, double _Complex **b, int ldb, int batch_count);
 void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb, long long strideb, int batch_count);
 void ztrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, double _Complex *alpha, const double _Complex *a, int *lda, long long *stridea, double _Complex *b, int *ldb, long long *strideb, int *batch_count);
-void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb, long long strideb, int batch_count);
+FBR_EXPORT void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb, long long strideb, int batch_count);
 
 /* SYMM batch */
 void ssymm_batch(char side, char uplo, int m, int n, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
 void ssymm_batch_(char *side, char *uplo, int *m, int *n, float *alpha, const float **a, int *lda, const float **b, int *ldb, float *beta, float **c, int *ldc, int *batch_count);
-void cblas_ssymm_batch(char side, char uplo, int m, int n, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_ssymm_batch(char side, char uplo, int m, int n, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
 void dsymm_batch(char side, char uplo, int m, int n, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
 void dsymm_batch_(char *side, char *uplo, int *m, int *n, double *alpha, const double **a, int *lda, const double **b, int *ldb, double *beta, double **c, int *ldc, int *batch_count);
-void cblas_dsymm_batch(char side, char uplo, int m, int n, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_dsymm_batch(char side, char uplo, int m, int n, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
 void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void csymm_batch_(char *side, char *uplo, int *m, int *n, float _Complex *alpha, const float _Complex **a, int *lda, const float _Complex **b, int *ldb, float _Complex *beta, float _Complex **c, int *ldc, int *batch_count);
-void cblas_csymm_batch(char side, char uplo, int m, int n, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_csymm_batch(char side, char uplo, int m, int n, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 void zsymm_batch_(char *side, char *uplo, int *m, int *n, double _Complex *alpha, const double _Complex **a, int *lda, const double _Complex **b, int *ldb, double _Complex *beta, double _Complex **c, int *ldc, int *batch_count);
-void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 
 /* SYRK batch */
 void ssyrk_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, float beta, float **c, int ldc, int batch_count);
 void ssyrk_batch_(char *uplo, char *trans, int *n, int *k, float *alpha, const float **a, int *lda, float *beta, float **c, int *ldc, int *batch_count);
-void cblas_ssyrk_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, float beta, float **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_ssyrk_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, float beta, float **c, int ldc, int batch_count);
 void dsyrk_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, double beta, double **c, int ldc, int batch_count);
 void dsyrk_batch_(char *uplo, char *trans, int *n, int *k, double *alpha, const double **a, int *lda, double *beta, double **c, int *ldc, int *batch_count);
-void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, double beta, double **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, double beta, double **c, int ldc, int batch_count);
 void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void csyrk_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha, const float _Complex **a, int *lda, float _Complex *beta, float _Complex **c, int *ldc, int *batch_count);
-void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 void zsyrk_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha, const double _Complex **a, int *lda, double _Complex *beta, double _Complex **c, int *ldc, int *batch_count);
-void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 
 /* SYR2K batch */
 void ssyr2k_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
 void ssyr2k_batch_(char *uplo, char *trans, int *n, int *k, float *alpha, const float **a, int *lda, const float **b, int *ldb, float *beta, float **c, int *ldc, int *batch_count);
-void cblas_ssyr2k_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_ssyr2k_batch(char uplo, char trans, int n, int k, float alpha, const float **a, int lda, const float **b, int ldb, float beta, float **c, int ldc, int batch_count);
 void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
 void dsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double *alpha, const double **a, int *lda, const double **b, int *ldb, double *beta, double **c, int *ldc, int *batch_count);
-void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
 void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void csyr2k_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha, const float _Complex **a, int *lda, const float _Complex **b, int *ldb, float _Complex *beta, float _Complex **c, int *ldc, int *batch_count);
-void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha, const double _Complex **a, int *lda, const double _Complex **b, int *ldb, double _Complex *beta, double _Complex **c, int *ldc, int *batch_count);
-void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+FBR_EXPORT void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
 
 /* Mixed-precision GEMM extensions */
 #include <stdint.h>
-void cblas_gemm_bf16bf16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
-void cblas_gemm_f16f16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
-void cblas_gemm_s8s8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const int8_t *b, int ldb, float beta, int32_t *c, int ldc);
-void cblas_gemm_s8u8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const uint8_t *b, int ldb, float beta, int32_t *c, int ldc);
-void cblas_gemm_e4m3e4m3f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
-void cblas_gemm_e5m2e5m2f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
+FBR_EXPORT void cblas_gemm_bf16bf16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
+FBR_EXPORT void cblas_gemm_f16f16f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint16_t *a, int lda, const uint16_t *b, int ldb, float beta, float *c, int ldc);
+FBR_EXPORT void cblas_gemm_s8s8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const int8_t *b, int ldb, float beta, int32_t *c, int ldc);
+FBR_EXPORT void cblas_gemm_s8u8s32(int order, int transa, int transb, int m, int n, int k, float alpha, const int8_t *a, int lda, const uint8_t *b, int ldb, float beta, int32_t *c, int ldc);
+FBR_EXPORT void cblas_gemm_e4m3e4m3f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
+FBR_EXPORT void cblas_gemm_e5m2e5m2f32(int order, int transa, int transb, int m, int n, int k, float alpha, const uint8_t *a, int lda, const uint8_t *b, int ldb, float beta, float *c, int ldc);
 
 #ifdef __cplusplus
 }

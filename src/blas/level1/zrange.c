@@ -11,7 +11,7 @@ static inline void zrange_ref(int n, double _Complex start, double _Complex step
 }
 
 /* CBLAS interface: cblas_zrange(N, START, STEP, X) */
-void cblas_zrange(int n, double _Complex start, double _Complex step, double _Complex *x) {
+FBR_EXPORT void cblas_zrange(int n, double _Complex start, double _Complex step, double _Complex *x) {
     zrange_ref(n, start, step, x);
 }
 

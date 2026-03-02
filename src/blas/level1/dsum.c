@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DSUM - Sum of vector elements (double precision) */
@@ -29,7 +29,7 @@ double dsum_(const int *n_ptr, const double *x, const int *incx_ptr) {
 }
 
 /* CBLAS interface: cblas_dsum(N, X, INCX) */
-double cblas_dsum(int n, const double *x, int incx) {
+FBR_EXPORT double cblas_dsum(int n, const double *x, int incx) {
     return dsum_ref(n, x, incx);
 }
 

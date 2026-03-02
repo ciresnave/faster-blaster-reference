@@ -28,7 +28,7 @@ void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s) {
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s) {
+FBR_EXPORT void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s) {
     crotg_ref(a, b, c, s);
 }
 

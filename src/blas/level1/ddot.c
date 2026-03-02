@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file ddot.c
  * @brief Reference implementation of DDOT (Double precision dot product)
  *
@@ -49,6 +49,6 @@ double ddot_(const int *n_ptr, const double *x, const int *incx_ptr, const doubl
     return ddot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 
-double cblas_ddot(int n, const double *x, int incx, const double *y, int incy) {
+FBR_EXPORT double cblas_ddot(int n, const double *x, int incx, const double *y, int incy) {
     return ddot_ref(n, x, incx, y, incy);
 }

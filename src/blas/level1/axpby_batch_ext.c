@@ -70,20 +70,20 @@ void zaxpby(int n, double _Complex alpha, const double _Complex *x, int incx, do
     }
 }
 
-void cblas_saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, int incy) {
+FBR_EXPORT void cblas_saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, int incy) {
     saxpby(n, alpha, x, incx, beta, y, incy);
 }
 
-void cblas_daxpby(int n, double alpha, const double *x, int incx, double beta, double *y, int incy) {
+FBR_EXPORT void cblas_daxpby(int n, double alpha, const double *x, int incx, double beta, double *y, int incy) {
     daxpby(n, alpha, x, incx, beta, y, incy);
 }
 
-void cblas_caxpby(int n, const float _Complex *alpha, const float _Complex *x, int incx, const float _Complex *beta,
+FBR_EXPORT void cblas_caxpby(int n, const float _Complex *alpha, const float _Complex *x, int incx, const float _Complex *beta,
                   float _Complex *y, int incy) {
     caxpby(n, *alpha, x, incx, *beta, y, incy);
 }
 
-void cblas_zaxpby(int n, const double _Complex *alpha, const double _Complex *x, int incx,
+FBR_EXPORT void cblas_zaxpby(int n, const double _Complex *alpha, const double _Complex *x, int incx,
                   const double _Complex *beta, double _Complex *y, int incy) {
     zaxpby(n, *alpha, x, incx, *beta, y, incy);
 }
@@ -146,20 +146,20 @@ void zaxpy_batch(int n, double _Complex alpha, const double _Complex *x, int inc
     }
 }
 
-void cblas_saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
     saxpy_batch(n, alpha, x, incx, y, incy, batch_count);
 }
 
-void cblas_daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count) {
     daxpy_batch(n, alpha, x, incx, y, incy, batch_count);
 }
 
-void cblas_caxpy_batch(int n, const float _Complex *alpha, const float _Complex *x, int incx, float _Complex *y,
+FBR_EXPORT void cblas_caxpy_batch(int n, const float _Complex *alpha, const float _Complex *x, int incx, float _Complex *y,
                        int incy, int batch_count) {
     caxpy_batch(n, *alpha, x, incx, y, incy, batch_count);
 }
 
-void cblas_zaxpy_batch(int n, const double _Complex *alpha, const double _Complex *x, int incx, double _Complex *y,
+FBR_EXPORT void cblas_zaxpy_batch(int n, const double _Complex *alpha, const double _Complex *x, int incx, double _Complex *y,
                        int incy, int batch_count) {
     zaxpy_batch(n, *alpha, x, incx, y, incy, batch_count);
 }
@@ -212,23 +212,23 @@ void zaxpy_batch_strided(int n, double _Complex alpha, const double _Complex *x,
     }
 }
 
-void cblas_saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long stride_x, float *y, int incy,
+FBR_EXPORT void cblas_saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long stride_x, float *y, int incy,
                                long long stride_y, int batch_count) {
     saxpy_batch_strided(n, alpha, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_daxpy_batch_strided(int n, double alpha, const double *x, int incx, long long stride_x, double *y,
+FBR_EXPORT void cblas_daxpy_batch_strided(int n, double alpha, const double *x, int incx, long long stride_x, double *y,
                                int incy, long long stride_y, int batch_count) {
     daxpy_batch_strided(n, alpha, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_caxpy_batch_strided(int n, const float _Complex *alpha, const float _Complex *x, int incx,
+FBR_EXPORT void cblas_caxpy_batch_strided(int n, const float _Complex *alpha, const float _Complex *x, int incx,
                                long long stride_x, float _Complex *y, int incy, long long stride_y,
                                int batch_count) {
     caxpy_batch_strided(n, *alpha, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_zaxpy_batch_strided(int n, const double _Complex *alpha, const double _Complex *x, int incx,
+FBR_EXPORT void cblas_zaxpy_batch_strided(int n, const double _Complex *alpha, const double _Complex *x, int incx,
                                long long stride_x, double _Complex *y, int incy, long long stride_y,
                                int batch_count) {
     zaxpy_batch_strided(n, *alpha, x, incx, stride_x, y, incy, stride_y, batch_count);
@@ -290,19 +290,19 @@ void zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, 
     }
 }
 
-void cblas_scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_count) {
     scopy_batch(n, x, incx, y, incy, batch_count);
 }
 
-void cblas_dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batch_count) {
     dcopy_batch(n, x, incx, y, incy, batch_count);
 }
 
-void cblas_ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
     ccopy_batch(n, x, incx, y, incy, batch_count);
 }
 
-void cblas_zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
     zcopy_batch(n, x, incx, y, incy, batch_count);
 }
 
@@ -354,22 +354,22 @@ void zcopy_batch_strided(int n, const double _Complex *x, int incx, long long st
     }
 }
 
-void cblas_scopy_batch_strided(int n, const float *x, int incx, long long stride_x, float *y, int incy,
+FBR_EXPORT void cblas_scopy_batch_strided(int n, const float *x, int incx, long long stride_x, float *y, int incy,
                                long long stride_y, int batch_count) {
     scopy_batch_strided(n, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, double *y, int incy,
+FBR_EXPORT void cblas_dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, double *y, int incy,
                                long long stride_y, int batch_count) {
     dcopy_batch_strided(n, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_ccopy_batch_strided(int n, const float _Complex *x, int incx, long long stride_x, float _Complex *y,
+FBR_EXPORT void cblas_ccopy_batch_strided(int n, const float _Complex *x, int incx, long long stride_x, float _Complex *y,
                                int incy, long long stride_y, int batch_count) {
     ccopy_batch_strided(n, x, incx, stride_x, y, incy, stride_y, batch_count);
 }
 
-void cblas_zcopy_batch_strided(int n, const double _Complex *x, int incx, long long stride_x, double _Complex *y,
+FBR_EXPORT void cblas_zcopy_batch_strided(int n, const double _Complex *x, int incx, long long stride_x, double _Complex *y,
                                int incy, long long stride_y, int batch_count) {
     zcopy_batch_strided(n, x, incx, stride_x, y, incy, stride_y, batch_count);
 }

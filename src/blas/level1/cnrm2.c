@@ -1,4 +1,4 @@
-﻿/**
+/**
 #include "blas_complex.h"
  * @file cnrm2.c
  * @brief Reference implementation of CNRM2 (Complex single precision Euclidean norm)
@@ -53,6 +53,6 @@ float cnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr) {
 /**
  * CBLAS-style wrapper for CNRM2
  */
-float cblas_cnrm2(int n, const float_complex *x, int incx) {
+FBR_EXPORT float cblas_cnrm2(int n, const float_complex *x, int incx) {
     return cnrm2_ref(n, x, incx);
 }

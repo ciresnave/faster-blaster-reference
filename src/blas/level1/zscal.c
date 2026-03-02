@@ -22,7 +22,7 @@ void zscal_ref(int n, double _Complex alpha, double _Complex *x, int incx) {
     }
 }
 
-void cblas_zscal(int n, const double _Complex *alpha, double _Complex *x, int incx) {
+FBR_EXPORT void cblas_zscal(int n, const double _Complex *alpha, double _Complex *x, int incx) {
     zscal_ref(n, *alpha, x, incx);
 }
 

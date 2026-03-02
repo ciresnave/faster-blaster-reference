@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file sdot.c
  * @brief Reference implementation of SDOT (Single precision dot product)
  *
@@ -106,7 +106,7 @@ float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *
  * @param incy  Stride for Y
  * @return      Dot product result
  */
-float cblas_sdot(int n, const float *x, int incx, const float *y, int incy) {
+FBR_EXPORT float cblas_sdot(int n, const float *x, int incx, const float *y, int incy) {
     return sdot_ref(n, x, incx, y, incy);
 }
 

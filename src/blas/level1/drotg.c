@@ -83,7 +83,7 @@ void drotg_ref(double *a, double *b, double *c, double *s) {
  *
  * CBLAS calling convention: scalar parameters by value
  */
-void cblas_drotg(double *a, double *b, double *c, double *s) {
+FBR_EXPORT void cblas_drotg(double *a, double *b, double *c, double *s) {
     drotg_ref(a, b, c, s);
 }
 

@@ -23,7 +23,7 @@ static inline void cmask_ref(int n, const float _Complex *x, int incx, const int
 }
 
 /* CBLAS interface: cblas_cmask(N, X, INCX, MASK, Y, INCY) */
-void cblas_cmask(int n, const float _Complex *x, int incx, const int *mask, float _Complex *y, int incy) {
+FBR_EXPORT void cblas_cmask(int n, const float _Complex *x, int incx, const int *mask, float _Complex *y, int incy) {
     cmask_ref(n, x, incx, mask, y, incy);
 }
 

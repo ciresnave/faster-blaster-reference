@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dasum.c
  * @brief Reference implementation of DASUM (Double precision absolute value sum)
  *
@@ -32,7 +32,7 @@ double dasum_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dasum_ref(*n_ptr, x, *incx_ptr);
 }
 
-double cblas_dasum(int n, const double *x, int incx) {
+FBR_EXPORT double cblas_dasum(int n, const double *x, int incx) {
     return dasum_ref(n, x, incx);
 }
 

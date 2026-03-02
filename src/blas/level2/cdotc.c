@@ -1,3 +1,0 @@
-﻿/* cdotc */
-void cdotc_() { }
-

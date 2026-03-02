@@ -39,7 +39,7 @@ void zaxpy_ref(int n, double _Complex alpha, const double _Complex *x, int incx,
     }
 }
 
-void cblas_zaxpy(int n, const double _Complex *alpha, const double _Complex *x, int incx, double _Complex *y,
+FBR_EXPORT void cblas_zaxpy(int n, const double _Complex *alpha, const double _Complex *x, int incx, double _Complex *y,
                  int incy) {
     zaxpy_ref(n, *alpha, x, incx, y, incy);
 }

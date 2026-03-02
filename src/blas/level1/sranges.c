@@ -30,7 +30,7 @@ static inline void sranges_ref(int n, const float *x, int incx, float *minval, f
     *range = *maxval - *minval;
 }
 
-void cblas_sranges(int n, const float *x, int incx, float *minval, float *maxval, float *range) {
+FBR_EXPORT void cblas_sranges(int n, const float *x, int incx, float *minval, float *maxval, float *range) {
     sranges_ref(n, x, incx, minval, maxval, range);
 }
 

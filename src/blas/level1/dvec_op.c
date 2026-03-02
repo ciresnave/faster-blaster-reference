@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* DVEC_OP - Apply function to vector pairs (double precision) */
@@ -24,7 +24,7 @@ static inline void dvec_op_ref(int n, const double *x, int incx, const double *y
 }
 
 /* CBLAS interface: cblas_dvec_op(N, X, INCX, Y, INCY, Z, INCZ, OP) */
-void cblas_dvec_op(int n, const double *x, int incx, const double *y, int incy, double *z, int incz,
+FBR_EXPORT void cblas_dvec_op(int n, const double *x, int incx, const double *y, int incy, double *z, int incz,
                     double (*op)(double, double)) {
     dvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }

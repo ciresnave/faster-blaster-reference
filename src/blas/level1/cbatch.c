@@ -26,7 +26,7 @@ static inline void cbatch_ref(int n, float _Complex alpha, const float _Complex 
 }
 
 /* CBLAS interface: cblas_cbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
-void cblas_cbatch(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_cbatch(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
     cbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
 

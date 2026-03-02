@@ -15,6 +15,10 @@
 #ifndef BLAS_ATTRIBUTES_H
 #define BLAS_ATTRIBUTES_H
 
+/* FBR_EXPORT: __declspec(dllexport/dllimport) on Windows, visibility on ELF.
+ * Included here so files that include only blas_attributes.h still get it. */
+#include "fbr_export.h"
+
 /* ============================================================================
    Function Purity Attributes
    ============================================================================ */

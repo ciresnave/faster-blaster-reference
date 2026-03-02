@@ -34,7 +34,7 @@ void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int in
     }
 }
 
-void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy) {
+FBR_EXPORT void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy) {
     daxpy_ref(n, alpha, x, incx, y, incy);
 }
 

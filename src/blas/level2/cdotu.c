@@ -1,3 +1,0 @@
-﻿/* cdotu */
-void cdotu_() { }
-

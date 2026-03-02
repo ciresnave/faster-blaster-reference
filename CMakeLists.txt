@@ -459,9 +459,15 @@ message(STATUS "  LAPACK Auxiliary: ${AUX_COUNT}")
 
 # Build as SHARED so fb_enumerate_and_populate() can scan the export table and
 # auto-wire cblas_* symbols into the faster-blaster vtable at runtime.
+#
+# Symbol visibility is handled by the FBR_EXPORT macro in include/fbr_export.h:
+#   - When building this target CMake defines faster_blaster_reference_EXPORTS
+#     → FBR_EXPORT expands to __declspec(dllexport) / __attribute__((visibility("default")))
+#   - When consuming the DLL no define is set
+#     → FBR_EXPORT expands to __declspec(dllimport) (correct for DLL clients)
+#   - When consuming the static archive FBR_STATIC_LIB must be defined
+#     → FBR_EXPORT expands to nothing (avoids erroneous dllimport)
 add_library(faster_blaster_reference SHARED ${ALL_SOURCES})
-set_target_properties(faster_blaster_reference PROPERTIES
-    WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 # Include directories
 target_include_directories(faster_blaster_reference PUBLIC
@@ -499,39 +505,6 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
         message(STATUS "[FBR DLL] Linking clang_rt builtins: ${_FBR_CLANG_RT_BUILTINS}")
         target_link_libraries(faster_blaster_reference PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
     endif()
-endif()
-
-# Generate Windows DLL export definition file.
-# WINDOWS_EXPORT_ALL_SYMBOLS target property silently does nothing with clang+lld-link
-# (it is only supported for MSVC). Instead, scan ALL_SOURCES at configure time for every
-# "cblas_*" function definition and write an explicit /DEF: file for lld-link.
-if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    set(_DEF_FILE "${CMAKE_CURRENT_BINARY_DIR}/faster_blaster_reference_exports.def")
-    set(_DEF_LINES "EXPORTS")
-    foreach(_src ${ALL_SOURCES})
-        if(EXISTS "${_src}")
-            file(STRINGS "${_src}" _src_lines
-                 REGEX "^(void|float|double|int|CBLAS_INDEX)[ \t]+cblas_")
-            foreach(_line ${_src_lines})
-                string(REGEX MATCH "cblas_[A-Za-z0-9_]+" _sym "${_line}")
-                if(_sym)
-                    list(APPEND _DEF_LINES "    ${_sym}")
-                endif()
-            endforeach()
-        endif()
-    endforeach()
-    list(REMOVE_DUPLICATES _DEF_LINES)
-    list(LENGTH _DEF_LINES _def_count)
-    math(EXPR _def_count "${_def_count} - 1")  # subtract "EXPORTS" header line
-    string(JOIN "\n" _DEF_CONTENT ${_DEF_LINES})
-    file(WRITE "${_DEF_FILE}" "${_DEF_CONTENT}\n")
-    message(STATUS "[FBR DLL] exports.def: ${_def_count} cblas_* symbols → ${_DEF_FILE}")
-    # clang driver → lld-link (COFF mode):
-    # "-Wl,/DEF:path" tells clang to forward "/DEF:path" to lld-link.
-    # Plain "/DEF:path" fails because clang treats it as a file argument.
-    # "--input-def" fails because that's a GNU-ld flag unknown to lld-link COFF mode.
-    target_link_options(faster_blaster_reference PRIVATE
-        "-Wl,/DEF:${_DEF_FILE}")
 endif()
 
 # Installation

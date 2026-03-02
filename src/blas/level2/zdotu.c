@@ -1,3 +1,0 @@
-﻿/* zdotu */
-void zdotu_() { }
-

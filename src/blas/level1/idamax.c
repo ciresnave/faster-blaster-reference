@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file idamax.c
  * @brief Reference implementation of IDAMAX (Double precision index of maximum absolute value)
  *
@@ -37,6 +37,6 @@ int idamax_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return idamax_ref(*n_ptr, x, *incx_ptr);
 }
 
-int cblas_idamax(int n, const double *x, int incx) {
+FBR_EXPORT int cblas_idamax(int n, const double *x, int incx) {
     return idamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }

@@ -1,4 +1,5 @@
-﻿/* sdsdot - Single precision dot with double accumulation */
+#include <fbr_export.h>
+/* sdsdot - Single precision dot with double accumulation */
 
 static inline double sdsdot_ref(int n, float sb, const float *sx, int incx, const float *sy, int incy) {
     int i, ix, iy;
@@ -28,7 +29,7 @@ double sdsdot_(const int *n_ptr, const float *sb_ptr, const float *sx, const int
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-double cblas_sdsdot(int n, float sb, const float *sx, int incx, const float *sy, int incy) {
+FBR_EXPORT double cblas_sdsdot(int n, float sb, const float *sx, int incx, const float *sy, int incy) {
     return sdsdot_ref(n, sb, sx, incx, sy, incy);
 }
 

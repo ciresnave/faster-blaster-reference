@@ -24,7 +24,7 @@ void csscal_ref(int n, float alpha, float_complex *x, int incx) {
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_csscal(int n, float alpha, float_complex *x, int incx) {
+FBR_EXPORT void cblas_csscal(int n, float alpha, float_complex *x, int incx) {
     csscal_ref(n, alpha, x, incx);
 }
 

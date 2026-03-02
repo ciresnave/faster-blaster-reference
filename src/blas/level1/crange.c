@@ -11,7 +11,7 @@ static inline void crange_ref(int n, float _Complex start, float _Complex step, 
 }
 
 /* CBLAS interface: cblas_crange(N, START, STEP, X) */
-void cblas_crange(int n, float _Complex start, float _Complex step, float _Complex *x) {
+FBR_EXPORT void cblas_crange(int n, float _Complex start, float _Complex step, float _Complex *x) {
     crange_ref(n, start, step, x);
 }
 

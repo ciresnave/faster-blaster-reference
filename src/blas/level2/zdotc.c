@@ -1,3 +1,0 @@
-﻿/* zdotc */
-void zdotc_() { }
-

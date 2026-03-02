@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* SVEC_OP - Apply function to vector pairs (single precision) */
@@ -24,7 +24,7 @@ static inline void svec_op_ref(int n, const float *x, int incx, const float *y, 
 }
 
 /* CBLAS interface: cblas_svec_op(N, X, INCX, Y, INCY, Z, INCZ, OP) */
-void cblas_svec_op(int n, const float *x, int incx, const float *y, int incy, float *z, int incz,
+FBR_EXPORT void cblas_svec_op(int n, const float *x, int incx, const float *y, int incy, float *z, int incz,
                     float (*op)(float, float)) {
     svec_op_ref(n, x, incx, y, incy, z, incz, op);
 }

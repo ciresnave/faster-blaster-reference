@@ -29,7 +29,7 @@ void ccopy_ref(int n, const float _Complex *x, int incx, float _Complex *y, int 
     }
 }
 
-void cblas_ccopy(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {
+FBR_EXPORT void cblas_ccopy(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {
     ccopy_ref(n, x, incx, y, incy);
 }
 

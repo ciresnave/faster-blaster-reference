@@ -1,3 +1,0 @@
-﻿/* csscal */
-void csscal_() { }
-

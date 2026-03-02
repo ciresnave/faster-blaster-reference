@@ -88,7 +88,7 @@ void sscal_ref(int n, float alpha, float *x, int incx) {
  * @param x     Vector to scale
  * @param incx  Stride
  */
-void cblas_sscal(int n, float alpha, float *x, int incx) {
+FBR_EXPORT void cblas_sscal(int n, float alpha, float *x, int incx) {
     sscal_ref(n, alpha, x, incx);
 }
 

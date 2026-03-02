@@ -26,7 +26,7 @@ static inline void zbatch_ref(int n, double _Complex alpha, const double _Comple
 }
 
 /* CBLAS interface: cblas_zbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
-void cblas_zbatch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void cblas_zbatch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
     zbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
 

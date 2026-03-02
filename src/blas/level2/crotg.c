@@ -1,3 +1,0 @@
-﻿/* crotg */
-void crotg_() { }
-

@@ -35,7 +35,7 @@ void dswap_ref(int n, double *x, int incx, double *y, int incy) {
     }
 }
 
-void cblas_dswap(int n, double *x, int incx, double *y, int incy) {
+FBR_EXPORT void cblas_dswap(int n, double *x, int incx, double *y, int incy) {
     dswap_ref(n, x, incx, y, incy);
 }
 

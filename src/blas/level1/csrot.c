@@ -29,7 +29,7 @@ static inline void csrot_ref(int n, float_complex *cx, int incx, float_complex *
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_csrot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
+FBR_EXPORT void cblas_csrot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
     csrot_ref(n, cx, incx, cy, incy, c, s);
 }
 

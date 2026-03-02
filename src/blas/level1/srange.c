@@ -11,7 +11,7 @@ static inline void srange_ref(int n, float start, float step, float *x) {
 }
 
 /* CBLAS interface: cblas_srange(N, START, STEP, X) */
-void cblas_srange(int n, float start, float step, float *x) {
+FBR_EXPORT void cblas_srange(int n, float start, float step, float *x) {
     srange_ref(n, start, step, x);
 }
 

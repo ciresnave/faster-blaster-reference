@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file scasum.c
  * @brief Reference implementation of SCASUM (Complex single precision absolute value sum)
  *
@@ -31,7 +31,7 @@ float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return scasum_ref(*n_ptr, x, *incx_ptr);
 }
 
-float cblas_scasum(int n, const float _Complex *x, int incx) {
+FBR_EXPORT float cblas_scasum(int n, const float _Complex *x, int incx) {
     return scasum_ref(n, x, incx);
 }
 

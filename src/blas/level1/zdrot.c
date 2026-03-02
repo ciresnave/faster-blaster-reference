@@ -29,7 +29,7 @@ static inline void zdrot_ref(int n, double_complex *zx, int incx, double_complex
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_zdrot(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
+FBR_EXPORT void cblas_zdrot(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
     zdrot_ref(n, zx, incx, zy, incy, c, s);
 }
 

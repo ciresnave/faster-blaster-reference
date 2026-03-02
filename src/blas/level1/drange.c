@@ -11,7 +11,7 @@ static inline void drange_ref(int n, double start, double step, double *x) {
 }
 
 /* CBLAS interface: cblas_drange(N, START, STEP, X) */
-void cblas_drange(int n, double start, double step, double *x) {
+FBR_EXPORT void cblas_drange(int n, double start, double step, double *x) {
     drange_ref(n, start, step, x);
 }
 

@@ -30,7 +30,7 @@ static inline void dstride_ref(int n, double alpha, const double *x, int incx, d
 }
 
 /* CBLAS interface: cblas_dstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
+FBR_EXPORT void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
     dstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 

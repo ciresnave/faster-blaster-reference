@@ -28,7 +28,7 @@ static inline void crot_ref(int n, float_complex *cx, int incx, float_complex *c
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
+FBR_EXPORT void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
     crot_ref(n, cx, incx, cy, incy, c, s);
 }
 

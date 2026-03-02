@@ -23,7 +23,7 @@ static inline void dmask_ref(int n, const double *x, int incx, const int *mask, 
 }
 
 /* CBLAS interface: cblas_dmask(N, X, INCX, MASK, Y, INCY) */
-void cblas_dmask(int n, const double *x, int incx, const int *mask, double *y, int incy) {
+FBR_EXPORT void cblas_dmask(int n, const double *x, int incx, const int *mask, double *y, int incy) {
     dmask_ref(n, x, incx, mask, y, incy);
 }
 

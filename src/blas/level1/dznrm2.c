@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
 /* dznrm2 - Euclidean norm of complex double vector */
@@ -44,7 +44,7 @@ double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr) {
 }
 
 /* CBLAS wrapper: modern pass-by-value convention */
-double cblas_dznrm2(int n, const double_complex *x, int incx) {
+FBR_EXPORT double cblas_dznrm2(int n, const double_complex *x, int incx) {
     return dznrm2_ref(n, x, incx);
 }
 

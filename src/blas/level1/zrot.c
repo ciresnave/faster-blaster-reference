@@ -29,7 +29,7 @@ static inline void zrot_ref(int n, double _Complex *zx, int incx, double _Comple
 }
 
 /* CBLAS interface: cblas_zrot(N, ZX, INCX, ZY, INCY, C, S) */
-void cblas_zrot(int n, double _Complex *zx, int incx, double _Complex *zy, int incy, double c, double _Complex s) {
+FBR_EXPORT void cblas_zrot(int n, double _Complex *zx, int incx, double _Complex *zy, int incy, double c, double _Complex s) {
     zrot_ref(n, zx, incx, zy, incy, c, s);
 }
 

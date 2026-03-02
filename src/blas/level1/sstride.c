@@ -30,7 +30,7 @@ static inline void sstride_ref(int n, float alpha, const float *x, int incx, flo
 }
 
 /* CBLAS interface: cblas_sstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
+FBR_EXPORT void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
     sstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 

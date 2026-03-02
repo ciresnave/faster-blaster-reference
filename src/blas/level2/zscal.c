@@ -1,3 +1,0 @@
-﻿/* zscal */
-void zscal_() { }
-
