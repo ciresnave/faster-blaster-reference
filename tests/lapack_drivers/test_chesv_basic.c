@@ -11,12 +11,12 @@ static void test_chesv_basic(void) {
     char uplo = 'N';
     int n = 0;
     int nrhs = 0;
-    float a[1] = {0.0f};
+    float _Complex a[1] = {0.0f};
     int lda = 1;
     int ipiv = 0;
-    float b[1] = {0.0f};
+    float _Complex b[1] = {0.0f};
     int ldb = 1;
-    float work[1] = {0.0f};
+    float _Complex work[1] = {0.0f};
     int lwork = 1;
     int info = 0;
         chesv_(&uplo, &n, &nrhs, a, &lda, &ipiv, b, &ldb, work, &lwork, &info);

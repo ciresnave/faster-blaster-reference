@@ -10,10 +10,10 @@ static void test_zgesv_basic(void) {
     {
     int n = 0;
     int nrhs = 0;
-    double a[1] = {0.0};
+    double _Complex a[1] = {0.0};
     int lda = 1;
     int ipiv = 0;
-    double b[1] = {0.0};
+    double _Complex b[1] = {0.0};
     int ldb = 1;
     int info = 0;
         zgesv_(&n, &nrhs, a, &lda, &ipiv, b, &ldb, &info);

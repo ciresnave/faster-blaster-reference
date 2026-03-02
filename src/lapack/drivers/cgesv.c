@@ -1,4 +1,76 @@
-﻿#include "../../../include/complex_math_builtins.h"
-#include "blas_complex.h"
-/**  * @file ztrsm.c  * @brief ZTRSM - double_complex Triangular Solve with Multiple Right-Hand Sides  * Solves op(A)*X = alpha*B  or  X*op(A) = alpha*B  * where op(A) = A, A**T, or A**H  */  #include <blas_reference.h> #include "blas_complex.h"  void ztrsm_(char* side, char* uplo, char* transa, char* diag, int* m, int* n,             double_complex* alpha, double_complex* a, int* lda, double_complex* b, int* ldb) {     if (!a || !b || *m <= 0 || *n <= 0) return;          int lside = (*side == 'L' || *side == 'l');     int upper = (*uplo == 'U' || *uplo == 'u');     int nounit = (*diag == 'N' || *diag == 'n');     int noconj = (*transa == 'T' || *transa == 't');     int notrans = (*transa == 'N' || *transa == 'n');          if (cabs(*alpha) == 0.0) {         for (int j = 0; j < *n; j++) {             for (int i = 0; i < *m; i++) {                 b[i + j * (*ldb)] = (0.0 + I*0.0);             }         }         return;     }          if (lside) {         // Solve op(A)*X = alpha*B         if (notrans) {             if (upper) {                 for (int j = 0; j < *n; j++) {                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= *alpha;                         }                     }                     for (int k = *m - 1; k >= 0; k--) {                         if (b[k + j * (*ldb)] != 0.0) {                             if (nounit) b[k + j * (*ldb)] /= a[k + k * (*lda)];                             for (int i = 0; i < k; i++) {                                 b[i + j * (*ldb)] -= b[k + j * (*ldb)] * a[i + k * (*lda)];                             }                         }                     }                 }             } else {                 for (int j = 0; j < *n; j++) {                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= *alpha;                         }                     }                     for (int k = 0; k < *m; k++) {                         if (b[k + j * (*ldb)] != 0.0) {                             if (nounit) b[k + j * (*ldb)] /= a[k + k * (*lda)];                             for (int i = k + 1; i < *m; i++) {                                 b[i + j * (*ldb)] -= b[k + j * (*ldb)] * a[i + k * (*lda)];                             }                         }                     }                 }             }         } else {             if (upper) {                 for (int j = 0; j < *n; j++) {                     for (int i = 0; i < *m; i++) {                         double_complex temp = *alpha * b[i + j * (*ldb)];                         if (noconj) {                             for (int k = 0; k < i; k++) {                                 temp -= a[k + i * (*lda)] * b[k + j * (*ldb)];                             }                             if (nounit) temp /= a[i + i * (*lda)];                         } else {                             for (int k = 0; k < i; k++) {                                 temp -= conj(a[k + i * (*lda)]) * b[k + j * (*ldb)];                             }                             if (nounit) temp /= conj(a[i + i * (*lda)]);                         }                         b[i + j * (*ldb)] = temp;                     }                 }             } else {                 for (int j = 0; j < *n; j++) {                     for (int i = *m - 1; i >= 0; i--) {                         double_complex temp = *alpha * b[i + j * (*ldb)];                         if (noconj) {                             for (int k = i + 1; k < *m; k++) {                                 temp -= a[k + i * (*lda)] * b[k + j * (*ldb)];                             }                             if (nounit) temp /= a[i + i * (*lda)];                         } else {                             for (int k = i + 1; k < *m; k++) {                                 temp -= conj(a[k + i * (*lda)]) * b[k + j * (*ldb)];                             }                             if (nounit) temp /= conj(a[i + i * (*lda)]);                         }                         b[i + j * (*ldb)] = temp;                     }                 }             }         }     } else {         // Solve X*op(A) = alpha*B         if (notrans) {             if (upper) {                 for (int j = 0; j < *n; j++) {                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= *alpha;                         }                     }                     for (int k = 0; k < j; k++) {                         if (a[k + j * (*lda)] != 0.0) {                             for (int i = 0; i < *m; i++) {                                 b[i + j * (*ldb)] -= a[k + j * (*lda)] * b[i + k * (*ldb)];                             }                         }                     }                     if (nounit) {                         double_complex temp = 1.0 / a[j + j * (*lda)];                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= temp;                         }                     }                 }             } else {                 for (int j = *n - 1; j >= 0; j--) {                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= *alpha;                         }                     }                     for (int k = j + 1; k < *n; k++) {                         if (a[k + j * (*lda)] != 0.0) {                             for (int i = 0; i < *m; i++) {                                 b[i + j * (*ldb)] -= a[k + j * (*lda)] * b[i + k * (*ldb)];                             }                         }                     }                     if (nounit) {                         double_complex temp = 1.0 / a[j + j * (*lda)];                         for (int i = 0; i < *m; i++) {                             b[i + j * (*ldb)] *= temp;                         }                     }                 }             }         } else {             if (upper) {                 for (int k = *n - 1; k >= 0; k--) {                     if (nounit) {                         double_complex temp = noconj ? (1.0 / a[k + k * (*lda)]) : (1.0 / conj(a[k + k * (*lda)]));                         for (int i = 0; i < *m; i++) {                             b[i + k * (*ldb)] *= temp;                         }                     }                     for (int j = 0; j < k; j++) {                         double_complex temp = noconj ? a[j + k * (*lda)] : conj(a[j + k * (*lda)]);                         if (temp != 0.0) {                             for (int i = 0; i < *m; i++) {                                 b[i + j * (*ldb)] -= temp * b[i + k * (*ldb)];                             }                         }                     }                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + k * (*ldb)] *= *alpha;                         }                     }                 }             } else {                 for (int k = 0; k < *n; k++) {                     if (nounit) {                         double_complex temp = noconj ? (1.0 / a[k + k * (*lda)]) : (1.0 / conj(a[k + k * (*lda)]));                         for (int i = 0; i < *m; i++) {                             b[i + k * (*ldb)] *= temp;                         }                     }                     for (int j = k + 1; j < *n; j++) {                         double_complex temp = noconj ? a[j + k * (*lda)] : conj(a[j + k * (*lda)]);                         if (temp != 0.0) {                             for (int i = 0; i < *m; i++) {                                 b[i + j * (*ldb)] -= temp * b[i + k * (*ldb)];                             }                         }                     }                     if (*alpha != ((1.0 + I*0.0))) {                         for (int i = 0; i < *m; i++) {                             b[i + k * (*ldb)] *= *alpha;                         }                     }                 }             }         }     } }
+/*
+ * cgesv.c — Complex single-precision general linear system solve
+ * Solves A*X = B using LU factorization with partial pivoting (P*A = L*U).
+ * Column-major storage (LAPACK/Fortran convention).
+ */
+#include "../../../include/lapack_reference.h"
+#include <math.h>
 
+void cgesv_(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
+             float _Complex *b, int *ldb, int *info)
+{
+    *info = 0;
+    if (*n < 0)                        { *info = -1; return; }
+    if (*nrhs < 0)                     { *info = -2; return; }
+    if (*lda < 1 || *lda < *n)        { *info = -4; return; }
+    if (*ldb < 1 || *ldb < *n)        { *info = -7; return; }
+    if (*n == 0 || *nrhs == 0)         return;
+
+    /* LU factorization with partial pivoting — column-major: a[row + col*lda] */
+    for (int k = 0; k < *n; k++) {
+        /* Find pivot row */
+        int kpiv = k;
+        float amax = cabsf(a[k + k * (*lda)]);
+        for (int i = k + 1; i < *n; i++) {
+            float v = cabsf(a[i + k * (*lda)]);
+            if (v > amax) { amax = v; kpiv = i; }
+        }
+        ipiv[k] = kpiv + 1;
+        if (amax == 0.0f) { *info = k + 1; return; }
+
+        /* Swap rows */
+        if (kpiv != k) {
+            for (int j = 0; j < *n;    j++) {
+                float _Complex t = a[k + j * (*lda)];
+                a[k + j * (*lda)]    = a[kpiv + j * (*lda)];
+                a[kpiv + j * (*lda)] = t;
+            }
+            for (int j = 0; j < *nrhs; j++) {
+                float _Complex t = b[k + j * (*ldb)];
+                b[k + j * (*ldb)]    = b[kpiv + j * (*ldb)];
+                b[kpiv + j * (*ldb)] = t;
+            }
+        }
+
+        float _Complex piv = a[k + k * (*lda)];
+        for (int i = k + 1; i < *n; i++)
+            a[i + k * (*lda)] /= piv;
+        for (int j = k + 1; j < *n; j++) {
+            float _Complex akj = a[k + j * (*lda)];
+            for (int i = k + 1; i < *n; i++)
+                a[i + j * (*lda)] -= a[i + k * (*lda)] * akj;
+        }
+    }
+
+    /* Forward substitution: L*Y = P*B */
+    for (int j = 0; j < *nrhs; j++)
+        for (int i = 0; i < *n; i++) {
+            float _Complex s = b[i + j * (*ldb)];
+            for (int k = 0; k < i; k++) s -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            b[i + j * (*ldb)] = s;
+        }
+
+    /* Backward substitution: U*X = Y */
+    for (int j = 0; j < *nrhs; j++)
+        for (int i = *n - 1; i >= 0; i--) {
+            float _Complex s = b[i + j * (*ldb)];
+            for (int k = i + 1; k < *n; k++) s -= a[i + k * (*lda)] * b[k + j * (*ldb)];
+            b[i + j * (*ldb)] = s / a[i + i * (*lda)];
+        }
+}
+
+void cblas_cgesv(int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+                 float _Complex *b, int ldb, int *info)
+{
+    cgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
+}

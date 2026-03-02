@@ -11,12 +11,12 @@ static void test_zhesv_basic(void) {
     char uplo = 'N';
     int n = 0;
     int nrhs = 0;
-    double a[1] = {0.0};
+    double _Complex a[1] = {0.0};
     int lda = 1;
     int ipiv = 0;
-    double b[1] = {0.0};
+    double _Complex b[1] = {0.0};
     int ldb = 1;
-    double work[1] = {0.0};
+    double _Complex work[1] = {0.0};
     int lwork = 1;
     int info = 0;
         zhesv_(&uplo, &n, &nrhs, a, &lda, &ipiv, b, &ldb, work, &lwork, &info);
