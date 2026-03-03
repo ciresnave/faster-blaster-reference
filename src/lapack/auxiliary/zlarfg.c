@@ -28,72 +28,45 @@ void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, dou
         return;
     }
 
-    /* Compute the norm of x: ||x||_2 */
-    double xnorm = 0.0;
+    /* Compute ||x||_2 */
+    double xnorm_sq = 0.0;
     for (int i = 0; i < n - 1; i++) {
-        double _Complex xi = x[(int)((long)i * (long)incx)];
-        /* Manually extract real and imaginary parts */
-        double re = (__real__ xi);
-        double im = (__imag__ xi);
-        xnorm += (re * re) + (im * im);
+        double _Complex xi = x[(long)i * incx];
+        double re = __real__(xi), im = __imag__(xi);
+        xnorm_sq += re * re + im * im;
     }
-    xnorm = sqrt(xnorm);
 
-    double _Complex alpha_val = *alpha;
-    double _Complex beta;
+    double alpha_re = __real__(*alpha);
+    double alpha_im = __imag__(*alpha);
+    double xnorm = sqrt(xnorm_sq);
 
-    if (xnorm == 0.0) {
-        /* x is zero, so no reflection needed */
+    /* If x == 0 and alpha is already real, no reflection needed */
+    if (xnorm == 0.0 && alpha_im == 0.0) {
         *tau = 0.0;
         return;
     }
 
-    /* Compute |alpha| manually */
-    double alpha_re = (__real__ alpha_val);
-    double alpha_im = (__imag__ alpha_val);
-    double alpha_abs = sqrt((alpha_re * alpha_re) + (alpha_im * alpha_im));
-    
-    /* Determine beta with appropriate sign */
-    if (alpha_abs == 0.0) {
-        beta = -xnorm;
-    } else {
-        /* beta = -(|alpha| + ||x||) * alpha / |alpha| */
-        double _Complex sign_alpha = alpha_val / alpha_abs;
-        beta = -(alpha_abs + xnorm) * sign_alpha;
+    /* Choose REAL beta, sign opposite to real(alpha) to avoid cancellation. */
+    double full_norm = sqrt(alpha_re * alpha_re + alpha_im * alpha_im + xnorm_sq);
+    double beta_r = (alpha_re >= 0.0) ? -full_norm : full_norm;
+
+    /* sigma = alpha - beta  (complex: beta is real) */
+    double _Complex sigma_c;
+    __real__(sigma_c) = alpha_re - beta_r;
+    __imag__(sigma_c) = alpha_im;
+
+    /* tau = -conj(sigma_c) / beta_r  (ensures H*[alpha;x]=[beta;0]) */
+    __real__(*tau) = -__real__(sigma_c) / beta_r;
+    __imag__(*tau) = __imag__(sigma_c) / beta_r;
+
+    /* Normalize x: x[i] /= sigma */
+    for (int i = 0; i < n - 1; i++) {
+        x[(long)i * incx] = x[(long)i * incx] / sigma_c;
     }
 
-    /* Compute tau and sigma */
-    double _Complex sigma = alpha_val - beta;
-    
-    double sigma_abs = sqrt(((__real__ sigma) * (__real__ sigma)) + ((__imag__ sigma) * (__imag__ sigma)));
-    if (sigma_abs > 0.0) {
-        /* Compute conjugate of beta: tau = sigma / conj(beta)
-         * This is equivalent to: tau = sigma * beta / (|beta|^2) */
-        double beta_re = (__real__ beta);
-        double beta_im = (__imag__ beta);
-        double beta_mag_sq = (beta_re * beta_re) + (beta_im * beta_im);
-        
-        if (beta_mag_sq > 0.0) {
-            /* Create complex: beta_re - i*beta_im */
-            double _Complex beta_conj = alpha_val;
-            (__real__ beta_conj) = beta_re;
-            (__imag__ beta_conj) = -beta_im;
-            
-            *tau = sigma / beta_conj;
-        } else {
-            *tau = 0.0;
-        }
-        
-        /* Normalize x: x := x / sigma */
-        for (int i = 0; i < n - 1; i++) {
-            x[(int)((long)i * (long)incx)] = x[(int)((long)i * (long)incx)] / sigma;
-        }
-    } else {
-        *tau = 0.0;
-    }
-
-    /* Set alpha to beta */
-    *alpha = beta;
+    /* alpha := beta (real) */
+    __real__(*alpha) = beta_r;
+    __imag__(*alpha) = 0.0;
 }
 
 
