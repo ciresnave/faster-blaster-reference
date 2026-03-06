@@ -7,112 +7,81 @@
  * Applies an elementary reflector H to a general m-by-n matrix C,
  * from either the left or the right. H is represented in the form:
  *   H = I - tau * v * v^H (for Hermitian reflector)
+ *
+ * Uses __builtin_complex() for complex construction (safe in clang-cl) and
+ * __real__/__imag__ only for reading (rvalue), avoiding lvalue issues with
+ * double _Complex in MSVC-compatible mode.
  */
 void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
                double _Complex tau, double _Complex *c, int ldc) {
-    (void)trans;  /* Not used in this implementation */
-    
-    double tau_abs = sqrt(((__real__ tau) * (__real__ tau)) + ((__imag__ tau) * (__imag__ tau)));
-    if (tau_abs < 1e-15) {
-        return;  /* H = I, nothing to do */
-    }
+    (void)trans;
+
+    double tau_re = __real__(tau), tau_im = __imag__(tau);
+    if (tau_re == 0.0 && tau_im == 0.0) return;
 
     if (side == 'L' || side == 'l') {
+        /* w = v^H * C = conj(v)^T * C */
         double _Complex *w = (double _Complex *)malloc((size_t)n * sizeof(double _Complex));
-        if (w == NULL) {
-            return;
-        }
-        
+        if (!w) return;
         for (int j = 0; j < n; j++) {
-            (__real__ w[j]) = 0.0;
-            (__imag__ w[j]) = 0.0;
+            double wr = 0.0, wi = 0.0;
             for (int i = 0; i < m; i++) {
-                long idx_v = (long)i * (long)incv;
-                long idx_c = ((long)i * (long)ldc) + (long)j;
-                
-                double v_re = (__real__ v[idx_v]);
-                double v_im = -(__imag__ v[idx_v]);
-                double c_re = (__real__ c[idx_c]);
-                double c_im = (__imag__ c[idx_c]);
-                
-                double prod_re = (v_re * c_re) - (v_im * c_im);
-                double prod_im = (v_re * c_im) + (v_im * c_re);
-                
-                (__real__ w[j]) += prod_re;
-                (__imag__ w[j]) += prod_im;
+                long iv = (long)i * incv;
+                long ic = (long)i * ldc + j;
+                double vr =  __real__(v[iv]), vim = -__imag__(v[iv]); /* conj(v) */
+                double cr = __real__(c[ic]),  cim =  __imag__(c[ic]);
+                wr += vr*cr - vim*cim;
+                wi += vr*cim + vim*cr;
             }
+            w[j] = __builtin_complex(wr, wi);
         }
-        
+        /* C = C - tau * v * w */
         for (int i = 0; i < m; i++) {
-            long idx_v = (long)i * (long)incv;
-            double _Complex vi = v[idx_v];
-            
+            long iv = (long)i * incv;
+            double vr = __real__(v[iv]), vim = __imag__(v[iv]);
+            /* t_vi = tau * v[i] */
+            double tr = tau_re*vr - tau_im*vim;
+            double ti = tau_re*vim + tau_im*vr;
             for (int j = 0; j < n; j++) {
-                long idx_c = ((long)i * (long)ldc) + (long)j;
-                
-                double w_re = (__real__ w[j]);
-                double w_im = -(__imag__ w[j]);
-                
-                double _Complex product;
-                (__real__ product) = ((__real__ tau) * (__real__ vi)) - ((__imag__ tau) * (__imag__ vi));
-                (__imag__ product) = ((__real__ tau) * (__imag__ vi)) + ((__imag__ tau) * (__real__ vi));
-                
-                double _Complex update;
-                (__real__ update) = ((__real__ product) * w_re) - ((__imag__ product) * w_im);
-                (__imag__ update) = ((__real__ product) * w_im) + ((__imag__ product) * w_re);
-                
-                (__real__ c[idx_c]) -= (__real__ update);
-                (__imag__ c[idx_c]) -= (__imag__ update);
+                long ic = (long)i * ldc + j;
+                double wr = __real__(w[j]), wi_j = __imag__(w[j]);
+                double ur = tr*wr - ti*wi_j;
+                double ui = tr*wi_j + ti*wr;
+                c[ic] -= __builtin_complex(ur, ui);
             }
         }
-        
         free(w);
-        
     } else if (side == 'R' || side == 'r') {
+        /* w = C * v (no conjugate for first pass) */
         double _Complex *w = (double _Complex *)malloc((size_t)m * sizeof(double _Complex));
-        if (w == NULL) {
-            return;
-        }
-        
+        if (!w) return;
         for (int i = 0; i < m; i++) {
-            (__real__ w[i]) = 0.0;
-            (__imag__ w[i]) = 0.0;
+            double wr = 0.0, wi = 0.0;
             for (int j = 0; j < n; j++) {
-                long idx_v = (long)j * (long)incv;
-                long idx_c = ((long)i * (long)ldc) + (long)j;
-                
-                double c_re = (__real__ c[idx_c]);
-                double c_im = (__imag__ c[idx_c]);
-                double v_re = (__real__ v[idx_v]);
-                double v_im = (__imag__ v[idx_v]);
-                
-                double prod_re = (c_re * v_re) - (c_im * v_im);
-                double prod_im = (c_re * v_im) + (c_im * v_re);
-                
-                (__real__ w[i]) += prod_re;
-                (__imag__ w[i]) += prod_im;
+                long iv = (long)j * incv;
+                long ic = (long)i * ldc + j;
+                double vr = __real__(v[iv]), vim = __imag__(v[iv]); /* no conj */
+                double cr = __real__(c[ic]),  cim =  __imag__(c[ic]);
+                wr += cr*vr - cim*vim;
+                wi += cr*vim + cim*vr;
+            }
+            w[i] = __builtin_complex(wr, wi);
+        }
+        /* C = C - (tau * w) * v^H */
+        for (int i = 0; i < m; i++) {
+            double wir = __real__(w[i]), wii = __imag__(w[i]);
+            /* t_wi = tau * w[i] */
+            double tr = tau_re*wir - tau_im*wii;
+            double ti = tau_re*wii + tau_im*wir;
+            for (int j = 0; j < n; j++) {
+                long iv = (long)j * incv;
+                long ic = (long)i * ldc + j;
+                double vr =  __real__(v[iv]), vim = -__imag__(v[iv]); /* conj(v) */
+                double ur = tr*vr - ti*vim;
+                double ui = tr*vim + ti*vr;
+                c[ic] -= __builtin_complex(ur, ui);
             }
         }
-        
-        for (int i = 0; i < m; i++) {
-            double _Complex wi = tau * w[i];
-            
-            for (int j = 0; j < n; j++) {
-                long idx_v = (long)j * (long)incv;
-                long idx_c = ((long)i * (long)ldc) + (long)j;
-                
-                double v_re = (__real__ v[idx_v]);
-                double v_im = -(__imag__ v[idx_v]);
-                
-                double _Complex update;
-                (__real__ update) = ((__real__ wi) * v_re) - ((__imag__ wi) * v_im);
-                (__imag__ update) = ((__real__ wi) * v_im) + ((__imag__ wi) * v_re);
-                
-                (__real__ c[idx_c]) -= (__real__ update);
-                (__imag__ c[idx_c]) -= (__imag__ update);
-            }
-        }
-        
         free(w);
     }
 }

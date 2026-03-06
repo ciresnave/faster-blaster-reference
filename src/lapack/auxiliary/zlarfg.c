@@ -51,13 +51,10 @@ void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, dou
     double beta_r = (alpha_re >= 0.0) ? -full_norm : full_norm;
 
     /* sigma = alpha - beta  (complex: beta is real) */
-    double _Complex sigma_c;
-    __real__(sigma_c) = alpha_re - beta_r;
-    __imag__(sigma_c) = alpha_im;
+    double _Complex sigma_c = __builtin_complex(alpha_re - beta_r, alpha_im);
 
     /* tau = -conj(sigma_c) / beta_r  (ensures H*[alpha;x]=[beta;0]) */
-    __real__(*tau) = -__real__(sigma_c) / beta_r;
-    __imag__(*tau) = __imag__(sigma_c) / beta_r;
+    *tau = __builtin_complex(-__real__(sigma_c) / beta_r, __imag__(sigma_c) / beta_r);
 
     /* Normalize x: x[i] /= sigma */
     for (int i = 0; i < n - 1; i++) {
@@ -65,8 +62,7 @@ void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, dou
     }
 
     /* alpha := beta (real) */
-    __real__(*alpha) = beta_r;
-    __imag__(*alpha) = 0.0;
+    *alpha = __builtin_complex(beta_r, 0.0);
 }
 
 
