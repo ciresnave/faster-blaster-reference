@@ -381,7 +381,7 @@ stev_ref\\.c$|syev_ref\\.c$|heev_ref\\.c$|sysv_ref\\.c$|sytri_ref\\.c$|\
 tridiagonal_eigen_ref\\.c$|trtri_ref\\.c$|gbtrf_ref\\.c$|[sdcz]gesvd_ref\\.c$")
 list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX
     "[sd]lange\\.c$|[sd]gesvx\\.c$|[cz]gbmv\\.c$|/orgqr_ref\\.c$|/ormqr_ref\\.c$|\
-[sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|lapack_cblas_wrappers\\.c$|\
+[sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|\
 [sd]ormqr_ref\\.c$|[cz]unmqr_ref\\.c$")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
     "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[sd]lansy_ref\\.c$|\

@@ -12,6 +12,7 @@
 
 #include "complex_math_builtins.h"
 #include "lapack_cblas_wrappers.h"
+#include <stdlib.h>
 
 /* =========================================================================
  * Forward declarations for internal *_ref implementations
@@ -112,6 +113,12 @@ int sgesdd_ref(char jobz, int m, int n, float *a, int lda, float *s, float *u,
 int dgesdd_ref(char jobz, int m, int n, double *a, int lda, double *s,
                double *u, int ldu, double *vt, int ldvt, double *work,
                int lwork, int *iwork, int *info);
+int cgesdd_ref(char jobz, int m, int n, float _Complex *a, int lda, float *s,
+               float _Complex *u, int ldu, float _Complex *vt, int ldvt,
+               float _Complex *work, int lwork, int *iwork, int *info);
+int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s,
+               double _Complex *u, int ldu, double _Complex *vt, int ldvt,
+               double _Complex *work, int lwork, int *iwork, int *info);
 
 /* SYGV */
 int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda,
@@ -119,133 +126,184 @@ int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda,
 int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda,
               double *b, int ldb, double *w, double *work, int lwork, int *info);
 
+/* HEGV */
+int chegv_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int lda,
+              float _Complex *b, int ldb, float *w,
+              float _Complex *work, int lwork, float *rwork, int *info);
+int zhegv_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int lda,
+              double _Complex *b, int ldb, double *w,
+              double _Complex *work, int lwork, double *rwork, int *info);
+
 /* =========================================================================
  * GETRF wrappers
+ * Vtable ABI: (int layout, int m, int n, T *A, int lda, int *ipiv)
+ * layout ignored (reference only supports col-major).
  * ========================================================================= */
-FBR_EXPORT int cblas_sgetrf(int m, int n, float *a, int lda, int *ipiv) {
+FBR_EXPORT int cblas_sgetrf(int layout, int m, int n, float *a, int lda, int *ipiv) {
+    (void)layout;
     return sgetrf_ref(m, n, a, lda, ipiv);
 }
-FBR_EXPORT int cblas_dgetrf(int m, int n, double *a, int lda, int *ipiv) {
+FBR_EXPORT int cblas_dgetrf(int layout, int m, int n, double *a, int lda, int *ipiv) {
+    (void)layout;
     return dgetrf_ref(m, n, a, lda, ipiv);
 }
-FBR_EXPORT int cblas_cgetrf(int m, int n, float_complex *a, int lda, int *ipiv) {
+FBR_EXPORT int cblas_cgetrf(int layout, int m, int n, float_complex *a, int lda, int *ipiv) {
+    (void)layout;
     return cgetrf_ref(m, n, (float _Complex *)a, lda, ipiv);
 }
-FBR_EXPORT int cblas_zgetrf(int m, int n, double_complex *a, int lda, int *ipiv) {
+FBR_EXPORT int cblas_zgetrf(int layout, int m, int n, double_complex *a, int lda, int *ipiv) {
+    (void)layout;
     return zgetrf_ref(m, n, (double _Complex *)a, lda, ipiv);
 }
 
 /* =========================================================================
  * GETRS wrappers
+ * Vtable ABI: (int layout, int trans, int n, int nrhs, const T *A, int lda,
+ *              const int *ipiv, T *B, int ldb)
+ * trans: 111=NoTrans, 112=Trans, 113=ConjTrans → 'N','T','C'
  * ========================================================================= */
-FBR_EXPORT int cblas_sgetrs(char trans, int n, int nrhs,
+static char fb_trans_to_char(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
+FBR_EXPORT int cblas_sgetrs(int layout, int trans, int n, int nrhs,
                             const float *a, int lda, const int *ipiv,
                             float *b, int ldb) {
-    return sgetrs_ref(trans, n, nrhs, a, lda, ipiv, b, ldb);
+    (void)layout;
+    char tc = fb_trans_to_char(trans);
+    return sgetrs_ref(tc, n, nrhs, a, lda, ipiv, b, ldb);
 }
-FBR_EXPORT int cblas_dgetrs(char trans, int n, int nrhs,
+FBR_EXPORT int cblas_dgetrs(int layout, int trans, int n, int nrhs,
                             const double *a, int lda, const int *ipiv,
                             double *b, int ldb) {
-    return dgetrs_ref(trans, n, nrhs, a, lda, ipiv, b, ldb);
+    (void)layout;
+    char tc = fb_trans_to_char(trans);
+    return dgetrs_ref(tc, n, nrhs, a, lda, ipiv, b, ldb);
 }
-FBR_EXPORT int cblas_cgetrs(char trans, int n, int nrhs,
+FBR_EXPORT int cblas_cgetrs(int layout, int trans, int n, int nrhs,
                             const float_complex *a, int lda, const int *ipiv,
                             float_complex *b, int ldb) {
-    return cgetrs_ref(trans, n, nrhs,
+    (void)layout;
+    char tc = fb_trans_to_char(trans);
+    return cgetrs_ref(tc, n, nrhs,
                       (const float _Complex *)a, lda, ipiv,
                       (float _Complex *)b, ldb);
 }
-FBR_EXPORT int cblas_zgetrs(char trans, int n, int nrhs,
+FBR_EXPORT int cblas_zgetrs(int layout, int trans, int n, int nrhs,
                             const double_complex *a, int lda, const int *ipiv,
                             double_complex *b, int ldb) {
-    return zgetrs_ref(trans, n, nrhs,
+    (void)layout;
+    char tc = fb_trans_to_char(trans);
+    return zgetrs_ref(tc, n, nrhs,
                       (const double _Complex *)a, lda, ipiv,
                       (double _Complex *)b, ldb);
 }
 
 /* =========================================================================
  * POTRF wrappers
+ * Vtable ABI: (int layout, int uplo, int n, T *A, int lda)
+ * uplo: 121=Upper, 122=Lower → 'U','L'
  * ========================================================================= */
-FBR_EXPORT int cblas_spotrf(char uplo, int n, float *a, int lda) {
-    return spotrf_ref(uplo, n, a, lda);
+static char fb_uplo_to_char(int u) { return (u == 122) ? 'L' : 'U'; }
+FBR_EXPORT int cblas_spotrf(int layout, int uplo, int n, float *a, int lda) {
+    (void)layout;
+    return spotrf_ref(fb_uplo_to_char(uplo), n, a, lda);
 }
-FBR_EXPORT int cblas_dpotrf(char uplo, int n, double *a, int lda) {
-    return dpotrf_ref(uplo, n, a, lda);
+FBR_EXPORT int cblas_dpotrf(int layout, int uplo, int n, double *a, int lda) {
+    (void)layout;
+    return dpotrf_ref(fb_uplo_to_char(uplo), n, a, lda);
 }
-FBR_EXPORT int cblas_cpotrf(char uplo, int n, float_complex *a, int lda) {
-    return cpotrf_ref(uplo, n, (float _Complex *)a, lda);
+FBR_EXPORT int cblas_cpotrf(int layout, int uplo, int n, float_complex *a, int lda) {
+    (void)layout;
+    return cpotrf_ref(fb_uplo_to_char(uplo), n, (float _Complex *)a, lda);
 }
-FBR_EXPORT int cblas_zpotrf(char uplo, int n, double_complex *a, int lda) {
-    return zpotrf_ref(uplo, n, (double _Complex *)a, lda);
+FBR_EXPORT int cblas_zpotrf(int layout, int uplo, int n, double_complex *a, int lda) {
+    (void)layout;
+    return zpotrf_ref(fb_uplo_to_char(uplo), n, (double _Complex *)a, lda);
 }
 
 /* =========================================================================
- * POTRS wrappers — nrhs is LAST (matches _ref convention)
+ * POTRS wrappers
+ * Vtable ABI: (int layout, int uplo, int n, int nrhs, const T *A, int lda,
+ *              T *B, int ldb)
+ * nrhs is 4th param (vtable order), but _ref has nrhs last.
+ * uplo: 121=Upper, 122=Lower → 'U','L'
  * ========================================================================= */
-FBR_EXPORT int cblas_spotrs(char uplo, int n,
-                            const float *a, int lda, float *b, int ldb,
-                            int nrhs) {
-    return spotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+FBR_EXPORT int cblas_spotrs(int layout, int uplo, int n, int nrhs,
+                            const float *a, int lda, float *b, int ldb) {
+    (void)layout;
+    return spotrs_ref(fb_uplo_to_char(uplo), n, a, lda, b, ldb, nrhs);
 }
-FBR_EXPORT int cblas_dpotrs(char uplo, int n,
-                            const double *a, int lda, double *b, int ldb,
-                            int nrhs) {
-    return dpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+FBR_EXPORT int cblas_dpotrs(int layout, int uplo, int n, int nrhs,
+                            const double *a, int lda, double *b, int ldb) {
+    (void)layout;
+    return dpotrs_ref(fb_uplo_to_char(uplo), n, a, lda, b, ldb, nrhs);
 }
-FBR_EXPORT int cblas_cpotrs(char uplo, int n,
+FBR_EXPORT int cblas_cpotrs(int layout, int uplo, int n, int nrhs,
                             const float_complex *a, int lda,
-                            float_complex *b, int ldb, int nrhs) {
-    return cpotrs_ref(uplo, n,
+                            float_complex *b, int ldb) {
+    (void)layout;
+    return cpotrs_ref(fb_uplo_to_char(uplo), n,
                       (const float _Complex *)a, lda,
                       (float _Complex *)b, ldb, nrhs);
 }
-FBR_EXPORT int cblas_zpotrs(char uplo, int n,
+FBR_EXPORT int cblas_zpotrs(int layout, int uplo, int n, int nrhs,
                             const double_complex *a, int lda,
-                            double_complex *b, int ldb, int nrhs) {
-    return zpotrs_ref(uplo, n,
+                            double_complex *b, int ldb) {
+    (void)layout;
+    return zpotrs_ref(fb_uplo_to_char(uplo), n,
                       (const double _Complex *)a, lda,
                       (double _Complex *)b, ldb, nrhs);
 }
 
 /* =========================================================================
  * GEQRF wrappers
+ * Vtable ABI: (int layout, int m, int n, T *A, int lda, T *tau)
+ * layout ignored.
  * ========================================================================= */
-FBR_EXPORT int cblas_sgeqrf(int m, int n, float *a, int lda, float *tau) {
+FBR_EXPORT int cblas_sgeqrf(int layout, int m, int n, float *a, int lda, float *tau) {
+    (void)layout;
     return sgeqrf_ref(m, n, a, lda, tau);
 }
-FBR_EXPORT int cblas_dgeqrf(int m, int n, double *a, int lda, double *tau) {
+FBR_EXPORT int cblas_dgeqrf(int layout, int m, int n, double *a, int lda, double *tau) {
+    (void)layout;
     return dgeqrf_ref(m, n, a, lda, tau);
 }
-FBR_EXPORT int cblas_cgeqrf(int m, int n, float_complex *a, int lda,
+FBR_EXPORT int cblas_cgeqrf(int layout, int m, int n, float_complex *a, int lda,
                             float_complex *tau) {
+    (void)layout;
     return cgeqrf_ref(m, n, (float _Complex *)a, lda, (float _Complex *)tau);
 }
-FBR_EXPORT int cblas_zgeqrf(int m, int n, double_complex *a, int lda,
+FBR_EXPORT int cblas_zgeqrf(int layout, int m, int n, double_complex *a, int lda,
                             double_complex *tau) {
+    (void)layout;
     return zgeqrf_ref(m, n, (double _Complex *)a, lda, (double _Complex *)tau);
 }
 
 /* =========================================================================
  * ORGQR / UNGQR wrappers
+ * Vtable ABI: (int layout, int m, int n, int k, T *A, int lda, const T *tau)
+ * layout ignored.
  * ========================================================================= */
-FBR_EXPORT int cblas_sorgqr(int m, int n, int k,
+FBR_EXPORT int cblas_sorgqr(int layout, int m, int n, int k,
                             float *a, int lda, const float *tau) {
+    (void)layout;
     return sorgqr_ref(m, n, k, a, lda, tau);
 }
-FBR_EXPORT int cblas_dorgqr(int m, int n, int k,
+FBR_EXPORT int cblas_dorgqr(int layout, int m, int n, int k,
                             double *a, int lda, const double *tau) {
+    (void)layout;
     return dorgqr_ref(m, n, k, a, lda, tau);
 }
-FBR_EXPORT int cblas_cungqr(int m, int n, int k,
+FBR_EXPORT int cblas_cungqr(int layout, int m, int n, int k,
                             float_complex *a, int lda,
                             const float_complex *tau) {
+    (void)layout;
     return cungqr_ref(m, n, k,
                       (float _Complex *)a, lda,
                       (const float _Complex *)tau);
 }
-FBR_EXPORT int cblas_zungqr(int m, int n, int k,
+FBR_EXPORT int cblas_zungqr(int layout, int m, int n, int k,
                             double_complex *a, int lda,
                             const double_complex *tau) {
+    (void)layout;
     return zungqr_ref(m, n, k,
                       (double _Complex *)a, lda,
                       (const double _Complex *)tau);
@@ -253,57 +311,122 @@ FBR_EXPORT int cblas_zungqr(int m, int n, int k,
 
 /* =========================================================================
  * SYEV / HEEV wrappers
+ * Standard CBLAS ABI: (int layout, char jobz, int uplo, int n, T *a, int lda, real *w)
+ * uplo: 121=CblasUpper, 122=CblasLower
+ * Eigenvectors (jobz='V') returned in A (overwrites input).
  * ========================================================================= */
-FBR_EXPORT int cblas_ssyev(const char *jobz, const char *uplo, int n,
-                           float *a, int lda, float *w, float *z, int ldz) {
-    return ssyev_ref(jobz, uplo, n, a, lda, w, z, ldz);
+FBR_EXPORT int cblas_ssyev(int layout, char jobz, int uplo, int n,
+                           float *a, int lda, float *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    if (jobz != 'V' && jobz != 'v') {
+        /* Eigenvalues only: z is never dereferenced, pass dummy */
+        return ssyev_ref(&jobz, &uplo_c, n, a, lda, w, a, lda);
+    }
+    float *z = (float *)malloc((size_t)n * (size_t)n * sizeof(float));
+    if (!z) return -10;
+    int result = ssyev_ref(&jobz, &uplo_c, n, a, lda, w, z, n);
+    if (result == 0) {
+        for (int col = 0; col < n; col++)
+            for (int row = 0; row < n; row++)
+                a[row + (size_t)col * lda] = z[row + (size_t)col * n];
+    }
+    free(z);
+    return result;
 }
-FBR_EXPORT int cblas_dsyev(const char *jobz, const char *uplo, int n,
-                           double *a, int lda, double *w, double *z, int ldz) {
-    return dsyev_ref(jobz, uplo, n, a, lda, w, z, ldz);
+FBR_EXPORT int cblas_dsyev(int layout, char jobz, int uplo, int n,
+                           double *a, int lda, double *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    if (jobz != 'V' && jobz != 'v') {
+        return dsyev_ref(&jobz, &uplo_c, n, a, lda, w, a, lda);
+    }
+    double *z = (double *)malloc((size_t)n * (size_t)n * sizeof(double));
+    if (!z) return -10;
+    int result = dsyev_ref(&jobz, &uplo_c, n, a, lda, w, z, n);
+    if (result == 0) {
+        for (int col = 0; col < n; col++)
+            for (int row = 0; row < n; row++)
+                a[row + (size_t)col * lda] = z[row + (size_t)col * n];
+    }
+    free(z);
+    return result;
 }
-FBR_EXPORT int cblas_cheev(const char *jobz, const char *uplo, int n,
-                           float_complex *a, int lda, float *w,
-                           float_complex *z, int ldz) {
-    return cheev_ref(jobz, uplo, n, (float _Complex *)a, lda, w,
-                     (float _Complex *)z, ldz);
+FBR_EXPORT int cblas_cheev(int layout, char jobz, int uplo, int n,
+                           float_complex *a, int lda, float *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    float _Complex *ac = (float _Complex *)a;
+    if (jobz != 'V' && jobz != 'v') {
+        return cheev_ref(&jobz, &uplo_c, n, ac, lda, w, ac, lda);
+    }
+    float _Complex *z = (float _Complex *)malloc((size_t)n * (size_t)n * sizeof(float _Complex));
+    if (!z) return -10;
+    int result = cheev_ref(&jobz, &uplo_c, n, ac, lda, w, z, n);
+    if (result == 0) {
+        for (int col = 0; col < n; col++)
+            for (int row = 0; row < n; row++)
+                ac[row + (size_t)col * lda] = z[row + (size_t)col * n];
+    }
+    free(z);
+    return result;
 }
-FBR_EXPORT int cblas_zheev(const char *jobz, const char *uplo, int n,
-                           double_complex *a, int lda, double *w,
-                           double_complex *z, int ldz) {
-    return zheev_ref(jobz, uplo, n, (double _Complex *)a, lda, w,
-                     (double _Complex *)z, ldz);
+FBR_EXPORT int cblas_zheev(int layout, char jobz, int uplo, int n,
+                           double_complex *a, int lda, double *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    double _Complex *ac = (double _Complex *)a;
+    if (jobz != 'V' && jobz != 'v') {
+        return zheev_ref(&jobz, &uplo_c, n, ac, lda, w, ac, lda);
+    }
+    double _Complex *z = (double _Complex *)malloc((size_t)n * (size_t)n * sizeof(double _Complex));
+    if (!z) return -10;
+    int result = zheev_ref(&jobz, &uplo_c, n, ac, lda, w, z, n);
+    if (result == 0) {
+        for (int col = 0; col < n; col++)
+            for (int row = 0; row < n; row++)
+                ac[row + (size_t)col * lda] = z[row + (size_t)col * n];
+    }
+    free(z);
+    return result;
 }
 
 /* =========================================================================
- * GESVD wrappers (no superb output)
+ * GESVD wrappers
+ * Standard CBLAS ABI: (int layout, char jobu, char jobvt, int m, int n,
+ *                      T *A, int lda, real *s, T *U, int ldu, T *VT, int ldvt, real *superb)
+ * superb is ignored (not produced by the reference implementation).
  * ========================================================================= */
-FBR_EXPORT int cblas_sgesvd(const char *jobu, const char *jobvt,
+FBR_EXPORT int cblas_sgesvd(int layout, char jobu, char jobvt,
                             int m, int n, float *a, int lda,
                             float *s, float *u, int ldu,
-                            float *vt, int ldvt) {
-    return sgesvd_ref(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt);
+                            float *vt, int ldvt, float *superb) {
+    (void)layout; (void)superb;
+    return sgesvd_ref(&jobu, &jobvt, m, n, a, lda, s, u, ldu, vt, ldvt);
 }
-FBR_EXPORT int cblas_dgesvd(const char *jobu, const char *jobvt,
+FBR_EXPORT int cblas_dgesvd(int layout, char jobu, char jobvt,
                             int m, int n, double *a, int lda,
                             double *s, double *u, int ldu,
-                            double *vt, int ldvt) {
-    return dgesvd_ref(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt);
+                            double *vt, int ldvt, double *superb) {
+    (void)layout; (void)superb;
+    return dgesvd_ref(&jobu, &jobvt, m, n, a, lda, s, u, ldu, vt, ldvt);
 }
-FBR_EXPORT int cblas_cgesvd(const char *jobu, const char *jobvt,
+FBR_EXPORT int cblas_cgesvd(int layout, char jobu, char jobvt,
                             int m, int n, float_complex *a, int lda,
                             float *s, float_complex *u, int ldu,
-                            float_complex *vt, int ldvt) {
-    return cgesvd_ref(jobu, jobvt, m, n,
+                            float_complex *vt, int ldvt, float *superb) {
+    (void)layout; (void)superb;
+    return cgesvd_ref(&jobu, &jobvt, m, n,
                       (float _Complex *)a, lda, s,
                       (float _Complex *)u, ldu,
                       (float _Complex *)vt, ldvt);
 }
-FBR_EXPORT int cblas_zgesvd(const char *jobu, const char *jobvt,
+FBR_EXPORT int cblas_zgesvd(int layout, char jobu, char jobvt,
                             int m, int n, double_complex *a, int lda,
                             double *s, double_complex *u, int ldu,
-                            double_complex *vt, int ldvt) {
-    return zgesvd_ref(jobu, jobvt, m, n,
+                            double_complex *vt, int ldvt, double *superb) {
+    (void)layout; (void)superb;
+    return zgesvd_ref(&jobu, &jobvt, m, n,
                       (double _Complex *)a, lda, s,
                       (double _Complex *)u, ldu,
                       (double _Complex *)vt, ldvt);
@@ -311,32 +434,39 @@ FBR_EXPORT int cblas_zgesvd(const char *jobu, const char *jobvt,
 
 /* =========================================================================
  * GEEV wrappers
+ * Standard CBLAS ABI: (int layout, char jobvl, char jobvr, int n, T *A, int lda, ...)
+ * Real variants: separate wr/wi outputs.
+ * Complex variants: single w output.
  * ========================================================================= */
-FBR_EXPORT int cblas_sgeev(const char *jobvl, const char *jobvr, int n,
+FBR_EXPORT int cblas_sgeev(int layout, char jobvl, char jobvr, int n,
                            float *a, int lda, float *wr, float *wi,
                            float *vl, int ldvl, float *vr, int ldvr) {
-    return sgeev_ref(jobvl, jobvr, n, a, lda, wr, wi, vl, ldvl, vr, ldvr);
+    (void)layout;
+    return sgeev_ref(&jobvl, &jobvr, n, a, lda, wr, wi, vl, ldvl, vr, ldvr);
 }
-FBR_EXPORT int cblas_dgeev(const char *jobvl, const char *jobvr, int n,
+FBR_EXPORT int cblas_dgeev(int layout, char jobvl, char jobvr, int n,
                            double *a, int lda, double *wr, double *wi,
                            double *vl, int ldvl, double *vr, int ldvr) {
-    return dgeev_ref(jobvl, jobvr, n, a, lda, wr, wi, vl, ldvl, vr, ldvr);
+    (void)layout;
+    return dgeev_ref(&jobvl, &jobvr, n, a, lda, wr, wi, vl, ldvl, vr, ldvr);
 }
-FBR_EXPORT int cblas_cgeev(const char *jobvl, const char *jobvr, int n,
+FBR_EXPORT int cblas_cgeev(int layout, char jobvl, char jobvr, int n,
                            float_complex *a, int lda, float_complex *w,
                            float_complex *vl, int ldvl,
                            float_complex *vr, int ldvr) {
-    return cgeev_ref(jobvl, jobvr, n,
+    (void)layout;
+    return cgeev_ref(&jobvl, &jobvr, n,
                      (float _Complex *)a, lda,
                      (float _Complex *)w,
                      (float _Complex *)vl, ldvl,
                      (float _Complex *)vr, ldvr);
 }
-FBR_EXPORT int cblas_zgeev(const char *jobvl, const char *jobvr, int n,
+FBR_EXPORT int cblas_zgeev(int layout, char jobvl, char jobvr, int n,
                            double_complex *a, int lda, double_complex *w,
                            double_complex *vl, int ldvl,
                            double_complex *vr, int ldvr) {
-    return zgeev_ref(jobvl, jobvr, n,
+    (void)layout;
+    return zgeev_ref(&jobvl, &jobvr, n,
                      (double _Complex *)a, lda,
                      (double _Complex *)w,
                      (double _Complex *)vl, ldvl,
@@ -344,33 +474,109 @@ FBR_EXPORT int cblas_zgeev(const char *jobvl, const char *jobvr, int n,
 }
 
 /* =========================================================================
- * GESDD wrappers (caller provides work/iwork arrays)
+ * GESDD wrappers (work allocated internally)
+ * Standard CBLAS ABI: (int layout, char jobz, int m, int n, T *A, int lda,
+ *                      real *s, T *U, int ldu, T *VT, int ldvt)
+ * sgesdd_ref / dgesdd_ref ignore their work arrays; cgesdd_ref / zgesdd_ref use them.
  * ========================================================================= */
-FBR_EXPORT int cblas_sgesdd(char jobz, int m, int n, float *a, int lda,
-                            float *s, float *u, int ldu, float *vt, int ldvt,
-                            float *work, int lwork, int *iwork, int *info) {
-    sgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
-    return *info;
+FBR_EXPORT int cblas_sgesdd(int layout, char jobz, int m, int n, float *a, int lda,
+                            float *s, float *u, int ldu, float *vt, int ldvt) {
+    (void)layout;
+    int info = 0;
+    sgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, NULL, 0, NULL, &info);
+    return info;
 }
-FBR_EXPORT int cblas_dgesdd(char jobz, int m, int n, double *a, int lda,
-                            double *s, double *u, int ldu, double *vt, int ldvt,
-                            double *work, int lwork, int *iwork, int *info) {
-    dgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
-    return *info;
+FBR_EXPORT int cblas_dgesdd(int layout, char jobz, int m, int n, double *a, int lda,
+                            double *s, double *u, int ldu, double *vt, int ldvt) {
+    (void)layout;
+    int info = 0;
+    dgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, NULL, 0, NULL, &info);
+    return info;
+}
+FBR_EXPORT int cblas_cgesdd(int layout, char jobz, int m, int n, float_complex *a, int lda,
+                            float *s, float_complex *u, int ldu, float_complex *vt, int ldvt) {
+    (void)layout;
+    int minmn = (m < n) ? m : n;
+    int lwork = (5 * minmn) < 1 ? 1 : (5 * minmn + 16);
+    float _Complex *work = (float _Complex *)malloc((size_t)lwork * sizeof(float _Complex));
+    if (!work) return -10;
+    int info = 0;
+    cgesdd_ref(jobz, m, n, (float _Complex *)a, lda, s,
+               (float _Complex *)u, ldu, (float _Complex *)vt, ldvt,
+               work, lwork, NULL, &info);
+    free(work);
+    return info;
+}
+FBR_EXPORT int cblas_zgesdd(int layout, char jobz, int m, int n, double_complex *a, int lda,
+                            double *s, double_complex *u, int ldu, double_complex *vt, int ldvt) {
+    (void)layout;
+    int minmn = (m < n) ? m : n;
+    int lwork = (5 * minmn) < 1 ? 1 : (5 * minmn + 16);
+    double _Complex *work = (double _Complex *)malloc((size_t)lwork * sizeof(double _Complex));
+    if (!work) return -10;
+    int info = 0;
+    zgesdd_ref(jobz, m, n, (double _Complex *)a, lda, s,
+               (double _Complex *)u, ldu, (double _Complex *)vt, ldvt,
+               work, lwork, NULL, &info);
+    free(work);
+    return info;
 }
 
 /* =========================================================================
- * SYGV / DSYGV wrappers (caller provides work array)
+ * SYGV / DSYGV wrappers (work allocated internally)
+ * Standard CBLAS ABI: (int layout, int itype, char jobz, int uplo, int n,
+ *                      T *A, int lda, T *B, int ldb, real *w)
+ * uplo: 121=CblasUpper, 122=CblasLower.
+ * ssygv_ref/dsygv_ref require work != NULL, lwork >= n*n + 2*n.
  * ========================================================================= */
-FBR_EXPORT int cblas_ssygv(int itype, char jobz, char uplo, int n,
-                           float *a, int lda, float *b, int ldb, float *w,
-                           float *work, int lwork, int *info) {
-    ssygv_ref(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info);
-    return *info;
+FBR_EXPORT int cblas_ssygv(int layout, int itype, char jobz, int uplo, int n,
+                           float *a, int lda, float *b, int ldb, float *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    int lwork = n * n + 2 * n + 1;
+    float *work = (float *)malloc((size_t)lwork * sizeof(float));
+    if (!work) return -10;
+    int info = 0;
+    ssygv_ref(itype, jobz, uplo_c, n, a, lda, b, ldb, w, work, lwork, &info);
+    free(work);
+    return info;
 }
-FBR_EXPORT int cblas_dsygv(int itype, char jobz, char uplo, int n,
-                           double *a, int lda, double *b, int ldb, double *w,
-                           double *work, int lwork, int *info) {
-    dsygv_ref(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info);
-    return *info;
+FBR_EXPORT int cblas_dsygv(int layout, int itype, char jobz, int uplo, int n,
+                           double *a, int lda, double *b, int ldb, double *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    int lwork = n * n + 2 * n + 1;
+    double *work = (double *)malloc((size_t)lwork * sizeof(double));
+    if (!work) return -10;
+    int info = 0;
+    dsygv_ref(itype, jobz, uplo_c, n, a, lda, b, ldb, w, work, lwork, &info);
+    free(work);
+    return info;
+}
+
+/* =========================================================================
+ * HEGV / ZHEGV wrappers (work allocated internally but ignored by ref)
+ * Standard CBLAS ABI: (int layout, int itype, char jobz, int uplo, int n,
+ *                      T *A, int lda, T *B, int ldb, real *w)
+ * chegv_ref/zhegv_ref ignore work/lwork/rwork.
+ * ========================================================================= */
+FBR_EXPORT int cblas_chegv(int layout, int itype, char jobz, int uplo, int n,
+                           float_complex *a, int lda, float_complex *b, int ldb, float *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    chegv_ref(itype, jobz, uplo_c, n,
+              (float _Complex *)a, lda, (float _Complex *)b, ldb,
+              w, NULL, 0, NULL, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zhegv(int layout, int itype, char jobz, int uplo, int n,
+                           double_complex *a, int lda, double_complex *b, int ldb, double *w) {
+    (void)layout;
+    char uplo_c = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    zhegv_ref(itype, jobz, uplo_c, n,
+              (double _Complex *)a, lda, (double _Complex *)b, ldb,
+              w, NULL, 0, NULL, &info);
+    return info;
 }
