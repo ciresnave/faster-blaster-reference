@@ -586,6 +586,12 @@ set(FBR_LAPACK_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cgetrf_ref.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zgetrf_ref.c
 
+    # GETRI — LU-based matrix inversion
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgetri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dgetri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cgetri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zgetri_ref.c
+
     # GETRS — LU triangular solve
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgetrs_ref.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dgetrs_ref.c
@@ -603,6 +609,12 @@ set(FBR_LAPACK_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dpotrs_ref.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cpotrs_ref.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zpotrs_ref.c
+
+    # POTRI — Cholesky-based matrix inversion
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/spotri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dpotri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cpotri_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zpotri_ref.c
 
     # GEQRF — QR factorization
     ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgeqrf_ref.c
