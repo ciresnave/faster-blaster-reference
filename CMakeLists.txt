@@ -385,7 +385,7 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX
 [sdcz]geqrf_ref\\.c$|[sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|\
 [sdcz]ungqr_ref\\.c$|[sd]orgqr_ref\\.c$|orgqr_ref\\.c$|\
 [sdcz]unmqr_ref\\.c$|[sd]ormqr_ref\\.c$|ormqr_ref\\.c$|\
-[cz]heev_ref\\.c$|[sd]syev_ref\\.c$")
+[cz]heev_ref\\.c$|[sd]syev_ref\\.c$|lapack_cblas_wrappers\\.c$")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
     "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[sd]lansy_ref\\.c$|\
 [cz]lanhe_ref\\.c$|[cz]symv_ref\\.c$")
@@ -479,16 +479,21 @@ message(STATUS "  LAPACK Computational: ${COMP_COUNT}")
 message(STATUS "  LAPACK Auxiliary: ${AUX_COUNT}")
 
 
-# Build as SHARED so fb_enumerate_and_populate() can scan the export table and
-# auto-wire cblas_* symbols into the faster-blaster vtable at runtime.
-#
+# faster-blaster-reference MUST be built as a SHARED DLL.
+# fb_enumerate_and_populate() scans the DLL export table to auto-wire cblas_*
+# symbols into the faster-blaster vtable at runtime.  A static archive is
+# explicitly not supported.
+if(DEFINED BUILD_SHARED_LIBS AND NOT BUILD_SHARED_LIBS)
+    message(FATAL_ERROR
+        "faster-blaster-reference must be built as a SHARED DLL.\n"
+        "Do not set BUILD_SHARED_LIBS=OFF for this project.")
+endif()
+
 # Symbol visibility is handled by the FBR_EXPORT macro in include/fbr_export.h:
 #   - When building this target CMake defines faster_blaster_reference_EXPORTS
 #     → FBR_EXPORT expands to __declspec(dllexport) / __attribute__((visibility("default")))
-#   - When consuming the DLL no define is set
+#   - When consuming the DLL (no special define needed)
 #     → FBR_EXPORT expands to __declspec(dllimport) (correct for DLL clients)
-#   - When consuming the static archive FBR_STATIC_LIB must be defined
-#     → FBR_EXPORT expands to nothing (avoids erroneous dllimport)
 add_library(faster_blaster_reference SHARED ${ALL_SOURCES})
 
 # Include directories
@@ -519,6 +524,11 @@ endif()
 # Link clang_rt.builtins so complex-math intrinsics (__mulsc3, __muldc3, etc.)
 # are available when the DLL performs C99/C23 complex arithmetic.
 if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    # Force LLD as the linker for the shared library.  MSVC link.exe fails with
+    # LNK1170 when the RSP response file has a line > 131071 chars, which happens
+    # when there are many object files (as in this project).  LLD has no such limit.
+    target_link_options(faster_blaster_reference PRIVATE "-fuse-ld=lld")
+
     execute_process(
         COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name
         OUTPUT_VARIABLE _FBR_CLANG_RT_BUILTINS
@@ -538,14 +548,180 @@ install(TARGETS faster_blaster_reference
 
 install(DIRECTORY include/ DESTINATION include)
 
-# Summary
-message(STATUS "Building BLAS/LAPACK Reference (${TOTAL_COUNT} operations)")
-message(STATUS "  BLAS Level 1: ${L1_COUNT}")
-message(STATUS "  BLAS Level 2: ${L2_COUNT}")
-message(STATUS "  BLAS Level 3: ${L3_COUNT}")
-message(STATUS "  LAPACK Drivers: ${DRIVER_COUNT}")
-message(STATUS "  LAPACK Computational: ${COMP_COUNT}")
-message(STATUS "  LAPACK Auxiliary: ${AUX_COUNT}")
+# ============================================================================
+# FBR_LAPACK: Static archive providing LAPACK *_ref implementations
+#
+# Purpose: faster-blaster's reference_lapack.c calls LAPACK *_ref functions
+# that are intentionally excluded from the DLL (which exports only cblas_*
+# BLAS symbols for fb_enumerate_and_populate scanning).  This static archive
+# provides those *_ref implementations for faster-blaster to link against.
+#
+# Key design decisions:
+#  1. decomposition/*_ref.c:  Self-contained GESVD/GEEV/GEBRD/GEHRD/SYTRD etc.
+#                              with correct const char* signatures matching
+#                              reference_lapack.c forward declarations.
+#  2. computational/*_ref.c:  GETRF/GETRS/POTRF/POTRS/GEQRF/ORGQR/SYEV/HEEV
+#                              excluded from DLL; provided here.
+#  3. eigenvalue/*_ref.c:     steqr/dteqr/sormtr/dormtr needed by ssygv/dsygv.
+#  4. drivers/sgesdd_ref.c:   Self-contained divide-and-conquer SVD.
+#  5. drivers/ssygv_ref.c:    Generalized symmetric eigen; needs strsm_ref.
+#  6. blas_fortran_bridge.c:  sbdsqr_ref, sormbr_ref etc. (C bridges to blas).
+#  7. blas/level3/strsm.c:    strsm_ref / dtrsm_ref needed by ssygv_ref.
+#
+# NOTE: This archive is built separately from the DLL (no FBR_BUILD define)
+# so none of its symbols conflict with DLL-exported cblas_* symbols.
+# ============================================================================
+
+# Glob all *_ref.c from decomposition/ (self-contained, correct signatures)
+file(GLOB FBR_LAPACK_DECOMP_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/decomposition/*_ref.c"
+)
+
+set(FBR_LAPACK_SOURCES
+    ${FBR_LAPACK_DECOMP_SOURCES}
+
+    # GETRF — LU factorization
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgetrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dgetrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cgetrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zgetrf_ref.c
+
+    # GETRS — LU triangular solve
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgetrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dgetrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cgetrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zgetrs_ref.c
+
+    # POTRF — Cholesky factorization
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/spotrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dpotrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cpotrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zpotrf_ref.c
+
+    # POTRS — Cholesky triangular solve
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/spotrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dpotrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cpotrs_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zpotrs_ref.c
+
+    # GEQRF — QR factorization
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sgeqrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dgeqrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cgeqrf_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zgeqrf_ref.c
+
+    # ORGQR/UNGQR — generate orthogonal/unitary matrix from QR
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/sorgqr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dorgqr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cungqr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zungqr_ref.c
+
+    # SYEV/HEEV — symmetric/Hermitian eigenvalues (Jacobi, self-contained)
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/ssyev_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/dsyev_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/cheev_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/computational/zheev_ref.c
+
+    # EIGENVALUE helpers needed by ssygv/dsygv
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/steqr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/dteqr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/sormtr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/dormtr_ref.c
+
+    # GESDD — divide-and-conquer SVD (self-contained)
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/sgesdd_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/dgesdd_ref.c
+
+    # SYGV — generalized symmetric eigenproblem
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/ssygv_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/dsygv_ref.c
+
+    # GESDD — complex divide-and-conquer SVD
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/cgesdd_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/zgesdd_ref.c
+
+    # HEGV — generalized Hermitian eigenproblem
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/chegv_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/drivers/zhegv_ref.c
+
+    # TRSM(C/Z): needed by chegv_ref/zhegv_ref (strsm/dtrsm already included)
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level3/ctrsm.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level3/ztrsm.c
+
+    # CUNMTR/ZUNMTR: eigenvector back-transforms needed by chegv_ref/zhegv_ref
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/cunmtr_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/eigenvalue/zunmtr_ref.c
+
+    # BLAS bridges: C-style _ref wrappers for Fortran BLAS (sbdsqr_ref etc.)
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/utils/blas_fortran_bridge.c
+
+    # TRSM: needed by ssygv_ref/dsygv_ref (strsm_ref / dtrsm_ref)
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level3/strsm.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level3/dtrsm.c
+
+    # LAPACK auxiliary: Householder reflectors (LARFG/LARF) needed by
+    # GEQRF, GEBRD, GEHRD, SYTRD/HETRD etc.
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/slarfg.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/dlarfg.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/clarfg.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/zlarfg.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/slarf.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/dlarf.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/clarf.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/zlarf.c
+
+    # LAPACK auxiliary: matrix norms (SLANGE etc.) needed by decomp routines
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/slange_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/dlange_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/clange_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/auxiliary/zlange_ref.c
+
+    # BLAS L2 helpers: ssyr2_ref / dsyr2_ref / cher2_ref / zher2_ref
+    # needed by SSYTRD/DSYTRD/CHETRD/ZHETRD internally (rank-2 update).
+    # csyr_ref / zsyr_ref / csyr2_ref / zsyr2_ref called by blas_fortran_bridge.
+    # These files define only the *_ref symbol (cblas_* wrappers are elsewhere).
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/ssyr2.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/dsyr2.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/cher2.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/zher2.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/csyr.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/zsyr.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/csyr2.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/blas/level2/zsyr2.c
+)
+
+# Remove files that don't exist to avoid CMake errors
+foreach(_fbr_src IN LISTS FBR_LAPACK_SOURCES)
+    if(NOT EXISTS "${_fbr_src}")
+        message(WARNING "[fbr_lapack] Skipping missing file: ${_fbr_src}")
+        list(REMOVE_ITEM FBR_LAPACK_SOURCES "${_fbr_src}")
+    endif()
+endforeach()
+
+add_library(fbr_lapack STATIC ${FBR_LAPACK_SOURCES})
+
+target_include_directories(fbr_lapack PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+
+# FBR_STATIC_LIB: prevents FBR_EXPORT from expanding to __declspec(dllimport)
+# which is illegal on function *definitions* (valid only for declarations).
+target_compile_definitions(fbr_lapack PRIVATE FBR_STATIC_LIB)
+
+# Apply same clang header priorities as the main library
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang" AND DEFINED CLANG_STDLIB_INCLUDE_FLAGS AND NOT "${CLANG_STDLIB_INCLUDE_FLAGS}" STREQUAL "")
+    target_compile_options(fbr_lapack PRIVATE ${CLANG_STDLIB_INCLUDE_FLAGS})
+endif()
+
+# Use LLD linker (avoid MSVC link.exe line length limitation)
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    target_link_options(fbr_lapack PRIVATE "-fuse-ld=lld")
+endif()
+
+install(TARGETS fbr_lapack
+    ARCHIVE DESTINATION lib
+)
 
 # ============================================================================
 # Phase 0 Day 1: Precision Test Executable with GMP/MPFR Integration
