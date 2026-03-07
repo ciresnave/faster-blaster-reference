@@ -32,7 +32,7 @@ int strtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
     // Check for singular diagonal (if non-unit diagonal)
     if (*diag == 'N') {
         for (int i = 0; i < n; i++) {
-            if (a[i + (((long)i) * ((long)lda))] == 0.0f) {
+            if (a[(((long)i) * ((long)lda)) + ((long)i)] == 0.0f) {
                 return i + 1; // Singular at position i+1
             }
         }
@@ -45,35 +45,35 @@ int strtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
             if (*trans == 'N') {
                 // No transpose
                 for (int i = n - 1; i >= 0; i--) {
-                    float sum = b[i + (((long)k) * ((long)ldb))];
+                    float sum = b[(((long)i) * ((long)ldb)) + ((long)k)];
                     for (int j = i + 1; j < n; j++) {
-                        sum = sum - (a[i + (((long)j) * ((long)lda))] * b[j + (((long)k) * ((long)ldb))]);
+                        sum = sum - (a[(((long)i) * ((long)lda)) + ((long)j)] * b[(((long)j) * ((long)ldb)) + ((long)k)]);
                     }
 
-                    float aii = a[i + (((long)i) * ((long)lda))];
+                    float aii = a[(((long)i) * ((long)lda)) + ((long)i)];
                     if (*diag == 'U') {
-                        b[i + (((long)k) * ((long)ldb))] = sum;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum;
                     } else {
                         if (aii == 0.0f)
                             return i + 1;
-                        b[i + (((long)k) * ((long)ldb))] = sum / aii;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum / aii;
                     }
                 }
             } else {
                 // Transpose: T^T*x = b, solve from top to bottom
                 for (int i = 0; i < n; i++) {
-                    float sum = b[i + (((long)k) * ((long)ldb))];
+                    float sum = b[(((long)i) * ((long)ldb)) + ((long)k)];
                     for (int j = 0; j < i; j++) {
-                        sum = sum - (a[j + (((long)i) * ((long)lda))] * b[j + (((long)k) * ((long)ldb))]);
+                        sum = sum - (a[(((long)j) * ((long)lda)) + ((long)i)] * b[(((long)j) * ((long)ldb)) + ((long)k)]);
                     }
 
-                    float aii = a[i + (((long)i) * ((long)lda))];
+                    float aii = a[(((long)i) * ((long)lda)) + ((long)i)];
                     if (*diag == 'U') {
-                        b[i + (((long)k) * ((long)ldb))] = sum;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum;
                     } else {
                         if (aii == 0.0f)
                             return i + 1;
-                        b[i + (((long)k) * ((long)ldb))] = sum / aii;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum / aii;
                     }
                 }
             }
@@ -82,35 +82,35 @@ int strtrs_ref(const char *uplo, const char *trans, const char *diag, int n, int
             if (*trans == 'N') {
                 // No transpose
                 for (int i = 0; i < n; i++) {
-                    float sum = b[i + (((long)k) * ((long)ldb))];
+                    float sum = b[(((long)i) * ((long)ldb)) + ((long)k)];
                     for (int j = 0; j < i; j++) {
-                        sum = sum - (a[i + (((long)j) * ((long)lda))] * b[j + (((long)k) * ((long)ldb))]);
+                        sum = sum - (a[(((long)i) * ((long)lda)) + ((long)j)] * b[(((long)j) * ((long)ldb)) + ((long)k)]);
                     }
 
-                    float aii = a[i + (((long)i) * ((long)lda))];
+                    float aii = a[(((long)i) * ((long)lda)) + ((long)i)];
                     if (*diag == 'U') {
-                        b[i + (((long)k) * ((long)ldb))] = sum;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum;
                     } else {
                         if (aii == 0.0f)
                             return i + 1;
-                        b[i + (((long)k) * ((long)ldb))] = sum / aii;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum / aii;
                     }
                 }
             } else {
                 // Transpose: T^T*x = b, solve from bottom to top
                 for (int i = n - 1; i >= 0; i--) {
-                    float sum = b[i + (((long)k) * ((long)ldb))];
+                    float sum = b[(((long)i) * ((long)ldb)) + ((long)k)];
                     for (int j = i + 1; j < n; j++) {
-                        sum = sum - (a[j + (((long)i) * ((long)lda))] * b[j + (((long)k) * ((long)ldb))]);
+                        sum = sum - (a[(((long)j) * ((long)lda)) + ((long)i)] * b[(((long)j) * ((long)ldb)) + ((long)k)]);
                     }
 
-                    float aii = a[i + (((long)i) * ((long)lda))];
+                    float aii = a[(((long)i) * ((long)lda)) + ((long)i)];
                     if (*diag == 'U') {
-                        b[i + (((long)k) * ((long)ldb))] = sum;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum;
                     } else {
                         if (aii == 0.0f)
                             return i + 1;
-                        b[i + (((long)k) * ((long)ldb))] = sum / aii;
+                        b[(((long)i) * ((long)ldb)) + ((long)k)] = sum / aii;
                     }
                 }
             }
