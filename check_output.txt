@@ -1,0 +1,12 @@
+Scanning...
+
+Total appendix ops     : 2254
+Missing implementations: 0
+Missing tests          : 146
+
+Missing IMPLEMENTATIONS by category:
+
+Missing TESTS by category:
+  fb_*                          : 146
+
+Full lists saved to missing_impl.txt and missing_tests.txt

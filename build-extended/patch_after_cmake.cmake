@@ -1,0 +1,6 @@
+file(READ "${CMAKE_BINARY_DIR}/build.ninja" NINJA_CONTENT)
+string(REGEX REPLACE "-Wl,--out-implib,[^ ]+" "" NINJA_CONTENT "${NINJA_CONTENT}")
+string(REGEX REPLACE "-Wl,--major-image-version,[^ ]+" "" NINJA_CONTENT "${NINJA_CONTENT}")
+string(REGEX REPLACE "-Wl,--minor-image-version,[^ ]+" "" NINJA_CONTENT "${NINJA_CONTENT}")
+string(REGEX REPLACE "  +" " " NINJA_CONTENT "${NINJA_CONTENT}")
+file(WRITE "${CMAKE_BINARY_DIR}/build.ninja" "${NINJA_CONTENT}")

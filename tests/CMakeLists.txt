@@ -1,4 +1,4 @@
-﻿# Tests for BLAS/LAPACK Reference Implementation
+# Tests for BLAS/LAPACK Reference Implementation
 # Comprehensive test suite for all 1288 operations
 
 # Enable testing
@@ -15,8 +15,8 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 
 # The faster_blaster_reference library should be built by the parent project
 # If not found, provide helpful error message
-if(NOT TARGET blas_lapack_reference)
-    message(FATAL_ERROR "blas_lapack_reference target not found. "
+if(NOT TARGET faster_blaster_reference)
+    message(FATAL_ERROR "faster_blaster_reference target not found. "
             "Make sure to build from the project root with: "
             "mkdir build && cd build && cmake .. && cmake --build .")
 endif()
@@ -53,27 +53,27 @@ endif()
 
 # BLAS Level 3 tests
 add_executable(test_blas_level3 test_blas_level3.c)
-target_link_libraries(test_blas_level3 PRIVATE test_common blas_lapack_reference)
+target_link_libraries(test_blas_level3 PRIVATE test_common faster_blaster_reference)
 add_test(NAME BLAS_Level3 COMMAND test_blas_level3)
 
 # LAPACK driver tests (if available)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_lapack_drivers.c")
     add_executable(test_lapack_drivers test_lapack_drivers.c)
-    target_link_libraries(test_lapack_drivers PRIVATE test_common blas_lapack_reference)
+    target_link_libraries(test_lapack_drivers PRIVATE test_common faster_blaster_reference)
     add_test(NAME LAPACK_Drivers COMMAND test_lapack_drivers)
 endif()
 
 # LAPACK computational tests (if available)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_lapack_computational.c")
     add_executable(test_lapack_computational test_lapack_computational.c)
-    target_link_libraries(test_lapack_computational PRIVATE test_common blas_lapack_reference)
+    target_link_libraries(test_lapack_computational PRIVATE test_common faster_blaster_reference)
     add_test(NAME LAPACK_Computational COMMAND test_lapack_computational)
 endif()
 
 # LAPACK auxiliary tests (if available)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_lapack_auxiliary.c")
     add_executable(test_lapack_auxiliary test_lapack_auxiliary.c)
-    target_link_libraries(test_lapack_auxiliary PRIVATE test_common blas_lapack_reference)
+    target_link_libraries(test_lapack_auxiliary PRIVATE test_common faster_blaster_reference)
     add_test(NAME LAPACK_Auxiliary COMMAND test_lapack_auxiliary)
 endif()
 
@@ -115,8 +115,8 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
     add_executable(${_target} ${CMAKE_SOURCE_DIR}/tests/${_c})
     target_include_directories(${_target} PRIVATE ${CMAKE_SOURCE_DIR}/tests)
     # Link against the reference library when available
-    if(TARGET blas_lapack_reference)
-        target_link_libraries(${_target} PRIVATE test_common blas_lapack_reference)
+    if(TARGET faster_blaster_reference)
+        target_link_libraries(${_target} PRIVATE test_common faster_blaster_reference)
     else()
         target_link_libraries(${_target} PRIVATE test_common)
     endif()

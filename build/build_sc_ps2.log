@@ -1,0 +1,26 @@
+[1/3] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/syequb.c.obj
+[2/3] Linking C static library libblas_lapack_reference.a
+[3/3] Linking C executable tests\test_scalapack_ps_ops.exe
+lld-link: warning: duplicate symbol: sgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: dgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: sgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: dgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: cgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: zgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)

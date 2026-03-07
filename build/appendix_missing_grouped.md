@@ -188,8 +188,3 @@
 - pztrtri
 - pztzrzf
 - pzunmqr
-
-## cblas_ext (0)
-
-_(none)_
-

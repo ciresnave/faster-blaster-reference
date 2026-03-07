@@ -48,27 +48,26 @@ void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int
                 (__imag__ w[j]) += prod_im;
             }
         }
-        
-        /* Compute C := C - tau * v * conj(w)^T */
+
+        /* Compute C := C - tau * v * w  (no conjugation of w) */
         for (int i = 0; i < m; i++) {
             long idx_v = (long)i * (long)incv;
             float _Complex vi = v[idx_v];
-            
+
             for (int j = 0; j < n; j++) {
                 long idx_c = ((long)i * (long)ldc) + (long)j;
-                
-                /* tau * vi * conj(w[j]) */
+
                 float w_re = (__real__ w[j]);
-                float w_im = -(__imag__ w[j]);  /* conjugate */
-                
+                float w_im = (__imag__ w[j]); /* NO conjugation */
+
                 float _Complex product;
                 (__real__ product) = ((__real__ tau) * (__real__ vi)) - ((__imag__ tau) * (__imag__ vi));
                 (__imag__ product) = ((__real__ tau) * (__imag__ vi)) + ((__imag__ tau) * (__real__ vi));
-                
+
                 float _Complex update;
                 (__real__ update) = ((__real__ product) * w_re) - ((__imag__ product) * w_im);
                 (__imag__ update) = ((__real__ product) * w_im) + ((__imag__ product) * w_re);
-                
+
                 (__real__ c[idx_c]) -= (__real__ update);
                 (__imag__ c[idx_c]) -= (__imag__ update);
             }

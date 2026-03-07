@@ -377,15 +377,12 @@ condition_estimation_ref\\.c$|eigenvalue_refinement_ref\\.c$|gbsvx_ref\\.c$|\
 householder_givens_ref\\.c$|iterative_refinement_ref\\.c$|lansy_lanhd_ref\\.c$|\
 missing_stubs\\.c$|extra_precise_stubs\\.c$|orgqr_ref\\.c$|ormqr_ref\\.c$|\
 pocon_ref\\.c$|potrf_ref\\.c$|potri_ref\\.c$|qr_householder_ref\\.c$|\
-stev_ref\\.c$|syev_ref\\.c$|sysv_ref\\.c$|sytri_ref\\.c$|\
+stev_ref\\.c$|syev_ref\\.c$|heev_ref\\.c$|sysv_ref\\.c$|sytri_ref\\.c$|\
 tridiagonal_eigen_ref\\.c$|trtri_ref\\.c$|gbtrf_ref\\.c$|[sdcz]gesvd_ref\\.c$")
 list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX
-    "[sd]lange\\.c$|[sd]gesvx\\.c$|[cz]gbmv\\.c$|[sdcz]potrs_ref\\.c$|[sdcz]potri_ref\\.c$|\
-[sdcz]getrf_ref\\.c$|[sdcz]getri_ref\\.c$|[sdcz]getrs_ref\\.c$|\
-[sdcz]geqrf_ref\\.c$|[sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|\
-[sdcz]ungqr_ref\\.c$|[sd]orgqr_ref\\.c$|orgqr_ref\\.c$|\
-[sdcz]unmqr_ref\\.c$|[sd]ormqr_ref\\.c$|ormqr_ref\\.c$|\
-[cz]heev_ref\\.c$|[sd]syev_ref\\.c$|lapack_cblas_wrappers\\.c$")
+    "[sd]lange\\.c$|[sd]gesvx\\.c$|[cz]gbmv\\.c$|/orgqr_ref\\.c$|/ormqr_ref\\.c$|\
+[sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|lapack_cblas_wrappers\\.c$|\
+[sd]ormqr_ref\\.c$|[cz]unmqr_ref\\.c$")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
     "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[sd]lansy_ref\\.c$|\
 [cz]lanhe_ref\\.c$|[cz]symv_ref\\.c$")
@@ -527,7 +524,13 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
     # Force LLD as the linker for the shared library.  MSVC link.exe fails with
     # LNK1170 when the RSP response file has a line > 131071 chars, which happens
     # when there are many object files (as in this project).  LLD has no such limit.
-    target_link_options(faster_blaster_reference PRIVATE "-fuse-ld=lld")
+    #
+    # Export the LAPACK *_ref implementation symbols so faster-blaster can call
+    # them directly via the DLL import library — no separate static archive needed.
+    # LINKER: prefix expands to -Wl, for Clang, passing the flag to lld-link.
+    target_link_options(faster_blaster_reference PRIVATE
+        "-fuse-ld=lld"
+        "LINKER:/DEF:${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/lapack_ref_exports.def")
 
     execute_process(
         COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name

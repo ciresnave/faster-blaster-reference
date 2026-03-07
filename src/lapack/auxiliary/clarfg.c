@@ -26,68 +26,47 @@ void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float
         return;
     }
 
-    /* Compute the norm of x: ||x||_2 */
-    float xnorm = 0.0F;
+    /* Compute ||x||_2 */
+    float xnorm_sq = 0.0F;
     for (int i = 0; i < n - 1; i++) {
-        float _Complex xi = x[(int)((long)i * (long)incx)];
-        /* Manually extract real and imaginary parts */
-        float re = (__real__ xi);
-        float im = (__imag__ xi);
-        xnorm += (re * re) + (im * im);
+        float _Complex xi = x[(long)i * incx];
+        float re = __real__(xi), im = __imag__(xi);
+        xnorm_sq += re * re + im * im;
     }
-    xnorm = sqrtf(xnorm);
+    float xnorm = sqrtf(xnorm_sq);
 
-    float _Complex alpha_val = *alpha;
-    float _Complex beta;
+    float alpha_re = __real__(*alpha);
+    float alpha_im = __imag__(*alpha);
 
-    if (xnorm == 0.0F) {
-        /* x is zero, so no reflection needed */
+    /* If x == 0 and alpha is already real, no reflection needed */
+    if (xnorm == 0.0F && alpha_im == 0.0F) {
         *tau = 0.0F;
         return;
     }
 
-    /* Compute |alpha| manually */
-    float alpha_re = (__real__ alpha_val);
-    float alpha_im = (__imag__ alpha_val);
-    float alpha_abs = sqrtf((alpha_re * alpha_re) + (alpha_im * alpha_im));
-    
-    /* Determine beta with appropriate sign */
-    if (alpha_abs == 0.0F) {
-        beta = -xnorm;
-    } else {
-        /* beta = -(|alpha| + ||x||) * alpha / |alpha| */
-        float _Complex sign_alpha = alpha_val / alpha_abs;
-        beta = -(alpha_abs + xnorm) * sign_alpha;
+    /* Choose REAL beta, sign opposite to real(alpha) to avoid cancellation.
+     * full_norm = ||[alpha; x]||_2
+     */
+    float full_norm = sqrtf(alpha_re * alpha_re + alpha_im * alpha_im + xnorm_sq);
+    float beta_r = (alpha_re >= 0.0F) ? -full_norm : full_norm;
+
+    /* sigma = alpha - beta  (complex: beta is real) */
+    float _Complex sigma_c;
+    __real__(sigma_c) = alpha_re - beta_r;
+    __imag__(sigma_c) = alpha_im;
+
+    /* tau = -conj(sigma_c) / beta_r  (ensures H*[alpha;x]=[beta;0]) */
+    __real__(*tau) = -__real__(sigma_c) / beta_r;
+    __imag__(*tau) = __imag__(sigma_c) / beta_r;
+
+    /* Normalize x: x[i] /= sigma */
+    for (int i = 0; i < n - 1; i++) {
+        x[(long)i * incx] = x[(long)i * incx] / sigma_c;
     }
 
-    /* Compute tau and sigma */
-    float _Complex sigma = alpha_val - beta;
-    
-    float sigma_abs = sqrtf(((__real__ sigma) * (__real__ sigma)) + ((__imag__ sigma) * (__imag__ sigma)));
-    if (sigma_abs > 0.0F) {
-        /* Compute conjugate of beta: tau = sigma / conj(beta)
-         * This is equivalent to: tau = sigma * beta / (|beta|^2) */
-        float beta_re = (__real__ beta);
-        float beta_im = (__imag__ beta);
-        float beta_mag_sq = (beta_re * beta_re) + (beta_im * beta_im);
-        
-        if (beta_mag_sq > 0.0F) {
-            float _Complex numerator = sigma * (__real__ beta - 1.0F * (__imag__ beta));
-            *tau = numerator / beta_mag_sq;
-        } else {
-            *tau = 0.0F;
-        }
-        
-        /* Normalize x: x := x / sigma */
-        for (int i = 0; i < n - 1; i++) {
-            x[(int)((long)i * (long)incx)] = x[(int)((long)i * (long)incx)] / sigma;
-        }
-    } else {
-        *tau = 0.0F;
-    }
-
-    /* Set alpha to beta */
-    *alpha = beta;
+    /* alpha := beta (real) */
+    __real__(*alpha) = beta_r;
+    __imag__(*alpha) = 0.0F;
 }
 
 

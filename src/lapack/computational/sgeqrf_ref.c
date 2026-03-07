@@ -39,20 +39,32 @@ int sgeqrf_ref(int m, int n, float *a, int lda, float *tau) {
     int k = (m < n) ? m : n;
     
     for (int i = 0; i < k; i++) {
-        /* Extract the vector v = [A[i,i], A[i+1,i], ..., A[m-1,i]] */
+        /* Extract the column vector v = [A[i,i], A[i+1,i], ..., A[m-1,i]]
+         * Row-major: A[r,i] is at a[r*lda + i], so elements have stride lda.
+         */
         int nv = m - i;
-        
-        /* Apply Householder reflection using LARFG */
-        long idx_diag = ((long)i) + (((long)i) * ((long)lda));
-        long idx_below = ((long)i + 1) + (((long)i) * ((long)lda));
-        slarfg_ref(nv, &a[idx_diag], &a[idx_below], 1, &tau[i]);
-        
-        /* Apply reflection to remaining columns A[i:m, i+1:n] */
+
+        /* Apply Householder reflection using LARFG.
+         * Diagonal element: A[i,i] = a[i*lda + i]
+         * Sub-diagonal start: A[i+1,i] = a[(i+1)*lda + i]
+         * Stride between column elements in row-major storage = lda.
+         */
+        long idx_diag = ((long)i * (long)lda) + (long)i;
+        long idx_below = (((long)i + 1) * (long)lda) + (long)i;
+        slarfg_ref(nv, &a[idx_diag], &a[idx_below], lda, &tau[i]);
+
+        /* Apply reflection to remaining columns A[i:m, i+1:n].
+         * Sub-matrix starts at A[i, i+1] = a[i*lda + (i+1)].
+         * Householder vector v starts at A[i,i] with stride lda (column).
+         */
         int nc = n - i - 1;
         if (nc > 0) {
-            long idx_col = ((long)i) + ((((long)i + 1) * ((long)lda)));
-            slarf_ref('L', 'T', nv, nc, &a[idx_diag], 1, tau[i],
-                      &a[idx_col], lda);
+            long idx_col = ((long)i * (long)lda) + ((long)i + 1);
+            /* Save diagonal (= beta), set to 1 for v[0]=1, apply, then restore. */
+            float saved = a[idx_diag];
+            a[idx_diag] = 1.0F;
+            slarf_ref('L', 'T', nv, nc, &a[idx_diag], lda, tau[i], &a[idx_col], lda);
+            a[idx_diag] = saved;
         }
     }
     

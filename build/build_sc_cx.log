@@ -1,0 +1,69 @@
+[1/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cgebrd.c.obj
+[2/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cgetrf.c.obj
+[3/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cgetri.c.obj
+[4/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cgetrs.c.obj
+[5/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cheev.c.obj
+[6/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/chetrd.c.obj
+[7/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/cpotri.c.obj
+[8/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ctrtri.c.obj
+[9/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ctrtrs.c.obj
+[10/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/dgehrd.c.obj
+[11/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zgebrd.c.obj
+[12/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zgetrf.c.obj
+[13/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zgetri.c.obj
+[14/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zgetrs.c.obj
+[15/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zheev.c.obj
+[16/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zhetrd.c.obj
+[17/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ztrtri.c.obj
+[18/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/ztrtrs.c.obj
+[19/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zpotri.c.obj
+[20/23] Building C object CMakeFiles/blas_lapack_reference.dir/src/lapack/computational/zunmqr.c.obj
+[21/23] Linking C static library libblas_lapack_reference.a
+[22/23] Linking C executable tests\test_scalapack_pc_ops.exe
+lld-link: warning: duplicate symbol: sgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: dgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: sgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: dgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: cgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: zgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+[23/23] Linking C executable tests\test_scalapack_pz_ops.exe
+lld-link: warning: duplicate symbol: sgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: dgesvx_
+>>> defined at libblas_lapack_reference.a(gesv_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(missing_stubs.c.obj)
+
+lld-link: warning: duplicate symbol: sgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: dgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: cgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)
+
+lld-link: warning: duplicate symbol: zgerfs_
+>>> defined at libblas_lapack_reference.a(gerfs_ref.c.obj)
+>>> defined at libblas_lapack_reference.a(iterative_refinement_ref.c.obj)

@@ -1,4 +1,4 @@
-﻿# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,13 +34,13 @@ endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Dd][Ee][Bb][Uu][Gg])$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/Debug/libblas_lapack_reference.a")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/Debug/libfaster_blaster_reference.a")
   elseif(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/Release/libblas_lapack_reference.a")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/Release/libfaster_blaster_reference.a")
   elseif(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Mm][Ii][Nn][Ss][Ii][Zz][Ee][Rr][Ee][Ll])$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/MinSizeRel/libblas_lapack_reference.a")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/MinSizeRel/libfaster_blaster_reference.a")
   elseif(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ww][Ii][Tt][Hh][Dd][Ee][Bb][Ii][Nn][Ff][Oo])$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/RelWithDebInfo/libblas_lapack_reference.a")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-vs/RelWithDebInfo/libfaster_blaster_reference.a")
   endif()
 endif()
 

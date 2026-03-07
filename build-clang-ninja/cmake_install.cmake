@@ -1,4 +1,4 @@
-﻿# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -38,7 +38,7 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/libblas_lapack_reference.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-clang-ninja/libfaster_blaster_reference.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)

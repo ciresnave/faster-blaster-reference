@@ -1,0 +1,9 @@
+lpgemm: 23 tests
+chem: 11 tests
+geodl: 15 tests
+nccl: 13 tests
+prim: 35 tests
+stats: 39 tests
+tensor: 10 tests
+dnn: 1 tests
+All 146 covered!

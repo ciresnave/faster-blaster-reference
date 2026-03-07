@@ -46,7 +46,7 @@ CMAKE_C_COMPILER_RANLIB:FILEPATH=C:/Program Files/LLVM/bin/llvm-ranlib.exe
 CMAKE_C_EXTENSIONS:BOOL=OFF
 
 //Flags used by the C compiler during all build types.
-CMAKE_C_FLAGS:STRING=-w
+CMAKE_C_FLAGS:STRING=
 
 //Flags used by the C compiler during DEBUG builds.
 CMAKE_C_FLAGS_DEBUG:STRING=-g
@@ -77,7 +77,7 @@ CMAKE_EXECUTABLE_ENABLE_EXPORTS:BOOL=OFF
 CMAKE_EXECUTABLE_SUFFIX:STRING=.exe
 
 //Executable linker flags
-CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
+CMAKE_EXE_LINKER_FLAGS:STRING= -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
@@ -365,8 +365,6 @@ CMAKE_C_STANDARD_LIBRARIES-ADVANCED:INTERNAL=1
 CMAKE_DLLTOOL-ADVANCED:INTERNAL=1
 //Path to cache edit program executable.
 CMAKE_EDIT_COMMAND:INTERNAL=C:/Program Files/CMake/bin/cmake-gui.exe
-//Whether to issue deprecation errors for macros and functions.
-CMAKE_ERROR_DEPRECATED:INTERNAL=FALSE
 //Executable file format
 CMAKE_EXECUTABLE_FORMAT:INTERNAL=Unknown
 //ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS
@@ -467,20 +465,12 @@ CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_STRIP
 CMAKE_STRIP-ADVANCED:INTERNAL=1
-//Suppress errors that are meant for the author of the CMakeLists.txt
-// files.
-CMAKE_SUPPRESS_DEVELOPER_ERRORS:INTERNAL=TRUE
-//Suppress Warnings that are meant for the author of the CMakeLists.txt
-// files.
-CMAKE_SUPPRESS_DEVELOPER_WARNINGS:INTERNAL=TRUE
 //ADVANCED property for variable: CMAKE_TAPI
 CMAKE_TAPI-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_TOOLCHAIN_FILE
 CMAKE_TOOLCHAIN_FILE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
-//Whether to issue warnings for deprecated functionality.
-CMAKE_WARN_DEPRECATED:INTERNAL=FALSE
 //Install the dependencies listed in your manifest:
 //\n    If this is off, you will have to manually install your dependencies.
 //\n    See https://github.com/microsoft/vcpkg/tree/master/docs/specifications/manifests.md

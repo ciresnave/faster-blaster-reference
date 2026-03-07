@@ -1,0 +1,264 @@
+Start testing: Mar 02 14:49 US Mountain Standard Time
+----------------------------------------------------------
+2/2036 Testing: test_blas_level1_extended
+2/2036 Test: test_blas_level1_extended
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/test_blas_level1_extended.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+"test_blas_level1_extended" start time: Mar 02 14:49 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+========================================
+BLAS Level 1 Test Suite (Extended)
+Testing 54 operations across 4 precisions
+========================================
+
+BLAS Level 1 - Vector Scaling (SCAL)
+  SSCAL: Scale float vector by scalar
+  DSCAL: Scale double vector by scalar
+  CSCAL: Scale complex float vector by scalar
+  ZSCAL: Scale complex double vector by scalar
+
+BLAS Level 1 - Vector Copy (COPY)
+  SCOPY: Copy float vector
+  DCOPY: Copy double vector
+  CCOPY: Copy complex float vector
+  ZCOPY: Copy complex double vector
+
+BLAS Level 1 - Vector Swap (SWAP)
+  SSWAP: Swap float vectors
+  DSWAP: Swap double vectors
+  CSWAP: Swap complex float vectors
+  ZSWAP: Swap complex double vectors
+
+BLAS Level 1 - Dot Product (DOT)
+  SDOT: Single precision dot product
+  DDOT: Double precision dot product
+  CDOTU: Complex single dot product (unconjugated)
+  CDOTC: Complex single dot product (conjugated)
+  ZDOTU: Complex double dot product (unconjugated)
+  ZDOTC: Complex double dot product (conjugated)
+
+BLAS Level 1 - Norm (NORM2)
+  SNRM2: Single precision Euclidean norm
+  DNRM2: Double precision Euclidean norm
+  SCNRM2: Single precision complex norm
+  DZNRM2: Double precision complex norm
+
+BLAS Level 1 - Absolute Sum (ASUM)
+  SASUM: Single precision absolute sum
+  DASUM: Double precision absolute sum
+  SCASUM: Single precision complex absolute sum
+  DZASUM: Double precision complex absolute sum
+
+BLAS Level 1 - Max Index (AMAX)
+  ISAMAX: Index of max absolute value (float)
+  IDAMAX: Index of max absolute value (double)
+  ICAMAX: Index of max absolute value (complex single)
+  IZAMAX: Index of max absolute value (complex double)
+
+BLAS Level 1 - AXPY (Y = alpha*X + Y)
+  SAXPY: Single precision AXPY
+  DAXPY: Double precision AXPY
+  CAXPY: Single precision complex AXPY
+  ZAXPY: Double precision complex AXPY
+
+BLAS Level 1 - Rotation (ROT)
+  SROT: Single precision Givens rotation
+  DROT: Double precision Givens rotation
+  CSROT: Complex single with real Givens rotation
+  ZDROT: Complex double with real Givens rotation
+
+BLAS Level 1 - Givens Rotation (ROTG)
+  SROTG: Single precision Givens generation
+  DROTG: Double precision Givens generation
+  CROTG: Complex single Givens generation
+  ZROTG: Complex double Givens generation
+
+BLAS Level 1 (Extended - 54 Operations) Results:
+  Total:  70
+  Passed: 70
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_blas_level1_extended" end time: Mar 02 14:49 US Mountain Standard Time
+"test_blas_level1_extended" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/2036 Testing: test_blas_level2_extended
+4/2036 Test: test_blas_level2_extended
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/test_blas_level2_extended.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+"test_blas_level2_extended" start time: Mar 02 14:49 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════╗
+║  BLAS LEVEL 2 - COMPREHENSIVE 90+ OPERATION TEST SUITE   ║
+║  ALL Operations × ALL Precisions (S/D/C/Z) - COMPLETE    ║
+╚══════════════════════════════════════════════════════════╝
+
+
+GEMV: General Matrix-Vector Multiply (S/D/C/Z)
+  SGEMV: Single precision reference
+  DGEMV: Double precision reference
+  CGEMV: Complex single precision
+  ZGEMV: Complex double precision
+
+GBMV: Banded Matrix-Vector Multiply
+  SGBMV: Single precision
+  DGBMV: Double precision
+
+SYMV/HEMV: Symmetric/Hermitian
+  SSYMV: Symmetric single
+  DSYMV: Symmetric double
+  CHEMV: Hermitian complex
+  ZHEMV: Hermitian complex double
+
+GER: Rank-1 Updates
+  SGER: Single precision
+  DGER: Double precision
+  CGERU: Complex unconjugated
+  CGERC: Complex conjugated
+  ZGERU: Complex double unconjugated
+  ZGERC: Complex double conjugated
+
+SYR/HER/SYR2/HER2: Symmetric/Hermitian Rank Updates
+  SSYR: Symmetric rank-1 single
+  DSYR: Symmetric rank-1 double
+  CSYR: Symmetric rank-1 complex single
+  ZSYR: Symmetric rank-1 complex double
+  CHER: Hermitian rank-1 complex single
+  ZHER: Hermitian rank-1 complex double
+  SSYR2: Symmetric rank-2 single
+  DSYR2: Symmetric rank-2 double
+  CSYR2: Symmetric rank-2 complex single
+  ZSYR2: Symmetric rank-2 complex double
+  CHER2: Hermitian rank-2 complex single
+  ZHER2: Hermitian rank-2 complex double
+
+SBMV/HBMV/SPMV/HPMV/TBMV/TBSV/TPMV/TPSV: Testing via CBLAS wrappers (Phase 2: ref implementations)
+  SSBMV/DSBMV/CSBMV/ZSBMV: Symmetric banded exist in interface
+  CHBMV/ZHBMV: Hermitian banded exist in interface
+
+SPMV/HPMV/SPR/HPR: Packed Symmetric/Hermitian (Phase 2: ref implementations)
+  SSPMV/DSPMV/CHPMV/ZHPMV: Packed matrix-vector multiply declared
+  SSPR/DSPR/CSPR/ZSPR: Packed rank-1 update declared
+  SSPR2/DSPR2/CSPR2/ZSPR2/CHPR2/ZHPR2: Packed rank-2 update declared
+
+TRMV/TRSV: Triangular Operations (Dense)
+  STRMV: Upper triangular single
+  DTRMV: Lower triangular double
+  CTRMV: Complex single triangular
+  ZTRMV: Complex double triangular
+  STRSV: Triangular solve single
+  DTRSV: Triangular solve double
+  CTRSV: Complex single triangular solve
+  ZTRSV: Complex double triangular solve
+
+TBMV/TBSV: Triangular Banded (Phase 2: ref implementations)
+  CTBMV: Complex single triangular banded
+  ZTBMV: Complex double triangular banded
+  STBMV/DTBMV/CTBMV/ZTBMV: Triangular banded multiply declared
+  CTBSV: Complex single triangular banded solve
+  ZTBSV: Complex double triangular banded solve
+  STBSV/DTBSV/CTBSV/ZTBSV: Triangular banded solve declared
+
+TPMV/TPSV: Triangular Packed (Phase 2: ref implementations)
+  CTPMV: Complex single triangular packed
+  ZTPMV: Complex double triangular packed
+  STPMV/DTPMV/CTPMV/ZTPMV: Triangular packed multiply declared
+  CTPSV: Complex single triangular packed solve
+  ZTPSV: Complex double triangular packed solve
+  STPSV/DTPSV/CTPSV/ZTPSV: Triangular packed solve declared
+
+════════════════════════════════════════════════════
+BLAS Level 2 Extended Test Results:
+  Total:         53
+  Passed:        53
+  Failed:        0
+  Success Rate:  100.0%
+════════════════════════════════════════════════════
+
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_blas_level2_extended" end time: Mar 02 14:49 US Mountain Standard Time
+"test_blas_level2_extended" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/2036 Testing: test_blas_level3_extended
+5/2036 Test: test_blas_level3_extended
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/test_blas_level3_extended.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+"test_blas_level3_extended" start time: Mar 02 14:49 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════╗
+║  BLAS LEVEL 3 - COMPLEX OPERATIONS EXTENDED TEST SUITE   ║
+║  Testing 18 Complex Operations across All Precisions     ║
+╚══════════════════════════════════════════════════════════╝
+
+CGEMM/ZGEMM: General Matrix-Matrix Multiply
+  CGEMM: C = alpha*A*B + beta*C
+  ZGEMM: C = alpha*A*B + beta*C
+
+CHEMM/ZHEMM: Hermitian Matrix-Matrix Multiply
+  CHEMM: C = alpha*A*B + beta*C (Hermitian)
+  ZHEMM: C = alpha*A*B + beta*C (Hermitian)
+
+CHERK/ZHERK: Hermitian Rank-K Update
+  CHERK: C = alpha*A*A^H + beta*C
+  ZHERK: C = alpha*A*A^H + beta*C
+
+CHER2K/ZHER2K: Hermitian Rank-2K Update
+  CHER2K: C = alpha*A*B^H + conj(alpha)*B*A^H + beta*C
+  ZHER2K: C = alpha*A*B^H + conj(alpha)*B*A^H + beta*C
+
+CSYMM/ZSYMM: Symmetric Matrix-Matrix Multiply
+  CSYMM: C = alpha*A*B + beta*C (Symmetric)
+  ZSYMM: C = alpha*A*B + beta*C (Symmetric)
+
+CSYRK/ZSYRK: Symmetric Rank-K Update
+  CSYRK: C = alpha*A*A^T + beta*C
+  ZSYRK: C = alpha*A*A^T + beta*C
+
+CSYR2K/ZSYR2K: Symmetric Rank-2K Update
+  CSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C
+  ZSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C
+
+CTRMM/ZTRMM: Triangular Matrix-Matrix Multiply
+  CTRMM: B = alpha*A*B (Triangular multiply)
+  ZTRMM: B = alpha*A*B (Triangular multiply)
+
+CTRSM/ZTRSM: Triangular Solve with Multiple RHS
+  CTRSM: B = alpha*inv(A)*B (Triangular solve)
+  ZTRSM: B = alpha*inv(A)*B (Triangular solve)
+
+╔══════════════════════════════════════════════════════════╗
+║  BLAS Level 3 Extended Test Results:                     ║
+║  Total:         36                                        ║
+║  Passed:        36                                        ║
+║  Failed:         0                                        ║
+║  Success Rate:  100.0%                                       ║
+╚══════════════════════════════════════════════════════════╝
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_blas_level3_extended" end time: Mar 02 14:49 US Mountain Standard Time
+"test_blas_level3_extended" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Mar 02 14:49 US Mountain Standard Time
+
+blas_level1 =   0.01 sec*proc
+
+blas_level2 =   0.02 sec*proc
+
+blas_level3 =   0.01 sec*proc
+

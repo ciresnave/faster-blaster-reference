@@ -192,9 +192,11 @@ BLAS_L1_KERNEL void ccopy_ref(int n, const float_complex *x, int incx, float_com
 
 /* DOT product operations */
 BLAS_L1_KERNEL float_complex cdotu_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
-float_complex cblas_cdotu(int n, const float_complex *x, int incx, const float_complex *y, int incy); /* CBLAS */
+FBR_EXPORT float_complex cblas_cdotu(int n, const float_complex *x, int incx, const float_complex *y,
+                                     int incy); /* CBLAS */
 BLAS_L1_KERNEL float_complex cdotc_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy);
-float_complex cblas_cdotc(int n, const float_complex *x, int incx, const float_complex *y, int incy); /* CBLAS */
+FBR_EXPORT float_complex cblas_cdotc(int n, const float_complex *x, int incx, const float_complex *y,
+                                     int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL float scasum_ref(int n, const float_complex *x, int incx);
@@ -257,9 +259,11 @@ BLAS_L1_KERNEL void zcopy_ref(int n, const double_complex *x, int incx, double_c
 
 /* DOT product operations */
 BLAS_L1_KERNEL double_complex zdotu_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
-double_complex cblas_zdotu(int n, const double_complex *x, int incx, const double_complex *y, int incy); /* CBLAS */
+FBR_EXPORT double_complex cblas_zdotu(int n, const double_complex *x, int incx, const double_complex *y,
+                                      int incy); /* CBLAS */
 BLAS_L1_KERNEL double_complex zdotc_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy);
-double_complex cblas_zdotc(int n, const double_complex *x, int incx, const double_complex *y, int incy); /* CBLAS */
+FBR_EXPORT double_complex cblas_zdotc(int n, const double_complex *x, int incx, const double_complex *y,
+                                      int incy); /* CBLAS */
 
 /* ASUM operations */
 BLAS_L1_KERNEL double dzasum_ref(int n, const double_complex *x, int incx);

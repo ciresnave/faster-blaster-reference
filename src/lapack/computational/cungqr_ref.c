@@ -1,4 +1,5 @@
 ﻿#include "../../../include/complex_math_builtins.h"
+#include <stdlib.h>
 
 /**
  * Forward declare LARF reference implementation
@@ -22,55 +23,67 @@ extern void clarf_ref(char side, char trans, int m, int n, const float _Complex 
  *  2. Apply Householder reflections in reverse order (backward): H(k), H(k-1), ..., H(1)
  */
 int cungqr_ref(int m, int n, int k, float _Complex *a, int lda, const float _Complex *tau) {
-    
-    if (m < 0 || n < 0 || k < 0) {
-        return 1;  /* Invalid dimensions */
+
+    if (m < 0 || n < 0 || k < 0)
+        return 1;
+    if (n > m || k > n)
+        return 1;
+    if (m == 0 || n == 0)
+        return 0;
+
+    float _Complex **vecs = malloc((size_t)k * sizeof(float _Complex *));
+    if (!vecs)
+        return -1;
+    for (int i = 0; i < k; i++) {
+        int vlen = m - i - 1;
+        vecs[i] = malloc((size_t)(vlen > 0 ? vlen : 1) * sizeof(float _Complex));
+        if (!vecs[i]) {
+            for (int j = 0; j < i; j++)
+                free(vecs[j]);
+            free(vecs);
+            return -1;
+        }
+        for (int l = 0; l < vlen; l++)
+            vecs[i][l] = a[(i + 1 + l) * lda + i];
     }
-    
-    if (n > m) {
-        return 1;  /* n must be <= m */
-    }
-    
-    if (k > n) {
-        return 1;  /* k must be <= n */
-    }
-    
-    if (m == 0 || n == 0) {
-        return 0;  /* Nothing to compute */
-    }
-    
-    /* Initialize Q as m-by-n identity-like matrix */
-    /* Q = [I_n; 0_{m-n,n}] initially */
-    for (int j = 0; j < n; j++) {
-        for (int i = 0; i < m; i++) {
-            long idx = ((long)i) + (((long)j) * ((long)lda));
-            if (i == j) {
-                (__real__ a[idx]) = 1.0F;
-                (__imag__ a[idx]) = 0.0F;
-            } else {
-                (__real__ a[idx]) = 0.0F;
-                (__imag__ a[idx]) = 0.0F;
-            }
+
+    for (int r = 0; r < m; r++) {
+        for (int c = 0; c < n; c++) {
+            __real__(a[r * lda + c]) = (r == c) ? 1.0F : 0.0F;
+            __imag__(a[r * lda + c]) = 0.0F;
         }
     }
-    
-    /* Apply Householder reflections in backward order */
-    /* H(i) applies to columns i through n-1 */
+
     for (int i = k - 1; i >= 0; i--) {
-        if (((__real__ tau[i]) != 0.0F) || ((__imag__ tau[i]) != 0.0F)) {
-            /* Apply H(i) to Q[i:m, i:n] */
-            int rows_below = m - i;
-            int cols_right = n - i;
-            
-            if (cols_right > 0) {
-                long idx_diag = ((long)i) + (((long)i) * ((long)lda));
-                long idx_col = ((long)i) + (((long)i) * ((long)lda));
-                clarf_ref('L', 'N', rows_below, cols_right, &a[idx_diag], 1, tau[i],
-                          &a[idx_col], lda);
-            }
+        if (__real__(tau[i]) == 0.0F && __imag__(tau[i]) == 0.0F)
+            continue;
+        int rows_here = m - i;
+        int cols_here = n - i;
+        if (cols_here <= 0)
+            continue;
+        int vlen = m - i - 1;
+        float _Complex *v = malloc((size_t)rows_here * sizeof(float _Complex));
+        if (!v) {
+            for (int j = 0; j < k; j++)
+                free(vecs[j]);
+            free(vecs);
+            return -1;
         }
+        __real__(v[0]) = 1.0F;
+        __imag__(v[0]) = 0.0F;
+        for (int l = 0; l < vlen; l++)
+            v[l + 1] = vecs[i][l];
+        /* LAPACK CUNGQR applies H†=I-conj(tau)*v*v^H, so conjugate tau */
+        float _Complex tau_conj;
+        __real__(tau_conj) = __real__(tau[i]);
+        __imag__(tau_conj) = -__imag__(tau[i]);
+        clarf_ref('L', 'N', rows_here, cols_here, v, 1, tau_conj, &a[i * lda + i], lda);
+        free(v);
     }
-    
-    return 0;  /* Success */
+
+    for (int i = 0; i < k; i++)
+        free(vecs[i]);
+    free(vecs);
+    return 0;
 }
 

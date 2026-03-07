@@ -55,13 +55,13 @@ void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
         beta = sqrtf((alpha_val * alpha_val) + (xnorm * xnorm));
     }
 
-    /* Compute tau */
+    /* Compute tau = (beta - alpha) / beta  [LAPACK sign convention] */
     float sigma = alpha_val - beta;
-    
+
     /* Scale x by 1/sigma for numerical stability */
     if (sigma != 0.0F) {
-        *tau = sigma / beta;
-        
+        *tau = -sigma / beta;
+
         /* Normalize x: x := x / sigma */
         for (int i = 0; i < n - 1; i++) {
             x[i * incx] = x[i * incx] / sigma;

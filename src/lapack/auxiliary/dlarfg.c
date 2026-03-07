@@ -53,13 +53,13 @@ void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
         beta = sqrt((alpha_val * alpha_val) + (xnorm * xnorm));
     }
 
-    /* Compute tau */
+    /* Compute tau = (beta - alpha) / beta  [LAPACK sign convention] */
     double sigma = alpha_val - beta;
-    
+
     /* Scale x by 1/sigma for numerical stability */
     if (sigma != 0.0) {
-        *tau = sigma / beta;
-        
+        *tau = -sigma / beta;
+
         /* Normalize x: x := x / sigma */
         for (int i = 0; i < n - 1; i++) {
             x[(int)((long)i * (long)incx)] = x[(int)((long)i * (long)incx)] / sigma;

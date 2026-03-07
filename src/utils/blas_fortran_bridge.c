@@ -494,27 +494,166 @@ int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc,
     return info_val;
 }
 
-/* sormbr_ref: stub (sormbr_.c has incomplete Fortran implementation) */
+/* slarf_ref / dlarf_ref forward declarations (defined in auxiliary/slarf.c) */
+extern void slarf_ref(char side, char trans, int m, int n, const float *v, int incv, float tau, float *c, int ldc);
+extern void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv, double tau, double *c, int ldc);
+
+/* sormbr_ref: apply orthogonal matrix from sgebrd bidiagonalization (single).
+ * Storage layout of sgebrd_ref (row-major, a[row*lda+col]):
+ *   Q reflectors: row i, cols i..m-1, tauq[i]   (like sormqr, 'forward-col')
+ *   P reflectors: row i, cols i+1..n-1, taup[i] (like sormlq, shifted +1 col)
+ */
 int sormbr_ref(char vect, char side, char trans, int m, int n, int k,
                const float *a, int lda, const float *tau, float *c, int ldc,
                float *work, int lwork, int *info) {
-    (void)vect; (void)side; (void)trans;
-    (void)m; (void)n; (void)k;
-    (void)a; (void)lda; (void)tau;
-    (void)c; (void)ldc; (void)work; (void)lwork;
+    (void)work;
+    (void)lwork;
     if (info) *info = 0;
+    if (m <= 0 || n <= 0 || k <= 0)
+        return 0;
+
+    int isQ = (vect == 'Q' || vect == 'q');
+    int isL = (side == 'L' || side == 'l');
+    int isN = (trans == 'N' || trans == 'n');
+
+    if (isQ && isL) {
+        /* C := Q*C (isN) or C := Q^T*C (!isN) */
+        if (isN) {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0f) {
+                    slarf_ref('L', 'N', m - i, n, &a[(long)i * lda + i], 1, tau[i], &c[(long)i * ldc], ldc);
+                }
+            }
+        } else {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0f) {
+                    slarf_ref('L', 'T', m - i, n, &a[(long)i * lda + i], 1, tau[i], &c[(long)i * ldc], ldc);
+                }
+            }
+        }
+    } else if (isQ) {
+        /* C := C*Q (isN) or C := C*Q^T (!isN) */
+        if (isN) {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0f) {
+                    slarf_ref('R', 'N', m, n - i, &a[(long)i * lda + i], 1, tau[i], &c[i], ldc);
+                }
+            }
+        } else {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0f) {
+                    slarf_ref('R', 'T', m, n - i, &a[(long)i * lda + i], 1, tau[i], &c[i], ldc);
+                }
+            }
+        }
+    } else if (!isQ && !isL) {
+        /* P reflectors from right: row i, cols i+1..n-1
+         * C := C*P^T (isN=false → 'T') or C := C*P (!isN) */
+        if (!isN) {
+            /* C := C * P^T */
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0f && i + 1 < n) {
+                    slarf_ref('R', 'N', m, n - (i + 1), &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        } else {
+            /* C := C * P */
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0f && i + 1 < n) {
+                    slarf_ref('R', 'T', m, n - (i + 1), &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        }
+    } else {
+        /* P reflectors from left (less common) */
+        if (isN) {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0f && i + 1 < m) {
+                    slarf_ref('L', 'N', m - (i + 1), n, &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        } else {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0f && i + 1 < m) {
+                    slarf_ref('L', 'T', m - (i + 1), n, &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        }
+    }
     return 0;
 }
 
-/* dormbr_ref: stub (dormbr_.c has incomplete Fortran implementation) */
+/* dormbr_ref: apply orthogonal matrix from dgebrd bidiagonalization (double). */
 int dormbr_ref(char vect, char side, char trans, int m, int n, int k,
                const double *a, int lda, const double *tau, double *c, int ldc,
                double *work, int lwork, int *info) {
-    (void)vect; (void)side; (void)trans;
-    (void)m; (void)n; (void)k;
-    (void)a; (void)lda; (void)tau;
-    (void)c; (void)ldc; (void)work; (void)lwork;
+    (void)work;
+    (void)lwork;
     if (info) *info = 0;
+    if (m <= 0 || n <= 0 || k <= 0)
+        return 0;
+
+    int isQ = (vect == 'Q' || vect == 'q');
+    int isL = (side == 'L' || side == 'l');
+    int isN = (trans == 'N' || trans == 'n');
+
+    if (isQ && isL) {
+        if (isN) {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0) {
+                    dlarf_ref('L', 'N', m - i, n, &a[(long)i * lda + i], 1, tau[i], &c[(long)i * ldc], ldc);
+                }
+            }
+        } else {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0) {
+                    dlarf_ref('L', 'T', m - i, n, &a[(long)i * lda + i], 1, tau[i], &c[(long)i * ldc], ldc);
+                }
+            }
+        }
+    } else if (isQ) {
+        if (isN) {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0) {
+                    dlarf_ref('R', 'N', m, n - i, &a[(long)i * lda + i], 1, tau[i], &c[i], ldc);
+                }
+            }
+        } else {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0) {
+                    dlarf_ref('R', 'T', m, n - i, &a[(long)i * lda + i], 1, tau[i], &c[i], ldc);
+                }
+            }
+        }
+    } else if (!isQ && !isL) {
+        if (!isN) {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0 && i + 1 < n) {
+                    dlarf_ref('R', 'N', m, n - (i + 1), &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        } else {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0 && i + 1 < n) {
+                    dlarf_ref('R', 'T', m, n - (i + 1), &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        }
+    } else {
+        if (isN) {
+            for (int i = k - 1; i >= 0; i--) {
+                if (tau[i] != 0.0 && i + 1 < m) {
+                    dlarf_ref('L', 'N', m - (i + 1), n, &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        } else {
+            for (int i = 0; i < k; i++) {
+                if (tau[i] != 0.0 && i + 1 < m) {
+                    dlarf_ref('L', 'T', m - (i + 1), n, &a[(long)i * lda + (i + 1)], 1, tau[i], &c[i + 1], ldc);
+                }
+            }
+        }
+    }
     return 0;
 }
 

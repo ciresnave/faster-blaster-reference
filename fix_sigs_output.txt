@@ -1,0 +1,22 @@
+Fixed: cgetrs.c
+Fixed: zgetrs.c
+Fixed: cgetrf.c
+Fixed: zgetrf.c
+Fixed: cgetri.c
+Fixed: zgetri.c
+Fixed: cgebrd.c
+Fixed: zgebrd.c
+Fixed: cheev.c
+Fixed: zheev.c
+Fixed: chetrd.c
+Fixed: zhetrd.c
+Fixed: cpotri.c
+Fixed: zpotri.c
+Fixed: ctrtri.c
+Fixed: ztrtri.c
+Fixed: dgehrd.c
+Fixed: zunmqr.c
+Fixed: ctrtrs.c
+Fixed: ztrtrs.c
+
+Fixed: 20, Not found: 0

@@ -39,20 +39,23 @@ int dgeqrf_ref(int m, int n, double *a, int lda, double *tau) {
     int k = (m < n) ? m : n;
     
     for (int i = 0; i < k; i++) {
-        /* Extract the vector v = [A[i,i], A[i+1,i], ..., A[m-1,i]] */
+        /* Extract the column vector v = [A[i,i], A[i+1,i], ..., A[m-1,i]]
+         * Row-major: A[r,i] is at a[r*lda + i], elements have stride lda.
+         */
         int nv = m - i;
-        
-        /* Apply Householder reflection using LARFG */
-        long idx_diag = ((long)i) + (((long)i) * ((long)lda));
-        long idx_below = ((long)i + 1) + (((long)i) * ((long)lda));
-        dlarfg_ref(nv, &a[idx_diag], &a[idx_below], 1, &tau[i]);
-        
+
+        long idx_diag = ((long)i * (long)lda) + (long)i;
+        long idx_below = (((long)i + 1) * (long)lda) + (long)i;
+        dlarfg_ref(nv, &a[idx_diag], &a[idx_below], lda, &tau[i]);
+
         /* Apply reflection to remaining columns A[i:m, i+1:n] */
         int nc = n - i - 1;
         if (nc > 0) {
-            long idx_col = ((long)i) + ((((long)i + 1) * ((long)lda)));
-            dlarf_ref('L', 'T', nv, nc, &a[idx_diag], 1, tau[i],
-                      &a[idx_col], lda);
+            long idx_col = ((long)i * (long)lda) + ((long)i + 1);
+            double saved = a[idx_diag];
+            a[idx_diag] = 1.0;
+            dlarf_ref('L', 'T', nv, nc, &a[idx_diag], lda, tau[i], &a[idx_col], lda);
+            a[idx_diag] = saved;
         }
     }
     
