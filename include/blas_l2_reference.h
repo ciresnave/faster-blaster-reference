@@ -345,179 +345,214 @@ BLAS_L2_KERNEL void zspmv_ref(char uplo, int n, double_complex alpha, const doub
                               int incx, double_complex beta, double_complex *y, int incy);
 
 /* ====================================================================
-   CBLAS C99-Compatible Wrappers for BLAS Level 2
+   Standard CBLAS Wrappers for BLAS Level 2
+   (int Order as first param; int enums for trans/uplo/diag/side)
    ==================================================================== */
 
 /* GEMV: General Matrix-Vector Multiply */
-FBR_EXPORT void cblas_sgemv(char trans, int m, int n, float alpha, const float *a, int lda, const float *x, int incx, float beta,
-                 float *y, int incy);
-FBR_EXPORT void cblas_dgemv(char trans, int m, int n, double alpha, const double *a, int lda, const double *x, int incx,
-                 double beta, double *y, int incy);
-FBR_EXPORT void cblas_cgemv(char trans, int m, int n, float_complex alpha, const float_complex *a, int lda,
-                 const float_complex *x, int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zgemv(char trans, int m, int n, double_complex alpha, const double_complex *a, int lda,
-                 const double_complex *x, int incx, double_complex beta, double_complex *y, int incy);
+FBR_EXPORT void cblas_sgemv(int Order, int Trans, int M, int N, float alpha, const float *A, int lda, const float *x,
+                            int incX, float beta, float *y, int incY);
+FBR_EXPORT void cblas_dgemv(int Order, int Trans, int M, int N, double alpha, const double *A, int lda, const double *x,
+                            int incX, double beta, double *y, int incY);
+FBR_EXPORT void cblas_cgemv(int Order, int Trans, int M, int N, float_complex alpha, const float_complex *A, int lda,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zgemv(int Order, int Trans, int M, int N, double_complex alpha, const double_complex *A, int lda,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
 /* GBMV: General Banded Matrix-Vector Multiply */
-FBR_EXPORT void cblas_sgbmv(char trans, int m, int n, int kl, int ku, float alpha, const float *a, int lda, const float *x,
-                 int incx, float beta, float *y, int incy);
-FBR_EXPORT void cblas_dgbmv(char trans, int m, int n, int kl, int ku, double alpha, const double *a, int lda, const double *x,
-                 int incx, double beta, double *y, int incy);
-FBR_EXPORT void cblas_cgbmv(char trans, int m, int n, int kl, int ku, float_complex alpha, const float_complex *a, int lda,
-                 const float_complex *x, int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zgbmv(char trans, int m, int n, int kl, int ku, double_complex alpha, const double_complex *a, int lda,
-                 const double_complex *x, int incx, double_complex beta, double_complex *y, int incy);
+FBR_EXPORT void cblas_sgbmv(int Order, int Trans, int M, int N, int KL, int KU, float alpha, const float *A, int lda,
+                            const float *x, int incX, float beta, float *y, int incY);
+FBR_EXPORT void cblas_dgbmv(int Order, int Trans, int M, int N, int KL, int KU, double alpha, const double *A, int lda,
+                            const double *x, int incX, double beta, double *y, int incY);
+FBR_EXPORT void cblas_cgbmv(int Order, int Trans, int M, int N, int KL, int KU, float_complex alpha,
+                            const float_complex *A, int lda, const float_complex *x, int incX, float_complex beta,
+                            float_complex *y, int incY);
+FBR_EXPORT void cblas_zgbmv(int Order, int Trans, int M, int N, int KL, int KU, double_complex alpha,
+                            const double_complex *A, int lda, const double_complex *x, int incX, double_complex beta,
+                            double_complex *y, int incY);
 
 /* SYMV/HEMV: Symmetric/Hermitian Matrix-Vector Multiply */
-FBR_EXPORT void cblas_ssymv(char uplo, int n, float alpha, const float *a, int lda, const float *x, int incx, float beta,
-                 float *y, int incy);
-FBR_EXPORT void cblas_dsymv(char uplo, int n, double alpha, const double *a, int lda, const double *x, int incx, double beta,
-                 double *y, int incy);
-FBR_EXPORT void cblas_chemv(char uplo, int n, float_complex alpha, const float_complex *a, int lda, const float_complex *x,
-                 int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zhemv(char uplo, int n, double_complex alpha, const double_complex *a, int lda, const double_complex *x,
-                 int incx, double_complex beta, double_complex *y, int incy);
+FBR_EXPORT void cblas_ssymv(int Order, int Uplo, int N, float alpha, const float *A, int lda, const float *x, int incX,
+                            float beta, float *y, int incY);
+FBR_EXPORT void cblas_dsymv(int Order, int Uplo, int N, double alpha, const double *A, int lda, const double *x,
+                            int incX, double beta, double *y, int incY);
+FBR_EXPORT void cblas_chemv(int Order, int Uplo, int N, float_complex alpha, const float_complex *A, int lda,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zhemv(int Order, int Uplo, int N, double_complex alpha, const double_complex *A, int lda,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
 /* GER: General Rank-1 Update */
-FBR_EXPORT void cblas_sger(int m, int n, float alpha, const float *x, int incx, const float *y, int incy, float *a, int lda);
-FBR_EXPORT void cblas_dger(int m, int n, double alpha, const double *x, int incx, const double *y, int incy, double *a, int lda);
-FBR_EXPORT void cblas_cgeru(int m, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
-                 int incy, float_complex *a, int lda);
-FBR_EXPORT void cblas_cgerc(int m, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
-                 int incy, float_complex *a, int lda);
-FBR_EXPORT void cblas_zgeru(int m, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y,
-                 int incy, double_complex *a, int lda);
-FBR_EXPORT void cblas_zgerc(int m, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y,
-                 int incy, double_complex *a, int lda);
+FBR_EXPORT void cblas_sger(int Order, int M, int N, float alpha, const float *x, int incX, const float *y, int incY,
+                           float *A, int lda);
+FBR_EXPORT void cblas_dger(int Order, int M, int N, double alpha, const double *x, int incX, const double *y, int incY,
+                           double *A, int lda);
+FBR_EXPORT void cblas_cgeru(int Order, int M, int N, float_complex alpha, const float_complex *x, int incX,
+                            const float_complex *y, int incY, float_complex *A, int lda);
+FBR_EXPORT void cblas_cgerc(int Order, int M, int N, float_complex alpha, const float_complex *x, int incX,
+                            const float_complex *y, int incY, float_complex *A, int lda);
+FBR_EXPORT void cblas_zgeru(int Order, int M, int N, double_complex alpha, const double_complex *x, int incX,
+                            const double_complex *y, int incY, double_complex *A, int lda);
+FBR_EXPORT void cblas_zgerc(int Order, int M, int N, double_complex alpha, const double_complex *x, int incX,
+                            const double_complex *y, int incY, double_complex *A, int lda);
 
 /* SYR/HER: Symmetric/Hermitian Rank-1 Update */
-FBR_EXPORT void cblas_ssyr(char uplo, int n, float alpha, const float *x, int incx, float *a, int lda);
-FBR_EXPORT void cblas_dsyr(char uplo, int n, double alpha, const double *x, int incx, double *a, int lda);
-FBR_EXPORT void cblas_cher(char uplo, int n, float alpha, const float_complex *x, int incx, float_complex *a, int lda);
-FBR_EXPORT void cblas_zher(char uplo, int n, double alpha, const double_complex *x, int incx, double_complex *a, int lda);
+FBR_EXPORT void cblas_ssyr(int Order, int Uplo, int N, float alpha, const float *x, int incX, float *A, int lda);
+FBR_EXPORT void cblas_dsyr(int Order, int Uplo, int N, double alpha, const double *x, int incX, double *A, int lda);
+FBR_EXPORT void cblas_cher(int Order, int Uplo, int N, float alpha, const float_complex *x, int incX, float_complex *A,
+                           int lda);
+FBR_EXPORT void cblas_zher(int Order, int Uplo, int N, double alpha, const double_complex *x, int incX,
+                           double_complex *A, int lda);
 
 /* SYR2/HER2: Symmetric/Hermitian Rank-2 Update */
-FBR_EXPORT void cblas_ssyr2(char uplo, int n, float alpha, const float *x, int incx, const float *y, int incy, float *a,
-                            int lda);
-FBR_EXPORT void cblas_dsyr2(char uplo, int n, double alpha, const double *x, int incx, const double *y, int incy,
-                            double *a, int lda);
-FBR_EXPORT void cblas_cher2(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
-                            const float_complex *y, int incy, float_complex *a, int lda);
-FBR_EXPORT void cblas_zher2(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
-                            const double_complex *y, int incy, double_complex *a, int lda);
+FBR_EXPORT void cblas_ssyr2(int Order, int Uplo, int N, float alpha, const float *x, int incX, const float *y, int incY,
+                            float *A, int lda);
+FBR_EXPORT void cblas_dsyr2(int Order, int Uplo, int N, double alpha, const double *x, int incX, const double *y,
+                            int incY, double *A, int lda);
+FBR_EXPORT void cblas_cher2(int Order, int Uplo, int N, float_complex alpha, const float_complex *x, int incX,
+                            const float_complex *y, int incY, float_complex *A, int lda);
+FBR_EXPORT void cblas_zher2(int Order, int Uplo, int N, double_complex alpha, const double_complex *x, int incX,
+                            const double_complex *y, int incY, double_complex *A, int lda);
 
 /* SPR/HPR: Symmetric/Hermitian Packed Rank-1 Update */
-FBR_EXPORT void cblas_sspr(char uplo, int n, float alpha, const float *x, int incx, float *ap);
-FBR_EXPORT void cblas_dspr(char uplo, int n, double alpha, const double *x, int incx, double *ap);
-FBR_EXPORT void cblas_chpr(char uplo, int n, float alpha, const float_complex *x, int incx, float_complex *ap);
-FBR_EXPORT void cblas_zhpr(char uplo, int n, double alpha, const double_complex *x, int incx, double_complex *ap);
+FBR_EXPORT void cblas_sspr(int Order, int Uplo, int N, float alpha, const float *x, int incX, float *AP);
+FBR_EXPORT void cblas_dspr(int Order, int Uplo, int N, double alpha, const double *x, int incX, double *AP);
+FBR_EXPORT void cblas_chpr(int Order, int Uplo, int N, float alpha, const float_complex *x, int incX,
+                           float_complex *AP);
+FBR_EXPORT void cblas_zhpr(int Order, int Uplo, int N, double alpha, const double_complex *x, int incX,
+                           double_complex *AP);
 
 /* SPR2/HPR2: Symmetric/Hermitian Packed Rank-2 Update */
-FBR_EXPORT void cblas_sspr2(char uplo, int n, float alpha, const float *x, int incx, const float *y, int incy,
-                            float *ap);
-FBR_EXPORT void cblas_dspr2(char uplo, int n, double alpha, const double *x, int incx, const double *y, int incy,
-                            double *ap);
-FBR_EXPORT void cblas_chpr2(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
-                            const float_complex *y, int incy, float_complex *ap);
-FBR_EXPORT void cblas_zhpr2(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
-                            const double_complex *y, int incy, double_complex *ap);
+FBR_EXPORT void cblas_sspr2(int Order, int Uplo, int N, float alpha, const float *x, int incX, const float *y, int incY,
+                            float *AP);
+FBR_EXPORT void cblas_dspr2(int Order, int Uplo, int N, double alpha, const double *x, int incX, const double *y,
+                            int incY, double *AP);
+FBR_EXPORT void cblas_chpr2(int Order, int Uplo, int N, float_complex alpha, const float_complex *x, int incX,
+                            const float_complex *y, int incY, float_complex *AP);
+FBR_EXPORT void cblas_zhpr2(int Order, int Uplo, int N, double_complex alpha, const double_complex *x, int incX,
+                            const double_complex *y, int incY, double_complex *AP);
 
 /* TRMV: Triangular Matrix-Vector Multiply */
-FBR_EXPORT void cblas_strmv(char uplo, char trans, char diag, int n, const float *a, int lda, float *x, int incx);
-FBR_EXPORT void cblas_dtrmv(char uplo, char trans, char diag, int n, const double *a, int lda, double *x, int incx);
-FBR_EXPORT void cblas_ctrmv(char uplo, char trans, char diag, int n, const float_complex *a, int lda, float_complex *x,
-                 int incx);
-FBR_EXPORT void cblas_ztrmv(char uplo, char trans, char diag, int n, const double_complex *a, int lda, double_complex *x,
-                 int incx);
+FBR_EXPORT void cblas_strmv(int Order, int Uplo, int TransA, int Diag, int N, const float *A, int lda, float *x,
+                            int incX);
+FBR_EXPORT void cblas_dtrmv(int Order, int Uplo, int TransA, int Diag, int N, const double *A, int lda, double *x,
+                            int incX);
+FBR_EXPORT void cblas_ctrmv(int Order, int Uplo, int TransA, int Diag, int N, const float_complex *A, int lda,
+                            float_complex *x, int incX);
+FBR_EXPORT void cblas_ztrmv(int Order, int Uplo, int TransA, int Diag, int N, const double_complex *A, int lda,
+                            double_complex *x, int incX);
 
 /* TRSV: Triangular Matrix-Vector Solve */
-FBR_EXPORT void cblas_strsv(char uplo, char trans, char diag, int n, const float *a, int lda, float *x, int incx);
-FBR_EXPORT void cblas_dtrsv(char uplo, char trans, char diag, int n, const double *a, int lda, double *x, int incx);
-FBR_EXPORT void cblas_ctrsv(char uplo, char trans, char diag, int n, const float_complex *a, int lda, float_complex *x,
-                 int incx);
-FBR_EXPORT void cblas_ztrsv(char uplo, char trans, char diag, int n, const double_complex *a, int lda, double_complex *x,
-                 int incx);
+FBR_EXPORT void cblas_strsv(int Order, int Uplo, int TransA, int Diag, int N, const float *A, int lda, float *x,
+                            int incX);
+FBR_EXPORT void cblas_dtrsv(int Order, int Uplo, int TransA, int Diag, int N, const double *A, int lda, double *x,
+                            int incX);
+FBR_EXPORT void cblas_ctrsv(int Order, int Uplo, int TransA, int Diag, int N, const float_complex *A, int lda,
+                            float_complex *x, int incX);
+FBR_EXPORT void cblas_ztrsv(int Order, int Uplo, int TransA, int Diag, int N, const double_complex *A, int lda,
+                            double_complex *x, int incX);
 
-/* CSYMV/ZSYMV: Complex Symmetric Matrix-Vector Multiply (C/Z precisions only) */
-FBR_EXPORT void cblas_csymv(char uplo, int n, float_complex alpha, const float_complex *a, int lda, const float_complex *x,
-                 int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zsymv(char uplo, int n, double_complex alpha, const double_complex *a, int lda, const double_complex *x,
-                 int incx, double_complex beta, double_complex *y, int incy);
+/* CSYMV/ZSYMV: Complex Symmetric Matrix-Vector Multiply */
+FBR_EXPORT void cblas_csymv(int Order, int Uplo, int N, float_complex alpha, const float_complex *A, int lda,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zsymv(int Order, int Uplo, int N, double_complex alpha, const double_complex *A, int lda,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
-/* CSYR/ZSYR: Complex Symmetric Rank-1 Update (C/Z precisions only) */
-FBR_EXPORT void cblas_csyr(char uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *a, int lda);
-FBR_EXPORT void cblas_zsyr(char uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *a, int lda);
+/* CSYR/ZSYR: Complex Symmetric Rank-1 Update */
+FBR_EXPORT void cblas_csyr(int Order, int Uplo, int N, float_complex alpha, const float_complex *x, int incX,
+                           float_complex *A, int lda);
+FBR_EXPORT void cblas_zsyr(int Order, int Uplo, int N, double_complex alpha, const double_complex *x, int incX,
+                           double_complex *A, int lda);
 
-/* CSYR2/ZSYR2: Complex Symmetric Rank-2 Update (C/Z precisions only) */
-FBR_EXPORT void cblas_csyr2(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
-                 int incy, float_complex *a, int lda);
-FBR_EXPORT void cblas_zsyr2(char uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y,
-                 int incy, double_complex *a, int lda);
+/* CSYR2/ZSYR2: Complex Symmetric Rank-2 Update */
+FBR_EXPORT void cblas_csyr2(int Order, int Uplo, int N, float_complex alpha, const float_complex *x, int incX,
+                            const float_complex *y, int incY, float_complex *A, int lda);
+FBR_EXPORT void cblas_zsyr2(int Order, int Uplo, int N, double_complex alpha, const double_complex *x, int incX,
+                            const double_complex *y, int incY, double_complex *A, int lda);
 
-/* CSPMV/ZSPMV: Complex Symmetric Packed Matrix-Vector Multiply (C/Z precisions only) */
-FBR_EXPORT void cblas_cspmv(char uplo, int n, float_complex alpha, const float_complex *ap, const float_complex *x, int incx,
-                 float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zspmv(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x, int incx,
-                 double_complex beta, double_complex *y, int incy);
-/* SSBMV/DSBMV: Symmetric Banded Matrix-Vector Multiply (S/D precisions) */
-FBR_EXPORT void cblas_ssbmv(char uplo, int n, int k, float alpha, const float *a, int lda, const float *x, int incx,
-                            float beta, float *y, int incy);
-FBR_EXPORT void cblas_dsbmv(char uplo, int n, int k, double alpha, const double *a, int lda, const double *x, int incx,
-                            double beta, double *y, int incy);
+/* CSPMV/ZSPMV: Complex Symmetric Packed Matrix-Vector Multiply */
+FBR_EXPORT void cblas_cspmv(int Order, int Uplo, int N, float_complex alpha, const float_complex *AP,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zspmv(int Order, int Uplo, int N, double_complex alpha, const double_complex *AP,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
-/* CHBMV/ZHBMV: Hermitian Banded Matrix-Vector Multiply (C/Z precisions) */
-FBR_EXPORT void cblas_chbmv(char uplo, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                            const float_complex *x, int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zhbmv(char uplo, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                            const double_complex *x, int incx, double_complex beta, double_complex *y, int incy);
+/* SSBMV/DSBMV: Symmetric Banded Matrix-Vector Multiply */
+FBR_EXPORT void cblas_ssbmv(int Order, int Uplo, int N, int K, float alpha, const float *A, int lda, const float *x,
+                            int incX, float beta, float *y, int incY);
+FBR_EXPORT void cblas_dsbmv(int Order, int Uplo, int N, int K, double alpha, const double *A, int lda, const double *x,
+                            int incX, double beta, double *y, int incY);
 
-/* SSPMV/DSPMV: Symmetric Packed Matrix-Vector Multiply (S/D precisions) */
-FBR_EXPORT void cblas_sspmv(char uplo, int n, float alpha, const float *ap, const float *x, int incx, float beta,
-                            float *y, int incy);
-FBR_EXPORT void cblas_dspmv(char uplo, int n, double alpha, const double *ap, const double *x, int incx, double beta,
-                            double *y, int incy);
+/* CHBMV/ZHBMV: Hermitian Banded Matrix-Vector Multiply */
+FBR_EXPORT void cblas_chbmv(int Order, int Uplo, int N, int K, float_complex alpha, const float_complex *A, int lda,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zhbmv(int Order, int Uplo, int N, int K, double_complex alpha, const double_complex *A, int lda,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
-/* CHPMV/ZHPMV: Hermitian Packed Matrix-Vector Multiply (C/Z precisions) */
-FBR_EXPORT void cblas_chpmv(char uplo, int n, float_complex alpha, const float_complex *ap, const float_complex *x,
-                            int incx, float_complex beta, float_complex *y, int incy);
-FBR_EXPORT void cblas_zhpmv(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x,
-                            int incx, double_complex beta, double_complex *y, int incy);
+/* CSBMV/ZSBMV: Complex Symmetric Banded */
+FBR_EXPORT void cblas_csbmv(int Order, int Uplo, int N, int K, float_complex alpha, const float_complex *A, int lda,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zsbmv(int Order, int Uplo, int N, int K, double_complex alpha, const double_complex *A, int lda,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
+
+/* SSPMV/DSPMV: Symmetric Packed Matrix-Vector Multiply */
+FBR_EXPORT void cblas_sspmv(int Order, int Uplo, int N, float alpha, const float *AP, const float *x, int incX,
+                            float beta, float *y, int incY);
+FBR_EXPORT void cblas_dspmv(int Order, int Uplo, int N, double alpha, const double *AP, const double *x, int incX,
+                            double beta, double *y, int incY);
+
+/* CHPMV/ZHPMV: Hermitian Packed Matrix-Vector Multiply */
+FBR_EXPORT void cblas_chpmv(int Order, int Uplo, int N, float_complex alpha, const float_complex *AP,
+                            const float_complex *x, int incX, float_complex beta, float_complex *y, int incY);
+FBR_EXPORT void cblas_zhpmv(int Order, int Uplo, int N, double_complex alpha, const double_complex *AP,
+                            const double_complex *x, int incX, double_complex beta, double_complex *y, int incY);
 
 /* STBMV/DTBMV/CTBMV/ZTBMV: Triangular Banded Matrix-Vector Multiply */
-FBR_EXPORT void cblas_stbmv(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x,
-                            int incx);
-FBR_EXPORT void cblas_dtbmv(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
-                            int incx);
-FBR_EXPORT void cblas_ctbmv(char uplo, char trans, char diag, int n, int k, const float_complex *a, int lda,
-                            float_complex *x, int incx);
-FBR_EXPORT void cblas_ztbmv(char uplo, char trans, char diag, int n, int k, const double_complex *a, int lda,
-                            double_complex *x, int incx);
+FBR_EXPORT void cblas_stbmv(int Order, int Uplo, int TransA, int Diag, int N, int K, const float *A, int lda, float *x,
+                            int incX);
+FBR_EXPORT void cblas_dtbmv(int Order, int Uplo, int TransA, int Diag, int N, int K, const double *A, int lda,
+                            double *x, int incX);
+FBR_EXPORT void cblas_ctbmv(int Order, int Uplo, int TransA, int Diag, int N, int K, const float_complex *A, int lda,
+                            float_complex *x, int incX);
+FBR_EXPORT void cblas_ztbmv(int Order, int Uplo, int TransA, int Diag, int N, int K, const double_complex *A, int lda,
+                            double_complex *x, int incX);
 
 /* STPMV/DTPMV/CTPMV/ZTPMV: Triangular Packed Matrix-Vector Multiply */
-FBR_EXPORT void cblas_stpmv(char uplo, char trans, char diag, int n, const float *ap, float *x, int incx);
-FBR_EXPORT void cblas_dtpmv(char uplo, char trans, char diag, int n, const double *ap, double *x, int incx);
-FBR_EXPORT void cblas_ctpmv(char uplo, char trans, char diag, int n, const float_complex *ap, float_complex *x,
-                            int incx);
-FBR_EXPORT void cblas_ztpmv(char uplo, char trans, char diag, int n, const double_complex *ap, double_complex *x,
-                            int incx);
+FBR_EXPORT void cblas_stpmv(int Order, int Uplo, int TransA, int Diag, int N, const float *AP, float *x, int incX);
+FBR_EXPORT void cblas_dtpmv(int Order, int Uplo, int TransA, int Diag, int N, const double *AP, double *x, int incX);
+FBR_EXPORT void cblas_ctpmv(int Order, int Uplo, int TransA, int Diag, int N, const float_complex *AP, float_complex *x,
+                            int incX);
+FBR_EXPORT void cblas_ztpmv(int Order, int Uplo, int TransA, int Diag, int N, const double_complex *AP,
+                            double_complex *x, int incX);
 
 /* STBSV/DTBSV/CTBSV/ZTBSV: Triangular Banded Matrix-Vector Solve */
-FBR_EXPORT void cblas_stbsv(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x,
-                            int incx);
-FBR_EXPORT void cblas_dtbsv(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
-                            int incx);
-FBR_EXPORT void cblas_ctbsv(char uplo, char trans, char diag, int n, int k, const float_complex *a, int lda,
-                            float_complex *x, int incx);
-FBR_EXPORT void cblas_ztbsv(char uplo, char trans, char diag, int n, int k, const double_complex *a, int lda,
-                            double_complex *x, int incx);
+FBR_EXPORT void cblas_stbsv(int Order, int Uplo, int TransA, int Diag, int N, int K, const float *A, int lda, float *x,
+                            int incX);
+FBR_EXPORT void cblas_dtbsv(int Order, int Uplo, int TransA, int Diag, int N, int K, const double *A, int lda,
+                            double *x, int incX);
+FBR_EXPORT void cblas_ctbsv(int Order, int Uplo, int TransA, int Diag, int N, int K, const float_complex *A, int lda,
+                            float_complex *x, int incX);
+FBR_EXPORT void cblas_ztbsv(int Order, int Uplo, int TransA, int Diag, int N, int K, const double_complex *A, int lda,
+                            double_complex *x, int incX);
 
 /* STPSV/DTPSV/CTPSV/ZTPSV: Triangular Packed Matrix-Vector Solve */
-FBR_EXPORT void cblas_stpsv(char uplo, char trans, char diag, int n, const float *ap, float *x, int incx);
-FBR_EXPORT void cblas_dtpsv(char uplo, char trans, char diag, int n, const double *ap, double *x, int incx);
-FBR_EXPORT void cblas_ctpsv(char uplo, char trans, char diag, int n, const float_complex *ap, float_complex *x,
-                            int incx);
-FBR_EXPORT void cblas_ztpsv(char uplo, char trans, char diag, int n, const double_complex *ap, double_complex *x,
-                            int incx);
+FBR_EXPORT void cblas_stpsv(int Order, int Uplo, int TransA, int Diag, int N, const float *AP, float *x, int incX);
+FBR_EXPORT void cblas_dtpsv(int Order, int Uplo, int TransA, int Diag, int N, const double *AP, double *x, int incX);
+FBR_EXPORT void cblas_ctpsv(int Order, int Uplo, int TransA, int Diag, int N, const float_complex *AP, float_complex *x,
+                            int incX);
+FBR_EXPORT void cblas_ztpsv(int Order, int Uplo, int TransA, int Diag, int N, const double_complex *AP,
+                            double_complex *x, int incX);
+
+/* SHBMV/DHBMV: Real aliases (same as SBMV) */
+FBR_EXPORT void cblas_shbmv(int Order, int Uplo, int N, int K, float alpha, const float *A, int lda, const float *x,
+                            int incX, float beta, float *y, int incY);
+FBR_EXPORT void cblas_dhbmv(int Order, int Uplo, int N, int K, double alpha, const double *A, int lda, const double *x,
+                            int incX, double beta, double *y, int incY);
+
+/* SHPMV/DHPMV: Real aliases (same as SPMV) */
+FBR_EXPORT void cblas_shpmv(int Order, int Uplo, int N, float alpha, const float *AP, const float *x, int incX,
+                            float beta, float *y, int incY);
+FBR_EXPORT void cblas_dhpmv(int Order, int Uplo, int N, double alpha, const double *AP, const double *x, int incX,
+                            double beta, double *y, int incY);
+
 #ifdef __cplusplus
 }
 #endif

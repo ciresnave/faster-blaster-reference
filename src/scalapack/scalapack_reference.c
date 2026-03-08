@@ -9,6 +9,7 @@
  * for testing and serves as a correctness oracle for single-process cases.
  */
 
+#include "fbr_export.h"
 #include "scalapack_reference.h"
 #include "blas_l1_reference.h"
 #include "blas_l2_reference.h"
@@ -852,28 +853,28 @@ int numroc_(int *n, int *nb, int *iproc, int *isrcproc, int *nprocs) {
  * ========================================================================= */
 
 /* SWAP */
-void psswap_(int *n, float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psswap_(int *n, float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     sswap_(n, x, incx, y, incy);
 }
 
-void pdswap_(int *n, double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdswap_(int *n, double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     dswap_(n, x, incx, y, incy);
 }
 
-void pcswap_(int *n, float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcswap_(int *n, float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     cswap_(n, x, incx, y, incy);
 }
 
-void pzswap_(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzswap_(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
@@ -881,49 +882,49 @@ void pzswap_(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx
 }
 
 /* SCAL */
-void psscal_(int *n, float *alpha, float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psscal_(int *n, float *alpha, float *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     sscal_(n, alpha, x, incx);
 }
 
-void pdscal_(int *n, double *alpha, double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdscal_(int *n, double *alpha, double *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     dscal_(n, alpha, x, incx);
 }
 
-void pcscal_(int *n, float _Complex *alpha, float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcscal_(int *n, float _Complex *alpha, float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     cscal_(n, alpha, x, incx);
 }
 
-void pzscal_(int *n, double _Complex *alpha, double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzscal_(int *n, double _Complex *alpha, double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     zscal_(n, alpha, x, incx);
 }
 
 /* COPY */
-void pscopy_(int *n, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pscopy_(int *n, const float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     scopy_(n, x, incx, y, incy);
 }
 
-void pdcopy_(int *n, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdcopy_(int *n, const double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     dcopy_(n, x, incx, y, incy);
 }
 
-void pccopy_(int *n, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pccopy_(int *n, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     ccopy_(n, x, incx, y, incy);
 }
 
-void pzcopy_(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzcopy_(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
@@ -931,28 +932,28 @@ void pzcopy_(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int
 }
 
 /* AXPY */
-void psaxpy_(int *n, float *alpha, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psaxpy_(int *n, float *alpha, const float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     saxpy_(n, alpha, x, incx, y, incy);
 }
 
-void pdaxpy_(int *n, double *alpha, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdaxpy_(int *n, double *alpha, const double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     daxpy_(n, alpha, x, incx, y, incy);
 }
 
-void pcaxpy_(int *n, float _Complex *alpha, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcaxpy_(int *n, float _Complex *alpha, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     caxpy_(n, alpha, x, incx, y, incy);
 }
 
-void pzaxpy_(int *n, double _Complex *alpha, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzaxpy_(int *n, double _Complex *alpha, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
@@ -960,42 +961,42 @@ void pzaxpy_(int *n, double _Complex *alpha, const double _Complex *x, int *ix, 
 }
 
 /* DOT */
-void psdot_(int *n, float *dot, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psdot_(int *n, float *dot, const float *x, int *ix, int *jx, int *descx, int *incx,
             const float *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     *dot = sdot_(n, x, incx, y, incy);
 }
 
-void pddot_(int *n, double *dot, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pddot_(int *n, double *dot, const double *x, int *ix, int *jx, int *descx, int *incx,
             const double *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     *dot = ddot_(n, x, incx, y, incy);
 }
 
-void pcdotu_(int *n, float _Complex *dot, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcdotu_(int *n, float _Complex *dot, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     *dot = cdotu_(n, x, incx, y, incy);
 }
 
-void pzdotu_(int *n, double _Complex *dot, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzdotu_(int *n, double _Complex *dot, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     *dot = zdotu_(n, x, incx, y, incy);
 }
 
-void pcdotc_(int *n, float _Complex *dot, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcdotc_(int *n, float _Complex *dot, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
     *dot = cdotc_(n, x, incx, y, incy);
 }
 
-void pzdotc_(int *n, double _Complex *dot, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzdotc_(int *n, double _Complex *dot, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
     (void)iy; (void)jy; (void)descy;
@@ -1024,28 +1025,28 @@ void pznrm2_(int *n, double *norm, const double _Complex *x, int *ix, int *jx, i
 }
 
 /* ASUM */
-void psasum_(int *n, float *asum, const float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psasum_(int *n, float *asum, const float *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *asum = sasum_(n, x, incx);
 }
 
-void pdasum_(int *n, double *asum, const double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdasum_(int *n, double *asum, const double *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *asum = dasum_(n, x, incx);
 }
 
-void pcasum_(int *n, float *asum, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcasum_(int *n, float *asum, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *asum = scasum_(n, x, incx);
 }
 
-void pzasum_(int *n, double *asum, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzasum_(int *n, double *asum, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *asum = dzasum_(n, x, incx);
 }
 
 /* AMAX */
-void psamax_(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psamax_(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *indx = isamax_(n, x, incx);
     if (*indx > 0 && *indx <= *n) {
@@ -1055,7 +1056,7 @@ void psamax_(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, i
     }
 }
 
-void pdamax_(int *n, double *amax, int *indx, const double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdamax_(int *n, double *amax, int *indx, const double *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *indx = idamax_(n, x, incx);
     if (*indx > 0 && *indx <= *n) {
@@ -1065,7 +1066,7 @@ void pdamax_(int *n, double *amax, int *indx, const double *x, int *ix, int *jx,
     }
 }
 
-void pcamax_(int *n, float *amax, int *indx, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcamax_(int *n, float *amax, int *indx, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *indx = icamax_(n, x, incx);
     if (*indx > 0 && *indx <= *n) {
@@ -1076,7 +1077,7 @@ void pcamax_(int *n, float *amax, int *indx, const float _Complex *x, int *ix, i
     }
 }
 
-void pzamax_(int *n, double *amax, int *indx, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzamax_(int *n, double *amax, int *indx, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ix; (void)jx; (void)descx;
     *indx = izamax_(n, x, incx);
     if (*indx > 0 && *indx <= *n) {
@@ -1092,7 +1093,7 @@ void pzamax_(int *n, double *amax, int *indx, const double _Complex *x, int *ix,
  * ========================================================================= */
 
 /* GEMV */
-void psgemv_(const char *trans, int *m, int *n, float *alpha,
+FBR_EXPORT void psgemv_(const char *trans, int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              const float *x, int *ix, int *jx, int *descx, int *incx,
              float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1103,7 +1104,7 @@ void psgemv_(const char *trans, int *m, int *n, float *alpha,
     sgemv_(trans, m, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pdgemv_(const char *trans, int *m, int *n, double *alpha,
+FBR_EXPORT void pdgemv_(const char *trans, int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1114,7 +1115,7 @@ void pdgemv_(const char *trans, int *m, int *n, double *alpha,
     dgemv_(trans, m, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pcgemv_(const char *trans, int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcgemv_(const char *trans, int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *beta, float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1125,7 +1126,7 @@ void pcgemv_(const char *trans, int *m, int *n, float _Complex *alpha,
     cgemv_(trans, m, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pzgemv_(const char *trans, int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzgemv_(const char *trans, int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *beta, double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1137,7 +1138,7 @@ void pzgemv_(const char *trans, int *m, int *n, double _Complex *alpha,
 }
 
 /* SYMV / HEMV */
-void pssymv_(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pssymv_(const char *uplo, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              const float *x, int *ix, int *jx, int *descx, int *incx,
              float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1148,7 +1149,7 @@ void pssymv_(const char *uplo, int *n, float *alpha,
     ssymv_(uplo, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pdsymv_(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pdsymv_(const char *uplo, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1159,7 +1160,7 @@ void pdsymv_(const char *uplo, int *n, double *alpha,
     dsymv_(uplo, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pchemv_(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pchemv_(const char *uplo, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *beta, float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1170,7 +1171,7 @@ void pchemv_(const char *uplo, int *n, float _Complex *alpha,
     chemv_(uplo, n, alpha, a, &lda, x, incx, beta, y, incy);
 }
 
-void pzhemv_(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzhemv_(const char *uplo, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *beta, double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -1182,7 +1183,7 @@ void pzhemv_(const char *uplo, int *n, double _Complex *alpha,
 }
 
 /* TRMV */
-void pstrmv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pstrmv_(const char *uplo, const char *trans, const char *diag, int *n,
              const float *a, int *ia, int *ja, int *desca,
              float *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1191,7 +1192,7 @@ void pstrmv_(const char *uplo, const char *trans, const char *diag, int *n,
     strmv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pdtrmv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pdtrmv_(const char *uplo, const char *trans, const char *diag, int *n,
              const double *a, int *ia, int *ja, int *desca,
              double *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1200,7 +1201,7 @@ void pdtrmv_(const char *uplo, const char *trans, const char *diag, int *n,
     dtrmv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pctrmv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pctrmv_(const char *uplo, const char *trans, const char *diag, int *n,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1209,7 +1210,7 @@ void pctrmv_(const char *uplo, const char *trans, const char *diag, int *n,
     ctrmv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pztrmv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pztrmv_(const char *uplo, const char *trans, const char *diag, int *n,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1219,7 +1220,7 @@ void pztrmv_(const char *uplo, const char *trans, const char *diag, int *n,
 }
 
 /* TRSV */
-void pstrsv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pstrsv_(const char *uplo, const char *trans, const char *diag, int *n,
              const float *a, int *ia, int *ja, int *desca,
              float *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1228,7 +1229,7 @@ void pstrsv_(const char *uplo, const char *trans, const char *diag, int *n,
     strsv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pdtrsv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pdtrsv_(const char *uplo, const char *trans, const char *diag, int *n,
              const double *a, int *ia, int *ja, int *desca,
              double *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1237,7 +1238,7 @@ void pdtrsv_(const char *uplo, const char *trans, const char *diag, int *n,
     dtrsv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pctrsv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pctrsv_(const char *uplo, const char *trans, const char *diag, int *n,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1246,7 +1247,7 @@ void pctrsv_(const char *uplo, const char *trans, const char *diag, int *n,
     ctrsv_(uplo, trans, diag, n, a, &lda, x, incx);
 }
 
-void pztrsv_(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pztrsv_(const char *uplo, const char *trans, const char *diag, int *n,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     (void)ia; (void)ja; (void)desca;
@@ -1256,7 +1257,7 @@ void pztrsv_(const char *uplo, const char *trans, const char *diag, int *n,
 }
 
 /* GER / GERU / GERC */
-void psger_(int *m, int *n, float *alpha,
+FBR_EXPORT void psger_(int *m, int *n, float *alpha,
             const float *x, int *ix, int *jx, int *descx, int *incx,
             const float *y, int *iy, int *jy, int *descy, int *incy,
             float *a, int *ia, int *ja, int *desca) {
@@ -1267,7 +1268,7 @@ void psger_(int *m, int *n, float *alpha,
     sger_(m, n, alpha, x, incx, y, incy, a, &lda);
 }
 
-void pdger_(int *m, int *n, double *alpha,
+FBR_EXPORT void pdger_(int *m, int *n, double *alpha,
             const double *x, int *ix, int *jx, int *descx, int *incx,
             const double *y, int *iy, int *jy, int *descy, int *incy,
             double *a, int *ia, int *ja, int *desca) {
@@ -1278,7 +1279,7 @@ void pdger_(int *m, int *n, double *alpha,
     dger_(m, n, alpha, x, incx, y, incy, a, &lda);
 }
 
-void pcgeru_(int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcgeru_(int *m, int *n, float _Complex *alpha,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
              float _Complex *a, int *ia, int *ja, int *desca) {
@@ -1289,7 +1290,7 @@ void pcgeru_(int *m, int *n, float _Complex *alpha,
     cgeru_(m, n, alpha, x, incx, y, incy, a, &lda);
 }
 
-void pzgeru_(int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzgeru_(int *m, int *n, double _Complex *alpha,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
              double _Complex *a, int *ia, int *ja, int *desca) {
@@ -1300,7 +1301,7 @@ void pzgeru_(int *m, int *n, double _Complex *alpha,
     zgeru_(m, n, alpha, x, incx, y, incy, a, &lda);
 }
 
-void pcgerc_(int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcgerc_(int *m, int *n, float _Complex *alpha,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
              float _Complex *a, int *ia, int *ja, int *desca) {
@@ -1311,7 +1312,7 @@ void pcgerc_(int *m, int *n, float _Complex *alpha,
     cgerc_(m, n, alpha, x, incx, y, incy, a, &lda);
 }
 
-void pzgerc_(int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzgerc_(int *m, int *n, double _Complex *alpha,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
              double _Complex *a, int *ia, int *ja, int *desca) {
@@ -1323,7 +1324,7 @@ void pzgerc_(int *m, int *n, double _Complex *alpha,
 }
 
 /* SYR / HER */
-void pssyr_(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pssyr_(const char *uplo, int *n, float *alpha,
             const float *x, int *ix, int *jx, int *descx, int *incx,
             float *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -1332,7 +1333,7 @@ void pssyr_(const char *uplo, int *n, float *alpha,
     ssyr_(uplo, n, alpha, x, incx, a, &lda);
 }
 
-void pdsyr_(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pdsyr_(const char *uplo, int *n, double *alpha,
             const double *x, int *ix, int *jx, int *descx, int *incx,
             double *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -1341,7 +1342,7 @@ void pdsyr_(const char *uplo, int *n, double *alpha,
     dsyr_(uplo, n, alpha, x, incx, a, &lda);
 }
 
-void pcher_(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pcher_(const char *uplo, int *n, float *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             float _Complex *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -1350,7 +1351,7 @@ void pcher_(const char *uplo, int *n, float *alpha,
     cher_(uplo, n, alpha, x, incx, a, &lda);
 }
 
-void pzher_(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pzher_(const char *uplo, int *n, double *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             double _Complex *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -1409,7 +1410,7 @@ void pzher2_(const char *uplo, int *n, double _Complex *alpha,
  * ========================================================================= */
 
 /* GEMM */
-void psgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void psgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              const float *b, int *ib, int *jb, int *descb,
              float *beta, float *c, int *ic, int *jc, int *descc) {
@@ -1422,7 +1423,7 @@ void psgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
     sgemm_(transa, transb, m, n, k, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pdgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pdgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              const double *b, int *ib, int *jb, int *descb,
              double *beta, double *c, int *ic, int *jc, int *descc) {
@@ -1435,7 +1436,7 @@ void pdgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
     dgemm_(transa, transb, m, n, k, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pcgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pcgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
              float _Complex *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *beta, float _Complex *c, int *ic, int *jc, int *descc) {
@@ -1448,7 +1449,7 @@ void pcgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
     cgemm_(transa, transb, m, n, k, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pzgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pzgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
              double _Complex *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *beta, double _Complex *c, int *ic, int *jc, int *descc) {
@@ -1462,7 +1463,7 @@ void pzgemm_(const char *transa, const char *transb, int *m, int *n, int *k,
 }
 
 /* SYMM / HEMM */
-void pssymm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pssymm_(const char *side, const char *uplo, int *m, int *n,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              const float *b, int *ib, int *jb, int *descb,
              float *beta, float *c, int *ic, int *jc, int *descc) {
@@ -1475,7 +1476,7 @@ void pssymm_(const char *side, const char *uplo, int *m, int *n,
     ssymm_(side, uplo, m, n, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pdsymm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pdsymm_(const char *side, const char *uplo, int *m, int *n,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              const double *b, int *ib, int *jb, int *descb,
              double *beta, double *c, int *ic, int *jc, int *descc) {
@@ -1488,7 +1489,7 @@ void pdsymm_(const char *side, const char *uplo, int *m, int *n,
     dsymm_(side, uplo, m, n, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pchemm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pchemm_(const char *side, const char *uplo, int *m, int *n,
              float _Complex *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *beta, float _Complex *c, int *ic, int *jc, int *descc) {
@@ -1501,7 +1502,7 @@ void pchemm_(const char *side, const char *uplo, int *m, int *n,
     chemm_(side, uplo, m, n, alpha, a, &lda, b, &ldb, beta, c, &ldc);
 }
 
-void pzhemm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pzhemm_(const char *side, const char *uplo, int *m, int *n,
              double _Complex *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *beta, double _Complex *c, int *ic, int *jc, int *descc) {
@@ -1515,7 +1516,7 @@ void pzhemm_(const char *side, const char *uplo, int *m, int *n,
 }
 
 /* SYRK / HERK */
-void pssyrk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pssyrk_(const char *uplo, const char *trans, int *n, int *k,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              float *beta, float *c, int *ic, int *jc, int *descc) {
     (void)ia; (void)ja; (void)desca;
@@ -1525,7 +1526,7 @@ void pssyrk_(const char *uplo, const char *trans, int *n, int *k,
     ssyrk_(uplo, trans, n, k, alpha, a, &lda, beta, c, &ldc);
 }
 
-void pdsyrk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pdsyrk_(const char *uplo, const char *trans, int *n, int *k,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              double *beta, double *c, int *ic, int *jc, int *descc) {
     (void)ia; (void)ja; (void)desca;
@@ -1535,7 +1536,7 @@ void pdsyrk_(const char *uplo, const char *trans, int *n, int *k,
     dsyrk_(uplo, trans, n, k, alpha, a, &lda, beta, c, &ldc);
 }
 
-void pcherk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pcherk_(const char *uplo, const char *trans, int *n, int *k,
              float *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
              float *beta, float _Complex *c, int *ic, int *jc, int *descc) {
     (void)ia; (void)ja; (void)desca;
@@ -1545,7 +1546,7 @@ void pcherk_(const char *uplo, const char *trans, int *n, int *k,
     cherk_(uplo, trans, n, k, alpha, a, &lda, beta, c, &ldc);
 }
 
-void pzherk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pzherk_(const char *uplo, const char *trans, int *n, int *k,
              double *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
              double *beta, double _Complex *c, int *ic, int *jc, int *descc) {
     (void)ia; (void)ja; (void)desca;
@@ -1609,7 +1610,7 @@ void pzher2k_(const char *uplo, const char *trans, int *n, int *k,
 }
 
 /* TRMM */
-void pstrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb) {
@@ -1620,7 +1621,7 @@ void pstrmm_(const char *side, const char *uplo, const char *trans, const char *
     strmm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pdtrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb) {
@@ -1631,7 +1632,7 @@ void pdtrmm_(const char *side, const char *uplo, const char *trans, const char *
     dtrmm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pctrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb) {
@@ -1642,7 +1643,7 @@ void pctrmm_(const char *side, const char *uplo, const char *trans, const char *
     ctrmm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pztrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrmm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb) {
@@ -1654,7 +1655,7 @@ void pztrmm_(const char *side, const char *uplo, const char *trans, const char *
 }
 
 /* TRSM */
-void pstrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb) {
@@ -1665,7 +1666,7 @@ void pstrsm_(const char *side, const char *uplo, const char *trans, const char *
     strsm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pdtrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb) {
@@ -1676,7 +1677,7 @@ void pdtrsm_(const char *side, const char *uplo, const char *trans, const char *
     dtrsm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pctrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb) {
@@ -1687,7 +1688,7 @@ void pctrsm_(const char *side, const char *uplo, const char *trans, const char *
     ctrsm_(side, uplo, trans, diag, m, n, alpha, a, &lda, b, &ldb);
 }
 
-void pztrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrsm_(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb) {
@@ -1703,7 +1704,7 @@ void pztrsm_(const char *side, const char *uplo, const char *trans, const char *
  * ========================================================================= */
 
 /* Linear System Solvers - GESV */
-void psgesv_(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void psgesv_(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipiv,
              float *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1712,7 +1713,7 @@ void psgesv_(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipi
     sgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pdgesv_(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pdgesv_(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ipiv,
              double *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1721,7 +1722,7 @@ void pdgesv_(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ip
     dgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pcgesv_(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pcgesv_(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1730,7 +1731,7 @@ void pcgesv_(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
     cgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pzgesv_(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pzgesv_(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1740,7 +1741,7 @@ void pzgesv_(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca
 }
 
 /* Positive Definite - POSV */
-void psposv_(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psposv_(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1749,7 +1750,7 @@ void psposv_(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, in
     sposv_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pdposv_(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdposv_(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1758,7 +1759,7 @@ void pdposv_(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, i
     dposv_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pcposv_(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcposv_(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1767,7 +1768,7 @@ void pcposv_(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, in
     cposv_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pzposv_(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzposv_(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
@@ -1777,7 +1778,7 @@ void pzposv_(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, i
 }
 
 /* Least Squares - GELS */
-void psgels_(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void psgels_(const char *trans, int *m, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *work, int *lwork, int *info) {
@@ -1788,7 +1789,7 @@ void psgels_(const char *trans, int *m, int *n, int *nrhs,
     sgels_(trans, m, n, nrhs, a, &lda, b, &ldb, work, lwork, info);
 }
 
-void pdgels_(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgels_(const char *trans, int *m, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *work, int *lwork, int *info) {
@@ -1799,7 +1800,7 @@ void pdgels_(const char *trans, int *m, int *n, int *nrhs,
     dgels_(trans, m, n, nrhs, a, &lda, b, &ldb, work, lwork, info);
 }
 
-void pcgels_(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgels_(const char *trans, int *m, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -1810,7 +1811,7 @@ void pcgels_(const char *trans, int *m, int *n, int *nrhs,
     cgels_(trans, m, n, nrhs, a, &lda, b, &ldb, work, lwork, info);
 }
 
-void pzgels_(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgels_(const char *trans, int *m, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -1822,7 +1823,7 @@ void pzgels_(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* Symmetric Eigenvalue - SYEV / HEEV */
-void pssyev_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssyev_(const char *jobz, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *w, float *z, int *iz, int *jz, int *descz,
              float *work, int *lwork, int *info) {
@@ -1835,7 +1836,7 @@ void pssyev_(const char *jobz, const char *uplo, int *n,
     }
 }
 
-void pdsyev_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsyev_(const char *jobz, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *w, double *z, int *iz, int *jz, int *descz,
              double *work, int *lwork, int *info) {
@@ -1848,7 +1849,7 @@ void pdsyev_(const char *jobz, const char *uplo, int *n,
     }
 }
 
-void pcheev_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcheev_(const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *w, float _Complex *z, int *iz, int *jz, int *descz,
              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
@@ -1862,7 +1863,7 @@ void pcheev_(const char *jobz, const char *uplo, int *n,
     }
 }
 
-void pzheev_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzheev_(const char *jobz, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *w, double _Complex *z, int *iz, int *jz, int *descz,
              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
@@ -1877,7 +1878,7 @@ void pzheev_(const char *jobz, const char *uplo, int *n,
 }
 
 /* SVD - GESVD */
-void psgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void psgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *s, float *u, int *iu, int *ju, int *descu,
               float *vt, int *ivt, int *jvt, int *descvt,
@@ -1891,7 +1892,7 @@ void psgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
     sgesvd_(jobu, jobvt, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, info);
 }
 
-void pdgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pdgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *s, double *u, int *iu, int *ju, int *descu,
               double *vt, int *ivt, int *jvt, int *descvt,
@@ -1905,7 +1906,7 @@ void pdgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
     dgesvd_(jobu, jobvt, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, info);
 }
 
-void pcgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pcgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *s, float _Complex *u, int *iu, int *ju, int *descu,
               float _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -1919,7 +1920,7 @@ void pcgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
     cgesvd_(jobu, jobvt, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, rwork, info);
 }
 
-void pzgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pzgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *s, double _Complex *u, int *iu, int *ju, int *descu,
               double _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -1938,78 +1939,78 @@ void pzgesvd_(const char *jobu, const char *jobvt, int *m, int *n,
  * ========================================================================= */
 
 /* LU Factorization - GETRF */
-void psgetrf_(int *m, int *n, float *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void psgetrf_(int *m, int *n, float *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     sgetrf_(m, n, a, &lda, ipiv, info);
 }
 
-void pdgetrf_(int *m, int *n, double *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pdgetrf_(int *m, int *n, double *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     dgetrf_(m, n, a, &lda, ipiv, info);
 }
 
-void pcgetrf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pcgetrf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     cgetrf_(m, n, a, &lda, ipiv, info);
 }
 
-void pzgetrf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pzgetrf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     zgetrf_(m, n, a, &lda, ipiv, info);
 }
 
 /* Cholesky Factorization - POTRF */
-void pspotrf_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pspotrf_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
     spotrf_(uplo, n, a, &lda, info);
 }
 
-void pdpotrf_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pdpotrf_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
     dpotrf_(uplo, n, a, &lda, info);
 }
 
-void pcpotrf_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pcpotrf_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
     cpotrf_(uplo, n, a, &lda, info);
 }
 
-void pzpotrf_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pzpotrf_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
     zpotrf_(uplo, n, a, &lda, info);
 }
 
 /* QR Factorization - GEQRF */
-void psgeqrf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgeqrf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     sgeqrf_(m, n, a, &lda, tau, work, lwork, info);
 }
 
-void pdgeqrf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgeqrf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     dgeqrf_(m, n, a, &lda, tau, work, lwork, info);
 }
 
-void pcgeqrf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgeqrf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     cgeqrf_(m, n, a, &lda, tau, work, lwork, info);
 }
 
-void pzgeqrf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgeqrf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2017,7 +2018,7 @@ void pzgeqrf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* Solve using LU - GETRS */
-void psgetrs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgetrs_(const char *trans, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca, int *ipiv,
               float *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2027,7 +2028,7 @@ void psgetrs_(const char *trans, int *n, int *nrhs,
     sgetrs_(trans, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pdgetrs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgetrs_(const char *trans, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca, int *ipiv,
               double *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2037,7 +2038,7 @@ void pdgetrs_(const char *trans, int *n, int *nrhs,
     dgetrs_(trans, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pcgetrs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgetrs_(const char *trans, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2047,7 +2048,7 @@ void pcgetrs_(const char *trans, int *n, int *nrhs,
     cgetrs_(trans, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-void pzgetrs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgetrs_(const char *trans, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2058,7 +2059,7 @@ void pzgetrs_(const char *trans, int *n, int *nrhs,
 }
 
 /* Solve using Cholesky - POTRS */
-void pspotrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pspotrs_(const char *uplo, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2068,7 +2069,7 @@ void pspotrs_(const char *uplo, int *n, int *nrhs,
     spotrs_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pdpotrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdpotrs_(const char *uplo, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2078,7 +2079,7 @@ void pdpotrs_(const char *uplo, int *n, int *nrhs,
     dpotrs_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pcpotrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcpotrs_(const char *uplo, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2088,7 +2089,7 @@ void pcpotrs_(const char *uplo, int *n, int *nrhs,
     cpotrs_(uplo, n, nrhs, a, &lda, b, &ldb, info);
 }
 
-void pzpotrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzpotrs_(const char *uplo, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2099,7 +2100,7 @@ void pzpotrs_(const char *uplo, int *n, int *nrhs,
 }
 
 /* Matrix Inversion - GETRI */
-void psgetri_(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void psgetri_(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
               float *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)iwork; (void)liwork;
@@ -2107,7 +2108,7 @@ void psgetri_(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
     sgetri_(n, a, &lda, ipiv, work, lwork, info);
 }
 
-void pdgetri_(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pdgetri_(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
               double *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)iwork; (void)liwork;
@@ -2115,7 +2116,7 @@ void pdgetri_(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
     dgetri_(n, a, &lda, ipiv, work, lwork, info);
 }
 
-void pcgetri_(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pcgetri_(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               float _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)iwork; (void)liwork;
@@ -2123,7 +2124,7 @@ void pcgetri_(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv
     cgetri_(n, a, &lda, ipiv, work, lwork, info);
 }
 
-void pzgetri_(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pzgetri_(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               double _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)iwork; (void)liwork;
@@ -2132,28 +2133,28 @@ void pzgetri_(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipi
 }
 
 /* Generate Q from QR - ORGQR / UNGQR */
-void psorgqr_(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psorgqr_(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
               const float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     sorgqr_(m, n, k, a, &lda, tau, work, lwork, info);
 }
 
-void pdorgqr_(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdorgqr_(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
               const double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     dorgqr_(m, n, k, a, &lda, tau, work, lwork, info);
 }
 
-void pcungqr_(int *m, int *n, int *k, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcungqr_(int *m, int *n, int *k, float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     cungqr_(m, n, k, a, &lda, tau, work, lwork, info);
 }
 
-void pzungqr_(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzungqr_(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2161,7 +2162,7 @@ void pzungqr_(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int 
 }
 
 /* Reduction to Tridiagonal - SYTRD / HETRD */
-void pssytrd_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pssytrd_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
               float *d, float *e, float *tau,
               float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2169,7 +2170,7 @@ void pssytrd_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
     ssytrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
 
-void pdsytrd_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdsytrd_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
               double *d, double *e, double *tau,
               double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2177,7 +2178,7 @@ void pdsytrd_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
     dsytrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
 
-void pchetrd_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pchetrd_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float *d, float *e, float _Complex *tau,
               float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2185,7 +2186,7 @@ void pchetrd_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int
     chetrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
 
-void pzhetrd_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzhetrd_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double *d, double *e, double _Complex *tau,
               double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2198,28 +2199,28 @@ void pzhetrd_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, in
  * ========================================================================= */
 
 /* Matrix Equilibration - GEEQU */
-void psgeequ_(int *m, int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgeequ_(int *m, int *n, const float *a, int *ia, int *ja, int *desca,
               float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     sgeequ_(m, n, a, &lda, r, c, rowcnd, colcnd, amax, info);
 }
 
-void pdgeequ_(int *m, int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgeequ_(int *m, int *n, const double *a, int *ia, int *ja, int *desca,
               double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     dgeequ_(m, n, a, &lda, r, c, rowcnd, colcnd, amax, info);
 }
 
-void pcgeequ_(int *m, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgeequ_(int *m, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
     cgeequ_(m, n, a, &lda, r, c, rowcnd, colcnd, amax, info);
 }
 
-void pzgeequ_(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgeequ_(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2227,7 +2228,7 @@ void pzgeequ_(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *d
 }
 
 /* Condition Number Estimation - GECON */
-void psgecon_(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgecon_(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)lwork; (void)liwork;
@@ -2235,7 +2236,7 @@ void psgecon_(const char *norm, int *n, const float *a, int *ia, int *ja, int *d
     sgecon_(norm, n, a, &lda, anorm, rcond, work, iwork, info);
 }
 
-void pdgecon_(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgecon_(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)lwork; (void)liwork;
@@ -2243,7 +2244,7 @@ void pdgecon_(const char *norm, int *n, const double *a, int *ia, int *ja, int *
     dgecon_(norm, n, a, &lda, anorm, rcond, work, iwork, info);
 }
 
-void pcgecon_(const char *norm, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgecon_(const char *norm, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond, float _Complex *work, int *lwork, float *rwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)lwork;
@@ -2251,7 +2252,7 @@ void pcgecon_(const char *norm, int *n, const float _Complex *a, int *ia, int *j
     cgecon_(norm, n, a, &lda, anorm, rcond, work, rwork, info);
 }
 
-void pzgecon_(const char *norm, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgecon_(const char *norm, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond, double _Complex *work, int *lwork, double *rwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     (void)lwork;
@@ -2260,7 +2261,7 @@ void pzgecon_(const char *norm, int *n, const double _Complex *a, int *ia, int *
 }
 
 /* Iterative Refinement - GERFS */
-void psgerfs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgerfs_(const char *trans, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               const float *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const float *b, int *ib, int *jb, int *descb,
@@ -2279,7 +2280,7 @@ void psgerfs_(const char *trans, int *n, int *nrhs,
     sgerfs_(trans, n, nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
 
-void pdgerfs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgerfs_(const char *trans, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               const double *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const double *b, int *ib, int *jb, int *descb,
@@ -2298,7 +2299,7 @@ void pdgerfs_(const char *trans, int *n, int *nrhs,
     dgerfs_(trans, n, nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
 
-void pcgerfs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgerfs_(const char *trans, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const float _Complex *b, int *ib, int *jb, int *descb,
@@ -2317,7 +2318,7 @@ void pcgerfs_(const char *trans, int *n, int *nrhs,
     cgerfs_(trans, n, nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, iwork, info);
 }
 
-void pzgerfs_(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgerfs_(const char *trans, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const double _Complex *b, int *ib, int *jb, int *descb,
@@ -2341,7 +2342,7 @@ void pzgerfs_(const char *trans, int *n, int *nrhs,
  * ========================================================================= */
 
 /* PCDOT / PZDOT — complex dot product (conjugate form) */
-void pcdot_(int *n, float _Complex *dot,
+FBR_EXPORT void pcdot_(int *n, float _Complex *dot,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
@@ -2357,7 +2358,7 @@ void pcdot(int *n, float _Complex *dot,
     pcdot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
-void pzdot_(int *n, double _Complex *dot,
+FBR_EXPORT void pzdot_(int *n, double _Complex *dot,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     (void)ix; (void)jx; (void)descx;
@@ -2373,7 +2374,7 @@ void pzdot(int *n, double _Complex *dot,
 }
 
 /* PCGER / PZGER — complex rank-1 update (unconjugated) */
-void pcger_(int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcger_(int *m, int *n, float _Complex *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
             float _Complex *a, int *ia, int *ja, int *desca) {
@@ -2386,7 +2387,7 @@ void pcger(int *m, int *n, float _Complex *alpha,
     pcger_(m, n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy, a, ia, ja, desca);
 }
 
-void pzger_(int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzger_(int *m, int *n, double _Complex *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
             double _Complex *a, int *ia, int *ja, int *desca) {
@@ -2400,7 +2401,7 @@ void pzger(int *m, int *n, double _Complex *alpha,
 }
 
 /* PCSYMM / PZSYMM — complex symmetric matrix multiply */
-void pcsymm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pcsymm_(const char *side, const char *uplo, int *m, int *n,
              float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *b, int *ib, int *jb, int *descb,
@@ -2423,7 +2424,7 @@ void pcsymm(const char *side, const char *uplo, int *m, int *n,
     pcsymm_(side, uplo, m, n, alpha, a, ia, ja, desca, b, ib, jb, descb, beta, c, ic, jc, descc);
 }
 
-void pzsymm_(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pzsymm_(const char *side, const char *uplo, int *m, int *n,
              double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *b, int *ib, int *jb, int *descb,
@@ -2447,7 +2448,7 @@ void pzsymm(const char *side, const char *uplo, int *m, int *n,
 }
 
 /* PCSYMV / PZSYMV — complex symmetric matrix-vector multiply */
-void pcsymv_(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcsymv_(const char *uplo, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *beta,
@@ -2466,7 +2467,7 @@ void pcsymv(const char *uplo, int *n, float _Complex *alpha,
     pcsymv_(uplo, n, alpha, a, ia, ja, desca, x, ix, jx, descx, incx, beta, y, iy, jy, descy, incy);
 }
 
-void pzsymv_(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzsymv_(const char *uplo, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *beta,
@@ -2486,7 +2487,7 @@ void pzsymv(const char *uplo, int *n, double _Complex *alpha,
 }
 
 /* PCSYR / PZSYR — complex symmetric rank-1 update */
-void pcsyr_(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcsyr_(const char *uplo, int *n, float _Complex *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             float _Complex *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -2500,7 +2501,7 @@ void pcsyr(const char *uplo, int *n, float _Complex *alpha,
     pcsyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
 }
 
-void pzsyr_(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzsyr_(const char *uplo, int *n, double _Complex *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             double _Complex *a, int *ia, int *ja, int *desca) {
     (void)ix; (void)jx; (void)descx;
@@ -2550,7 +2551,7 @@ void pzsyr2(const char *uplo, int *n, double _Complex *alpha,
 }
 
 /* PCSYRK / PZSYRK — complex symmetric rank-k update */
-void pcsyrk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pcsyrk_(const char *uplo, const char *trans, int *n, int *k,
              float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *beta,
@@ -2569,7 +2570,7 @@ void pcsyrk(const char *uplo, const char *trans, int *n, int *k,
     pcsyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
 }
 
-void pzsyrk_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pzsyrk_(const char *uplo, const char *trans, int *n, int *k,
              double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *beta,
@@ -2641,7 +2642,7 @@ void pzsyr2k(const char *uplo, const char *trans, int *n, int *k,
  * ======================================================================== */
 
 /* psgebrd — bidiagonal reduction */
-void psgebrd_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgebrd_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *d, float *e, float *tauq, float *taup,
               float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2654,7 +2655,7 @@ void psgebrd(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     psgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
 }
 
-void pdgebrd_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgebrd_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *d, double *e, double *tauq, double *taup,
               double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2667,7 +2668,7 @@ void pdgebrd(int *m, int *n, double *a, int *ia, int *ja, int *desca,
     pdgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
 }
 
-void pcgebrd_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgebrd_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float *d, float *e, float _Complex *tauq, float _Complex *taup,
               float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2680,7 +2681,7 @@ void pcgebrd(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
     pcgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
 }
 
-void pzgebrd_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgebrd_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double *d, double *e, double _Complex *tauq, double _Complex *taup,
               double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2694,7 +2695,7 @@ void pzgebrd(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* psgeevx — eigenvalue decomposition with balancing */
-void psgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void psgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
               int *n, float *a, int *ia, int *ja, int *desca,
               float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
               int *ilo, int *ihi, float *scale, float *abnrm,
@@ -2715,7 +2716,7 @@ void psgeevx(const char *balanc, const char *jobvl, const char *jobvr, const cha
              rconde, rcondv, work, lwork, iwork, info);
 }
 
-void pdgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pdgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
               int *n, double *a, int *ia, int *ja, int *desca,
               double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
               int *ilo, int *ihi, double *scale, double *abnrm,
@@ -2736,7 +2737,7 @@ void pdgeevx(const char *balanc, const char *jobvl, const char *jobvr, const cha
              rconde, rcondv, work, lwork, iwork, info);
 }
 
-void pcgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pcgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
               int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
               int *ilo, int *ihi, float *scale, float *abnrm,
@@ -2757,7 +2758,7 @@ void pcgeevx(const char *balanc, const char *jobvl, const char *jobvr, const cha
              rconde, rcondv, work, lwork, rwork, info);
 }
 
-void pzgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pzgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
               int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
               int *ilo, int *ihi, double *scale, double *abnrm,
@@ -2779,7 +2780,7 @@ void pzgeevx(const char *balanc, const char *jobvl, const char *jobvr, const cha
 }
 
 /* psgehrd — upper Hessenberg reduction */
-void psgehrd_(int *n, int *ilo, int *ihi,
+FBR_EXPORT void psgehrd_(int *n, int *ilo, int *ihi,
               float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2792,7 +2793,7 @@ void psgehrd(int *n, int *ilo, int *ihi,
     psgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pdgehrd_(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pdgehrd_(int *n, int *ilo, int *ihi,
               double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2805,7 +2806,7 @@ void pdgehrd(int *n, int *ilo, int *ihi,
     pdgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pcgehrd_(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pcgehrd_(int *n, int *ilo, int *ihi,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2818,7 +2819,7 @@ void pcgehrd(int *n, int *ilo, int *ihi,
     pcgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pzgehrd_(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pzgehrd_(int *n, int *ilo, int *ihi,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -2832,7 +2833,7 @@ void pzgehrd(int *n, int *ilo, int *ihi,
 }
 
 /* psgelqf — LQ factorization */
-void psgelqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgelqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2843,7 +2844,7 @@ void psgelqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     psgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pdgelqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgelqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2854,7 +2855,7 @@ void pdgelqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
     pdgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pcgelqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgelqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2865,7 +2866,7 @@ void pcgelqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
     pcgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pzgelqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgelqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -2877,7 +2878,7 @@ void pzgelqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* psgelss — minimum-norm LS solution via SVD */
-void psgelss_(int *m, int *n, int *nrhs,
+FBR_EXPORT void psgelss_(int *m, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb,
               float *s, float *rcond, int *rank,
@@ -2896,7 +2897,7 @@ void psgelss(int *m, int *n, int *nrhs,
     psgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, info);
 }
 
-void pdgelss_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgelss_(int *m, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb,
               double *s, double *rcond, int *rank,
@@ -2915,7 +2916,7 @@ void pdgelss(int *m, int *n, int *nrhs,
     pdgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, info);
 }
 
-void pcgelss_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgelss_(int *m, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb,
               float *s, float *rcond, int *rank,
@@ -2934,7 +2935,7 @@ void pcgelss(int *m, int *n, int *nrhs,
     pcgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, rwork, info);
 }
 
-void pzgelss_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgelss_(int *m, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb,
               double *s, double *rcond, int *rank,
@@ -2954,7 +2955,7 @@ void pzgelss(int *m, int *n, int *nrhs,
 }
 
 /* psgelsy — rank-revealing QR LS solution */
-void psgelsy_(int *m, int *n, int *nrhs,
+FBR_EXPORT void psgelsy_(int *m, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb,
               int *jpvt, float *rcond, int *rank,
@@ -2973,7 +2974,7 @@ void psgelsy(int *m, int *n, int *nrhs,
     psgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
 }
 
-void pdgelsy_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgelsy_(int *m, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb,
               int *jpvt, double *rcond, int *rank,
@@ -2992,7 +2993,7 @@ void pdgelsy(int *m, int *n, int *nrhs,
     pdgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
 }
 
-void pcgelsy_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgelsy_(int *m, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb,
               int *jpvt, float *rcond, int *rank,
@@ -3011,7 +3012,7 @@ void pcgelsy(int *m, int *n, int *nrhs,
     pcgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, rwork, info);
 }
 
-void pzgelsy_(int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgelsy_(int *m, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb,
               int *jpvt, double *rcond, int *rank,
@@ -3031,7 +3032,7 @@ void pzgelsy(int *m, int *n, int *nrhs,
 }
 
 /* psgeqlf — QL factorization */
-void psgeqlf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgeqlf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3042,7 +3043,7 @@ void psgeqlf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     psgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pdgeqlf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgeqlf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3053,7 +3054,7 @@ void pdgeqlf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
     pdgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pcgeqlf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgeqlf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3064,7 +3065,7 @@ void pcgeqlf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
     pcgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pzgeqlf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgeqlf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3076,7 +3077,7 @@ void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* psgerqf — RQ factorization */
-void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3087,7 +3088,7 @@ void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     psgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pdgerqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgerqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3098,7 +3099,7 @@ void pdgerqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
     pdgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pcgerqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgerqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3109,7 +3110,7 @@ void pcgerqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
     pcgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pzgerqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgerqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *m;
@@ -3121,7 +3122,7 @@ void pzgerqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* psgesdd — SVD (divide and conquer) */
-void psgesdd_(const char *jobz, int *m, int *n,
+FBR_EXPORT void psgesdd_(const char *jobz, int *m, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *s, float *u, int *iu, int *ju, int *descu,
               float *vt, int *ivt, int *jvt, int *descvt,
@@ -3144,7 +3145,7 @@ void psgesdd(const char *jobz, int *m, int *n,
              vt, ivt, jvt, descvt, work, lwork, iwork, info);
 }
 
-void pdgesdd_(const char *jobz, int *m, int *n,
+FBR_EXPORT void pdgesdd_(const char *jobz, int *m, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *s, double *u, int *iu, int *ju, int *descu,
               double *vt, int *ivt, int *jvt, int *descvt,
@@ -3167,7 +3168,7 @@ void pdgesdd(const char *jobz, int *m, int *n,
              vt, ivt, jvt, descvt, work, lwork, iwork, info);
 }
 
-void pcgesdd_(const char *jobz, int *m, int *n,
+FBR_EXPORT void pcgesdd_(const char *jobz, int *m, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *s, float _Complex *u, int *iu, int *ju, int *descu,
               float _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -3190,7 +3191,7 @@ void pcgesdd(const char *jobz, int *m, int *n,
              vt, ivt, jvt, descvt, work, lwork, rwork, iwork, info);
 }
 
-void pzgesdd_(const char *jobz, int *m, int *n,
+FBR_EXPORT void pzgesdd_(const char *jobz, int *m, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *s, double _Complex *u, int *iu, int *ju, int *descu,
               double _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -3214,7 +3215,7 @@ void pzgesdd(const char *jobz, int *m, int *n,
 }
 
 /* psgesvx — expert LU solve with equilibration */
-void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               float *af, int *iaf, int *jaf, int *descaf,
               int *ipiv, char *equed, float *r, float *c,
@@ -3243,7 +3244,7 @@ void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              rcond, ferr, berr, work, iwork, info);
 }
 
-void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               double *af, int *iaf, int *jaf, int *descaf,
               int *ipiv, char *equed, double *r, double *c,
@@ -3272,7 +3273,7 @@ void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              rcond, ferr, berr, work, iwork, info);
 }
 
-void pcgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *af, int *iaf, int *jaf, int *descaf,
               int *ipiv, char *equed, float *r, float *c,
@@ -3301,7 +3302,7 @@ void pcgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              rcond, ferr, berr, work, rwork, info);
 }
 
-void pzgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *af, int *iaf, int *jaf, int *descaf,
               int *ipiv, char *equed, double *r, double *c,
@@ -3331,7 +3332,7 @@ void pzgesvx(const char *fact, const char *trans, int *n, int *nrhs,
 }
 
 /* psgghrd — generalized Hessenberg reduction */
-void psgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void psgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
               float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb,
               float *q, int *iq, int *jq, int *descq,
@@ -3352,7 +3353,7 @@ void psgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              q, iq, jq, descq, z, iz, jz, descz, info);
 }
 
-void pdgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pdgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
               double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb,
               double *q, int *iq, int *jq, int *descq,
@@ -3373,7 +3374,7 @@ void pdgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              q, iq, jq, descq, z, iz, jz, descz, info);
 }
 
-void pcgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pcgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb,
               float _Complex *q, int *iq, int *jq, int *descq,
@@ -3394,7 +3395,7 @@ void pcgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              q, iq, jq, descq, z, iz, jz, descz, info);
 }
 
-void pzgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pzgghrd_(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb,
               double _Complex *q, int *iq, int *jq, int *descq,
@@ -3422,7 +3423,7 @@ void pzgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
  * ======================================================================== */
 
 /* psgbsv — band system solve (simple driver) */
-void psgbsv_(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void psgbsv_(int *n, int *kl, int *ku, int *nrhs,
              float *ab, int *iab, int *jab, int *descab,
              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3437,7 +3438,7 @@ void psgbsv(int *n, int *kl, int *ku, int *nrhs,
     psgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pdgbsv_(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pdgbsv_(int *n, int *kl, int *ku, int *nrhs,
              double *ab, int *iab, int *jab, int *descab,
              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3452,7 +3453,7 @@ void pdgbsv(int *n, int *kl, int *ku, int *nrhs,
     pdgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pcgbsv_(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pcgbsv_(int *n, int *kl, int *ku, int *nrhs,
              float _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3467,7 +3468,7 @@ void pcgbsv(int *n, int *kl, int *ku, int *nrhs,
     pcgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pzgbsv_(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pzgbsv_(int *n, int *kl, int *ku, int *nrhs,
              double _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3483,7 +3484,7 @@ void pzgbsv(int *n, int *kl, int *ku, int *nrhs,
 }
 
 /* psgbtrf — band LU factorization */
-void psgbtrf_(int *n, int *kl, int *ku,
+FBR_EXPORT void psgbtrf_(int *n, int *kl, int *ku,
               float *ab, int *iab, int *jab, int *descab,
               int *ipiv, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3497,7 +3498,7 @@ void psgbtrf(int *n, int *kl, int *ku,
     psgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
 }
 
-void pdgbtrf_(int *n, int *kl, int *ku,
+FBR_EXPORT void pdgbtrf_(int *n, int *kl, int *ku,
               double *ab, int *iab, int *jab, int *descab,
               int *ipiv, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3511,7 +3512,7 @@ void pdgbtrf(int *n, int *kl, int *ku,
     pdgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
 }
 
-void pcgbtrf_(int *n, int *kl, int *ku,
+FBR_EXPORT void pcgbtrf_(int *n, int *kl, int *ku,
               float _Complex *ab, int *iab, int *jab, int *descab,
               int *ipiv, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3525,7 +3526,7 @@ void pcgbtrf(int *n, int *kl, int *ku,
     pcgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
 }
 
-void pzgbtrf_(int *n, int *kl, int *ku,
+FBR_EXPORT void pzgbtrf_(int *n, int *kl, int *ku,
               double _Complex *ab, int *iab, int *jab, int *descab,
               int *ipiv, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3540,7 +3541,7 @@ void pzgbtrf(int *n, int *kl, int *ku,
 }
 
 /* psgbtrs — band LU solve */
-void psgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void psgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
               float *ab, int *iab, int *jab, int *descab,
               int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3555,7 +3556,7 @@ void psgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     psgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pdgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pdgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
               double *ab, int *iab, int *jab, int *descab,
               int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3570,7 +3571,7 @@ void pdgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     pdgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pcgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pcgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
               float _Complex *ab, int *iab, int *jab, int *descab,
               int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3585,7 +3586,7 @@ void pcgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     pcgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
 }
 
-void pzgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pzgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
               double _Complex *ab, int *iab, int *jab, int *descab,
               int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -3601,7 +3602,7 @@ void pzgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
 }
 
 /* psormqr / pdormqr — apply orthogonal Q from QR (real) */
-void psormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void psormqr_(const char *side, const char *trans, int *m, int *n, int *k,
               const float *a, int *ia, int *ja, int *desca, const float *tau,
               float *c, int *ic, int *jc, int *descc,
               float *work, int *lwork, int *info) {
@@ -3618,7 +3619,7 @@ void psormqr(const char *side, const char *trans, int *m, int *n, int *k,
     psormqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
 }
 
-void pdormqr_(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pdormqr_(const char *side, const char *trans, int *m, int *n, int *k,
               const double *a, int *ia, int *ja, int *desca, const double *tau,
               double *c, int *ic, int *jc, int *descc,
               double *work, int *lwork, int *info) {
@@ -3636,7 +3637,7 @@ void pdormqr(const char *side, const char *trans, int *m, int *n, int *k,
 }
 
 /* pcunmqr / pzunmqr — apply unitary Q from QR (complex) */
-void pcunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pcunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
               const float _Complex *a, int *ia, int *ja, int *desca, const float _Complex *tau,
               float _Complex *c, int *ic, int *jc, int *descc,
               float _Complex *work, int *lwork, int *info) {
@@ -3653,7 +3654,7 @@ void pcunmqr(const char *side, const char *trans, int *m, int *n, int *k,
     pcunmqr_(side, trans, m, n, k, a, ia, ja, desca, tau, c, ic, jc, descc, work, lwork, info);
 }
 
-void pzunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pzunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
               const double _Complex *a, int *ia, int *ja, int *desca, const double _Complex *tau,
               double _Complex *c, int *ic, int *jc, int *descc,
               double _Complex *work, int *lwork, int *info) {
@@ -3671,7 +3672,7 @@ void pzunmqr(const char *side, const char *trans, int *m, int *n, int *k,
 }
 
 /* pstrcon — triangular condition number */
-void pstrcon_(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pstrcon_(const char *norm, const char *uplo, const char *diag,
               int *n, const float *a, int *ia, int *ja, int *desca,
               float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3685,7 +3686,7 @@ void pstrcon(const char *norm, const char *uplo, const char *diag,
     pstrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
 }
 
-void pdtrcon_(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pdtrcon_(const char *norm, const char *uplo, const char *diag,
               int *n, const double *a, int *ia, int *ja, int *desca,
               double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3699,7 +3700,7 @@ void pdtrcon(const char *norm, const char *uplo, const char *diag,
     pdtrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
 }
 
-void pctrcon_(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pctrcon_(const char *norm, const char *uplo, const char *diag,
               int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *rcond, float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3713,7 +3714,7 @@ void pctrcon(const char *norm, const char *uplo, const char *diag,
     pctrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, rwork, lrwork, info);
 }
 
-void pztrcon_(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pztrcon_(const char *norm, const char *uplo, const char *diag,
               int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *rcond, double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3728,7 +3729,7 @@ void pztrcon(const char *norm, const char *uplo, const char *diag,
 }
 
 /* pstrrfs — triangular refinement / error bounds */
-void pstrrfs_(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrrfs_(const char *uplo, const char *trans, const char *diag,
               int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               const float *b, int *ib, int *jb, int *descb,
@@ -3753,7 +3754,7 @@ void pstrrfs(const char *uplo, const char *trans, const char *diag,
              x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pdtrrfs_(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrrfs_(const char *uplo, const char *trans, const char *diag,
               int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               const double *b, int *ib, int *jb, int *descb,
@@ -3778,7 +3779,7 @@ void pdtrrfs(const char *uplo, const char *trans, const char *diag,
              x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pctrrfs_(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrrfs_(const char *uplo, const char *trans, const char *diag,
               int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *b, int *ib, int *jb, int *descb,
@@ -3803,7 +3804,7 @@ void pctrrfs(const char *uplo, const char *trans, const char *diag,
              x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
 }
 
-void pztrrfs_(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrrfs_(const char *uplo, const char *trans, const char *diag,
               int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *b, int *ib, int *jb, int *descb,
@@ -3829,7 +3830,7 @@ void pztrrfs(const char *uplo, const char *trans, const char *diag,
 }
 
 /* pstrtri — triangular matrix inverse */
-void pstrtri_(const char *uplo, const char *diag,
+FBR_EXPORT void pstrtri_(const char *uplo, const char *diag,
               int *n, float *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -3840,7 +3841,7 @@ void pstrtri(const char *uplo, const char *diag,
     pstrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
 
-void pdtrtri_(const char *uplo, const char *diag,
+FBR_EXPORT void pdtrtri_(const char *uplo, const char *diag,
               int *n, double *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -3851,7 +3852,7 @@ void pdtrtri(const char *uplo, const char *diag,
     pdtrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
 
-void pctrtri_(const char *uplo, const char *diag,
+FBR_EXPORT void pctrtri_(const char *uplo, const char *diag,
               int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -3862,7 +3863,7 @@ void pctrtri(const char *uplo, const char *diag,
     pctrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
 
-void pztrtri_(const char *uplo, const char *diag,
+FBR_EXPORT void pztrtri_(const char *uplo, const char *diag,
               int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -3874,7 +3875,7 @@ void pztrtri(const char *uplo, const char *diag,
 }
 
 /* pstzrzf — complete orthogonal factorization */
-void pstzrzf_(int *m, int *n,
+FBR_EXPORT void pstzrzf_(int *m, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3887,7 +3888,7 @@ void pstzrzf(int *m, int *n,
     pstzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pdtzrzf_(int *m, int *n,
+FBR_EXPORT void pdtzrzf_(int *m, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3900,7 +3901,7 @@ void pdtzrzf(int *m, int *n,
     pdtzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pctzrzf_(int *m, int *n,
+FBR_EXPORT void pctzrzf_(int *m, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3913,7 +3914,7 @@ void pctzrzf(int *m, int *n,
     pctzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-void pztzrzf_(int *m, int *n,
+FBR_EXPORT void pztzrzf_(int *m, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3931,7 +3932,7 @@ void pztzrzf(int *m, int *n,
  * ======================================================================== */
 
 /* pssyequb — symmetric equilibration scaling */
-void pssyequb_(const char *uplo, int *n,
+FBR_EXPORT void pssyequb_(const char *uplo, int *n,
                const float *a, int *ia, int *ja, int *desca,
                float *s, float *scond, float *amax, float *work, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3943,7 +3944,7 @@ void pssyequb(const char *uplo, int *n, const float *a, int *ia, int *ja, int *d
     pssyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
 
-void pdsyequb_(const char *uplo, int *n,
+FBR_EXPORT void pdsyequb_(const char *uplo, int *n,
                const double *a, int *ia, int *ja, int *desca,
                double *s, double *scond, double *amax, double *work, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3955,7 +3956,7 @@ void pdsyequb(const char *uplo, int *n, const double *a, int *ia, int *ja, int *
     pdsyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
 
-void pcheequb_(const char *uplo, int *n,
+FBR_EXPORT void pcheequb_(const char *uplo, int *n,
                const float _Complex *a, int *ia, int *ja, int *desca,
                float *s, float *scond, float *amax, float _Complex *work, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3967,7 +3968,7 @@ void pcheequb(const char *uplo, int *n, const float _Complex *a, int *ia, int *j
     pcheequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
 
-void pzheequb_(const char *uplo, int *n,
+FBR_EXPORT void pzheequb_(const char *uplo, int *n,
                const double _Complex *a, int *ia, int *ja, int *desca,
                double *s, double *scond, double *amax, double _Complex *work, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -3980,7 +3981,7 @@ void pzheequb(const char *uplo, int *n, const double _Complex *a, int *ia, int *
 }
 
 /* pssyevd — symmetric eigenvalue (divide-and-conquer) */
-void pssyevd_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssyevd_(const char *jobz, const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *w, float *z, int *iz, int *jz, int *descz,
               float *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -3996,7 +3997,7 @@ void pssyevd(const char *jobz, const char *uplo, int *n,
     pssyevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, iwork, liwork, info);
 }
 
-void pdsyevd_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsyevd_(const char *jobz, const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *w, double *z, int *iz, int *jz, int *descz,
               double *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4012,7 +4013,7 @@ void pdsyevd(const char *jobz, const char *uplo, int *n,
     pdsyevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, iwork, liwork, info);
 }
 
-void pcheevd_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcheevd_(const char *jobz, const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *w, float _Complex *z, int *iz, int *jz, int *descz,
               float _Complex *work, int *lwork, float *rwork, int *lrwork,
@@ -4030,7 +4031,7 @@ void pcheevd(const char *jobz, const char *uplo, int *n,
     pcheevd_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, info);
 }
 
-void pzheevd_(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzheevd_(const char *jobz, const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *w, double _Complex *z, int *iz, int *jz, int *descz,
               double _Complex *work, int *lwork, double *rwork, int *lrwork,
@@ -4049,7 +4050,7 @@ void pzheevd(const char *jobz, const char *uplo, int *n,
 }
 
 /* pssyevx — symmetric eigenvalue (expert, range selection) */
-void pssyevx_(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pssyevx_(const char *jobz, const char *range, const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *vl, float *vu, int *il, int *iu, float *abstol,
               int *m, int *nz, float *w, float *orfac,
@@ -4074,7 +4075,7 @@ void pssyevx(const char *jobz, const char *range, const char *uplo, int *n,
              m, nz, w, orfac, z, iz, jz, descz, work, lwork, iwork, liwork, ifail, iclustr, gap, info);
 }
 
-void pdsyevx_(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pdsyevx_(const char *jobz, const char *range, const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *vl, double *vu, int *il, int *iu, double *abstol,
               int *m, int *nz, double *w, double *orfac,
@@ -4099,7 +4100,7 @@ void pdsyevx(const char *jobz, const char *range, const char *uplo, int *n,
              m, nz, w, orfac, z, iz, jz, descz, work, lwork, iwork, liwork, ifail, iclustr, gap, info);
 }
 
-void pcheevx_(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pcheevx_(const char *jobz, const char *range, const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *vl, float *vu, int *il, int *iu, float *abstol,
               int *m, int *nz, float *w, float *orfac,
@@ -4124,7 +4125,7 @@ void pcheevx(const char *jobz, const char *range, const char *uplo, int *n,
              m, nz, w, orfac, z, iz, jz, descz, work, lwork, rwork, lrwork, iwork, liwork, ifail, iclustr, gap, info);
 }
 
-void pzheevx_(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pzheevx_(const char *jobz, const char *range, const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *vl, double *vu, int *il, int *iu, double *abstol,
               int *m, int *nz, double *w, double *orfac,
@@ -4150,7 +4151,7 @@ void pzheevx(const char *jobz, const char *range, const char *uplo, int *n,
 }
 
 /* pssygst — reduce generalized symmetric eigenproblem to standard */
-void pssygst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pssygst_(int *itype, const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb,
               float *scale, int *info) {
@@ -4167,7 +4168,7 @@ void pssygst(int *itype, const char *uplo, int *n,
     pssygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
 }
 
-void pdsygst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pdsygst_(int *itype, const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb,
               double *scale, int *info) {
@@ -4184,7 +4185,7 @@ void pdsygst(int *itype, const char *uplo, int *n,
     pdsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
 }
 
-void pchegst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pchegst_(int *itype, const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb,
               float *scale, int *info) {
@@ -4201,7 +4202,7 @@ void pchegst(int *itype, const char *uplo, int *n,
     pchegst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
 }
 
-void pzhegst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pzhegst_(int *itype, const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb,
               double *scale, int *info) {
@@ -4219,7 +4220,7 @@ void pzhegst(int *itype, const char *uplo, int *n,
 }
 
 /* pssygv — generalized symmetric eigenvalue problem */
-void pssygv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssygv_(int *itype, const char *jobz, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *w, float *work, int *lwork, int *info) {
@@ -4235,7 +4236,7 @@ void pssygv(int *itype, const char *jobz, const char *uplo, int *n,
     pssygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, info);
 }
 
-void pdsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsygv_(int *itype, const char *jobz, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *w, double *work, int *lwork, int *info) {
@@ -4251,7 +4252,7 @@ void pdsygv(int *itype, const char *jobz, const char *uplo, int *n,
     pdsygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, info);
 }
 
-void pchegv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pchegv_(int *itype, const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
@@ -4267,7 +4268,7 @@ void pchegv(int *itype, const char *jobz, const char *uplo, int *n,
     pchegv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
 }
 
-void pzhegv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzhegv_(int *itype, const char *jobz, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
@@ -4288,7 +4289,7 @@ void pzhegv(int *itype, const char *jobz, const char *uplo, int *n,
  * ======================================================================== */
 
 /* pssysv — symmetric indefinite linear system solve */
-void pssysv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pssysv_(const char *uplo, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              int *ipiv, float *b, int *ib, int *jb, int *descb,
              float *work, int *lwork, int *info) {
@@ -4304,7 +4305,7 @@ void pssysv(const char *uplo, int *n, int *nrhs,
     pssysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-void pdsysv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdsysv_(const char *uplo, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              int *ipiv, double *b, int *ib, int *jb, int *descb,
              double *work, int *lwork, int *info) {
@@ -4320,7 +4321,7 @@ void pdsysv(const char *uplo, int *n, int *nrhs,
     pdsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-void pchesv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pchesv_(const char *uplo, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -4336,7 +4337,7 @@ void pchesv(const char *uplo, int *n, int *nrhs,
     pchesv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-void pzhesv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzhesv_(const char *uplo, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -4353,7 +4354,7 @@ void pzhesv(const char *uplo, int *n, int *nrhs,
 }
 
 /* pcsysv / pzsysv — complex symmetric (not Hermitian) solve */
-void pcsysv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcsysv_(const char *uplo, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -4369,7 +4370,7 @@ void pcsysv(const char *uplo, int *n, int *nrhs,
     pcsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-void pzsysv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzsysv_(const char *uplo, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -4386,7 +4387,7 @@ void pzsysv(const char *uplo, int *n, int *nrhs,
 }
 
 /* pssytrf — symmetric indefinite factorization */
-void pssytrf_(const char *uplo, int *n,
+FBR_EXPORT void pssytrf_(const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca,
               int *ipiv, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4399,7 +4400,7 @@ void pssytrf(const char *uplo, int *n,
     pssytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-void pdsytrf_(const char *uplo, int *n,
+FBR_EXPORT void pdsytrf_(const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca,
               int *ipiv, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4412,7 +4413,7 @@ void pdsytrf(const char *uplo, int *n,
     pdsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-void pchetrf_(const char *uplo, int *n,
+FBR_EXPORT void pchetrf_(const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4425,7 +4426,7 @@ void pchetrf(const char *uplo, int *n,
     pchetrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-void pzhetrf_(const char *uplo, int *n,
+FBR_EXPORT void pzhetrf_(const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4439,7 +4440,7 @@ void pzhetrf(const char *uplo, int *n,
 }
 
 /* pcsytrf / pzsytrf — complex symmetric (not Hermitian) factorization */
-void pcsytrf_(const char *uplo, int *n,
+FBR_EXPORT void pcsytrf_(const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4452,7 +4453,7 @@ void pcsytrf(const char *uplo, int *n,
     pcsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-void pzsytrf_(const char *uplo, int *n,
+FBR_EXPORT void pzsytrf_(const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4466,7 +4467,7 @@ void pzsytrf(const char *uplo, int *n,
 }
 
 /* pssytrs — symmetric indefinite triangular solve */
-void pssytrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pssytrs_(const char *uplo, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4480,7 +4481,7 @@ void pssytrs(const char *uplo, int *n, int *nrhs,
     pssytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
-void pdsytrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdsytrs_(const char *uplo, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4494,7 +4495,7 @@ void pdsytrs(const char *uplo, int *n, int *nrhs,
     pdsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
-void pchetrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pchetrs_(const char *uplo, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4508,7 +4509,7 @@ void pchetrs(const char *uplo, int *n, int *nrhs,
     pchetrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
-void pzhetrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzhetrs_(const char *uplo, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4523,7 +4524,7 @@ void pzhetrs(const char *uplo, int *n, int *nrhs,
 }
 
 /* pcsytrs / pzsytrs — complex symmetric (not Hermitian) triangular solve */
-void pcsytrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcsytrs_(const char *uplo, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4537,7 +4538,7 @@ void pcsytrs(const char *uplo, int *n, int *nrhs,
     pcsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
-void pzsytrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzsytrs_(const char *uplo, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)ia; (void)ja; (void)desca;
@@ -4552,7 +4553,7 @@ void pzsytrs(const char *uplo, int *n, int *nrhs,
 }
 
 /* pcsytrd / pzsytrd — complex symmetric tridiagonalization (delegate to hetrd) */
-void pcsytrd_(const char *uplo, int *n,
+FBR_EXPORT void pcsytrd_(const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *d, float *e, float _Complex *tau,
               float _Complex *work, int *lwork, int *info) {
@@ -4567,7 +4568,7 @@ void pcsytrd(const char *uplo, int *n,
     pcsytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
 }
 
-void pzsytrd_(const char *uplo, int *n,
+FBR_EXPORT void pzsytrd_(const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *d, double *e, double _Complex *tau,
               double _Complex *work, int *lwork, int *info) {
@@ -4583,7 +4584,7 @@ void pzsytrd(const char *uplo, int *n,
 }
 
 /* pcsygst / pzsygst — complex symmetric reduce to standard (delegate to hegst) */
-void pcsygst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pcsygst_(int *itype, const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb,
               float *scale, int *info) {
@@ -4600,7 +4601,7 @@ void pcsygst(int *itype, const char *uplo, int *n,
     pcsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
 }
 
-void pzsygst_(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pzsygst_(int *itype, const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb,
               double *scale, int *info) {
@@ -4618,7 +4619,7 @@ void pzsygst(int *itype, const char *uplo, int *n,
 }
 
 /* pcsygv / pzsygv — complex symmetric generalized eigenvalue (delegate to hegv) */
-void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
@@ -4634,7 +4635,7 @@ void pcsygv(int *itype, const char *jobz, const char *uplo, int *n,
     pcsygv_(itype, jobz, uplo, n, a, ia, ja, desca, b, ib, jb, descb, w, work, lwork, rwork, info);
 }
 
-void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
@@ -4655,7 +4656,7 @@ void pzsygv(int *itype, const char *jobz, const char *uplo, int *n,
  * ======================================================================== */
 
 /* pspbsv — band Cholesky driver */
-void pspbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pspbsv_(const char *uplo, int *n, int *kd, int *nrhs,
              float *ab, int *iab, int *jab, int *descab,
              float *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4669,7 +4670,7 @@ void pspbsv(const char *uplo, int *n, int *kd, int *nrhs,
     pspbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pdpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pdpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
              double *ab, int *iab, int *jab, int *descab,
              double *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4683,7 +4684,7 @@ void pdpbsv(const char *uplo, int *n, int *kd, int *nrhs,
     pdpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pcpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pcpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
              float _Complex *ab, int *iab, int *jab, int *descab,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4697,7 +4698,7 @@ void pcpbsv(const char *uplo, int *n, int *kd, int *nrhs,
     pcpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pzpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pzpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
              double _Complex *ab, int *iab, int *jab, int *descab,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4712,7 +4713,7 @@ void pzpbsv(const char *uplo, int *n, int *kd, int *nrhs,
 }
 
 /* pspbtrf — band Cholesky factorization */
-void pspbtrf_(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pspbtrf_(const char *uplo, int *n, int *kd,
               float *ab, int *iab, int *jab, int *descab, int *info) {
     (void)iab; (void)jab; (void)descab;
     int ldab = *kd + 1;
@@ -4723,7 +4724,7 @@ void pspbtrf(const char *uplo, int *n, int *kd,
     pspbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
 
-void pdpbtrf_(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pdpbtrf_(const char *uplo, int *n, int *kd,
               double *ab, int *iab, int *jab, int *descab, int *info) {
     (void)iab; (void)jab; (void)descab;
     int ldab = *kd + 1;
@@ -4734,7 +4735,7 @@ void pdpbtrf(const char *uplo, int *n, int *kd,
     pdpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
 
-void pcpbtrf_(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pcpbtrf_(const char *uplo, int *n, int *kd,
               float _Complex *ab, int *iab, int *jab, int *descab, int *info) {
     (void)iab; (void)jab; (void)descab;
     int ldab = *kd + 1;
@@ -4745,7 +4746,7 @@ void pcpbtrf(const char *uplo, int *n, int *kd,
     pcpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
 
-void pzpbtrf_(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pzpbtrf_(const char *uplo, int *n, int *kd,
               double _Complex *ab, int *iab, int *jab, int *descab, int *info) {
     (void)iab; (void)jab; (void)descab;
     int ldab = *kd + 1;
@@ -4757,7 +4758,7 @@ void pzpbtrf(const char *uplo, int *n, int *kd,
 }
 
 /* pspbtrs — band Cholesky solve */
-void pspbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pspbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
               float *ab, int *iab, int *jab, int *descab,
               float *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4771,7 +4772,7 @@ void pspbtrs(const char *uplo, int *n, int *kd, int *nrhs,
     pspbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pdpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pdpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
               double *ab, int *iab, int *jab, int *descab,
               double *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4785,7 +4786,7 @@ void pdpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
     pdpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pcpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pcpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
               float _Complex *ab, int *iab, int *jab, int *descab,
               float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4799,7 +4800,7 @@ void pcpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
     pcpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
 }
 
-void pzpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pzpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
               double _Complex *ab, int *iab, int *jab, int *descab,
               double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iab; (void)jab; (void)descab;
@@ -4814,7 +4815,7 @@ void pzpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
 }
 
 /* pspocon — pos-def condition number */
-void pspocon_(const char *uplo, int *n,
+FBR_EXPORT void pspocon_(const char *uplo, int *n,
               const float *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond,
               float *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4830,7 +4831,7 @@ void pspocon(const char *uplo, int *n,
     pspocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
 }
 
-void pdpocon_(const char *uplo, int *n,
+FBR_EXPORT void pdpocon_(const char *uplo, int *n,
               const double *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond,
               double *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4846,7 +4847,7 @@ void pdpocon(const char *uplo, int *n,
     pdpocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
 }
 
-void pcpocon_(const char *uplo, int *n,
+FBR_EXPORT void pcpocon_(const char *uplo, int *n,
               const float _Complex *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond,
               float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
@@ -4862,7 +4863,7 @@ void pcpocon(const char *uplo, int *n,
     pcpocon_(uplo, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, lrwork, info);
 }
 
-void pzpocon_(const char *uplo, int *n,
+FBR_EXPORT void pzpocon_(const char *uplo, int *n,
               const double _Complex *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond,
               double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
@@ -4879,7 +4880,7 @@ void pzpocon(const char *uplo, int *n,
 }
 
 /* pspoequ — pos-def equilibration */
-void pspoequ_(int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pspoequ_(int *n, const float *a, int *ia, int *ja, int *desca,
               float *s, float *scond, float *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -4890,7 +4891,7 @@ void pspoequ(int *n, const float *a, int *ia, int *ja, int *desca,
     pspoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
 
-void pdpoequ_(int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdpoequ_(int *n, const double *a, int *ia, int *ja, int *desca,
               double *s, double *scond, double *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -4901,7 +4902,7 @@ void pdpoequ(int *n, const double *a, int *ia, int *ja, int *desca,
     pdpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
 
-void pcpoequ_(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcpoequ_(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *s, float *scond, float *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -4912,7 +4913,7 @@ void pcpoequ(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
     pcpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
 
-void pzpoequ_(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzpoequ_(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *s, double *scond, double *amax, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -4924,7 +4925,7 @@ void pzpoequ(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
 }
 
 /* psporfs — pos-def iterative refinement */
-void psporfs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psporfs_(const char *uplo, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               const float *af, int *iaf, int *jaf, int *descaf,
               const float *b, int *ib, int *jb, int *descb,
@@ -4950,7 +4951,7 @@ void psporfs(const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pdporfs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdporfs_(const char *uplo, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               const double *af, int *iaf, int *jaf, int *descaf,
               const double *b, int *ib, int *jb, int *descb,
@@ -4976,7 +4977,7 @@ void pdporfs(const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pcporfs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcporfs_(const char *uplo, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *af, int *iaf, int *jaf, int *descaf,
               const float _Complex *b, int *ib, int *jb, int *descb,
@@ -5002,7 +5003,7 @@ void pcporfs(const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, lrwork, info);
 }
 
-void pzporfs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzporfs_(const char *uplo, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *af, int *iaf, int *jaf, int *descaf,
               const double _Complex *b, int *ib, int *jb, int *descb,
@@ -5029,7 +5030,7 @@ void pzporfs(const char *uplo, int *n, int *nrhs,
 }
 
 /* psposvx — pos-def expert driver */
-void psposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               float *af, int *iaf, int *jaf, int *descaf,
               char *equed, float *s,
@@ -5058,7 +5059,7 @@ void psposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pdposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               double *af, int *iaf, int *jaf, int *descaf,
               char *equed, double *s,
@@ -5087,7 +5088,7 @@ void pdposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, iwork, liwork, info);
 }
 
-void pcposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *af, int *iaf, int *jaf, int *descaf,
               char *equed, float *s,
@@ -5116,7 +5117,7 @@ void pcposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, lwork, rwork, lrwork, info);
 }
 
-void pzposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
               double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *af, int *iaf, int *jaf, int *descaf,
               char *equed, double *s,
@@ -5146,7 +5147,7 @@ void pzposvx(const char *fact, const char *uplo, int *n, int *nrhs,
 }
 
 /* pspotri — pos-def matrix inverse (after Cholesky) */
-void pspotri_(const char *uplo, int *n,
+FBR_EXPORT void pspotri_(const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -5157,7 +5158,7 @@ void pspotri(const char *uplo, int *n,
     pspotri_(uplo, n, a, ia, ja, desca, info);
 }
 
-void pdpotri_(const char *uplo, int *n,
+FBR_EXPORT void pdpotri_(const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -5168,7 +5169,7 @@ void pdpotri(const char *uplo, int *n,
     pdpotri_(uplo, n, a, ia, ja, desca, info);
 }
 
-void pcpotri_(const char *uplo, int *n,
+FBR_EXPORT void pcpotri_(const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -5179,7 +5180,7 @@ void pcpotri(const char *uplo, int *n,
     pcpotri_(uplo, n, a, ia, ja, desca, info);
 }
 
-void pzpotri_(const char *uplo, int *n,
+FBR_EXPORT void pzpotri_(const char *uplo, int *n,
               double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
@@ -5195,7 +5196,7 @@ void pzpotri(const char *uplo, int *n,
  * ======================================================================== */
 
 /* psppsv — packed pos-def solve */
-void psppsv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psppsv_(const char *uplo, int *n, int *nrhs,
              float *ap, int *iap, int *jap, int *descap,
              float *b, int *ib, int *jb, int *descb, int *info) {
     (void)iap; (void)jap; (void)descap;
@@ -5209,7 +5210,7 @@ void psppsv(const char *uplo, int *n, int *nrhs,
     psppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
 }
 
-void pdppsv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdppsv_(const char *uplo, int *n, int *nrhs,
              double *ap, int *iap, int *jap, int *descap,
              double *b, int *ib, int *jb, int *descb, int *info) {
     (void)iap; (void)jap; (void)descap;
@@ -5223,7 +5224,7 @@ void pdppsv(const char *uplo, int *n, int *nrhs,
     pdppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
 }
 
-void pcppsv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcppsv_(const char *uplo, int *n, int *nrhs,
              float _Complex *ap, int *iap, int *jap, int *descap,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iap; (void)jap; (void)descap;
@@ -5237,7 +5238,7 @@ void pcppsv(const char *uplo, int *n, int *nrhs,
     pcppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
 }
 
-void pzppsv_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzppsv_(const char *uplo, int *n, int *nrhs,
              double _Complex *ap, int *iap, int *jap, int *descap,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     (void)iap; (void)jap; (void)descap;
@@ -5252,7 +5253,7 @@ void pzppsv(const char *uplo, int *n, int *nrhs,
 }
 
 /* psptsv — sym pos-def tridiagonal solve */
-void psptsv_(int *n, int *nrhs,
+FBR_EXPORT void psptsv_(int *n, int *nrhs,
              float *d, float *e, int *je,
              float *b, int *ib, int *jb, int *descb,
              float *work, int *lwork, int *info) {
@@ -5268,7 +5269,7 @@ void psptsv(int *n, int *nrhs,
     psptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pdptsv_(int *n, int *nrhs,
+FBR_EXPORT void pdptsv_(int *n, int *nrhs,
              double *d, double *e, int *je,
              double *b, int *ib, int *jb, int *descb,
              double *work, int *lwork, int *info) {
@@ -5284,7 +5285,7 @@ void pdptsv(int *n, int *nrhs,
     pdptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pcptsv_(int *n, int *nrhs,
+FBR_EXPORT void pcptsv_(int *n, int *nrhs,
              float *d, float _Complex *e, int *je,
              float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -5300,7 +5301,7 @@ void pcptsv(int *n, int *nrhs,
     pcptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pzptsv_(int *n, int *nrhs,
+FBR_EXPORT void pzptsv_(int *n, int *nrhs,
              double *d, double _Complex *e, int *je,
              double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -5317,28 +5318,28 @@ void pzptsv(int *n, int *nrhs,
 }
 
 /* pspttrf — pos-def tridiagonal Cholesky factorization */
-void pspttrf_(int *n, float *d, float *e, int *info) {
+FBR_EXPORT void pspttrf_(int *n, float *d, float *e, int *info) {
     spttrf_(n, d, e, info);
 }
 void pspttrf(int *n, float *d, float *e, int *info) {
     pspttrf_(n, d, e, info);
 }
 
-void pdpttrf_(int *n, double *d, double *e, int *info) {
+FBR_EXPORT void pdpttrf_(int *n, double *d, double *e, int *info) {
     dpttrf_(n, d, e, info);
 }
 void pdpttrf(int *n, double *d, double *e, int *info) {
     pdpttrf_(n, d, e, info);
 }
 
-void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
+FBR_EXPORT void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
     cpttrf_(n, d, e, info);
 }
 void pcpttrf(int *n, float *d, float _Complex *e, int *info) {
     pcpttrf_(n, d, e, info);
 }
 
-void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
+FBR_EXPORT void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
     zpttrf_(n, d, e, info);
 }
 void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
@@ -5346,7 +5347,7 @@ void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
 }
 
 /* pspttrs — pos-def tridiagonal triangular solve */
-void pspttrs_(int *n, int *nrhs,
+FBR_EXPORT void pspttrs_(int *n, int *nrhs,
               const float *d, const float *e, int *je,
               float *b, int *ib, int *jb, int *descb,
               float *work, int *lwork, int *info) {
@@ -5362,7 +5363,7 @@ void pspttrs(int *n, int *nrhs,
     pspttrs_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pdpttrs_(int *n, int *nrhs,
+FBR_EXPORT void pdpttrs_(int *n, int *nrhs,
               const double *d, const double *e, int *je,
               double *b, int *ib, int *jb, int *descb,
               double *work, int *lwork, int *info) {
@@ -5378,7 +5379,7 @@ void pdpttrs(int *n, int *nrhs,
     pdpttrs_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pcpttrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcpttrs_(const char *uplo, int *n, int *nrhs,
               const float *d, const float _Complex *e, int *je,
               float _Complex *b, int *ib, int *jb, int *descb,
               float _Complex *work, int *lwork, int *info) {
@@ -5394,7 +5395,7 @@ void pcpttrs(const char *uplo, int *n, int *nrhs,
     pcpttrs_(uplo, n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-void pzpttrs_(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzpttrs_(const char *uplo, int *n, int *nrhs,
               const double *d, const double _Complex *e, int *je,
               double _Complex *b, int *ib, int *jb, int *descb,
               double _Complex *work, int *lwork, int *info) {

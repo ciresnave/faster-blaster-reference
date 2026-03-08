@@ -177,86 +177,90 @@ BLAS_L3_KERNEL void ztrsm_ref(char side, char uplo, char trans, char diag, int m
                               const double_complex *a, int lda, double_complex *b, int ldb);
 
 /* ====================================================================
-   CBLAS Level 3 - C interface wrappers (cblas_* naming convention)
+   Standard CBLAS Level 3 Wrappers (int Order first; int enums for Trans/Uplo/etc.)
    ==================================================================== */
 
 /* GEMM */
-FBR_EXPORT void cblas_sgemm(char trans_a, char trans_b, int m, int n, int k, float alpha, const float *a, int lda,
-                 const float *b, int ldb, float beta, float *c, int ldc);
-FBR_EXPORT void cblas_dgemm(char trans_a, char trans_b, int m, int n, int k, double alpha, const double *a, int lda,
-                 const double *b, int ldb, double beta, double *c, int ldc);
-FBR_EXPORT void cblas_cgemm(char trans_a, char trans_b, int m, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                 const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zgemm(char trans_a, char trans_b, int m, int n, int k, double_complex alpha, const double_complex *a,
-                 int lda, const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_sgemm(int Order, int TransA, int TransB, int M, int N, int K, float alpha, const float *A,
+                            int lda, const float *B, int ldb, float beta, float *C, int ldc);
+FBR_EXPORT void cblas_dgemm(int Order, int TransA, int TransB, int M, int N, int K, double alpha, const double *A,
+                            int lda, const double *B, int ldb, double beta, double *C, int ldc);
+FBR_EXPORT void cblas_cgemm(int Order, int TransA, int TransB, int M, int N, int K, float_complex alpha,
+                            const float_complex *A, int lda, const float_complex *B, int ldb, float_complex beta,
+                            float_complex *C, int ldc);
+FBR_EXPORT void cblas_zgemm(int Order, int TransA, int TransB, int M, int N, int K, double_complex alpha,
+                            const double_complex *A, int lda, const double_complex *B, int ldb, double_complex beta,
+                            double_complex *C, int ldc);
 
 /* SYMM */
-FBR_EXPORT void cblas_ssymm(char side, char uplo, int m, int n, float alpha, const float *a, int lda, const float *b, int ldb,
-                 float beta, float *c, int ldc);
-FBR_EXPORT void cblas_dsymm(char side, char uplo, int m, int n, double alpha, const double *a, int lda, const double *b, int ldb,
-                 double beta, double *c, int ldc);
-FBR_EXPORT void cblas_csymm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
-                 const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zsymm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
-                 const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_ssymm(int Order, int Side, int Uplo, int M, int N, float alpha, const float *A, int lda,
+                            const float *B, int ldb, float beta, float *C, int ldc);
+FBR_EXPORT void cblas_dsymm(int Order, int Side, int Uplo, int M, int N, double alpha, const double *A, int lda,
+                            const double *B, int ldb, double beta, double *C, int ldc);
+FBR_EXPORT void cblas_csymm(int Order, int Side, int Uplo, int M, int N, float_complex alpha, const float_complex *A,
+                            int lda, const float_complex *B, int ldb, float_complex beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zsymm(int Order, int Side, int Uplo, int M, int N, double_complex alpha, const double_complex *A,
+                            int lda, const double_complex *B, int ldb, double_complex beta, double_complex *C, int ldc);
 
 /* HEMM (complex only) */
-FBR_EXPORT void cblas_chemm(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
-                 const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zhemm(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
-                 const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_chemm(int Order, int Side, int Uplo, int M, int N, float_complex alpha, const float_complex *A,
+                            int lda, const float_complex *B, int ldb, float_complex beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zhemm(int Order, int Side, int Uplo, int M, int N, double_complex alpha, const double_complex *A,
+                            int lda, const double_complex *B, int ldb, double_complex beta, double_complex *C, int ldc);
 
 /* SYRK */
-FBR_EXPORT void cblas_ssyrk(char uplo, char trans, int n, int k, float alpha, const float *a, int lda,
-                 float beta, float *c, int ldc);
-FBR_EXPORT void cblas_dsyrk(char uplo, char trans, int n, int k, double alpha, const double *a, int lda,
-                 double beta, double *c, int ldc);
-FBR_EXPORT void cblas_csyrk(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                 float_complex beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zsyrk(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                 double_complex beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_ssyrk(int Order, int Uplo, int Trans, int N, int K, float alpha, const float *A, int lda,
+                            float beta, float *C, int ldc);
+FBR_EXPORT void cblas_dsyrk(int Order, int Uplo, int Trans, int N, int K, double alpha, const double *A, int lda,
+                            double beta, double *C, int ldc);
+FBR_EXPORT void cblas_csyrk(int Order, int Uplo, int Trans, int N, int K, float_complex alpha, const float_complex *A,
+                            int lda, float_complex beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zsyrk(int Order, int Uplo, int Trans, int N, int K, double_complex alpha, const double_complex *A,
+                            int lda, double_complex beta, double_complex *C, int ldc);
 
 /* HERK (complex only; alpha/beta are real) */
-FBR_EXPORT void cblas_cherk(char uplo, char trans, int n, int k, float alpha, const float_complex *a, int lda,
-                 float beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zherk(char uplo, char trans, int n, int k, double alpha, const double_complex *a, int lda,
-                 double beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_cherk(int Order, int Uplo, int Trans, int N, int K, float alpha, const float_complex *A, int lda,
+                            float beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zherk(int Order, int Uplo, int Trans, int N, int K, double alpha, const double_complex *A,
+                            int lda, double beta, double_complex *C, int ldc);
 
 /* SYR2K */
-FBR_EXPORT void cblas_ssyr2k(char uplo, char trans, int n, int k, float alpha, const float *a, int lda, const float *b, int ldb,
-                  float beta, float *c, int ldc);
-FBR_EXPORT void cblas_dsyr2k(char uplo, char trans, int n, int k, double alpha, const double *a, int lda, const double *b,
-                  int ldb, double beta, double *c, int ldc);
-FBR_EXPORT void cblas_csyr2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                  const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zsyr2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                  const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_ssyr2k(int Order, int Uplo, int Trans, int N, int K, float alpha, const float *A, int lda,
+                             const float *B, int ldb, float beta, float *C, int ldc);
+FBR_EXPORT void cblas_dsyr2k(int Order, int Uplo, int Trans, int N, int K, double alpha, const double *A, int lda,
+                             const double *B, int ldb, double beta, double *C, int ldc);
+FBR_EXPORT void cblas_csyr2k(int Order, int Uplo, int Trans, int N, int K, float_complex alpha, const float_complex *A,
+                             int lda, const float_complex *B, int ldb, float_complex beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zsyr2k(int Order, int Uplo, int Trans, int N, int K, double_complex alpha,
+                             const double_complex *A, int lda, const double_complex *B, int ldb, double_complex beta,
+                             double_complex *C, int ldc);
 
 /* HER2K (complex only; beta is real) */
-FBR_EXPORT void cblas_cher2k(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                  const float_complex *b, int ldb, float beta, float_complex *c, int ldc);
-FBR_EXPORT void cblas_zher2k(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                  const double_complex *b, int ldb, double beta, double_complex *c, int ldc);
+FBR_EXPORT void cblas_cher2k(int Order, int Uplo, int Trans, int N, int K, float_complex alpha, const float_complex *A,
+                             int lda, const float_complex *B, int ldb, float beta, float_complex *C, int ldc);
+FBR_EXPORT void cblas_zher2k(int Order, int Uplo, int Trans, int N, int K, double_complex alpha,
+                             const double_complex *A, int lda, const double_complex *B, int ldb, double beta,
+                             double_complex *C, int ldc);
 
 /* TRMM */
-FBR_EXPORT void cblas_strmm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
-                 float *b, int ldb);
-FBR_EXPORT void cblas_dtrmm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
-                 double *b, int ldb);
-FBR_EXPORT void cblas_ctrmm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
-                 const float_complex *a, int lda, float_complex *b, int ldb);
-FBR_EXPORT void cblas_ztrmm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
-                 const double_complex *a, int lda, double_complex *b, int ldb);
+FBR_EXPORT void cblas_strmm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, float alpha,
+                            const float *A, int lda, float *B, int ldb);
+FBR_EXPORT void cblas_dtrmm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, double alpha,
+                            const double *A, int lda, double *B, int ldb);
+FBR_EXPORT void cblas_ctrmm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, float_complex alpha,
+                            const float_complex *A, int lda, float_complex *B, int ldb);
+FBR_EXPORT void cblas_ztrmm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, double_complex alpha,
+                            const double_complex *A, int lda, double_complex *B, int ldb);
 
 /* TRSM */
-FBR_EXPORT void cblas_strsm(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
-                 float *b, int ldb);
-FBR_EXPORT void cblas_dtrsm(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
-                 double *b, int ldb);
-FBR_EXPORT void cblas_ctrsm(char side, char uplo, char trans, char diag, int m, int n, float_complex alpha,
-                 const float_complex *a, int lda, float_complex *b, int ldb);
-FBR_EXPORT void cblas_ztrsm(char side, char uplo, char trans, char diag, int m, int n, double_complex alpha,
-                 const double_complex *a, int lda, double_complex *b, int ldb);
+FBR_EXPORT void cblas_strsm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, float alpha,
+                            const float *A, int lda, float *B, int ldb);
+FBR_EXPORT void cblas_dtrsm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, double alpha,
+                            const double *A, int lda, double *B, int ldb);
+FBR_EXPORT void cblas_ctrsm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, float_complex alpha,
+                            const float_complex *A, int lda, float_complex *B, int ldb);
+FBR_EXPORT void cblas_ztrsm(int Order, int Side, int Uplo, int TransA, int Diag, int M, int N, double_complex alpha,
+                            const double_complex *A, int lda, double_complex *B, int ldb);
 
 /* GEMMT - triangular result matrix-matrix multiply */
 BLAS_L3_KERNEL void sgemmt_ref(char uplo, char transa, char transb, int n, int k,

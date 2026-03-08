@@ -74,7 +74,7 @@ __attribute__((noinline)) void ztrsv_ref(char uplo, char trans, char diag, int n
             jx = (incx > 0) ? (n - 1) * incx : 0;
             for (j = n - 1; j >= 0; j--) {
                 temp = x[jx];
-                ix = jx;
+                ix = (incx > 0) ? (n - 1) * incx : 0;
                 for (i = n - 1; i > j; i--) {
                     double_complex aij = do_conj ? conj_z(A[i + j * lda]) : A[i + j * lda];
                     temp -= aij * x[ix];
