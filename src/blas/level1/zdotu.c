@@ -126,16 +126,19 @@ double _Complex zdotu(const int *n_ptr, const double _Complex *x, const int *inc
 }
 
 /**
- * C99 CBLAS calling convention wrapper
+ * CBLAS calling convention wrapper (hidden-pointer output)
  *
- * @param n     Number of elements
- * @param x     Input vector x
- * @param incx  Stride for x
- * @param y     Input vector y
- * @param incy  Stride for y
- * @return      Dot product result
+ * faster-blaster's vtable uses void (*)(result*, n, x, incx, y, incy) —
+ * the "sub" / hidden-pointer convention for complex DOT operations.
+ *
+ * @param result  Output pointer for dot product result
+ * @param n       Number of elements
+ * @param x       Input vector x
+ * @param incx    Stride for x
+ * @param y       Input vector y
+ * @param incy    Stride for y
  */
-double _Complex cblas_zdotu(int n, const double _Complex *x, int incx, const double _Complex *y, int incy) {
-    return zdotu_ref(n, x, incx, y, incy);
+void cblas_zdotu(double _Complex *result, int n, const double _Complex *x, int incx, const double _Complex *y, int incy) {
+    *result = zdotu_ref(n, x, incx, y, incy);
 }
 

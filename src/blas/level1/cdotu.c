@@ -126,16 +126,19 @@ float _Complex cdotu(const int *n_ptr, const float _Complex *x, const int *incx_
 }
 
 /**
- * C99 CBLAS calling convention wrapper
+ * CBLAS calling convention wrapper (hidden-pointer output)
  *
- * @param n     Number of elements
- * @param x     Input vector x
- * @param incx  Stride for x
- * @param y     Input vector y
- * @param incy  Stride for y
- * @return      Dot product result
+ * faster-blaster's vtable uses void (*)(result*, n, x, incx, y, incy) —
+ * the "sub" / hidden-pointer convention for complex DOT operations.
+ *
+ * @param result  Output pointer for dot product result
+ * @param n       Number of elements
+ * @param x       Input vector x
+ * @param incx    Stride for x
+ * @param y       Input vector y
+ * @param incy    Stride for y
  */
-float _Complex cblas_cdotu(int n, const float _Complex *x, int incx, const float _Complex *y, int incy) {
-    return cdotu_ref(n, x, incx, y, incy);
+void cblas_cdotu(float _Complex *result, int n, const float _Complex *x, int incx, const float _Complex *y, int incy) {
+    *result = cdotu_ref(n, x, incx, y, incy);
 }
 
