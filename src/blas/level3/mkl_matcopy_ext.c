@@ -413,25 +413,25 @@ static void fb_zomatadd_core(char ordering, char transa, char transb, int rows, 
     }
 }
 
-void mkl_simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb) {
+FBR_EXPORT void mkl_simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb) {
     fb_simatcopy_core(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void mkl_dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb) {
+FBR_EXPORT void mkl_dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb) {
     fb_dimatcopy_core(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void mkl_cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda,
+FBR_EXPORT void mkl_cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda,
                    int ldb) {
     fb_cimatcopy_core(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void mkl_zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda,
+FBR_EXPORT void mkl_zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda,
                    int ldb) {
     fb_zimatcopy_core(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void mkl_simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
+FBR_EXPORT void mkl_simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
                          int batch_size) {
     if (!ab || batch_size <= 0) {
         return;
@@ -453,7 +453,7 @@ void mkl_simatcopy_batch(char ordering, char trans, int rows, int cols, float al
     }
 }
 
-void mkl_dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
+FBR_EXPORT void mkl_dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
                          int batch_size) {
     if (!ab || batch_size <= 0) {
         return;
@@ -475,7 +475,7 @@ void mkl_dimatcopy_batch(char ordering, char trans, int rows, int cols, double a
     }
 }
 
-void mkl_cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
+FBR_EXPORT void mkl_cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
                          int lda, int ldb, int batch_size) {
     if (!ab || batch_size <= 0) {
         return;
@@ -497,7 +497,7 @@ void mkl_cimatcopy_batch(char ordering, char trans, int rows, int cols, float _C
     }
 }
 
-void mkl_zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
+FBR_EXPORT void mkl_zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
                          int lda, int ldb, int batch_size) {
     if (!ab || batch_size <= 0) {
         return;
@@ -519,7 +519,7 @@ void mkl_zimatcopy_batch(char ordering, char trans, int rows, int cols, double _
     }
 }
 
-void mkl_simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
+FBR_EXPORT void mkl_simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
                                  int ldb, long long stride_ab, int batch_size) {
     if (!ab || batch_size <= 0 || stride_ab <= 0) {
         return;
@@ -530,7 +530,7 @@ void mkl_simatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
+FBR_EXPORT void mkl_dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
                                  int ldb, long long stride_ab, int batch_size) {
     if (!ab || batch_size <= 0 || stride_ab <= 0) {
         return;
@@ -541,7 +541,7 @@ void mkl_dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void mkl_cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
                                  float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
     if (!ab || batch_size <= 0 || stride_ab <= 0) {
         return;
@@ -552,7 +552,7 @@ void mkl_cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void mkl_zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
                                  double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
     if (!ab || batch_size <= 0 || stride_ab <= 0) {
         return;
@@ -563,47 +563,47 @@ void mkl_zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+FBR_EXPORT void mkl_somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
                    int ldb) {
     fb_somatcopy_core(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void mkl_domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b,
+FBR_EXPORT void mkl_domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b,
                    int ldb) {
     fb_domatcopy_core(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void mkl_comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void mkl_comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
                    int lda, float _Complex *b, int ldb) {
     fb_comatcopy_core(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void mkl_zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+FBR_EXPORT void mkl_zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
                    int lda, double _Complex *b, int ldb) {
     fb_zomatcopy_core(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void mkl_somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void mkl_somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
                     int stridea, float *b, int ldb, int strideb) {
     fb_somatcopy2_core(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void mkl_domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+FBR_EXPORT void mkl_domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
                     int stridea, double *b, int ldb, int strideb) {
     fb_domatcopy2_core(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void mkl_comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void mkl_comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
                     int lda, int stridea, float _Complex *b, int ldb, int strideb) {
     fb_comatcopy2_core(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void mkl_zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+FBR_EXPORT void mkl_zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
                     int lda, int stridea, double _Complex *b, int ldb, int strideb) {
     fb_zomatcopy2_core(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void mkl_somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void mkl_somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
                          float *b, int ldb, int batch_size) {
     if (!a || !b || batch_size <= 0) {
         return;
@@ -625,7 +625,7 @@ void mkl_somatcopy_batch(char ordering, char trans, int rows, int cols, float al
     }
 }
 
-void mkl_domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+FBR_EXPORT void mkl_domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
                          double *b, int ldb, int batch_size) {
     if (!a || !b || batch_size <= 0) {
         return;
@@ -647,7 +647,7 @@ void mkl_domatcopy_batch(char ordering, char trans, int rows, int cols, double a
     }
 }
 
-void mkl_comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void mkl_comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha,
                          const float _Complex *a, int lda, float _Complex *b, int ldb, int batch_size) {
     if (!a || !b || batch_size <= 0) {
         return;
@@ -669,7 +669,7 @@ void mkl_comatcopy_batch(char ordering, char trans, int rows, int cols, float _C
     }
 }
 
-void mkl_zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void mkl_zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
                          const double _Complex *a, int lda, double _Complex *b, int ldb, int batch_size) {
     if (!a || !b || batch_size <= 0) {
         return;
@@ -691,7 +691,7 @@ void mkl_zomatcopy_batch(char ordering, char trans, int rows, int cols, double _
     }
 }
 
-void mkl_somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void mkl_somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
                                  long long stridea, float *b, int ldb, long long strideb, int batch_size) {
     if (!a || !b || batch_size <= 0 || stridea <= 0 || strideb <= 0) {
         return;
@@ -703,7 +703,7 @@ void mkl_somatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a,
+FBR_EXPORT void mkl_domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a,
                                  int lda, long long stridea, double *b, int ldb, long long strideb,
                                  int batch_size) {
     if (!a || !b || batch_size <= 0 || stridea <= 0 || strideb <= 0) {
@@ -716,7 +716,7 @@ void mkl_domatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void mkl_comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
                                  const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb,
                                  long long strideb, int batch_size) {
     if (!a || !b || batch_size <= 0 || stridea <= 0 || strideb <= 0) {
@@ -729,7 +729,7 @@ void mkl_comatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void mkl_zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
                                  const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb,
                                  long long strideb, int batch_size) {
     if (!a || !b || batch_size <= 0 || stridea <= 0 || strideb <= 0) {
@@ -742,23 +742,23 @@ void mkl_zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, 
     }
 }
 
-void mkl_somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void mkl_somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
                   float beta, const float *b, int ldb, float *c, int ldc) {
     fb_somatadd_core(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void mkl_domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a,
+FBR_EXPORT void mkl_domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a,
                   int lda, double beta, const double *b, int ldb, double *c, int ldc) {
     fb_domatadd_core(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void mkl_comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void mkl_comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
                   const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb,
                   float _Complex *c, int ldc) {
     fb_comatadd_core(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void mkl_zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void mkl_zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
                   const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb,
                   double _Complex *c, int ldc) {
     fb_zomatadd_core(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);

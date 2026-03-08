@@ -43,7 +43,7 @@ enum {
     SPARSE_OPERATION_CONJUGATE_TRANSPOSE = 12
 };
 
-sparse_status_t mkl_sparse_s_create_csr(sparse_matrix_t *a, sparse_index_base_t indexing, int rows, int cols,
+FBR_EXPORT sparse_status_t mkl_sparse_s_create_csr(sparse_matrix_t *a, sparse_index_base_t indexing, int rows, int cols,
                                         int *rows_start, int *rows_end, int *col_indx, float *values) {
     if (!a || !rows_start || !rows_end || !col_indx || !values || rows <= 0 || cols <= 0) {
         return SPARSE_STATUS_INVALID_VALUE;
@@ -70,7 +70,7 @@ sparse_status_t mkl_sparse_s_create_csr(sparse_matrix_t *a, sparse_index_base_t 
     return SPARSE_STATUS_SUCCESS;
 }
 
-sparse_status_t mkl_sparse_s_mv(sparse_operation_t operation, float alpha, sparse_matrix_t a, matrix_descr descr,
+FBR_EXPORT sparse_status_t mkl_sparse_s_mv(sparse_operation_t operation, float alpha, sparse_matrix_t a, matrix_descr descr,
                                 const float *x, float beta, float *y) {
     (void) descr;
 
