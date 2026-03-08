@@ -5,9 +5,11 @@
  * Part of Batch 13: SGESV/DGESV (2 operations, stubs for C/Z variants + expert variants)
  */
 
+#include "../../../include/fbr_export.h"
 #include "../../../include/lapack_reference.h"
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 #define SAFE_MIN 1e-15f
 #define SAFE_MIN_DOUBLE 1e-308
@@ -133,9 +135,7 @@ void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-void cblas_sgesv(int n, int nrhs, float *a, int lda, int *ipiv,
-                 float *b, int ldb, int *info)
-{
+FBR_EXPORT void cblas_sgesv(int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb, int *info) {
     sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
@@ -260,9 +260,7 @@ void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-void cblas_dgesv(int n, int nrhs, double *a, int lda, int *ipiv,
-                 double *b, int ldb, int *info)
-{
+FBR_EXPORT void cblas_dgesv(int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb, int *info) {
     dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
@@ -279,9 +277,8 @@ void cgesv_(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv,
      */
 }
 
-void cblas_cgesv(int n, int nrhs, _Complex float *a, int lda, int *ipiv,
-                 _Complex float *b, int ldb, int *info)
-{
+FBR_EXPORT void cblas_cgesv(int n, int nrhs, _Complex float *a, int lda, int *ipiv, _Complex float *b, int ldb,
+                            int *info) {
     /* Phase 5b stub */
 }
 
@@ -298,9 +295,8 @@ void zgesv_(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv,
      */
 }
 
-void cblas_zgesv(int n, int nrhs, _Complex double *a, int lda, int *ipiv,
-                 _Complex double *b, int ldb, int *info)
-{
+FBR_EXPORT void cblas_zgesv(int n, int nrhs, _Complex double *a, int lda, int *ipiv, _Complex double *b, int ldb,
+                            int *info) {
     /* Phase 5b stub */
 }
 

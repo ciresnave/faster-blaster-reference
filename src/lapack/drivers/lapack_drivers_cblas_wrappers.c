@@ -296,3 +296,249 @@ FBR_EXPORT void cblas_zlatg1(int layout, double_complex f, double_complex g, dou
     (void)layout;
     zlatg1_ref(f, g, cs, sn);
 }
+
+/* ============================================================ */
+/* Cat-3 wrappers: evd, evx, gvd, gvx eigenvalue families      */
+/* ============================================================ */
+
+int ssyevd_ref(char jobz, char uplo, int n, float *a, int lda, float *w, float *work, int lwork, int *info);
+int dsyevd_ref(char jobz, char uplo, int n, double *a, int lda, double *w, double *work, int lwork, int *info);
+int cheevd_ref(char jobz, char uplo, int n, float _Complex *a, int lda, float *w, float _Complex *work, int lwork,
+               int *info);
+int zheevd_ref(char jobz, char uplo, int n, double _Complex *a, int lda, double *w, double _Complex *work, int lwork,
+               int *info);
+int ssyevx_ref(char jobz, char range, char uplo, int n, float *a, int lda, float vl, float vu, int il, int iu,
+               float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork, int *iwork, int *ifail,
+               int *info);
+int dsyevx_ref(char jobz, char range, char uplo, int n, double *a, int lda, double vl, double vu, int il, int iu,
+               double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork, int *iwork, int *ifail,
+               int *info);
+int cheevx_ref(char jobz, char range, char uplo, int n, float _Complex *a, int lda, float vl, float vu, int il, int iu,
+               float abstol, int *m, float *w, float _Complex *z, int ldz, float _Complex *work, int lwork, int *rwork,
+               int *iwork, int *ifail, int *info);
+int zheevx_ref(char jobz, char range, char uplo, int n, double _Complex *a, int lda, double vl, double vu, int il,
+               int iu, double abstol, int *m, double *w, double _Complex *z, int ldz, double _Complex *work, int lwork,
+               double *rwork, int *iwork, int *ifail, int *info);
+int ssygvd_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *b, int ldb, float *w, float *work,
+               int lwork, int *iwork, int liwork, int *info);
+int dsygvd_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double *b, int ldb, double *w, double *work,
+               int lwork, int *iwork, int liwork, int *info);
+int chegvd_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int lda, float _Complex *b, int ldb, float *w,
+               float _Complex *work, int lwork, float *rwork, int lrwork, int *iwork, int liwork, int *info);
+int zhegvd_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int lda, double _Complex *b, int ldb,
+               double *w, double _Complex *work, int lwork, double *rwork, int lrwork, int *iwork, int liwork,
+               int *info);
+int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int lda, float *b, int ldb, float vl,
+               float vu, int il, int iu, float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork,
+               int *iwork, int *ifail, int *info);
+int dsygvx_ref(int itype, char jobz, char range, char uplo, int n, double *a, int lda, double *b, int ldb, double vl,
+               double vu, int il, int iu, double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork,
+               int *iwork, int *ifail, int *info);
+int chegvx_ref(int itype, char jobz, char range, char uplo, int n, float _Complex *a, int lda, float _Complex *b,
+               int ldb, float vl, float vu, int il, int iu, float abstol, int *m, float *w, float _Complex *z, int ldz,
+               float _Complex *work, int lwork, float *rwork, int *iwork, int *ifail, int *info);
+int zhegvx_ref(int itype, char jobz, char range, char uplo, int n, double _Complex *a, int lda, double _Complex *b,
+               int ldb, double vl, double vu, int il, int iu, double abstol, int *m, double *w, double _Complex *z,
+               int ldz, double _Complex *work, int lwork, double *rwork, int *iwork, int *ifail, int *info);
+
+/* -- SYEVD / HEEVD family -- */
+FBR_EXPORT int cblas_ssyevd(int layout, char jobz, int uplo, int n, float *a, int lda, float *w, float *work, int lwork,
+                            int *iwork, int liwork, int *info) {
+    (void)layout;
+    (void)iwork;
+    (void)liwork;
+    return ssyevd_ref(jobz, fb_uplo_c(uplo), n, a, lda, w, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_dsyevd(int layout, char jobz, int uplo, int n, double *a, int lda, double *w, double *work,
+                            int lwork, int *iwork, int liwork, int *info) {
+    (void)layout;
+    (void)iwork;
+    (void)liwork;
+    return dsyevd_ref(jobz, fb_uplo_c(uplo), n, a, lda, w, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_cheevd(int layout, char jobz, int uplo, int n, float _Complex *a, int lda, float *w,
+                            float _Complex *work, int lwork, float *rwork, int lrwork, int *iwork, int liwork,
+                            int *info) {
+    (void)layout;
+    (void)rwork;
+    (void)lrwork;
+    (void)iwork;
+    (void)liwork;
+    return cheevd_ref(jobz, fb_uplo_c(uplo), n, a, lda, w, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_zheevd(int layout, char jobz, int uplo, int n, double _Complex *a, int lda, double *w,
+                            double _Complex *work, int lwork, double *rwork, int lrwork, int *iwork, int liwork,
+                            int *info) {
+    (void)layout;
+    (void)rwork;
+    (void)lrwork;
+    (void)iwork;
+    (void)liwork;
+    return zheevd_ref(jobz, fb_uplo_c(uplo), n, a, lda, w, work, lwork, info);
+}
+
+/* -- SYEVX / HEEVX family -- */
+FBR_EXPORT int cblas_ssyevx(int layout, char jobz, char range, int uplo, int n, float *a, int lda, float vl, float vu,
+                            int il, int iu, float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork,
+                            int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return ssyevx_ref(jobz, range, fb_uplo_c(uplo), n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork,
+                      ifail, info);
+}
+
+FBR_EXPORT int cblas_dsyevx(int layout, char jobz, char range, int uplo, int n, double *a, int lda, double vl,
+                            double vu, int il, int iu, double abstol, int *m, double *w, double *z, int ldz,
+                            double *work, int lwork, int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return dsyevx_ref(jobz, range, fb_uplo_c(uplo), n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork,
+                      ifail, info);
+}
+
+FBR_EXPORT int cblas_cheevx(int layout, char jobz, char range, int uplo, int n, float _Complex *a, int lda, float vl,
+                            float vu, int il, int iu, float abstol, int *m, float *w, float _Complex *z, int ldz,
+                            float _Complex *work, int lwork, float *rwork, int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return cheevx_ref(jobz, range, fb_uplo_c(uplo), n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, rwork,
+                      iwork, ifail, info);
+}
+
+FBR_EXPORT int cblas_zheevx(int layout, char jobz, char range, int uplo, int n, double _Complex *a, int lda, double vl,
+                            double vu, int il, int iu, double abstol, int *m, double *w, double _Complex *z, int ldz,
+                            double _Complex *work, int lwork, double *rwork, int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return zheevx_ref(jobz, range, fb_uplo_c(uplo), n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, rwork,
+                      iwork, ifail, info);
+}
+
+/* -- SYGVD / HEGVD family -- */
+FBR_EXPORT int cblas_ssygvd(int layout, int itype, char jobz, int uplo, int n, float *a, int lda, float *b, int ldb,
+                            float *w, float *work, int lwork, int *iwork, int liwork, int *info) {
+    (void)layout;
+    return ssygvd_ref(itype, jobz, fb_uplo_c(uplo), n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info);
+}
+
+FBR_EXPORT int cblas_dsygvd(int layout, int itype, char jobz, int uplo, int n, double *a, int lda, double *b, int ldb,
+                            double *w, double *work, int lwork, int *iwork, int liwork, int *info) {
+    (void)layout;
+    return dsygvd_ref(itype, jobz, fb_uplo_c(uplo), n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info);
+}
+
+FBR_EXPORT int cblas_chegvd(int layout, int itype, char jobz, int uplo, int n, float _Complex *a, int lda,
+                            float _Complex *b, int ldb, float *w, float _Complex *work, int lwork, float *rwork,
+                            int lrwork, int *iwork, int liwork, int *info) {
+    (void)layout;
+    return chegvd_ref(itype, jobz, fb_uplo_c(uplo), n, a, lda, b, ldb, w, work, lwork, rwork, lrwork, iwork, liwork,
+                      info);
+}
+
+FBR_EXPORT int cblas_zhegvd(int layout, int itype, char jobz, int uplo, int n, double _Complex *a, int lda,
+                            double _Complex *b, int ldb, double *w, double _Complex *work, int lwork, double *rwork,
+                            int lrwork, int *iwork, int liwork, int *info) {
+    (void)layout;
+    return zhegvd_ref(itype, jobz, fb_uplo_c(uplo), n, a, lda, b, ldb, w, work, lwork, rwork, lrwork, iwork, liwork,
+                      info);
+}
+
+/* -- SYGVX / HEGVX family -- */
+FBR_EXPORT int cblas_ssygvx(int layout, int itype, char jobz, char range, int uplo, int n, float *a, int lda, float *b,
+                            int ldb, float vl, float vu, int il, int iu, float abstol, int *m, float *w, float *z,
+                            int ldz, float *work, int lwork, int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return ssygvx_ref(itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz,
+                      work, lwork, iwork, ifail, info);
+}
+
+FBR_EXPORT int cblas_dsygvx(int layout, int itype, char jobz, char range, int uplo, int n, double *a, int lda,
+                            double *b, int ldb, double vl, double vu, int il, int iu, double abstol, int *m, double *w,
+                            double *z, int ldz, double *work, int lwork, int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return dsygvx_ref(itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz,
+                      work, lwork, iwork, ifail, info);
+}
+
+FBR_EXPORT int cblas_chegvx(int layout, int itype, char jobz, char range, int uplo, int n, float _Complex *a, int lda,
+                            float _Complex *b, int ldb, float vl, float vu, int il, int iu, float abstol, int *m,
+                            float *w, float _Complex *z, int ldz, float _Complex *work, int lwork, float *rwork,
+                            int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return chegvx_ref(itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz,
+                      work, lwork, rwork, iwork, ifail, info);
+}
+
+FBR_EXPORT int cblas_zhegvx(int layout, int itype, char jobz, char range, int uplo, int n, double _Complex *a, int lda,
+                            double _Complex *b, int ldb, double vl, double vu, int il, int iu, double abstol, int *m,
+                            double *w, double _Complex *z, int ldz, double _Complex *work, int lwork, double *rwork,
+                            int *iwork, int *ifail, int *info) {
+    (void)layout;
+    return zhegvx_ref(itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz,
+                      work, lwork, rwork, iwork, ifail, info);
+}
+
+/* ============================================================ */
+/* Cat-2 wrappers: sysv, hesv, sytri, hetri families            */
+/* ============================================================ */
+
+/* --- Forward declarations (Fortran-convention implementations) --- */
+void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv,
+            float *b, int *ldb, float *work, int *lwork, int *info);
+void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv,
+            double *b, int *ldb, double *work, int *lwork, int *info);
+void ssytri_(const char *uplo, const int *n, float *a, const int *lda,
+             const int *ipiv, float *work, int *info);
+void dsytri_(const char *uplo, const int *n, double *a, const int *lda,
+             const int *ipiv, double *work, int *info);
+
+/* -- sysv / hesv -- */
+FBR_EXPORT void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda, int *ipiv,
+                             float *b, int ldb, float *work, int *lwork, int *info) {
+    ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda, int *ipiv,
+                             double *b, int ldb, double *work, int *lwork, int *info) {
+    dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+                             float _Complex *b, int ldb, float _Complex *work, int *lwork, int *info) {
+    /* Hermitian system solve: stub - complex Hermitian not yet implemented */
+    (void)uplo; (void)n; (void)nrhs; (void)a; (void)lda; (void)ipiv;
+    (void)b; (void)ldb; (void)work; (void)lwork;
+    if (info) *info = -1;
+}
+
+FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+                             double _Complex *b, int ldb, double _Complex *work, int *lwork, int *info) {
+    /* Hermitian system solve: stub - complex Hermitian not yet implemented */
+    (void)uplo; (void)n; (void)nrhs; (void)a; (void)lda; (void)ipiv;
+    (void)b; (void)ldb; (void)work; (void)lwork;
+    if (info) *info = -1;
+}
+
+/* -- sytri / hetri -- */
+FBR_EXPORT void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv,
+                              float *work, int *info) {
+    ssytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+FBR_EXPORT void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv,
+                              double *work, int *info) {
+    dsytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+FBR_EXPORT void cblas_chetri(char uplo, int n, float _Complex *a, int lda, const int *ipiv,
+                              float _Complex *work, int *info) {
+    /* Hermitian matrix inversion: stub - complex Hermitian not yet implemented */
+    (void)uplo; (void)n; (void)a; (void)lda; (void)ipiv; (void)work;
+    if (info) *info = -1;
+}
+
+FBR_EXPORT void cblas_zhetri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
+                              double _Complex *work, int *info) {
+    /* Hermitian matrix inversion: stub - complex Hermitian not yet implemented */
+    (void)uplo; (void)n; (void)a; (void)lda; (void)ipiv; (void)work;
+    if (info) *info = -1;
+}

@@ -5,9 +5,11 @@
  * Part of Batch 12: SSYSV/DSYSV (2 operations, stubs for C/Z variants + RK/Cholesky variants)
  */
 
+#include "../../../include/fbr_export.h"
 #include "../../../include/lapack_reference.h"
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 #define SAFE_MIN 1e-15f
 #define SAFE_MIN_DOUBLE 1e-308
@@ -329,9 +331,8 @@ void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
      */
 }
 
-void cblas_chesv(char uplo, int n, int nrhs, _Complex float *a, int lda,
-                 int *ipiv, _Complex float *b, int ldb, _Complex float *work, int lwork, int *info)
-{
+FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, _Complex float *a, int lda, int *ipiv, _Complex float *b,
+                            int ldb, _Complex float *work, int lwork, int *info) {
     /* Phase 5b stub */
 }
 
@@ -348,9 +349,8 @@ void zhesv_(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
      */
 }
 
-void cblas_zhesv(char uplo, int n, int nrhs, _Complex double *a, int lda,
-                 int *ipiv, _Complex double *b, int ldb, _Complex double *work, int lwork, int *info)
-{
+FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, _Complex double *a, int lda, int *ipiv, _Complex double *b,
+                            int ldb, _Complex double *work, int lwork, int *info) {
     /* Phase 5b stub */
 }
 

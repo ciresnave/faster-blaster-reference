@@ -1861,6 +1861,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\drivers\\artg_lartg_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\drivers\\artg_lartg_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/drivers/artg_lartg_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/drivers/artg_lartg_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\drivers\\banded_eigenvalue_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\drivers\\banded_eigenvalue_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/drivers/banded_eigenvalue_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/drivers/banded_eigenvalue_ref.c.obj"
@@ -2728,6 +2734,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\drivers\\lantr_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\drivers\\lantr_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/drivers/lantr_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/drivers/lantr_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\drivers\\lapack_drivers_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\drivers\\lapack_drivers_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/drivers/lapack_drivers_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/drivers/lapack_drivers_cblas_wrappers.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -3781,6 +3793,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\cgeqp3_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\cgeqp3_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/cgeqp3_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/cgeqp3_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\cgeqpf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\cgeqpf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/cgeqpf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/cgeqpf.c.obj"
@@ -3814,6 +3832,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\cgerqf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\cgerqf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/cgerqf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/cgerqf.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\cgerqf_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\cgerqf_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/cgerqf_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/cgerqf_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -4879,6 +4903,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\dgeqp3_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgeqp3_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgeqp3_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dgeqp3_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\dgeqpf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgeqpf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgeqpf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dgeqpf.c.obj"
@@ -4936,6 +4966,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\dgerqf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgerqf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgerqf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dgerqf.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\dgerqf_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\dgerqf_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dgerqf_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dgerqf_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -6289,6 +6325,18 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\lapack_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\lapack_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/lapack_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/lapack_cblas_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\lapack_computational_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\lapack_computational_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/lapack_computational_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/lapack_computational_cblas_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\sarno.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sarno.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sarno.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/sarno.c.obj"
@@ -6529,6 +6577,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\sgeqp3_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgeqp3_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgeqp3_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/sgeqp3_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\sgeqpf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgeqpf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgeqpf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/sgeqpf.c.obj"
@@ -6586,6 +6640,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\sgerqf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgerqf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgerqf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/sgerqf.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\sgerqf_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\sgerqf_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/sgerqf_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/sgerqf_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -8131,6 +8191,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\zgeqp3_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\zgeqp3_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zgeqp3_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zgeqp3_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\zgeqpf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\zgeqpf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zgeqpf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zgeqpf.c.obj"
@@ -8164,6 +8230,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\zgerqf.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\zgerqf.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zgerqf.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zgerqf.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\computational\\zgerqf_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\computational\\zgerqf_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zgerqf_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zgerqf_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -9331,6 +9403,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\clanhe_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\clanhe_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/clanhe_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clanhe_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\clanhp.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\clanhp.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/clanhp.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clanhp.c.obj"
@@ -10255,6 +10333,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\dlansy_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\dlansy_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlansy_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlansy_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\dlantb.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\dlantb.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlantb.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlantb.c.obj"
@@ -11053,6 +11137,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\lapack_auxiliary_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\lapack_auxiliary_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/lapack_auxiliary_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/lapack_auxiliary_cblas_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\lascl.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\lascl.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/lascl.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/lascl.c.obj"
@@ -11554,6 +11644,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\slansy2.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\slansy2.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/slansy2.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/slansy2.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\slansy_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\slansy_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/slansy_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/slansy_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -12667,6 +12763,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\zlanhe_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\zlanhe_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlanhe_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhe_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\auxiliary\\zlanhp.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\zlanhp.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlanhp.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhp.c.obj"
@@ -13123,6 +13225,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\eigenvalue\\lapack_eigenvalue_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\eigenvalue\\lapack_eigenvalue_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/eigenvalue/lapack_eigenvalue_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/eigenvalue/lapack_eigenvalue_cblas_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\eigenvalue\\sormtr_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\eigenvalue\\sormtr_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/eigenvalue/sormtr_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/eigenvalue/sormtr_ref.c.obj"
@@ -13276,6 +13384,12 @@
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\dtrtrs_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\dtrtrs_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/dtrtrs_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dtrtrs_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\lapack_decomposition_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\lapack_decomposition_cblas_wrappers.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/lapack_decomposition_cblas_wrappers.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/lapack_decomposition_cblas_wrappers.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",

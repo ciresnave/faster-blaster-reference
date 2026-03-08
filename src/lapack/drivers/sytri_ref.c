@@ -5,9 +5,11 @@
  * Part of Batch 17: SSYTRI/DSYTRI (2 operations, stubs for C/Z and variants)
  */
 
+#include "../../../include/fbr_export.h"
 #include "../../../include/lapack_reference.h"
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 #define SAFE_MIN 1e-15f
 #define SAFE_MIN_DOUBLE 1e-308
@@ -159,9 +161,7 @@ void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv,
-                  float *work, int *info)
-{
+FBR_EXPORT void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv, float *work, int *info) {
     ssytri_(&uplo, &n, a, &lda, ipiv, work, info);
 }
 
@@ -297,9 +297,7 @@ void dsytri_(char *uplo, int *n, double *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv,
-                  double *work, int *info)
-{
+FBR_EXPORT void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv, double *work, int *info) {
     dsytri_(&uplo, &n, a, &lda, ipiv, work, info);
 }
 
@@ -316,9 +314,8 @@ void chetri_(char *uplo, int *n, _Complex float *a, int *lda, const int *ipiv,
      */
 }
 
-void cblas_chetri(char uplo, int n, _Complex float *a, int lda, const int *ipiv,
-                  _Complex float *work, int *info)
-{
+FBR_EXPORT void cblas_chetri(char uplo, int n, _Complex float *a, int lda, const int *ipiv, _Complex float *work,
+                             int *info) {
     /* Phase 5b stub */
 }
 
@@ -335,9 +332,8 @@ void zhetri_(char *uplo, int *n, _Complex double *a, int *lda, const int *ipiv,
      */
 }
 
-void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, const int *ipiv,
-                  _Complex double *work, int *info)
-{
+FBR_EXPORT void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, const int *ipiv, _Complex double *work,
+                             int *info) {
     /* Phase 5b stub */
 }
 

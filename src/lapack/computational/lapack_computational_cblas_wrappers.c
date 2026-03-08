@@ -80,3 +80,114 @@ FBR_EXPORT int cblas_zunmbr(int layout, char vect, int side, int trans, int m, i
     (void)layout;
     return zunmbr_ref(vect, fb_side_c(side), fb_trans_c(trans), m, n, k, (const double _Complex *)a, lda, (const double _Complex *)tau, (double _Complex *)c, ldc, (double _Complex *)work, lwork, info);
 }
+
+/* ============================================================ */
+/* Cat-3 wrappers: geqp3, gerqf, sormbr                        */
+/* ============================================================ */
+
+int sgeqp3_ref(int m, int n, float *a, int lda, int *jpvt, float *tau);
+int dgeqp3_ref(int m, int n, double *a, int lda, int *jpvt, double *tau);
+int cgeqp3_ref(int m, int n, float _Complex *a, int lda, int *jpvt, float _Complex *tau);
+int zgeqp3_ref(int m, int n, double _Complex *a, int lda, int *jpvt, double _Complex *tau);
+int sgerqf_ref(int m, int n, float *a, int lda, float *tau);
+int dgerqf_ref(int m, int n, double *a, int lda, double *tau);
+int cgerqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau);
+int zgerqf_ref(int m, int n, double _Complex *a, int lda, double _Complex *tau);
+int sormbr_ref(char vect, char side, char trans, int m, int n, int k, const float *a, int lda, const float *tau,
+               float *c, int ldc, float *work, int lwork, int *info);
+
+FBR_EXPORT int cblas_sgeqp3(int layout, int m, int n, float *a, int lda, int *jpvt, float *tau, float *work, int lwork,
+                            int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = sgeqp3_ref(m, n, a, lda, jpvt, tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_dgeqp3(int layout, int m, int n, double *a, int lda, int *jpvt, double *tau, double *work,
+                            int lwork, int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = dgeqp3_ref(m, n, a, lda, jpvt, tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_cgeqp3(int layout, int m, int n, float_complex *a, int lda, int *jpvt, float_complex *tau,
+                            float_complex *work, int lwork, float *rwork, int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    (void)rwork;
+    int ret = cgeqp3_ref(m, n, (float _Complex *)a, lda, jpvt, (float _Complex *)tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_zgeqp3(int layout, int m, int n, double_complex *a, int lda, int *jpvt, double_complex *tau,
+                            double_complex *work, int lwork, double *rwork, int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    (void)rwork;
+    int ret = zgeqp3_ref(m, n, (double _Complex *)a, lda, jpvt, (double _Complex *)tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_sgerqf(int layout, int m, int n, float *a, int lda, float *tau, float *work, int lwork,
+                            int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = sgerqf_ref(m, n, a, lda, tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_dgerqf(int layout, int m, int n, double *a, int lda, double *tau, double *work, int lwork,
+                            int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = dgerqf_ref(m, n, a, lda, tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_cgerqf(int layout, int m, int n, float_complex *a, int lda, float_complex *tau,
+                            float_complex *work, int lwork, int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = cgerqf_ref(m, n, (float _Complex *)a, lda, (float _Complex *)tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_zgerqf(int layout, int m, int n, double_complex *a, int lda, double_complex *tau,
+                            double_complex *work, int lwork, int *info) {
+    (void)layout;
+    (void)work;
+    (void)lwork;
+    int ret = zgerqf_ref(m, n, (double _Complex *)a, lda, (double _Complex *)tau);
+    if (info)
+        *info = ret;
+    return ret;
+}
+
+FBR_EXPORT int cblas_sormbr(int layout, char vect, int side, int trans, int m, int n, int k, const float *a, int lda,
+                            const float *tau, float *c, int ldc, float *work, int lwork, int *info) {
+    (void)layout;
+    return sormbr_ref(vect, fb_side_c(side), fb_trans_c(trans), m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+}
