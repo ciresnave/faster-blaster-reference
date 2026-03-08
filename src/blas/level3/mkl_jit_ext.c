@@ -215,8 +215,8 @@ static void fb_jit_zgemm_kernel(void *jitter, const double _Complex *a, const do
                      handle->lda, b, handle->ldb, handle->scalars.z.beta, c, handle->ldc);
 }
 
-int mkl_jit_create_sgemm(void **jitter, char transa, char transb, int m, int n, int k, float alpha, int lda, int ldb,
-                         float beta, int ldc) {
+FBR_EXPORT int mkl_jit_create_sgemm(void **jitter, char transa, char transb, int m, int n, int k, float alpha, int lda,
+                                    int ldb, float beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_SGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
@@ -228,8 +228,8 @@ int mkl_jit_create_sgemm(void **jitter, char transa, char transb, int m, int n, 
     return 0;
 }
 
-int mkl_jit_create_dgemm(void **jitter, char transa, char transb, int m, int n, int k, double alpha, int lda,
-                         int ldb, double beta, int ldc) {
+FBR_EXPORT int mkl_jit_create_dgemm(void **jitter, char transa, char transb, int m, int n, int k, double alpha, int lda,
+                                    int ldb, double beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_DGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
@@ -241,8 +241,8 @@ int mkl_jit_create_dgemm(void **jitter, char transa, char transb, int m, int n, 
     return 0;
 }
 
-int mkl_jit_create_cgemm(void **jitter, char transa, char transb, int m, int n, int k, float _Complex alpha, int lda,
-                         int ldb, float _Complex beta, int ldc) {
+FBR_EXPORT int mkl_jit_create_cgemm(void **jitter, char transa, char transb, int m, int n, int k, float _Complex alpha,
+                                    int lda, int ldb, float _Complex beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_CGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
@@ -254,8 +254,8 @@ int mkl_jit_create_cgemm(void **jitter, char transa, char transb, int m, int n, 
     return 0;
 }
 
-int mkl_jit_create_zgemm(void **jitter, char transa, char transb, int m, int n, int k, double _Complex alpha,
-                         int lda, int ldb, double _Complex beta, int ldc) {
+FBR_EXPORT int mkl_jit_create_zgemm(void **jitter, char transa, char transb, int m, int n, int k, double _Complex alpha,
+                                    int lda, int ldb, double _Complex beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_ZGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
@@ -267,7 +267,7 @@ int mkl_jit_create_zgemm(void **jitter, char transa, char transb, int m, int n, 
     return 0;
 }
 
-void *mkl_jit_get_sgemm_ptr(void *jitter) {
+FBR_EXPORT void *mkl_jit_get_sgemm_ptr(void *jitter) {
     fb_mkl_jit_gemm_t *handle = (fb_mkl_jit_gemm_t *) jitter;
     if (!handle || handle->kind != FB_JIT_KIND_SGEMM) {
         return NULL;
@@ -275,7 +275,7 @@ void *mkl_jit_get_sgemm_ptr(void *jitter) {
     return (void *) ((fb_jit_sgemm_kernel_t) fb_jit_sgemm_kernel);
 }
 
-void *mkl_jit_get_dgemm_ptr(void *jitter) {
+FBR_EXPORT void *mkl_jit_get_dgemm_ptr(void *jitter) {
     fb_mkl_jit_gemm_t *handle = (fb_mkl_jit_gemm_t *) jitter;
     if (!handle || handle->kind != FB_JIT_KIND_DGEMM) {
         return NULL;
@@ -283,7 +283,7 @@ void *mkl_jit_get_dgemm_ptr(void *jitter) {
     return (void *) ((fb_jit_dgemm_kernel_t) fb_jit_dgemm_kernel);
 }
 
-void *mkl_jit_get_cgemm_ptr(void *jitter) {
+FBR_EXPORT void *mkl_jit_get_cgemm_ptr(void *jitter) {
     fb_mkl_jit_gemm_t *handle = (fb_mkl_jit_gemm_t *) jitter;
     if (!handle || handle->kind != FB_JIT_KIND_CGEMM) {
         return NULL;
@@ -291,7 +291,7 @@ void *mkl_jit_get_cgemm_ptr(void *jitter) {
     return (void *) ((fb_jit_cgemm_kernel_t) fb_jit_cgemm_kernel);
 }
 
-void *mkl_jit_get_zgemm_ptr(void *jitter) {
+FBR_EXPORT void *mkl_jit_get_zgemm_ptr(void *jitter) {
     fb_mkl_jit_gemm_t *handle = (fb_mkl_jit_gemm_t *) jitter;
     if (!handle || handle->kind != FB_JIT_KIND_ZGEMM) {
         return NULL;
@@ -299,7 +299,7 @@ void *mkl_jit_get_zgemm_ptr(void *jitter) {
     return (void *) ((fb_jit_zgemm_kernel_t) fb_jit_zgemm_kernel);
 }
 
-void mkl_jit_destroy(void *jitter) {
+FBR_EXPORT void mkl_jit_destroy(void *jitter) {
     if (jitter) {
         free(jitter);
     }

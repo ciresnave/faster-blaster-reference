@@ -1,0 +1,154 @@
+/**
+ * @file lapack_decomposition_cblas_wrappers.c
+ * @brief cblas_* wrappers for faster-blaster-reference DLL — decomposition operations.
+ *
+ * Auto-generated: each wrapper adds int layout (ignored, col-major assumed),
+ * converts CBLAS int enum params to char for the _ref implementation,
+ * and casts complex pointer types appropriately.
+ */
+
+#include "complex_math_builtins.h"
+#include "lapack_cblas_wrappers.h"
+#include "lapack_forward_decls.h"
+#include <stdlib.h>
+
+static inline char fb_uplo_c(int u)  { return (u == 122) ? 'L' : 'U'; }
+static inline char fb_trans_c(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
+static inline char fb_side_c(int s)  { return (s == 142) ? 'R' : 'L'; }
+static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
+
+/* === Forward declarations === */
+int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tauq, float _Complex *taup);
+int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda, float _Complex *tau);
+int cgelqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau, float _Complex *work, int lwork, int *info);
+void chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
+int chetrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda, const int *ipiv, float _Complex *b, int ldb, int *info);
+int cunmqr_ref(const char *side, const char *trans, int m, int n, int k, const float _Complex *a, int lda, const float _Complex *tau, float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
+int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup);
+int dgehrd_ref(int n, int ilo, int ihi, double *a, int lda, double *tau);
+int dgelqf_ref(int m, int n, double *a, int lda, double *tau, double *work, int lwork, int *info);
+int dormqr_ref(const char *side, const char *trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc, double *work, int lwork, int *info);
+void dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+int sgebrd_ref(int m, int n, float *a, int lda, float *d, float *e, float *tauq, float *taup);
+int sgehrd_ref(int n, int ilo, int ihi, float *a, int lda, float *tau);
+int sgelqf_ref(int m, int n, float *a, int lda, float *tau, float *work, int lwork, int *info);
+int sormqr_ref(const char *side, const char *trans, int m, int n, int k, const float *a, int lda, const float *tau, float *c, int ldc, float *work, int lwork, int *info);
+void ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
+int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tauq, double _Complex *taup);
+int zgehrd_ref(int n, int ilo, int ihi, double _Complex *a, int lda, double _Complex *tau);
+int zgelqf_ref(int m, int n, double _Complex *a, int lda, double _Complex *tau, double _Complex *work, int lwork, int *info);
+void zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
+int zhetrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv, double _Complex *b, int ldb, int *info);
+int zunmqr_ref(const char *side, const char *trans, int m, int n, int k, const double _Complex *a, int lda, const double _Complex *tau, double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
+
+/* === Wrappers === */
+
+FBR_EXPORT int cblas_cgebrd(int layout, int m, int n, float_complex *a, int lda, float *d, float *e, float_complex *tauq, float_complex *taup) {
+    (void)layout;
+    return cgebrd_ref(m, n, a, lda, d, e, tauq, taup);
+}
+
+FBR_EXPORT int cblas_cgehrd(int layout, int n, int ilo, int ihi, float_complex *a, int lda, float_complex *tau) {
+    (void)layout;
+    return cgehrd_ref(n, ilo, ihi, a, lda, tau);
+}
+
+FBR_EXPORT int cblas_cgelqf(int layout, int m, int n, float_complex *a, int lda, float_complex *tau, float_complex *work, int lwork, int *info) {
+    (void)layout;
+    return cgelqf_ref(m, n, a, lda, tau, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_chetrd(int layout, int uplo, int n, float_complex *a, int lda, float *d, float *e, float_complex *tau, float_complex *work, int lwork, int *info) {
+    (void)layout;
+    chetrd_ref(fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_chetrs(int layout, const int *uplo, int n, int nrhs, const float_complex *a, int lda, const int *ipiv, float_complex *b, int ldb, int *info) {
+    (void)layout;
+    return chetrs_ref(fb_uplo_c(uplo), n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+FBR_EXPORT int cblas_cunmqr(int layout, const int *side, const int *trans, int m, int n, int k, const float_complex *a, int lda, const float_complex *tau, float_complex *c, int ldc, float_complex *work, int lwork, int *info) {
+    (void)layout;
+    return cunmqr_ref(fb_side_c(side), fb_trans_c(trans), m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_dgebrd(int layout, int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup) {
+    (void)layout;
+    return dgebrd_ref(m, n, a, lda, d, e, tauq, taup);
+}
+
+FBR_EXPORT int cblas_dgehrd(int layout, int n, int ilo, int ihi, double *a, int lda, double *tau) {
+    (void)layout;
+    return dgehrd_ref(n, ilo, ihi, a, lda, tau);
+}
+
+FBR_EXPORT int cblas_dgelqf(int layout, int m, int n, double *a, int lda, double *tau, double *work, int lwork, int *info) {
+    (void)layout;
+    return dgelqf_ref(m, n, a, lda, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_dormqr(int layout, const int *side, const int *trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc, double *work, int lwork, int *info) {
+    (void)layout;
+    return dormqr_ref(fb_side_c(side), fb_trans_c(trans), m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_dsytrd(int layout, int uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info) {
+    (void)layout;
+    dsytrd_ref(fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_sgebrd(int layout, int m, int n, float *a, int lda, float *d, float *e, float *tauq, float *taup) {
+    (void)layout;
+    return sgebrd_ref(m, n, a, lda, d, e, tauq, taup);
+}
+
+FBR_EXPORT int cblas_sgehrd(int layout, int n, int ilo, int ihi, float *a, int lda, float *tau) {
+    (void)layout;
+    return sgehrd_ref(n, ilo, ihi, a, lda, tau);
+}
+
+FBR_EXPORT int cblas_sgelqf(int layout, int m, int n, float *a, int lda, float *tau, float *work, int lwork, int *info) {
+    (void)layout;
+    return sgelqf_ref(m, n, a, lda, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_sormqr(int layout, const int *side, const int *trans, int m, int n, int k, const float *a, int lda, const float *tau, float *c, int ldc, float *work, int lwork, int *info) {
+    (void)layout;
+    return sormqr_ref(fb_side_c(side), fb_trans_c(trans), m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_ssytrd(int layout, int uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info) {
+    (void)layout;
+    ssytrd_ref(fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_zgebrd(int layout, int m, int n, double_complex *a, int lda, double *d, double *e, double_complex *tauq, double_complex *taup) {
+    (void)layout;
+    return zgebrd_ref(m, n, a, lda, d, e, tauq, taup);
+}
+
+FBR_EXPORT int cblas_zgehrd(int layout, int n, int ilo, int ihi, double_complex *a, int lda, double_complex *tau) {
+    (void)layout;
+    return zgehrd_ref(n, ilo, ihi, a, lda, tau);
+}
+
+FBR_EXPORT int cblas_zgelqf(int layout, int m, int n, double_complex *a, int lda, double_complex *tau, double_complex *work, int lwork, int *info) {
+    (void)layout;
+    return zgelqf_ref(m, n, a, lda, tau, work, lwork, info);
+}
+
+FBR_EXPORT void cblas_zhetrd(int layout, int uplo, int n, double_complex *a, int lda, double *d, double *e, double_complex *tau, double_complex *work, int lwork, int *info) {
+    (void)layout;
+    zhetrd_ref(fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, info);
+}
+
+FBR_EXPORT int cblas_zhetrs(int layout, const int *uplo, int n, int nrhs, const double_complex *a, int lda, const int *ipiv, double_complex *b, int ldb, int *info) {
+    (void)layout;
+    return zhetrs_ref(fb_uplo_c(uplo), n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+FBR_EXPORT int cblas_zunmqr(int layout, const int *side, const int *trans, int m, int n, int k, const double_complex *a, int lda, const double_complex *tau, double_complex *c, int ldc, double_complex *work, int lwork, int *info) {
+    (void)layout;
+    return zunmqr_ref(fb_side_c(side), fb_trans_c(trans), m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+}

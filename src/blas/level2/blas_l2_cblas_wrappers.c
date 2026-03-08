@@ -922,3 +922,51 @@ FBR_EXPORT void cblas_dhpmv(int Order, int Uplo, int N, double alpha, const doub
         u = fl_uplo(u);
     dspmv_ref(u, N, alpha, AP, x, incX, beta, y, incY);
 }
+
+/* ==============================================================
+ * Auto-generated cblas_* wrappers for additional BLAS operations
+ * ============================================================== */
+#ifndef FB_UPLO_C_DEFINED
+#define FB_UPLO_C_DEFINED
+static inline char fb_uplo_c(int u)  { return (u == 122) ? 'L' : 'U'; }
+static inline char fb_trans_c(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
+static inline char fb_side_c(int s)  { return (s == 142) ? 'R' : 'L'; }
+static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
+
+#endif
+void cspr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *AP);
+void cspr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y, int incy, float_complex *AP);
+void dbmv_ref(char uplo, int n, int k, double alpha, const double *A, int lda, const double *x, int incx, double beta, double *y, int incy);
+void sbmv_ref(char uplo, int n, int k, float alpha, const float *A, int lda, const float *x, int incx, float beta, float *y, int incy);
+void zspr_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *AP);
+void zspr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y, int incy, double_complex *AP);
+
+FBR_EXPORT void cblas_cspr(int layout, int uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *AP) {
+    (void)layout;
+    cspr_ref(fb_uplo_c(uplo), n, (float _Complex)alpha, (const float _Complex *)x, incx, (float _Complex *)AP);
+}
+
+FBR_EXPORT void cblas_cspr2(int layout, int uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y, int incy, float_complex *AP) {
+    (void)layout;
+    cspr2_ref(fb_uplo_c(uplo), n, (float _Complex)alpha, (const float _Complex *)x, incx, (const float _Complex *)y, incy, (float _Complex *)AP);
+}
+
+FBR_EXPORT void cblas_dbmv(int layout, int uplo, int n, int k, double alpha, const double *A, int lda, const double *x, int incx, double beta, double *y, int incy) {
+    (void)layout;
+    dbmv_ref(fb_uplo_c(uplo), n, k, alpha, A, lda, x, incx, beta, y, incy);
+}
+
+FBR_EXPORT void cblas_sbmv(int layout, int uplo, int n, int k, float alpha, const float *A, int lda, const float *x, int incx, float beta, float *y, int incy) {
+    (void)layout;
+    sbmv_ref(fb_uplo_c(uplo), n, k, alpha, A, lda, x, incx, beta, y, incy);
+}
+
+FBR_EXPORT void cblas_zspr(int layout, int uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *AP) {
+    (void)layout;
+    zspr_ref(fb_uplo_c(uplo), n, (double _Complex)alpha, (const double _Complex *)x, incx, (double _Complex *)AP);
+}
+
+FBR_EXPORT void cblas_zspr2(int layout, int uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y, int incy, double_complex *AP) {
+    (void)layout;
+    zspr2_ref(fb_uplo_c(uplo), n, (double _Complex)alpha, (const double _Complex *)x, incx, (const double _Complex *)y, incy, (double _Complex *)AP);
+}
