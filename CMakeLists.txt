@@ -384,8 +384,8 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX
 [sdcz]geqp3_ref\\.c$|[sdcz]gerqf_ref\\.c$|\
 [sd]ormqr_ref\\.c$|[cz]unmqr_ref\\.c$")
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
-    "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[sd]lansy_ref\\.c$|\
-[cz]lanhe_ref\\.c$|[cz]symv_ref\\.c$")
+    "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[cz]symv_ref\\.c$")
+# NOTE: [sd]lansy_ref.c and [cz]lanhe_ref.c are needed by cblas wrappers — keep them included
 # ScaLAPACK: remove only the alias file that duplicates scalapack_reference.c
 list(FILTER SCALAPACK_SOURCES EXCLUDE REGEX "scalapack_no_underscore_aliases\\.c$")
 # Unified GEMM: gemm_unified.c calls sgemm_/dgemm_/cgemm_/zgemm_ Fortran-style

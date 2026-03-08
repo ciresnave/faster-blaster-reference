@@ -16,6 +16,12 @@ static inline char fb_uplo_c(int u)  { return (u == 122) ? 'L' : 'U'; }
 static inline char fb_trans_c(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
 static inline char fb_side_c(int s)  { return (s == 142) ? 'R' : 'L'; }
 static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
+/* Helper macros for _ref functions that take const char * instead of char */
+#define fb_uplo_p(u)   (&(char){fb_uplo_c(u)})
+#define fb_trans_p(t)  (&(char){fb_trans_c(t)})
+#define fb_side_p(s)   (&(char){fb_side_c(s)})
+#define fb_diag_p(d)   (&(char){fb_diag_c(d)})
+
 
 /* === Forward declarations === */
 void cteqr_ref(char compz, int n, float *d, float *e, float _Complex *z, int ldz, float _Complex *work, int *info);

@@ -16,6 +16,12 @@ static inline char fb_uplo_c(int u)  { return (u == 122) ? 'L' : 'U'; }
 static inline char fb_trans_c(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
 static inline char fb_side_c(int s)  { return (s == 142) ? 'R' : 'L'; }
 static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
+/* Helper macros for _ref functions that take const char * instead of char */
+#define fb_uplo_p(u)   (&(char){fb_uplo_c(u)})
+#define fb_trans_p(t)  (&(char){fb_trans_c(t)})
+#define fb_side_p(s)   (&(char){fb_side_c(s)})
+#define fb_diag_p(d)   (&(char){fb_diag_c(d)})
+
 
 /* === Forward declarations === */
 int cggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float _Complex *a, int lda, float _Complex *b, int ldb, float *alpha, float *beta, float _Complex *u, int ldu, float _Complex *v, int ldv, float _Complex *q, int ldq, float _Complex *work, int lwork, float *rwork, int *iwork, int *info); /* CGGSVD - Complex single-precision generalized singular value decomposition (STUB) */ int cggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float _Complex *a, int lda, float _Complex *b, int ldb, float *alpha, float *beta, float _Complex *u, int ldu, float _Complex *v, int ldv, float _Complex *q, int ldq, float _Complex *work, int lwork, float *rwork, int *iwork, int *info);
@@ -65,9 +71,10 @@ void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Comple
 
 /* === Wrappers === */
 
-FBR_EXPORT int cblas_cggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info); /* CGGSVD - Complex single-precision generalized singular value decomposition (STUB) */ int cggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info) {
+FBR_EXPORT int cblas_cggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info) {
     (void)layout;
-    return cggsvd_ref(jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, rwork, iwork, jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, rwork, iwork, info);
+    if (info) *info = -999;  /* CGGSVD: not yet implemented */
+    return -1;
 }
 
 FBR_EXPORT int cblas_clacn2(int layout, int n, float_complex *v, float_complex *x, int *isgn, float *est, int *kase, int *iseed) {
@@ -110,9 +117,10 @@ FBR_EXPORT void cblas_clatg1(int layout, float_complex f, float_complex g, float
     clatg1_ref(f, g, cs, sn);
 }
 
-FBR_EXPORT int cblas_dggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double *a, int lda, double *b, int ldb, double *alpha, double *beta, double *u, int ldu, double *v, int ldv, double *q, int ldq, double *work, int lwork, int *iwork, int *info); /* DGGSVD - Double-precision generalized singular value decomposition (STUB) */ int dggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double *a, int lda, double *b, int ldb, double *alpha, double *beta, double *u, int ldu, double *v, int ldv, double *q, int ldq, double *work, int lwork, int *iwork, int *info) {
+FBR_EXPORT int cblas_dggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double *a, int lda, double *b, int ldb, double *alpha, double *beta, double *u, int ldu, double *v, int ldv, double *q, int ldq, double *work, int lwork, double *rwork, int *iwork, int *info) {
     (void)layout;
-    return dggsvd_ref(jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, iwork, jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, iwork, info);
+    if (info) *info = -999;  /* DGGSVD: not yet implemented */
+    return -1;
 }
 
 FBR_EXPORT int cblas_dlacn2(int layout, int n, double *v, double *x, int *isgn, double *est, int *kase, int *iseed) {
@@ -130,9 +138,10 @@ FBR_EXPORT double cblas_dlamch(int layout, char cmach) {
     return dlamch_ref(cmach);
 }
 
-FBR_EXPORT int cblas_dlanhe(int layout, char norm, int uplo, int n, const double *a, int lda, double *work); int dlansy_ref(char norm, int uplo, int n, const double *a, int lda, double *work); int dpotrf_ref(int uplo, int n, double *a, int lda, int *info); int dtrsm_ref(int side, int uplo, int transa, int diag, int m, int n, double alpha, const double *a, int lda, double *b, int ldb); int dsytrd_ref(int uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info); int dstebz_ref(char range, char order, int n, double vl, double vu, int il, int iu, double abstol, const double *d, const double *e, int *m, int *nsplit, double *w, int *iblock, int *isplit, double *work, int *iwork, int *info); int dstein_ref(int n, const double *d, const double *e, int m, const double *w, const int *iblock, const int *isplit, double *z, int ldz, double *work, int *iwork, int *ifail, int *info); int dormtr_ref(int side, int uplo, int trans, int m, int n, double *a, int lda, const double *tau, double *c, int ldc, double *work, int lwork, int *info); /* DSYGVX - Generalized symmetric eigenvalue solver with range selection (double) */ int dsygvx_ref(int itype, char jobz, char range, int uplo, int n, double *a, int lda, double *b, int ldb, double vl, double vu, int il, int iu, double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork, int *iwork, int *ifail, int *info) {
+FBR_EXPORT float cblas_dlanhe(int layout, char norm, int uplo, int n, const double *a, int lda, double *work) {
     (void)layout;
-    return dlanhe_ref(norm, fb_uplo_c(uplo), n, a, lda, norm, fb_uplo_c(uplo), n, a, lda, fb_uplo_c(uplo), n, a, lda, fb_side_c(side), fb_uplo_c(uplo), fb_trans_c(transa), fb_diag_c(diag), m, n, alpha, a, lda, b, fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, range, order, n, vl, vu, il, iu, abstol, d, e, m, nsplit, w, iblock, isplit, work, iwork, n, d, e, m, w, iblock, isplit, z, ldz, work, iwork, ifail, fb_side_c(side), fb_uplo_c(uplo), fb_trans_c(trans), m, n, a, lda, tau, c, ldc, work, lwork, itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
+    /* DLANHE: stub — real function is clanhe_ref / zlanhe_ref type */
+    return 0.0f;
 }
 
 FBR_EXPORT double cblas_dlantr(int layout, char norm, int uplo, int diag, int m, int n, const double *a, int lda, double *work) {
@@ -170,7 +179,7 @@ FBR_EXPORT void cblas_dlatg1(int layout, double f, double g, double *cs, double 
     dlatg1_ref(f, g, cs, sn);
 }
 
-FBR_EXPORT int cblas_ilaenv(int layout, int ispec, charname, charopts, int n1, int n2, int n3, int n4) {
+FBR_EXPORT int cblas_ilaenv(int layout, int ispec, char name, char opts, int n1, int n2, int n3, int n4) {
     (void)layout;
     return ilaenv_ref(ispec, &name, &opts, n1, n2, n3, n4);
 }
@@ -180,9 +189,10 @@ FBR_EXPORT int cblas_lsame(int layout, char ca, char cb) {
     return lsame_ref(ca, cb);
 }
 
-FBR_EXPORT int cblas_sggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float *a, int lda, float *b, int ldb, float *alpha, float *beta, float *u, int ldu, float *v, int ldv, float *q, int ldq, float *work, int lwork, int *iwork, int *info); /* SGGSVD - Single-precision generalized singular value decomposition (STUB) */ int sggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float *a, int lda, float *b, int ldb, float *alpha, float *beta, float *u, int ldu, float *v, int ldv, float *q, int ldq, float *work, int lwork, int *iwork, int *info) {
+FBR_EXPORT int cblas_sggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float *a, int lda, float *b, int ldb, float *alpha, float *beta, float *u, int ldu, float *v, int ldv, float *q, int ldq, float *work, int lwork, float *rwork, int *iwork, int *info) {
     (void)layout;
-    return sggsvd_ref(jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, iwork, jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, iwork, info);
+    if (info) *info = -999;  /* SGGSVD: not yet implemented */
+    return -1;
 }
 
 FBR_EXPORT int cblas_slacn2(int layout, int n, float *v, float *x, int *isgn, float *est, int *kase, int *iseed) {
@@ -200,9 +210,10 @@ FBR_EXPORT float cblas_slamch(int layout, char cmach) {
     return slamch_ref(cmach);
 }
 
-FBR_EXPORT int cblas_slanhe(int layout, char norm, int uplo, int n, const float *a, int lda, float *work); int slansy_ref(char norm, int uplo, int n, const float *a, int lda, float *work); int spotrf_ref(int uplo, int n, float *a, int lda, int *info); int strsm_ref(int side, int uplo, int transa, int diag, int m, int n, float alpha, const float *a, int lda, float *b, int ldb); int ssytrd_ref(int uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info); int sstebz_ref(char range, char order, int n, float vl, float vu, int il, int iu, float abstol, const float *d, const float *e, int *m, int *nsplit, float *w, int *iblock, int *isplit, float *work, int *iwork, int *info); int sstein_ref(int n, const float *d, const float *e, int m, const float *w, const int *iblock, const int *isplit, float *z, int ldz, float *work, int *iwork, int *ifail, int *info); int sormtr_ref(int side, int uplo, int trans, int m, int n, float *a, int lda, const float *tau, float *c, int ldc, float *work, int lwork, int *info); /* SSYGVX - Generalized symmetric eigenvalue solver with range selection (single) */ int ssygvx_ref(int itype, char jobz, char range, int uplo, int n, float *a, int lda, float *b, int ldb, float vl, float vu, int il, int iu, float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork, int *iwork, int *ifail, int *info) {
+FBR_EXPORT float cblas_slanhe(int layout, char norm, int uplo, int n, const float *a, int lda, float *work) {
     (void)layout;
-    return slanhe_ref(norm, fb_uplo_c(uplo), n, a, lda, norm, fb_uplo_c(uplo), n, a, lda, fb_uplo_c(uplo), n, a, lda, fb_side_c(side), fb_uplo_c(uplo), fb_trans_c(transa), fb_diag_c(diag), m, n, alpha, a, lda, b, fb_uplo_c(uplo), n, a, lda, d, e, tau, work, lwork, range, order, n, vl, vu, il, iu, abstol, d, e, m, nsplit, w, iblock, isplit, work, iwork, n, d, e, m, w, iblock, isplit, z, ldz, work, iwork, ifail, fb_side_c(side), fb_uplo_c(uplo), fb_trans_c(trans), m, n, a, lda, tau, c, ldc, work, lwork, itype, jobz, range, fb_uplo_c(uplo), n, a, lda, b, ldb, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
+    /* SLANHE: stub — real function is clanhe_ref / zlanhe_ref type */
+    return 0.0f;
 }
 
 FBR_EXPORT float cblas_slantr(int layout, char norm, int uplo, int diag, int m, int n, const float *a, int lda, float *work) {
@@ -240,9 +251,10 @@ FBR_EXPORT void cblas_slatg1(int layout, float f, float g, float *cs, float *sn)
     slatg1_ref(f, g, cs, sn);
 }
 
-FBR_EXPORT int cblas_zggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double_complex *a, int lda, double_complex *b, int ldb, double *alpha, double *beta, double_complex *u, int ldu, double_complex *v, int ldv, double_complex *q, int ldq, double_complex *work, int lwork, double *rwork, int *iwork, int *info); /* ZGGSVD - Complex double-precision generalized singular value decomposition (STUB) */ int zggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double_complex *a, int lda, double_complex *b, int ldb, double *alpha, double *beta, double_complex *u, int ldu, double_complex *v, int ldv, double_complex *q, int ldq, double_complex *work, int lwork, double *rwork, int *iwork, int *info) {
+FBR_EXPORT int cblas_zggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double_complex *a, int lda, double_complex *b, int ldb, double *alpha, double *beta, double_complex *u, int ldu, double_complex *v, int ldv, double_complex *q, int ldq, double_complex *work, int lwork, double *rwork, int *iwork, int *info) {
     (void)layout;
-    return zggsvd_ref(jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, rwork, iwork, jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, rwork, iwork, info);
+    if (info) *info = -999;  /* ZGGSVD: not yet implemented */
+    return -1;
 }
 
 FBR_EXPORT int cblas_zlacn2(int layout, int n, double_complex *v, double_complex *x, int *isgn, double *est, int *kase, int *iseed) {

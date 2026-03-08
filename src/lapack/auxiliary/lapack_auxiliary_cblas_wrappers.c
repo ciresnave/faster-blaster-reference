@@ -7,6 +7,7 @@
  * and casts complex pointer types appropriately.
  */
 
+#include "blas_attributes.h"
 #include "complex_math_builtins.h"
 #include "lapack_cblas_wrappers.h"
 #include "lapack_forward_decls.h"
@@ -16,6 +17,12 @@ static inline char fb_uplo_c(int u)  { return (u == 122) ? 'L' : 'U'; }
 static inline char fb_trans_c(int t) { return (t == 112) ? 'T' : (t == 113) ? 'C' : 'N'; }
 static inline char fb_side_c(int s)  { return (s == 142) ? 'R' : 'L'; }
 static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
+/* Helper macros for _ref functions that take const char * instead of char */
+#define fb_uplo_p(u)   (&(char){fb_uplo_c(u)})
+#define fb_trans_p(t)  (&(char){fb_trans_c(t)})
+#define fb_side_p(s)   (&(char){fb_side_c(s)})
+#define fb_diag_p(d)   (&(char){fb_diag_c(d)})
+
 
 /* === Forward declarations === */
 LAPACK_AUX void cbcon_ref(int n, const float *scale, int m, float *cond);
@@ -43,12 +50,12 @@ void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v
 
 /* === Wrappers === */
 
-FBR_EXPORT LAPACK_AUX void cblas_cbcon(int layout, int n, const float *scale, int m, float *cond) {
+FBR_EXPORT void cblas_cbcon(int layout, int n, const float *scale, int m, float *cond) {
     (void)layout;
     return cbcon_ref(n, scale, m, cond);
 }
 
-FBR_EXPORT LAPACK_AUX float_complex cblas_cconst(int layout, char name) {
+FBR_EXPORT float_complex cblas_cconst(int layout, char name) {
     (void)layout;
     return cconst_ref(name);
 }
@@ -58,9 +65,9 @@ FBR_EXPORT float cblas_clange(int layout, char norm, int m, int n, const float_c
     return clange_ref(norm, m, n, A, lda);
 }
 
-FBR_EXPORT float cblas_clanhe(int layout, charnorm, const int *uplo, int n, const float_complex *a, int lda) {
+FBR_EXPORT float cblas_clanhe(int layout, char norm, int uplo, int n, const float_complex *a, int lda) {
     (void)layout;
-    return clanhe_ref(&norm, fb_uplo_c(uplo), n, a, lda);
+    return clanhe_ref(&norm, fb_uplo_p(uplo),  n,  a,  lda);
 }
 
 FBR_EXPORT void cblas_clarf(int layout, int side, int trans, int m, int n, const float_complex *v, int incv, float_complex tau, float_complex *c, int ldc) {
@@ -83,9 +90,9 @@ FBR_EXPORT double cblas_dlange(int layout, char norm, int m, int n, const double
     return dlange_ref(norm, m, n, A, lda);
 }
 
-FBR_EXPORT double cblas_dlansy(int layout, charnorm, const int *uplo, int n, const double *a, int lda) {
+FBR_EXPORT double cblas_dlansy(int layout, char norm, int uplo, int n, const double *a, int lda) {
     (void)layout;
-    return dlansy_ref(&norm, fb_uplo_c(uplo), n, a, lda);
+    return dlansy_ref(&norm, fb_uplo_p(uplo),  n,  a,  lda);
 }
 
 FBR_EXPORT void cblas_dlarf(int layout, int side, int trans, int m, int n, const double *v, int incv, double tau, double *c, int ldc) {
@@ -108,9 +115,9 @@ FBR_EXPORT float cblas_slange(int layout, char norm, int m, int n, const float *
     return slange_ref(norm, m, n, A, lda);
 }
 
-FBR_EXPORT float cblas_slansy(int layout, charnorm, const int *uplo, int n, const float *a, int lda) {
+FBR_EXPORT float cblas_slansy(int layout, char norm, int uplo, int n, const float *a, int lda) {
     (void)layout;
-    return slansy_ref(&norm, fb_uplo_c(uplo), n, a, lda);
+    return slansy_ref(&norm, fb_uplo_p(uplo),  n,  a,  lda);
 }
 
 FBR_EXPORT void cblas_slarf(int layout, int side, int trans, int m, int n, const float *v, int incv, float tau, float *c, int ldc) {
@@ -133,9 +140,9 @@ FBR_EXPORT double cblas_zlange(int layout, char norm, int m, int n, const double
     return zlange_ref(norm, m, n, A, lda);
 }
 
-FBR_EXPORT double cblas_zlanhe(int layout, charnorm, const int *uplo, int n, const double_complex *a, int lda) {
+FBR_EXPORT double cblas_zlanhe(int layout, char norm, int uplo, int n, const double_complex *a, int lda) {
     (void)layout;
-    return zlanhe_ref(&norm, fb_uplo_c(uplo), n, a, lda);
+    return zlanhe_ref(&norm, fb_uplo_p(uplo),  n,  a,  lda);
 }
 
 FBR_EXPORT void cblas_zlarf(int layout, int side, int trans, int m, int n, const double_complex *v, int incv, double_complex tau, double_complex *c, int ldc) {
@@ -152,3 +159,4 @@ FBR_EXPORT void cblas_zlarft(int layout, char direct, char storev, int n, int k,
     (void)layout;
     zlarft_ref(direct, storev, n, k, v, ldv, tau, t, ldt);
 }
+

@@ -22,38 +22,24 @@
     void name##_(int *n, int *info) { (void)n; if (info) *info = 0; }
 
 /* Complex single-precision auxiliary */
-STUB(clarf)
-STUB(clarfg)
-STUB(clarft)
-STUB(clange)
 
 /* Complex double-precision auxiliary */
-STUB(zlarf)
-STUB(zlarfg)
-STUB(zlarft)
-STUB(zlange)
 
 /* Complex SVD / generalized SVD */
-STUB(cgesvd)
-STUB(cggsvd)
-STUB(zggsvd)
+
 
 /* Complex bidiagonal divide-and-conquer SVD */
-STUB(cbdsdc)
-STUB(zbdsdc)
+
 
 /* Complex symmetric generalized eigenvalue drivers */
-STUB(csygv)
-STUB(csygvd)
-STUB(csygvx)
-STUB(zsygv)
-STUB(zsygvd)
-STUB(zsygvx)
+
+
+
+
+
 
 /* Hermitian tridiagonalization for real (unusual name) */
-STUB(dhetd2)
-STUB(shetd2)
+
 
 /* Merge sorted arrays (auxiliary) */
-STUB(dlamrg)
-STUB(slamrg)
+
