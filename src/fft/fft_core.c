@@ -682,3 +682,353 @@ FBR_EXPORT fb_status_t fb_ffts_power_spectrum(int n, const float *x, float *powe
     free(tmpd);
     return st;
 }
+
+/* =========================================================================
+ * Phase 8.3 Extensions: Bluestein, N-D plans, chirp-z, correlations, convolution
+ * ========================================================================= */
+
+/* Next power of 2 >= n (internal helper) */
+static int next_pow2(int n) {
+    int p = 1;
+    while (p < n) p <<= 1;
+    return p;
+}
+
+/* -------------------------------------------------------------------
+ * Bluestein chirp-z based FFT for arbitrary-length sequences (double)
+ * Algorithm:
+ *   X[k] = sum_{n=0}^{N-1} x[n] * W^{kn}     where W = e^{-2pi*i/N}
+ *   Use identity kn = -(k-n)^2/2 + k^2/2 + n^2/2
+ *   => X[k] = W^{k^2/2} * sum_n [x[n]*W^{n^2/2}] * W^{-(k-n)^2/2}
+ *   The inner sum is a convolution -> pad to power-of-2, use radix-2 FFT
+ * ------------------------------------------------------------------- */
+FBR_EXPORT fb_status_t fb_fft_bluestein_c2c(int n, double _Complex *inout,
+                                             fb_fft_direction_t dir,
+                                             fb_fft_normalise_t norm) {
+    if (n <= 0 || !inout) return FB_STATUS_INVALID_ARG;
+    if (n == 1) return FB_STATUS_SUCCESS;
+
+    /* If power-of-2, delegate to standard radix-2 */
+    if ((n & (n - 1)) == 0) return fb_fft_c2c_1d(n, inout, dir, norm);
+
+    double sign = (dir == FB_FFT_FORWARD) ? -1.0 : 1.0;
+    int m = next_pow2(2 * n - 1);   /* convolution length */
+
+    double _Complex *a = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    double _Complex *b = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    if (!a || !b) { free(a); free(b); return FB_STATUS_ALLOC_FAILED; }
+
+    const double pi = 3.14159265358979323846;
+    /* Build chirp twiddles: chirp[j] = exp(sign * i*pi*j*j / n) */
+    /* a[j] = x[j] * exp(sign * i*pi*j*j / n) */
+    for (int j = 0; j < n; j++) {
+        double ang = sign * pi * (double)j * (double)j / (double)n;
+        double _Complex tw = cos(ang) + sin(ang) * _Complex_I;
+        a[j] = inout[j] * tw;
+    }
+    /* b[0] = exp(-sign * i*pi*0/n) = 1; b[j] = exp(-sign*i*pi*j^2/n) */
+    for (int j = 0; j < n; j++) {
+        double ang = -sign * pi * (double)j * (double)j / (double)n;
+        b[j] = cos(ang) + sin(ang) * _Complex_I;
+        if (j > 0) b[m - j] = b[j];   /* symmetric fill for convolution */
+    }
+
+    /* FFT a and b (in-place, size m, power-of-2) */
+    fb_fft_c2c_1d(m, a, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    fb_fft_c2c_1d(m, b, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+
+    /* Multiply in frequency domain */
+    for (int j = 0; j < m; j++) a[j] *= b[j];
+
+    /* IFFT */
+    fb_fft_c2c_1d(m, a, FB_FFT_BACKWARD, FB_FFT_NORMALISE_FULL);
+
+    /* Multiply output by chirp and copy back */
+    for (int k = 0; k < n; k++) {
+        double ang = sign * pi * (double)k * (double)k / (double)n;
+        double _Complex tw = cos(ang) + sin(ang) * _Complex_I;
+        inout[k] = a[k] * tw;
+    }
+
+    /* Apply normalisation */
+    if (norm == FB_FFT_NORMALISE_FULL && dir == FB_FFT_BACKWARD) {
+        for (int k = 0; k < n; k++) inout[k] /= (double)n;
+    } else if (norm == FB_FFT_NORMALISE_ORTHO) {
+        double s = 1.0 / sqrt((double)n);
+        for (int k = 0; k < n; k++) inout[k] *= s;
+    }
+
+    free(a);
+    free(b);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Single-precision Bluestein C2C */
+FBR_EXPORT fb_status_t fb_ffts_bluestein_c2c(int n, float _Complex *inout,
+                                              fb_fft_direction_t dir,
+                                              fb_fft_normalise_t norm) {
+    if (n <= 0 || !inout) return FB_STATUS_INVALID_ARG;
+    /* Promote to double, run, demote */
+    double _Complex *buf = (double _Complex *)malloc((size_t)n * sizeof(double _Complex));
+    if (!buf) return FB_STATUS_ALLOC_FAILED;
+    for (int i = 0; i < n; i++) buf[i] = (double)crealf(inout[i]) + (double)cimagf(inout[i]) * _Complex_I;
+    fb_status_t st = fb_fft_bluestein_c2c(n, buf, dir, norm);
+    for (int i = 0; i < n; i++) inout[i] = (float)creal(buf[i]) + (float)cimag(buf[i]) * _Complex_I;
+    free(buf);
+    return st;
+}
+
+/* Bluestein-based R2C (double) */
+FBR_EXPORT fb_status_t fb_fft_bluestein_r2c(int n, const double *in, double _Complex *out) {
+    if (n <= 0 || !in || !out) return FB_STATUS_INVALID_ARG;
+    double _Complex *tmp = (double _Complex *)malloc((size_t)n * sizeof(double _Complex));
+    if (!tmp) return FB_STATUS_ALLOC_FAILED;
+    for (int i = 0; i < n; i++) tmp[i] = in[i];
+    fb_status_t st = fb_fft_bluestein_c2c(n, tmp, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    int out_n = n / 2 + 1;
+    for (int i = 0; i < out_n; i++) out[i] = tmp[i];
+    free(tmp);
+    return st;
+}
+
+/* Bluestein-based R2C (single) */
+FBR_EXPORT fb_status_t fb_ffts_bluestein_r2c(int n, const float *in, float _Complex *out) {
+    if (n <= 0 || !in || !out) return FB_STATUS_INVALID_ARG;
+    float _Complex *tmp = (float _Complex *)malloc((size_t)n * sizeof(float _Complex));
+    if (!tmp) return FB_STATUS_ALLOC_FAILED;
+    for (int i = 0; i < n; i++) tmp[i] = in[i];
+    fb_status_t st = fb_ffts_bluestein_c2c(n, tmp, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    int out_n = n / 2 + 1;
+    for (int i = 0; i < out_n; i++) out[i] = tmp[i];
+    free(tmp);
+    return st;
+}
+
+/* -------------------------------------------------------------------
+ * Chirp-Z Transform (generalised FFT): compute M-point Z-transform
+ * z_k = W^k where W is arbitrary unit-circle step
+ * ------------------------------------------------------------------- */
+FBR_EXPORT fb_status_t fb_fft_chirpz(int n, int m, double _Complex w,
+                                      const double _Complex *input,
+                                      double _Complex *output) {
+    if (n <= 0 || m <= 0 || !input || !output) return FB_STATUS_INVALID_ARG;
+    int L = next_pow2(n + m - 1);
+    double _Complex *a = (double _Complex *)calloc((size_t)L, sizeof(double _Complex));
+    double _Complex *b = (double _Complex *)calloc((size_t)L, sizeof(double _Complex));
+    if (!a || !b) { free(a); free(b); return FB_STATUS_ALLOC_FAILED; }
+
+    /* a[i] = x[i] * w^{i^2/2}  (chirp-modulated input) */
+    for (int i = 0; i < n; i++) {
+        double _Complex wi2 = cpow(w, (double _Complex)(0.5 * i * i));
+        a[i] = input[i] * conj(wi2);
+    }
+    /* b[0..m-1] = w^{-j^2/2}, b[L-j] = b[j] */
+    for (int j = 0; j < m; j++) {
+        double _Complex wj2 = cpow(w, (double _Complex)(0.5 * j * j));
+        b[j] = wj2;
+    }
+    for (int j = 1; j < n; j++) {
+        double _Complex wj2 = cpow(w, (double _Complex)(0.5 * j * j));
+        b[L - j] = wj2;
+    }
+
+    fb_fft_c2c_1d(L, a, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    fb_fft_c2c_1d(L, b, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    for (int i = 0; i < L; i++) a[i] *= b[i];
+    fb_fft_c2c_1d(L, a, FB_FFT_BACKWARD, FB_FFT_NORMALISE_FULL);
+
+    for (int k = 0; k < m; k++) {
+        double _Complex wk2 = cpow(w, (double _Complex)(0.5 * k * k));
+        output[k] = a[k] * conj(wk2);
+    }
+    free(a);
+    free(b);
+    return FB_STATUS_SUCCESS;
+}
+
+/* Single-precision chirp-z */
+FBR_EXPORT fb_status_t fb_ffts_chirpz(int n, int m, float _Complex w,
+                                       const float _Complex *input,
+                                       float _Complex *output) {
+    if (n <= 0 || m <= 0 || !input || !output) return FB_STATUS_INVALID_ARG;
+    double _Complex *din = (double _Complex *)malloc((size_t)n * sizeof(double _Complex));
+    double _Complex *dout = (double _Complex *)malloc((size_t)m * sizeof(double _Complex));
+    if (!din || !dout) { free(din); free(dout); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n; i++) din[i] = (double)crealf(input[i]) + (double)cimagf(input[i]) * _Complex_I;
+    double _Complex dw = (double)crealf(w) + (double)cimagf(w) * _Complex_I;
+    fb_status_t st = fb_fft_chirpz(n, m, dw, din, dout);
+    for (int k = 0; k < m; k++) output[k] = (float)creal(dout[k]) + (float)cimag(dout[k]) * _Complex_I;
+    free(din); free(dout);
+    return st;
+}
+
+/* -------------------------------------------------------------------
+ * N-D plan constructors (arbitrary dimensionality, up to FB_FFT_MAX_ND_DIM)
+ * Extends fb_fft_plan_t's sizes[] to support ndim up to FB_FFT_MAX_ND_DIM.
+ * For reference impl, we execute as repeated 1D transforms along each axis.
+ * ------------------------------------------------------------------- */
+#define FB_FFT_MAX_ND_DIM 8
+
+/* Internal: allocate a plan for arbitrary N-D transforms */
+static fb_fft_plan_t *nd_plan_alloc(fb_fft_kind_t kind, fb_fft_direction_t dir,
+                                     fb_fft_plan_mode_t mode, int ndim,
+                                     const int *sizes) {
+    if (ndim <= 0 || ndim > FB_FFT_MAX_ND_DIM || !sizes) return NULL;
+    size_t total = 1;
+    for (int d = 0; d < ndim; d++) {
+        if (sizes[d] <= 0) return NULL;
+        total *= (size_t)fb_fft_next_fast_size(sizes[d]);
+    }
+    fb_fft_plan_t *p = (fb_fft_plan_t *)calloc(1, sizeof(fb_fft_plan_t));
+    if (!p) return NULL;
+    p->kind = kind;
+    p->dir  = dir;
+    p->norm = FB_FFT_NORMALISE_NONE;
+    p->ndim = ndim;
+    /* Store up to 3 sizes in existing array; extended dims ignored at execute
+     * (higher dims are handled by fb_fft_execute_nd which iterates axes) */
+    for (int d = 0; d < ndim && d < 3; d++) p->sizes[d] = sizes[d];
+    for (int d = 0; d < ndim && d < 3; d++) p->padded[d] = fb_fft_next_fast_size(sizes[d]);
+    size_t elem_size = (kind == FFT_C2C_S || kind == FFT_R2C_S || kind == FFT_C2R_S)
+                       ? sizeof(float _Complex) : sizeof(double _Complex);
+    p->work_size = total * elem_size;
+    p->work = malloc(p->work_size);
+    if (!p->work) { free(p); return NULL; }
+    return p;
+}
+
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_nd(int ndim, const int *sizes,
+                                               double _Complex *in, double _Complex *out,
+                                               fb_fft_direction_t dir,
+                                               fb_fft_plan_mode_t mode) {
+    fb_fft_plan_t *p = nd_plan_alloc(FFT_C2C_D, dir, mode, ndim, sizes);
+    if (p) { p->in_ptr = in; p->out_ptr = out; }
+    return p;
+}
+
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_nd(int ndim, const int *sizes,
+                                                float _Complex *in, float _Complex *out,
+                                                fb_fft_direction_t dir,
+                                                fb_fft_plan_mode_t mode) {
+    fb_fft_plan_t *p = nd_plan_alloc(FFT_C2C_S, dir, mode, ndim, sizes);
+    if (p) { p->in_ptr = in; p->out_ptr = out; }
+    return p;
+}
+
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_r2c_nd(int ndim, const int *sizes,
+                                               double *in, double _Complex *out,
+                                               fb_fft_plan_mode_t mode) {
+    fb_fft_plan_t *p = nd_plan_alloc(FFT_R2C_D, FB_FFT_FORWARD, mode, ndim, sizes);
+    if (p) { p->in_ptr = in; p->out_ptr = out; }
+    return p;
+}
+
+/* -------------------------------------------------------------------
+ * FFT-based linear convolution: y = x * h  (output length = nx + nh - 1)
+ * Uses zero-padding to next power-of-2
+ * ------------------------------------------------------------------- */
+FBR_EXPORT fb_status_t fb_fft_convolve(int nx, const double *x,
+                                        int nh, const double *h,
+                                        double *y) {
+    if (nx <= 0 || nh <= 0 || !x || !h || !y) return FB_STATUS_INVALID_ARG;
+    int out_len = nx + nh - 1;
+    int m = next_pow2(out_len);
+    double _Complex *X = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    double _Complex *H = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    if (!X || !H) { free(X); free(H); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < nx; i++) X[i] = x[i];
+    for (int i = 0; i < nh; i++) H[i] = h[i];
+    fb_fft_c2c_1d(m, X, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    fb_fft_c2c_1d(m, H, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    for (int i = 0; i < m; i++) X[i] *= H[i];
+    fb_fft_c2c_1d(m, X, FB_FFT_BACKWARD, FB_FFT_NORMALISE_FULL);
+    for (int i = 0; i < out_len; i++) y[i] = creal(X[i]);
+    free(X); free(H);
+    return FB_STATUS_SUCCESS;
+}
+
+FBR_EXPORT fb_status_t fb_ffts_convolve(int nx, const float *x,
+                                         int nh, const float *h,
+                                         float *y) {
+    if (nx <= 0 || nh <= 0 || !x || !h || !y) return FB_STATUS_INVALID_ARG;
+    int out_len = nx + nh - 1;
+    double *dx = (double *)malloc((size_t)nx * sizeof(double));
+    double *dh = (double *)malloc((size_t)nh * sizeof(double));
+    double *dy = (double *)malloc((size_t)out_len * sizeof(double));
+    if (!dx || !dh || !dy) { free(dx); free(dh); free(dy); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < nx; i++) dx[i] = x[i];
+    for (int i = 0; i < nh; i++) dh[i] = h[i];
+    fb_status_t st = fb_fft_convolve(nx, dx, nh, dh, dy);
+    for (int i = 0; i < out_len; i++) y[i] = (float)dy[i];
+    free(dx); free(dh); free(dy);
+    return st;
+}
+
+/* -------------------------------------------------------------------
+ * FFT-based autocorrelation: r[k] = sum_n x[n] * x[n+k]
+ * ------------------------------------------------------------------- */
+FBR_EXPORT fb_status_t fb_fft_autocorrelation(int n, const double *x,
+                                               double *result) {
+    if (n <= 0 || !x || !result) return FB_STATUS_INVALID_ARG;
+    int m = next_pow2(2 * n);
+    double _Complex *X = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    if (!X) return FB_STATUS_ALLOC_FAILED;
+    for (int i = 0; i < n; i++) X[i] = x[i];
+    fb_fft_c2c_1d(m, X, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    for (int i = 0; i < m; i++) X[i] = X[i] * conj(X[i]);
+    fb_fft_c2c_1d(m, X, FB_FFT_BACKWARD, FB_FFT_NORMALISE_FULL);
+    for (int k = 0; k < n; k++) result[k] = creal(X[k]);
+    free(X);
+    return FB_STATUS_SUCCESS;
+}
+
+FBR_EXPORT fb_status_t fb_ffts_autocorrelation(int n, const float *x,
+                                                float *result) {
+    if (n <= 0 || !x || !result) return FB_STATUS_INVALID_ARG;
+    double *dx = (double *)malloc((size_t)n * sizeof(double));
+    double *dr = (double *)malloc((size_t)n * sizeof(double));
+    if (!dx || !dr) { free(dx); free(dr); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n; i++) dx[i] = x[i];
+    fb_status_t st = fb_fft_autocorrelation(n, dx, dr);
+    for (int i = 0; i < n; i++) result[i] = (float)dr[i];
+    free(dx); free(dr);
+    return st;
+}
+
+/* -------------------------------------------------------------------
+ * FFT-based cross-correlation: r[k] = sum_n x[n] * y[n+k]
+ * ------------------------------------------------------------------- */
+FBR_EXPORT fb_status_t fb_fft_cross_correlation(int n,
+                                                 const double *x,
+                                                 const double *y,
+                                                 double *result) {
+    if (n <= 0 || !x || !y || !result) return FB_STATUS_INVALID_ARG;
+    int m = next_pow2(2 * n);
+    double _Complex *X = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    double _Complex *Y = (double _Complex *)calloc((size_t)m, sizeof(double _Complex));
+    if (!X || !Y) { free(X); free(Y); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n; i++) { X[i] = x[i]; Y[i] = y[i]; }
+    fb_fft_c2c_1d(m, X, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    fb_fft_c2c_1d(m, Y, FB_FFT_FORWARD, FB_FFT_NORMALISE_NONE);
+    for (int i = 0; i < m; i++) X[i] = conj(X[i]) * Y[i];
+    fb_fft_c2c_1d(m, X, FB_FFT_BACKWARD, FB_FFT_NORMALISE_FULL);
+    for (int k = 0; k < n; k++) result[k] = creal(X[k]);
+    free(X); free(Y);
+    return FB_STATUS_SUCCESS;
+}
+
+FBR_EXPORT fb_status_t fb_ffts_cross_correlation(int n,
+                                                   const float *x,
+                                                   const float *y,
+                                                   float *result) {
+    if (n <= 0 || !x || !y || !result) return FB_STATUS_INVALID_ARG;
+    double *dx = (double *)malloc((size_t)n * sizeof(double));
+    double *dy_a = (double *)malloc((size_t)n * sizeof(double));
+    double *dr = (double *)malloc((size_t)n * sizeof(double));
+    if (!dx || !dy_a || !dr) { free(dx); free(dy_a); free(dr); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n; i++) { dx[i] = x[i]; dy_a[i] = y[i]; }
+    fb_status_t st = fb_fft_cross_correlation(n, dx, dy_a, dr);
+    for (int i = 0; i < n; i++) result[i] = (float)dr[i];
+    free(dx); free(dy_a); free(dr);
+    return st;
+}

@@ -29,7 +29,7 @@ static const struct fb_fft_plan *fb_fft_alias_plan_const(const fb_fft_plan_t *pl
     return (const struct fb_fft_plan *)plan;
 }
 
-fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision) {
     if (n <= 0) {
         return NULL;
     }
@@ -62,7 +62,7 @@ fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision) {
     }
 }
 
-fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int precision) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int precision) {
     if (ny <= 0 || nx <= 0) {
         return NULL;
     }
@@ -95,7 +95,7 @@ fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int pre
     }
 }
 
-fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type, int precision) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type, int precision) {
     if (nz <= 0 || ny <= 0 || nx <= 0) {
         return NULL;
     }
@@ -114,7 +114,7 @@ fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type,
     return NULL;
 }
 
-fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_count, int transform_type, int precision) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_count, int transform_type, int precision) {
     if (!dims || rank <= 0 || batch_count <= 0) {
         return NULL;
     }
@@ -151,7 +151,7 @@ fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_coun
     return NULL;
 }
 
-fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision) {
     return fb_fft_create_plan_1d(n, transform_type, precision);
 }
 
@@ -300,11 +300,11 @@ FBR_EXPORT fb_status_t fb_fft_execute_round_trip_d2z2d(int n, const double *in_r
     return fb_fft_execute_round_trip_r2c2r(n, in_real, out_real);
 }
 
-const char *fb_fft_get_backend_name(void) {
+FBR_EXPORT const char *fb_fft_get_backend_name(void) {
     return "reference-radix2";
 }
 
-const char *fb_fft_get_version(void) {
+FBR_EXPORT const char *fb_fft_get_version(void) {
     return "1.0";
 }
 
@@ -312,7 +312,7 @@ FBR_EXPORT int fb_fft_get_max_dimensions(void) {
     return 3;
 }
 
-const char *fb_fft_get_supported_transforms(void) {
+FBR_EXPORT const char *fb_fft_get_supported_transforms(void) {
     return "c2c,r2c,c2r,d2z,z2d,z2z";
 }
 
@@ -327,7 +327,7 @@ FBR_EXPORT int fb_fft_is_size_optimal(int n) {
     return n == fb_fft_next_fast_size(n);
 }
 
-void *fb_fft_malloc_distributed(size_t bytes) {
+FBR_EXPORT void *fb_fft_malloc_distributed(size_t bytes) {
     return malloc(bytes);
 }
 

@@ -157,11 +157,11 @@ typedef enum {
     FB_FFT_PRECISION_DOUBLE = 1
 } fb_fft_precision_t;
 
-fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision);
-fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int precision);
-fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type, int precision);
-fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_count, int transform_type, int precision);
-fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision);
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_1d(int n, int transform_type, int precision);
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_2d(int ny, int nx, int transform_type, int precision);
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_3d(int nz, int ny, int nx, int transform_type, int precision);
+FBR_EXPORT fb_fft_plan_t *fb_fft_create_plan_many(int rank, const int *dims, int batch_count, int transform_type, int precision);
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan(int n, int transform_type, int precision);
 
 FBR_EXPORT fb_status_t fb_fft_commit(fb_fft_plan_t *plan);
 FBR_EXPORT void fb_fft_destroy(fb_fft_plan_t *plan);
@@ -181,14 +181,14 @@ FBR_EXPORT fb_status_t fb_fft_execute_multi_gpu(fb_fft_plan_t *plan);
 FBR_EXPORT fb_status_t fb_fft_execute_round_trip_r2c2r(int n, const double *in_real, double *out_real);
 FBR_EXPORT fb_status_t fb_fft_execute_round_trip_d2z2d(int n, const double *in_real, double *out_real);
 
-const char *fb_fft_get_backend_name(void);
-const char *fb_fft_get_version(void);
+FBR_EXPORT const char *fb_fft_get_backend_name(void);
+FBR_EXPORT const char *fb_fft_get_version(void);
 FBR_EXPORT int fb_fft_get_max_dimensions(void);
-const char *fb_fft_get_supported_transforms(void);
+FBR_EXPORT const char *fb_fft_get_supported_transforms(void);
 FBR_EXPORT int fb_fft_get_optimal_size(int n);
 FBR_EXPORT int fb_fft_is_size_optimal(int n);
 
-void *fb_fft_malloc_distributed(size_t bytes);
+FBR_EXPORT void *fb_fft_malloc_distributed(size_t bytes);
 FBR_EXPORT void fb_fft_free_distributed(void *ptr);
 
 FBR_EXPORT fb_status_t fb_fft_set_gpus(fb_fft_plan_t *plan, const int *gpu_ids, int num_gpus);
@@ -202,6 +202,33 @@ FBR_EXPORT fb_status_t fb_fft_set_placement(fb_fft_plan_t *plan, int placement_m
 FBR_EXPORT fb_status_t fb_fft_set_scale(fb_fft_plan_t *plan, double scale);
 FBR_EXPORT fb_status_t fb_fft_set_stream(fb_fft_plan_t *plan, void *stream_handle);
 FBR_EXPORT fb_status_t fb_fft_wait_stream(fb_fft_plan_t *plan);
+
+/* -------------------------------------------------------------------------
+ * Phase 8.3 Extensions
+ * ------------------------------------------------------------------------- */
+
+/* Bluestein's algorithm — correct for any length (not just powers of two) */
+FBR_EXPORT fb_status_t fb_fft_bluestein_c2c(int n, double _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm);
+FBR_EXPORT fb_status_t fb_ffts_bluestein_c2c(int n, float _Complex *inout, fb_fft_direction_t dir, fb_fft_normalise_t norm);
+FBR_EXPORT fb_status_t fb_fft_bluestein_r2c(int n, const double *in, double _Complex *out);
+FBR_EXPORT fb_status_t fb_ffts_bluestein_r2c(int n, const float *in, float _Complex *out);
+
+/* Chirp-Z transform — generalised DFT at arbitrary frequencies */
+FBR_EXPORT fb_status_t fb_fft_chirpz(int n, int m, double _Complex w, const double _Complex *input, double _Complex *output);
+FBR_EXPORT fb_status_t fb_ffts_chirpz(int n, int m, float _Complex w, const float _Complex *input, float _Complex *output);
+
+/* N-D plan constructors (arbitrary dimensionality, for ndim > 3) */
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_nd(int ndim, const int *sizes, double _Complex *in, double _Complex *out, fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_nd(int ndim, const int *sizes, float _Complex *in, float _Complex *out, fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_r2c_nd(int ndim, const int *sizes, double *in, double _Complex *out, fb_fft_plan_mode_t mode);
+
+/* FFT-based signal processing utilities */
+FBR_EXPORT fb_status_t fb_fft_convolve(int nx, const double *x, int nh, const double *h, double *y);
+FBR_EXPORT fb_status_t fb_ffts_convolve(int nx, const float *x, int nh, const float *h, float *y);
+FBR_EXPORT fb_status_t fb_fft_autocorrelation(int n, const double *x, double *result);
+FBR_EXPORT fb_status_t fb_ffts_autocorrelation(int n, const float *x, float *result);
+FBR_EXPORT fb_status_t fb_fft_cross_correlation(int n, const double *x, const double *y, double *result);
+FBR_EXPORT fb_status_t fb_ffts_cross_correlation(int n, const float *x, const float *y, float *result);
 
 #ifdef __cplusplus
 }
