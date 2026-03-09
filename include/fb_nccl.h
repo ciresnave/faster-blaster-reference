@@ -66,6 +66,18 @@ FBR_EXPORT fb_status_t fb_nccl_alltoall(const float *sendbuf, float *recvbuf, in
 FBR_EXPORT fb_status_t fb_nccl_send(const float *buf, int count, int peer);
 FBR_EXPORT fb_status_t fb_nccl_recv(float *buf, int count, int peer);
 
+/* fb_nccl_sendrecv — combined send+receive (prevents deadlock in ring algorithms) */
+FBR_EXPORT fb_status_t fb_nccl_sendrecv(const float *sendbuf, int sendcount, int sendpeer,
+                              float *recvbuf, int recvcount, int recvpeer);
+
+/* =========================================================================
+ * 12.5 Segmented ReduceScatter (variable recv counts per segment)
+ * ========================================================================= */
+
+/** fb_nccl_reducescatter_segmented — scatter-reduce with per-segment counts */
+FBR_EXPORT fb_status_t fb_nccl_reducescatter_segmented(const float *sendbuf, float *recvbuf,
+                                            const int *recvcounts, int nsegs, fb_nccl_op_t op);
+
 /* =========================================================================
  * 12.4 Group operations
  * ========================================================================= */

@@ -127,9 +127,40 @@ FBR_EXPORT fb_status_t fb_nccl_recv(float *buf, int count, int peer) {
     return FB_STATUS_SUCCESS;
 }
 
+/* fb_nccl_sendrecv — combined send+receive.
+ * In a 1-rank reference context send and receive are no-ops; on a real
+ * multi-rank system this avoids deadlock by issuing both operations together.
+ */
+FBR_EXPORT fb_status_t fb_nccl_sendrecv(const float *sendbuf, int sendcount, int sendpeer,
+                              float *recvbuf, int recvcount, int recvpeer) {
+    (void)sendbuf; (void)sendcount; (void)sendpeer;
+    (void)recvbuf; (void)recvcount; (void)recvpeer;
+    return FB_STATUS_SUCCESS;
+}
+
 /* =========================================================================
- * 12.4 Group operations (no-op for single rank)
+ * 12.5 Segmented ReduceScatter
  * ========================================================================= */
+
+/* fb_nccl_reducescatter_segmented — variable recv-count segmented scatter-reduce.
+ * Each segment [i] has recvcounts[i] elements in sendbuf starting at the cumulative
+ * offset. In the single-rank reference, each segment is simply copied.
+ */
+FBR_EXPORT fb_status_t fb_nccl_reducescatter_segmented(const float *sendbuf, float *recvbuf,
+                                            const int *recvcounts, int nsegs, fb_nccl_op_t op) {
+    if (!sendbuf || !recvbuf || !recvcounts || nsegs <= 0) { return FB_STATUS_INVALID_ARG; }
+    (void)op;
+    /* compute total recv size and copy segment at offset 0 (single rank owns all) */
+    int total = 0;
+    for (int s = 0; s < nsegs; s++) {
+        if (recvcounts[s] < 0) { return FB_STATUS_INVALID_ARG; }
+        total += recvcounts[s];
+    }
+    if (sendbuf != recvbuf) {
+        memcpy(recvbuf, sendbuf, (size_t)total * sizeof(float));
+    }
+    return FB_STATUS_SUCCESS;
+}
 
 FBR_EXPORT fb_status_t fb_nccl_group_start(void) { return FB_STATUS_SUCCESS; }
 FBR_EXPORT fb_status_t fb_nccl_group_end(void)   { return FB_STATUS_SUCCESS; }
