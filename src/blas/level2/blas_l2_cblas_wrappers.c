@@ -976,3 +976,57 @@ FBR_EXPORT void cblas_zspr2(int layout, int uplo, int n, double_complex alpha, c
     (void)layout;
     zspr2_ref(fb_uplo_c(uplo), n, (double _Complex)alpha, (const double _Complex *)x, incx, (const double _Complex *)y, incy, (double _Complex *)AP);
 }
+
+
+/* ── Auto-generated wrappers (Cat3/Cat4 gap fill) ── */
+
+/* dher */
+/* Forward declaration */
+extern void dher_(const char *uplo, const int *n, const double *alpha, const double *x, const int *incx, double *a, const int *lda);
+FBR_EXPORT void cblas_dher(char uplo, int n, double alpha, const double *x, int incx, double *a, int lda) {
+    char _uplo = uplo;
+    int _n = n;
+    double _alpha = alpha;
+    int _incx = incx;
+    int _lda = lda;
+    dher_(&_uplo, &_n, &_alpha, x, &_incx, a, &_lda);
+}
+
+/* dher2 */
+/* Forward declaration */
+extern void dher2_(const char *uplo, const int *n, const double *alpha, const double *x, const int *incx, const double *y, const int *incy, double *a, const int *lda);
+FBR_EXPORT void cblas_dher2(char uplo, int n, double alpha, const double *x, int incx, const double *y, int incy, double *a, int lda) {
+    char _uplo = uplo;
+    int _n = n;
+    double _alpha = alpha;
+    int _incx = incx;
+    int _incy = incy;
+    int _lda = lda;
+    dher2_(&_uplo, &_n, &_alpha, x, &_incx, y, &_incy, a, &_lda);
+}
+
+/* sher */
+/* Forward declaration */
+extern void sher_(const char *uplo, const int *n, const float *alpha, const float *x, const int *incx, float *a, const int *lda);
+FBR_EXPORT void cblas_sher(char uplo, int n, float alpha, const float *x, int incx, float *a, int lda) {
+    char _uplo = uplo;
+    int _n = n;
+    float _alpha = alpha;
+    int _incx = incx;
+    int _lda = lda;
+    sher_(&_uplo, &_n, &_alpha, x, &_incx, a, &_lda);
+}
+
+/* sher2 */
+/* Forward declaration */
+extern void sher2_(const char *uplo, const int *n, const float *alpha, const float *x, const int *incx, const float *y, const int *incy, float *a, const int *lda);
+FBR_EXPORT void cblas_sher2(char uplo, int n, float alpha, const float *x, int incx, const float *y, int incy, float *a, int lda) {
+    char _uplo = uplo;
+    int _n = n;
+    float _alpha = alpha;
+    int _incx = incx;
+    int _incy = incy;
+    int _lda = lda;
+    sher2_(&_uplo, &_n, &_alpha, x, &_incx, y, &_incy, a, &_lda);
+}
+
