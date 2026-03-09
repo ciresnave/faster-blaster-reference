@@ -1297,9 +1297,11 @@ FBR_EXPORT void cblas_dlasr(char side, const char *pivot, char direct, int m, in
 
 /* dlasv2 */
 /* Forward declaration */
-extern void dlasv2_();
-FBR_EXPORT void cblas_dlasv2(void) {
-    dlasv2_();
+extern void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax,
+                    double *snr, double *csr, double *sn, double *cs);
+FBR_EXPORT void cblas_dlasv2(double f, double g, double h, double *ssmin, double *ssmax,
+                              double *snr, double *csr, double *sn, double *cs) {
+    dlasv2_(&f, &g, &h, ssmin, ssmax, snr, csr, sn, cs);
 }
 
 /* dorg2l */
@@ -2169,9 +2171,11 @@ FBR_EXPORT void cblas_slasr(char side, const char *pivot, char direct, int m, in
 
 /* slasv2 */
 /* Forward declaration */
-extern void slasv2_();
-FBR_EXPORT void cblas_slasv2(void) {
-    slasv2_();
+extern void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax,
+                    float *snr, float *csr, float *sn, float *cs);
+FBR_EXPORT void cblas_slasv2(float f, float g, float h, float *ssmin, float *ssmax,
+                              float *snr, float *csr, float *sn, float *cs) {
+    slasv2_(&f, &g, &h, ssmin, ssmax, snr, csr, sn, cs);
 }
 
 /* sorg2l */
