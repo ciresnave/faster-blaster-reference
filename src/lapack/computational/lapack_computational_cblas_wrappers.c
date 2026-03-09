@@ -3367,3 +3367,93 @@ extern void zunmrz(int *info);
 FBR_EXPORT void cblas_zunmrz(int *info) {
     zunmrz(info);
 }
+
+/* ===== Phase 6 additions: missing factorization and solver wrappers ===== */
+
+/* ssytrf - Symmetric indefinite factorization (standard, single precision) */
+/* Forward declaration */
+extern void ssytrf_(char *uplo, int *n, float *a, int *lda,
+                    int *ipiv, float *work, int *lwork, int *info);
+FBR_EXPORT void cblas_ssytrf(char uplo, int n, float *a, int lda,
+                              int *ipiv, float *work, int lwork, int *info) {
+    int _n = n;
+    int _lda = lda;
+    int _lwork = lwork;
+    ssytrf_(&uplo, &_n, a, &_lda, ipiv, work, &_lwork, info);
+}
+
+/* dsytrf - Symmetric indefinite factorization (standard, double precision) */
+/* Forward declaration */
+extern void dsytrf_(char *uplo, int *n, double *a, int *lda,
+                    int *ipiv, double *work, int *lwork, int *info);
+FBR_EXPORT void cblas_dsytrf(char uplo, int n, double *a, int lda,
+                              int *ipiv, double *work, int lwork, int *info) {
+    int _n = n;
+    int _lda = lda;
+    int _lwork = lwork;
+    dsytrf_(&uplo, &_n, a, &_lda, ipiv, work, &_lwork, info);
+}
+
+/* spttrf - Positive definite tridiagonal factorization (single precision) */
+/* Forward declaration */
+extern void spttrf_(const int *n, float *d, float *e, int *info);
+FBR_EXPORT void cblas_spttrf(int n, float *d, float *e, int *info) {
+    int _n = n;
+    spttrf_(&_n, d, e, info);
+}
+
+/* dpttrf - Positive definite tridiagonal factorization (double precision) */
+/* Forward declaration */
+extern void dpttrf_(const int *n, double *d, double *e, int *info);
+FBR_EXPORT void cblas_dpttrf(int n, double *d, double *e, int *info) {
+    int _n = n;
+    dpttrf_(&_n, d, e, info);
+}
+
+/* spttrs - Solve positive definite tridiagonal system (single precision) */
+/* Forward declaration */
+extern void spttrs_(const int *n, const int *nrhs, const float *d, const float *e,
+                    float *B, const int *ldb, int *info);
+FBR_EXPORT void cblas_spttrs(int n, int nrhs, const float *d, const float *e,
+                              float *B, int ldb, int *info) {
+    int _n = n;
+    int _nrhs = nrhs;
+    int _ldb = ldb;
+    spttrs_(&_n, &_nrhs, d, e, B, &_ldb, info);
+}
+
+/* dpttrs - Solve positive definite tridiagonal system (double precision) */
+/* Forward declaration */
+extern void dpttrs_(const int *n, const int *nrhs, const double *d, const double *e,
+                    double *B, const int *ldb, int *info);
+FBR_EXPORT void cblas_dpttrs(int n, int nrhs, const double *d, const double *e,
+                              double *B, int ldb, int *info) {
+    int _n = n;
+    int _nrhs = nrhs;
+    int _ldb = ldb;
+    dpttrs_(&_n, &_nrhs, d, e, B, &_ldb, info);
+}
+
+/* sgtcon - Condition number estimate for general tridiagonal matrix (single) */
+/* Forward declaration */
+extern void sgtcon_(const char *norm, const int *n, const float *dl, const float *d,
+                    const float *du, const float *du2, const int *ipiv,
+                    const float *anorm, float *rcond, float *work, int *iwork, int *info);
+FBR_EXPORT void cblas_sgtcon(char norm, int n, const float *dl, const float *d,
+                              const float *du, const float *du2, const int *ipiv,
+                              float anorm, float *rcond, float *work, int *iwork, int *info) {
+    int _n = n;
+    sgtcon_(&norm, &_n, dl, d, du, du2, ipiv, &anorm, rcond, work, iwork, info);
+}
+
+/* dgtcon - Condition number estimate for general tridiagonal matrix (double) */
+/* Forward declaration */
+extern void dgtcon_(const char *norm, const int *n, const double *dl, const double *d,
+                    const double *du, const double *du2, const int *ipiv,
+                    const double *anorm, double *rcond, double *work, int *iwork, int *info);
+FBR_EXPORT void cblas_dgtcon(char norm, int n, const double *dl, const double *d,
+                              const double *du, const double *du2, const int *ipiv,
+                              double anorm, double *rcond, double *work, int *iwork, int *info) {
+    int _n = n;
+    dgtcon_(&norm, &_n, dl, d, du, du2, ipiv, &anorm, rcond, work, iwork, info);
+}
