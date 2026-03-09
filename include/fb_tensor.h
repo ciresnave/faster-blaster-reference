@@ -283,6 +283,49 @@ FBR_EXPORT fb_status_t fb_reduce_unified(int ndim, const int *shape,
                                int reduce_op,   /* fb_reduce_op_t */
                                float *output);
 
+/* =========================================================================
+ * Phase 8.4: CP and Tucker Tensor Decompositions
+ * ========================================================================= */
+
+/**
+ * CP (CANDECOMP/PARAFAC) decomposition — float, 3-D tensor
+ * T ≈ sum_{r=1}^R  factors[0][:,r] ⊗ factors[1][:,r] ⊗ factors[2][:,r]
+ * Uses alternating least squares (ALS).
+ * @param tensor   input I×J×K tensor (row-major)
+ * @param shape    {I, J, K}
+ * @param rank     number of CP components R
+ * @param max_iter maximum ALS iterations
+ * @param tol      relative residual convergence threshold (0 = no check)
+ * @param factors  preallocated factor matrices: factors[d] has shape[d]*rank floats
+ */
+FBR_EXPORT fb_status_t fb_tensor_cp_decomp(
+    const float *tensor, const int *shape, int rank,
+    int max_iter, float tol, float **factors);
+
+/** Double-precision variant of fb_tensor_cp_decomp */
+FBR_EXPORT fb_status_t fb_tensor_cp_decomp_d(
+    const double *tensor, const int *shape, int rank,
+    int max_iter, double tol, double **factors);
+
+/**
+ * Tucker decomposition via HOSVD — float, 3-D tensor
+ * T ≈ core ×1 factors[0] ×2 factors[1] ×3 factors[2]
+ * Uses power iteration to find factor matrices.
+ * @param tensor   input I×J×K tensor
+ * @param shape    {I, J, K}
+ * @param ranks    {R1, R2, R3} target Tucker multilinear rank
+ * @param core     preallocated R1×R2×R3 core tensor
+ * @param factors  preallocated factor matrices: factors[d] has shape[d]*ranks[d] floats
+ */
+FBR_EXPORT fb_status_t fb_tensor_tucker_decomp(
+    const float *tensor, const int *shape, const int *ranks,
+    float *core, float **factors);
+
+/** Double-precision variant of fb_tensor_tucker_decomp */
+FBR_EXPORT fb_status_t fb_tensor_tucker_decomp_d(
+    const double *tensor, const int *shape, const int *ranks,
+    double *core, double **factors);
+
 #ifdef __cplusplus
 }
 #endif
