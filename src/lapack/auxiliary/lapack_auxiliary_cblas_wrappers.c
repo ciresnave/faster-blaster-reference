@@ -2474,3 +2474,68 @@ FBR_EXPORT void cblas_ztgex2(int wantq, int wantz, int n, double _Complex *a, in
     ztgex2(&_wantq, &_wantz, &_n, a, &_lda, b, &_ldb, q, &_ldq, z, &_ldz, &_j1, info);
 }
 
+/* ===== Phase 5 Batch 2: Missing auxiliary wrappers ===== */
+
+/* zlacon */
+/* Forward declaration */
+extern void zlacon_(int *n, double *v, double *x, double *est, int *kase);
+FBR_EXPORT void cblas_zlacon(int n, double *v, double *x, double *est, int *kase) {
+    int _n = n;
+    zlacon_(&_n, v, x, est, kase);
+}
+
+/* clanhs */
+/* Forward declaration */
+extern float clanhs_(char *norm, int *n, float _Complex *a, int *lda, float *work);
+FBR_EXPORT float cblas_clanhs(char norm, int n, float _Complex *a, int lda, float *work) {
+    int _n = n;
+    int _lda = lda;
+    return clanhs_(&norm, &_n, a, &_lda, work);
+}
+
+/* clasr */
+/* Forward declaration */
+extern void clasr_(char *side, char *pivot, char *direct, int *m, int *n,
+                   float *c, float *s, float _Complex *a, int *lda);
+FBR_EXPORT void cblas_clasr(char side, char pivot, char direct, int m, int n,
+                             float *c, float *s, float _Complex *a, int lda) {
+    int _m = m;
+    int _n = n;
+    int _lda = lda;
+    clasr_(&side, &pivot, &direct, &_m, &_n, c, s, a, &_lda);
+}
+
+/* zlasr */
+/* Forward declaration */
+extern void zlasr_(char *side, char *pivot, char *direct, int *m, int *n,
+                   double *c, double *s, double _Complex *a, int *lda);
+FBR_EXPORT void cblas_zlasr(char side, char pivot, char direct, int m, int n,
+                             double *c, double *s, double _Complex *a, int lda) {
+    int _m = m;
+    int _n = n;
+    int _lda = lda;
+    zlasr_(&side, &pivot, &direct, &_m, &_n, c, s, a, &_lda);
+}
+
+/* clar2v */
+/* Forward declaration */
+extern void clar2v_(int *n, float _Complex *x, float _Complex *y, float _Complex *z,
+                    int *incx, float *c, float _Complex *s, int *incc);
+FBR_EXPORT void cblas_clar2v(int n, float _Complex *x, float _Complex *y, float _Complex *z,
+                              int incx, float *c, float _Complex *s, int *incc) {
+    int _n = n;
+    int _incx = incx;
+    clar2v_(&_n, x, y, z, &_incx, c, s, incc);
+}
+
+/* zlar2v */
+/* Forward declaration */
+extern void zlar2v_(int *n, double _Complex *x, double _Complex *y, double _Complex *z,
+                    int *incx, double *c, double _Complex *s, int *incc);
+FBR_EXPORT void cblas_zlar2v(int n, double _Complex *x, double _Complex *y, double _Complex *z,
+                              int incx, double *c, double _Complex *s, int *incc) {
+    int _n = n;
+    int _incx = incx;
+    zlar2v_(&_n, x, y, z, &_incx, c, s, incc);
+}
+
