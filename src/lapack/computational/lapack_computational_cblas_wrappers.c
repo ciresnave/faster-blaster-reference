@@ -1041,10 +1041,10 @@ FBR_EXPORT void cblas_dgghrd(int *info) {
 }
 
 /* dgtsv */
-/* Forward declaration */
-extern void dgtsv_();
-FBR_EXPORT void cblas_dgtsv(void) {
-    dgtsv_();
+extern void dgtsv_(int *n, int *nrhs, double *dl, double *d, double *du, double *b, int *ldb, int *info);
+FBR_EXPORT void cblas_dgtsv(int n, int nrhs, double *dl, double *d, double *du, double *b, int ldb, int *info) {
+    int _n = n, _nrhs = nrhs, _ldb = ldb;
+    dgtsv_(&_n, &_nrhs, dl, d, du, b, &_ldb, info);
 }
 
 /* dgttrf */
@@ -1931,10 +1931,10 @@ FBR_EXPORT void cblas_sgghrd(int *info) {
 }
 
 /* sgtsv */
-/* Forward declaration */
-extern void sgtsv_();
-FBR_EXPORT void cblas_sgtsv(void) {
-    sgtsv_();
+extern void sgtsv_(int *n, int *nrhs, float *dl, float *d, float *du, float *b, int *ldb, int *info);
+FBR_EXPORT void cblas_sgtsv(int n, int nrhs, float *dl, float *d, float *du, float *b, int ldb, int *info) {
+    int _n = n, _nrhs = nrhs, _ldb = ldb;
+    sgtsv_(&_n, &_nrhs, dl, d, du, b, &_ldb, info);
 }
 
 /* sgttrf */
