@@ -319,6 +319,55 @@ FBR_EXPORT fb_status_t fb_tanh_backward(int n, const float *dy, const float *y, 
     for(int i=0;i<n;i++) dx[i] = dy[i] * (1.0f - y[i] * y[i]);
     return FB_STATUS_SUCCESS;
 }
+/* ELU: f(x) = x if x>=0, alpha*(exp(x)-1) otherwise
+ * f'(x) = 1 if x>=0, alpha*exp(x) otherwise  (== f(x) + alpha when x<0) */
+FBR_EXPORT fb_status_t fb_elu_backward(int n, const float *dy, const float *x, float *dx, float alpha) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = dy[i] * (x[i] >= 0.0f ? 1.0f : alpha * expf(x[i]));
+    return FB_STATUS_SUCCESS;
+}
+/* GELU: f'(x) = Phi(x) + x*phi(x)  where Phi=CDF, phi=PDF of std-normal
+ *   = 0.5*(1+erf(x/sqrt2)) + x*exp(-0.5*x^2)/sqrt(2*pi) */
+FBR_EXPORT fb_status_t fb_gelu_backward(int n, const float *dy, const float *x, float *dx) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    static const float inv_sqrt2    = 0.70710678118f; /* 1/sqrt(2)     */
+    static const float inv_sqrt2pi  = 0.39894228040f; /* 1/sqrt(2*pi)  */
+    for(int i=0;i<n;i++) {
+        float cdf = 0.5f * (1.0f + erff(x[i] * inv_sqrt2));
+        float pdf = expf(-0.5f * x[i] * x[i]) * inv_sqrt2pi;
+        dx[i] = dy[i] * (cdf + x[i] * pdf);
+    }
+    return FB_STATUS_SUCCESS;
+}
+/* Swish: f(x) = x*sigmoid(x)
+ * f'(x) = sigmoid(x) + x*sigmoid(x)*(1-sigmoid(x))
+ *       = sigmoid(x) * (1 + x*(1-sigmoid(x))) */
+FBR_EXPORT fb_status_t fb_swish_backward(int n, const float *dy, const float *x, float *dx) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) {
+        float sg = _sigmoid(x[i]);
+        dx[i] = dy[i] * (sg * (1.0f + x[i] * (1.0f - sg)));
+    }
+    return FB_STATUS_SUCCESS;
+}
+/* Mish: f(x) = x*tanh(softplus(x))
+ * f'(x) = tanh(sp) + x*(1-tanh^2(sp))*sigmoid(x)  where sp=softplus(x) */
+FBR_EXPORT fb_status_t fb_mish_backward(int n, const float *dy, const float *x, float *dx) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) {
+        float sp  = _softplus(x[i]);
+        float tsp = tanhf(sp);
+        float sg  = _sigmoid(x[i]);
+        dx[i] = dy[i] * (tsp + x[i] * (1.0f - tsp * tsp) * sg);
+    }
+    return FB_STATUS_SUCCESS;
+}
+/* Softplus: f(x) = log1p(exp(x)),  f'(x) = sigmoid(x) */
+FBR_EXPORT fb_status_t fb_softplus_backward(int n, const float *dy, const float *x, float *dx) {
+    if(!dy||!x||!dx||n<=0) return FB_STATUS_INVALID_ARG;
+    for(int i=0;i<n;i++) dx[i] = dy[i] * _sigmoid(x[i]);
+    return FB_STATUS_SUCCESS;
+}
 
 /* =========================================================================
  * 13.4 Normalization
@@ -536,6 +585,34 @@ FBR_EXPORT fb_status_t fb_gru_forward(const float *input, const float *h0,
     return FB_STATUS_NOT_SUPPORTED; /* full GRU needs 3 gate weights — left for extension */
 }
 
+/* LSTM backward stub — gradients through 4 LSTM gates (not yet implemented) */
+FBR_EXPORT fb_status_t fb_lstm_backward(
+        const float *grad_output, const float *grad_h_n, const float *grad_c_n,
+        const float *input, const float *h0, const float *c0,
+        const float *weights, const float *bias,
+        float *grad_input, float *grad_h0, float *grad_c0, float *grad_weights, float *grad_bias,
+        int seq_len, int batch, int input_size, int hidden_size) {
+    (void)grad_output;(void)grad_h_n;(void)grad_c_n;
+    (void)input;(void)h0;(void)c0;(void)weights;(void)bias;
+    (void)grad_input;(void)grad_h0;(void)grad_c0;(void)grad_weights;(void)grad_bias;
+    (void)seq_len;(void)batch;(void)input_size;(void)hidden_size;
+    return FB_STATUS_NOT_SUPPORTED; /* BPTT through 4 gates — reserved */
+}
+
+/* GRU backward stub — gradients through 3 GRU gates (not yet implemented) */
+FBR_EXPORT fb_status_t fb_gru_backward(
+        const float *grad_output, const float *grad_h_n,
+        const float *input, const float *h0,
+        const float *weights, const float *bias,
+        float *grad_input, float *grad_h0, float *grad_weights, float *grad_bias,
+        int seq_len, int batch, int input_size, int hidden_size) {
+    (void)grad_output;(void)grad_h_n;
+    (void)input;(void)h0;(void)weights;(void)bias;
+    (void)grad_input;(void)grad_h0;(void)grad_weights;(void)grad_bias;
+    (void)seq_len;(void)batch;(void)input_size;(void)hidden_size;
+    return FB_STATUS_NOT_SUPPORTED; /* BPTT through 3 gates — reserved */
+}
+
 /* =========================================================================
  * 13.8 Attention
  * ========================================================================= */
@@ -606,6 +683,114 @@ FBR_EXPORT fb_status_t fb_flash_attention_forward(const float *Q, const float *K
                                         int seq_len, int head_dim) {
     /* Reference: same as scaled dot product — flash is an IO-optimization */
     return fb_scaled_dot_product_attention(Q, K, V, output, batch, heads, seq_len, head_dim);
+}
+
+/* Flash / scaled-dot-product attention backward
+ * Computes gradients of Q, K, V given grad_output.
+ * Forward: O = softmax(Q*K^T/sqrt(d)) * V
+ * dV = A^T * dO  (A = softmax weights)
+ * dA = dO * V^T
+ * dS = dA * softmax'(S)  (S = Q*K^T/sqrt(d))
+ * dQ = dS * K / sqrt(d),  dK = dS^T * Q / sqrt(d)
+ */
+FBR_EXPORT fb_status_t fb_flash_attention_backward(
+        const float *Q, const float *K, const float *V,
+        const float *output, const float *grad_output,
+        float *grad_Q, float *grad_K, float *grad_V,
+        int batch, int heads, int seq_len, int head_dim) {
+    if(!Q||!K||!V||!output||!grad_output||!grad_Q||!grad_K||!grad_V) return FB_STATUS_INVALID_ARG;
+    if(batch<=0||heads<=0||seq_len<=0||head_dim<=0) return FB_STATUS_INVALID_ARG;
+    float scale = 1.0f / sqrtf((float)head_dim);
+    int S = seq_len, D = head_dim;
+
+    float *attn = (float *)malloc((size_t)(batch * heads * S * S) * sizeof(float));
+    if(!attn) return FB_STATUS_ALLOC_FAILED;
+
+    /* Re-compute attention weights (forward pass) */
+    for(int n = 0; n < batch; n++) {
+        for(int h = 0; h < heads; h++) {
+            const float *q = Q      + (n * heads + h) * S * D;
+            const float *k = K      + (n * heads + h) * S * D;
+            float *a       = attn   + (n * heads + h) * S * S;
+            for(int i = 0; i < S; i++) {
+                for(int j = 0; j < S; j++) {
+                    double dot = 0.0, kc_v = 0.0;
+                    for(int d = 0; d < D; d++) { KAHAN_STEP(dot, kc_v, (double)q[i*D+d] * k[j*D+d]); }
+                    a[i*S+j] = (float)(dot * scale);
+                }
+                float mx = a[i*S];
+                for(int j = 1; j < S; j++) { if(a[i*S+j] > mx) mx = a[i*S+j]; }
+                float sm = 0.0f;
+                for(int j = 0; j < S; j++) { a[i*S+j] = expf(a[i*S+j] - mx); sm += a[i*S+j]; }
+                for(int j = 0; j < S; j++) { a[i*S+j] /= sm; }
+            }
+        }
+    }
+
+    /* Zero grad outputs */
+    memset(grad_Q, 0, (size_t)(batch * heads * S * D) * sizeof(float));
+    memset(grad_K, 0, (size_t)(batch * heads * S * D) * sizeof(float));
+    memset(grad_V, 0, (size_t)(batch * heads * S * D) * sizeof(float));
+
+    for(int n = 0; n < batch; n++) {
+        for(int h = 0; h < heads; h++) {
+            const float *q  = Q          + (n * heads + h) * S * D;
+            const float *k  = K          + (n * heads + h) * S * D;
+            const float *v  = V          + (n * heads + h) * S * D;
+            const float *a  = attn       + (n * heads + h) * S * S;
+            const float *dO = grad_output+ (n * heads + h) * S * D;
+            float *dQ = grad_Q + (n * heads + h) * S * D;
+            float *dK = grad_K + (n * heads + h) * S * D;
+            float *dV = grad_V + (n * heads + h) * S * D;
+
+            /* dV = A^T * dO  [S x D] */
+            for(int j = 0; j < S; j++) {
+                for(int d = 0; d < D; d++) {
+                    double acc = 0.0, kc_v = 0.0;
+                    for(int i = 0; i < S; i++) { KAHAN_STEP(acc, kc_v, (double)a[i*S+j] * dO[i*D+d]); }
+                    dV[j*D+d] += (float)acc;
+                }
+            }
+
+            /* dA = dO * V^T  [S x S], then softmax backward → dS */
+            float *dA = (float *)malloc((size_t)(S * S) * sizeof(float));
+            if(!dA) { free(attn); return FB_STATUS_ALLOC_FAILED; }
+            for(int i = 0; i < S; i++) {
+                for(int j = 0; j < S; j++) {
+                    double acc = 0.0, kc_v = 0.0;
+                    for(int d = 0; d < D; d++) { KAHAN_STEP(acc, kc_v, (double)dO[i*D+d] * v[j*D+d]); }
+                    dA[i*S+j] = (float)acc;
+                }
+                /* softmax backward: dS[i,j] = A[i,j]*(dA[i,j] - sum_k(A[i,k]*dA[i,k])) */
+                double dot = 0.0, kc_v = 0.0;
+                for(int j = 0; j < S; j++) { KAHAN_STEP(dot, kc_v, (double)a[i*S+j] * dA[i*S+j]); }
+                for(int j = 0; j < S; j++) {
+                    dA[i*S+j] = a[i*S+j] * (dA[i*S+j] - (float)dot);
+                }
+            }
+
+            /* dQ = dS * K * scale   [S x D] */
+            for(int i = 0; i < S; i++) {
+                for(int d = 0; d < D; d++) {
+                    double acc = 0.0, kc_v = 0.0;
+                    for(int j = 0; j < S; j++) { KAHAN_STEP(acc, kc_v, (double)dA[i*S+j] * k[j*D+d]); }
+                    dQ[i*D+d] += (float)(acc * scale);
+                }
+            }
+
+            /* dK = dS^T * Q * scale   [S x D] */
+            for(int j = 0; j < S; j++) {
+                for(int d = 0; d < D; d++) {
+                    double acc = 0.0, kc_v = 0.0;
+                    for(int i = 0; i < S; i++) { KAHAN_STEP(acc, kc_v, (double)dA[i*S+j] * q[i*D+d]); }
+                    dK[j*D+d] += (float)(acc * scale);
+                }
+            }
+            free(dA);
+        }
+    }
+    free(attn);
+    return FB_STATUS_SUCCESS;
 }
 
 /* =========================================================================

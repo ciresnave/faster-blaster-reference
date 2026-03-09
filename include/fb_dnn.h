@@ -87,6 +87,38 @@ FBR_EXPORT fb_status_t fb_dnn_softplus(int n, const float *input, float *output)
 
 FBR_EXPORT fb_status_t fb_dnn_relu_backward(int n, const float *input, const float *grad_out, float *grad_input);
 
+/* Activation backward passes (gradient through activation) — fb_* naming matches fb_dnn.c */
+FBR_EXPORT fb_status_t fb_relu_backward     (int n, const float *dy, const float *x, float *dx);
+FBR_EXPORT fb_status_t fb_leaky_relu_backward(int n, const float *dy, const float *x, float *dx, float neg_slope);
+FBR_EXPORT fb_status_t fb_sigmoid_backward  (int n, const float *dy, const float *y, float *dx);
+FBR_EXPORT fb_status_t fb_tanh_backward     (int n, const float *dy, const float *y, float *dx);
+FBR_EXPORT fb_status_t fb_elu_backward      (int n, const float *dy, const float *x, float *dx, float alpha);
+FBR_EXPORT fb_status_t fb_gelu_backward     (int n, const float *dy, const float *x, float *dx);
+FBR_EXPORT fb_status_t fb_swish_backward    (int n, const float *dy, const float *x, float *dx);
+FBR_EXPORT fb_status_t fb_mish_backward     (int n, const float *dy, const float *x, float *dx);
+FBR_EXPORT fb_status_t fb_softplus_backward (int n, const float *dy, const float *x, float *dx);
+
+/* LSTM / GRU backward (stub — returns NOT_SUPPORTED until forward is implemented) */
+FBR_EXPORT fb_status_t fb_lstm_backward(
+        const float *grad_output, const float *grad_h_n, const float *grad_c_n,
+        const float *input, const float *h0, const float *c0,
+        const float *weights, const float *bias,
+        float *grad_input, float *grad_h0, float *grad_c0, float *grad_weights, float *grad_bias,
+        int seq_len, int batch, int input_size, int hidden_size);
+FBR_EXPORT fb_status_t fb_gru_backward(
+        const float *grad_output, const float *grad_h_n,
+        const float *input, const float *h0,
+        const float *weights, const float *bias,
+        float *grad_input, float *grad_h0, float *grad_weights, float *grad_bias,
+        int seq_len, int batch, int input_size, int hidden_size);
+
+/* Flash / scaled-dot-product attention backward */
+FBR_EXPORT fb_status_t fb_flash_attention_backward(
+        const float *Q, const float *K, const float *V,
+        const float *output, const float *grad_output,
+        float *grad_Q, float *grad_K, float *grad_V,
+        int batch, int heads, int seq_len, int head_dim);
+
 /* =========================================================================
  * 13.4 Normalization (aliases — implemented via fb_normalize_unified stub)
  * ========================================================================= */

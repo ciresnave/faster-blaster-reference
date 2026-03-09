@@ -467,3 +467,174 @@ FBR_EXPORT fb_status_t fb_prim_scatter(int n, const float *input, const int *ind
     }
     return FB_STATUS_SUCCESS;
 }
+
+/* =========================================================================
+ * 11.12 Fill / Sequence / Generate
+ * ========================================================================= */
+
+/** fb_prim_fill — fill every element with a constant value */
+FBR_EXPORT fb_status_t fb_prim_fill(int n, float *output, float value) {
+    if (!output || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) { output[i] = value; }
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_sequence — output[i] = init + i*step (arithmetic sequence) */
+FBR_EXPORT fb_status_t fb_prim_sequence(int n, float *output, float init, float step) {
+    if (!output || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) { output[i] = init + (float)i * step; }
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_generate — fill using a generator callback: output[i] = gen(i) */
+FBR_EXPORT fb_status_t fb_prim_generate(int n, float *output, float (*gen)(int)) {
+    if (!output || !gen || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) { output[i] = gen(i); }
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 11.13 Count / Find
+ * ========================================================================= */
+
+/** fb_prim_count — count elements equal to target */
+FBR_EXPORT fb_status_t fb_prim_count(int n, const float *input, float target, int *count) {
+    if (!input || !count || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    int c = 0;
+    for (int i = 0; i < n; i++) { if (input[i] == target) { c++; } }
+    *count = c;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_count_if — count elements satisfying predicate */
+FBR_EXPORT fb_status_t fb_prim_count_if(int n, const float *input, int *count, fb_prim_pred_float_f pred) {
+    if (!input || !count || !pred || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    int c = 0;
+    for (int i = 0; i < n; i++) { if (pred(input[i])) { c++; } }
+    *count = c;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_find — return first index where input[i] == target, or -1 */
+FBR_EXPORT fb_status_t fb_prim_find(int n, const float *input, float target, int *idx) {
+    if (!input || !idx || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) {
+        if (input[i] == target) { *idx = i; return FB_STATUS_SUCCESS; }
+    }
+    *idx = -1;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 11.14 Binary Search (sorted arrays)
+ * ========================================================================= */
+
+/** fb_prim_binary_search — sets *found=1 if target in sorted array, else 0 */
+FBR_EXPORT fb_status_t fb_prim_binary_search(int n, const float *sorted_input, float target, int *found) {
+    if (!sorted_input || !found || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (sorted_input[mid] == target) { *found = 1; return FB_STATUS_SUCCESS; }
+        if (sorted_input[mid] < target) { lo = mid + 1; }
+        else                            { hi = mid - 1; }
+    }
+    *found = 0;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_lower_bound — first index i where sorted_input[i] >= target */
+FBR_EXPORT fb_status_t fb_prim_lower_bound(int n, const float *sorted_input, float target, int *idx) {
+    if (!sorted_input || !idx || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (sorted_input[mid] < target) { lo = mid + 1; }
+        else                            { hi = mid; }
+    }
+    *idx = lo;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_upper_bound — first index i where sorted_input[i] > target */
+FBR_EXPORT fb_status_t fb_prim_upper_bound(int n, const float *sorted_input, float target, int *idx) {
+    if (!sorted_input || !idx || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (sorted_input[mid] <= target) { lo = mid + 1; }
+        else                             { hi = mid; }
+    }
+    *idx = lo;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 11.15 Set Operations (sorted arrays)
+ * ========================================================================= */
+
+/** fb_prim_set_union — sorted merge union of a[0..na) and b[0..nb) */
+FBR_EXPORT fb_status_t fb_prim_set_union(const float *a, int na, const float *b, int nb, float *out, int *out_n) {
+    if (!a || !b || !out || !out_n || na < 0 || nb < 0) { return FB_STATUS_INVALID_ARG; }
+    int i = 0, j = 0, k = 0;
+    while (i < na && j < nb) {
+        if      (a[i] < b[j]) { out[k++] = a[i++]; }
+        else if (b[j] < a[i]) { out[k++] = b[j++]; }
+        else                  { out[k++] = a[i++]; j++; } /* equal: emit once */
+    }
+    while (i < na) { out[k++] = a[i++]; }
+    while (j < nb) { out[k++] = b[j++]; }
+    *out_n = k;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_set_intersection — elements common to both sorted arrays */
+FBR_EXPORT fb_status_t fb_prim_set_intersection(const float *a, int na, const float *b, int nb, float *out, int *out_n) {
+    if (!a || !b || !out || !out_n || na < 0 || nb < 0) { return FB_STATUS_INVALID_ARG; }
+    int i = 0, j = 0, k = 0;
+    while (i < na && j < nb) {
+        if      (a[i] < b[j]) { i++; }
+        else if (b[j] < a[i]) { j++; }
+        else                  { out[k++] = a[i++]; j++; }
+    }
+    *out_n = k;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_set_difference — elements in a[] but not in b[] */
+FBR_EXPORT fb_status_t fb_prim_set_difference(const float *a, int na, const float *b, int nb, float *out, int *out_n) {
+    if (!a || !b || !out || !out_n || na < 0 || nb < 0) { return FB_STATUS_INVALID_ARG; }
+    int i = 0, j = 0, k = 0;
+    while (i < na && j < nb) {
+        if      (a[i] < b[j]) { out[k++] = a[i++]; }
+        else if (b[j] < a[i]) { j++; }
+        else                  { i++; j++; } /* equal: skip from a */
+    }
+    while (i < na) { out[k++] = a[i++]; }
+    *out_n = k;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * 11.16 Comparison
+ * ========================================================================= */
+
+/** fb_prim_mismatch — *idx = first index where a[i] != b[i], or n if all equal */
+FBR_EXPORT fb_status_t fb_prim_mismatch(int n, const float *a, const float *b, int *idx) {
+    if (!a || !b || !idx || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) {
+        if (a[i] != b[i]) { *idx = i; return FB_STATUS_SUCCESS; }
+    }
+    *idx = n;
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_prim_equal — *result=1 if a[] == b[] element-wise, else 0 */
+FBR_EXPORT fb_status_t fb_prim_equal(int n, const float *a, const float *b, int *result) {
+    if (!a || !b || !result || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) {
+        if (a[i] != b[i]) { *result = 0; return FB_STATUS_SUCCESS; }
+    }
+    *result = 1;
+    return FB_STATUS_SUCCESS;
+}

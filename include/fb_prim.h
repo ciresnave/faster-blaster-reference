@@ -130,6 +130,45 @@ FBR_EXPORT fb_status_t fb_prim_copy_if(int n, const float *input, float *output,
 FBR_EXPORT fb_status_t fb_prim_gather(int n, const float *input, const int *indices, float *output);
 FBR_EXPORT fb_status_t fb_prim_scatter(int n, const float *input, const int *indices, float *output, int out_size);
 
+/* =========================================================================
+ * 11.12 Fill / Sequence / Generate
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_prim_fill(int n, float *output, float value);
+FBR_EXPORT fb_status_t fb_prim_sequence(int n, float *output, float init, float step);
+FBR_EXPORT fb_status_t fb_prim_generate(int n, float *output, float (*gen)(int));
+
+/* =========================================================================
+ * 11.13 Count / Find
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_prim_count(int n, const float *input, float target, int *count);
+FBR_EXPORT fb_status_t fb_prim_count_if(int n, const float *input, int *count, fb_prim_pred_float_f pred);
+FBR_EXPORT fb_status_t fb_prim_find(int n, const float *input, float target, int *idx);
+
+/* =========================================================================
+ * 11.14 Binary Search (sorted arrays)
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_prim_binary_search(int n, const float *sorted_input, float target, int *found);
+FBR_EXPORT fb_status_t fb_prim_lower_bound(int n, const float *sorted_input, float target, int *idx);
+FBR_EXPORT fb_status_t fb_prim_upper_bound(int n, const float *sorted_input, float target, int *idx);
+
+/* =========================================================================
+ * 11.15 Set Operations (sorted arrays)
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_prim_set_union(const float *a, int na, const float *b, int nb, float *out, int *out_n);
+FBR_EXPORT fb_status_t fb_prim_set_intersection(const float *a, int na, const float *b, int nb, float *out, int *out_n);
+FBR_EXPORT fb_status_t fb_prim_set_difference(const float *a, int na, const float *b, int nb, float *out, int *out_n);
+
+/* =========================================================================
+ * 11.16 Comparison
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_prim_mismatch(int n, const float *a, const float *b, int *idx);
+FBR_EXPORT fb_status_t fb_prim_equal(int n, const float *a, const float *b, int *result);
+
 #ifdef __cplusplus
 }
 #endif
