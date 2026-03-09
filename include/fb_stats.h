@@ -197,6 +197,52 @@ FBR_EXPORT fb_status_t fb_train_test_split(const float *data, const float *label
                                 int *n_train, int *n_test);
 FBR_EXPORT fb_status_t fb_kfold_split(const float *data, int n_samples, int n_folds, int *fold_indices);
 
+/* =========================================================================
+ * Phase 8.8 — Data Fitting: B-spline, Polynomial Spline, Multi-derivative
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_bspline_eval(int degree, const float *knots, const float *ctrl,
+                            int n_ctrl, float t, float *result);
+FBR_EXPORT fb_status_t fb_spline_eval_kth_derivative(const fb_spline_t *handle,
+                                          float x, int k, float *result);
+FBR_EXPORT fb_status_t fb_spline_eval_parametric(fb_spline_t * const *splines, int n_dim,
+                                      float t, float *result);
+FBR_EXPORT fb_status_t fb_polynomial_spline_fit(const float *x, const float *y, int n,
+                                     int degree, float *coef);
+FBR_EXPORT fb_status_t fb_polynomial_spline_eval(const float *coef, int degree,
+                                      float x, float *result);
+
+/* =========================================================================
+ * Phase 8.9 — Data Analytics & ML
+ * ========================================================================= */
+
+FBR_EXPORT fb_status_t fb_silhouette_score(const float *data, const int *labels,
+                                int n_samples, int n_features, float *score);
+FBR_EXPORT fb_status_t fb_sgd_linear_fit(const float *X, const float *y,
+                               int n_samples, int n_features,
+                               int max_iter, float lr, int batch_size,
+                               float *coef, float *intercept);
+FBR_EXPORT fb_status_t fb_pca_incremental_fit(const float *data, int n_samples, int n_features,
+                                   int n_components, int batch_size, fb_pca_model_t **model);
+FBR_EXPORT fb_status_t fb_pca_kernel_fit(const float *data, int n_samples, int n_features,
+                               int n_components, float gamma, fb_pca_model_t **model);
+FBR_EXPORT fb_status_t fb_gmm_fit(const float *data, int n_samples, int n_features,
+                        int n_components, int max_iter, float tol,
+                        float *weights, float *means, float *variances);
+FBR_EXPORT fb_status_t fb_spectral_clustering_fit(const float *data, int n_samples,
+                                       int n_features, int n_clusters, float sigma,
+                                       int max_iter, int *labels);
+FBR_EXPORT fb_status_t fb_random_forest_fit(const float *X, const float *y,
+                                 int n_samples, int n_features, int n_trees,
+                                 int max_depth, fb_tree_model_t **model);
+FBR_EXPORT fb_status_t fb_gradient_boosting_fit(const float *X, const float *y,
+                                     int n_samples, int n_features,
+                                     int n_estimators, float learning_rate,
+                                     int max_depth, fb_tree_model_t **model);
+FBR_EXPORT fb_status_t fb_decision_tree_prune(fb_tree_model_t *model,
+                                   const float *X_val, const float *y_val,
+                                   int n_val, float ccp_alpha);
+
 #ifdef __cplusplus
 }
 #endif

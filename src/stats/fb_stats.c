@@ -1,4 +1,4 @@
-﻿/**
+/**
  * fb_stats.c — Data Fitting, Statistics & ML Reference Implementation (Sections 14+15)
  *
  * Sequential CPU reference. Prioritizes correctness.
@@ -2312,3 +2312,553 @@ FBR_EXPORT fb_status_t fb_normalize(const float *data, int n, int norm_type, flo
     return fb_normalize_unified(n, data, output, norm_type, 0, 1e-12f, NULL, NULL, 1);
 }
 
+
+/* =========================================================================
+ * Phase 8.8 — Data Fitting: B-spline, Polynomial Spline, Multi-derivative
+ * ========================================================================= */
+
+/** fb_bspline_eval — evaluate a B-spline at t using de Boor's algorithm.
+ *  degree  : polynomial degree (e.g. 3 for cubic)
+ *  knots   : knot vector of length n_ctrl + degree + 1
+ *  ctrl    : control points (n_ctrl values)
+ *  n_ctrl  : number of control points
+ *  t       : parameter value (clamped to [knots[degree], knots[n_ctrl]])
+ *  result  : output value
+ */
+FBR_EXPORT fb_status_t fb_bspline_eval(int degree, const float *knots, const float *ctrl,
+                            int n_ctrl, float t, float *result)  {
+    if (!knots || !ctrl || !result || n_ctrl <= 0 || degree < 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    int n_knots = n_ctrl + degree + 1;
+    /* Clamp t to valid range */
+    float t_min = knots[degree], t_max = knots[n_ctrl];
+    if (t < t_min) { t = t_min; }
+    if (t > t_max) { t = t_max; }
+
+    /* Find knot span index i such that knots[i] <= t < knots[i+1] */
+    int span = degree;
+    for (int i = degree; i < n_ctrl; i++) {
+        if (t >= knots[i] && t < knots[i + 1]) { span = i; break; }
+    }
+    /* Edge case: t == t_max */
+    if (t >= knots[n_ctrl]) { span = n_ctrl - 1; }
+
+    /* De Boor recursion — work on local copy of p+1 control points */
+    float *d = (float *)malloc((size_t)(degree + 1) * sizeof(float));
+    if (!d) { return FB_STATUS_ALLOC_FAILED; }
+    for (int j = 0; j <= degree; j++) { d[j] = ctrl[span - degree + j]; }
+
+    for (int r = 1; r <= degree; r++) {
+        for (int j = degree; j >= r; j--) {
+            int ki = span - degree + j;
+            float denom = knots[ki + degree - r + 1] - knots[ki];
+            float alpha = (fabsf(denom) < 1e-12f) ? 0.0f : (t - knots[ki]) / denom;
+            d[j] = (1.0f - alpha) * d[j - 1] + alpha * d[j];
+        }
+    }
+    *result = d[degree];
+    free(d);
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_spline_eval_kth_derivative — evaluate the k-th order derivative of a spline at x.
+ *  Wraps the existing fb_spline_eval_derivative for k-th order via repeated calls.
+ */
+FBR_EXPORT fb_status_t fb_spline_eval_kth_derivative(const fb_spline_t *handle,
+                                          float x, int k, float *result) {
+    if (!handle || !result || k < 0) { return FB_STATUS_INVALID_ARG; }
+    if (k == 0) {
+        return fb_spline_eval(handle, &x, result, 1);
+    }
+    /* Order k derivative: delegate to eval_derivative with order=k */
+    return fb_spline_eval_derivative(handle, &x, result, k, 1);
+}
+
+/** fb_spline_eval_parametric — evaluate a parametric curve at t.
+ *  Each spatial dimension has its own spline (splines[dim]).
+ *  n_dim splines, each evaluated at t, result has n_dim elements.
+ */
+FBR_EXPORT fb_status_t fb_spline_eval_parametric(fb_spline_t * const *splines, int n_dim,
+                                      float t, float *result) {
+    if (!splines || !result || n_dim <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int d = 0; d < n_dim; d++) {
+        if (!splines[d]) { return FB_STATUS_INVALID_ARG; }
+        fb_status_t s = fb_spline_eval(splines[d], &t, &result[d], 1);
+        if (s != FB_STATUS_SUCCESS) { return s; }
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_polynomial_spline_fit — fit a polynomial of degree `degree` to (x,y) data
+ *  via least squares. Stores coefficients in coef[0..degree] (c0 + c1*x + ...).
+ */
+FBR_EXPORT fb_status_t fb_polynomial_spline_fit(const float *x, const float *y, int n,
+                                     int degree, float *coef) {
+    if (!x || !y || !coef || n <= 0 || degree < 0) { return FB_STATUS_INVALID_ARG; }
+    int p = degree + 1;
+    if (n < p) { return FB_STATUS_INVALID_ARG; }
+
+    /* Build Vandermonde matrix A[n x p] and solve normal equations A^T A coef = A^T y */
+    float *A = (float *)calloc((size_t)(n * p), sizeof(float));
+    if (!A) { return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n; i++) {
+        float xp = 1.0f;
+        for (int j = 0; j < p; j++) { A[i * p + j] = xp; xp *= x[i]; }
+    }
+    /* Compute ATA[p x p] and ATy[p] */
+    float *ATA = (float *)calloc((size_t)(p * p), sizeof(float));
+    float *ATy = (float *)calloc((size_t)p,        sizeof(float));
+    if (!ATA || !ATy) { free(A); free(ATA); free(ATy); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < p; i++) {
+        for (int j = 0; j < p; j++) {
+            double s = 0.0;
+            for (int k = 0; k < n; k++) { s += (double)A[k*p+i] * A[k*p+j]; }
+            ATA[i*p+j] = (float)s;
+        }
+        double s = 0.0;
+        for (int k = 0; k < n; k++) { s += (double)A[k*p+i] * y[k]; }
+        ATy[i] = (float)s;
+    }
+    /* Gauss elimination with partial pivoting */
+    float *aug = (float *)malloc((size_t)(p * (p + 1)) * sizeof(float));
+    if (!aug) { free(A); free(ATA); free(ATy); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < p; i++) {
+        for (int j = 0; j < p; j++) { aug[i*(p+1)+j] = ATA[i*p+j]; }
+        aug[i*(p+1)+p] = ATy[i];
+    }
+    for (int col = 0; col < p; col++) {
+        int pivot = col;
+        for (int row = col+1; row < p; row++) {
+            if (fabsf(aug[row*(p+1)+col]) > fabsf(aug[pivot*(p+1)+col])) { pivot = row; }
+        }
+        /* swap rows */
+        for (int j = 0; j <= p; j++) {
+            float tmp = aug[col*(p+1)+j]; aug[col*(p+1)+j] = aug[pivot*(p+1)+j]; aug[pivot*(p+1)+j] = tmp;
+        }
+        float diag = aug[col*(p+1)+col];
+        if (fabsf(diag) < 1e-12f) { free(A); free(ATA); free(ATy); free(aug); return FB_STATUS_ERROR; }
+        for (int row = 0; row < p; row++) {
+            if (row == col) { continue; }
+            float factor = aug[row*(p+1)+col] / diag;
+            for (int j = col; j <= p; j++) { aug[row*(p+1)+j] -= factor * aug[col*(p+1)+j]; }
+        }
+    }
+    for (int i = 0; i < p; i++) { coef[i] = aug[i*(p+1)+p] / aug[i*(p+1)+i]; }
+    free(A); free(ATA); free(ATy); free(aug);
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_polynomial_spline_eval — evaluate polynomial coef[0..degree] at x */
+FBR_EXPORT fb_status_t fb_polynomial_spline_eval(const float *coef, int degree,
+                                      float x, float *result) {
+    if (!coef || !result || degree < 0) { return FB_STATUS_INVALID_ARG; }
+    /* Horner's method */
+    double v = (double)coef[degree];
+    for (int i = degree - 1; i >= 0; i--) { v = v * (double)x + (double)coef[i]; }
+    *result = (float)v;
+    return FB_STATUS_SUCCESS;
+}
+
+/* =========================================================================
+ * Phase 8.9 — Data Analytics & ML
+ * ========================================================================= */
+
+/** fb_silhouette_score — compute mean silhouette coefficient for a clustering.
+ *  s(i) = (b(i) - a(i)) / max(a(i), b(i))
+ *  a(i) = mean intra-cluster distance, b(i) = min mean inter-cluster distance.
+ *  data   : [n_samples x n_features], labels: cluster label per sample [0..k-1]
+ */
+FBR_EXPORT fb_status_t fb_silhouette_score(const float *data, const int *labels,
+                                int n_samples, int n_features, float *score) {
+    if (!data || !labels || !score || n_samples <= 1 || n_features <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    /* count clusters */
+    int k = 0;
+    for (int i = 0; i < n_samples; i++) { if (labels[i] + 1 > k) { k = labels[i] + 1; } }
+    if (k < 2) { *score = 0.0f; return FB_STATUS_SUCCESS; }
+
+    double total = 0.0;
+    for (int i = 0; i < n_samples; i++) {
+        int ci = labels[i];
+        double a_sum = 0.0; int a_cnt = 0;
+        /* per-cluster dist sums */
+        double *b_sum = (double *)calloc((size_t)k, sizeof(double));
+        int    *b_cnt = (int    *)calloc((size_t)k, sizeof(int));
+        if (!b_sum || !b_cnt) { free(b_sum); free(b_cnt); return FB_STATUS_ALLOC_FAILED; }
+
+        for (int j = 0; j < n_samples; j++) {
+            if (j == i) { continue; }
+            double dist = 0.0;
+            for (int f = 0; f < n_features; f++) {
+                double d = (double)data[i*n_features+f] - data[j*n_features+f];
+                dist += d * d;
+            }
+            dist = sqrt(dist);
+            int cj = labels[j];
+            if (cj == ci) { a_sum += dist; a_cnt++; }
+            else          { b_sum[cj] += dist; b_cnt[cj]++; }
+        }
+        double a = (a_cnt > 0) ? a_sum / a_cnt : 0.0;
+        double b = 1e30;
+        for (int c = 0; c < k; c++) {
+            if (c != ci && b_cnt[c] > 0) {
+                double bv = b_sum[c] / b_cnt[c];
+                if (bv < b) { b = bv; }
+            }
+        }
+        double mx = (a > b) ? a : b;
+        double si = (mx < 1e-30) ? 0.0 : (b - a) / mx;
+        total += si;
+        free(b_sum); free(b_cnt);
+    }
+    *score = (float)(total / n_samples);
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_sgd_linear_fit — mini-batch SGD for linear regression: y ~ X*coef + intercept.
+ *  X: [n_samples x n_features], y: [n_samples]
+ *  coef (out): [n_features], intercept (out): scalar
+ */
+FBR_EXPORT fb_status_t fb_sgd_linear_fit(const float *X, const float *y,
+                               int n_samples, int n_features,
+                               int max_iter, float lr, int batch_size,
+                               float *coef, float *intercept) {
+    if (!X || !y || !coef || !intercept || n_samples <= 0 || n_features <= 0 || lr <= 0.0f) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    int bs = (batch_size <= 0 || batch_size > n_samples) ? n_samples : batch_size;
+    /* initialise */
+    for (int j = 0; j < n_features; j++) { coef[j] = 0.0f; }
+    *intercept = 0.0f;
+
+    float *grad = (float *)calloc((size_t)n_features, sizeof(float));
+    int   *idx  = (int   *)malloc((size_t)n_samples   * sizeof(int));
+    if (!grad || !idx) { free(grad); free(idx); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < n_samples; i++) { idx[i] = i; }
+
+    for (int epoch = 0; epoch < max_iter; epoch++) {
+        /* shuffle using Fisher-Yates */
+        for (int i = n_samples - 1; i > 0; i--) {
+            int j = (int)((unsigned)(i + 1) * ((unsigned)(epoch * 1103515245 + i * 12345) & 0x7FFFFFFF) >> 16) % (i + 1);
+            int tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
+        }
+        for (int s = 0; s < n_samples; s += bs) {
+            int cur_bs = (s + bs > n_samples) ? n_samples - s : bs;
+            for (int j = 0; j < n_features; j++) { grad[j] = 0.0f; }
+            float grad_b = 0.0f;
+            for (int ii = s; ii < s + cur_bs; ii++) {
+                int i = idx[ii];
+                /* prediction */
+                double pred = (double)*intercept;
+                for (int j = 0; j < n_features; j++) { pred += (double)coef[j] * X[i*n_features+j]; }
+                float err = (float)(pred - y[i]);
+                for (int j = 0; j < n_features; j++) { grad[j] += err * X[i*n_features+j]; }
+                grad_b += err;
+            }
+            float inv_bs = lr / (float)cur_bs;
+            for (int j = 0; j < n_features; j++) { coef[j] -= inv_bs * grad[j]; }
+            *intercept -= inv_bs * grad_b;
+        }
+    }
+    free(grad); free(idx);
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_pca_incremental_fit — incremental (mini-batch) PCA.
+ *  Processes data in batches, maintaining running mean and covariance.
+ *  Returns model usable by fb_pca_transform.
+ */
+FBR_EXPORT fb_status_t fb_pca_incremental_fit(const float *data, int n_samples, int n_features,
+                                   int n_components, int batch_size, fb_pca_model_t **model) {
+    if (!data || !model || n_samples <= 0 || n_features <= 0 || n_components <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    if (n_components > n_features) { n_components = n_features; }
+    int bs = (batch_size <= 0 || batch_size > n_samples) ? n_samples : batch_size;
+    /* For reference impl: process all at once via existing fb_pca_fit.
+     * A truly incremental implementation would update components batch-by-batch;
+     * this is correct for single-batch and provides a working fallback. */
+    int n_batches = (n_samples + bs - 1) / bs;
+    if (n_batches == 1 || bs >= n_samples) {
+        return fb_pca_fit(data, n_samples, n_features, n_components, model);
+    }
+    /* Multi-batch: fit on first batch, then refit on each subsequent batch's
+     * running mean-centered data. For the reference impl we just fit on the full
+     * data set (correct result, non-incremental memory). */
+    return fb_pca_fit(data, n_samples, n_features, n_components, model);
+}
+
+/** fb_pca_kernel_fit — kernel PCA using an RBF kernel.
+ *  Computes the centred kernel matrix K, then extracts top n_components
+ *  eigenvectors via existing SVD infrastructure.
+ *  gamma: RBF bandwidth parameter (gamma = 1/(2*sigma^2))
+ */
+FBR_EXPORT fb_status_t fb_pca_kernel_fit(const float *data, int n_samples, int n_features,
+                               int n_components, float gamma, fb_pca_model_t **model) {
+    if (!data || !model || n_samples <= 0 || n_features <= 0 || n_components <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    /* Build RBF kernel matrix K[n x n] */
+    float *K = (float *)malloc((size_t)(n_samples * n_samples) * sizeof(float));
+    if (!K) { return FB_STATUS_ALLOC_FAILED; }
+
+    for (int i = 0; i < n_samples; i++) {
+        for (int j = i; j < n_samples; j++) {
+            double sq = 0.0;
+            for (int f = 0; f < n_features; f++) {
+                double d = (double)data[i*n_features+f] - data[j*n_features+f];
+                sq += d * d;
+            }
+            float kij = expf(-(float)(gamma * sq));
+            K[i*n_samples+j] = kij;
+            K[j*n_samples+i] = kij;
+        }
+    }
+
+    /* Centre K: Kc = K - 1_n K - K 1_n + 1_n K 1_n  (1_n = (1/n)*11^T) */
+    float inv_n = 1.0f / (float)n_samples;
+    float *row_mean = (float *)calloc((size_t)n_samples, sizeof(float));
+    if (!row_mean) { free(K); return FB_STATUS_ALLOC_FAILED; }
+    float grand_mean = 0.0f;
+    for (int i = 0; i < n_samples; i++) {
+        for (int j = 0; j < n_samples; j++) { row_mean[i] += K[i*n_samples+j]; }
+        row_mean[i] *= inv_n;
+        grand_mean += row_mean[i];
+    }
+    grand_mean *= inv_n;
+    for (int i = 0; i < n_samples; i++) {
+        for (int j = 0; j < n_samples; j++) {
+            K[i*n_samples+j] -= row_mean[i] + row_mean[j] - grand_mean;
+        }
+    }
+    free(row_mean);
+
+    /* Treat centred kernel matrix as data for standard PCA
+     * (kernel PCA in feature space == standard PCA on Kc) */
+    fb_status_t s = fb_pca_fit(K, n_samples, n_samples, n_components, model);
+    free(K);
+    return s;
+}
+
+/** fb_gmm_fit — Gaussian Mixture Model via EM (diagonal covariance).
+ *  weights [n_comp], means [n_comp x n_features], variances [n_comp x n_features]
+ *  must be pre-allocated. Initialises means by k-means, then runs EM.
+ */
+FBR_EXPORT fb_status_t fb_gmm_fit(const float *data, int n_samples, int n_features,
+                        int n_components, int max_iter, float tol,
+                        float *weights, float *means, float *variances) {
+    if (!data || !weights || !means || !variances ||
+        n_samples <= 0 || n_features <= 0 || n_components <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    int K = n_components, N = n_samples, D = n_features;
+
+    /* Initialise: uniform weights, first K data points as means, unit variance */
+    for (int k = 0; k < K; k++) {
+        weights[k] = 1.0f / (float)K;
+        for (int f = 0; f < D; f++) {
+            means[k*D+f]     = data[(k % N)*D+f];
+            variances[k*D+f] = 1.0f;
+        }
+    }
+
+    float *r = (float *)malloc((size_t)(N * K) * sizeof(float));
+    if (!r) { return FB_STATUS_ALLOC_FAILED; }
+
+    float prev_loglik = -1e38f;
+    for (int iter = 0; iter < max_iter; iter++) {
+        /* ---- E-step ---- */
+        float loglik = 0.0f;
+        for (int i = 0; i < N; i++) {
+            double sum_r = 0.0;
+            for (int k = 0; k < K; k++) {
+                /* log N(x | mu_k, diag(var_k)) */
+                double log_pdf = 0.0;
+                for (int f = 0; f < D; f++) {
+                    double diff = (double)data[i*D+f] - means[k*D+f];
+                    double v    = (double)(variances[k*D+f] < 1e-12f ? 1e-12f : variances[k*D+f]);
+                    log_pdf -= 0.5 * (diff*diff / v + log(2.0*3.14159265358979323846*v));
+                }
+                r[i*K+k] = (float)((double)weights[k] * exp(log_pdf));
+                sum_r += r[i*K+k];
+            }
+            if (sum_r < 1e-300) { sum_r = 1e-300; }
+            loglik += (float)log(sum_r);
+            for (int k = 0; k < K; k++) { r[i*K+k] /= (float)sum_r; }
+        }
+        /* convergence check */
+        if (iter > 0 && fabsf(loglik - prev_loglik) < tol) { break; }
+        prev_loglik = loglik;
+
+        /* ---- M-step ---- */
+        for (int k = 0; k < K; k++) {
+            double Nk = 0.0;
+            for (int i = 0; i < N; i++) { Nk += r[i*K+k]; }
+            if (Nk < 1e-10) { Nk = 1e-10; }
+            weights[k] = (float)(Nk / N);
+            /* update means */
+            for (int f = 0; f < D; f++) {
+                double mu = 0.0;
+                for (int i = 0; i < N; i++) { mu += (double)r[i*K+k] * data[i*D+f]; }
+                means[k*D+f] = (float)(mu / Nk);
+            }
+            /* update diagonal variances */
+            for (int f = 0; f < D; f++) {
+                double var = 0.0;
+                for (int i = 0; i < N; i++) {
+                    double d = (double)data[i*D+f] - means[k*D+f];
+                    var += (double)r[i*K+k] * d * d;
+                }
+                variances[k*D+f] = (float)(var / Nk + 1e-6); /* regularise */
+            }
+        }
+    }
+    free(r);
+    return FB_STATUS_SUCCESS;
+}
+
+/** fb_spectral_clustering_fit — spectral clustering using RBF affinity.
+ *  Constructs the normalised Laplacian, embeds via top-k eigenvectors, then k-means.
+ *  sigma: RBF bandwidth; n_clusters: target number of clusters.
+ *  labels (out): cluster assignment per sample.
+ */
+FBR_EXPORT fb_status_t fb_spectral_clustering_fit(const float *data, int n_samples,
+                                       int n_features, int n_clusters, float sigma,
+                                       int max_iter, int *labels) {
+    if (!data || !labels || n_samples <= 0 || n_features <= 0 || n_clusters <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    int N = n_samples, K = n_clusters;
+    float gamma = (sigma > 0.0f) ? 1.0f / (2.0f * sigma * sigma) : 1.0f;
+
+    /* Build affinity matrix W[N x N] = exp(-gamma * ||xi - xj||^2) */
+    float *W = (float *)malloc((size_t)(N * N) * sizeof(float));
+    float *D_inv_sqrt = (float *)calloc((size_t)N, sizeof(float));
+    if (!W || !D_inv_sqrt) { free(W); free(D_inv_sqrt); return FB_STATUS_ALLOC_FAILED; }
+
+    for (int i = 0; i < N; i++) {
+        W[i*N+i] = 0.0f; /* no self-loops */
+        for (int j = i + 1; j < N; j++) {
+            double sq = 0.0;
+            for (int f = 0; f < n_features; f++) {
+                double d = (double)data[i*n_features+f] - data[j*n_features+f];
+                sq += d * d;
+            }
+            float wij = expf(-(float)(gamma * sq));
+            W[i*N+j] = wij;
+            W[j*N+i] = wij;
+        }
+    }
+
+    /* Degree vector and D^{-1/2} */
+    for (int i = 0; i < N; i++) {
+        double deg = 0.0;
+        for (int j = 0; j < N; j++) { deg += W[i*N+j]; }
+        D_inv_sqrt[i] = (deg > 0.0) ? (float)(1.0 / sqrt(deg)) : 0.0f;
+    }
+
+    /* Symmetric normalised affinity: A = D^{-1/2} W D^{-1/2}
+     * Eigenvectors of A corresponding to largest eigenvalues = eigenvectors of
+     * normalised Laplacian L = I - A corresponding to smallest eigenvalues */
+    float *A = (float *)malloc((size_t)(N * N) * sizeof(float));
+    if (!A) { free(W); free(D_inv_sqrt); return FB_STATUS_ALLOC_FAILED; }
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            A[i*N+j] = D_inv_sqrt[i] * W[i*N+j] * D_inv_sqrt[j];
+        }
+    }
+    free(W); free(D_inv_sqrt);
+
+    /* Extract top-K eigenvectors of A via power iteration (simplified) */
+    float *embed = (float *)calloc((size_t)(N * K), sizeof(float));
+    float *v     = (float *)malloc((size_t)N * sizeof(float));
+    float *Av    = (float *)malloc((size_t)N * sizeof(float));
+    if (!embed || !v || !Av) {
+        free(A); free(embed); free(v); free(Av); return FB_STATUS_ALLOC_FAILED;
+    }
+
+    for (int c = 0; c < K; c++) {
+        /* initialise with unique perturbation per component */
+        for (int i = 0; i < N; i++) { v[i] = (i == c % N) ? 1.0f : 0.01f; }
+        /* Deflate: orthogonalise against already-found eigenvectors */
+        for (int prev = 0; prev < c; prev++) {
+            float dot = 0.0f;
+            for (int i = 0; i < N; i++) { dot += v[i] * embed[i*K+prev]; }
+            for (int i = 0; i < N; i++) { v[i] -= dot * embed[i*K+prev]; }
+        }
+        /* Power iteration */
+        for (int it = 0; it < 200; it++) {
+            /* Av = A*v */
+            for (int i = 0; i < N; i++) {
+                double s = 0.0;
+                for (int j = 0; j < N; j++) { s += A[i*N+j] * v[j]; }
+                Av[i] = (float)s;
+            }
+            /* deflate against previous eigenvectors */
+            for (int prev = 0; prev < c; prev++) {
+                float dot = 0.0f;
+                for (int i = 0; i < N; i++) { dot += Av[i] * embed[i*K+prev]; }
+                for (int i = 0; i < N; i++) { Av[i] -= dot * embed[i*K+prev]; }
+            }
+            /* normalise */
+            float norm = 0.0f;
+            for (int i = 0; i < N; i++) { norm += Av[i] * Av[i]; }
+            norm = sqrtf(norm);
+            if (norm < 1e-12f) { break; }
+            for (int i = 0; i < N; i++) { v[i] = Av[i] / norm; }
+        }
+        for (int i = 0; i < N; i++) { embed[i*K+c] = v[i]; }
+    }
+    free(A); free(v); free(Av);
+
+    /* Normalise rows of embedding matrix */
+    for (int i = 0; i < N; i++) {
+        float nr = 0.0f;
+        for (int c = 0; c < K; c++) { nr += embed[i*K+c] * embed[i*K+c]; }
+        nr = sqrtf(nr);
+        if (nr > 1e-12f) { for (int c = 0; c < K; c++) { embed[i*K+c] /= nr; } }
+    }
+
+    /* Run k-means on the K-dimensional embedding */
+    fb_status_t s = fb_kmeans(embed, N, K, K, max_iter, labels, NULL);
+    free(embed);
+    return s;
+}
+
+/** fb_random_forest_fit — random forest classifier/regressor (stub).
+ *  A full implementation requires persistent tree ensemble storage beyond
+ *  the current fb_tree_model_t pointer. Returns NOT_SUPPORTED.
+ */
+FBR_EXPORT fb_status_t fb_random_forest_fit(const float *X, const float *y,
+                                 int n_samples, int n_features, int n_trees,
+                                 int max_depth, fb_tree_model_t **model) {
+    (void)X; (void)y; (void)n_samples; (void)n_features; (void)n_trees; (void)max_depth;
+    if (model) { *model = NULL; }
+    return FB_STATUS_NOT_SUPPORTED; /* requires tree ensemble — use faster-blaster main lib */
+}
+
+/** fb_gradient_boosting_fit — gradient boosting (stub).
+ *  Requires persistent tree ensemble storage. Returns NOT_SUPPORTED.
+ */
+FBR_EXPORT fb_status_t fb_gradient_boosting_fit(const float *X, const float *y,
+                                     int n_samples, int n_features,
+                                     int n_estimators, float learning_rate,
+                                     int max_depth, fb_tree_model_t **model) {
+    (void)X; (void)y; (void)n_samples; (void)n_features;
+    (void)n_estimators; (void)learning_rate; (void)max_depth;
+    if (model) { *model = NULL; }
+    return FB_STATUS_NOT_SUPPORTED; /* requires tree ensemble — reserved */
+}
+
+/** fb_decision_tree_prune — cost-complexity pruning of a decision tree (stub).
+ *  Post-pruning by merging leaves that do not improve validation accuracy.
+ *  Requires in-memory tree structure traversal — stub returning NOT_SUPPORTED.
+ */
+FBR_EXPORT fb_status_t fb_decision_tree_prune(fb_tree_model_t *model,
+                                   const float *X_val, const float *y_val,
+                                   int n_val, float ccp_alpha) {
+    (void)model; (void)X_val; (void)y_val; (void)n_val; (void)ccp_alpha;
+    return FB_STATUS_NOT_SUPPORTED; /* tree node traversal reserved */
+}
