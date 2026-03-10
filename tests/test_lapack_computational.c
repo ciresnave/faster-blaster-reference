@@ -97,6 +97,28 @@ extern int cblas_zsytrs(int layout, int uplo, int n, int nrhs,
                         const double _Complex *a, int lda, const int *ipiv,
                         double _Complex *b, int ldb);
 
+/* LU system solve (after GETRF) */
+extern int cblas_sgetrs(int layout, int trans, int n, int nrhs,
+                        const float  *a, int lda, const int *ipiv, float  *b, int ldb);
+extern int cblas_dgetrs(int layout, int trans, int n, int nrhs,
+                        const double *a, int lda, const int *ipiv, double *b, int ldb);
+extern int cblas_cgetrs(int layout, int trans, int n, int nrhs,
+                        const float  _Complex *a, int lda, const int *ipiv,
+                        float  _Complex *b, int ldb);
+extern int cblas_zgetrs(int layout, int trans, int n, int nrhs,
+                        const double _Complex *a, int lda, const int *ipiv,
+                        double _Complex *b, int ldb);
+
+/* Cholesky system solve (after POTRF) */
+extern int cblas_spotrs(int layout, int uplo, int n, int nrhs,
+                        const float  *a, int lda, float  *b, int ldb);
+extern int cblas_dpotrs(int layout, int uplo, int n, int nrhs,
+                        const double *a, int lda, double *b, int ldb);
+extern int cblas_cpotrs(int layout, int uplo, int n, int nrhs,
+                        const float  _Complex *a, int lda, float  _Complex *b, int ldb);
+extern int cblas_zpotrs(int layout, int uplo, int n, int nrhs,
+                        const double _Complex *a, int lda, double _Complex *b, int ldb);
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -665,6 +687,135 @@ static void test_sytrs_operations(void) {
     }
 }
 
+/* =========================================================================
+ * GETRS (all 4 precisions): LU system solve (A*X=B after GETRF)
+ * row-major ldb=n: row i is at b[i*ldb+col].  b[n*ldb] total.
+ * ========================================================================= */
+static void test_getrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - GETRS (LU System Solve)");
+
+    TEST_CASE("DGETRS: Solve 2x2 diagonal system A=diag(4,3), b=[8,6]");
+    {
+        /* Expected x = [2, 2] */
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double a[4]; int ipiv[2]; double b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int r1 = cblas_dgetrf(0, n, n, a, lda, ipiv);
+        int r2 = cblas_dgetrs(0, 111, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "DGETRS: GETRF+GETRS both 0");
+        ASSERT_EQ_DBL(b[0], 2.0, 1e-10, "DGETRS b[0] == 2.0");
+        ASSERT_EQ_DBL(b[2], 2.0, 1e-10, "DGETRS b[1*ldb] == 2.0");
+    }
+
+    TEST_CASE("SGETRS: Solve 2x2 diagonal system (single precision)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float a[4]; int ipiv[2]; float b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int r1 = cblas_sgetrf(0, n, n, a, lda, ipiv);
+        int r2 = cblas_sgetrs(0, 111, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "SGETRS: GETRF+GETRS both 0");
+        ASSERT_TRUE(b[0] > 1.999f && b[0] < 2.001f, "SGETRS b[0] \u2248 2.0");
+        ASSERT_TRUE(b[2] > 1.999f && b[2] < 2.001f, "SGETRS b[1*ldb] \u2248 2.0");
+    }
+
+    TEST_CASE("CGETRS: Solve 2x2 diagonal complex system (single)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float _Complex a[4]; int ipiv[2]; float _Complex b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int r1 = cblas_cgetrf(0, n, n, a, lda, ipiv);
+        int r2 = cblas_cgetrs(0, 111, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "CGETRS: GETRF+GETRS both 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 1.99f && REALPARTF(b[0]) < 2.01f,
+                    "CGETRS b[0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTF(b[2]) > 1.99f && REALPARTF(b[2]) < 2.01f,
+                    "CGETRS b[1*ldb] real \u2248 2.0");
+    }
+
+    TEST_CASE("ZGETRS: Solve 2x2 diagonal complex system (double)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double _Complex a[4]; int ipiv[2]; double _Complex b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int r1 = cblas_zgetrf(0, n, n, a, lda, ipiv);
+        int r2 = cblas_zgetrs(0, 111, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "ZGETRS: GETRF+GETRS both 0");
+        ASSERT_TRUE(REALPARTD(b[0]) > 1.9999 && REALPARTD(b[0]) < 2.0001,
+                    "ZGETRS b[0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTD(b[2]) > 1.9999 && REALPARTD(b[2]) < 2.0001,
+                    "ZGETRS b[1*ldb] real \u2248 2.0");
+    }
+}
+
+/* =========================================================================
+ * POTRS (all 4 precisions): Cholesky system solve (A*X=B after POTRF)
+ * ========================================================================= */
+static void test_potrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - POTRS (Cholesky System Solve)");
+
+    TEST_CASE("DPOTRS: Solve 2x2 diagonal SPD system A=diag(4,3), b=[8,6]");
+    {
+        /* After POTRF (uplo='U'): a = diag(2, sqrt(3)), then POTRS gives x=[2,2] */
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double a[4]; double b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int r1 = cblas_dpotrf(0, 121, n, a, lda);  /* uplo=121='U' */
+        int r2 = cblas_dpotrs(0, 121, n, nrhs, a, lda, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "DPOTRS: POTRF+POTRS both 0");
+        ASSERT_EQ_DBL(b[0], 2.0, 1e-10, "DPOTRS b[0] == 2.0");
+        ASSERT_EQ_DBL(b[2], 2.0, 1e-10, "DPOTRS b[1*ldb] == 2.0");
+    }
+
+    TEST_CASE("SPOTRS: Solve 2x2 diagonal SPD system (single precision)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float a[4]; float b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int r1 = cblas_spotrf(0, 121, n, a, lda);
+        int r2 = cblas_spotrs(0, 121, n, nrhs, a, lda, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "SPOTRS: POTRF+POTRS both 0");
+        ASSERT_TRUE(b[0] > 1.999f && b[0] < 2.001f, "SPOTRS b[0] \u2248 2.0");
+        ASSERT_TRUE(b[2] > 1.999f && b[2] < 2.001f, "SPOTRS b[1*ldb] \u2248 2.0");
+    }
+
+    TEST_CASE("CPOTRS: Solve 2x2 diagonal Hermitian PD system (complex single)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float _Complex a[4]; float _Complex b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int r1 = cblas_cpotrf(0, 121, n, a, lda);
+        int r2 = cblas_cpotrs(0, 121, n, nrhs, a, lda, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "CPOTRS: POTRF+POTRS both 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 1.99f && REALPARTF(b[0]) < 2.01f,
+                    "CPOTRS b[0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTF(b[2]) > 1.99f && REALPARTF(b[2]) < 2.01f,
+                    "CPOTRS b[1*ldb] real \u2248 2.0");
+    }
+
+    TEST_CASE("ZPOTRS: Solve 2x2 diagonal Hermitian PD system (complex double)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double _Complex a[4]; double _Complex b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int r1 = cblas_zpotrf(0, 121, n, a, lda);
+        int r2 = cblas_zpotrs(0, 121, n, nrhs, a, lda, b, ldb);
+        ASSERT_EQ_INT(r1 | r2, 0, "ZPOTRS: POTRF+POTRS both 0");
+        ASSERT_TRUE(REALPARTD(b[0]) > 1.9999 && REALPARTD(b[0]) < 2.0001,
+                    "ZPOTRS b[0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTD(b[2]) > 1.9999 && REALPARTD(b[2]) < 2.0001,
+                    "ZPOTRS b[1*ldb] real \u2248 2.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -684,6 +835,8 @@ int main(int argc, char **argv) {
     test_gebrd_operations();
     test_ormlq_operations();
     test_sytrs_operations();
+    test_getrs_operations();
+    test_potrs_operations();
 
     print_test_summary("LAPACK Computational");
 
