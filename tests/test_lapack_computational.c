@@ -99,6 +99,21 @@ extern int cblas_zgesvd(int layout, char jobu, char jobvt, int m, int n,
                         void   *a, int lda, double *s,
                         void   *u, int ldu, void   *vt, int ldvt, double *superb);
 
+/* ORMQR/UNMQR: Apply Q from GEQRF to a matrix C. Need work buffer. */
+/* side: 141=CblasLeft, 142=CblasRight; trans: 111=NoTrans, 112=Trans, 113=ConjTrans */
+extern int cblas_sormqr(int layout, int side, int trans, int m, int n, int k,
+                        const float  *a, int lda, const float  *tau,
+                        float  *c, int ldc, float  *work, int lwork, int *info);
+extern int cblas_dormqr(int layout, int side, int trans, int m, int n, int k,
+                        const double *a, int lda, const double *tau,
+                        double *c, int ldc, double *work, int lwork, int *info);
+extern int cblas_cunmqr(int layout, int side, int trans, int m, int n, int k,
+                        const float  _Complex *a, int lda, const float  _Complex *tau,
+                        float  _Complex *c, int ldc, float  _Complex *work, int lwork, int *info);
+extern int cblas_zunmqr(int layout, int side, int trans, int m, int n, int k,
+                        const double _Complex *a, int lda, const double _Complex *tau,
+                        double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
+
 /* Symmetric indefinite solve (after SYTRF) */
 extern int cblas_ssytrs(int layout, int uplo, int n, int nrhs,
                         const float  *a, int lda, const int *ipiv, float  *b, int ldb);
@@ -888,6 +903,74 @@ static void test_hetrs_operations(void) {
 }
 
 /* =========================================================================
+ * ORMQR/UNMQR: Apply Q (or Q^T) from GEQRF to a matrix C.
+ * Test: Factor A with GEQRF, then apply Q to I to recover Q itself.
+ * Verify Q columns are unit vectors and orthogonal (Q is orthogonal/unitary).
+ * For complex (CUNMQR/ZUNMQR): use 1x1; verify |Q[0]| == 1.
+ * side=141=Left, trans=111=NoTrans; work buffer of size 32 is sufficient.
+ * ========================================================================= */
+static void test_ormqr_unmqr_operations(void) {
+    TEST_SUITE("LAPACK Computational - ORMQR/UNMQR (Apply Q from QR)");
+
+    TEST_CASE("DORMQR: Apply Q from 2x2 QR to identity — columns must be orthonormal (double)");
+    {
+        /* Factorize A col-major; then apply Q*I = Q */
+        double a[4] = {1.0, 3.0, 2.0, 4.0}; double tau[2];
+        cblas_dgeqrf(102, 2, 2, a, 2, tau);
+        double c[4] = {1.0, 0.0, 0.0, 1.0};  /* I₂ col-major */
+        double work[32]; int lwork = 32; int info;
+        cblas_dormqr(102, 141, 111, 2, 2, 2, a, 2, tau, c, 2, work, lwork, &info);
+        ASSERT_EQ_INT(info, 0, "DORMQR info==0");
+        double col1sq = c[0]*c[0] + c[1]*c[1];
+        double col2sq = c[2]*c[2] + c[3]*c[3];
+        double dot12  = c[0]*c[2] + c[1]*c[3];
+        ASSERT_EQ_DBL(col1sq, 1.0, 1e-12, "DORMQR: col1 is unit vector");
+        ASSERT_EQ_DBL(col2sq, 1.0, 1e-12, "DORMQR: col2 is unit vector");
+        ASSERT_EQ_DBL(dot12,  0.0, 1e-12, "DORMQR: columns are orthogonal");
+    }
+
+    TEST_CASE("SORMQR: Apply Q from 2x2 QR to identity — columns must be orthonormal (single)");
+    {
+        float a[4] = {1.0f, 3.0f, 2.0f, 4.0f}; float tau[2];
+        cblas_sgeqrf(102, 2, 2, a, 2, tau);
+        float c[4] = {1.0f, 0.0f, 0.0f, 1.0f};
+        float work[32]; int lwork = 32; int info;
+        cblas_sormqr(102, 141, 111, 2, 2, 2, a, 2, tau, c, 2, work, lwork, &info);
+        ASSERT_EQ_INT(info, 0, "SORMQR info==0");
+        float col1sq = c[0]*c[0] + c[1]*c[1];
+        float col2sq = c[2]*c[2] + c[3]*c[3];
+        ASSERT_TRUE(col1sq > 0.9999f && col1sq < 1.0001f, "SORMQR: col1 unit vector");
+        ASSERT_TRUE(col2sq > 0.9999f && col2sq < 1.0001f, "SORMQR: col2 unit vector");
+    }
+
+    TEST_CASE("CUNMQR: Apply unitary Q from 1x1 QR to a 1x1 matrix (complex single)");
+    {
+        float _Complex a[1]; float _Complex tau[1];
+        ((float*)&a[0])[0] = 3.0f; ((float*)&a[0])[1] = 4.0f;
+        cblas_cgeqrf(102, 1, 1, a, 1, tau);
+        float _Complex c[1]; float _Complex work[4]; int info;
+        ((float*)&c[0])[0] = 1.0f; ((float*)&c[0])[1] = 0.0f;
+        cblas_cunmqr(102, 141, 111, 1, 1, 1, a, 1, tau, c, 1, work, 4, &info);
+        ASSERT_EQ_INT(info, 0, "CUNMQR info==0");
+        float mag2 = REALPARTF(c[0])*REALPARTF(c[0]) + ((float*)&c[0])[1]*((float*)&c[0])[1];
+        ASSERT_TRUE(mag2 > 0.999f && mag2 < 1.001f, "CUNMQR |c[0]|^2 \u2248 1");
+    }
+
+    TEST_CASE("ZUNMQR: Apply unitary Q from 1x1 QR to a 1x1 matrix (complex double)");
+    {
+        double _Complex a[1]; double _Complex tau[1];
+        ((double*)&a[0])[0] = 3.0; ((double*)&a[0])[1] = 4.0;
+        cblas_zgeqrf(102, 1, 1, a, 1, tau);
+        double _Complex c[1]; double _Complex work[4]; int info;
+        ((double*)&c[0])[0] = 1.0; ((double*)&c[0])[1] = 0.0;
+        cblas_zunmqr(102, 141, 111, 1, 1, 1, a, 1, tau, c, 1, work, 4, &info);
+        ASSERT_EQ_INT(info, 0, "ZUNMQR info==0");
+        double mag2 = REALPARTD(c[0])*REALPARTD(c[0]) + ((double*)&c[0])[1]*((double*)&c[0])[1];
+        ASSERT_TRUE(mag2 > 0.9999 && mag2 < 1.0001, "ZUNMQR |c[0]|^2 \u2248 1");
+    }
+}
+
+/* =========================================================================
  * ORGQR/UNGQR: Reconstruct orthogonal/unitary Q matrix from GEQRF output.
  * Test: GEQRF a 2x2 real matrix, then ORGQR to extract Q, verify Q^T*Q = I.
  * Complex: use 1x1 — |Q[0]| == 1 after CUNGQR.
@@ -1066,6 +1149,7 @@ int main(int argc, char **argv) {
     test_trtrs_operations();
     test_syev_operations();
     test_gesvd_operations();
+    test_ormqr_unmqr_operations();
     test_orgqr_ungqr_operations();
     test_sytrd_operations();
     test_gebrd_operations();
