@@ -86,6 +86,39 @@ int zgttrs_ref(char trans, int n, int nrhs, const double _Complex *dl, const dou
                const double _Complex *du, const double _Complex *du2, const int *ipiv, double _Complex *b, int ldb,
                int *info);
 
+/* Forward declarations for posv/ptsv/pbsv/ppsv implementations */
+/* Note: spotrf_ref and dpotrf_ref are already declared above with an extra int *info param;  *       c/z potrf_ref are declared here with correct 4-param signature.                      *       Passing &(int){0} for the info arg on s/d variants is ABI-safe (arg is ignored).    */
+int spotrs_ref(char uplo, int n, const float *a, int lda, float *b, int ldb, int nrhs);
+int dpotrs_ref(char uplo, int n, const double *a, int lda, double *b, int ldb, int nrhs);
+int cpotrf_ref(char uplo, int n, float _Complex *a, int lda);
+int zpotrf_ref(char uplo, int n, double _Complex *a, int lda);
+int cpotrs_ref(char uplo, int n, const float _Complex *a, int lda, float _Complex *b, int ldb, int nrhs);
+int zpotrs_ref(char uplo, int n, const double _Complex *a, int lda, double _Complex *b, int ldb, int nrhs);
+int spttrf_ref(int n, float *d, float *e, int *info);
+int dpttrf_ref(int n, double *d, double *e, int *info);
+int cpttrf_ref(int n, float *d, float _Complex *e, int *info);
+int zpttrf_ref(int n, double *d, double _Complex *e, int *info);
+int spttrs_ref(int n, int nrhs, const float *d, const float *e, float *b, int ldb, int *info);
+int dpttrs_ref(int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info);
+int cpttrs_ref(char uplo, int n, int nrhs, const float *d, const float _Complex *e, float _Complex *b, int ldb, int *info);
+int zpttrs_ref(char uplo, int n, int nrhs, const double *d, const double _Complex *e, double _Complex *b, int ldb, int *info);
+int spbtrf_ref(char uplo, int n, int kd, float *AB, int ldab);
+int dpbtrf_ref(char uplo, int n, int kd, double *AB, int ldab);
+int cpbtrf_ref(char uplo, int n, int kd, float _Complex *AB, int ldab);
+int zpbtrf_ref(char uplo, int n, int kd, double _Complex *AB, int ldab);
+int spbtrs_ref(char uplo, int n, int kd, int nrhs, const float *AB, int ldab, float *B, int ldb);
+int dpbtrs_ref(char uplo, int n, int kd, int nrhs, const double *AB, int ldab, double *B, int ldb);
+int cpbtrs_ref(char uplo, int n, int kd, int nrhs, const float _Complex *AB, int ldab, float _Complex *B, int ldb);
+int zpbtrs_ref(char uplo, int n, int kd, int nrhs, const double _Complex *AB, int ldab, double _Complex *B, int ldb);
+int spptrf_ref(char uplo, int n, float *ap);
+int dpptrf_ref(char uplo, int n, double *ap);
+int cpptrf_ref(char uplo, int n, float _Complex *ap);
+int zpptrf_ref(char uplo, int n, double _Complex *ap);
+int spptrs_ref(char uplo, int n, int nrhs, const float *ap, float *b, int ldb);
+int dpptrs_ref(char uplo, int n, int nrhs, const double *ap, double *b, int ldb);
+int cpptrs_ref(char uplo, int n, int nrhs, const float _Complex *ap, float _Complex *b, int ldb);
+int zpptrs_ref(char uplo, int n, int nrhs, const double _Complex *ap, double _Complex *b, int ldb);
+
 /* === Wrappers === */
 
 FBR_EXPORT int cblas_cggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info) {
@@ -1011,17 +1044,12 @@ int cblas_chseqr(char job, char compz, int n, int ilo, int ihi, float _Complex *
 }
 
 
-/* cpbsv */
-/* Forward declaration */
-extern void cpbsv(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
+/* cpbsv — banded Cholesky solve, complex float */
 FBR_EXPORT void cblas_cpbsv(char uplo, int n, int kd, int nrhs, float _Complex *ab, int ldab, float _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    cpbsv(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
+    int rc = cpbtrf_ref(uplo, n, kd, ab, ldab);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = cpbtrs_ref(uplo, n, kd, nrhs, ab, ldab, b, ldb);
+    if (info) *info = rc;
 }
 
 /* cpbsvx */
@@ -1032,16 +1060,12 @@ FBR_EXPORT void cblas_cpbsvx(char fact, char uplo, int n, int kd, int nrhs, floa
 }
 
 
-/* cposv */
-/* Forward declaration */
-extern void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info);
+/* cposv — Cholesky solve, complex float */
 FBR_EXPORT void cblas_cposv(char uplo, int n, int nrhs, float _Complex *a, int lda, float _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    cposv(&_uplo, &_n, &_nrhs, a, &_lda, b, &_ldb, info);
+    int rc = cpotrf_ref(uplo, n, a, lda);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = cpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+    if (info) *info = rc;
 }
 
 /* cposvxx */
@@ -1052,15 +1076,12 @@ FBR_EXPORT void cblas_cposvxx(int n, int *info) {
 }
 
 
-/* cppsv */
-/* Forward declaration */
-extern void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
+/* cppsv — packed Cholesky solve, complex float */
 FBR_EXPORT void cblas_cppsv(char uplo, int n, int nrhs, float _Complex *ap, float _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    cppsv(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
+    int rc = cpptrf_ref(uplo, n, ap);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = cpptrs_ref(uplo, n, nrhs, ap, b, ldb);
+    if (info) *info = rc;
 }
 
 /* cppsvx */
@@ -1071,14 +1092,13 @@ FBR_EXPORT void cblas_cppsvx(char fact, char uplo, int n, int nrhs, float _Compl
 }
 
 
-/* cptsv */
-/* Forward declaration */
-extern void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
+/* cptsv — tridiagonal Hermitian PD solve, complex float */
 FBR_EXPORT void cblas_cptsv(int n, int nrhs, float *d, float _Complex *e, float _Complex *b, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    cptsv(&_n, &_nrhs, d, e, b, &_ldb, info);
+    int _info = 0;
+    cpttrf_ref(n, d, e, &_info);
+    if (_info != 0) { if (info) *info = _info; return; }
+    cpttrs_ref('L', n, nrhs, d, e, b, ldb, &_info);
+    if (info) *info = _info;
 }
 
 /* cptsvx */
@@ -1315,17 +1335,12 @@ FBR_EXPORT void cblas_dorglq(int m, int n, int k, double *a, int lda, double *ta
 }
 
 
-/* dpbsv */
-/* Forward declaration */
-extern void dpbsv(char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, int *info);
+/* dpbsv — banded Cholesky solve, real double */
 FBR_EXPORT void cblas_dpbsv(char uplo, int n, int kd, int nrhs, double *ab, int ldab, double *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    dpbsv(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
+    int rc = dpbtrf_ref(uplo, n, kd, ab, ldab);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = dpbtrs_ref(uplo, n, kd, nrhs, ab, ldab, b, ldb);
+    if (info) *info = rc;
 }
 
 /* dpbsvx */
@@ -1336,16 +1351,12 @@ FBR_EXPORT void cblas_dpbsvx(char fact, char uplo, int n, int kd, int nrhs, doub
 }
 
 
-/* dposv */
-/* Forward declaration */
-extern void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info);
+/* dposv — Cholesky solve, real double */
 FBR_EXPORT void cblas_dposv(char uplo, int n, int nrhs, double *a, int lda, double *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    dposv(&_uplo, &_n, &_nrhs, a, &_lda, b, &_ldb, info);
+    int rc = dpotrf_ref(uplo, n, a, lda, &(int){0});
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = dpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+    if (info) *info = rc;
 }
 
 /* dposvx */
@@ -1372,15 +1383,12 @@ FBR_EXPORT void cblas_dposvxx(int n, int *info) {
 }
 
 
-/* dppsv */
-/* Forward declaration */
-extern void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
+/* dppsv — packed Cholesky solve, real double */
 FBR_EXPORT void cblas_dppsv(char uplo, int n, int nrhs, double *ap, double *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    dppsv(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
+    int rc = dpptrf_ref(uplo, n, ap);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = dpptrs_ref(uplo, n, nrhs, ap, b, ldb);
+    if (info) *info = rc;
 }
 
 /* dppsvx */
@@ -1391,14 +1399,13 @@ FBR_EXPORT void cblas_dppsvx(char fact, char uplo, int n, int nrhs, double* ap, 
 }
 
 
-/* dptsv */
-/* Forward declaration */
-extern void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info);
+/* dptsv — tridiagonal SPD solve, real double */
 FBR_EXPORT void cblas_dptsv(int n, int nrhs, double *d, double *e, double *b, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    dptsv(&_n, &_nrhs, d, e, b, &_ldb, info);
+    int _info = 0;
+    dpttrf_ref(n, d, e, &_info);
+    if (_info != 0) { if (info) *info = _info; return; }
+    dpttrs_ref(n, nrhs, d, e, b, ldb, &_info);
+    if (info) *info = _info;
 }
 
 /* dptsvx */
@@ -1820,17 +1827,12 @@ FBR_EXPORT void cblas_sorglq(int m, int n, int k, float *a, int lda, float *tau,
 }
 
 
-/* spbsv */
-/* Forward declaration */
-extern void spbsv(char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info);
+/* spbsv — banded Cholesky solve, real float */
 FBR_EXPORT void cblas_spbsv(char uplo, int n, int kd, int nrhs, float *ab, int ldab, float *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    spbsv(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
+    int rc = spbtrf_ref(uplo, n, kd, ab, ldab);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = spbtrs_ref(uplo, n, kd, nrhs, ab, ldab, b, ldb);
+    if (info) *info = rc;
 }
 
 /* spbsvx */
@@ -1844,13 +1846,12 @@ FBR_EXPORT void cblas_spbsvx(char fact, char uplo, int n, int kd, int nrhs, floa
 /* sposv */
 /* Forward declaration */
 extern void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
+/* sposv — Cholesky solve, real float */
 FBR_EXPORT void cblas_sposv(char uplo, int n, int nrhs, float *a, int lda, float *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    sposv(&_uplo, &_n, &_nrhs, a, &_lda, b, &_ldb, info);
+    int rc = spotrf_ref(uplo, n, a, lda, &(int){0});
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = spotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+    if (info) *info = rc;
 }
 
 /* sposvx */
@@ -1877,15 +1878,12 @@ FBR_EXPORT void cblas_sposvxx(int n, int *info) {
 }
 
 
-/* sppsv */
-/* Forward declaration */
-extern void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
+/* sppsv — packed Cholesky solve, real float */
 FBR_EXPORT void cblas_sppsv(char uplo, int n, int nrhs, float *ap, float *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    sppsv(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
+    int rc = spptrf_ref(uplo, n, ap);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = spptrs_ref(uplo, n, nrhs, ap, b, ldb);
+    if (info) *info = rc;
 }
 
 /* sppsvx */
@@ -1896,14 +1894,13 @@ FBR_EXPORT void cblas_sppsvx(char fact, char uplo, int n, int nrhs, float* ap, f
 }
 
 
-/* sptsv */
-/* Forward declaration */
-extern void sptsv(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info);
+/* sptsv — tridiagonal SPD solve, real float */
 FBR_EXPORT void cblas_sptsv(int n, int nrhs, float *d, float *e, float *b, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    sptsv(&_n, &_nrhs, d, e, b, &_ldb, info);
+    int _info = 0;
+    spttrf_ref(n, d, e, &_info);
+    if (_info != 0) { if (info) *info = _info; return; }
+    spttrs_ref(n, nrhs, d, e, b, ldb, &_info);
+    if (info) *info = _info;
 }
 
 /* sptsvx */
@@ -2497,17 +2494,12 @@ int cblas_zhseqr(char job, char compz, int n, int ilo, int ihi, double _Complex 
 }
 
 
-/* zpbsv */
-/* Forward declaration */
-extern void zpbsv(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b, int *ldb, int *info);
+/* zpbsv — banded Cholesky solve, complex double */
 FBR_EXPORT void cblas_zpbsv(char uplo, int n, int kd, int nrhs, double _Complex *ab, int ldab, double _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    zpbsv(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
+    int rc = zpbtrf_ref(uplo, n, kd, ab, ldab);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = zpbtrs_ref(uplo, n, kd, nrhs, ab, ldab, b, ldb);
+    if (info) *info = rc;
 }
 
 /* zpbsvx */
@@ -2521,13 +2513,12 @@ FBR_EXPORT void cblas_zpbsvx(char fact, char uplo, int n, int kd, int nrhs, doub
 /* zposv */
 /* Forward declaration */
 extern void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
+/* zposv — Cholesky solve, complex double */
 FBR_EXPORT void cblas_zposv(char uplo, int n, int nrhs, double _Complex *a, int lda, double _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    zposv(&_uplo, &_n, &_nrhs, a, &_lda, b, &_ldb, info);
+    int rc = zpotrf_ref(uplo, n, a, lda);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = zpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
+    if (info) *info = rc;
 }
 
 /* zposvxx */
@@ -2538,15 +2529,12 @@ FBR_EXPORT void cblas_zposvxx(int n, int *info) {
 }
 
 
-/* zppsv */
-/* Forward declaration */
-extern void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
+/* zppsv — packed Cholesky solve, complex double */
 FBR_EXPORT void cblas_zppsv(char uplo, int n, int nrhs, double _Complex *ap, double _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    zppsv(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
+    int rc = zpptrf_ref(uplo, n, ap);
+    if (rc != 0) { if (info) *info = rc; return; }
+    rc = zpptrs_ref(uplo, n, nrhs, ap, b, ldb);
+    if (info) *info = rc;
 }
 
 /* zppsvx */
@@ -2557,14 +2545,13 @@ FBR_EXPORT void cblas_zppsvx(char fact, char uplo, int n, int nrhs, double _Comp
 }
 
 
-/* zptsv */
-/* Forward declaration */
-extern void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
+/* zptsv — tridiagonal Hermitian PD solve, complex double */
 FBR_EXPORT void cblas_zptsv(int n, int nrhs, double *d, double _Complex *e, double _Complex *b, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    zptsv(&_n, &_nrhs, d, e, b, &_ldb, info);
+    int _info = 0;
+    zpttrf_ref(n, d, e, &_info);
+    if (_info != 0) { if (info) *info = _info; return; }
+    zpttrs_ref('L', n, nrhs, d, e, b, ldb, &_info);
+    if (info) *info = _info;
 }
 
 /* zptsvx */

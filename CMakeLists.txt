@@ -492,6 +492,15 @@ endif()
 #     → FBR_EXPORT expands to __declspec(dllimport) (correct for DLL clients)
 add_library(faster_blaster_reference SHARED ${ALL_SOURCES})
 
+# On Windows, copy the DLL to tests/ after every rebuild so test executables find it.
+if(WIN32)
+    add_custom_command(TARGET faster_blaster_reference POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:faster_blaster_reference>
+            ${CMAKE_BINARY_DIR}/tests/
+        COMMENT "Copying faster_blaster_reference.dll to tests/ directory")
+endif()
+
 # Include directories
 target_include_directories(faster_blaster_reference PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
