@@ -70,20 +70,20 @@ int dgeev_ref(const char *jobvl, const char *jobvr, int n, double *a, int lda,
         if (i < n - 1) {
             double sub = a[(i + 1) + (((long)i) * ((long)lda))];
             double sup = a[i + (((long)(i + 1)) * ((long)lda))];
-            
-            if ((sub * sup) > 0.0) {
-                // Potential complex pair
+
+            if (sub != 0.0 || sup != 0.0) {
+                /* Compute eigenvalues of the 2x2 block directly */
                 double trace = a[i + (((long)i) * ((long)lda))] + a[(i + 1) + (((long)(i + 1)) * ((long)lda))];
                 double det = (a[i + (((long)i) * ((long)lda))] * a[(i + 1) + (((long)(i + 1)) * ((long)lda))]) - (sub * sup);
-                
+
                 double disc = ((trace * trace) / 4.0) - det;
                 if (disc < 0.0) {
-                    // Complex pair
+                    /* Complex conjugate pair */
                     wr[i] = trace / 2.0;
                     wi[i] = sqrt(-disc);
                     wr[i + 1] = trace / 2.0;
                     wi[i + 1] = -wi[i];
-                    i++;  // Skip next eigenvalue
+                    i++;  /* Skip next eigenvalue */
                 }
             }
         }
