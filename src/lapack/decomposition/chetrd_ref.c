@@ -10,8 +10,12 @@ void chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e
     float zero = 0.0F, one = 1.0F;
 
     *info = 0;
-    if (n <= 1)
+    if (n <= 1) {
+        /* n==1: matrix is already tridiagonal. Copy diagonal real part to d. */
+        if (n == 1)
+            d[0] = *(float *)&a[0];  /* real part of a[0,0] */
         return;
+    }
 
     /* Reduce to tridiagonal form - upper triangle */
     if (uplo == 'U' || uplo == 'u') {

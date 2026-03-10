@@ -144,6 +144,24 @@ extern int cblas_chegv(int layout, int itype, char jobz, int uplo, int n,
 extern int cblas_zhegv(int layout, int itype, char jobz, int uplo, int n,
                        double _Complex *a, int lda, double _Complex *b, int ldb, double *w);
 
+/* GEHRD: Reduce general matrix to upper Hessenberg form.
+ * ilo/ihi are 0-based in this ref (passed directly to sgehrd_ref).
+ * For n=1 with ilo=0, ihi=0: trivially returns 0, matrix unchanged. */
+extern int cblas_sgehrd(int layout, int n, int ilo, int ihi, float  *a, int lda, float  *tau);
+extern int cblas_dgehrd(int layout, int n, int ilo, int ihi, double *a, int lda, double *tau);
+extern int cblas_cgehrd(int layout, int n, int ilo, int ihi, float  _Complex *a, int lda, float  _Complex *tau);
+extern int cblas_zgehrd(int layout, int n, int ilo, int ihi, double _Complex *a, int lda, double _Complex *tau);
+
+/* HETRD: Reduce complex Hermitian matrix to real tridiagonal form.
+ * void return — check info through output parameter.
+ * uplo: 121=CblasUpper, 122=CblasLower; lwork >= max(1, n-1). */
+extern void cblas_chetrd(int layout, int uplo, int n, float  _Complex *a, int lda,
+                         float  *d, float  *e, float  _Complex *tau,
+                         float  _Complex *work, int lwork, int *info);
+extern void cblas_zhetrd(int layout, int uplo, int n, double _Complex *a, int lda,
+                         double *d, double *e, double _Complex *tau,
+                         double _Complex *work, int lwork, int *info);
+
 /* ORMQR/UNMQR: Apply Q from GEQRF to a matrix C. Need work buffer. */
 /* side: 141=CblasLeft, 142=CblasRight; trans: 111=NoTrans, 112=Trans, 113=ConjTrans */
 extern int cblas_sormqr(int layout, int side, int trans, int m, int n, int k,
@@ -1364,6 +1382,84 @@ static void test_sygv_hegv_operations(void) {
     }
 }
 
+/* =========================================================================
+ * GEHRD: Reduce general matrix to upper Hessenberg form H = Q*A*Q^T.
+ * ilo/ihi are 0-based in this ref implementation (passed directly).
+ * For n=1, ilo=0, ihi=0: trivially done (1x1 is already Hessenberg).
+ * Verify info==0 for S/D/C/Z, and matrix unchanged for n=1.
+ * ========================================================================= */
+static void test_gehrd_operations(void) {
+    TEST_SUITE("LAPACK Computational - GEHRD (Hessenberg Reduction)");
+
+    TEST_CASE("DGEHRD: 1x1 matrix (already Hessenberg) (double)");
+    {
+        double a[1] = {7.0}; double tau[1]; int info;
+        /* n=1, ilo=0, ihi=0: nothing to reduce, tau unused */
+        info = cblas_dgehrd(102, 1, 0, 0, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "DGEHRD info==0");
+        ASSERT_EQ_DBL(a[0], 7.0, 1e-12, "DGEHRD a[0] unchanged for n=1");
+    }
+
+    TEST_CASE("SGEHRD: 1x1 matrix (already Hessenberg) (single)");
+    {
+        float a[1] = {5.0f}; float tau[1]; int info;
+        info = cblas_sgehrd(102, 1, 0, 0, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "SGEHRD info==0");
+        ASSERT_TRUE(a[0] > 4.999f && a[0] < 5.001f, "SGEHRD a[0] unchanged for n=1");
+    }
+
+    TEST_CASE("CGEHRD: 1x1 complex matrix (already Hessenberg) (complex single)");
+    {
+        float _Complex a[1]; float _Complex tau[1]; int info;
+        ((float*)&a[0])[0] = 3.0f; ((float*)&a[0])[1] = 4.0f;
+        info = cblas_cgehrd(102, 1, 0, 0, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "CGEHRD info==0");
+        ASSERT_TRUE(REALPARTF(a[0]) > 2.999f && REALPARTF(a[0]) < 3.001f,
+                    "CGEHRD a[0] real unchanged for n=1");
+    }
+
+    TEST_CASE("ZGEHRD: 1x1 complex matrix (already Hessenberg) (complex double)");
+    {
+        double _Complex a[1]; double _Complex tau[1]; int info;
+        ((double*)&a[0])[0] = 3.0; ((double*)&a[0])[1] = 4.0;
+        info = cblas_zgehrd(102, 1, 0, 0, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "ZGEHRD info==0");
+        ASSERT_TRUE(REALPARTD(a[0]) > 2.999 && REALPARTD(a[0]) < 3.001,
+                    "ZGEHRD a[0] real unchanged for n=1");
+    }
+}
+
+/* =========================================================================
+ * HETRD: Reduce Hermitian matrix to real tridiagonal form.
+ * CHETRD/ZHETRD: Complex Hermitian → real tridiagonal, output d(eal), e(off).
+ * For n=1: already tridiagonal — d[0] = real part of a[0], e empty.
+ * Note: cblas_chetrd/zhetrd have void return — check info via output parameter.
+ * uplo=121=CblasUpper.
+ * ========================================================================= */
+static void test_hetrd_operations(void) {
+    TEST_SUITE("LAPACK Computational - HETRD (Hermitian Tridiagonal Reduction)");
+
+    TEST_CASE("CHETRD: 1x1 Hermitian matrix to tridiagonal (complex single)");
+    {
+        float _Complex a[1]; float d[1]; float e[1]; float _Complex tau[1];
+        float _Complex work[16]; int info;
+        a[0] = 5.0f;  /* 5+0i real positive-definite */
+        cblas_chetrd(102, 121, 1, a, 1, d, e, tau, work, 16, &info);
+        ASSERT_EQ_INT(info, 0, "CHETRD info==0");
+        ASSERT_TRUE(d[0] > 4.999f && d[0] < 5.001f, "CHETRD d[0] \u2248 5 (real part of a[0])");
+    }
+
+    TEST_CASE("ZHETRD: 1x1 Hermitian matrix to tridiagonal (complex double)");
+    {
+        double _Complex a[1]; double d[1]; double e[1]; double _Complex tau[1];
+        double _Complex work[16]; int info;
+        a[0] = 7.0;  /* 7+0i */
+        cblas_zhetrd(102, 121, 1, a, 1, d, e, tau, work, 16, &info);
+        ASSERT_EQ_INT(info, 0, "ZHETRD info==0");
+        ASSERT_EQ_DBL(d[0], 7.0, 1e-12, "ZHETRD d[0] == 7 (real part of a[0])");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -1394,6 +1490,8 @@ int main(int argc, char **argv) {
     test_sytri_hetri_operations();
     test_geev_operations();
     test_sygv_hegv_operations();
+    test_gehrd_operations();
+    test_hetrd_operations();
 
     print_test_summary("LAPACK Computational");
 
