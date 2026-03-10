@@ -1008,20 +1008,7 @@ int cblas_ctrevc(char side, char howmny, int *select, int n, float _Complex *t, 
     return -999;
 }
 
-
-/* dgbcon */
-/* Forward declaration */
-extern void dgbcon_(char *norm, int *n, int *kl, int *ku, double *ab, int *ldab, int *ipiv, double *anorm, double *rcond, double *work, int *iwork, int *info);
-FBR_EXPORT void cblas_dgbcon(char norm, int n, int kl, int ku, double *ab, int ldab, int *ipiv, double anorm, double rcond, double *work, int *iwork, int *info) {
-    char _norm = norm;
-    int _n = n;
-    int _kl = kl;
-    int _ku = ku;
-    int _ldab = ldab;
-    double _anorm = anorm;
-    double _rcond = rcond;
-    dgbcon_(&_norm, &_n, &_kl, &_ku, ab, &_ldab, ipiv, &_anorm, &_rcond, work, iwork, info);
-}
+/* cblas_dgbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dgbrfs */
 /* Forward declaration */
@@ -1526,18 +1513,7 @@ int cblas_dtrevc(char side, char howmny, int *select, int n, double *t, int ldt,
 
 
 /* sgbcon */
-/* Forward declaration */
-extern void sgbcon_(char *norm, int *n, int *kl, int *ku, float *ab, int *ldab, int *ipiv, float *anorm, float *rcond, float *work, int *iwork, int *info);
-FBR_EXPORT void cblas_sgbcon(char norm, int n, int kl, int ku, float *ab, int ldab, int *ipiv, float anorm, float rcond, float *work, int *iwork, int *info) {
-    char _norm = norm;
-    int _n = n;
-    int _kl = kl;
-    int _ku = ku;
-    int _ldab = ldab;
-    float _anorm = anorm;
-    float _rcond = rcond;
-    sgbcon_(&_norm, &_n, &_kl, &_ku, ab, &_ldab, ipiv, &_anorm, &_rcond, work, iwork, info);
-}
+/* cblas_sgbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sgbrfs */
 /* Forward declaration */

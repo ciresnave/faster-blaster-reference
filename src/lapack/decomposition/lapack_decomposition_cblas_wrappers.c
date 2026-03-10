@@ -629,3 +629,234 @@ FBR_EXPORT int cblas_ztpcon(char norm, char uplo, char diag, int n, const double
                             double _Complex *work, double *rwork, int *info) {
     return ztpcon_ref(norm, uplo, diag, n, ap, rcond, work, rwork, info);
 }
+
+/* ===== SGBEQU / DGBEQU / CGBEQU / ZGBEQU ===== */
+extern int sgbequ_ref(int m, int n, int kl, int ku, const float *ab, int ldab, float *r, float *c, float *rowcnd,
+                      float *colcnd, float *amax, int *info);
+extern int dgbequ_ref(int m, int n, int kl, int ku, const double *ab, int ldab, double *r, double *c, double *rowcnd,
+                      double *colcnd, double *amax, int *info);
+extern int cgbequ_ref(int m, int n, int kl, int ku, const float _Complex *ab, int ldab, float *r, float *c,
+                      float *rowcnd, float *colcnd, float *amax, int *info);
+extern int zgbequ_ref(int m, int n, int kl, int ku, const double _Complex *ab, int ldab, double *r, double *c,
+                      double *rowcnd, double *colcnd, double *amax, int *info);
+
+FBR_EXPORT int cblas_sgbequ(int m, int n, int kl, int ku, const float *ab, int ldab, float *r, float *c, float *rowcnd,
+                            float *colcnd, float *amax, int *info) {
+    return sgbequ_ref(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_dgbequ(int m, int n, int kl, int ku, const double *ab, int ldab, double *r, double *c,
+                            double *rowcnd, double *colcnd, double *amax, int *info) {
+    return dgbequ_ref(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_cgbequ(int m, int n, int kl, int ku, const float _Complex *ab, int ldab, float *r, float *c,
+                            float *rowcnd, float *colcnd, float *amax, int *info) {
+    return cgbequ_ref(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_zgbequ(int m, int n, int kl, int ku, const double _Complex *ab, int ldab, double *r, double *c,
+                            double *rowcnd, double *colcnd, double *amax, int *info) {
+    return zgbequ_ref(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* ===== SGEEQU / DGEEQU / CGEEQU / ZGEEQU ===== */
+extern int sgeequ_ref(int m, int n, const float *a, int lda, float *r, float *c, float *rowcnd, float *colcnd,
+                      float *amax, int *info);
+extern int dgeequ_ref(int m, int n, const double *a, int lda, double *r, double *c, double *rowcnd, double *colcnd,
+                      double *amax, int *info);
+extern int cgeequ_ref(int m, int n, const float _Complex *a, int lda, float *r, float *c, float *rowcnd, float *colcnd,
+                      float *amax, int *info);
+extern int zgeequ_ref(int m, int n, const double _Complex *a, int lda, double *r, double *c, double *rowcnd,
+                      double *colcnd, double *amax, int *info);
+
+FBR_EXPORT int cblas_sgeequ(int m, int n, const float *a, int lda, float *r, float *c, float *rowcnd, float *colcnd,
+                            float *amax, int *info) {
+    return sgeequ_ref(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_dgeequ(int m, int n, const double *a, int lda, double *r, double *c, double *rowcnd,
+                            double *colcnd, double *amax, int *info) {
+    return dgeequ_ref(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_cgeequ(int m, int n, const float _Complex *a, int lda, float *r, float *c, float *rowcnd,
+                            float *colcnd, float *amax, int *info) {
+    return cgeequ_ref(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
+}
+FBR_EXPORT int cblas_zgeequ(int m, int n, const double _Complex *a, int lda, double *r, double *c, double *rowcnd,
+                            double *colcnd, double *amax, int *info) {
+    return zgeequ_ref(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
+}
+
+/* ===== SPBEQU / DPBEQU / CPBEQU / ZPBEQU ===== */
+extern int spbequ_ref(char uplo, int n, int kd, const float *ab, int ldab, float *s, float *scond, float *amax,
+                      int *info);
+extern int dpbequ_ref(char uplo, int n, int kd, const double *ab, int ldab, double *s, double *scond, double *amax,
+                      int *info);
+extern int cpbequ_ref(char uplo, int n, int kd, const float _Complex *ab, int ldab, float *s, float *scond, float *amax,
+                      int *info);
+extern int zpbequ_ref(char uplo, int n, int kd, const double _Complex *ab, int ldab, double *s, double *scond,
+                      double *amax, int *info);
+
+FBR_EXPORT int cblas_spbequ(char uplo, int n, int kd, const float *ab, int ldab, float *s, float *scond, float *amax,
+                            int *info) {
+    return spbequ_ref(uplo, n, kd, ab, ldab, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_dpbequ(char uplo, int n, int kd, const double *ab, int ldab, double *s, double *scond,
+                            double *amax, int *info) {
+    return dpbequ_ref(uplo, n, kd, ab, ldab, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_cpbequ(char uplo, int n, int kd, const float _Complex *ab, int ldab, float *s, float *scond,
+                            float *amax, int *info) {
+    return cpbequ_ref(uplo, n, kd, ab, ldab, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_zpbequ(char uplo, int n, int kd, const double _Complex *ab, int ldab, double *s, double *scond,
+                            double *amax, int *info) {
+    return zpbequ_ref(uplo, n, kd, ab, ldab, s, scond, amax, info);
+}
+
+/* ===== SPOEQU / DPOEQU / CPOEQU / ZPOEQU ===== */
+extern int spoequ_ref(int n, const float *a, int lda, float *s, float *scond, float *amax, int *info);
+extern int dpoequ_ref(int n, const double *a, int lda, double *s, double *scond, double *amax, int *info);
+extern int cpoequ_ref(int n, const float _Complex *a, int lda, float *s, float *scond, float *amax, int *info);
+extern int zpoequ_ref(int n, const double _Complex *a, int lda, double *s, double *scond, double *amax, int *info);
+
+FBR_EXPORT int cblas_spoequ(int n, const float *a, int lda, float *s, float *scond, float *amax, int *info) {
+    return spoequ_ref(n, a, lda, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_dpoequ(int n, const double *a, int lda, double *s, double *scond, double *amax, int *info) {
+    return dpoequ_ref(n, a, lda, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_cpoequ(int n, const float _Complex *a, int lda, float *s, float *scond, float *amax, int *info) {
+    return cpoequ_ref(n, a, lda, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_zpoequ(int n, const double _Complex *a, int lda, double *s, double *scond, double *amax,
+                            int *info) {
+    return zpoequ_ref(n, a, lda, s, scond, amax, info);
+}
+
+/* ===== SPPEQU / DPPEQU / CPPEQU / ZPPEQU ===== */
+extern int sppequ_ref(char uplo, int n, const float *ap, float *s, float *scond, float *amax, int *info);
+extern int dppequ_ref(char uplo, int n, const double *ap, double *s, double *scond, double *amax, int *info);
+extern int cppequ_ref(char uplo, int n, const float _Complex *ap, float *s, float *scond, float *amax, int *info);
+extern int zppequ_ref(char uplo, int n, const double _Complex *ap, double *s, double *scond, double *amax, int *info);
+
+FBR_EXPORT int cblas_sppequ(char uplo, int n, const float *ap, float *s, float *scond, float *amax, int *info) {
+    return sppequ_ref(uplo, n, ap, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_dppequ(char uplo, int n, const double *ap, double *s, double *scond, double *amax, int *info) {
+    return dppequ_ref(uplo, n, ap, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_cppequ(char uplo, int n, const float _Complex *ap, float *s, float *scond, float *amax,
+                            int *info) {
+    return cppequ_ref(uplo, n, ap, s, scond, amax, info);
+}
+FBR_EXPORT int cblas_zppequ(char uplo, int n, const double _Complex *ap, double *s, double *scond, double *amax,
+                            int *info) {
+    return zppequ_ref(uplo, n, ap, s, scond, amax, info);
+}
+
+/* ===== SGBCON / DGBCON / CGBCON / ZGBCON ===== */
+extern int sgbcon_ref(char norm, int n, int kl, int ku, const float *ab, int ldab, const int *ipiv, float anorm,
+                      float *rcond, float *work, int *iwork, int *info);
+extern int dgbcon_ref(char norm, int n, int kl, int ku, const double *ab, int ldab, const int *ipiv, double anorm,
+                      double *rcond, double *work, int *iwork, int *info);
+extern int cgbcon_ref(char norm, int n, int kl, int ku, const float _Complex *ab, int ldab, const int *ipiv,
+                      float anorm, float *rcond, float _Complex *work, float *rwork, int *info);
+extern int zgbcon_ref(char norm, int n, int kl, int ku, const double _Complex *ab, int ldab, const int *ipiv,
+                      double anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_sgbcon(char norm, int n, int kl, int ku, const float *ab, int ldab, const int *ipiv, float anorm,
+                            float *rcond, float *work, int *iwork, int *info) {
+    return sgbcon_ref(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dgbcon(char norm, int n, int kl, int ku, const double *ab, int ldab, const int *ipiv, double anorm,
+                            double *rcond, double *work, int *iwork, int *info) {
+    return dgbcon_ref(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_cgbcon(char norm, int n, int kl, int ku, const float _Complex *ab, int ldab, const int *ipiv,
+                            float anorm, float *rcond, float _Complex *work, float *rwork, int *info) {
+    return cgbcon_ref(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_zgbcon(char norm, int n, int kl, int ku, const double _Complex *ab, int ldab, const int *ipiv,
+                            double anorm, double *rcond, double _Complex *work, double *rwork, int *info) {
+    return zgbcon_ref(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info);
+}
+
+/* ===== SPBCON / DPBCON / CPBCON / ZPBCON ===== */
+extern int spbcon_ref(char uplo, int n, int kd, const float *ab, int ldab, float anorm, float *rcond, float *work,
+                      int *iwork, int *info);
+extern int dpbcon_ref(char uplo, int n, int kd, const double *ab, int ldab, double anorm, double *rcond, double *work,
+                      int *iwork, int *info);
+extern int cpbcon_ref(char uplo, int n, int kd, const float _Complex *ab, int ldab, float anorm, float *rcond,
+                      float _Complex *work, float *rwork, int *info);
+extern int zpbcon_ref(char uplo, int n, int kd, const double _Complex *ab, int ldab, double anorm, double *rcond,
+                      double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_spbcon(char uplo, int n, int kd, const float *ab, int ldab, float anorm, float *rcond, float *work,
+                            int *iwork, int *info) {
+    return spbcon_ref(uplo, n, kd, ab, ldab, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dpbcon(char uplo, int n, int kd, const double *ab, int ldab, double anorm, double *rcond,
+                            double *work, int *iwork, int *info) {
+    return dpbcon_ref(uplo, n, kd, ab, ldab, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_cpbcon(char uplo, int n, int kd, const float _Complex *ab, int ldab, float anorm, float *rcond,
+                            float _Complex *work, float *rwork, int *info) {
+    return cpbcon_ref(uplo, n, kd, ab, ldab, anorm, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_zpbcon(char uplo, int n, int kd, const double _Complex *ab, int ldab, double anorm, double *rcond,
+                            double _Complex *work, double *rwork, int *info) {
+    return zpbcon_ref(uplo, n, kd, ab, ldab, anorm, rcond, work, rwork, info);
+}
+
+/* ===== SGTCON / DGTCON / CGTCON / ZGTCON ===== */
+extern int sgtcon_ref(char norm, int n, const float *dl, const float *d, const float *du, const float *du2,
+                      const int *ipiv, float anorm, float *rcond, float *work, int *iwork, int *info);
+extern int dgtcon_ref(char norm, int n, const double *dl, const double *d, const double *du, const double *du2,
+                      const int *ipiv, double anorm, double *rcond, double *work, int *iwork, int *info);
+extern int cgtcon_ref(char norm, int n, const float _Complex *dl, const float _Complex *d, const float _Complex *du,
+                      const float _Complex *du2, const int *ipiv, float anorm, float *rcond, float _Complex *work,
+                      int *info);
+extern int zgtcon_ref(char norm, int n, const double _Complex *dl, const double _Complex *d, const double _Complex *du,
+                      const double _Complex *du2, const int *ipiv, double anorm, double *rcond, double _Complex *work,
+                      int *info);
+
+FBR_EXPORT int cblas_sgtcon(char norm, int n, const float *dl, const float *d, const float *du, const float *du2,
+                            const int *ipiv, float anorm, float *rcond, float *work, int *iwork, int *info) {
+    return sgtcon_ref(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dgtcon(char norm, int n, const double *dl, const double *d, const double *du, const double *du2,
+                            const int *ipiv, double anorm, double *rcond, double *work, int *iwork, int *info) {
+    return dgtcon_ref(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_cgtcon(char norm, int n, const float _Complex *dl, const float _Complex *d,
+                            const float _Complex *du, const float _Complex *du2, const int *ipiv, float anorm,
+                            float *rcond, float _Complex *work, int *info) {
+    return cgtcon_ref(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_zgtcon(char norm, int n, const double _Complex *dl, const double _Complex *d,
+                            const double _Complex *du, const double _Complex *du2, const int *ipiv, double anorm,
+                            double *rcond, double _Complex *work, int *info) {
+    return zgtcon_ref(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, info);
+}
+
+/* ===== SPTCON / DPTCON / CPTCON / ZPTCON ===== */
+extern int sptcon_ref(int n, const float *d, const float *e, float anorm, float *rcond, float *work, int *info);
+extern int dptcon_ref(int n, const double *d, const double *e, double anorm, double *rcond, double *work, int *info);
+extern int cptcon_ref(int n, const float *d, const float _Complex *e, float anorm, float *rcond, float *rwork,
+                      int *info);
+extern int zptcon_ref(int n, const double *d, const double _Complex *e, double anorm, double *rcond, double *rwork,
+                      int *info);
+
+FBR_EXPORT int cblas_sptcon(int n, const float *d, const float *e, float anorm, float *rcond, float *work, int *info) {
+    return sptcon_ref(n, d, e, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_dptcon(int n, const double *d, const double *e, double anorm, double *rcond, double *work,
+                            int *info) {
+    return dptcon_ref(n, d, e, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_cptcon(int n, const float *d, const float _Complex *e, float anorm, float *rcond, float *rwork,
+                            int *info) {
+    return cptcon_ref(n, d, e, anorm, rcond, rwork, info);
+}
+FBR_EXPORT int cblas_zptcon(int n, const double *d, const double _Complex *e, double anorm, double *rcond,
+                            double *rwork, int *info) {
+    return zptcon_ref(n, d, e, anorm, rcond, rwork, info);
+}

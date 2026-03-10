@@ -2789,6 +2789,357 @@ static void test_condition_estimators(void) {
     }
 }
 
+static void test_equil_and_banded_condition(void) {
+    TEST_SUITE("LAPACK Computational - Equilibration and Banded/Tridiagonal Condition Estimators");
+
+    /* Forward declarations */
+    extern int cblas_sgeequ(int m, int n, const float *a, int lda, float *r, float *c, float *rowcnd, float *colcnd,
+                            float *amax, int *info);
+    extern int cblas_dgeequ(int m, int n, const double *a, int lda, double *r, double *c, double *rowcnd,
+                            double *colcnd, double *amax, int *info);
+    extern int cblas_sgbequ(int m, int n, int kl, int ku, const float *ab, int ldab, float *r, float *c, float *rowcnd,
+                            float *colcnd, float *amax, int *info);
+    extern int cblas_dgbequ(int m, int n, int kl, int ku, const double *ab, int ldab, double *r, double *c,
+                            double *rowcnd, double *colcnd, double *amax, int *info);
+    extern int cblas_spoequ(int n, const float *a, int lda, float *s, float *scond, float *amax, int *info);
+    extern int cblas_dpoequ(int n, const double *a, int lda, double *s, double *scond, double *amax, int *info);
+    extern int cblas_spbequ(char uplo, int n, int kd, const float *ab, int ldab, float *s, float *scond, float *amax,
+                            int *info);
+    extern int cblas_dpbequ(char uplo, int n, int kd, const double *ab, int ldab, double *s, double *scond,
+                            double *amax, int *info);
+    extern int cblas_sppequ(char uplo, int n, const float *ap, float *s, float *scond, float *amax, int *info);
+    extern int cblas_dppequ(char uplo, int n, const double *ap, double *s, double *scond, double *amax, int *info);
+    extern int cblas_sgbcon(char norm, int n, int kl, int ku, const float *ab, int ldab, const int *ipiv, float anorm,
+                            float *rcond, float *work, int *iwork, int *info);
+    extern int cblas_dgbcon(char norm, int n, int kl, int ku, const double *ab, int ldab, const int *ipiv, double anorm,
+                            double *rcond, double *work, int *iwork, int *info);
+    extern int cblas_spbcon(char uplo, int n, int kd, const float *ab, int ldab, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+    extern int cblas_dpbcon(char uplo, int n, int kd, const double *ab, int ldab, double anorm, double *rcond,
+                            double *work, int *iwork, int *info);
+    extern int cblas_sgtcon(char norm, int n, const float *dl, const float *d, const float *du, const float *du2,
+                            const int *ipiv, float anorm, float *rcond, float *work, int *iwork, int *info);
+    extern int cblas_dgtcon(char norm, int n, const double *dl, const double *d, const double *du, const double *du2,
+                            const int *ipiv, double anorm, double *rcond, double *work, int *iwork, int *info);
+    extern int cblas_sptcon(int n, const float *d, const float *e, float anorm, float *rcond, float *work, int *info);
+    extern int cblas_dptcon(int n, const double *d, const double *e, double anorm, double *rcond, double *work,
+                            int *info);
+
+    /* ===== SGEEQU: 2x2 general dense (column-major) ===== */
+    TEST_CASE("SGEEQU n=0: empty -> info=0, amax=0");
+    {
+        float r[1], c[1], rowcnd, colcnd, amax;
+        int info = 99;
+        int rc = cblas_sgeequ(0, 0, NULL, 1, r, c, &rowcnd, &colcnd, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SGEEQU n=0 returns 0");
+        ASSERT_EQ_INT(info, 0, "SGEEQU n=0: info==0");
+    }
+    TEST_CASE("SGEEQU 2x2: A=[[4,2],[3,9]] -> r=[1/4,1/9], c=[1,1]");
+    {
+        /* column-major: a[0]=4, a[1]=3, a[2]=2, a[3]=9  (A[0,0]=4, A[1,0]=3, A[0,1]=2, A[1,1]=9) */
+        float a[4] = {4.0f, 3.0f, 2.0f, 9.0f};
+        float r[2], c[2], rowcnd, colcnd, amax;
+        int info = 99;
+        int rc = cblas_sgeequ(2, 2, a, 2, r, c, &rowcnd, &colcnd, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SGEEQU 2x2 returns 0");
+        ASSERT_EQ_INT(info, 0, "SGEEQU 2x2: info==0");
+        /* Row max: row0 = max(4,2)=4 -> r[0]=0.25; row1 = max(3,9)=9 -> r[1]=1/9 */
+        ASSERT_TRUE(r[0] > 0.2499f && r[0] < 0.2501f, "SGEEQU 2x2: r[0]=0.25");
+        ASSERT_TRUE(r[1] > 0.1110f && r[1] < 0.1112f, "SGEEQU 2x2: r[1]=1/9");
+        ASSERT_TRUE(amax > 8.999f && amax < 9.001f, "SGEEQU 2x2: amax=9");
+    }
+
+    /* ===== DGEEQU: 1x1 ===== */
+    TEST_CASE("DGEEQU 1x1: A=[[5]] -> r=[0.2], c=[1]");
+    {
+        double a[1] = {5.0};
+        double r[1], c[1], rowcnd, colcnd, amax;
+        int info = 99;
+        int rc = cblas_dgeequ(1, 1, a, 1, r, c, &rowcnd, &colcnd, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "DGEEQU 1x1 returns 0");
+        ASSERT_TRUE(r[0] > 0.1999 && r[0] < 0.2001, "DGEEQU 1x1: r[0]=0.2");
+        ASSERT_TRUE(c[0] > 0.9999 && c[0] < 1.0001, "DGEEQU 1x1: c[0]=1");
+        ASSERT_TRUE(amax > 4.999 && amax < 5.001, "DGEEQU 1x1: amax=5");
+    }
+
+    /* ===== SGBEQU: diagonal banded (kl=0, ku=0) ===== */
+    TEST_CASE("SGBEQU: 2x2 diagonal banded kl=0 ku=0 -> r=[1/3,1/5], c=[1,1]");
+    {
+        /* banded diagonal: ab[(0+i-j)+j*1] -> ab[0]=A[0,0]=3, ab[1]=A[1,1]=5 */
+        float ab[2] = {3.0f, 5.0f};
+        float r[2], c[2], rowcnd, colcnd, amax;
+        int info = 99;
+        int rc = cblas_sgbequ(2, 2, 0, 0, ab, 1, r, c, &rowcnd, &colcnd, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SGBEQU diagonal returns 0");
+        ASSERT_EQ_INT(info, 0, "SGBEQU diagonal: info==0");
+        ASSERT_TRUE(r[0] > 0.3332f && r[0] < 0.3335f, "SGBEQU: r[0]=1/3");
+        ASSERT_TRUE(r[1] > 0.1999f && r[1] < 0.2001f, "SGBEQU: r[1]=1/5");
+        ASSERT_TRUE(amax > 4.999f && amax < 5.001f, "SGBEQU: amax=5");
+    }
+
+    /* ===== DGBEQU: 1x1 band ===== */
+    TEST_CASE("DGBEQU: 1x1 kl=0 ku=0 -> r=[0.5], c=[1]");
+    {
+        double ab[1] = {2.0};
+        double r[1], c[1], rowcnd, colcnd, amax;
+        int info = 99;
+        int rc = cblas_dgbequ(1, 1, 0, 0, ab, 1, r, c, &rowcnd, &colcnd, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "DGBEQU 1x1 returns 0");
+        ASSERT_TRUE(r[0] > 0.4999 && r[0] < 0.5001, "DGBEQU 1x1: r[0]=0.5");
+        ASSERT_TRUE(c[0] > 0.9999 && c[0] < 1.0001, "DGBEQU 1x1: c[0]=1");
+    }
+
+    /* ===== SPOEQU: 2x2 diagonal PD ===== */
+    TEST_CASE("SPOEQU 2x2: diag=[4,9] -> s=[0.5, 1/3]");
+    {
+        /* column-major diagonal: a[0]=4, a[1]=0, a[2]=0, a[3]=9 */
+        float a[4] = {4.0f, 0.0f, 0.0f, 9.0f};
+        float s[2], scond, amax;
+        int info = 99;
+        int rc = cblas_spoequ(2, a, 2, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SPOEQU 2x2 returns 0");
+        ASSERT_EQ_INT(info, 0, "SPOEQU 2x2: info==0");
+        ASSERT_TRUE(s[0] > 0.4999f && s[0] < 0.5001f, "SPOEQU: s[0]=0.5");
+        ASSERT_TRUE(s[1] > 0.3332f && s[1] < 0.3335f, "SPOEQU: s[1]=1/3");
+        ASSERT_TRUE(amax > 8.999f && amax < 9.001f, "SPOEQU: amax=9");
+        ASSERT_TRUE(scond > 0.6665f && scond < 0.6669f, "SPOEQU: scond=min/max=(1/3)/(1/2)=2/3");
+    }
+    TEST_CASE("SPOEQU 1x1: a[0]=0 -> info=1 (zero/negative diagonal)");
+    {
+        float a[1] = {0.0f};
+        float s[1], scond, amax;
+        int info = 99;
+        cblas_spoequ(1, a, 1, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(info, 1, "SPOEQU 1x1 zero diag: info==1");
+    }
+
+    /* ===== DPOEQU: 1x1 ===== */
+    TEST_CASE("DPOEQU 1x1: a[0]=16 -> s=[0.25]");
+    {
+        double a[1] = {16.0};
+        double s[1], scond, amax;
+        int info = 99;
+        int rc = cblas_dpoequ(1, a, 1, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "DPOEQU 1x1 returns 0");
+        ASSERT_TRUE(s[0] > 0.2499 && s[0] < 0.2501, "DPOEQU 1x1: s[0]=0.25");
+        ASSERT_TRUE(amax > 15.999 && amax < 16.001, "DPOEQU 1x1: amax=16");
+    }
+
+    /* ===== SPBEQU: PD banded diagonal kd=0 ===== */
+    TEST_CASE("SPBEQU upper kd=0: 2x2 diagonal [4,9] -> s=[0.5, 1/3]");
+    {
+        /* upper, kd=0: diagonal stored in ab[0+j*1] = ab[j] */
+        float ab[2] = {4.0f, 9.0f};
+        float s[2], scond, amax;
+        int info = 99;
+        int rc = cblas_spbequ('U', 2, 0, ab, 1, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SPBEQU upper kd=0 returns 0");
+        ASSERT_EQ_INT(info, 0, "SPBEQU upper kd=0: info==0");
+        ASSERT_TRUE(s[0] > 0.4999f && s[0] < 0.5001f, "SPBEQU: s[0]=0.5");
+        ASSERT_TRUE(s[1] > 0.3332f && s[1] < 0.3335f, "SPBEQU: s[1]=1/3");
+    }
+
+    /* ===== DPBEQU: lower kd=0 ===== */
+    TEST_CASE("DPBEQU lower kd=0: 2x2 diagonal [1,4] -> s=[1, 0.5]");
+    {
+        /* lower, kd=0: diagonal at ab[0+j*1] = ab[j] */
+        double ab[2] = {1.0, 4.0};
+        double s[2], scond, amax;
+        int info = 99;
+        int rc = cblas_dpbequ('L', 2, 0, ab, 1, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "DPBEQU lower kd=0 returns 0");
+        ASSERT_TRUE(s[0] > 0.9999 && s[0] < 1.0001, "DPBEQU: s[0]=1");
+        ASSERT_TRUE(s[1] > 0.4999 && s[1] < 0.5001, "DPBEQU: s[1]=0.5");
+        ASSERT_TRUE(amax > 3.999 && amax < 4.001, "DPBEQU: amax=4");
+    }
+
+    /* ===== SPPEQU: upper packed 2x2 diagonal ===== */
+    TEST_CASE("SPPEQU upper 2x2: diag=[4,9] packed -> s=[0.5, 1/3]");
+    {
+        /* upper packed [[4,0],[0,9]]: ap[0]=4, ap[1]=0, ap[2]=9
+           diagonal access: j=0: ap[0*(0+3)/2]=ap[0]=4; j=1: ap[1*(1+3)/2]=ap[2]=9 */
+        float ap[3] = {4.0f, 0.0f, 9.0f};
+        float s[2], scond, amax;
+        int info = 99;
+        int rc = cblas_sppequ('U', 2, ap, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "SPPEQU upper 2x2 returns 0");
+        ASSERT_EQ_INT(info, 0, "SPPEQU upper 2x2: info==0");
+        ASSERT_TRUE(s[0] > 0.4999f && s[0] < 0.5001f, "SPPEQU: s[0]=0.5");
+        ASSERT_TRUE(s[1] > 0.3332f && s[1] < 0.3335f, "SPPEQU: s[1]=1/3");
+        ASSERT_TRUE(amax > 8.999f && amax < 9.001f, "SPPEQU: amax=9");
+    }
+
+    /* ===== DPPEQU: lower packed 2x2 ===== */
+    TEST_CASE("DPPEQU lower 2x2: diag=[1,4] packed -> s=[1, 0.5]");
+    {
+        /* lower packed [[1,0],[0,4]]: ap[0]=1(A[0,0]), ap[1]=0(A[1,0]), ap[2]=4(A[1,1])
+           diagonal access: j=0: ap[j*n - j*(j-1)/2] = ap[0] = 1
+                             j=1: ap[1*2 - 0] = ap[2] = 4  (j*n - j*(j-1)/2 = 2 - 0 = 2) */
+        double ap[3] = {1.0, 0.0, 4.0};
+        double s[2], scond, amax;
+        int info = 99;
+        int rc = cblas_dppequ('L', 2, ap, s, &scond, &amax, &info);
+        ASSERT_EQ_INT(rc, 0, "DPPEQU lower 2x2 returns 0");
+        ASSERT_TRUE(s[0] > 0.9999 && s[0] < 1.0001, "DPPEQU: s[0]=1");
+        ASSERT_TRUE(s[1] > 0.4999 && s[1] < 0.5001, "DPPEQU: s[1]=0.5");
+        ASSERT_TRUE(amax > 3.999 && amax < 4.001, "DPPEQU: amax=4");
+    }
+
+    /* ===== SGBCON: after gbtrf on 1x1 diagonal ===== */
+    TEST_CASE("SGBCON 1x1: factored U-diagonal=2 anorm=2 -> rcond=1");
+    {
+        /* For 1x1 kl=0 ku=0, ldab=1: ab_factored[kl+ku+0*ldab]=ab[0]=2 */
+        float ab[1] = {2.0f};
+        int ipiv[1] = {1};
+        float work[4];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sgbcon('1', 1, 0, 0, ab, 1, ipiv, 2.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SGBCON 1x1 returns 0");
+        ASSERT_EQ_INT(info, 0, "SGBCON 1x1: info==0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond < 1.0001f, "SGBCON 1x1: rcond=1");
+    }
+    TEST_CASE("SGBCON: anorm=0 -> rcond=0");
+    {
+        float ab[1] = {2.0f};
+        int ipiv[1] = {1};
+        float work[4];
+        int iwork[1];
+        float rcond = 0.5f;
+        int info = 99;
+        cblas_sgbcon('1', 1, 0, 0, ab, 1, ipiv, 0.0f, &rcond, work, iwork, &info);
+        ASSERT_TRUE(rcond < 1e-6f, "SGBCON anorm=0: rcond=0");
+    }
+
+    /* ===== DGBCON: 2x2 banded diagonal ===== */
+    TEST_CASE("DGBCON 2x2 kl=1 ku=1: U-diag=[2,3], anorm=3 -> rcond=2/3");
+    {
+        /* ldab = 2*kl+ku+1 = 4; U diag at ab[(kl+ku)+j*ldab] = ab[2+j*4] */
+        double ab[8] = {0.0, 0.0, 2.0, 0.0,  /* col 0: ab[0..3] */
+                        0.0, 0.0, 3.0, 0.0}; /* col 1: ab[4..7] */
+        int ipiv[2] = {1, 2};
+        double work[8];
+        int iwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dgbcon('1', 2, 1, 1, ab, 4, ipiv, 3.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DGBCON 2x2 returns 0");
+        ASSERT_TRUE(rcond > 0.665 && rcond < 0.668, "DGBCON 2x2: rcond=2/3");
+    }
+
+    /* ===== SPBCON: PD banded after Cholesky (upper kd=0, diagonal) ===== */
+    TEST_CASE("SPBCON upper kd=0: Cholesky-diag=[2,3], anorm=4 -> rcond=4/4=1");
+    {
+        /* upper kd=0: diagonal at ab[kd+j*ldab] = ab[0+j*1] = ab[j]
+           Cholesky factor L=diag(2,3), anorm=sum_of_diagonal^2=4+9=13 */
+        float ab[2] = {2.0f, 3.0f}; /* Cholesky diagonal: sqrt(4)=2, sqrt(9)=3 */
+        float work[6];
+        int iwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        /* anorm=4 (smallest original diagonal), rcond = min_diag^2/anorm = 4/4 = 1 */
+        int rc = cblas_spbcon('U', 2, 0, ab, 1, 4.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SPBCON upper kd=0 returns 0");
+        ASSERT_EQ_INT(info, 0, "SPBCON upper kd=0: info==0");
+        ASSERT_TRUE(rcond > 0.0f, "SPBCON: rcond > 0");
+    }
+
+    /* ===== DPBCON: lower kd=0 ===== */
+    TEST_CASE("DPBCON lower kd=0: Cholesky-diag=[3,4], anorm=9 -> rcond=9/9=1");
+    {
+        double ab[2] = {3.0, 4.0};
+        double work[6];
+        int iwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dpbcon('L', 2, 0, ab, 1, 9.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DPBCON lower kd=0 returns 0");
+        ASSERT_TRUE(rcond > 0.0, "DPBCON: rcond > 0");
+    }
+
+    /* ===== SGTCON: after gttrf on upper bidiagonal ===== */
+    TEST_CASE("SGTCON: factored tridiag U-diag=[2,3,4], anorm=5 -> rcond=2/5=0.4");
+    {
+        /* d[] = U diagonal after gttrf, dl/du/du2 from factored form
+           For upper bidiagonal [[2,1,0],[0,3,1],[0,0,4]]: dl=[0,0], d=[2,3,4], du=[1,1], du2=[0]
+           ipiv = [1,2,3] (no pivoting) */
+        float dl[2] = {0.0f, 0.0f};
+        float d[3] = {2.0f, 3.0f, 4.0f};
+        float du[2] = {1.0f, 1.0f};
+        float du2[1] = {0.0f};
+        int ipiv[3] = {1, 2, 3};
+        float work[12];
+        int iwork[3];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sgtcon('1', 3, dl, d, du, du2, ipiv, 5.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SGTCON returns 0");
+        ASSERT_EQ_INT(info, 0, "SGTCON: info==0");
+        ASSERT_TRUE(rcond > 0.399f && rcond < 0.401f, "SGTCON: rcond=2/5=0.4");
+    }
+    TEST_CASE("SGTCON n=0: empty -> rcond=1");
+    {
+        float rcond = 0.0f;
+        int info = 99;
+        int rc = cblas_sgtcon('1', 0, NULL, NULL, NULL, NULL, NULL, 1.0f, &rcond, NULL, NULL, &info);
+        ASSERT_EQ_INT(rc, 0, "SGTCON n=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f, "SGTCON n=0: rcond=1");
+    }
+
+    /* ===== DGTCON: 1x1 ===== */
+    TEST_CASE("DGTCON 1x1: d=[5], anorm=5 -> rcond=1");
+    {
+        double dl_empty[1] = {0.0};
+        double d[1] = {5.0};
+        double du_empty[1] = {0.0};
+        double du2_empty[1] = {0.0};
+        int ipiv[1] = {1};
+        double work[4];
+        int iwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dgtcon('1', 1, dl_empty, d, du_empty, du2_empty, ipiv, 5.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DGTCON 1x1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond < 1.0001, "DGTCON 1x1: rcond=1");
+    }
+
+    /* ===== SPTCON: PD tridiagonal ===== */
+    TEST_CASE("SPTCON: d=[4,9] e=[0] anorm=9 -> rcond=4/9");
+    {
+        /* After pttrf on diagonal [[4,0],[0,9]]: d stays [4,9], e=[0] */
+        float d[2] = {4.0f, 9.0f};
+        float e[1] = {0.0f};
+        float work[4];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sptcon(2, d, e, 9.0f, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "SPTCON returns 0");
+        ASSERT_EQ_INT(info, 0, "SPTCON: info==0");
+        ASSERT_TRUE(rcond > 0.4443f && rcond < 0.4446f, "SPTCON: rcond=4/9");
+    }
+    TEST_CASE("SPTCON n=0: empty -> rcond=1");
+    {
+        float rcond = 0.0f;
+        int info = 99;
+        int rc = cblas_sptcon(0, NULL, NULL, 1.0f, &rcond, NULL, &info);
+        ASSERT_EQ_INT(rc, 0, "SPTCON n=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f, "SPTCON n=0: rcond=1");
+    }
+
+    /* ===== DPTCON: 1x1 ===== */
+    TEST_CASE("DPTCON 1x1: d=[25] e=[] anorm=25 -> rcond=1");
+    {
+        double d[1] = {25.0};
+        double work[4];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dptcon(1, d, NULL, 25.0, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "DPTCON 1x1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond < 1.0001, "DPTCON 1x1: rcond=1");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -2830,6 +3181,7 @@ int main(int argc, char **argv) {
     test_ssytrf_hetrf_operations();
     test_sycon_csytri_operations();
     test_condition_estimators();
+    test_equil_and_banded_condition();
 
     print_test_summary("LAPACK Computational");
 

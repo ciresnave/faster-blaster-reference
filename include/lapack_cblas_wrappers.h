@@ -338,6 +338,90 @@ FBR_EXPORT int cblas_ctpcon(char norm, char uplo, char diag, int n, const float_
 FBR_EXPORT int cblas_ztpcon(char norm, char uplo, char diag, int n, const double_complex *ap, double *rcond,
                             double_complex *work, double *rwork, int *info);
 
+/* ---- GBEQU: general banded equilibration ---- */
+FBR_EXPORT int cblas_sgbequ(int m, int n, int kl, int ku, const float *ab, int ldab, float *r, float *c, float *rowcnd,
+                            float *colcnd, float *amax, int *info);
+FBR_EXPORT int cblas_dgbequ(int m, int n, int kl, int ku, const double *ab, int ldab, double *r, double *c,
+                            double *rowcnd, double *colcnd, double *amax, int *info);
+FBR_EXPORT int cblas_cgbequ(int m, int n, int kl, int ku, const float_complex *ab, int ldab, float *r, float *c,
+                            float *rowcnd, float *colcnd, float *amax, int *info);
+FBR_EXPORT int cblas_zgbequ(int m, int n, int kl, int ku, const double_complex *ab, int ldab, double *r, double *c,
+                            double *rowcnd, double *colcnd, double *amax, int *info);
+
+/* ---- GEEQU: general dense equilibration ---- */
+FBR_EXPORT int cblas_sgeequ(int m, int n, const float *a, int lda, float *r, float *c, float *rowcnd, float *colcnd,
+                            float *amax, int *info);
+FBR_EXPORT int cblas_dgeequ(int m, int n, const double *a, int lda, double *r, double *c, double *rowcnd,
+                            double *colcnd, double *amax, int *info);
+FBR_EXPORT int cblas_cgeequ(int m, int n, const float_complex *a, int lda, float *r, float *c, float *rowcnd,
+                            float *colcnd, float *amax, int *info);
+FBR_EXPORT int cblas_zgeequ(int m, int n, const double_complex *a, int lda, double *r, double *c, double *rowcnd,
+                            double *colcnd, double *amax, int *info);
+
+/* ---- PBEQU: PD banded equilibration ---- */
+FBR_EXPORT int cblas_spbequ(char uplo, int n, int kd, const float *ab, int ldab, float *s, float *scond, float *amax,
+                            int *info);
+FBR_EXPORT int cblas_dpbequ(char uplo, int n, int kd, const double *ab, int ldab, double *s, double *scond,
+                            double *amax, int *info);
+FBR_EXPORT int cblas_cpbequ(char uplo, int n, int kd, const float_complex *ab, int ldab, float *s, float *scond,
+                            float *amax, int *info);
+FBR_EXPORT int cblas_zpbequ(char uplo, int n, int kd, const double_complex *ab, int ldab, double *s, double *scond,
+                            double *amax, int *info);
+
+/* ---- POEQU: PD dense equilibration ---- */
+FBR_EXPORT int cblas_spoequ(int n, const float *a, int lda, float *s, float *scond, float *amax, int *info);
+FBR_EXPORT int cblas_dpoequ(int n, const double *a, int lda, double *s, double *scond, double *amax, int *info);
+FBR_EXPORT int cblas_cpoequ(int n, const float_complex *a, int lda, float *s, float *scond, float *amax, int *info);
+FBR_EXPORT int cblas_zpoequ(int n, const double_complex *a, int lda, double *s, double *scond, double *amax, int *info);
+
+/* ---- PPEQU: PD packed equilibration ---- */
+FBR_EXPORT int cblas_sppequ(char uplo, int n, const float *ap, float *s, float *scond, float *amax, int *info);
+FBR_EXPORT int cblas_dppequ(char uplo, int n, const double *ap, double *s, double *scond, double *amax, int *info);
+FBR_EXPORT int cblas_cppequ(char uplo, int n, const float_complex *ap, float *s, float *scond, float *amax, int *info);
+FBR_EXPORT int cblas_zppequ(char uplo, int n, const double_complex *ap, double *s, double *scond, double *amax,
+                            int *info);
+
+/* ---- GBCON: general banded condition number ---- */
+FBR_EXPORT int cblas_sgbcon(char norm, int n, int kl, int ku, const float *ab, int ldab, const int *ipiv, float anorm,
+                            float *rcond, float *work, int *iwork, int *info);
+FBR_EXPORT int cblas_dgbcon(char norm, int n, int kl, int ku, const double *ab, int ldab, const int *ipiv, double anorm,
+                            double *rcond, double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_cgbcon(char norm, int n, int kl, int ku, const float_complex *ab, int ldab, const int *ipiv,
+                            float anorm, float *rcond, float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_zgbcon(char norm, int n, int kl, int ku, const double_complex *ab, int ldab, const int *ipiv,
+                            double anorm, double *rcond, double_complex *work, double *rwork, int *info);
+
+/* ---- PBCON: PD banded condition number ---- */
+FBR_EXPORT int cblas_spbcon(char uplo, int n, int kd, const float *ab, int ldab, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_dpbcon(char uplo, int n, int kd, const double *ab, int ldab, double anorm, double *rcond,
+                            double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_cpbcon(char uplo, int n, int kd, const float_complex *ab, int ldab, float anorm, float *rcond,
+                            float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_zpbcon(char uplo, int n, int kd, const double_complex *ab, int ldab, double anorm, double *rcond,
+                            double_complex *work, double *rwork, int *info);
+
+/* ---- GTCON: general tridiagonal condition number ---- */
+FBR_EXPORT int cblas_sgtcon(char norm, int n, const float *dl, const float *d, const float *du, const float *du2,
+                            const int *ipiv, float anorm, float *rcond, float *work, int *iwork, int *info);
+FBR_EXPORT int cblas_dgtcon(char norm, int n, const double *dl, const double *d, const double *du, const double *du2,
+                            const int *ipiv, double anorm, double *rcond, double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_cgtcon(char norm, int n, const float_complex *dl, const float_complex *d, const float_complex *du,
+                            const float_complex *du2, const int *ipiv, float anorm, float *rcond, float_complex *work,
+                            int *info);
+FBR_EXPORT int cblas_zgtcon(char norm, int n, const double_complex *dl, const double_complex *d,
+                            const double_complex *du, const double_complex *du2, const int *ipiv, double anorm,
+                            double *rcond, double_complex *work, int *info);
+
+/* ---- PTCON: PD tridiagonal condition number ---- */
+FBR_EXPORT int cblas_sptcon(int n, const float *d, const float *e, float anorm, float *rcond, float *work, int *info);
+FBR_EXPORT int cblas_dptcon(int n, const double *d, const double *e, double anorm, double *rcond, double *work,
+                            int *info);
+FBR_EXPORT int cblas_cptcon(int n, const float *d, const float_complex *e, float anorm, float *rcond, float *rwork,
+                            int *info);
+FBR_EXPORT int cblas_zptcon(int n, const double *d, const double_complex *e, double anorm, double *rcond, double *rwork,
+                            int *info);
+
 #ifdef __cplusplus
 }
 #endif
