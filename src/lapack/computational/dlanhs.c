@@ -1,41 +1,80 @@
-﻿/* Hessenberg norm */
+﻿/* dlanhs — Compute the norm of an upper Hessenberg matrix (double precision) */
 #include <blas_reference.h>
-#include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work,
-             double *result) {
-  int n_val = *n;
-  int lda_val = *lda;
-  int i, j;
-  double sum, max_val;
+#include <math.h>
 
-  max_val = 0.0;
+void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
+    int nn = *n;
+    int ldav = *lda;
+    double value = 0.0;
 
-  if (norm[0] == 'F') {
-    /* Frobenius norm */
-    sum = 0.0;
-    for (j = 0; j < n_val; j++) {
-      for (i = 0; i < n_val; i++) {
-        sum += a[i + j * lda_val] * a[i + j * lda_val];
-      }
+    if (nn == 0) {
+        *result = 0.0;
+        return;
     }
-    *result = sqrt(sum);
-  } else {
-    /* Maximum absolute value */
-    for (j = 0; j < n_val; j++) {
-      for (i = 0; i < n_val; i++) {
-        double val = a[i + j * lda_val];
-        if (val < 0.0)
-          val = -val;
-        if (val > max_val)
-          max_val = val;
-      }
+
+    char c = (*norm == 'M' || *norm == 'm')                   ? 'M'
+             : (*norm == '1' || *norm == 'O' || *norm == 'o') ? '1'
+             : (*norm == 'I' || *norm == 'i')                 ? 'I'
+                                                              : 'F';
+
+    if (c == 'M') {
+        for (int j = 0; j < nn; j++) {
+            int imax = (j + 1 < nn) ? j + 1 : nn - 1;
+            for (int i = 0; i <= imax; i++) {
+                double tmp = fabs(a[i + j * ldav]);
+                if (tmp > value) {
+                    value = tmp;
+                }
+            }
+        }
+    } else if (c == '1') {
+        for (int j = 0; j < nn; j++) {
+            int imax = (j + 1 < nn) ? j + 1 : nn - 1;
+            double colsum = 0.0;
+            for (int i = 0; i <= imax; i++) {
+                colsum += fabs(a[i + j * ldav]);
+            }
+            if (colsum > value) {
+                value = colsum;
+            }
+        }
+    } else if (c == 'I') {
+        for (int i = 0; i < nn; i++) {
+            work[i] = 0.0;
+        }
+        for (int j = 0; j < nn; j++) {
+            int imax = (j + 1 < nn) ? j + 1 : nn - 1;
+            for (int i = 0; i <= imax; i++) {
+                work[i] += fabs(a[i + j * ldav]);
+            }
+        }
+        for (int i = 0; i < nn; i++) {
+            if (work[i] > value) {
+                value = work[i];
+            }
+        }
+    } else {
+        double scale = 0.0;
+        double sumsq = 1.0;
+        for (int j = 0; j < nn; j++) {
+            int imax = (j + 1 < nn) ? j + 1 : nn - 1;
+            for (int i = 0; i <= imax; i++) {
+                double absa = fabs(a[i + j * ldav]);
+                if (absa > 0.0) {
+                    if (scale < absa) {
+                        sumsq = 1.0 + sumsq * ((scale / absa) * (scale / absa));
+                        scale = absa;
+                    } else {
+                        sumsq += (absa / scale) * (absa / scale);
+                    }
+                }
+            }
+        }
+        value = scale * sqrt(sumsq);
     }
-    *result = max_val;
-  }
+    *result = value;
 }
 
-/* dlanhs: no-underscore C alias for Fortran-convention dlanhs_ */
-void dlanhs(const char *norm, int *n, double *a, int *lda, double *work,
-             double *result) {
+void dlanhs(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
     dlanhs_(norm, n, a, lda, work, result);
 }
