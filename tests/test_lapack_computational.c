@@ -12,10 +12,14 @@
 /* LU factorization */
 extern int cblas_dgetrf(int layout, int m, int n, double *a, int lda, int *ipiv);
 extern int cblas_sgetrf(int layout, int m, int n, float  *a, int lda, int *ipiv);
+extern int cblas_cgetrf(int layout, int m, int n, float  _Complex *a, int lda, int *ipiv);
+extern int cblas_zgetrf(int layout, int m, int n, double _Complex *a, int lda, int *ipiv);
 
 /* QR factorization (no workspace arg needed) */
 extern int cblas_dgeqrf(int layout, int m, int n, double *a, int lda, double *tau);
 extern int cblas_sgeqrf(int layout, int m, int n, float  *a, int lda, float  *tau);
+extern int cblas_cgeqrf(int layout, int m, int n, float  _Complex *a, int lda, float  _Complex *tau);
+extern int cblas_zgeqrf(int layout, int m, int n, double _Complex *a, int lda, double _Complex *tau);
 
 /* Symmetric tridiagonal reduction (uplo: 121=Upper, 122=Lower) */
 extern void cblas_dsytrd(int layout, int uplo, int n, double *a, int lda,
@@ -59,6 +63,36 @@ static void test_getrf_operations(void) {
 
         ASSERT_EQ_INT(info, 0, "SGETRF successful");
     }
+
+    TEST_CASE("CGETRF: Complex single precision LU factorization");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int ipiv[2];
+        float _Complex a[4];
+        a[0] = 1.0f; a[1] = 2.0f; a[2] = 3.0f; a[3] = 4.0f;
+
+        int info = cblas_cgetrf(0, m, n, a, lda, ipiv);
+
+        ASSERT_EQ_INT(info, 0, "CGETRF successful");
+        ASSERT_TRUE(ipiv[0] >= 1 && ipiv[0] <= m, "CGETRF pivot 1 valid");
+    }
+
+    TEST_CASE("ZGETRF: Complex double precision LU factorization");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int ipiv[2];
+        double _Complex a[4];
+        a[0] = 1.0; a[1] = 2.0; a[2] = 3.0; a[3] = 4.0;
+
+        int info = cblas_zgetrf(0, m, n, a, lda, ipiv);
+
+        ASSERT_EQ_INT(info, 0, "ZGETRF successful");
+        ASSERT_TRUE(ipiv[0] >= 1 && ipiv[0] <= m, "ZGETRF pivot 1 valid");
+    }
 }
 
 /* Test GEQRF - QR factorization */
@@ -87,6 +121,34 @@ static void test_geqrf_operations(void) {
         int info = cblas_sgeqrf(0, m, n, a, lda, tau);
 
         ASSERT_EQ_INT(info, 0, "SGEQRF successful");
+    }
+
+    TEST_CASE("CGEQRF: Complex single precision QR factorization");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        float _Complex tau[2];
+        float _Complex a[4];
+        a[0] = 1.0f; a[1] = 2.0f; a[2] = 3.0f; a[3] = 4.0f;
+
+        int info = cblas_cgeqrf(0, m, n, a, lda, tau);
+
+        ASSERT_EQ_INT(info, 0, "CGEQRF successful");
+    }
+
+    TEST_CASE("ZGEQRF: Complex double precision QR factorization");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        double _Complex tau[2];
+        double _Complex a[4];
+        a[0] = 1.0; a[1] = 2.0; a[2] = 3.0; a[3] = 4.0;
+
+        int info = cblas_zgeqrf(0, m, n, a, lda, tau);
+
+        ASSERT_EQ_INT(info, 0, "ZGEQRF successful");
     }
 }
 
