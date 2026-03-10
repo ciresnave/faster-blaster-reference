@@ -306,6 +306,22 @@ extern int cblas_cpbtrs(int layout, int uplo, int n, int kd, int nrhs,
 extern int cblas_zpbtrs(int layout, int uplo, int n, int kd, int nrhs,
                         const double _Complex *AB, int ldab, double _Complex *B, int ldb);
 
+/* SPPTRF / DPPTRF / CPPTRF / ZPPTRF — packed Cholesky factorization */
+extern int cblas_spptrf(int layout, int uplo, int n, float           *ap);
+extern int cblas_dpptrf(int layout, int uplo, int n, double          *ap);
+extern int cblas_cpptrf(int layout, int uplo, int n, float  _Complex *ap);
+extern int cblas_zpptrf(int layout, int uplo, int n, double _Complex *ap);
+/* SPPTRS / DPPTRS / CPPTRS / ZPPTRS — packed Cholesky solve */
+extern int cblas_spptrs(int layout, int uplo, int n, int nrhs,
+                        const float           *ap, float           *b, int ldb);
+extern int cblas_dpptrs(int layout, int uplo, int n, int nrhs,
+                        const double          *ap, double          *b, int ldb);
+extern int cblas_cpptrs(int layout, int uplo, int n, int nrhs,
+                        const float  _Complex *ap, float  _Complex *b, int ldb);
+extern int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
+                        const double _Complex *ap, double _Complex *b, int ldb);
+
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -2056,6 +2072,93 @@ static void test_spbtrf_pbtrs_operations(void) {
     }
 }
 
+static void test_spptrf_pptrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - SPPTRF/DPPTRF/CPPTRF/ZPPTRF + SPPTRS/DPPTRS/CPPTRS/ZPPTRS");
+
+    /* SPPTRF + SPPTRS: n=2 symm [[4,1],[1,4]] lower-packed, b=[5,5]
+       LP(2,0,0)=0, LP(2,0,1)=1, LP(2,1,1)=2
+       Cholesky: L[0,0]=2; L[1,0]=0.5; L[1,1]=sqrt(3.75)
+       Forward/back solve: x=[1,1]                                                          */
+    TEST_CASE("SPPTRF+SPPTRS n=2 lower packed float: x=[1,1]");
+    {
+        int n = 2, nrhs = 1, ldb = 2;
+        float AP[3] = { 4.f, 1.f, 4.f };  /* AP[0]=A[0,0], AP[1]=A[1,0], AP[2]=A[1,1] */
+        int rc_f = cblas_spptrf(102, 122 /*Lower*/, n, AP);
+        ASSERT_EQ_INT(rc_f, 0, "SPPTRF info==0");
+        float B[2] = { 5.f, 5.f };
+        int rc_s = cblas_spptrs(102, 122, n, nrhs, AP, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "SPPTRS return==0");
+        ASSERT_TRUE(B[0] > 0.999f && B[0] < 1.001f, "SPPTRS x[0]==1");
+        ASSERT_TRUE(B[1] > 0.999f && B[1] < 1.001f, "SPPTRS x[1]==1");
+    }
+
+    /* DPPTRF + DPPTRS: same in double precision                                            */
+    TEST_CASE("DPPTRF+DPPTRS n=2 lower packed double: x=[1,1]");
+    {
+        int n = 2, nrhs = 1, ldb = 2;
+        double AP[3] = { 4.0, 1.0, 4.0 };
+        int rc_f = cblas_dpptrf(102, 122, n, AP);
+        ASSERT_EQ_INT(rc_f, 0, "DPPTRF info==0");
+        double B[2] = { 5.0, 5.0 };
+        int rc_s = cblas_dpptrs(102, 122, n, nrhs, AP, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "DPPTRS return==0");
+        ASSERT_EQ_DBL(B[0], 1.0, 1e-12, "DPPTRS x[0]==1");
+        ASSERT_EQ_DBL(B[1], 1.0, 1e-12, "DPPTRS x[1]==1");
+    }
+
+    /* CPPTRF: n=1 complex Hermitian diagonal A=[[4+0i]], 'L' -> L=[[2+0i]]               */
+    TEST_CASE("CPPTRF n=1 complex diagonal lower: L[0,0].re==2");
+    {
+        int n = 1;
+        float _Complex AP[1] = { __builtin_complex(4.f, 0.f) };
+        int rc = cblas_cpptrf(102, 122 /*Lower*/, n, AP);
+        ASSERT_EQ_INT(rc, 0, "CPPTRF info==0");
+        ASSERT_TRUE(REALPARTF(AP[0]) > 1.999f && REALPARTF(AP[0]) < 2.001f,
+                    "CPPTRF L[0,0].re==2");
+    }
+
+    /* ZPPTRF: n=1 double complex diagonal upper A=[[9+0i]] -> U=[[3+0i]]                  */
+    TEST_CASE("ZPPTRF n=1 double complex diagonal upper: U[0,0].re==3");
+    {
+        int n = 1;
+        double _Complex AP[1] = { __builtin_complex(9.0, 0.0) };
+        int rc = cblas_zpptrf(102, 121 /*Upper*/, n, AP);
+        ASSERT_EQ_INT(rc, 0, "ZPPTRF info==0");
+        ASSERT_TRUE(REALPARTD(AP[0]) > 2.999 && REALPARTD(AP[0]) < 3.001,
+                    "ZPPTRF U[0,0].re==3");
+    }
+
+    /* CPPTRS: n=1 Hermitian A=[[4]], b=[8+2i] -> x=[2+0.5i]                               */
+    TEST_CASE("CPPTRS n=1 complex solve: 4*x=8+2i -> x=2+0.5i");
+    {
+        int n = 1;
+        float _Complex AP[1] = { __builtin_complex(4.f, 0.f) };
+        int rc_f = cblas_cpptrf(102, 122, n, AP);
+        ASSERT_EQ_INT(rc_f, 0, "CPPTRF for CPPTRS: info==0");
+        float _Complex B[1] = { __builtin_complex(8.f, 2.f) };
+        int rc_s = cblas_cpptrs(102, 122, n, 1, AP, B, n);
+        ASSERT_EQ_INT(rc_s, 0, "CPPTRS return==0");
+        ASSERT_TRUE(REALPARTF(B[0]) > 1.999f && REALPARTF(B[0]) < 2.001f,
+                    "CPPTRS x.re==2");
+        ASSERT_TRUE(IMAGPARTF(B[0]) > 0.499f && IMAGPARTF(B[0]) < 0.501f,
+                    "CPPTRS x.im==0.5");
+    }
+
+    /* ZPPTRS: n=1 double complex A=[[9]], b=[9+18i] -> x=[1+2i]                           */
+    TEST_CASE("ZPPTRS n=1 double complex solve: 9*x=9+18i -> x=1+2i");
+    {
+        int n = 1;
+        double _Complex AP[1] = { __builtin_complex(9.0, 0.0) };
+        int rc_f = cblas_zpptrf(102, 122 /*Lower*/, n, AP);
+        ASSERT_EQ_INT(rc_f, 0, "ZPPTRF for ZPPTRS: info==0");
+        double _Complex B[1] = { __builtin_complex(9.0, 18.0) };
+        int rc_s = cblas_zpptrs(102, 122, n, 1, AP, B, n);
+        ASSERT_EQ_INT(rc_s, 0, "ZPPTRS return==0");
+        ASSERT_EQ_DBL(REALPARTD(B[0]), 1.0, 1e-12, "ZPPTRS x.re==1");
+        ASSERT_EQ_DBL(IMAGPARTD(B[0]), 2.0, 1e-12, "ZPPTRS x.im==2");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -2093,6 +2196,7 @@ int main(int argc, char **argv) {
     test_pttrf_pttrs_operations();
     test_cgbtrs_zgbtrs_operations();
     test_spbtrf_pbtrs_operations();
+    test_spptrf_pptrs_operations();
 
     print_test_summary("LAPACK Computational");
 

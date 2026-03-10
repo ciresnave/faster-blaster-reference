@@ -243,6 +243,21 @@ FBR_EXPORT int cblas_cpbtrs(int layout, int uplo, int n, int kd, int nrhs,
 FBR_EXPORT int cblas_zpbtrs(int layout, int uplo, int n, int kd, int nrhs,
                              const double_complex *AB, int ldab, double_complex *B, int ldb);
 
+/* SPPTRF / DPPTRF / CPPTRF / ZPPTRF: packed Cholesky factorization. */
+FBR_EXPORT int cblas_spptrf(int layout, int uplo, int n, float           *ap);
+FBR_EXPORT int cblas_dpptrf(int layout, int uplo, int n, double          *ap);
+FBR_EXPORT int cblas_cpptrf(int layout, int uplo, int n, float_complex   *ap);
+FBR_EXPORT int cblas_zpptrf(int layout, int uplo, int n, double_complex  *ap);
+/* SPPTRS / DPPTRS / CPPTRS / ZPPTRS: packed Cholesky solve. */
+FBR_EXPORT int cblas_spptrs(int layout, int uplo, int n, int nrhs,
+                             const float           *ap, float           *b, int ldb);
+FBR_EXPORT int cblas_dpptrs(int layout, int uplo, int n, int nrhs,
+                             const double          *ap, double          *b, int ldb);
+FBR_EXPORT int cblas_cpptrs(int layout, int uplo, int n, int nrhs,
+                             const float_complex   *ap, float_complex   *b, int ldb);
+FBR_EXPORT int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
+                             const double_complex  *ap, double_complex  *b, int ldb);
+
 #ifdef __cplusplus
 }
 #endif

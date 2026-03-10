@@ -348,3 +348,56 @@ FBR_EXPORT int cblas_zpbtrs(int layout, int uplo, int n, int kd, int nrhs,
     (void)layout;
     return zpbtrs_ref(fb_uplo_c(uplo), n, kd, nrhs, AB, ldab, B, ldb);
 }
+
+/* ============================================================
+   SPPTRF / DPPTRF / CPPTRF / ZPPTRF  — Packed Cholesky factorization
+   SPPTRS / DPPTRS / CPPTRS / ZPPTRS  — Packed Cholesky solve
+   (replaces stub cblas_*pptrf / cblas_*pptrs in computational wrappers)
+   ============================================================ */
+int spptrf_ref(char uplo, int n, float           *ap);
+int dpptrf_ref(char uplo, int n, double          *ap);
+int cpptrf_ref(char uplo, int n, float  _Complex *ap);
+int zpptrf_ref(char uplo, int n, double _Complex *ap);
+
+int spptrs_ref(char uplo, int n, int nrhs, const float           *ap, float           *b, int ldb);
+int dpptrs_ref(char uplo, int n, int nrhs, const double          *ap, double          *b, int ldb);
+int cpptrs_ref(char uplo, int n, int nrhs, const float  _Complex *ap, float  _Complex *b, int ldb);
+int zpptrs_ref(char uplo, int n, int nrhs, const double _Complex *ap, double _Complex *b, int ldb);
+
+FBR_EXPORT int cblas_spptrf(int layout, int uplo, int n, float *ap) {
+    (void)layout;
+    return spptrf_ref(fb_uplo_c(uplo), n, ap);
+}
+FBR_EXPORT int cblas_dpptrf(int layout, int uplo, int n, double *ap) {
+    (void)layout;
+    return dpptrf_ref(fb_uplo_c(uplo), n, ap);
+}
+FBR_EXPORT int cblas_cpptrf(int layout, int uplo, int n, float_complex *ap) {
+    (void)layout;
+    return cpptrf_ref(fb_uplo_c(uplo), n, ap);
+}
+FBR_EXPORT int cblas_zpptrf(int layout, int uplo, int n, double_complex *ap) {
+    (void)layout;
+    return zpptrf_ref(fb_uplo_c(uplo), n, ap);
+}
+
+FBR_EXPORT int cblas_spptrs(int layout, int uplo, int n, int nrhs,
+                             const float *ap, float *b, int ldb) {
+    (void)layout;
+    return spptrs_ref(fb_uplo_c(uplo), n, nrhs, ap, b, ldb);
+}
+FBR_EXPORT int cblas_dpptrs(int layout, int uplo, int n, int nrhs,
+                             const double *ap, double *b, int ldb) {
+    (void)layout;
+    return dpptrs_ref(fb_uplo_c(uplo), n, nrhs, ap, b, ldb);
+}
+FBR_EXPORT int cblas_cpptrs(int layout, int uplo, int n, int nrhs,
+                             const float_complex *ap, float_complex *b, int ldb) {
+    (void)layout;
+    return cpptrs_ref(fb_uplo_c(uplo), n, nrhs, ap, b, ldb);
+}
+FBR_EXPORT int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
+                             const double_complex *ap, double_complex *b, int ldb) {
+    (void)layout;
+    return zpptrs_ref(fb_uplo_c(uplo), n, nrhs, ap, b, ldb);
+}

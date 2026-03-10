@@ -487,12 +487,7 @@ FBR_EXPORT void cblas_cpprfs(int *info) {
     cpprfs(info);
 }
 
-/* cpptrf */
-/* Forward declaration */
-extern void cpptrf(int *info);
-FBR_EXPORT void cblas_cpptrf(int *info) {
-    cpptrf(info);
-}
+/* cblas_cpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cpptri */
 /* Forward declaration */
@@ -501,18 +496,7 @@ FBR_EXPORT void cblas_cpptri(int *info) {
     cpptri(info);
 }
 
-/* cpptrs */
-/* Forward declaration */
-extern void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
-                   const int *ldb, int *info);
-FBR_EXPORT void cblas_cpptrs(char uplo, int n, int nrhs, const float _Complex *ap, float _Complex *b, int ldb,
-                             int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    cpptrs(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
-}
+/* cblas_cpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cptcon */
 /* Forward declaration */
@@ -1423,12 +1407,7 @@ FBR_EXPORT void cblas_dpprfs(int *info) {
     dpprfs(info);
 }
 
-/* dpptrf */
-/* Forward declaration */
-extern void dpptrf(int *info);
-FBR_EXPORT void cblas_dpptrf(int *info) {
-    dpptrf(info);
-}
+/* cblas_dpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dpptri */
 /* Forward declaration */
@@ -1437,17 +1416,7 @@ FBR_EXPORT void cblas_dpptri(int *info) {
     dpptri(info);
 }
 
-/* dpptrs */
-/* Forward declaration */
-extern void dpptrs(const char *uplo, const int *n, const int *nrhs, const double *ap, double *b, const int *ldb,
-                   int *info);
-FBR_EXPORT void cblas_dpptrs(char uplo, int n, int nrhs, const double *ap, double *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    dpptrs(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
-}
+/* cblas_dpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dptcon */
 /* Forward declaration */
@@ -2268,12 +2237,7 @@ FBR_EXPORT void cblas_spprfs(int *info) {
     spprfs(info);
 }
 
-/* spptrf */
-/* Forward declaration */
-extern void spptrf(int *info);
-FBR_EXPORT void cblas_spptrf(int *info) {
-    spptrf(info);
-}
+/* cblas_spptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* spptri */
 /* Forward declaration */
@@ -2282,17 +2246,7 @@ FBR_EXPORT void cblas_spptri(int *info) {
     spptri(info);
 }
 
-/* spptrs */
-/* Forward declaration */
-extern void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb,
-                   int *info);
-FBR_EXPORT void cblas_spptrs(char uplo, int n, int nrhs, const float *ap, float *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    spptrs(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
-}
+/* cblas_spptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sptcon */
 /* Forward declaration */
@@ -2833,12 +2787,7 @@ FBR_EXPORT void cblas_zpprfs(int *info) {
     zpprfs(info);
 }
 
-/* zpptrf */
-/* Forward declaration */
-extern void zpptrf(int *info);
-FBR_EXPORT void cblas_zpptrf(int *info) {
-    zpptrf(info);
-}
+/* cblas_zpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zpptri */
 /* Forward declaration */
@@ -2847,18 +2796,7 @@ FBR_EXPORT void cblas_zpptri(int *info) {
     zpptri(info);
 }
 
-/* zpptrs */
-/* Forward declaration */
-extern void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
-                   const int *ldb, int *info);
-FBR_EXPORT void cblas_zpptrs(char uplo, int n, int nrhs, const double _Complex *ap, double _Complex *b, int ldb,
-                             int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    zpptrs(&_uplo, &_n, &_nrhs, ap, b, &_ldb, info);
-}
+/* cblas_zpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zptcon */
 /* Forward declaration */
