@@ -519,6 +519,12 @@ FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, double _Complex *a, int 
 }
 
 /* -- sytri / hetri -- */
+/* Forward declaration for hetri _ref (decomposition/) */
+int chetri_ref(const char *uplo, int n, float _Complex *a, int lda,
+               const int *ipiv, float _Complex *work, int *info);
+int zhetri_ref(const char *uplo, int n, double _Complex *a, int lda,
+               const int *ipiv, double _Complex *work, int *info);
+
 FBR_EXPORT void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv,
                               float *work, int *info) {
     ssytri_(&uplo, &n, a, &lda, ipiv, work, info);
@@ -531,16 +537,12 @@ FBR_EXPORT void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ip
 
 FBR_EXPORT void cblas_chetri(char uplo, int n, float _Complex *a, int lda, const int *ipiv,
                               float _Complex *work, int *info) {
-    /* Hermitian matrix inversion: stub - complex Hermitian not yet implemented */
-    (void)uplo; (void)n; (void)a; (void)lda; (void)ipiv; (void)work;
-    if (info) *info = -1;
+    chetri_ref(&uplo, n, a, lda, ipiv, work, info);
 }
 
 FBR_EXPORT void cblas_zhetri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
                               double _Complex *work, int *info) {
-    /* Hermitian matrix inversion: stub - complex Hermitian not yet implemented */
-    (void)uplo; (void)n; (void)a; (void)lda; (void)ipiv; (void)work;
-    if (info) *info = -1;
+    zhetri_ref(&uplo, n, a, lda, ipiv, work, info);
 }
 
 

@@ -127,6 +127,16 @@ extern int cblas_zhetrs(int layout, int uplo, int n, int nrhs,
                         const double _Complex *a, int lda, const int *ipiv,
                         double _Complex *b, int ldb, int *info);
 
+/* Symmetric/Hermitian matrix inversion (SYTRI/HETRI) — char uplo convention */
+extern void cblas_ssytri(char uplo, int n, float  *a, int lda, const int *ipiv,
+                         float  *work, int *info);
+extern void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv,
+                         double *work, int *info);
+extern void cblas_chetri(char uplo, int n, float  _Complex *a, int lda, const int *ipiv,
+                         float  _Complex *work, int *info);
+extern void cblas_zhetri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
+                         double _Complex *work, int *info);
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -863,6 +873,54 @@ static void test_hetrs_operations(void) {
     }
 }
 
+/* =========================================================================
+ * SYTRI/HETRI: Symmetric and Hermitian matrix inversion.
+ * cblas_ssytri/dsytri use char uplo + column-major Fortran-style ssytri_().
+ * cblas_chetri/zhetri use char uplo + row-major chetri_ref().
+ * Testing with n=1 (scalar inversion) is layout-agnostic.
+ * ========================================================================= */
+static void test_sytri_hetri_operations(void) {
+    TEST_SUITE("LAPACK Computational - SYTRI/HETRI (Symmetric/Hermitian Inversion)");
+
+    TEST_CASE("DSYTRI: Invert 1x1 symmetric matrix (double)");
+    {
+        double a[1]; int ipiv[1] = {1}; double work[1]; int info;
+        a[0] = 4.0;
+        cblas_dsytri('U', 1, a, 1, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "DSYTRI info==0");
+        ASSERT_EQ_DBL(a[0], 0.25, 1e-12, "DSYTRI a[0] == 0.25");
+    }
+
+    TEST_CASE("SSYTRI: Invert 1x1 symmetric matrix (single)");
+    {
+        float a[1]; int ipiv[1] = {1}; float work[1]; int info;
+        a[0] = 4.0f;
+        cblas_ssytri('U', 1, a, 1, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "SSYTRI info==0");
+        ASSERT_TRUE(a[0] > 0.249f && a[0] < 0.251f, "SSYTRI a[0] \u2248 0.25");
+    }
+
+    TEST_CASE("CHETRI: Invert 1x1 Hermitian matrix (complex single)");
+    {
+        float _Complex a[1]; int ipiv[1] = {1}; float _Complex work[1]; int info;
+        a[0] = 4.0f;  /* 4+0i */
+        cblas_chetri('U', 1, a, 1, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "CHETRI info==0");
+        ASSERT_TRUE(REALPARTF(a[0]) > 0.249f && REALPARTF(a[0]) < 0.251f,
+                    "CHETRI a[0] real \u2248 0.25");
+    }
+
+    TEST_CASE("ZHETRI: Invert 1x1 Hermitian matrix (complex double)");
+    {
+        double _Complex a[1]; int ipiv[1] = {1}; double _Complex work[1]; int info;
+        a[0] = 4.0;  /* 4+0i */
+        cblas_zhetri('U', 1, a, 1, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "ZHETRI info==0");
+        ASSERT_TRUE(REALPARTD(a[0]) > 0.2499 && REALPARTD(a[0]) < 0.2501,
+                    "ZHETRI a[0] real \u2248 0.25");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -885,6 +943,7 @@ int main(int argc, char **argv) {
     test_getrs_operations();
     test_potrs_operations();
     test_hetrs_operations();
+    test_sytri_hetri_operations();
 
     print_test_summary("LAPACK Computational");
 
