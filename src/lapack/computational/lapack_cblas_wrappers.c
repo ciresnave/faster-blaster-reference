@@ -601,6 +601,10 @@ int ssytrs_ref(const char *uplo, int n, int nrhs, const float *a, int lda, const
                int *info);
 int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda, const int *ipiv, double *b, int ldb,
                int *info);
+int csytrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda, const int *ipiv,
+               float _Complex *b, int ldb, int *info);
+int zsytrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv,
+               double _Complex *b, int ldb, int *info);
 
 /* GETRI _ref — computational/ */
 int sgetri_ref(int n, float *a, int lda, const int *ipiv);
@@ -682,8 +686,22 @@ FBR_EXPORT int cblas_dsytrs(int layout, int uplo, int n, int nrhs, const double 
     dsytrs_ref(&uplo_c, n, nrhs, a, lda, ipiv, b, ldb, &info);
     return info;
 }
-/* csytrs/zsytrs: no complex implementation yet — not exported so the vtable
- * slot stays NULL and the judge reports NOT_IMPL/SKIP rather than FAIL. */
+FBR_EXPORT int cblas_csytrs(int layout, int uplo, int n, int nrhs, const float _Complex *a, int lda,
+                            const int *ipiv, float _Complex *b, int ldb) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    csytrs_ref(&uplo_c, n, nrhs, a, lda, ipiv, b, ldb, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zsytrs(int layout, int uplo, int n, int nrhs, const double _Complex *a, int lda,
+                            const int *ipiv, double _Complex *b, int ldb) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zsytrs_ref(&uplo_c, n, nrhs, a, lda, ipiv, b, ldb, &info);
+    return info;
+}
 
 /* =========================================================================
  * GETRI — general matrix inversion from LU factorisation (SGETRF output)

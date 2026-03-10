@@ -8,6 +8,10 @@
 #include <math.h>
 #include "test_common.h"
 
+/* Helper: extract real part of float _Complex or double _Complex via pointer cast */
+#define REALPARTF(c) (((float *)&(c))[0])
+#define REALPARTD(c) (((double *)&(c))[0])
+
 /* CBLAS-style function declarations (layout arg ignored, col-major assumed) */
 /* LU factorization */
 extern int cblas_dgetrf(int layout, int m, int n, double *a, int lda, int *ipiv);
@@ -80,6 +84,18 @@ extern int cblas_cgesvd(int layout, char jobu, char jobvt, int m, int n,
 extern int cblas_zgesvd(int layout, char jobu, char jobvt, int m, int n,
                         void   *a, int lda, double *s,
                         void   *u, int ldu, void   *vt, int ldvt, double *superb);
+
+/* Symmetric indefinite solve (after SYTRF) */
+extern int cblas_ssytrs(int layout, int uplo, int n, int nrhs,
+                        const float  *a, int lda, const int *ipiv, float  *b, int ldb);
+extern int cblas_dsytrs(int layout, int uplo, int n, int nrhs,
+                        const double *a, int lda, const int *ipiv, double *b, int ldb);
+extern int cblas_csytrs(int layout, int uplo, int n, int nrhs,
+                        const float  _Complex *a, int lda, const int *ipiv,
+                        float  _Complex *b, int ldb);
+extern int cblas_zsytrs(int layout, int uplo, int n, int nrhs,
+                        const double _Complex *a, int lda, const int *ipiv,
+                        double _Complex *b, int ldb);
 
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
@@ -589,6 +605,66 @@ static void test_gesvd_operations(void) {
     }
 }
 
+/* =========================================================================
+ * SYTRS (all 4 precisions): Symmetric indefinite system solve
+ * Uses trivially factored diagonal A so the expected solution is exact.
+ * ========================================================================= */
+static void test_sytrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - SYTRS (Symmetric Indefinite Solve)");
+
+    /* Row-major layout with ldb=2, nrhs=1: row i is at b[i*ldb+0] = b[i*2].
+     * Allocate b[4] so b[0] and b[2] hold RHS rows 0 and 1 respectively. */
+
+    TEST_CASE("DSYTRS: Solve 2x2 diagonal symmetric system (double)");
+    {
+        /* A = diag(4, 3), b rows: [8], [6], expected x rows: [2], [2] */
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double a[4]; int ipiv[2] = {0, 0}; double b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int info = cblas_dsytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(info, 0, "DSYTRS returned 0");
+        ASSERT_EQ_DBL(b[0], 2.0, 1e-10, "DSYTRS b[0*ldb+0] == 2.0");
+        ASSERT_EQ_DBL(b[2], 2.0, 1e-10, "DSYTRS b[1*ldb+0] == 2.0");
+    }
+
+    TEST_CASE("SSYTRS: Solve 2x2 diagonal symmetric system (single)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float a[4]; int ipiv[2] = {0, 0}; float b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int info = cblas_ssytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(info, 0, "SSYTRS returned 0");
+        ASSERT_TRUE(b[0] > 1.999f && b[0] < 2.001f, "SSYTRS b[0*ldb+0] \u2248 2.0");
+        ASSERT_TRUE(b[2] > 1.999f && b[2] < 2.001f, "SSYTRS b[1*ldb+0] \u2248 2.0");
+    }
+
+    TEST_CASE("CSYTRS: Solve 2x2 diagonal complex symmetric system (single)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float _Complex a[4]; int ipiv[2] = {0, 0}; float _Complex b[4];
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int info = cblas_csytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(info, 0, "CSYTRS returned 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 1.99f && REALPARTF(b[0]) < 2.01f, "CSYTRS b[0*ldb+0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTF(b[2]) > 1.99f && REALPARTF(b[2]) < 2.01f, "CSYTRS b[1*ldb+0] real \u2248 2.0");
+    }
+
+    TEST_CASE("ZSYTRS: Solve 2x2 diagonal complex symmetric system (double)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double _Complex a[4]; int ipiv[2] = {0, 0}; double _Complex b[4];
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int info = cblas_zsytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(info, 0, "ZSYTRS returned 0");
+        ASSERT_TRUE(REALPARTD(b[0]) > 1.9999 && REALPARTD(b[0]) < 2.0001, "ZSYTRS b[0*ldb+0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTD(b[2]) > 1.9999 && REALPARTD(b[2]) < 2.0001, "ZSYTRS b[1*ldb+0] real \u2248 2.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -607,6 +683,7 @@ int main(int argc, char **argv) {
     test_sytrd_operations();
     test_gebrd_operations();
     test_ormlq_operations();
+    test_sytrs_operations();
 
     print_test_summary("LAPACK Computational");
 

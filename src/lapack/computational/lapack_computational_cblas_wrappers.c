@@ -683,12 +683,7 @@ FBR_EXPORT void cblas_csytri2(int *info) {
     csytri2(info);
 }
 
-/* csytrs */
-/* Forward declaration */
-extern void csytrs(int *info);
-FBR_EXPORT void cblas_csytrs(int *info) {
-    csytrs(info);
-}
+/* csytrs — implemented in lapack_cblas_wrappers.c (proper signature) */
 
 /* ctbcon */
 /* Forward declaration */
@@ -3151,12 +3146,7 @@ FBR_EXPORT void cblas_zsytri(int *info) {
     zsytri(info);
 }
 
-/* zsytrs */
-/* Forward declaration */
-extern void zsytrs(int *info);
-FBR_EXPORT void cblas_zsytrs(int *info) {
-    zsytrs(info);
-}
+/* zsytrs — implemented in lapack_cblas_wrappers.c (proper signature) */
 
 /* ztbcon */
 /* Forward declaration */
