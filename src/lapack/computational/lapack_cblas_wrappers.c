@@ -482,15 +482,29 @@ FBR_EXPORT int cblas_zgeev(int layout, char jobvl, char jobvr, int n,
 FBR_EXPORT int cblas_sgesdd(int layout, char jobz, int m, int n, float *a, int lda,
                             float *s, float *u, int ldu, float *vt, int ldvt) {
     (void)layout;
+    int minmn = (m < n) ? m : n;
+    int lwork  = (5 * minmn + 16 < 1) ? 1 : (5 * minmn + 16);
+    float *work = (float *)malloc((size_t)lwork * sizeof(float));
+    if (!work) return -10;
+    int *iwork = (int *)malloc((size_t)(8 * minmn + 1) * sizeof(int));
+    if (!iwork) { free(work); return -10; }
     int info = 0;
-    sgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, NULL, 0, NULL, &info);
+    sgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, &info);
+    free(work); free(iwork);
     return info;
 }
 FBR_EXPORT int cblas_dgesdd(int layout, char jobz, int m, int n, double *a, int lda,
                             double *s, double *u, int ldu, double *vt, int ldvt) {
     (void)layout;
+    int minmn = (m < n) ? m : n;
+    int lwork  = (5 * minmn + 16 < 1) ? 1 : (5 * minmn + 16);
+    double *work = (double *)malloc((size_t)lwork * sizeof(double));
+    if (!work) return -10;
+    int *iwork = (int *)malloc((size_t)(8 * minmn + 1) * sizeof(int));
+    if (!iwork) { free(work); return -10; }
     int info = 0;
-    dgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, NULL, 0, NULL, &info);
+    dgesdd_ref(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, &info);
+    free(work); free(iwork);
     return info;
 }
 FBR_EXPORT int cblas_cgesdd(int layout, char jobz, int m, int n, float_complex *a, int lda,

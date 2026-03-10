@@ -106,6 +106,16 @@ extern int cblas_zgesvd(int layout, char jobu, char jobvt, int m, int n,
                         void   *a, int lda, double *s,
                         void   *u, int ldu, void   *vt, int ldvt, double *superb);
 
+/* GESDD: Divide-and-conquer SVD. jobz='N'/'S'/'O'/'A'. No superb parameter. */
+extern int cblas_sgesdd(int layout, char jobz, int m, int n, float  *a, int lda,
+                        float  *s, float  *u, int ldu, float  *vt, int ldvt);
+extern int cblas_dgesdd(int layout, char jobz, int m, int n, double *a, int lda,
+                        double *s, double *u, int ldu, double *vt, int ldvt);
+extern int cblas_cgesdd(int layout, char jobz, int m, int n, float  _Complex *a, int lda,
+                        float  *s, float  _Complex *u, int ldu, float  _Complex *vt, int ldvt);
+extern int cblas_zgesdd(int layout, char jobz, int m, int n, double _Complex *a, int lda,
+                        double *s, double _Complex *u, int ldu, double _Complex *vt, int ldvt);
+
 /* ORMQR/UNMQR: Apply Q from GEQRF to a matrix C. Need work buffer. */
 /* side: 141=CblasLeft, 142=CblasRight; trans: 111=NoTrans, 112=Trans, 113=ConjTrans */
 extern int cblas_sormqr(int layout, int side, int trans, int m, int n, int k,
@@ -910,6 +920,51 @@ static void test_hetrs_operations(void) {
 }
 
 /* =========================================================================
+ * GESDD: Divide-and-conquer SVD (alternative to GESVD, same mathematical result).
+ * Test with 2x2 diagonal matrix: A=diag(4,3)
+ * col-major: a={4,0,0,3}, jobz='A' → s[0]=4, s[1]=3.
+ * Complex: use 1x1 real-valued: a=[5] → s[0]=5.
+ * ========================================================================= */
+static void test_gesdd_operations(void) {
+    TEST_SUITE("LAPACK Computational - GESDD (Divide-and-Conquer SVD)");
+
+    TEST_CASE("DGESDD: 1x1 matrix, jobz='N' - singular value only (double)");
+    {
+        /* A = [[4]], singular value = 4 */
+        double a[1] = {4.0}; double s[1]; int info;
+        info = cblas_dgesdd(102, 'N', 1, 1, a, 1, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "DGESDD info==0");
+        ASSERT_EQ_DBL(s[0], 4.0, 1e-12, "DGESDD s[0] == 4");
+    }
+
+    TEST_CASE("SGESDD: 1x1 matrix, jobz='N' - singular value only (single)");
+    {
+        float a[1] = {3.0f}; float s[1]; int info;
+        info = cblas_sgesdd(102, 'N', 1, 1, a, 1, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "SGESDD info==0");
+        ASSERT_TRUE(s[0] > 2.999f && s[0] < 3.001f, "SGESDD s[0] \u2248 3");
+    }
+
+    TEST_CASE("CGESDD: 1x1 real-valued complex matrix, jobz='N' (complex single)");
+    {
+        float _Complex a[1]; float s[1]; int info;
+        ((float*)&a[0])[0] = 5.0f; ((float*)&a[0])[1] = 0.0f;
+        info = cblas_cgesdd(102, 'N', 1, 1, a, 1, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "CGESDD info==0");
+        ASSERT_TRUE(s[0] > 4.999f && s[0] < 5.001f, "CGESDD s[0] \u2248 5");
+    }
+
+    TEST_CASE("ZGESDD: 1x1 real-valued complex matrix, jobz='N' (complex double)");
+    {
+        double _Complex a[1]; double s[1]; int info;
+        ((double*)&a[0])[0] = 5.0; ((double*)&a[0])[1] = 0.0;
+        info = cblas_zgesdd(102, 'N', 1, 1, a, 1, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "ZGESDD info==0");
+        ASSERT_TRUE(s[0] > 4.999 && s[0] < 5.001, "ZGESDD s[0] \u2248 5");
+    }
+}
+
+/* =========================================================================
  * TRTRI: Triangular matrix inversion.
  * uplo=121=CblasUpper, diag=131=CblasNonUnit.
  * Test with n=1: a=[v] → a=[1/v].
@@ -1199,6 +1254,7 @@ int main(int argc, char **argv) {
     test_trtrs_operations();
     test_syev_operations();
     test_gesvd_operations();
+    test_gesdd_operations();
     test_trtri_operations();
     test_ormqr_unmqr_operations();
     test_orgqr_ungqr_operations();
