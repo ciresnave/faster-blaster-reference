@@ -2427,6 +2427,368 @@ static void test_sycon_csytri_operations(void) {
     }
 }
 
+static void test_condition_estimators(void) {
+    TEST_SUITE("LAPACK Computational - Condition Number Estimators (POCON/GECON/TRCON/TBCON/TPCON)");
+
+    /* Forward declarations */
+    extern int cblas_spocon(char uplo, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+    extern int cblas_dpocon(char uplo, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info);
+    extern int cblas_cpocon(char uplo, int n, const float _Complex *a, int lda, float anorm, float *rcond, float *rwork,
+                            int *info);
+    extern int cblas_zpocon(char uplo, int n, const double _Complex *a, int lda, double anorm, double *rcond,
+                            double *rwork, int *info);
+    extern int cblas_sgecon(char norm, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+    extern int cblas_dgecon(char norm, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info);
+    extern int cblas_cgecon(char norm, int n, const float _Complex *a, int lda, float anorm, float *rcond,
+                            float _Complex *work, float *rwork, int *info);
+    extern int cblas_zgecon(char norm, int n, const double _Complex *a, int lda, double anorm, double *rcond,
+                            double _Complex *work, double *rwork, int *info);
+    extern int cblas_strcon(char norm, char uplo, char diag, int n, const float *a, int lda, float *rcond, float *work,
+                            int *iwork, int *info);
+    extern int cblas_dtrcon(char norm, char uplo, char diag, int n, const double *a, int lda, double *rcond,
+                            double *work, int *iwork, int *info);
+    extern int cblas_ctrcon(char norm, char uplo, char diag, int n, const float _Complex *a, int lda, float *rcond,
+                            float _Complex *work, float *rwork, int *info);
+    extern int cblas_ztrcon(char norm, char uplo, char diag, int n, const double _Complex *a, int lda, double *rcond,
+                            double _Complex *work, double *rwork, int *info);
+    extern int cblas_stbcon(char norm, char uplo, char diag, int n, int kd, const float *ab, int ldab, float *rcond,
+                            float *work, int *iwork, int *info);
+    extern int cblas_dtbcon(char norm, char uplo, char diag, int n, int kd, const double *ab, int ldab, double *rcond,
+                            double *work, int *iwork, int *info);
+    extern int cblas_stpcon(char norm, char uplo, char diag, int n, const float *ap, float *rcond, float *work,
+                            int *iwork, int *info);
+    extern int cblas_dtpcon(char norm, char uplo, char diag, int n, const double *ap, double *rcond, double *work,
+                            int *iwork, int *info);
+
+    /* --- SPOCON tests --- */
+    TEST_CASE("SPOCON n=0: quick return rcond=1");
+    {
+        float a[1] = {0.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_spocon('U', 0, a, 1, 1.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SPOCON n=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f, "SPOCON n=0: rcond==1");
+    }
+    TEST_CASE("SPOCON n=1: L=[3], anorm=9 -> rcond=9/9=1.0 (capped)");
+    {
+        /* Cholesky factor L=[3]: A[0,0]=3, min_diag_sq=9, rcond=9/9=1.0 */
+        float a[1] = {3.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_spocon('L', 1, a, 1, 9.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SPOCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "SPOCON n=1: rcond==1.0");
+    }
+    TEST_CASE("SPOCON n=1: L=[2], anorm=8 -> rcond=4/8=0.5");
+    {
+        float a[1] = {2.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_spocon('L', 1, a, 1, 8.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SPOCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.4999f && rcond < 0.5001f, "SPOCON n=1: rcond==0.5");
+    }
+    TEST_CASE("SPOCON n=1: anorm=0 -> rcond=0 (singular norm)");
+    {
+        float a[1] = {2.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = 0.99f;
+        int info = 99;
+        cblas_spocon('L', 1, a, 1, 0.0f, &rcond, work, iwork, &info);
+        ASSERT_TRUE(rcond < 1e-6f, "SPOCON anorm=0: rcond==0");
+    }
+
+    /* --- DPOCON tests --- */
+    TEST_CASE("DPOCON n=2: L=diag(2,3), anorm=2+9=11 -> rcond=4/11");
+    {
+        /* Full int column-major 2x2: L lower triangular [[2,0],[0,3]] -> a=[2,0,0,3] */
+        double a[4] = {2.0, 0.0, 0.0, 3.0}; /* row-major: a[0*2+0]=2, a[1*2+1]=3 */
+        double work[6];
+        int iwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dpocon('L', 2, a, 2, 13.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DPOCON n=2 returns 0");
+        /* min_diag_sq = min(4,9) = 4; rcond = 4/13 ≈ 0.3077 */
+        ASSERT_TRUE(rcond > 0.307 && rcond < 0.309, "DPOCON n=2: rcond ≈ 4/13");
+    }
+
+    /* --- CPOCON tests --- */
+    TEST_CASE("CPOCON n=1: L=[2+0i], anorm=4 -> rcond=4/4=1.0");
+    {
+        float _Complex a[1] = {__builtin_complex(2.0f, 0.0f)};
+        float rwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_cpocon('L', 1, a, 1, 4.0f, &rcond, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "CPOCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "CPOCON n=1: rcond==1.0");
+    }
+
+    /* --- ZPOCON tests --- */
+    TEST_CASE("ZPOCON n=1: L=[3], anorm=9 -> rcond=9/9=1.0");
+    {
+        double _Complex a[1] = {__builtin_complex(3.0, 0.0)};
+        double rwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_zpocon('L', 1, a, 1, 9.0, &rcond, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "ZPOCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "ZPOCON n=1: rcond==1.0");
+    }
+
+    /* --- SGECON tests --- */
+    TEST_CASE("SGECON n=0: quick return rcond=1");
+    {
+        float a[1];
+        float work[4];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sgecon('1', 0, a, 1, 1.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SGECON n=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f, "SGECON n=0: rcond==1");
+    }
+    TEST_CASE("SGECON n=1: U=[2], anorm=8 -> rcond=2/8=0.25");
+    {
+        /* LU factor stored: U[0,0] = a[0*lda+0] = 2 */
+        float a[1] = {2.0f};
+        float work[4];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sgecon('1', 1, a, 1, 8.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SGECON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.2499f && rcond < 0.2501f, "SGECON n=1: rcond==0.25");
+    }
+    TEST_CASE("SGECON n=2: U=diag(2,4), anorm=6 -> rcond=2/6");
+    {
+        /* a[0*2+0]=2, a[1*2+1]=4 (row-major, diagonal access a[k*lda+k]) */
+        float a[4] = {2.0f, 0.0f, 0.0f, 4.0f};
+        float work[8];
+        int iwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_sgecon('1', 2, a, 2, 6.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SGECON n=2 returns 0");
+        /* min_diag = 2, rcond = 2/6 = 1/3 ≈ 0.3333 */
+        ASSERT_TRUE(rcond > 0.3332f && rcond < 0.3334f, "SGECON n=2: rcond≈1/3");
+    }
+
+    /* --- DGECON tests --- */
+    TEST_CASE("DGECON n=1: U=[5], anorm=10 -> rcond=0.5");
+    {
+        double a[1] = {5.0};
+        double work[4];
+        int iwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dgecon('1', 1, a, 1, 10.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DGECON n=1 returns 0");
+        ASSERT_EQ_DBL(rcond, 0.5, 1e-12, "DGECON n=1: rcond==0.5");
+    }
+
+    /* --- CGECON tests --- */
+    TEST_CASE("CGECON n=1: U=[3+4i], anorm=5 -> rcond=5/5=1.0");
+    {
+        float _Complex a[1] = {__builtin_complex(3.0f, 4.0f)};
+        float _Complex work[4];
+        float rwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_cgecon('1', 1, a, 1, 5.0f, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "CGECON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "CGECON n=1: rcond==1.0");
+    }
+
+    /* --- ZGECON tests --- */
+    TEST_CASE("ZGECON n=1: U=[4], anorm=8 -> rcond=0.5");
+    {
+        double _Complex a[1] = {__builtin_complex(4.0, 0.0)};
+        double _Complex work[4];
+        double rwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_zgecon('1', 1, a, 1, 8.0, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "ZGECON n=1 returns 0");
+        ASSERT_EQ_DBL(rcond, 0.5, 1e-12, "ZGECON n=1: rcond==0.5");
+    }
+
+    /* --- STRCON tests --- */
+    TEST_CASE("STRCON n=0: quick return rcond=1");
+    {
+        float a[1];
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_strcon('1', 'U', 'N', 0, a, 1, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STRCON n=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f, "STRCON n=0: rcond==1");
+    }
+    TEST_CASE("STRCON n=2 upper non-unit: A=[[4,1],[0,3]] 1-norm=4, min_diag=3 -> rcond=0.75");
+    {
+        /* A upper triangular: A[0][0]=4, A[0][1]=1, A[1][1]=3 (row-major lda=2)
+         * 1-norm (col sums): col0=4, col1=1+3=4 → anorm=4
+         * min_diag = 3, rcond = 3/4 = 0.75 */
+        float a[4] = {4.0f, 1.0f, 0.0f, 3.0f};
+        float work[6];
+        int iwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_strcon('1', 'U', 'N', 2, a, 2, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STRCON n=2 upper returns 0");
+        ASSERT_TRUE(rcond > 0.7499f && rcond < 0.7501f, "STRCON n=2: rcond==0.75");
+    }
+    TEST_CASE("STRCON n=1 unit diagonal: anorm=1, rcond=1/1=1");
+    {
+        /* Unit diagonal: A[0,0] treated as 1 → anorm = 1 (col sum = unit diag = 1) */
+        float a[1] = {9999.0f}; /* diagonal ignored for unit case */
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_strcon('1', 'U', 'U', 1, a, 1, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STRCON unit n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "STRCON unit n=1: rcond==1.0");
+    }
+
+    /* --- DTRCON tests --- */
+    TEST_CASE("DTRCON n=1 lower non-unit: A=[5], anorm=5, rcond=1.0");
+    {
+        double a[1] = {5.0};
+        double work[3];
+        int iwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dtrcon('1', 'L', 'N', 1, a, 1, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DTRCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "DTRCON n=1: rcond==1.0");
+    }
+    TEST_CASE("DTRCON n=2 lower: A=[[4,0],[2,2]] 1-norm: col0=4+2=6, col1=0+2=2 -> anorm=6, min_diag=2 -> rcond=2/6");
+    {
+        double a[4] = {4.0, 2.0, 0.0, 2.0}; /* row-major: A[0][0]=4, A[1][0]=2, A[1][1]=2 */
+        double work[6];
+        int iwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dtrcon('1', 'L', 'N', 2, a, 2, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DTRCON lower n=2 returns 0");
+        /* 1-norm lower: col0 sum = |A[0][0]|+|A[1][0]| = 6, col1 = |A[1][1]| = 2 → anorm=6
+         * min_diag = 2, rcond = 2/6 = 1/3 */
+        ASSERT_TRUE(rcond > 0.3332 && rcond < 0.3334, "DTRCON lower n=2: rcond≈1/3");
+    }
+
+    /* --- CTRCON tests --- */
+    TEST_CASE("CTRCON n=1: A=[3+4i], non-unit, 1-norm = |3+4i|=5, min_diag=5, rcond=1.0");
+    {
+        float _Complex a[1] = {__builtin_complex(3.0f, 4.0f)};
+        float _Complex work[4];
+        float rwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_ctrcon('1', 'U', 'N', 1, a, 1, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "CTRCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "CTRCON n=1: rcond==1.0");
+    }
+
+    /* --- ZTRCON tests --- */
+    TEST_CASE("ZTRCON n=1: A=[6], 1-norm=6, min_diag=6, rcond=1.0");
+    {
+        double _Complex a[1] = {__builtin_complex(6.0, 0.0)};
+        double _Complex work[4];
+        double rwork[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_ztrcon('1', 'U', 'N', 1, a, 1, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(rc, 0, "ZTRCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "ZTRCON n=1: rcond==1.0");
+    }
+
+    /* --- STBCON tests (banded triangular) --- */
+    TEST_CASE("STBCON n=1 upper banded kd=0: ab=[4], 1-norm=4, rcond=1.0");
+    {
+        /* n=1, kd=0: upper banded with 0 super-diagonals = just diagonal.
+         * ab[kd, j] = ab[0, 0] = 4 (diag_row = kd = 0) */
+        float ab[1] = {4.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_stbcon('1', 'U', 'N', 1, 0, ab, 1, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STBCON n=1 kd=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "STBCON n=1: rcond==1.0");
+    }
+
+    /* --- DTBCON tests (double, banded) --- */
+    TEST_CASE("DTBCON n=1 lower kd=0: ab=[5], 1-norm=5, rcond=1.0");
+    {
+        double ab[1] = {5.0};
+        double work[3];
+        int iwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dtbcon('1', 'L', 'N', 1, 0, ab, 1, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DTBCON n=1 kd=0 returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "DTBCON n=1: rcond==1.0");
+    }
+
+    /* --- STPCON tests (packed triangular) --- */
+    TEST_CASE("STPCON n=1 upper: ap=[3], 1-norm=3, rcond=1.0");
+    {
+        /* Packed upper n=1: ap[0 + 0*(0+1)/2] = ap[0] = A[0,0] = 3 */
+        float ap[1] = {3.0f};
+        float work[3];
+        int iwork[1];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_stpcon('1', 'U', 'N', 1, ap, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STPCON n=1 returns 0");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "STPCON n=1: rcond==1.0");
+    }
+    TEST_CASE("STPCON n=2 upper non-unit: ap=[4,1,3] A[0,0]=4 A[0,1]=1 A[1,1]=3, 1-norm: col0=4,col1=4 -> anorm=4, "
+              "min_diag=3 -> rcond=0.75");
+    {
+        /* Upper packed n=2: ap[0]=A[0,0]=4, ap[1]=A[0,1]=1, ap[2]=A[1,1]=3
+         * (ap[ i + j*(j+1)/2]: A[0,0]=ap[0], A[0,1]=ap[1], A[1,1]=ap[2])
+         * 1-norm: col0 = |A[0,0]|=4, col1 = |A[0,1]|+|A[1,1]|=1+3=4 → anorm=4
+         * min_diag = min(4,3) = 3, rcond = 3/4 = 0.75 */
+        float ap[3] = {4.0f, 1.0f, 3.0f};
+        float work[6];
+        int iwork[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_stpcon('1', 'U', 'N', 2, ap, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "STPCON n=2 upper returns 0");
+        ASSERT_TRUE(rcond > 0.7499f && rcond < 0.7501f, "STPCON n=2: rcond==0.75");
+    }
+
+    /* --- DTPCON tests (double, packed) --- */
+    TEST_CASE("DTPCON n=1 lower: ap=[6], 1-norm=6, rcond=1.0");
+    {
+        double ap[1] = {6.0};
+        double work[3];
+        int iwork[1];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dtpcon('1', 'L', 'N', 1, ap, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DTPCON n=1 lower returns 0");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "DTPCON n=1: rcond==1.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -2467,6 +2829,7 @@ int main(int argc, char **argv) {
     test_spptrf_pptrs_operations();
     test_ssytrf_hetrf_operations();
     test_sycon_csytri_operations();
+    test_condition_estimators();
 
     print_test_summary("LAPACK Computational");
 

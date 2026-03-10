@@ -495,3 +495,137 @@ FBR_EXPORT int cblas_zsycon(int layout, int uplo, int n, const double _Complex *
     (void)layout;
     return zsycon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, info);
 }
+/* ===== SPOCON / DPOCON / CPOCON / ZPOCON ===== */
+extern int spocon_ref(char uplo, int n, const float *a, int lda, float anorm, float *rcond, float *work, int *iwork,
+                      int *info);
+extern int dpocon_ref(char uplo, int n, const double *a, int lda, double anorm, double *rcond, double *work, int *iwork,
+                      int *info);
+extern int cpocon_ref(char uplo, int n, const float _Complex *a, int lda, float anorm, float *rcond, float *rwork,
+                      int *info);
+extern int zpocon_ref(char uplo, int n, const double _Complex *a, int lda, double anorm, double *rcond, double *rwork,
+                      int *info);
+
+FBR_EXPORT int cblas_spocon(char uplo, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info) {
+    return spocon_ref(uplo, n, a, lda, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dpocon(char uplo, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info) {
+    return dpocon_ref(uplo, n, a, lda, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_cpocon(char uplo, int n, const float _Complex *a, int lda, float anorm, float *rcond, float *rwork,
+                            int *info) {
+    return cpocon_ref(uplo, n, a, lda, anorm, rcond, rwork, info);
+}
+FBR_EXPORT int cblas_zpocon(char uplo, int n, const double _Complex *a, int lda, double anorm, double *rcond,
+                            double *rwork, int *info) {
+    return zpocon_ref(uplo, n, a, lda, anorm, rcond, rwork, info);
+}
+
+/* ===== SGECON / DGECON / CGECON / ZGECON ===== */
+extern int sgecon_ref(char norm, int n, const float *a, int lda, float anorm, float *rcond, float *work, int *iwork,
+                      int *info);
+extern int dgecon_ref(char norm, int n, const double *a, int lda, double anorm, double *rcond, double *work, int *iwork,
+                      int *info);
+extern int cgecon_ref(char norm, int n, const float _Complex *a, int lda, float anorm, float *rcond,
+                      float _Complex *work, float *rwork, int *info);
+extern int zgecon_ref(char norm, int n, const double _Complex *a, int lda, double anorm, double *rcond,
+                      double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_sgecon(char norm, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info) {
+    return sgecon_ref(norm, n, a, lda, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dgecon(char norm, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info) {
+    return dgecon_ref(norm, n, a, lda, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_cgecon(char norm, int n, const float _Complex *a, int lda, float anorm, float *rcond,
+                            float _Complex *work, float *rwork, int *info) {
+    return cgecon_ref(norm, n, a, lda, anorm, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_zgecon(char norm, int n, const double _Complex *a, int lda, double anorm, double *rcond,
+                            double _Complex *work, double *rwork, int *info) {
+    return zgecon_ref(norm, n, a, lda, anorm, rcond, work, rwork, info);
+}
+
+/* ===== STRCON / DTRCON / CTRCON / ZTRCON ===== */
+extern int strcon_ref(char norm, char uplo, char diag, int n, const float *a, int lda, float *rcond, float *work,
+                      int *iwork, int *info);
+extern int dtrcon_ref(char norm, char uplo, char diag, int n, const double *a, int lda, double *rcond, double *work,
+                      int *iwork, int *info);
+extern int ctrcon_ref(char norm, char uplo, char diag, int n, const float _Complex *a, int lda, float *rcond,
+                      float _Complex *work, float *rwork, int *info);
+extern int ztrcon_ref(char norm, char uplo, char diag, int n, const double _Complex *a, int lda, double *rcond,
+                      double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_strcon(char norm, char uplo, char diag, int n, const float *a, int lda, float *rcond, float *work,
+                            int *iwork, int *info) {
+    return strcon_ref(norm, uplo, diag, n, a, lda, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dtrcon(char norm, char uplo, char diag, int n, const double *a, int lda, double *rcond,
+                            double *work, int *iwork, int *info) {
+    return dtrcon_ref(norm, uplo, diag, n, a, lda, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_ctrcon(char norm, char uplo, char diag, int n, const float _Complex *a, int lda, float *rcond,
+                            float _Complex *work, float *rwork, int *info) {
+    return ctrcon_ref(norm, uplo, diag, n, a, lda, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_ztrcon(char norm, char uplo, char diag, int n, const double _Complex *a, int lda, double *rcond,
+                            double _Complex *work, double *rwork, int *info) {
+    return ztrcon_ref(norm, uplo, diag, n, a, lda, rcond, work, rwork, info);
+}
+
+/* ===== STBCON / DTBCON / CTBCON / ZTBCON ===== */
+extern int stbcon_ref(char norm, char uplo, char diag, int n, int kd, const float *ab, int ldab, float *rcond,
+                      float *work, int *iwork, int *info);
+extern int dtbcon_ref(char norm, char uplo, char diag, int n, int kd, const double *ab, int ldab, double *rcond,
+                      double *work, int *iwork, int *info);
+extern int ctbcon_ref(char norm, char uplo, char diag, int n, int kd, const float _Complex *ab, int ldab, float *rcond,
+                      float _Complex *work, float *rwork, int *info);
+extern int ztbcon_ref(char norm, char uplo, char diag, int n, int kd, const double _Complex *ab, int ldab,
+                      double *rcond, double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_stbcon(char norm, char uplo, char diag, int n, int kd, const float *ab, int ldab, float *rcond,
+                            float *work, int *iwork, int *info) {
+    return stbcon_ref(norm, uplo, diag, n, kd, ab, ldab, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dtbcon(char norm, char uplo, char diag, int n, int kd, const double *ab, int ldab, double *rcond,
+                            double *work, int *iwork, int *info) {
+    return dtbcon_ref(norm, uplo, diag, n, kd, ab, ldab, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_ctbcon(char norm, char uplo, char diag, int n, int kd, const float _Complex *ab, int ldab,
+                            float *rcond, float _Complex *work, float *rwork, int *info) {
+    return ctbcon_ref(norm, uplo, diag, n, kd, ab, ldab, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_ztbcon(char norm, char uplo, char diag, int n, int kd, const double _Complex *ab, int ldab,
+                            double *rcond, double _Complex *work, double *rwork, int *info) {
+    return ztbcon_ref(norm, uplo, diag, n, kd, ab, ldab, rcond, work, rwork, info);
+}
+
+/* ===== STPCON / DTPCON / CTPCON / ZTPCON ===== */
+extern int stpcon_ref(char norm, char uplo, char diag, int n, const float *ap, float *rcond, float *work, int *iwork,
+                      int *info);
+extern int dtpcon_ref(char norm, char uplo, char diag, int n, const double *ap, double *rcond, double *work, int *iwork,
+                      int *info);
+extern int ctpcon_ref(char norm, char uplo, char diag, int n, const float _Complex *ap, float *rcond,
+                      float _Complex *work, float *rwork, int *info);
+extern int ztpcon_ref(char norm, char uplo, char diag, int n, const double _Complex *ap, double *rcond,
+                      double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_stpcon(char norm, char uplo, char diag, int n, const float *ap, float *rcond, float *work,
+                            int *iwork, int *info) {
+    return stpcon_ref(norm, uplo, diag, n, ap, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dtpcon(char norm, char uplo, char diag, int n, const double *ap, double *rcond, double *work,
+                            int *iwork, int *info) {
+    return dtpcon_ref(norm, uplo, diag, n, ap, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_ctpcon(char norm, char uplo, char diag, int n, const float _Complex *ap, float *rcond,
+                            float _Complex *work, float *rwork, int *info) {
+    return ctpcon_ref(norm, uplo, diag, n, ap, rcond, work, rwork, info);
+}
+FBR_EXPORT int cblas_ztpcon(char norm, char uplo, char diag, int n, const double _Complex *ap, double *rcond,
+                            double _Complex *work, double *rwork, int *info) {
+    return ztpcon_ref(norm, uplo, diag, n, ap, rcond, work, rwork, info);
+}

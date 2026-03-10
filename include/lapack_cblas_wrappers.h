@@ -288,6 +288,56 @@ FBR_EXPORT int cblas_checon(int layout, int uplo, int n, const float_complex *a,
 FBR_EXPORT int cblas_zhecon(int layout, int uplo, int n, const double_complex *a, int lda,
                              const int *ipiv, double anorm, double *rcond, double_complex *work, int *info);
 
+/* SPOCON / DPOCON / CPOCON / ZPOCON — Pos-def Cholesky condition number estimation */
+FBR_EXPORT int cblas_spocon(char uplo, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_dpocon(char uplo, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_cpocon(char uplo, int n, const float_complex *a, int lda, float anorm, float *rcond, float *rwork,
+                            int *info);
+FBR_EXPORT int cblas_zpocon(char uplo, int n, const double_complex *a, int lda, double anorm, double *rcond,
+                            double *rwork, int *info);
+
+/* SGECON / DGECON / CGECON / ZGECON — General LU-factored matrix condition number */
+FBR_EXPORT int cblas_sgecon(char norm, int n, const float *a, int lda, float anorm, float *rcond, float *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_dgecon(char norm, int n, const double *a, int lda, double anorm, double *rcond, double *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_cgecon(char norm, int n, const float_complex *a, int lda, float anorm, float *rcond,
+                            float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_zgecon(char norm, int n, const double_complex *a, int lda, double anorm, double *rcond,
+                            double_complex *work, double *rwork, int *info);
+
+/* STRCON / DTRCON / CTRCON / ZTRCON — Full triangular matrix condition number */
+FBR_EXPORT int cblas_strcon(char norm, char uplo, char diag, int n, const float *a, int lda, float *rcond, float *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_dtrcon(char norm, char uplo, char diag, int n, const double *a, int lda, double *rcond,
+                            double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_ctrcon(char norm, char uplo, char diag, int n, const float_complex *a, int lda, float *rcond,
+                            float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_ztrcon(char norm, char uplo, char diag, int n, const double_complex *a, int lda, double *rcond,
+                            double_complex *work, double *rwork, int *info);
+
+/* STBCON / DTBCON / CTBCON / ZTBCON — Banded triangular matrix condition number */
+FBR_EXPORT int cblas_stbcon(char norm, char uplo, char diag, int n, int kd, const float *ab, int ldab, float *rcond,
+                            float *work, int *iwork, int *info);
+FBR_EXPORT int cblas_dtbcon(char norm, char uplo, char diag, int n, int kd, const double *ab, int ldab, double *rcond,
+                            double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_ctbcon(char norm, char uplo, char diag, int n, int kd, const float_complex *ab, int ldab,
+                            float *rcond, float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_ztbcon(char norm, char uplo, char diag, int n, int kd, const double_complex *ab, int ldab,
+                            double *rcond, double_complex *work, double *rwork, int *info);
+
+/* STPCON / DTPCON / CTPCON / ZTPCON — Packed triangular matrix condition number */
+FBR_EXPORT int cblas_stpcon(char norm, char uplo, char diag, int n, const float *ap, float *rcond, float *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_dtpcon(char norm, char uplo, char diag, int n, const double *ap, double *rcond, double *work,
+                            int *iwork, int *info);
+FBR_EXPORT int cblas_ctpcon(char norm, char uplo, char diag, int n, const float_complex *ap, float *rcond,
+                            float_complex *work, float *rwork, int *info);
+FBR_EXPORT int cblas_ztpcon(char norm, char uplo, char diag, int n, const double_complex *ap, double *rcond,
+                            double_complex *work, double *rwork, int *info);
+
 #ifdef __cplusplus
 }
 #endif

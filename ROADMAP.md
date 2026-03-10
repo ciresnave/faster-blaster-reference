@@ -1,174 +1,489 @@
-﻿# IMPLEMENTATION PRIORITY ROADMAP
+﻿# faster-blaster-reference — Implementation Roadmap
 
-## Executive Summary
-
-**Date**: 2025-12-30  
-**Total Files**: 1339  
-**Currently Implemented**: 897 (67%)  
-**Remaining Stubs**: 442 (33%)  
-
-The project is already 67% complete. The remaining 442 stubs can be systematically completed with focused effort on each category. Every operation is equally mission-critical.
+**Last Updated**: 2025-03-09
+**Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (3,442 operations + ~27 pending additions)
 
 ---
 
-## Implementation Sequence (By Priority & Dependency)
+## 1. Executive Summary
 
-### Phase 1: Complete BLAS Operations (94 stubs remaining)
+faster-blaster-reference is a **standalone, pure-C23 reference implementation** of every operation in the FASTER-BLASTER-OPERATIONS-SUPERSET specification. It serves as the correctness oracle for all faster-blaster backends and as a usable fallback backend on any platform.
 
-**Priority 1.1: BLAS Level 1** (1 stub remaining - nearly done!)
-- Status: 79/80 complete (98.75%)
-- Remaining: `placeholder.c` (infrastructure only)
-- **Effort**: Negligible - BLAS L1 is complete
-- **Recommendation**: Mark as complete after confirming placeholder is just infrastructure
+### Current State (March 2025)
 
-**Priority 1.2: BLAS Level 2** (70 stubs - matrix-vector operations)
-- Status: 80/150 complete (53.3%)
-- Key missing operations (24 batched operations, 18 complex single, 18 complex double, 10 other)
-- **Critical for**: All matrix-vector multiplication variants (GEMV, HEMV, SYMV, TRMV, etc.)
-- **Dependency**: Level 1 (now complete)
-- **Effort**: High - 70 operations but many are variants
-- **Recommendation**: Implement core GEMV variants first, then specialized forms
+| Category                                          | Spec Ops   | Real Implementations       | Stubs / Gaps            | Coverage       |
+| ------------------------------------------------- | ---------- | -------------------------- | ----------------------- | -------------- |
+| **Standard BLAS (L1+L2+L3)**                      | 174        | 174                        | 0                       | **100%**       |
+| **LAPACK Auxiliary**                              | 384        | ~200 real + stubs          | ~150-180 gaps           | ~50% real      |
+| **LAPACK Computational**                          | 840        | ~250 real + stubs          | ~400 gaps               | ~30% real      |
+| **LAPACK Drivers**                                | 264        | ~40 real + stubs           | ~150 gaps               | ~25% real      |
+| **Sparse BLAS + Preconditioners + 2:4** (Sec 3-5) | 236        | ~130                       | ~106                    | ~55%           |
+| **Unified Linear Algebra** (Sec 6)                | 3          | 3                          | 0                       | **100%**       |
+| **BLAS-Like Extensions** (Sec 7a)                 | 180        | ~100                       | ~80                     | ~56%           |
+| **Tensor Fusion** (Sec 7b)                        | 52         | ~37                        | ~15                     | ~71%           |
+| **WMMA Primitives** (Sec 7c)                      | 32         | 0                          | 32                      | **0%**         |
+| **Extended Math** (Sec 8)                         | 120        | ~128 typed + 33 aliases    | 0                       | **100%+**      |
+| **Random Number Generation** (Sec 8b)             | 48         | ~48 typed + 14 aliases     | 0                       | **100%+**      |
+| **FFT** (Sec 9)                                   | 68         | 44                         | ~24                     | ~65%           |
+| **Tensor Operations** (Sec 10)                    | 40         | 32                         | ~8                      | 80%            |
+| **Parallel Primitives** (Sec 11)                  | 70         | 109 (incl. typed variants) | 16 Thrust-style missing | >100% but gaps |
+| **Collective Communications** (Sec 12)            | 15         | 13                         | 2                       | 87%            |
+| **Deep Learning Primitives** (Sec 13)             | 100        | 97 unique                  | ~15 backward passes     | ~85%           |
+| **Data Fitting & Statistics** (Sec 14)            | 48         | 38                         | 10                      | ~79%           |
+| **Data Analytics & ML** (Sec 15)                  | 50         | 37                         | 13                      | ~74%           |
+| **Low-Precision GEMM & Quantization** (Sec 16)    | 30         | 37 (incl. FP8/INT4)        | 0                       | **100%+**      |
+| **Geometric Deep Learning** (Sec 17)              | 20         | 20                         | 0                       | **100%**       |
+| **Computational Chemistry** (Sec 18)              | 15         | 15                         | 0                       | **100%**       |
+| **ScaLAPACK**                                     | 588        | 0                          | 588                     | **0%**         |
+|                                                   |            |                            |                         |                |
+| **Grand Total**                                   | **~3,442** | **~1,600 real**            | **~1,800**              | **~47%**       |
 
-**Priority 1.3: BLAS Level 3** (24 stubs - matrix-matrix operations)
-- Status: 34/58 complete (58.6%)
-- Key missing: Complex single (12) and complex double (12) GEMM/HEMM/SYMM variants
-- **Critical for**: All matrix-matrix operations (GEMM, HEMM, SYMM, SYRK, HERK, TRMM, TRSM)
-- **Dependency**: Level 2
-- **Effort**: Medium - 24 operations, mostly variants
-- **Recommendation**: Implement core GEMM variants, then specialized Hermitian/symmetric forms
+**DLL Exports**: 1,253 real `cblas_*` / `fb_*` symbols (stubs are no longer exported).
 
-**BLAS Total Work**: 94 stubs
-- **Est. Time**: 20-30 hours (with reference implementations and testing)
-- **Impact**: Enables all LAPACK operations
+### Key Takeaways
 
-### Phase 2: Complete LAPACK Operations (348 stubs remaining)
-
-**Priority 2.1: LAPACK Computational** (123 stubs - core algorithms)
-- Status: 395/518 complete (76.3%)
-- Key missing: Eigenvalue solvers (HEEV, GEEV, SYEV), QR/LU factorizations, SVD, least-squares
-- **Critical for**: All LAPACK drivers and applications
-- **Dependency**: BLAS Level 1-3
-- **Effort**: Very High - Complex algorithms
-- **Recommendation**: Start with factorizations (GETRF, GEQRF, POTRF) as foundation
-
-**Priority 2.2: LAPACK Auxiliary** (210 stubs - helper functions)
-- Status: 289/499 complete (57.9%)
-- Key missing: Norm functions, scaling, equilibration, pivoting, Givens rotations
-- **Critical for**: Supporting Computational operations
-- **Dependency**: BLAS Level 1-2
-- **Effort**: High - Many utility functions but often straightforward
-- **Recommendation**: Implement in parallel with Computational; identify critical-path helpers first
-
-**Priority 2.3: LAPACK Driver** (14 stubs - high-level interfaces)
-- Status: 17/31 complete (54.8%)
-- Key missing: Generalized eigenvalue solvers (SYGV, HEGV), generalized linear systems (GGGLM, GGLSE)
-- **Critical for**: User-facing solvers
-- **Dependency**: Computational operations
-- **Effort**: Medium - Typically wrapper/orchestration around Computational routines
-- **Recommendation**: Complete last, after Computational operations
-
-**LAPACK Total Work**: 348 stubs
-- **Est. Time**: 60-100 hours (complex algorithms, extensive testing)
-- **Impact**: Complete high-level solver suite
+- **BLAS is done.** All 174 standard operations plus extended variants are implemented and tested at 100% pass rate.
+- **LAPACK is the largest body of remaining work** (~700 real implementations needed across auxiliary, computational, and drivers). Many `cblas_*` wrappers exist as stubs (`*info = 0`) but the underlying `_ref` implementations are missing.
+- **Extended domains are mostly implemented** — 8 out of 18 sections are at 100%+ coverage. The main gaps are Sparse (Sec 3-5), FFT (Sec 9), BLAS Extensions (Sec 7a-7c), and DNN backward passes (Sec 13).
+- **ScaLAPACK is not started** (588 operations, 0%).
+- **~27 operations exist in the implementation but are not yet in the spec** — these are genuinely valuable new operations (FP8/INT4 GEMM, argmin/argmax, topk, activation backward passes, etc.) that should be added to FASTER-BLASTER-OPERATIONS-SUPERSET.md.
 
 ---
 
-## Recommended Implementation Order
+## 2. File Layout Standard
 
-### Week 1: BLAS L1-L2 Foundation
-1. ✅ **Complete BLAS L1** (~1 operation: placeholder verification)
-2. **Implement BLAS L2 Core** (Focus: GEMV and key variants - ~15 operations)
-   - `cgemvt`, `cgemvc`, `cgemvm`, `zgemvt`, `zgemvc`, `zgemvm` - GEMV variants
-   - `chemv`, `zhemv` - Hermitian matrix-vector
-   - `csymv`, `zsymv` - Symmetric matrix-vector
-   - `cgerm`, `zgerm` - Rank-1 update variants
-   - Similar for double/other precisions
+The codebase uses a **hybrid file layout** — three patterns matched to domain characteristics. All new code must follow these conventions.
 
-3. **Implement BLAS L2 Batched Operations** (~12 operations)
-   - `sgemv_batched`, `dgemv_batched`, `cgemv_batched`, `zgemv_batched`
-   - TRMV, TRSV batched variants
-   - (Batch operations may be able to share framework code)
+### 2.1 BLAS: One File per Operation per Precision
 
-### Week 2: BLAS L3 Matrix-Matrix
-4. **Implement BLAS L3 Core** (Focus: GEMM and key variants - ~15 operations)
-   - `cgemmc`, `cgemmt`, `cgemmv` - GEMM variants (conjugate, transpose)
-   - Similar Z (double complex) variants
-   - `csymm`, `zsymm` - Symmetric GEMM
-   - `chemmv`, `zhemmv` - Hermitian variants
+```
+src/blas/
+├── level1/         93 files — saxpy.c, daxpy.c, caxpy.c, zaxpy.c, ...
+├── level2/        141 files — sgemv.c, dgemv.c, ..., blas_l2_cblas_wrappers.c
+└── level3/         68 files — sgemm.c, dgemm.c, ..., blas_l3_cblas_wrappers.c
+```
 
-5. **Implement BLAS L3 Triangular/Symmetric** (~9 operations)
-   - `ctrmm`, `ztrmm` - Triangular matrix multiply
-   - `ctrsm`, `ztrsm` - Triangular solve
-   - `csyrk`, `zsyrk` - Symmetric rank-k update
-   - `csyr2k`, `zsyr2k` - Symmetric rank-2k update
+- Each `.c` file contains the `*_ref()` implementation for one operation at one precision.
+- **BLAS L1**: CBLAS wrappers co-located inline (operations are small).
+- **BLAS L2/L3**: CBLAS wrappers in consolidated `blas_l{N}_cblas_wrappers.c` files.
+- Extended BLAS operations in `blas_ext_cblas_wrappers.c`, `blas_ext_compat.c`.
 
-### Week 3-4: LAPACK Foundation (Auxiliary + Core Factorizations)
-6. **Implement Critical Auxiliary Operations** (~50 operations)
-   - Norm calculations: `lacn2`, `lacon`, `lascl`, `lasrt`
-   - BLAS wrapper/utility stubs in auxiliary
-   - Basic linear algebra helpers needed by factorizations
+### 2.2 LAPACK: One `_ref.c` per Algorithm Family per Precision
 
-7. **Implement LAPACK Factorizations** (Core of Computational - ~20 operations)
-   - **LU**: `getrf`, `getri`, `getrs` (S, D, C, Z) - Already implemented in some precisions
-   - **QR**: `geqrf` - Already mostly implemented
-   - **Cholesky**: `potrf`, `potri`, `potrs` - Already mostly implemented
-   - **Bidiagonal**: `gebrd` - For SVD
+```
+src/lapack/
+├── auxiliary/      ~570 files — individual per-op .c + lapack_auxiliary_cblas_wrappers.c
+├── computational/  ~695 files — individual per-op .c + lapack_computational_cblas_wrappers.c
+├── drivers/        ~310 files — _ref.c aggregators + cleared stubs + lapack_drivers_cblas_wrappers.c
+├── decomposition/   45 files — _ref.c aggregators + lapack_decomposition_cblas_wrappers.c
+└── eigenvalue/       9 files — _ref.c aggregators + lapack_eigenvalue_cblas_wrappers.c
+```
 
-### Week 5+: LAPACK Advanced & Drivers
-8. **Implement Eigenvalue Algorithms** (~40 operations)
-   - `heev`, `heevd`, `heevx` - Hermitian eigenvalues (C, Z)
-   - `geev` - General eigenvalues (C, Z)
-   - `syev`, `syevd`, `syevx` - Symmetric eigenvalues (S, D)
-   - Supporting QZ and Hessenberg algorithms
+- **Preferred pattern** (decomposition/eigenvalue style): One `_ref.c` per algorithm family per precision. Example: `sgebrd_ref.c`, `dgebrd_ref.c`, `cgebrd_ref.c`, `zgebrd_ref.c` each contain the bidiagonal reduction for that precision.
+- CBLAS wrappers in consolidated `lapack_{category}_cblas_wrappers.c` files.
+- **Cleared stub files** (~150 one-line files in `drivers/`) are placeholders where implementations were consolidated into `_ref.c` aggregators. These are replaced with real implementations over time, not proactively deleted.
+- New LAPACK implementations go into family `_ref.c` aggregators, not individual per-op files.
 
-9. **Implement SVD and Least-Squares** (~20 operations)
-   - `gesvd` - Singular value decomposition (S, D, C, Z)
-   - `gesdd` - SVD with divide-and-conquer
-   - `gels`, `gelsd`, `gelss` - Least-squares solvers
+### 2.3 Extended Domains: One Monolithic `.c` per Domain
 
-10. **Implement LAPACK Drivers** (14 stubs)
-    - Generalized eigenvalue drivers (using factorizations + eigensolver)
-    - Generalized linear system drivers
-    - (Most are orchestration around Computational operations)
+```
+src/sparse/      9 files  — sparse_ops.c, sparse_mat.c, sparse_precond.c, ...
+src/fft/         2 files  — fft_core.c, fb_fft_aliases.c
+src/dnn/         2 files  — fb_dnn.c (703 lines), fb_dnn_aliases.c
+src/stats/       1 file   — fb_stats.c (2,315 lines)
+src/tensor/      2 files  — fb_tensor.c, fb_tensor_aliases.c
+src/parallel/    5 files  — fb_prim.c, fb_nccl.c, parallel_reduce.c, parallel_sort.c, parallel_data.c
+src/rng/         4 files  — rng_state.c, rng_continuous.c, rng_discrete.c, rng_api_wrappers.c
+src/math/        6 files  — vmath_trig.c, vmath_explog.c, vmath_hyperbolic.c, vmath_power.c, vmath_special.c, vmath_api_wrappers.c
+src/geodl/       1 file   — fb_geodl.c
+src/chem/        1 file   — fb_chem.c
+src/lpgemm/      2 files  — fb_lpgemm.c, fb_lpgemm_aliases.c
+src/unified/     3 files  — gemm_unified.c, norm_unified.c, reduction_unified.c
+src/scalapack/   2 files  — scalapack_reference.c (stub), scalapack_no_underscore_aliases.c
+src/precision/   3 files  — precision_types.c, precision_dispatch.c, precision_config.c
+```
 
----
+- Each domain has a primary monolithic `.c` file containing all `FBR_EXPORT` implementations.
+- Alternative API names (convenience aliases) go in `*_aliases.c` files.
+- Domains with natural sub-concerns (sparse, parallel, rng, math) may split across multiple files by concern, but each sub-file is still monolithic within its concern.
 
-## Risk Factors & Mitigation
+### 2.4 Naming Conventions
 
-| Risk                                            | Mitigation                                                       |
-| ----------------------------------------------- | ---------------------------------------------------------------- |
-| Complex precision variants (C, Z) poorly tested | Create comprehensive test suite for all variants                 |
-| LAPACK algorithms are numerically sensitive     | Use well-tested reference algorithms; extensive validation       |
-| Batched operations semantics unclear            | Review BLAS specification; may simplify to non-batched initially |
-| Interdependencies between operations            | Map dependency graph; implement in correct order                 |
-| Performance vs reference quality trade-off      | Prioritize reference correctness; performance can be secondary   |
+| Layer               | Internal Function  | Exported Wrapper       | Naming Example            |
+| ------------------- | ------------------ | ---------------------- | ------------------------- |
+| BLAS/LAPACK         | `saxpy_ref(...)`   | `cblas_saxpy(...)`     | `cblas_` prefix           |
+| Extended domains    | (inline in `fb_*`) | `fb_dnn_relu(...)`     | `fb_` prefix              |
+| Convenience aliases | —                  | `fb_relu_forward(...)` | Domain-specific shorthand |
+
+- **Only real implementations get `FBR_EXPORT`**. Stubs/placeholders must NOT be exported — `fb_enumerate_and_populate` cannot distinguish stubs from real implementations, and exporting stubs would route real calls to bogus code.
+- Fortran `*_` symbols are NOT exported by this project. faster-blaster's `conv_thunks.c` generates those at runtime.
 
 ---
 
-## Success Criteria
+## 3. Coverage by Specification Section
 
-Each operation is "VERIFIED_COMPLETE" only when:
+Every section of FASTER-BLASTER-OPERATIONS-SUPERSET.md mapped to implementation status.
 
-1. ✅ Function signature matches BLAS/LAPACK standard
-2. ✅ Implementation handles all input parameter variations (strides, precisions, conjugation modes)
-3. ✅ Edge cases handled (n≤0, NULL pointers, invalid parameters)
-4. ✅ Mathematical correctness verified (against reference or known-good implementation)
-5. ✅ All precision variants implemented (S, D, C, Z as applicable)
-6. ✅ Code compiles without warnings
-7. ✅ Test cases pass
-8. ✅ IMPLEMENTATION_TRACKING.md updated with completion date and evidence
+### 3.1 Standard BLAS (Sections 1-3)
+
+| Section                                                                    | Operations | Status      | Source             | Notes                                                                |
+| -------------------------------------------------------------------------- | ---------- | ----------- | ------------------ | -------------------------------------------------------------------- |
+| **BLAS Level 1** — Rotations, vector ops, indexing, extended precision     | 54         | ✅ **54/54** | `src/blas/level1/` | All S/D/C/Z variants. 100% test pass rate.                           |
+| **BLAS Level 2** — General, symmetric, Hermitian, triangular matrix-vector | 90         | ✅ **90/90** | `src/blas/level2/` | Includes banded, packed, batched variants.                           |
+| **BLAS Level 3** — GEMM, SYMM, HEMM, SYRK, HERK, SYR2K, HER2K, TRMM, TRSM  | 30         | ✅ **30/30** | `src/blas/level3/` | All complex variants converted from Fortran-style to C-style `_ref`. |
+
+### 3.2 Standard LAPACK (Sections within Part 2)
+
+| Section                                                                                          | Spec Ops         | Implemented | Stubs    | Source                      | Key Gaps                                                          |
+| ------------------------------------------------------------------------------------------------ | ---------------- | ----------- | -------- | --------------------------- | ----------------------------------------------------------------- |
+| **LAPACK Auxiliary** — Norms, scaling, pivoting, Givens, equilibration                           | 384              | ~200 real   | ~150-180 | `src/lapack/auxiliary/`     | Condition estimation, equilibration, advanced pivoting            |
+| **LAPACK Computational** — Factorizations, triangular solvers, reductions, orthogonal transforms | 840              | ~250 real   | ~400     | `src/lapack/computational/` | Many C/Z variants of existing S/D, advanced eigenvalue algorithms |
+| **LAPACK Drivers** — GESV, GEEV, GESVD, SYEV, expert solvers                                     | 264              | ~40 real    | ~150     | `src/lapack/drivers/`       | Expert drivers (`*SVX`, `*SVXX`), generalized eigenvalue families |
+| **LAPACK Decomposition** — GEBRD, GEEV, GEHRD, GELQF, GESVD, HETRD, TRTRI, etc.                  | (included above) | 44 `_ref.c` | 0        | `src/lapack/decomposition/` | ✅ Complete — all 4 precisions × 11 families                       |
+| **LAPACK Eigenvalue** — STEQR, ORMTR/UNMTR                                                       | (included above) | 8 `_ref.c`  | 0        | `src/lapack/eigenvalue/`    | ✅ Complete                                                        |
+
+### 3.3 Extended Operations (Sections 3-18)
+
+| Spec Section | Name                                        | Spec Ops | Implemented | Gap        | Source                       | Notes                                                                                                                                                                                      |
+| ------------ | ------------------------------------------- | -------- | ----------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **3**        | Sparse BLAS (Inspector-Executor)            | 132      | ~80         | ~52        | `src/sparse/`                | SpMV, SpMM, iterative solvers present                                                                                                                                                      |
+| **4**        | Sparse Preconditioners                      | 80       | ~30         | ~50        | `src/sparse/`                | ILU, Jacobi present; AMG, IC partial                                                                                                                                                       |
+| **5**        | Structured Sparse (2:4)                     | 24       | ~20         | ~4         | `src/sparse/`                | Core ops present; some variants missing                                                                                                                                                    |
+| **6**        | Unified Linear Algebra                      | 3        | ✅ 3         | 0          | `src/unified/`               | `fb_gemm_unified`, `fb_norm_unified`, `fb_reduction_unified`                                                                                                                               |
+| **7a**       | BLAS-Like Extensions                        | 180      | ~100        | ~80        | `src/blas/level3/blas_ext_*` | Batched GEMM, GEMMT, matcopy present; many batch/strided variants missing                                                                                                                  |
+| **7b**       | Tensor Fusion Operations                    | 52       | ~37         | ~15        | `src/lpgemm/`                | Fused GEMM+bias+activation present; some fusion combos missing                                                                                                                             |
+| **7c**       | WMMA Primitives                             | 32       | 0           | 32         | —                            | **Not started.** Warp-level matrix ops; reference impl uses explicit loops.                                                                                                                |
+| **8**        | Extended Math Functions                     | 120      | ✅ ~128      | 0          | `src/math/`                  | Trig, exp/log, power, hyperbolic, special (Bessel, erf, gamma). +33 convenience aliases (`fb_vsin` → `fb_vssin`).                                                                          |
+| **8b**       | Random Number Generation                    | 48       | ✅ ~48       | 0          | `src/rng/`                   | Philox, MT19937, PCG engines; 10+ distributions × S/D/C/Z. +14 convenience aliases.                                                                                                        |
+| **9**        | FFT Operations                              | 68       | 44          | ~24        | `src/fft/`                   | 1D/2D/3D Cooley-Tukey present; missing: Bluestein, multi-GPU plans, real-to-complex specialized.                                                                                           |
+| **10**       | Tensor Operations                           | 40       | 32          | ~8         | `src/tensor/`                | Contract, TTM, TTV, permute, reduce present; missing: einsum advanced, decomposition (CP, Tucker).                                                                                         |
+| **11**       | Parallel Primitives                         | 70       | 109         | 16 missing | `src/parallel/`              | Reduce/scan/sort/gather/scatter present with typed variants (s/d/i32/u32). +20 new ops (argmin/max, topk, norms). **Missing**: 16 Thrust-style (fill, find, set_union, etc.).              |
+| **12**       | Collective Communications (NCCL/RCCL)       | 15       | 13          | 2          | `src/parallel/fb_nccl.c`     | AllReduce, Broadcast, AllGather present; missing: ReduceScatter segmented, SendRecv.                                                                                                       |
+| **13**       | Deep Learning Primitives                    | 100      | 97 unique   | ~15        | `src/dnn/`                   | Conv, pool, activation, norm, attention, RNN present. **Missing**: ~12 backward passes (elu, gelu, swish, mish, softplus, LSTM/GRU backward). Some stubs return `FB_STATUS_NOT_SUPPORTED`. |
+| **14**       | Data Fitting & Statistics                   | 48       | 38          | 10         | `src/stats/`                 | Splines, descriptive stats, correlation present. **Missing**: B-spline, polynomial splines, multi-derivative eval.                                                                         |
+| **15**       | Data Analytics & ML Algorithms              | 50       | 37          | 13         | `src/stats/`                 | PCA, linear models, k-means, decision tree present. **Missing**: incremental PCA, kernel PCA, spectral clustering, GMM, random forest, gradient boosting.                                  |
+| **16**       | Low-Precision GEMM & Quantization           | 30       | ✅ 37        | 0          | `src/lpgemm/`                | FP32/BF16/FP16/INT8 + **extras**: FP8 E4M3, INT4, SiLU fusion, generic scale+act dispatcher.                                                                                               |
+| **17**       | Geometric Deep Learning                     | 20       | ✅ 20        | 0          | `src/geodl/`                 | Spherical harmonics, Clebsch-Gordan, tensor products, equivariant ops (e3nn-compatible).                                                                                                   |
+| **18**       | Computational Chemistry & Materials Science | 15       | ✅ 15        | 0          | `src/chem/`                  | Neighbor lists, Lennard-Jones, Coulomb, DFT-D3/D4, Ewald/PME electrostatics.                                                                                                               |
+| **—**        | ScaLAPACK (Distributed Memory)              | 588      | 0           | 588        | `src/scalapack/`             | **Not started.** Files exist but contain zero exports.                                                                                                                                     |
+
+### 3.4 Operations Beyond the Spec (~27 Genuinely New)
+
+The following operations are implemented in faster-blaster-reference but do **not** yet appear in FASTER-BLASTER-OPERATIONS-SUPERSET.md. All are genuinely valuable and should be added to the spec (see Phase 4):
+
+| Domain       | Operations                                                          | Why Valuable                                              |
+| ------------ | ------------------------------------------------------------------- | --------------------------------------------------------- |
+| **LP-GEMM**  | `fb_gemm_fp8_e4m3`, `fb_gemm_int4`                                  | H100/MI300 tensor core formats; GPTQ/AWQ LLM quantization |
+| **LP-GEMM**  | `fb_gemm_fused_silu`, `fb_gemm_fused_scale_act`                     | LLaMA/Mistral activation; generic fusion dispatcher       |
+| **Parallel** | `fb_reduce_argmin/argmax` (s/d)                                     | Standard ML primitive (PyTorch `argmax`)                  |
+| **Parallel** | `fb_reduce_norm1/norm2/norminf` (s/d)                               | Iterative solver convergence checks                       |
+| **Parallel** | `fb_topk` (s/d)                                                     | LLM top-k sampling                                        |
+| **Parallel** | `fb_argsort` (s/d)                                                  | Index-preserving sort                                     |
+| **Parallel** | `fb_scatter_add` (s/d)                                              | Gradient accumulation in training                         |
+| **Parallel** | `fb_compress` (s/d), `fb_clamp` (s/d)                               | Stream compaction, gradient clipping                      |
+| **Parallel** | `fb_scan_min/max/prod` (s/d)                                        | Prefix scan variants beyond sum                           |
+| **Parallel** | `fb_reduce_axis_sum/max/min` (s/d)                                  | 2-D axis reductions (tensor-like)                         |
+| **DNN**      | `fb_leaky_relu_backward`, `fb_sigmoid_backward`, `fb_tanh_backward` | Training requires all activation gradients                |
+
+Additionally, ~88 convenience aliases exist (Math: 33, RNG: 14, DNN: 41) that provide alternative API names (e.g., `fb_vsin()` → `fb_vssin()`, `fb_relu_forward()` → `fb_dnn_relu()`). These are zero-cost `static inline` or thin wrappers — valuable for usability but not new mathematical operations.
 
 ---
 
-## Current Session Summary
+## 4. Implementation Phases
 
-**Completed**:
-- ✅ Comprehensive scan of all 1339 files
-- ✅ Identified 442 stubs requiring implementation
-- ✅ Created priority-based implementation roadmap
-- ✅ Implemented 20 BLAS L1 stubs (CMAX, CMIN, ZMAX, ZMIN, CSUM, ZSUM, CPROD, ZPROD, CRANGE, ZRANGE, CSTRIDE, ZSTRIDE, CBATCH, ZBATCH, CMASK, ZMASK, and vector op infrastructure)
-- ✅ Established systematic tracking with evidence requirements
+Phases 1-3 (BLAS L1/L2/L3) are complete. Remaining work is organized by dependency chain and impact.
 
-**Next Priority**: Begin BLAS Level 2 implementation (70 stubs)
+### ✅ Phase 1: BLAS Level 1 — COMPLETE
+
+- 54/54 operations implemented and tested
+- All S/D/C/Z precision variants
+- Extended operations: sum, prod, range, stride, batch, mask, min, max
+
+### ✅ Phase 2: BLAS Level 2 — COMPLETE
+
+- 90/90 operations implemented and tested
+- General, symmetric, Hermitian, triangular, banded, packed variants
+- Batched operations for GEMV, TRMV, TRSV
+
+### ✅ Phase 3: BLAS Level 3 — COMPLETE
+
+- 30/30 operations implemented and tested
+- All complex operations converted from Fortran-style to C-style `_ref` implementations
+- Extended: batched GEMM, GEMMT, matcopy via `blas_ext_compat.c`
+
+**Recent commits**:
+- `6632fc813`: Added 819 `cblas_*` wrapper exports (Cat3+Cat4 gap fill)
+- `75ecf79df`: Removed `FBR_EXPORT` from 70 stub wrappers (DLL: 1323 → 1253 real exports)
+
+---
+
+### ✅ Phase 4: Spec Expansion — COMPLETE
+
+All ~27 new operations were added to `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md`:
+- Section 16.3: FP8 E4M3, INT4 GEMM, SiLU fusion, scale+act dispatcher (7 ops)
+- Section 11.8: argmin/argmax, topk, argsort, scatter_add, compress, clamp, norm reductions, axis reductions, prefix scan variants (32 typed ops)
+- Section 13.3: All activation backward passes (relu, leaky_relu, elu, gelu, swish, mish, sigmoid, tanh, softplus)
+- Convenience aliases documented as notes in existing sections
+
+**Deliverable achieved**: Spec grew from ~3,442 to ~3,469 operations.
+
+---
+
+### Phase 5: LAPACK Auxiliary Completion (~150 operations)
+
+**Priority**: Critical — auxiliary routines are prerequisites for computational and driver routines.
+**Dependency**: BLAS (complete)
+**Blocks**: Phase 6
+**Source**: `src/lapack/auxiliary/`
+
+Key work areas:
+
+- **Norm calculations**: `lacn2`, `lacon`, `lascl`, `lasrt`, `lantr`, `lanhs` — needed by condition estimators
+- **Pivoting utilities**: `laswp` variants, `lapmt`, `lapiv` — needed by LU/QR factorizations
+- **Givens rotation helpers**: `lartg`, `lasr`, `lar2v` — needed by eigenvalue algorithms
+- **Equilibration**: `laqge`, `laqsy`, `laqsp` — needed by expert drivers
+- **Scaling**: `lascl`, `la_lin_berr`, `la_gbamv` — numerical stability infrastructure
+
+Implementation pattern: Add real implementations to existing individual per-op `.c` files in `src/lapack/auxiliary/`. Update `lapack_auxiliary_cblas_wrappers.c` to export via `FBR_EXPORT`.
+
+---
+
+### Phase 6: LAPACK Computational Core (~400 operations)
+
+**Priority**: Critical — these are the algorithmic workhorses.
+**Dependency**: Phase 5
+**Blocks**: Phase 7
+**Source**: `src/lapack/computational/`
+
+Key work areas by algorithm family:
+
+- **LU factorization**: `getrf`, `getri`, `getrs`, `gecon`, `gerfs` — S/D mostly done, need C/Z
+- **QR factorization**: `geqrf`, `geqp3`, `orgqr`/`ungqr`, `ormqr`/`unmqr` — partial, need remaining precisions
+- **Cholesky factorization**: `potrf`, `potri`, `potrs`, `pocon`, `porfs` — partial
+- **LDL factorization**: `sytrf`, `sytri`, `sytrs`, `sycon` — partial
+- **Bunch-Kaufman**: `hetrf`, `hetri`, `hetrs` — complex variants
+- **Banded/packed**: `gbtrf`, `gbtrs`, `pbtrf`, `pbtrs`, `pptrf`, `pptrs` — mostly stubs
+- **Tridiagonal**: `gttrf`, `gttrs`, `pttrf`, `pttrs` — some present
+- **Orthogonal transformations**: `orgbr`/`ungbr`, `orghr`/`unghr`, `orgtr`/`ungtr` — some present
+- **Reductions to condensed form**: `sytrd`/`hetrd`, `gehrd`, `gebrd` — in decomposition (done)
+
+Implementation pattern: Create `_ref.c` aggregators per family per precision (follow `src/lapack/decomposition/` pattern). Replace corresponding stubs with calls to the `_ref` implementations.
+
+---
+
+### Phase 7: LAPACK Drivers (~150 operations)
+
+**Priority**: High — user-facing solvers.
+**Dependency**: Phase 6
+**Source**: `src/lapack/drivers/`
+
+Key work areas:
+
+- **Linear solvers**: Complete `gesv`, `posv`, `sysv`/`hesv`, `gbsv`, `gtsv`, `ptsv` families — basic drivers mostly done (S/D), need C/Z + expert variants
+- **Expert drivers** (`*SVX`, `*SVXX`): Factor + solve + condition estimate + error bounds + iterative refinement. These orchestrate computational routines. ~60% of driver gaps.
+- **Eigenvalue drivers**: `syev`/`heev` (symmetric/Hermitian), `geev` (general), `sygv`/`hegv` (generalized). Some `_ref.c` aggregators exist but lack C/Z.
+- **SVD drivers**: `gesvd`, `gesdd` — S/D exist in decomposition, need driver wrappers + C/Z
+- **Least-squares**: `gels`, `gelsd`, `gelss`, `gelsy` — orchestrate QR/SVD
+- **Generalized problems**: `gglse`, `ggglm`, `ggsvd` — least constrained, complete last
+
+Implementation pattern: Extend existing `_ref.c` aggregators (`gesv_ref.c`, `syev_ref.c`, etc.) with C/Z precision variants. Create new aggregators for missing families. As each family is completed, the cleared stub files for its operations become obsolete.
+
+---
+
+### Phase 8: Extended Domain Gap Fill (~270 operations)
+
+**Priority**: Medium — independent of LAPACK phases, can be done in parallel.
+**Dependency**: None (self-contained domains)
+
+#### 8.1 Sparse BLAS, Preconditioners, Structured Sparse (Sections 3-5) — ~106 ops
+
+- **Inspector-executor patterns**: Sparse matrix analysis + optimized SpMV/SpMM/SpGEMM
+- **Preconditioners**: ILU(k), IC(k), AMG, polynomial
+- **Structured sparse 2:4**: Hardware-aligned sparsity for tensor cores
+- **Source**: `src/sparse/sparse_ops.c`, `sparse_precond.c`, etc.
+
+#### 8.2 BLAS-Like Extensions (Sections 7a-7c) — ~127 ops
+
+- **Section 7a** (~80 remaining): Batched/strided variants of GEMM, TRSM; GEMMT for all precisions; MKL-compatible `?imatcopy`/`?omatcopy` variants
+- **Section 7b** (~15 remaining): Fusion combos not yet covered (GEMM+bias+leaky_relu, etc.)
+- **Section 7c** (32 new): WMMA (Warp Matrix Multiply-Accumulate) primitives — reference implementation uses explicit triple loops (no actual warp-level ops on CPU)
+- **Source**: `src/blas/level3/blas_ext_*`, `src/lpgemm/`
+
+#### 8.3 FFT (Section 9) — ~24 ops
+
+- Multi-dimensional FFT plans beyond 3D
+- Bluestein's algorithm for non-power-of-2 sizes
+- Real-to-complex / complex-to-real specialized transforms
+- Multi-GPU plan variants (reference impl: single-threaded fallback)
+- **Source**: `src/fft/fft_core.c`
+
+#### 8.4 Tensor Operations (Section 10) — ~8 ops
+
+- Advanced einsum variants (multi-operand contraction)
+- Tensor decompositions: CP (CANDECOMP/PARAFAC), Tucker
+- **Source**: `src/tensor/fb_tensor.c`
+
+#### 8.5 Parallel Primitives (Section 11) — 16 Thrust-style ops
+
+- `fill`, `sequence`, `generate`, `count`, `count_if`, `find`
+- `binary_search`, `lower_bound`, `upper_bound`
+- `set_union`, `set_intersection`, `set_difference`
+- `mismatch`, `equal`
+- **Source**: `src/parallel/fb_prim.c`
+
+#### 8.6 Collective Communications (Section 12) — 2 ops
+
+- `ReduceScatter` segmented variant
+- `SendRecv` point-to-point
+- **Source**: `src/parallel/fb_nccl.c`
+
+#### 8.7 Deep Learning (Section 13) — ~15 backward passes
+
+- Activation backward: `elu_backward`, `gelu_backward`, `swish_backward`, `mish_backward`, `softplus_backward`
+- RNN backward: `lstm_backward`, `gru_backward`
+- Conv backward stubs: Replace `FB_STATUS_NOT_SUPPORTED` with real gradient computation in `conv2d_backward_data`, `conv2d_backward_weight`, `conv2d_backward_bias`
+- Attention backward
+- **Source**: `src/dnn/fb_dnn.c`
+
+#### 8.8 Data Fitting & Statistics (Section 14) — 10 ops
+
+- B-spline construction, polynomial splines
+- Multi-derivative spline evaluation, parametric evaluation
+- **Source**: `src/stats/fb_stats.c`
+
+#### 8.9 Data Analytics & ML (Section 15) — 13 ops
+
+- Incremental PCA, kernel PCA
+- SGD variants for linear models
+- Spectral clustering, GMM, silhouette score
+- Random forest, gradient boosting, decision tree pruning
+- **Source**: `src/stats/fb_stats.c`
+
+---
+
+### Phase 9: ScaLAPACK (588 operations)
+
+**Priority**: Low — depends on LAPACK completion for correctness.
+**Dependency**: Phase 7 (LAPACK drivers)
+**Source**: `src/scalapack/scalapack_reference.c`
+
+**Strategy**: Implement as **single-process LAPACK fallbacks**. Each `p{s|d|c|z}<routine>` delegates to the corresponding local LAPACK routine for `nprocs=1`. This is mathematically correct for single-process execution and provides a working fallback when no real distributed ScaLAPACK backend is available.
+
+Example: `pdsyev(...)` → `dsyev(...)` (ignore process grid, treat full matrix as local).
+
+faster-blaster's dispatch system routes to real ScaLAPACK backends (MKL ScaLAPACK, ELPA, etc.) for actual distributed computation. The reference implementation only needs to be correct, not fast.
+
+Key families (all need S/D/C/Z × basic + expert):
+- Linear solvers: `pdgesv`, `pdposv`, `pdsysv`
+- Eigenvalue: `pdsyev`, `pdsyevd`, `pdgeev`
+- SVD: `pdgesvd`
+- Factorizations: `pdgetrf`, `pdpotrf`, `pdgeqrf`
+- Redistribution: `pdgemr2d`, `pdtrmr2d`
+
+---
+
+### Phase 10: Quality & Compliance Pass
+
+**Priority**: Ongoing — applied after each phase, comprehensive audit at the end.
+**Dependency**: All previous phases
+
+1. **IEEE 754 compliance**: Audit all operations for correct handling of NaN, Inf, denormals, signed zeros, and underflow/overflow. Verify `NaN` propagation (NaN in → NaN out).
+
+2. **Compensated arithmetic**: Verify Kahan summation (`KAHAN_STEP` macro) is used in all accumulation loops (dot products, norms, reductions). Check for catastrophic cancellation in subtraction-heavy algorithms (Gram-Schmidt, condition estimation).
+
+3. **C23 compliance**: All code compiles with `-std=c23`. Use C23 features where they improve clarity: `_Complex` types, `constexpr`, compound literals, `typeof`.
+
+4. **Error handling consistency**: LAPACK `info` parameter follows convention (negative = bad argument, positive = algorithm-specific failure, zero = success). Extended domains use `fb_status_t` return codes. No silent failures.
+
+5. **Missing precision variants**: Audit for operations that have S/D but lack C/Z (or vice versa). All BLAS/LAPACK operations must have all applicable precision variants.
+
+6. **Export audit**: Verify no stubs have `FBR_EXPORT`. Run `dumpbin /exports` and cross-reference against known real implementations. Every exported symbol must route to a working, tested implementation.
+
+7. **Header-implementation consistency**: Every `FBR_EXPORT` function in a `.c` file must have a matching declaration in the appropriate `.h` file. No "source-only" exports that bypass the public API.
+
+---
+
+## 5. Quality Standards
+
+These are non-negotiable requirements for all implementations in this project.
+
+### Build Toolchain
+
+- **Standard**: C23 (`-std=c23`)
+- **Generator**: Ninja only (`-G Ninja`)
+- **Compiler**: Clang / clang-cl only
+- **Linker**: LLD only (`-fuse-ld=lld`)
+- **No MSVC**: `cl.exe` and `link.exe` are prohibited (LNK1170 line-length limit breaks builds)
+
+### Code Quality
+
+- **Correctness over performance**: This is a reference implementation. Readable, auditable, mathematically correct code is the priority. No SIMD, no assembly, no platform-specific optimizations.
+- **IEEE 754 compliance**: Proper handling of NaN, Inf, denormals, signed zeros in every operation.
+- **Compensated arithmetic**: Use Kahan summation for all floating-point accumulation loops.
+- **Pure C23**: No C++ dependencies. Native `_Complex` types for complex arithmetic.
+- **No global state**: Thread-safe, reentrant implementations.
+- **Edge cases**: Handle `n ≤ 0`, NULL pointers, zero strides, singular matrices gracefully.
+
+### Export Rules
+
+- Every operation must have both a `*_ref()` internal implementation and an exported wrapper (`cblas_*` or `fb_*`).
+- `FBR_EXPORT` is only applied to real, working implementations — never to stubs.
+- One calling convention exported: CBLAS (`cblas_*`) for BLAS/LAPACK, `fb_*` for extended domains.
+- Fortran `*_` symbols are generated at runtime by faster-blaster's `conv_thunks.c`, not by this project.
+
+### Testing
+
+- All precision variants (S/D/C/Z where applicable) must be tested.
+- Tests validate mathematical correctness against known-good results.
+- 100% pass rate required before marking any operation complete.
+- Build verification: `ninja 2>&1 | Select-String 'error:'` must produce no output.
+
+---
+
+## 6. Verification Checklist
+
+Before marking any operation or phase complete:
+
+- [ ] `*_ref` implementation exists and compiles
+- [ ] `cblas_*` or `fb_*` wrapper exists with `FBR_EXPORT` and compiles
+- [ ] Declaration in appropriate header file matches implementation signature
+- [ ] No compiler errors: `ninja 2>&1 | Select-String 'error:'` produces no output
+- [ ] All precision variants (S/D/C/Z where applicable) implemented
+- [ ] Unit tests exist for the exported API variant
+- [ ] All tests passing: `ctest` at 100% pass rate
+- [ ] No stubs have `FBR_EXPORT`: `dumpbin /exports` shows only real implementations
+- [ ] Changes committed to Git with clear commit message
+
+---
+
+## 7. Risk Factors & Mitigation
+
+| Risk                                             | Mitigation                                                                                                      |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| LAPACK algorithms are numerically sensitive      | Use well-tested reference algorithms; extensive validation against Netlib reference                             |
+| Complex precision (C/Z) poorly tested            | Comprehensive test suite for all variants; test real and imaginary parts independently                          |
+| LAPACK interdependencies create circular blocks  | Map dependency graph; implement auxiliary first (Phase 5), then computational (Phase 6), then drivers (Phase 7) |
+| ScaLAPACK single-process fallback too simplistic | Acceptable — reference only needs correctness for `nprocs=1`; real backends handle distribution                 |
+| Extended domain monolithic files grow unwieldy   | Split by concern when any single file exceeds ~3,000 lines (e.g., sparse already split into 9 files)            |
+| Spec expansion (Phase 4) creates divergence      | Update spec first, then implement — spec is single source of truth                                              |
+| Cleared stub files accumulate as dead weight     | Replace with real implementations over time; don't proactively delete to avoid CMake breakage                   |
+
+---
+
+## 8. Summary of Remaining Work
+
+| Phase                             | Operations           | Status           | Blocks                  |
+| --------------------------------- | -------------------- | ---------------- | ----------------------- |
+| ~~Phase 1: BLAS L1~~              | 54                   | ✅ Complete       | —                       |
+| ~~Phase 2: BLAS L2~~              | 90                   | ✅ Complete       | —                       |
+| ~~Phase 3: BLAS L3~~              | 30                   | ✅ Complete       | —                       |
+| ~~Phase 4: Spec Expansion~~       | ~27 new              | ✅ Complete       | Nothing (documentation) |
+| **Phase 5: LAPACK Auxiliary**     | ~150                 | 🔨 Partially done | Phase 6                 |
+| **Phase 6: LAPACK Computational** | ~400                 | 🔨 Partially done | Phase 7                 |
+| **Phase 7: LAPACK Drivers**       | ~150                 | 🔨 Partially done | Phase 9                 |
+| **Phase 8: Extended Domain Gaps** | ~270                 | 🔨 Partially done | Independent             |
+| **Phase 9: ScaLAPACK**            | 588                  | ❌ Not started    | Phase 7                 |
+| **Phase 10: Quality Pass**        | All                  | 🔄 Ongoing        | All phases              |
+|                                   | **~1,850 remaining** |                  |                         |
 
 
