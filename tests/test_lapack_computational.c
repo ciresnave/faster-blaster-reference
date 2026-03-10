@@ -57,6 +57,30 @@ extern int cblas_ctrtrs(int layout, int uplo, int trans, int diag, int n, int nr
 extern int cblas_ztrtrs(int layout, int uplo, int trans, int diag, int n, int nrhs,
                         const double _Complex *a, int lda, double _Complex *b, int ldb);
 
+/* Symmetric/Hermitian eigenvalue decomposition */
+extern int cblas_ssyev(int layout, char jobz, int uplo, int n,
+                       float  *a, int lda, float  *w);
+extern int cblas_dsyev(int layout, char jobz, int uplo, int n,
+                       double *a, int lda, double *w);
+extern int cblas_cheev(int layout, char jobz, int uplo, int n,
+                       void   *a, int lda, float  *w);
+extern int cblas_zheev(int layout, char jobz, int uplo, int n,
+                       void   *a, int lda, double *w);
+
+/* Singular value decomposition */
+extern int cblas_sgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        float  *a, int lda, float  *s,
+                        float  *u, int ldu, float  *vt, int ldvt, float  *superb);
+extern int cblas_dgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        double *a, int lda, double *s,
+                        double *u, int ldu, double *vt, int ldvt, double *superb);
+extern int cblas_cgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        void   *a, int lda, float  *s,
+                        void   *u, int ldu, void   *vt, int ldvt, float  *superb);
+extern int cblas_zgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        void   *a, int lda, double *s,
+                        void   *u, int ldu, void   *vt, int ldvt, double *superb);
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -424,6 +448,147 @@ static void test_ormlq_operations(void) {
     }
 }
 
+/* Test SYEV/HEEV - symmetric/Hermitian eigenvalue decomposition */
+static void test_syev_operations(void) {
+    TEST_SUITE("LAPACK Computational - SYEV/HEEV (Symmetric Eigenvalues)");
+
+    TEST_CASE("DSYEV: Eigenvalues of 2x2 symmetric matrix");
+    {
+        /* A = [[2,1],[1,2]], eigenvalues = 1.0 and 3.0 (ascending) */
+        int n = 2;
+        int lda = 2;
+        double a[] = {2.0, 1.0, 1.0, 2.0};    /* col-major */
+        double w[2];
+
+        int info = cblas_dsyev(0, 'N', 121, n, a, lda, w);
+
+        ASSERT_EQ_INT(info, 0, "DSYEV successful");
+        ASSERT_EQ_DBL(w[0], 1.0, 1e-10, "DSYEV eigenvalue[0] == 1.0");
+        ASSERT_EQ_DBL(w[1], 3.0, 1e-10, "DSYEV eigenvalue[1] == 3.0");
+    }
+
+    TEST_CASE("SSYEV: Eigenvalues of 2x2 symmetric matrix (single precision)");
+    {
+        int n = 2;
+        int lda = 2;
+        float a[4];
+        float w[2];
+        a[0] = 2.0f; a[1] = 1.0f; a[2] = 1.0f; a[3] = 2.0f;
+
+        int info = cblas_ssyev(0, 'N', 121, n, a, lda, w);
+
+        ASSERT_EQ_INT(info, 0, "SSYEV successful");
+        ASSERT_TRUE(w[0] < w[1], "SSYEV eigenvalues in ascending order");
+    }
+
+    TEST_CASE("CHEEV: Eigenvalues of 2x2 Hermitian matrix (complex single)");
+    {
+        /* H = diag(1,4) — trivially Hermitian, eigenvalues = 1.0 and 4.0 */
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4];
+        float w[2];
+        a[0] = 1.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 4.0f;
+
+        int info = cblas_cheev(0, 'N', 121, n, (void *)a, lda, w);
+
+        ASSERT_EQ_INT(info, 0, "CHEEV successful");
+        ASSERT_TRUE(w[0] <= w[1], "CHEEV eigenvalues in non-decreasing order");
+    }
+
+    TEST_CASE("ZHEEV: Eigenvalues of 2x2 Hermitian matrix (complex double)");
+    {
+        int n = 2;
+        int lda = 2;
+        double _Complex a[4];
+        double w[2];
+        a[0] = 1.0; a[1] = 0.0; a[2] = 0.0; a[3] = 4.0;
+
+        int info = cblas_zheev(0, 'N', 121, n, (void *)a, lda, w);
+
+        ASSERT_EQ_INT(info, 0, "ZHEEV successful");
+        ASSERT_EQ_DBL(w[0], 1.0, 1e-10, "ZHEEV eigenvalue[0] == 1.0");
+        ASSERT_EQ_DBL(w[1], 4.0, 1e-10, "ZHEEV eigenvalue[1] == 4.0");
+    }
+}
+
+/* Test GESVD - singular value decomposition */
+static void test_gesvd_operations(void) {
+    TEST_SUITE("LAPACK Computational - GESVD (Singular Value Decomposition)");
+
+    TEST_CASE("DGESVD: SVD of 3x2 matrix");
+    {
+        int m = 3;
+        int n = 2;
+        int lda = 3;
+        double a[] = {1.0, 0.0, 0.0,   /* col 0 */
+                      0.0, 2.0, 0.0};   /* col 1 */
+        double s[2];
+        double u[9];     /* 3x3 */
+        double vt[4];    /* 2x2 */
+        double superb[2];
+
+        int info = cblas_dgesvd(0, 'S', 'S', m, n, a, lda, s, u, m, vt, n, superb);
+
+        ASSERT_EQ_INT(info, 0, "DGESVD successful");
+        ASSERT_EQ_DBL(s[0], 2.0, 1e-10, "DGESVD s[0] == 2.0 (larger singular value)");
+        ASSERT_EQ_DBL(s[1], 1.0, 1e-10, "DGESVD s[1] == 1.0 (smaller singular value)");
+    }
+
+    TEST_CASE("SGESVD: SVD of 3x2 matrix (single precision)");
+    {
+        int m = 3;
+        int n = 2;
+        int lda = 3;
+        float a[6];
+        float s[2];
+        float u[9];
+        float vt[4];
+        float superb[2];
+        a[0] = 1.0f; a[1] = 0.0f; a[2] = 0.0f;
+        a[3] = 0.0f; a[4] = 2.0f; a[5] = 0.0f;
+
+        int info = cblas_sgesvd(0, 'S', 'S', m, n, a, lda, s, u, m, vt, n, superb);
+
+        ASSERT_EQ_INT(info, 0, "SGESVD successful");
+        ASSERT_TRUE(s[0] >= s[1] && s[1] >= 0.0f, "SGESVD singular values non-increasing non-negative");
+    }
+
+    TEST_CASE("CGESVD: SVD of 2x2 complex matrix (complex single)");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4];
+        float s[2];
+        float _Complex u[4];
+        float _Complex vt[4];
+        float superb[2];
+        a[0] = 3.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 2.0f;
+
+        int info = cblas_cgesvd(0, 'N', 'N', m, n, (void *)a, lda, s, NULL, m, NULL, n, superb);
+
+        ASSERT_EQ_INT(info, 0, "CGESVD successful");
+        (void)u; (void)vt;
+    }
+
+    TEST_CASE("ZGESVD: SVD of 2x2 complex double matrix");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        double _Complex a[4];
+        double s[2];
+        double superb[2];
+        a[0] = 3.0; a[1] = 0.0; a[2] = 0.0; a[3] = 2.0;
+
+        int info = cblas_zgesvd(0, 'N', 'N', m, n, (void *)a, lda, s, NULL, m, NULL, n, superb);
+
+        ASSERT_EQ_INT(info, 0, "ZGESVD successful");
+        ASSERT_EQ_DBL(s[0], 3.0, 1e-10, "ZGESVD s[0] == 3.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -437,6 +602,8 @@ int main(int argc, char **argv) {
     test_getri_operations();
     test_potrf_operations();
     test_trtrs_operations();
+    test_syev_operations();
+    test_gesvd_operations();
     test_sytrd_operations();
     test_gebrd_operations();
     test_ormlq_operations();
