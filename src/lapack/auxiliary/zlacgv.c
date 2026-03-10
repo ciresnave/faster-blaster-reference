@@ -12,10 +12,8 @@ void zlacgv_(int *n, double _Complex *x, int *incx) {
     if (nn <= 0 || inc <= 0) {
         return;
     }
-    if (inc == 1) {
-        for (int i = 0; i < nn; i++) {
-            x[i] = conj(x[i]);
-        }
+    for (int i = 0; i < nn; i++) {
+        x[i * inc] = conj(x[i * inc]);
     }
 }
 
