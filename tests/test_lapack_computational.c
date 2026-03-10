@@ -116,6 +116,34 @@ extern int cblas_cgesdd(int layout, char jobz, int m, int n, float  _Complex *a,
 extern int cblas_zgesdd(int layout, char jobz, int m, int n, double _Complex *a, int lda,
                         double *s, double _Complex *u, int ldu, double _Complex *vt, int ldvt);
 
+/* GEEV: General (non-symmetric) eigenvalue decomposition.
+ * Real: wr/wi = real/imaginary parts of eigenvalues; vl/vr = left/right eigenvectors.
+ * Complex: w = eigenvalues (complex); vl/vr = complex eigenvectors. */
+extern int cblas_sgeev(int layout, char jobvl, char jobvr, int n,
+                       float  *a, int lda, float  *wr, float  *wi,
+                       float  *vl, int ldvl, float  *vr, int ldvr);
+extern int cblas_dgeev(int layout, char jobvl, char jobvr, int n,
+                       double *a, int lda, double *wr, double *wi,
+                       double *vl, int ldvl, double *vr, int ldvr);
+extern int cblas_cgeev(int layout, char jobvl, char jobvr, int n,
+                       float  _Complex *a, int lda, float  _Complex *w,
+                       float  _Complex *vl, int ldvl, float  _Complex *vr, int ldvr);
+extern int cblas_zgeev(int layout, char jobvl, char jobvr, int n,
+                       double _Complex *a, int lda, double _Complex *w,
+                       double _Complex *vl, int ldvl, double _Complex *vr, int ldvr);
+
+/* SYGV/HEGV: Generalized symmetric/Hermitian eigenvalue problem A*x = lambda*B*x.
+ * itype=1: A*x = lambda*B*x; uplo: 121=CblasUpper, 122=CblasLower.
+ * Real: w = real eigenvalues. Complex: w = real eigenvalues (since A is Hermitian). */
+extern int cblas_ssygv(int layout, int itype, char jobz, int uplo, int n,
+                       float  *a, int lda, float  *b, int ldb, float  *w);
+extern int cblas_dsygv(int layout, int itype, char jobz, int uplo, int n,
+                       double *a, int lda, double *b, int ldb, double *w);
+extern int cblas_chegv(int layout, int itype, char jobz, int uplo, int n,
+                       float  _Complex *a, int lda, float  _Complex *b, int ldb, float  *w);
+extern int cblas_zhegv(int layout, int itype, char jobz, int uplo, int n,
+                       double _Complex *a, int lda, double _Complex *b, int ldb, double *w);
+
 /* ORMQR/UNMQR: Apply Q from GEQRF to a matrix C. Need work buffer. */
 /* side: 141=CblasLeft, 142=CblasRight; trans: 111=NoTrans, 112=Trans, 113=ConjTrans */
 extern int cblas_sormqr(int layout, int side, int trans, int m, int n, int k,
@@ -1239,6 +1267,103 @@ static void test_sytri_hetri_operations(void) {
     }
 }
 
+/* =========================================================================
+ * GEEV: General (non-symmetric) eigenvalue decomposition.
+ * Real (SGEEV/DGEEV): wr[i] = real part, wi[i] = imag part of eigenvalue_i.
+ * Complex (CGEEV/ZGEEV): w[i] = complex eigenvalue_i.
+ * Test with n=1 diagonal matrix: eigenvalue == matrix entry.
+ * jobvl='N', jobvr='N': no eigenvectors computed.
+ * ========================================================================= */
+static void test_geev_operations(void) {
+    TEST_SUITE("LAPACK Computational - GEEV (General Eigenvalue Decomposition)");
+
+    TEST_CASE("DGEEV: 1x1 matrix eigenvalue (double)");
+    {
+        double a[1] = {7.0}; double wr[1]; double wi[1]; int info;
+        info = cblas_dgeev(102, 'N', 'N', 1, a, 1, wr, wi, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "DGEEV info==0");
+        ASSERT_EQ_DBL(wr[0], 7.0, 1e-12, "DGEEV wr[0] == 7");
+        ASSERT_EQ_DBL(wi[0], 0.0, 1e-12, "DGEEV wi[0] == 0 (real eigenvalue)");
+    }
+
+    TEST_CASE("SGEEV: 1x1 matrix eigenvalue (single)");
+    {
+        float a[1] = {5.0f}; float wr[1]; float wi[1]; int info;
+        info = cblas_sgeev(102, 'N', 'N', 1, a, 1, wr, wi, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "SGEEV info==0");
+        ASSERT_TRUE(wr[0] > 4.999f && wr[0] < 5.001f, "SGEEV wr[0] \u2248 5");
+        ASSERT_TRUE(wi[0] > -0.001f && wi[0] < 0.001f, "SGEEV wi[0] \u2248 0");
+    }
+
+    TEST_CASE("CGEEV: 1x1 complex matrix eigenvalue (complex single)");
+    {
+        /* a[0] = 3+4i → eigenvalue w[0] = 3+4i */
+        float _Complex a[1]; float _Complex w[1]; int info;
+        ((float*)&a[0])[0] = 3.0f; ((float*)&a[0])[1] = 4.0f;
+        info = cblas_cgeev(102, 'N', 'N', 1, a, 1, w, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "CGEEV info==0");
+        ASSERT_TRUE(REALPARTF(w[0]) > 2.999f && REALPARTF(w[0]) < 3.001f,
+                    "CGEEV w[0] real \u2248 3");
+    }
+
+    TEST_CASE("ZGEEV: 1x1 complex matrix eigenvalue (complex double)");
+    {
+        /* a[0] = 3+4i → eigenvalue w[0] = 3+4i */
+        double _Complex a[1]; double _Complex w[1]; int info;
+        ((double*)&a[0])[0] = 3.0; ((double*)&a[0])[1] = 4.0;
+        info = cblas_zgeev(102, 'N', 'N', 1, a, 1, w, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(info, 0, "ZGEEV info==0");
+        ASSERT_TRUE(REALPARTD(w[0]) > 2.999 && REALPARTD(w[0]) < 3.001,
+                    "ZGEEV w[0] real \u2248 3");
+    }
+}
+
+/* =========================================================================
+ * SYGV/HEGV: Generalized symmetric/Hermitian eigenvalue problem.
+ * Solves A*x = lambda*B*x (itype=1) where B is symmetric/Hermitian positive-definite.
+ * For n=1: lambda = A[0,0] / B[0,0] (Cholesky: L=sqrt(B), transformed value A/B).
+ * uplo=121=CblasUpper, jobz='N'=eigenvalues only.
+ * ========================================================================= */
+static void test_sygv_hegv_operations(void) {
+    TEST_SUITE("LAPACK Computational - SYGV/HEGV (Generalized Symmetric Eigenproblem)");
+
+    TEST_CASE("DSYGV: 1x1 generalized eigenvalue A/B (double)");
+    {
+        /* A=[[6]], B=[[2]], expected eigenvalue = 6/2 = 3 */
+        double a[1] = {6.0}; double b[1] = {2.0}; double w[1]; int info;
+        info = cblas_dsygv(102, 1, 'N', 121, 1, a, 1, b, 1, w);
+        ASSERT_EQ_INT(info, 0, "DSYGV info==0");
+        ASSERT_EQ_DBL(w[0], 3.0, 1e-10, "DSYGV w[0] == 3 (= A/B = 6/2)");
+    }
+
+    TEST_CASE("SSYGV: 1x1 generalized eigenvalue A/B (single)");
+    {
+        float a[1] = {6.0f}; float b[1] = {2.0f}; float w[1]; int info;
+        info = cblas_ssygv(102, 1, 'N', 121, 1, a, 1, b, 1, w);
+        ASSERT_EQ_INT(info, 0, "SSYGV info==0");
+        ASSERT_TRUE(w[0] > 2.999f && w[0] < 3.001f, "SSYGV w[0] \u2248 3");
+    }
+
+    TEST_CASE("CHEGV: 1x1 generalized Hermitian eigenvalue (complex single)");
+    {
+        /* A=[[6+0i]], B=[[2+0i]], expected eigenvalue = 3.0 (real) */
+        float _Complex a[1]; float _Complex b[1]; float w[1]; int info;
+        a[0] = 6.0f; b[0] = 2.0f;
+        info = cblas_chegv(102, 1, 'N', 121, 1, a, 1, b, 1, w);
+        ASSERT_EQ_INT(info, 0, "CHEGV info==0");
+        ASSERT_TRUE(w[0] > 2.999f && w[0] < 3.001f, "CHEGV w[0] \u2248 3");
+    }
+
+    TEST_CASE("ZHEGV: 1x1 generalized Hermitian eigenvalue (complex double)");
+    {
+        double _Complex a[1]; double _Complex b[1]; double w[1]; int info;
+        a[0] = 6.0; b[0] = 2.0;
+        info = cblas_zhegv(102, 1, 'N', 121, 1, a, 1, b, 1, w);
+        ASSERT_EQ_INT(info, 0, "ZHEGV info==0");
+        ASSERT_TRUE(w[0] > 2.999 && w[0] < 3.001, "ZHEGV w[0] \u2248 3");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -1267,6 +1392,8 @@ int main(int argc, char **argv) {
     test_hetrs_operations();
     test_potri_operations();
     test_sytri_hetri_operations();
+    test_geev_operations();
+    test_sygv_hegv_operations();
 
     print_test_summary("LAPACK Computational");
 
