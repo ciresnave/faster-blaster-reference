@@ -51,6 +51,12 @@ extern int cblas_dpotrf(int layout, int uplo, int n, double *a, int lda);
 extern int cblas_cpotrf(int layout, int uplo, int n, float  _Complex *a, int lda);
 extern int cblas_zpotrf(int layout, int uplo, int n, double _Complex *a, int lda);
 
+/* SPD matrix inversion from Cholesky factor */
+extern int cblas_spotri(int layout, int uplo, int n, float  *a, int lda);
+extern int cblas_dpotri(int layout, int uplo, int n, double *a, int lda);
+extern int cblas_cpotri(int layout, int uplo, int n, float  _Complex *a, int lda);
+extern int cblas_zpotri(int layout, int uplo, int n, double _Complex *a, int lda);
+
 /* Triangular system solve */
 extern int cblas_strtrs(int layout, int uplo, int trans, int diag, int n, int nrhs,
                         const float  *a, int lda, float  *b, int ldb);
@@ -874,6 +880,57 @@ static void test_hetrs_operations(void) {
 }
 
 /* =========================================================================
+ * POTRI: Invert SPD matrix from its Cholesky factorization.
+ * Uses POTRF first to get L, then POTRI to get A^{-1}.
+ * Test with n=1 (layout-agnostic): A=[[v]] → L=[[sqrt(v)]] → A^{-1}=[[1/v]]
+ * ========================================================================= */
+static void test_potri_operations(void) {
+    TEST_SUITE("LAPACK Computational - POTRI (SPD Matrix Inversion from Cholesky)");
+
+    TEST_CASE("SPOTRI: Factor+Invert 1x1 SPD matrix (single)");
+    {
+        float a[1]; int info;
+        a[0] = 4.0f;
+        cblas_spotrf(122, 122, 1, a, 1);  /* layout=ColMajor=102, uplo=CblasLower=122 */
+        info = cblas_spotri(122, 122, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "SPOTRI info==0");
+        ASSERT_TRUE(a[0] > 0.249f && a[0] < 0.251f, "SPOTRI a[0] \u2248 0.25");
+    }
+
+    TEST_CASE("DPOTRI: Factor+Invert 1x1 SPD matrix (double)");
+    {
+        double a[1]; int info;
+        a[0] = 4.0;
+        cblas_dpotrf(122, 122, 1, a, 1);
+        info = cblas_dpotri(122, 122, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "DPOTRI info==0");
+        ASSERT_EQ_DBL(a[0], 0.25, 1e-12, "DPOTRI a[0] == 0.25");
+    }
+
+    TEST_CASE("CPOTRI: Factor+Invert 1x1 Hermitian PD matrix (complex single)");
+    {
+        float _Complex a[1]; int info;
+        a[0] = 4.0f;  /* real positive-definite scalar */
+        cblas_cpotrf(122, 122, 1, a, 1);
+        info = cblas_cpotri(122, 122, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "CPOTRI info==0");
+        ASSERT_TRUE(REALPARTF(a[0]) > 0.249f && REALPARTF(a[0]) < 0.251f,
+                    "CPOTRI a[0] real \u2248 0.25");
+    }
+
+    TEST_CASE("ZPOTRI: Factor+Invert 1x1 Hermitian PD matrix (complex double)");
+    {
+        double _Complex a[1]; int info;
+        a[0] = 4.0;  /* real positive-definite scalar */
+        cblas_zpotrf(122, 122, 1, a, 1);
+        info = cblas_zpotri(122, 122, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "ZPOTRI info==0");
+        ASSERT_TRUE(REALPARTD(a[0]) > 0.2499 && REALPARTD(a[0]) < 0.2501,
+                    "ZPOTRI a[0] real \u2248 0.25");
+    }
+}
+
+/* =========================================================================
  * SYTRI/HETRI: Symmetric and Hermitian matrix inversion.
  * cblas_ssytri/dsytri use char uplo + column-major Fortran-style ssytri_().
  * cblas_chetri/zhetri use char uplo + row-major chetri_ref().
@@ -943,6 +1000,7 @@ int main(int argc, char **argv) {
     test_getrs_operations();
     test_potrs_operations();
     test_hetrs_operations();
+    test_potri_operations();
     test_sytri_hetri_operations();
 
     print_test_summary("LAPACK Computational");
