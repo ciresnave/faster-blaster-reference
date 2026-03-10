@@ -623,6 +623,9 @@ void strtri_(const char *uplo, const char *diag, const int *n, float *a, const i
 void dtrtri_(const char *uplo, const char *diag, const int *n, double *a, const int *lda, int *info);
 void ctrtri_(const char *uplo, const char *diag, int *n, float _Complex *a, int *lda, int *info);
 void ztrtri_(const char *uplo, const char *diag, int *n, double _Complex *a, int *lda, int *info);
+/* TRTRI _ref — decomposition/ (full implementations for complex) */
+int ctrtri_ref(const char *uplo, const char *diag, int n, float _Complex *a, int lda);
+int ztrtri_ref(const char *uplo, const char *diag, int n, double _Complex *a, int lda);
 
 /* =========================================================================
  * TRTRS — triangular system solve
@@ -773,15 +776,11 @@ FBR_EXPORT int cblas_ctrtri(int layout, int uplo, int diag, int n, float _Comple
     (void)layout;
     char uplo_c = (uplo == 122) ? 'L' : 'U';
     char diag_c = (diag == 132) ? 'U' : 'N';
-    int info = 0;
-    ctrtri_(&uplo_c, &diag_c, &n, a, &lda, &info);
-    return info;
+    return ctrtri_ref(&uplo_c, &diag_c, n, a, lda);
 }
 FBR_EXPORT int cblas_ztrtri(int layout, int uplo, int diag, int n, double _Complex *a, int lda) {
     (void)layout;
     char uplo_c = (uplo == 122) ? 'L' : 'U';
     char diag_c = (diag == 132) ? 'U' : 'N';
-    int info = 0;
-    ztrtri_(&uplo_c, &diag_c, &n, a, &lda, &info);
-    return info;
+    return ztrtri_ref(&uplo_c, &diag_c, n, a, lda);
 }

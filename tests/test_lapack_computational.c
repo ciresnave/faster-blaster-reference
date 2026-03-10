@@ -75,6 +75,13 @@ extern int cblas_ctrtrs(int layout, int uplo, int trans, int diag, int n, int nr
 extern int cblas_ztrtrs(int layout, int uplo, int trans, int diag, int n, int nrhs,
                         const double _Complex *a, int lda, double _Complex *b, int ldb);
 
+/* Triangular matrix inversion (TRTRI) */
+/* uplo: 121=CblasUpper, 122=CblasLower; diag: 131=CblasNonUnit, 132=CblasUnit */
+extern int cblas_strtri(int layout, int uplo, int diag, int n, float  *a, int lda);
+extern int cblas_dtrtri(int layout, int uplo, int diag, int n, double *a, int lda);
+extern int cblas_ctrtri(int layout, int uplo, int diag, int n, float  _Complex *a, int lda);
+extern int cblas_ztrtri(int layout, int uplo, int diag, int n, double _Complex *a, int lda);
+
 /* Symmetric/Hermitian eigenvalue decomposition */
 extern int cblas_ssyev(int layout, char jobz, int uplo, int n,
                        float  *a, int lda, float  *w);
@@ -903,6 +910,49 @@ static void test_hetrs_operations(void) {
 }
 
 /* =========================================================================
+ * TRTRI: Triangular matrix inversion.
+ * uplo=121=CblasUpper, diag=131=CblasNonUnit.
+ * Test with n=1: a=[v] → a=[1/v].
+ * ========================================================================= */
+static void test_trtri_operations(void) {
+    TEST_SUITE("LAPACK Computational - TRTRI (Triangular Matrix Inversion)");
+
+    TEST_CASE("DTRTRI: Invert 1x1 upper triangular matrix (double)");
+    {
+        double a[1] = {4.0};
+        int info = cblas_dtrtri(102, 121, 131, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "DTRTRI info==0");
+        ASSERT_EQ_DBL(a[0], 0.25, 1e-12, "DTRTRI a[0] == 0.25");
+    }
+
+    TEST_CASE("STRTRI: Invert 1x1 upper triangular matrix (single)");
+    {
+        float a[1] = {4.0f};
+        int info = cblas_strtri(102, 121, 131, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "STRTRI info==0");
+        ASSERT_TRUE(a[0] > 0.249f && a[0] < 0.251f, "STRTRI a[0] \u2248 0.25");
+    }
+
+    TEST_CASE("CTRTRI: Invert 1x1 upper triangular matrix (complex single)");
+    {
+        float _Complex a[1]; ((float*)&a[0])[0] = 4.0f; ((float*)&a[0])[1] = 0.0f;
+        int info = cblas_ctrtri(102, 121, 131, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "CTRTRI info==0");
+        ASSERT_TRUE(REALPARTF(a[0]) > 0.249f && REALPARTF(a[0]) < 0.251f,
+                    "CTRTRI a[0] real \u2248 0.25");
+    }
+
+    TEST_CASE("ZTRTRI: Invert 1x1 upper triangular matrix (complex double)");
+    {
+        double _Complex a[1]; ((double*)&a[0])[0] = 4.0; ((double*)&a[0])[1] = 0.0;
+        int info = cblas_ztrtri(102, 121, 131, 1, a, 1);
+        ASSERT_EQ_INT(info, 0, "ZTRTRI info==0");
+        ASSERT_TRUE(REALPARTD(a[0]) > 0.2499 && REALPARTD(a[0]) < 0.2501,
+                    "ZTRTRI a[0] real \u2248 0.25");
+    }
+}
+
+/* =========================================================================
  * ORMQR/UNMQR: Apply Q (or Q^T) from GEQRF to a matrix C.
  * Test: Factor A with GEQRF, then apply Q to I to recover Q itself.
  * Verify Q columns are unit vectors and orthogonal (Q is orthogonal/unitary).
@@ -1149,6 +1199,7 @@ int main(int argc, char **argv) {
     test_trtrs_operations();
     test_syev_operations();
     test_gesvd_operations();
+    test_trtri_operations();
     test_ormqr_unmqr_operations();
     test_orgqr_ungqr_operations();
     test_sytrd_operations();
