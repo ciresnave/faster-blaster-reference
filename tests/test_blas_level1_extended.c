@@ -271,8 +271,9 @@ static void test_dot_operations(void) {
         scomplex y[] = {MAKE_SCOMPLEX(2.0f, 0.0f), MAKE_SCOMPLEX(3.0f, 0.0f)};
         scomplex expected = MAKE_SCOMPLEX(8.0f, 0.0f); /* 1*2 + 2*3 = 8 */
 
-        /* Call returns float _Complex, store in union for compatibility */
-        float_complex result_native = cblas_cdotu(n, (float_complex *)x, incx, (float_complex *)y, incy);
+        /* Call uses hidden-pointer convention: result is first arg */
+        float_complex result_native;
+        cblas_cdotu(&result_native, n, (float_complex *)x, incx, (float_complex *)y, incy);
         scomplex result = {crealf(result_native), cimagf(result_native)};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTU result");
     }
@@ -287,7 +288,8 @@ static void test_dot_operations(void) {
            = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         scomplex expected = MAKE_SCOMPLEX(3.0f, 1.0f);
 
-        float_complex result_native = cblas_cdotc(n, (float_complex *)x, incx, (float_complex *)y, incy);
+        float_complex result_native;
+        cblas_cdotc(&result_native, n, (float_complex *)x, incx, (float_complex *)y, incy);
         scomplex result = {crealf(result_native), cimagf(result_native)};
         ASSERT_TRUE(compare_scomplex(result, expected, 1e-5f), "CDOTC result");
     }
@@ -300,7 +302,8 @@ static void test_dot_operations(void) {
         dcomplex y[] = {MAKE_DCOMPLEX(2.0, 0.0), MAKE_DCOMPLEX(3.0, 0.0)};
         dcomplex expected = MAKE_DCOMPLEX(8.0, 0.0); /* 1*2 + 2*3 = 8 */
 
-        double_complex result_native = cblas_zdotu(n, (double_complex *)x, incx, (double_complex *)y, incy);
+        double_complex result_native;
+        cblas_zdotu(&result_native, n, (double_complex *)x, incx, (double_complex *)y, incy);
         dcomplex result = {creal(result_native), cimag(result_native)};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTU result");
     }
@@ -315,7 +318,8 @@ static void test_dot_operations(void) {
            = (1-i)*1 + (2)*(1+i) = 1 - i + 2 + 2i = 3 + i */
         dcomplex expected = MAKE_DCOMPLEX(3.0, 1.0);
 
-        double_complex result_native = cblas_zdotc(n, (double_complex *)x, incx, (double_complex *)y, incy);
+        double_complex result_native;
+        cblas_zdotc(&result_native, n, (double_complex *)x, incx, (double_complex *)y, incy);
         dcomplex result = {creal(result_native), cimag(result_native)};
         ASSERT_TRUE(compare_dcomplex(result, expected, 1e-14), "ZDOTC result");
     }

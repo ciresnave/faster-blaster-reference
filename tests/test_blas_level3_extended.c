@@ -24,51 +24,8 @@
 /* Helper: Create complex double precision */
 #define MAKE_CDOUBLE(r, i) __builtin_complex((double)(r), (double)(i))
 
-/* Forward declarations of complex Level 3 reference functions */
-extern void cgemm_ref(char transa, char transb, int m, int n, int k, float_complex alpha, const float_complex *a,
-                      int lda, const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-extern void zgemm_ref(char transa, char transb, int m, int n, int k, double_complex alpha, const double_complex *a,
-                      int lda, const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
-
-extern void chemm_ref(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
-                      const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-extern void zhemm_ref(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
-                      const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
-
-extern void cherk_ref(char uplo, char trans, int n, int k, float alpha, const float_complex *a, int lda, float beta,
-                      float_complex *c, int ldc);
-extern void zherk_ref(char uplo, char trans, int n, int k, double alpha, const double_complex *a, int lda, double beta,
-                      double_complex *c, int ldc);
-
-extern void cher2k_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                       const float_complex *b, int ldb, float beta, float_complex *c, int ldc);
-extern void zher2k_ref(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                       const double_complex *b, int ldb, double beta, double_complex *c, int ldc);
-
-extern void csymm_ref(char side, char uplo, int m, int n, float_complex alpha, const float_complex *a, int lda,
-                      const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-extern void zsymm_ref(char side, char uplo, int m, int n, double_complex alpha, const double_complex *a, int lda,
-                      const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
-
-extern void csyrk_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                      float_complex beta, float_complex *c, int ldc);
-extern void zsyrk_ref(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                      double_complex beta, double_complex *c, int ldc);
-
-extern void csyr2k_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
-                       const float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc);
-extern void zsyr2k_ref(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a, int lda,
-                       const double_complex *b, int ldb, double_complex beta, double_complex *c, int ldc);
-
-extern void ctrmm_ref(char side, char uplo, char transa, char diag, int m, int n, float_complex alpha,
-                      const float_complex *a, int lda, float_complex *b, int ldb);
-extern void ztrmm_ref(char side, char uplo, char transa, char diag, int m, int n, double_complex alpha,
-                      const double_complex *a, int lda, double_complex *b, int ldb);
-
-extern void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float_complex alpha,
-                      const float_complex *a, int lda, float_complex *b, int ldb);
-extern void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double_complex alpha,
-                      const double_complex *a, int lda, double_complex *b, int ldb);
+/* Bridge: _ref names → cblas_* (test infrastructure only) */
+#include "blas_ref_bridges.h"
 
 /* Test function implementations */
 void test_gemm_complex_extended(void) {
