@@ -401,3 +401,38 @@ FBR_EXPORT int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
     (void)layout;
     return zpptrs_ref(fb_uplo_c(uplo), n, nrhs, ap, b, ldb);
 }
+
+/* ===== SSYTRF / DSYTRF / CSYTRF / ZSYTRF / CHETRF / ZHETRF ===== */
+/* Symmetric/Hermitian indefinite LDL^T or LDL^H factorization.    */
+
+extern int ssytrf_ref(char uplo, int n, float *a, int lda, int *ipiv);
+extern int dsytrf_ref(char uplo, int n, double *a, int lda, int *ipiv);
+extern int csytrf_ref(char uplo, int n, float_complex *a, int lda, int *ipiv);
+extern int zsytrf_ref(char uplo, int n, double_complex *a, int lda, int *ipiv);
+extern int chetrf_ref(char uplo, int n, float_complex *a, int lda, int *ipiv);
+extern int zhetrf_ref(char uplo, int n, double_complex *a, int lda, int *ipiv);
+
+FBR_EXPORT int cblas_ssytrf(int layout, int uplo, int n, float *a, int lda, int *ipiv) {
+    (void)layout;
+    return ssytrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}
+FBR_EXPORT int cblas_dsytrf(int layout, int uplo, int n, double *a, int lda, int *ipiv) {
+    (void)layout;
+    return dsytrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}
+FBR_EXPORT int cblas_csytrf(int layout, int uplo, int n, float_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return csytrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}
+FBR_EXPORT int cblas_zsytrf(int layout, int uplo, int n, double_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return zsytrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}
+FBR_EXPORT int cblas_chetrf(int layout, int uplo, int n, float_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return chetrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}
+FBR_EXPORT int cblas_zhetrf(int layout, int uplo, int n, double_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return zhetrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
+}

@@ -372,12 +372,7 @@ FBR_EXPORT void cblas_cherfs(int *info) {
     cherfs(info);
 }
 
-/* chetrf */
-/* Forward declaration */
-extern void chetrf(int *info);
-FBR_EXPORT void cblas_chetrf(int *info) {
-    chetrf(info);
-}
+/* chetrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* chpcon */
 /* Forward declaration */
@@ -598,12 +593,7 @@ FBR_EXPORT void cblas_csytrd(int *info) {
     csytrd(info);
 }
 
-/* csytrf */
-/* Forward declaration */
-extern void csytrf(int *info);
-FBR_EXPORT void cblas_csytrf(int *info) {
-    csytrf(info);
-}
+/* csytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* csytri */
 /* Forward declaration */
@@ -2679,12 +2669,7 @@ FBR_EXPORT void cblas_zherfs(int *info) {
     zherfs(info);
 }
 
-/* zhetrf */
-/* Forward declaration */
-extern void zhetrf(int *info);
-FBR_EXPORT void cblas_zhetrf(int *info) {
-    zhetrf(info);
-}
+/* zhetrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zhpcon */
 /* Forward declaration */
@@ -2898,12 +2883,7 @@ FBR_EXPORT void cblas_zsytrd(int *info) {
     zsytrd(info);
 }
 
-/* zsytrf */
-/* Forward declaration */
-extern void zsytrf(int *info);
-FBR_EXPORT void cblas_zsytrf(int *info) {
-    zsytrf(info);
-}
+/* zsytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zsytri */
 /* Forward declaration */
@@ -3127,28 +3107,9 @@ FBR_EXPORT void cblas_zunmrz(int *info) {
 /* ===== Phase 6 additions: missing factorization and solver wrappers ===== */
 
 /* ssytrf - Symmetric indefinite factorization (standard, single precision) */
-/* Forward declaration */
-extern void ssytrf_(char *uplo, int *n, float *a, int *lda,
-                    int *ipiv, float *work, int *lwork, int *info);
-FBR_EXPORT void cblas_ssytrf(char uplo, int n, float *a, int lda,
-                              int *ipiv, float *work, int lwork, int *info) {
-    int _n = n;
-    int _lda = lda;
-    int _lwork = lwork;
-    ssytrf_(&uplo, &_n, a, &_lda, ipiv, work, &_lwork, info);
-}
-
+/* ssytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 /* dsytrf - Symmetric indefinite factorization (standard, double precision) */
-/* Forward declaration */
-extern void dsytrf_(char *uplo, int *n, double *a, int *lda,
-                    int *ipiv, double *work, int *lwork, int *info);
-FBR_EXPORT void cblas_dsytrf(char uplo, int n, double *a, int lda,
-                              int *ipiv, double *work, int lwork, int *info) {
-    int _n = n;
-    int _lda = lda;
-    int _lwork = lwork;
-    dsytrf_(&uplo, &_n, a, &_lda, ipiv, work, &_lwork, info);
-}
+/* dsytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* spttrf / dpttrf / spttrs / dpttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 

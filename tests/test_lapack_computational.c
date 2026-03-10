@@ -321,6 +321,13 @@ extern int cblas_cpptrs(int layout, int uplo, int n, int nrhs,
 extern int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
                         const double _Complex *ap, double _Complex *b, int ldb);
 
+/* SSYTRF / DSYTRF / CSYTRF / ZSYTRF / CHETRF / ZHETRF — LDL^T or LDL^H factorization */
+extern int cblas_ssytrf(int layout, int uplo, int n, float *a, int lda, int *ipiv);
+extern int cblas_dsytrf(int layout, int uplo, int n, double *a, int lda, int *ipiv);
+extern int cblas_csytrf(int layout, int uplo, int n, float _Complex *a, int lda, int *ipiv);
+extern int cblas_zsytrf(int layout, int uplo, int n, double _Complex *a, int lda, int *ipiv);
+extern int cblas_chetrf(int layout, int uplo, int n, float _Complex *a, int lda, int *ipiv);
+extern int cblas_zhetrf(int layout, int uplo, int n, double _Complex *a, int lda, int *ipiv);
 
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
@@ -2159,6 +2166,109 @@ static void test_spptrf_pptrs_operations(void) {
     }
 }
 
+/* =========================================================================
+ * SSYTRF / DSYTRF etc.: Symmetric/Hermitian LDL factorization
+ * Row-major storage; layout param ignored (same storage either way for
+ * symmetric matrices when only lower/upper triangle is accessed).
+ * ========================================================================= */
+static void test_ssytrf_hetrf_operations(void) {
+    TEST_SUITE("LAPACK Computational - SSYTRF/HETRF (LDL Factorization)");
+
+    TEST_CASE("SSYTRF+SSYTRS: Factor and solve 2x2 symmetric system (lower)");
+    {
+        /* A = [[4,2],[2,3]], b = [6,6], expected x = [0.75, 1.5]
+         * Row-major: a[0]=4, a[1]=2, a[2]=2, a[3]=3, b[0]=6, b[2]=6, ldb=2 */
+        int n = 2, lda = 2, nrhs = 1, ldb = 2;
+        float a[4] = {4.0f, 2.0f, 2.0f, 3.0f};
+        int ipiv[2];
+        int rc = cblas_ssytrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "SSYTRF lower: factorization succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "SSYTRF lower: ipiv[0]==1");
+        ASSERT_EQ_INT(ipiv[1], 2, "SSYTRF lower: ipiv[1]==2");
+
+        float b[4] = {6.0f, 0.0f, 6.0f, 0.0f};
+        int rc2 = cblas_ssytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(rc2, 0, "SSYTRS lower: solve succeeded");
+        ASSERT_TRUE(b[0] > 0.74f && b[0] < 0.76f, "SSYTRF+SSYTRS: x[0] ≈ 0.75");
+        ASSERT_TRUE(b[2] > 1.49f && b[2] < 1.51f, "SSYTRF+SSYTRS: x[1] ≈ 1.5");
+    }
+
+    TEST_CASE("DSYTRF+DSYTRS: Factor and solve 2x2 symmetric system (lower)");
+    {
+        /* A = [[4,2],[2,3]], b = [6,6], expected x = [0.75, 1.5] */
+        int n = 2, lda = 2, nrhs = 1, ldb = 2;
+        double a[4] = {4.0, 2.0, 2.0, 3.0};
+        int ipiv[2];
+        int rc = cblas_dsytrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "DSYTRF lower: factorization succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "DSYTRF lower: ipiv[0]==1");
+        ASSERT_EQ_INT(ipiv[1], 2, "DSYTRF lower: ipiv[1]==2");
+
+        double b[4] = {6.0, 0.0, 6.0, 0.0};
+        int rc2 = cblas_dsytrs(0, 122, n, nrhs, a, lda, ipiv, b, ldb);
+        ASSERT_EQ_INT(rc2, 0, "DSYTRS lower: solve succeeded");
+        ASSERT_EQ_DBL(b[0], 0.75, 1e-10, "DSYTRF+DSYTRS: x[0] == 0.75");
+        ASSERT_EQ_DBL(b[2], 1.5, 1e-10, "DSYTRF+DSYTRS: x[1] == 1.5");
+    }
+
+    TEST_CASE("SSYTRF: Singular pivot detection returns non-zero");
+    {
+        /* A = [[0,0],[0,1]] — first pivot is zero */
+        int n = 2, lda = 2;
+        float a[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+        int ipiv[2];
+        int rc = cblas_ssytrf(0, 122, n, a, lda, ipiv);
+        ASSERT_TRUE(rc != 0, "SSYTRF: returns non-zero for singular matrix");
+    }
+
+    TEST_CASE("CSYTRF: n=1 single-element factorization");
+    {
+        /* A = [4+2i], symmetric (no conjugation) */
+        int n = 1, lda = 1;
+        float _Complex a[1] = {__builtin_complex(4.0f, 2.0f)};
+        int ipiv[1];
+        int rc = cblas_csytrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "CSYTRF n=1: succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "CSYTRF n=1: ipiv[0]==1");
+        /* D[0] = a[0] unchanged */
+        ASSERT_TRUE(REALPARTF(a[0]) > 3.99f && REALPARTF(a[0]) < 4.01f, "CSYTRF n=1: D[0].re == 4.0");
+    }
+
+    TEST_CASE("ZSYTRF: n=1 single-element factorization");
+    {
+        int n = 1, lda = 1;
+        double _Complex a[1] = {__builtin_complex(9.0, 0.0)};
+        int ipiv[1];
+        int rc = cblas_zsytrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "ZSYTRF n=1: succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "ZSYTRF n=1: ipiv[0]==1");
+        ASSERT_TRUE(REALPARTD(a[0]) > 8.9999 && REALPARTD(a[0]) < 9.0001, "ZSYTRF n=1: D[0] == 9.0");
+    }
+
+    TEST_CASE("CHETRF: n=1 Hermitian single-element factorization");
+    {
+        /* Hermitian: A[0,0] must be real */
+        int n = 1, lda = 1;
+        float _Complex a[1] = {__builtin_complex(5.0f, 0.0f)};
+        int ipiv[1];
+        int rc = cblas_chetrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "CHETRF n=1: succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "CHETRF n=1: ipiv[0]==1");
+        ASSERT_TRUE(REALPARTF(a[0]) > 4.99f && REALPARTF(a[0]) < 5.01f, "CHETRF n=1: D[0] == 5.0 (real)");
+    }
+
+    TEST_CASE("ZHETRF: n=1 Hermitian double-precision factorization");
+    {
+        int n = 1, lda = 1;
+        double _Complex a[1] = {__builtin_complex(7.0, 0.0)};
+        int ipiv[1];
+        int rc = cblas_zhetrf(0, 122, n, a, lda, ipiv);
+        ASSERT_EQ_INT(rc, 0, "ZHETRF n=1: succeeded");
+        ASSERT_EQ_INT(ipiv[0], 1, "ZHETRF n=1: ipiv[0]==1");
+        ASSERT_TRUE(REALPARTD(a[0]) > 6.9999 && REALPARTD(a[0]) < 7.0001, "ZHETRF n=1: D[0] == 7.0 (real)");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -2197,6 +2307,7 @@ int main(int argc, char **argv) {
     test_cgbtrs_zgbtrs_operations();
     test_spbtrf_pbtrs_operations();
     test_spptrf_pptrs_operations();
+    test_ssytrf_hetrf_operations();
 
     print_test_summary("LAPACK Computational");
 

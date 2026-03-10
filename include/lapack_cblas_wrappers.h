@@ -258,6 +258,16 @@ FBR_EXPORT int cblas_cpptrs(int layout, int uplo, int n, int nrhs,
 FBR_EXPORT int cblas_zpptrs(int layout, int uplo, int n, int nrhs,
                              const double_complex  *ap, double_complex  *b, int ldb);
 
+/* SSYTRF / DSYTRF / CSYTRF / ZSYTRF — Symmetric indefinite LDL^T factorization */
+FBR_EXPORT int cblas_ssytrf(int layout, int uplo, int n, float *a, int lda, int *ipiv);
+FBR_EXPORT int cblas_dsytrf(int layout, int uplo, int n, double *a, int lda, int *ipiv);
+FBR_EXPORT int cblas_csytrf(int layout, int uplo, int n, float_complex *a, int lda, int *ipiv);
+FBR_EXPORT int cblas_zsytrf(int layout, int uplo, int n, double_complex *a, int lda, int *ipiv);
+
+/* CHETRF / ZHETRF — Hermitian indefinite LDL^H factorization */
+FBR_EXPORT int cblas_chetrf(int layout, int uplo, int n, float_complex *a, int lda, int *ipiv);
+FBR_EXPORT int cblas_zhetrf(int layout, int uplo, int n, double_complex *a, int lda, int *ipiv);
+
 #ifdef __cplusplus
 }
 #endif
