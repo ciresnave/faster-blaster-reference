@@ -10,6 +10,12 @@ extern double cblas_dlange(int layout, char norm, int m, int n, const double *A,
 extern float  cblas_clange(int layout, char norm, int m, int n, const float _Complex *A, int lda);
 extern double cblas_zlange(int layout, char norm, int m, int n, const double _Complex *A, int lda);
 
+/* Newly tested operations */
+extern void cblas_slas2(float *a, float *b, float *c, float *rt1, float *rt2);
+extern void cblas_dlas2(double *a, double *b, double *c, double *rt1, double *rt2);
+extern void cblas_slar2v(int n, float *x, int incx, float *y, int incy, float *c, float *s, int *incc);
+extern void cblas_dlar2v(int n, double *x, int incx, double *y, int incy, double *c, double *s, int *incc);
+
 /* Test counters */
 static int total_tests = 0;
 static int passed_tests = 0;
@@ -197,6 +203,85 @@ static void test_zlange_inf_norm(void) {
     else { printf("FAILED (got %.10f, expected %.10f)\n", result, expected); failed_tests++; }
 }
 
+/* ========== SLAS2 / DLAS2 Tests ========== */
+
+/* Test: diagonal matrix [[3,0],[0,4]] → ssmin=3, ssmax=4 */
+static void test_slas2_diagonal(void) {
+    printf("  Test: SLAS2 diagonal matrix... ");
+    total_tests++;
+    float a = 3.0f, b = 0.0f, c = 4.0f, rt1, rt2;
+    cblas_slas2(&a, &b, &c, &rt1, &rt2);
+    /* rt1=ssmin=3, rt2=ssmax=4 */
+    if (float_equal(rt1, 3.0f, 1e-5f) && float_equal(rt2, 4.0f, 1e-5f)) {
+        printf("PASSED\n"); passed_tests++;
+    } else {
+        printf("FAILED (rt1=%.6f rt2=%.6f, expected 3.0 4.0)\n", rt1, rt2); failed_tests++;
+    }
+}
+
+/* Test: [[3,4],[0,0]] → ssmin=0, ssmax=5 */
+static void test_slas2_rank1(void) {
+    printf("  Test: SLAS2 rank-1 (h=0)... ");
+    total_tests++;
+    float a = 3.0f, b = 4.0f, c = 0.0f, rt1, rt2;
+    cblas_slas2(&a, &b, &c, &rt1, &rt2);
+    /* ssmin=0, ssmax=5 (since sqrt(3^2+4^2)=5) */
+    if (float_equal(rt1, 0.0f, 1e-5f) && float_equal(rt2, 5.0f, 1e-5f)) {
+        printf("PASSED\n"); passed_tests++;
+    } else {
+        printf("FAILED (rt1=%.6f rt2=%.6f, expected 0.0 5.0)\n", rt1, rt2); failed_tests++;
+    }
+}
+
+/* Test: DLAS2 diagonal matrix [[5,0],[0,12]] → ssmin=5, ssmax=12 */
+static void test_dlas2_diagonal(void) {
+    printf("  Test: DLAS2 diagonal matrix... ");
+    total_tests++;
+    double a = 5.0, b = 0.0, c = 12.0, rt1, rt2;
+    cblas_dlas2(&a, &b, &c, &rt1, &rt2);
+    if (double_equal(rt1, 5.0, 1e-12) && double_equal(rt2, 12.0, 1e-12)) {
+        printf("PASSED\n"); passed_tests++;
+    } else {
+        printf("FAILED (rt1=%.14f rt2=%.14f, expected 5.0 12.0)\n", rt1, rt2); failed_tests++;
+    }
+}
+
+/* ========== SLAR2V / DLAR2V Tests ========== */
+
+/* Test: identity rotation (c=1, s=0) → x unchanged */
+static void test_slar2v_identity(void) {
+    printf("  Test: SLAR2V identity rotation... ");
+    total_tests++;
+    float x[2] = {3.0f, 4.0f};
+    float y[2] = {5.0f, 6.0f};
+    float c[2] = {1.0f, 1.0f};
+    float s[2] = {0.0f, 0.0f};
+    int incc = 1;
+    cblas_slar2v(2, x, 1, y, 1, c, s, &incc);
+    if (float_equal(x[0], 3.0f, 1e-5f) && float_equal(y[0], 5.0f, 1e-5f)) {
+        printf("PASSED\n"); passed_tests++;
+    } else {
+        printf("FAILED (x[0]=%.4f y[0]=%.4f, expected 3.0 5.0)\n", x[0], y[0]); failed_tests++;
+    }
+}
+
+/* Test: 90-degree rotation (c=0, s=1) for n=1: x'=y, y'=-x */
+static void test_slar2v_90deg(void) {
+    printf("  Test: SLAR2V 90-degree rotation... ");
+    total_tests++;
+    float x[1] = {3.0f};
+    float y[1] = {5.0f};
+    float c[1] = {0.0f};  /* c=0, s=1 → x' = 0*x + 1*y = y, y' = -1*x + 0*y = -x */
+    float s[1] = {1.0f};
+    int incc = 1;
+    cblas_slar2v(1, x, 1, y, 1, c, s, &incc);
+    if (float_equal(x[0], 5.0f, 1e-5f) && float_equal(y[0], -3.0f, 1e-5f)) {
+        printf("PASSED\n"); passed_tests++;
+    } else {
+        printf("FAILED (x=%.4f y=%.4f, expected 5.0 -3.0)\n", x[0], y[0]); failed_tests++;
+    }
+}
+
 int main(void) {
     printf("\n===== LAPACK Auxiliary Function Tests =====\n\n");
 
@@ -223,6 +308,15 @@ int main(void) {
     test_zlange_frobenius_norm();
     test_zlange_one_norm();
     test_zlange_inf_norm();
+
+    printf("\nSLAS2 / DLAS2 Tests (2x2 triangular SVD):\n");
+    test_slas2_diagonal();
+    test_slas2_rank1();
+    test_dlas2_diagonal();
+
+    printf("\nSLAR2V / DLAR2V Tests (plane rotation application):\n");
+    test_slar2v_identity();
+    test_slar2v_90deg();
 
     printf("\n===== Test Summary =====\n");
     printf("Total:  %d\n", total_tests);
