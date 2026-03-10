@@ -235,12 +235,7 @@ FBR_EXPORT void cblas_cgbtrf(int m, int n, int kl, int ku, float _Complex *ab, i
     cgbtrf(&_m, &_n, &_kl, &_ku, ab, &_ldab, ipiv, info);
 }
 
-/* cgbtrs */
-/* Forward declaration */
-extern void cgbtrs(int *info);
-FBR_EXPORT void cblas_cgbtrs(int *info) {
-    cgbtrs(info);
-}
+/* cgbtrs / zgbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cgebak */
 /* Forward declaration */
@@ -448,26 +443,7 @@ FBR_EXPORT void cblas_cpbrfs(int *info) {
 }
 
 /* cpbtrf */
-/* Forward declaration */
-extern void cpbtrf(int *info);
-FBR_EXPORT void cblas_cpbtrf(int *info) {
-    cpbtrf(info);
-}
-
-/* cpbtrs */
-/* Forward declaration */
-extern void cpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab,
-                   const int *ldab, float _Complex *b, const int *ldb, int *info);
-FBR_EXPORT void cblas_cpbtrs(char uplo, int n, int kd, int nrhs, const float _Complex *ab, int ldab, float _Complex *b,
-                             int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    cpbtrs(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
-}
+/* cpbtrf / cpbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cpocon */
 /* Forward declaration */
@@ -1410,26 +1386,7 @@ FBR_EXPORT void cblas_dpbrfs(int *info) {
 }
 
 /* dpbtrf */
-/* Forward declaration */
-extern void dpbtrf(int *info);
-FBR_EXPORT void cblas_dpbtrf(int *info) {
-    dpbtrf(info);
-}
-
-/* dpbtrs */
-/* Forward declaration */
-extern void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
-                   double *b, const int *ldb, int *info);
-FBR_EXPORT void cblas_dpbtrs(char uplo, int n, int kd, int nrhs, const double *ab, int ldab, double *b, int ldb,
-                             int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    dpbtrs(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
-}
+/* dpbtrf / dpbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dpocon */
 /* Forward declaration */
@@ -2265,26 +2222,7 @@ FBR_EXPORT void cblas_spbrfs(int *info) {
 }
 
 /* spbtrf */
-/* Forward declaration */
-extern void spbtrf(int *info);
-FBR_EXPORT void cblas_spbtrf(int *info) {
-    spbtrf(info);
-}
-
-/* spbtrs */
-/* Forward declaration */
-extern void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab,
-                   float *b, const int *ldb, int *info);
-FBR_EXPORT void cblas_spbtrs(char uplo, int n, int kd, int nrhs, const float *ab, int ldab, float *b, int ldb,
-                             int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    spbtrs(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
-}
+/* spbtrf / spbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* spocon */
 /* Forward declaration */
@@ -2650,12 +2588,7 @@ FBR_EXPORT void cblas_zgbrfs(int *info) {
     zgbrfs(info);
 }
 
-/* zgbtrs */
-/* Forward declaration */
-extern void zgbtrs(int *info);
-FBR_EXPORT void cblas_zgbtrs(int *info) {
-    zgbtrs(info);
-}
+/* zgbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zgebak */
 /* Forward declaration */
@@ -2856,26 +2789,7 @@ FBR_EXPORT void cblas_zpbrfs(int *info) {
 }
 
 /* zpbtrf */
-/* Forward declaration */
-extern void zpbtrf(int *info);
-FBR_EXPORT void cblas_zpbtrf(int *info) {
-    zpbtrf(info);
-}
-
-/* zpbtrs */
-/* Forward declaration */
-extern void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab,
-                   const int *ldab, double _Complex *b, const int *ldb, int *info);
-FBR_EXPORT void cblas_zpbtrs(char uplo, int n, int kd, int nrhs, const double _Complex *ab, int ldab,
-                             double _Complex *b, int ldb, int *info) {
-    char _uplo = uplo;
-    int _n = n;
-    int _kd = kd;
-    int _nrhs = nrhs;
-    int _ldab = ldab;
-    int _ldb = ldb;
-    zpbtrs(&_uplo, &_n, &_kd, &_nrhs, ab, &_ldab, b, &_ldb, info);
-}
+/* zpbtrf / zpbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zpocon */
 /* Forward declaration */

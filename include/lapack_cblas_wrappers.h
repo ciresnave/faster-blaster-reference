@@ -212,6 +212,37 @@ FBR_EXPORT int cblas_dpttrs(int layout, int n, int nrhs, const double *d, const 
 FBR_EXPORT int cblas_cpttrs(int layout, int uplo, int n, int nrhs, const float  *d, const float_complex  *e, float_complex  *b, int ldb, int *info);
 FBR_EXPORT int cblas_zpttrs(int layout, int uplo, int n, int nrhs, const double *d, const double_complex *e, double_complex *b, int ldb, int *info);
 
+/* =========================================================================
+ * CGBTRS / ZGBTRS: solve banded LU system (C/Z complex variants).
+ * S/D variants live in lapack_drivers_cblas_wrappers.c with char-based conv.
+ * ========================================================================= */
+FBR_EXPORT int cblas_cgbtrs(int layout, int trans, int n, int kl, int ku, int nrhs,
+                             const float_complex *AB, int ldab, const int *ipiv,
+                             float_complex *B, int ldb);
+FBR_EXPORT int cblas_zgbtrs(int layout, int trans, int n, int kl, int ku, int nrhs,
+                             const double_complex *AB, int ldab, const int *ipiv,
+                             double_complex *B, int ldb);
+
+/* =========================================================================
+ * SPBTRF / DPBTRF / CPBTRF / ZPBTRF: banded Cholesky factorization.
+ * ========================================================================= */
+FBR_EXPORT int cblas_spbtrf(int layout, int uplo, int n, int kd, float *AB, int ldab);
+FBR_EXPORT int cblas_dpbtrf(int layout, int uplo, int n, int kd, double *AB, int ldab);
+FBR_EXPORT int cblas_cpbtrf(int layout, int uplo, int n, int kd, float_complex *AB, int ldab);
+FBR_EXPORT int cblas_zpbtrf(int layout, int uplo, int n, int kd, double_complex *AB, int ldab);
+
+/* =========================================================================
+ * SPBTRS / DPBTRS / CPBTRS / ZPBTRS: banded Cholesky solve.
+ * ========================================================================= */
+FBR_EXPORT int cblas_spbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                             const float *AB, int ldab, float *B, int ldb);
+FBR_EXPORT int cblas_dpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                             const double *AB, int ldab, double *B, int ldb);
+FBR_EXPORT int cblas_cpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                             const float_complex *AB, int ldab, float_complex *B, int ldb);
+FBR_EXPORT int cblas_zpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                             const double_complex *AB, int ldab, double_complex *B, int ldb);
+
 #ifdef __cplusplus
 }
 #endif

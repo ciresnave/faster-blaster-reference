@@ -8,9 +8,11 @@
 #include <math.h>
 #include "test_common.h"
 
-/* Helper: extract real part of float _Complex or double _Complex via pointer cast */
+/* Helper: extract real/imag part of float _Complex or double _Complex via pointer cast */
 #define REALPARTF(c) (((float *)&(c))[0])
 #define REALPARTD(c) (((double *)&(c))[0])
+#define IMAGPARTF(c) (((float *)&(c))[1])
+#define IMAGPARTD(c) (((double *)&(c))[1])
 
 /* CBLAS-style function declarations (layout arg ignored, col-major assumed) */
 /* LU factorization */
@@ -280,6 +282,29 @@ extern int cblas_spttrs(int layout, int n, int nrhs, const float  *d, const floa
 extern int cblas_dpttrs(int layout, int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info);
 extern int cblas_cpttrs(int layout, int uplo, int n, int nrhs, const float  *d, const float  _Complex *e, float  _Complex *b, int ldb, int *info);
 extern int cblas_zpttrs(int layout, int uplo, int n, int nrhs, const double *d, const double _Complex *e, double _Complex *b, int ldb, int *info);
+
+/* CGBTRF / ZGBTRF (from computational) */
+extern void cblas_cgbtrf(int m, int n, int kl, int ku, float  _Complex *ab, int ldab, int *ipiv, int *info);
+extern void cblas_zgbtrf(int m, int n, int kl, int ku, double _Complex *ab, int ldab, int *ipiv, int *info);
+/* CGBTRS / ZGBTRS (from decomposition, new) */
+extern int cblas_cgbtrs(int layout, int trans, int n, int kl, int ku, int nrhs,
+                        const float  _Complex *AB, int ldab, const int *ipiv, float  _Complex *B, int ldb);
+extern int cblas_zgbtrs(int layout, int trans, int n, int kl, int ku, int nrhs,
+                        const double _Complex *AB, int ldab, const int *ipiv, double _Complex *B, int ldb);
+/* SPBTRF / DPBTRF / CPBTRF / ZPBTRF (from decomposition, new) */
+extern int cblas_spbtrf(int layout, int uplo, int n, int kd, float         *AB, int ldab);
+extern int cblas_dpbtrf(int layout, int uplo, int n, int kd, double        *AB, int ldab);
+extern int cblas_cpbtrf(int layout, int uplo, int n, int kd, float  _Complex *AB, int ldab);
+extern int cblas_zpbtrf(int layout, int uplo, int n, int kd, double _Complex *AB, int ldab);
+/* SPBTRS / DPBTRS / CPBTRS / ZPBTRS (from decomposition, new) */
+extern int cblas_spbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                        const float         *AB, int ldab, float         *B, int ldb);
+extern int cblas_dpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                        const double        *AB, int ldab, double        *B, int ldb);
+extern int cblas_cpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                        const float  _Complex *AB, int ldab, float  _Complex *B, int ldb);
+extern int cblas_zpbtrs(int layout, int uplo, int n, int kd, int nrhs,
+                        const double _Complex *AB, int ldab, double _Complex *B, int ldb);
 
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
@@ -1895,6 +1920,142 @@ static void test_pttrf_pttrs_operations(void) {
     }
 }
 
+static void test_cgbtrs_zgbtrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - CGBTRS/ZGBTRS (Complex Banded LU Solve)");
+
+    /* CGBTRS: Solve tridiag(-1,2,-1)*x=[1,0,1]^T via CGBTRF + CGBTRS -> x=[1,1,1]^T      */
+    /* Band storage: ldab=2*kl+ku+1=4, diagonal at row kl+ku=2                             */
+    TEST_CASE("CGBTRS n=3 tridiag NoTrans: x=[1,1,1]");
+    {
+        int n = 3, kl = 1, ku = 1, ldab = 4, nrhs = 1, ldb = 3;
+        float _Complex AB[12];
+        int ipiv[3], info = 0;
+        for (int i = 0; i < 12; i++) AB[i] = __builtin_complex(0.f, 0.f);
+        /* Column 0: diag(2) at row 2, lower(-1) at row 3 */
+        AB[2 + 0 * 4] = __builtin_complex( 2.f, 0.f);
+        AB[3 + 0 * 4] = __builtin_complex(-1.f, 0.f);
+        /* Column 1: upper(-1) at row 1, diag(2) at row 2, lower(-1) at row 3 */
+        AB[1 + 1 * 4] = __builtin_complex(-1.f, 0.f);
+        AB[2 + 1 * 4] = __builtin_complex( 2.f, 0.f);
+        AB[3 + 1 * 4] = __builtin_complex(-1.f, 0.f);
+        /* Column 2: upper(-1) at row 1, diag(2) at row 2 */
+        AB[1 + 2 * 4] = __builtin_complex(-1.f, 0.f);
+        AB[2 + 2 * 4] = __builtin_complex( 2.f, 0.f);
+        cblas_cgbtrf(n, n, kl, ku, AB, ldab, ipiv, &info);
+        ASSERT_EQ_INT(info, 0, "CGBTRF info==0 before CGBTRS");
+        float _Complex B[3] = { __builtin_complex(1.f, 0.f),
+                                 __builtin_complex(0.f, 0.f),
+                                 __builtin_complex(1.f, 0.f) };
+        int rc = cblas_cgbtrs(102, 111 /*NoTrans*/, n, kl, ku, nrhs,
+                              AB, ldab, ipiv, B, ldb);
+        ASSERT_EQ_INT(rc, 0, "CGBTRS return==0");
+        ASSERT_TRUE(REALPARTF(B[0]) > 0.999f && REALPARTF(B[0]) < 1.001f, "CGBTRS x[0].re==1");
+        ASSERT_TRUE(REALPARTF(B[1]) > 0.999f && REALPARTF(B[1]) < 1.001f, "CGBTRS x[1].re==1");
+        ASSERT_TRUE(REALPARTF(B[2]) > 0.999f && REALPARTF(B[2]) < 1.001f, "CGBTRS x[2].re==1");
+    }
+
+    /* ZGBTRS: n=1 trivial double-complex: 2*x=4+0i -> x=2+0i                              */
+    TEST_CASE("ZGBTRS n=1 trivial: 2*x=4 -> x=2");
+    {
+        int n = 1, kl = 0, ku = 0, ldab = 1, nrhs = 1, ldb = 1;
+        double _Complex AB[1] = { __builtin_complex(2.0, 0.0) };
+        int ipiv[1], info = 0;
+        cblas_zgbtrf(n, n, kl, ku, AB, ldab, ipiv, &info);
+        ASSERT_EQ_INT(info, 0, "ZGBTRF info==0");
+        double _Complex B[1] = { __builtin_complex(4.0, 0.0) };
+        int rc = cblas_zgbtrs(102, 111 /*NoTrans*/, n, kl, ku, nrhs,
+                              AB, ldab, ipiv, B, ldb);
+        ASSERT_EQ_INT(rc, 0, "ZGBTRS return==0");
+        ASSERT_TRUE(REALPARTD(B[0]) > 1.999 && REALPARTD(B[0]) < 2.001, "ZGBTRS x==2");
+    }
+}
+
+static void test_spbtrf_pbtrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - SPBTRF/DPBTRF/CPBTRF/ZPBTRF + SPBTRS/DPBTRS/CPBTRS/ZPBTRS");
+
+    /* SPBTRF + SPBTRS: 2x2 symmetric tridiag A=[[4,1],[1,4]], b=[5,5] -> x=[1,1]          */
+    /* Lower band storage: AB[0+j*ldab]=A[j,j], AB[1+j*ldab]=A[j+1,j]                     */
+    TEST_CASE("SPBTRF+SPBTRS n=2 lower banded: x=[1,1]");
+    {
+        int n = 2, kd = 1, ldab = 2, nrhs = 1, ldb = 2;
+        float AB[4] = { 4.f, 1.f, 4.f, 0.f };
+        int rc_f = cblas_spbtrf(102, 122 /*Lower*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc_f, 0, "SPBTRF info==0");
+        float B[2] = { 5.f, 5.f };
+        int rc_s = cblas_spbtrs(102, 122 /*Lower*/, n, kd, nrhs, AB, ldab, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "SPBTRS return==0");
+        ASSERT_TRUE(B[0] > 0.999f && B[0] < 1.001f, "SPBTRS x[0]==1");
+        ASSERT_TRUE(B[1] > 0.999f && B[1] < 1.001f, "SPBTRS x[1]==1");
+    }
+
+    /* DPBTRF + DPBTRS: same system in double precision                                     */
+    TEST_CASE("DPBTRF+DPBTRS n=2 lower banded double: x=[1,1]");
+    {
+        int n = 2, kd = 1, ldab = 2, nrhs = 1, ldb = 2;
+        double AB[4] = { 4.0, 1.0, 4.0, 0.0 };
+        int rc_f = cblas_dpbtrf(102, 122 /*Lower*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc_f, 0, "DPBTRF info==0");
+        double B[2] = { 5.0, 5.0 };
+        int rc_s = cblas_dpbtrs(102, 122 /*Lower*/, n, kd, nrhs, AB, ldab, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "DPBTRS return==0");
+        ASSERT_EQ_DBL(B[0], 1.0, 1e-12, "DPBTRS x[0]==1");
+        ASSERT_EQ_DBL(B[1], 1.0, 1e-12, "DPBTRS x[1]==1");
+    }
+
+    /* CPBTRF: n=1 complex diagonal A=[[4+0i]], kd=0 'L' -> L=[[2+0i]]                     */
+    TEST_CASE("CPBTRF n=1 complex diagonal: L=[[2+0i]]");
+    {
+        int n = 1, kd = 0, ldab = 1;
+        float _Complex AB[1] = { __builtin_complex(4.f, 0.f) };
+        int rc = cblas_cpbtrf(102, 122 /*Lower*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc, 0, "CPBTRF info==0");
+        /* L[0,0] should be sqrt(4)=2 */
+        ASSERT_TRUE(REALPARTF(AB[0]) > 1.999f && REALPARTF(AB[0]) < 2.001f,
+                    "CPBTRF L[0,0].re==2");
+    }
+
+    /* ZPBTRF: n=1 double complex diagonal A=[[9+0i]], kd=0 'U' -> U=[[3+0i]]              */
+    TEST_CASE("ZPBTRF n=1 double complex diagonal upper: U=[[3+0i]]");
+    {
+        int n = 1, kd = 0, ldab = 1;
+        double _Complex AB[1] = { __builtin_complex(9.0, 0.0) };
+        int rc = cblas_zpbtrf(102, 121 /*Upper*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc, 0, "ZPBTRF info==0");
+        ASSERT_TRUE(REALPARTD(AB[0]) > 2.999 && REALPARTD(AB[0]) < 3.001,
+                    "ZPBTRF U[0,0].re==3");
+    }
+
+    /* CPBTRS: n=1 complex Cholesky solve: A=[[4]], b=[8+2i] -> x=[2+0.5i]                 */
+    TEST_CASE("CPBTRS n=1 complex solve: 4*x=8+2i -> x=2+0.5i");
+    {
+        int n = 1, kd = 0, ldab = 1, nrhs = 1, ldb = 1;
+        float _Complex AB[1] = { __builtin_complex(4.f, 0.f) };
+        int rc_f = cblas_cpbtrf(102, 122 /*Lower*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc_f, 0, "CPBTRF for CPBTRS test: info==0");
+        float _Complex B[1] = { __builtin_complex(8.f, 2.f) };
+        int rc_s = cblas_cpbtrs(102, 122 /*Lower*/, n, kd, nrhs, AB, ldab, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "CPBTRS return==0");
+        ASSERT_TRUE(REALPARTF(B[0]) > 1.999f && REALPARTF(B[0]) < 2.001f,
+                    "CPBTRS x[0].re==2");
+        ASSERT_TRUE(IMAGPARTF(B[0]) > 0.499f && IMAGPARTF(B[0]) < 0.501f,
+                    "CPBTRS x[0].im==0.5");
+    }
+
+    /* ZPBTRS: n=1 double complex Cholesky solve: A=[[9]], b=[9+18i] -> x=[1+2i]           */
+    TEST_CASE("ZPBTRS n=1 double complex solve: 9*x=9+18i -> x=1+2i");
+    {
+        int n = 1, kd = 0, ldab = 1, nrhs = 1, ldb = 1;
+        double _Complex AB[1] = { __builtin_complex(9.0, 0.0) };
+        int rc_f = cblas_zpbtrf(102, 122 /*Lower*/, n, kd, AB, ldab);
+        ASSERT_EQ_INT(rc_f, 0, "ZPBTRF for ZPBTRS test: info==0");
+        double _Complex B[1] = { __builtin_complex(9.0, 18.0) };
+        int rc_s = cblas_zpbtrs(102, 122 /*Lower*/, n, kd, nrhs, AB, ldab, B, ldb);
+        ASSERT_EQ_INT(rc_s, 0, "ZPBTRS return==0");
+        ASSERT_EQ_DBL(REALPARTD(B[0]), 1.0, 1e-12, "ZPBTRS x[0].re==1");
+        ASSERT_EQ_DBL(IMAGPARTD(B[0]), 2.0, 1e-12, "ZPBTRS x[0].im==2");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -1930,6 +2091,8 @@ int main(int argc, char **argv) {
     test_hetrd_operations();
     test_gttrf_gttrs_operations();
     test_pttrf_pttrs_operations();
+    test_cgbtrs_zgbtrs_operations();
+    test_spbtrf_pbtrs_operations();
 
     print_test_summary("LAPACK Computational");
 
