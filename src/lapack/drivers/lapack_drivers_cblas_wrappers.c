@@ -69,6 +69,23 @@ void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Comple
 int zlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n, double _Complex *a, int lda);
 void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn);
 
+/* Forward declarations for hesv and gtsv implementations */
+int chetrf_ref(char uplo, int n, float _Complex *a, int lda, int *ipiv);
+int chetrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda, const int *ipiv, float _Complex *b,
+               int ldb, int *info);
+int zhetrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
+int zhetrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv,
+               double _Complex *b, int ldb, int *info);
+int cgttrf_ref(int n, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *du2, int *ipiv,
+               int *info);
+int cgttrs_ref(char trans, int n, int nrhs, const float _Complex *dl, const float _Complex *d, const float _Complex *du,
+               const float _Complex *du2, const int *ipiv, float _Complex *b, int ldb, int *info);
+int zgttrf_ref(int n, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *du2, int *ipiv,
+               int *info);
+int zgttrs_ref(char trans, int n, int nrhs, const double _Complex *dl, const double _Complex *d,
+               const double _Complex *du, const double _Complex *du2, const int *ipiv, double _Complex *b, int ldb,
+               int *info);
+
 /* === Wrappers === */
 
 FBR_EXPORT int cblas_cggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info) {
@@ -504,18 +521,42 @@ FBR_EXPORT void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda, int 
 
 FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
                              float _Complex *b, int ldb, float _Complex *work, int *lwork, int *info) {
-    /* Hermitian system solve: stub - complex Hermitian not yet implemented */
-    (void)uplo; (void)n; (void)nrhs; (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = -1;
+    (void)work;
+    (void)lwork;
+    int _info = 0;
+    if (info)
+        *info = 0;
+    /* Factor: A = L*D*L^H or U*D*U^H */
+    int factor_info = chetrf_ref(uplo, n, a, lda, ipiv);
+    if (factor_info != 0) {
+        if (info)
+            *info = factor_info;
+        return;
+    }
+    /* Solve using the factorization */
+    chetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
+    if (info)
+        *info = _info;
 }
 
 FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
                              double _Complex *b, int ldb, double _Complex *work, int *lwork, int *info) {
-    /* Hermitian system solve: stub - complex Hermitian not yet implemented */
-    (void)uplo; (void)n; (void)nrhs; (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = -1;
+    (void)work;
+    (void)lwork;
+    int _info = 0;
+    if (info)
+        *info = 0;
+    /* Factor: A = L*D*L^H or U*D*U^H */
+    int factor_info = zhetrf_ref(uplo, n, a, lda, ipiv);
+    if (factor_info != 0) {
+        if (info)
+            *info = factor_info;
+        return;
+    }
+    /* Solve using the factorization */
+    zhetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
+    if (info)
+        *info = _info;
 }
 
 /* -- sytri / hetri -- */
@@ -677,12 +718,54 @@ FBR_EXPORT void cblas_cgglse(int m, int n, int p, float _Complex *a, int lda, fl
     if (info) *info = -999; /* stub */
 }
 
-
 /* cgtsv */
-/* Forward declaration */
 FBR_EXPORT void cblas_cgtsv(int n, int nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *b, int ldb, int *info) {
-    /* stub — underlying cgtsv not compiled */
-    if (info) *info = -999;
+    if (n < 0) {
+        if (info)
+            *info = -1;
+        return;
+    }
+    if (nrhs < 0) {
+        if (info)
+            *info = -2;
+        return;
+    }
+    if (info)
+        *info = 0;
+    if (n == 0)
+        return;
+    /* Allocate working arrays for LU factors */
+    float _Complex *du2 = (float _Complex *)calloc((size_t)(n > 1 ? n - 2 : 0), sizeof(float _Complex));
+    int *ipiv = (int *)malloc((size_t)n * sizeof(int));
+    if (!du2 && n > 2) {
+        free(ipiv);
+        if (info)
+            *info = -999;
+        return;
+    }
+    if (!ipiv) {
+        free(du2);
+        if (info)
+            *info = -999;
+        return;
+    }
+    int _info = 0;
+    /* Factor tridiagonal: overwrites dl, d, du + fills du2/ipiv */
+    int rc = cgttrf_ref(n, dl, d, du, du2, ipiv, &_info);
+    if (_info != 0) {
+        free(du2);
+        free(ipiv);
+        if (info)
+            *info = _info;
+        return;
+    }
+    (void)rc;
+    /* Solve A * X = B */
+    cgttrs_ref('N', n, nrhs, dl, d, du, du2, ipiv, b, ldb, &_info);
+    free(du2);
+    free(ipiv);
+    if (info)
+        *info = _info;
 }
 
 
@@ -2121,12 +2204,54 @@ FBR_EXPORT void cblas_zgglse(int m, int n, int p, double _Complex *a, int lda, d
     if (info) *info = -999; /* stub */
 }
 
-
 /* zgtsv */
-/* Forward declaration */
 FBR_EXPORT void cblas_zgtsv(int n, int nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *b, int ldb, int *info) {
-    /* stub — underlying zgtsv not compiled */
-    if (info) *info = -999;
+    if (n < 0) {
+        if (info)
+            *info = -1;
+        return;
+    }
+    if (nrhs < 0) {
+        if (info)
+            *info = -2;
+        return;
+    }
+    if (info)
+        *info = 0;
+    if (n == 0)
+        return;
+    /* Allocate working arrays for LU factors */
+    double _Complex *du2 = (double _Complex *)calloc((size_t)(n > 1 ? n - 2 : 0), sizeof(double _Complex));
+    int *ipiv = (int *)malloc((size_t)n * sizeof(int));
+    if (!du2 && n > 2) {
+        free(ipiv);
+        if (info)
+            *info = -999;
+        return;
+    }
+    if (!ipiv) {
+        free(du2);
+        if (info)
+            *info = -999;
+        return;
+    }
+    int _info = 0;
+    /* Factor tridiagonal: overwrites dl, d, du + fills du2/ipiv */
+    int rc = zgttrf_ref(n, dl, d, du, du2, ipiv, &_info);
+    if (_info != 0) {
+        free(du2);
+        free(ipiv);
+        if (info)
+            *info = _info;
+        return;
+    }
+    (void)rc;
+    /* Solve A * X = B */
+    zgttrs_ref('N', n, nrhs, dl, d, du, du2, ipiv, b, ldb, &_info);
+    free(du2);
+    free(ipiv);
+    if (info)
+        *info = _info;
 }
 
 
