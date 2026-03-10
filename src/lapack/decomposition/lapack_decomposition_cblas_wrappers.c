@@ -436,3 +436,62 @@ FBR_EXPORT int cblas_zhetrf(int layout, int uplo, int n, double_complex *a, int 
     (void)layout;
     return zhetrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
 }
+
+/* ===== SSYCON / DSYCON / CSYCON / ZSYCON / CHECON / ZHECON ===== */
+/* Condition number estimation after LDL^T or LDL^H factorization.  */
+
+extern int ssycon_ref(char uplo, int n, const float *a, int lda,
+                      const int *ipiv, float anorm, float *rcond,
+                      float *work, int *iwork, int *info);
+extern int dsycon_ref(char uplo, int n, const double *a, int lda,
+                      const int *ipiv, double anorm, double *rcond,
+                      double *work, int *iwork, int *info);
+extern int checon_ref(char uplo, int n, const float _Complex *a, int lda,
+                      const int *ipiv, float anorm, float *rcond,
+                      float _Complex *work, int *info);
+extern int zhecon_ref(char uplo, int n, const double _Complex *a, int lda,
+                      const int *ipiv, double anorm, double *rcond,
+                      double _Complex *work, int *info);
+extern int csycon_ref(char uplo, int n, const float _Complex *a, int lda,
+                      const int *ipiv, float anorm, float *rcond,
+                      float _Complex *work, int *info);
+extern int zsycon_ref(char uplo, int n, const double _Complex *a, int lda,
+                      const int *ipiv, double anorm, double *rcond,
+                      double _Complex *work, int *info);
+
+FBR_EXPORT int cblas_ssycon(int layout, int uplo, int n, const float *a, int lda,
+                             const int *ipiv, float anorm, float *rcond,
+                             float *work, int *iwork, int *info) {
+    (void)layout;
+    return ssycon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_dsycon(int layout, int uplo, int n, const double *a, int lda,
+                             const int *ipiv, double anorm, double *rcond,
+                             double *work, int *iwork, int *info) {
+    (void)layout;
+    return dsycon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, iwork, info);
+}
+FBR_EXPORT int cblas_checon(int layout, int uplo, int n, const float _Complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond,
+                             float _Complex *work, int *info) {
+    (void)layout;
+    return checon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_zhecon(int layout, int uplo, int n, const double _Complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond,
+                             double _Complex *work, int *info) {
+    (void)layout;
+    return zhecon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_csycon(int layout, int uplo, int n, const float _Complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond,
+                             float _Complex *work, int *info) {
+    (void)layout;
+    return csycon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, info);
+}
+FBR_EXPORT int cblas_zsycon(int layout, int uplo, int n, const double _Complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond,
+                             double _Complex *work, int *info) {
+    (void)layout;
+    return zsycon_ref(fb_uplo_c(uplo), n, a, lda, ipiv, anorm, rcond, work, info);
+}

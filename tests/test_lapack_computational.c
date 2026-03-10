@@ -2269,6 +2269,164 @@ static void test_ssytrf_hetrf_operations(void) {
     }
 }
 
+static void test_sycon_csytri_operations(void) {
+    TEST_SUITE("LAPACK Computational - SYCON / HECON / CSYTRI / ZSYTRI");
+
+    /* Forward declarations — sycon/hecon implemented in decomposition_cblas_wrappers.c */
+    extern int cblas_ssycon(int layout, int uplo, int n, const float *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float *work,
+                             int *iwork, int *info);
+    extern int cblas_dsycon(int layout, int uplo, int n, const double *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double *work,
+                             int *iwork, int *info);
+    extern int cblas_checon(int layout, int uplo, int n, const float _Complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float _Complex *work,
+                             int *info);
+    extern int cblas_zhecon(int layout, int uplo, int n, const double _Complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double _Complex *work,
+                             int *info);
+    extern int cblas_csycon(int layout, int uplo, int n, const float _Complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float _Complex *work,
+                             int *info);
+    extern int cblas_zsycon(int layout, int uplo, int n, const double _Complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double _Complex *work,
+                             int *info);
+    extern void cblas_csytri(char uplo, int n, float _Complex *a, int lda, const int *ipiv,
+                              float _Complex *work, int *info);
+    extern void cblas_zsytri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
+                              double _Complex *work, int *info);
+
+    TEST_CASE("SSYCON n=0: quick return rcond=1");
+    {
+        float a[1] = {0.0f};
+        int ipiv[1] = {0};
+        float work[2] = {0.0f, 0.0f};
+        int iwork[1] = {0};
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_ssycon(0, 122, 0, a, 1, ipiv, 1.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SSYCON n=0: succeeded");
+        ASSERT_TRUE(rcond > 0.9999f, "SSYCON n=0: rcond == 1.0");
+    }
+
+    TEST_CASE("SSYCON n=1: reciprocal condition from simple diagonal");
+    {
+        /* anorm = 8.0, |D[0]| = 4, ainvnorm = 0.25, rcond = 1/(8*0.25) = 0.5 */
+        int n = 1, lda = 1;
+        float a[1] = {4.0f};
+        int ipiv[1] = {1};
+        float work[2] = {0.0f, 0.0f};
+        int iwork[1] = {0};
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_ssycon(0, 122, n, a, lda, ipiv, 8.0f, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "SSYCON n=1: succeeded");
+        ASSERT_EQ_INT(info, 0, "SSYCON n=1: info==0");
+        ASSERT_TRUE(rcond > 0.4999f && rcond < 0.5001f, "SSYCON n=1: rcond == 0.5");
+    }
+
+    TEST_CASE("DSYCON n=1: reciprocal condition number");
+    {
+        /* anorm = 10.0, |D[0]| = 5, ainvnorm = 0.2, rcond = 1/(10*0.2) = 0.5 */
+        int n = 1, lda = 1;
+        double a[1] = {5.0};
+        int ipiv[1] = {1};
+        double work[2] = {0.0, 0.0};
+        int iwork[1] = {0};
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_dsycon(0, 122, n, a, lda, ipiv, 10.0, &rcond, work, iwork, &info);
+        ASSERT_EQ_INT(rc, 0, "DSYCON n=1: succeeded");
+        ASSERT_EQ_DBL(rcond, 0.5, 1e-10, "DSYCON n=1: rcond == 0.5");
+    }
+
+    TEST_CASE("CHECON n=1: Hermitian condition from real diagonal");
+    {
+        /* Hermitian: imag==0. anorm = 6.0, |D[0]| = 6, rcond = 1/(6 * 1/6) = 1.0 */
+        int n = 1, lda = 1;
+        float _Complex a[1] = {__builtin_complex(6.0f, 0.0f)};
+        int ipiv[1] = {1};
+        float _Complex work[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_checon(0, 122, n, a, lda, ipiv, 6.0f, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "CHECON n=1: succeeded");
+        ASSERT_TRUE(rcond > 0.9999f && rcond <= 1.0f, "CHECON n=1: rcond == 1.0");
+    }
+
+    TEST_CASE("ZHECON n=1: Hermitian double condition number");
+    {
+        /* anorm = 16.0, |D[0]| = 8, ainvnorm = 0.125, rcond = 1/(16*0.125) = 0.5 */
+        int n = 1, lda = 1;
+        double _Complex a[1] = {__builtin_complex(8.0, 0.0)};
+        int ipiv[1] = {1};
+        double _Complex work[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_zhecon(0, 122, n, a, lda, ipiv, 16.0, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "ZHECON n=1: succeeded");
+        ASSERT_EQ_DBL(rcond, 0.5, 1e-12, "ZHECON n=1: rcond == 0.5");
+    }
+
+    TEST_CASE("CSYCON n=1: complex symmetric cond (uses |D[k]| magnitude)");
+    {
+        /* D[0] = 3+4i, |D[0]| = 5. anorm = 10.0, ainvnorm = 0.2, rcond = 0.5 */
+        int n = 1, lda = 1;
+        float _Complex a[1] = {__builtin_complex(3.0f, 4.0f)};
+        int ipiv[1] = {1};
+        float _Complex work[2];
+        float rcond = -1.0f;
+        int info = 99;
+        int rc = cblas_csycon(0, 122, n, a, lda, ipiv, 10.0f, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "CSYCON n=1: succeeded");
+        ASSERT_TRUE(rcond > 0.4999f && rcond < 0.5001f, "CSYCON n=1: rcond == 0.5");
+    }
+
+    TEST_CASE("ZSYCON n=1: complex double symmetric condition");
+    {
+        /* D[0] = 3+4i, |D[0]| = 5. anorm = 5.0, ainvnorm = 0.2, rcond = 1/(5*0.2) = 1.0 */
+        int n = 1, lda = 1;
+        double _Complex a[1] = {__builtin_complex(3.0, 4.0)};
+        int ipiv[1] = {1};
+        double _Complex work[2];
+        double rcond = -1.0;
+        int info = 99;
+        int rc = cblas_zsycon(0, 122, n, a, lda, ipiv, 5.0, &rcond, work, &info);
+        ASSERT_EQ_INT(rc, 0, "ZSYCON n=1: succeeded");
+        ASSERT_TRUE(rcond > 0.9999 && rcond <= 1.0, "ZSYCON n=1: rcond == 1.0");
+    }
+
+    TEST_CASE("CSYTRI n=1: invert 1x1 complex symmetric matrix");
+    {
+        /* A = [4+2i], A^{-1} = 1/(4+2i) = (4-2i)/20 = 0.2 - 0.1i */
+        int n = 1, lda = 1;
+        float _Complex a[1] = {__builtin_complex(4.0f, 2.0f)};
+        int ipiv[1] = {1};
+        float _Complex work[2];
+        int info = 99;
+        cblas_csytri('L', n, a, lda, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "CSYTRI n=1: info==0");
+        ASSERT_TRUE(REALPARTF(a[0]) > 0.1999f && REALPARTF(a[0]) < 0.2001f,
+                    "CSYTRI n=1: re(a^-1) == 0.2");
+        ASSERT_TRUE(IMAGPARTF(a[0]) > -0.1001f && IMAGPARTF(a[0]) < -0.0999f,
+                    "CSYTRI n=1: im(a^-1) == -0.1");
+    }
+
+    TEST_CASE("ZSYTRI n=1: invert 1x1 complex double symmetric matrix");
+    {
+        /* A = [3+4i], A^{-1} = 1/(3+4i) = (3-4i)/25 = 0.12 - 0.16i */
+        int n = 1, lda = 1;
+        double _Complex a[1] = {__builtin_complex(3.0, 4.0)};
+        int ipiv[1] = {1};
+        double _Complex work[2];
+        int info = 99;
+        cblas_zsytri('L', n, a, lda, ipiv, work, &info);
+        ASSERT_EQ_INT(info, 0, "ZSYTRI n=1: info==0");
+        ASSERT_EQ_DBL(REALPARTD(a[0]), 0.12, 1e-10, "ZSYTRI n=1: re(a^-1) == 0.12");
+        ASSERT_EQ_DBL(IMAGPARTD(a[0]), -0.16, 1e-10, "ZSYTRI n=1: im(a^-1) == -0.16");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -2308,6 +2466,7 @@ int main(int argc, char **argv) {
     test_spbtrf_pbtrs_operations();
     test_spptrf_pptrs_operations();
     test_ssytrf_hetrf_operations();
+    test_sycon_csytri_operations();
 
     print_test_summary("LAPACK Computational");
 

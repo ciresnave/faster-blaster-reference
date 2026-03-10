@@ -268,6 +268,26 @@ FBR_EXPORT int cblas_zsytrf(int layout, int uplo, int n, double_complex *a, int 
 FBR_EXPORT int cblas_chetrf(int layout, int uplo, int n, float_complex *a, int lda, int *ipiv);
 FBR_EXPORT int cblas_zhetrf(int layout, int uplo, int n, double_complex *a, int lda, int *ipiv);
 
+/* CSYTRI / ZSYTRI — Complex symmetric matrix inversion after LDL^T factorization */
+FBR_EXPORT void cblas_csytri(char uplo, int n, float_complex *a, int lda, const int *ipiv, float_complex *work, int *info);
+FBR_EXPORT void cblas_zsytri(char uplo, int n, double_complex *a, int lda, const int *ipiv, double_complex *work, int *info);
+
+/* SSYCON / DSYCON / CSYCON / ZSYCON — Symmetric condition number estimation */
+FBR_EXPORT int cblas_ssycon(int layout, int uplo, int n, const float *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float *work, int *iwork, int *info);
+FBR_EXPORT int cblas_dsycon(int layout, int uplo, int n, const double *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double *work, int *iwork, int *info);
+FBR_EXPORT int cblas_csycon(int layout, int uplo, int n, const float_complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float_complex *work, int *info);
+FBR_EXPORT int cblas_zsycon(int layout, int uplo, int n, const double_complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double_complex *work, int *info);
+
+/* CHECON / ZHECON — Hermitian condition number estimation */
+FBR_EXPORT int cblas_checon(int layout, int uplo, int n, const float_complex *a, int lda,
+                             const int *ipiv, float anorm, float *rcond, float_complex *work, int *info);
+FBR_EXPORT int cblas_zhecon(int layout, int uplo, int n, const double_complex *a, int lda,
+                             const int *ipiv, double anorm, double *rcond, double_complex *work, int *info);
+
 #ifdef __cplusplus
 }
 #endif

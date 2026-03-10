@@ -338,6 +338,226 @@ FBR_EXPORT void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, cons
 }
 
 /* ========================================================================= */
+/* CSYTRI - Complex Symmetric Matrix Inversion (Complex Single Precision)   */
+/* ========================================================================= */
+
+void csytri_(char *uplo, int *n, float _Complex *a, int *lda, const int *ipiv,
+             float _Complex *work, int *info)
+{
+    int i, j, k;
+    float _Complex akk, t;
+    int kstep, kp, N, LDA;
+    float _Complex *ainv;
+
+    *info = 0;
+    N = *n;
+    LDA = *lda;
+
+    if ((*uplo != 'U' && *uplo != 'u') && (*uplo != 'L' && *uplo != 'l')) {
+        *info = -1; return;
+    }
+    if (N < 0) { *info = -2; return; }
+    if (LDA < (N > 1 ? N : 1)) { *info = -4; return; }
+
+    if (N == 0) return;
+
+    /* Allocate temporary inverse matrix */
+    ainv = (float _Complex *)malloc((size_t)N * (size_t)N * sizeof(float _Complex));
+    if (!ainv) { *info = -6; return; }
+    memset(ainv, 0, (size_t)N * (size_t)N * sizeof(float _Complex));
+    for (i = 0; i < N; i++) ainv[i + i * N] = 1.0f;
+
+    /* Note: a[] uses col-major layout a[i + j*LDA], consistent with SSYTRI/DSYTRI */
+
+    if (*uplo == 'U' || *uplo == 'u') {
+        /* Upper triangular: process k from n-1 down to 0 */
+        k = N - 1;
+        while (k >= 0) {
+            if (ipiv[k] > 0) {
+                /* 1x1 block */
+                akk = a[k + k * LDA];
+                float re = __real__ akk, im = __imag__ akk;
+                float denom = re * re + im * im;
+                if (denom <= SAFE_MIN) { *info = k + 1; free(ainv); return; }
+                float _Complex inv_akk = __builtin_complex(re / denom, -im / denom);
+                for (i = 0; i < k; i++) {
+                    float _Complex aik = a[i + k * LDA];
+                    float _Complex prod;
+                    __real__ prod = __real__ aik * __real__ inv_akk - __imag__ aik * __imag__ inv_akk;
+                    __imag__ prod = __real__ aik * __imag__ inv_akk + __imag__ aik * __real__ inv_akk;
+                    ainv[i + k * N] -= prod;
+                }
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k--;
+            } else {
+                k--;
+                kp = -ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k--;
+            }
+        }
+    } else {
+        /* Lower triangular: process k from 0 to n-1 */
+        k = 0;
+        while (k < N) {
+            if (ipiv[k] > 0) {
+                /* 1x1 block */
+                akk = a[k + k * LDA];
+                float re = __real__ akk, im = __imag__ akk;
+                float denom = re * re + im * im;
+                if (denom <= SAFE_MIN) { *info = k + 1; free(ainv); return; }
+                float _Complex inv_akk = __builtin_complex(re / denom, -im / denom);
+                for (i = k + 1; i < N; i++) {
+                    float _Complex aik = a[i + k * LDA];
+                    float _Complex prod;
+                    __real__ prod = __real__ aik * __real__ inv_akk - __imag__ aik * __imag__ inv_akk;
+                    __imag__ prod = __real__ aik * __imag__ inv_akk + __imag__ aik * __real__ inv_akk;
+                    ainv[i + k * N] -= prod;
+                }
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k++;
+            } else {
+                kp = -ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k += 2;
+            }
+        }
+    }
+
+    memcpy(a, ainv, (size_t)N * (size_t)N * sizeof(float _Complex));
+    free(ainv);
+}
+
+FBR_EXPORT void cblas_csytri(char uplo, int n, float _Complex *a, int lda, const int *ipiv,
+                              float _Complex *work, int *info) {
+    csytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+/* ========================================================================= */
+/* ZSYTRI - Complex Symmetric Matrix Inversion (Complex Double Precision)   */
+/* ========================================================================= */
+
+void zsytri_(char *uplo, int *n, double _Complex *a, int *lda, const int *ipiv,
+             double _Complex *work, int *info)
+{
+    int i, j, k;
+    double _Complex akk, t;
+    int kp, N, LDA;
+
+    *info = 0;
+    N = *n;
+    LDA = *lda;
+
+    if ((*uplo != 'U' && *uplo != 'u') && (*uplo != 'L' && *uplo != 'l')) {
+        *info = -1; return;
+    }
+    if (N < 0) { *info = -2; return; }
+    if (LDA < (N > 1 ? N : 1)) { *info = -4; return; }
+
+    if (N == 0) return;
+
+    double _Complex *ainv = (double _Complex *)malloc((size_t)N * (size_t)N * sizeof(double _Complex));
+    if (!ainv) { *info = -6; return; }
+    memset(ainv, 0, (size_t)N * (size_t)N * sizeof(double _Complex));
+    for (i = 0; i < N; i++) ainv[i + i * N] = 1.0;
+
+    if (*uplo == 'U' || *uplo == 'u') {
+        k = N - 1;
+        while (k >= 0) {
+            if (ipiv[k] > 0) {
+                akk = a[k + k * LDA];
+                double re = __real__ akk, im = __imag__ akk;
+                double denom = re * re + im * im;
+                if (denom <= SAFE_MIN_DOUBLE) { *info = k + 1; free(ainv); return; }
+                double _Complex inv_akk = __builtin_complex(re / denom, -im / denom);
+                for (i = 0; i < k; i++) {
+                    double _Complex aik = a[i + k * LDA];
+                    double _Complex prod;
+                    __real__ prod = __real__ aik * __real__ inv_akk - __imag__ aik * __imag__ inv_akk;
+                    __imag__ prod = __real__ aik * __imag__ inv_akk + __imag__ aik * __real__ inv_akk;
+                    ainv[i + k * N] -= prod;
+                }
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k--;
+            } else {
+                k--;
+                kp = -ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k--;
+            }
+        }
+    } else {
+        k = 0;
+        while (k < N) {
+            if (ipiv[k] > 0) {
+                akk = a[k + k * LDA];
+                double re = __real__ akk, im = __imag__ akk;
+                double denom = re * re + im * im;
+                if (denom <= SAFE_MIN_DOUBLE) { *info = k + 1; free(ainv); return; }
+                double _Complex inv_akk = __builtin_complex(re / denom, -im / denom);
+                for (i = k + 1; i < N; i++) {
+                    double _Complex aik = a[i + k * LDA];
+                    double _Complex prod;
+                    __real__ prod = __real__ aik * __real__ inv_akk - __imag__ aik * __imag__ inv_akk;
+                    __imag__ prod = __real__ aik * __imag__ inv_akk + __imag__ aik * __real__ inv_akk;
+                    ainv[i + k * N] -= prod;
+                }
+                kp = ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k++;
+            } else {
+                kp = -ipiv[k] - 1;
+                if (kp != k) {
+                    for (j = 0; j < N; j++) {
+                        t = ainv[j + k * N]; ainv[j + k * N] = ainv[j + kp * N]; ainv[j + kp * N] = t;
+                    }
+                }
+                k += 2;
+            }
+        }
+    }
+
+    memcpy(a, ainv, (size_t)N * (size_t)N * sizeof(double _Complex));
+    free(ainv);
+}
+
+FBR_EXPORT void cblas_zsytri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
+                              double _Complex *work, int *info) {
+    zsytri_(&uplo, &n, a, &lda, ipiv, work, info);
+}
+
+/* ========================================================================= */
 /* Packed Variants - Phase 5b                                               */
 /* ========================================================================= */
 

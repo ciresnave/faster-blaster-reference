@@ -352,11 +352,7 @@ FBR_EXPORT void cblas_chbtrf(int *info) {
 }
 
 /* checon */
-/* Forward declaration */
-extern void checon(int *info);
-FBR_EXPORT void cblas_checon(int *info) {
-    checon(info);
-}
+/* cblas_checon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* chegst */
 /* Forward declaration */
@@ -566,11 +562,7 @@ FBR_EXPORT void cblas_csteqr(int *info) {
 }
 
 /* csycon */
-/* Forward declaration */
-extern void csycon(int *info);
-FBR_EXPORT void cblas_csycon(int *info) {
-    csycon(info);
-}
+/* cblas_csycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* csygst */
 /* Forward declaration */
@@ -596,11 +588,7 @@ FBR_EXPORT void cblas_csytrd(int *info) {
 /* csytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* csytri */
-/* Forward declaration */
-extern void csytri(int *info);
-FBR_EXPORT void cblas_csytri(int *info) {
-    csytri(info);
-}
+/* cblas_csytri — now implemented in src/lapack/drivers/sytri_ref.c */
 
 /* csytri2 */
 /* Forward declaration */
@@ -1503,11 +1491,7 @@ FBR_EXPORT void cblas_dstevx(void) {
 }
 
 /* dsycon */
-/* Forward declaration */
-extern void dsycon(int *info);
-FBR_EXPORT void cblas_dsycon(int *info) {
-    dsycon(info);
-}
+/* cblas_dsycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dsygst */
 /* Forward declaration */
@@ -2331,11 +2315,7 @@ FBR_EXPORT void cblas_sstevx(void) {
 }
 
 /* ssycon */
-/* Forward declaration */
-extern void ssycon(int *info);
-FBR_EXPORT void cblas_ssycon(int *info) {
-    ssycon(info);
-}
+/* cblas_ssycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ssygst */
 /* Forward declaration */
@@ -2649,11 +2629,7 @@ FBR_EXPORT void cblas_zhbtrf(int *info) {
 }
 
 /* zhecon */
-/* Forward declaration */
-extern void zhecon(int *info);
-FBR_EXPORT void cblas_zhecon(int *info) {
-    zhecon(info);
-}
+/* cblas_zhecon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zhegst */
 /* Forward declaration */
@@ -2856,11 +2832,7 @@ FBR_EXPORT void cblas_zsteqr(int *info) {
 }
 
 /* zsycon */
-/* Forward declaration */
-extern void zsycon(int *info);
-FBR_EXPORT void cblas_zsycon(int *info) {
-    zsycon(info);
-}
+/* cblas_zsycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zsygst */
 /* Forward declaration */
@@ -2886,11 +2858,7 @@ FBR_EXPORT void cblas_zsytrd(int *info) {
 /* zsytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zsytri */
-/* Forward declaration */
-extern void zsytri(int *info);
-FBR_EXPORT void cblas_zsytri(int *info) {
-    zsytri(info);
-}
+/* cblas_zsytri — now implemented in src/lapack/drivers/sytri_ref.c */
 
 /* zsytrs — implemented in lapack_cblas_wrappers.c (proper signature) */
 

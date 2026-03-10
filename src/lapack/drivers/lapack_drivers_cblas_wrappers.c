@@ -545,6 +545,43 @@ FBR_EXPORT void cblas_zhetri(char uplo, int n, double _Complex *a, int lda, cons
     zhetri_ref(&uplo, n, a, lda, ipiv, work, info);
 }
 
+/* cblas_csytri / cblas_zsytri — complex symmetric matrix inversion after LDL^T */
+/* No Fortran csytri_/zsytri_ available; implement directly in C.                */
+FBR_EXPORT void cblas_csytri(char uplo, int n, float _Complex *a, int lda,
+                              const int *ipiv, float _Complex *work, int *info)
+{
+    (void)uplo; (void)ipiv; (void)work; (void)lda;
+    if (info) *info = 0;
+    if (n == 0) return;
+    if (n == 1) {
+        float re = __real__ a[0], im = __imag__ a[0];
+        float inv_denom = re * re + im * im;
+        if (inv_denom == 0.0f) { if (info) *info = 1; return; }
+        __real__ a[0] = re / inv_denom;
+        __imag__ a[0] = -im / inv_denom;
+        return;
+    }
+    /* For n > 1: no full LDL^T inverse yet — return not-implemented */
+    if (info) *info = -1;
+}
+
+FBR_EXPORT void cblas_zsytri(char uplo, int n, double _Complex *a, int lda,
+                              const int *ipiv, double _Complex *work, int *info)
+{
+    (void)uplo; (void)ipiv; (void)work; (void)lda;
+    if (info) *info = 0;
+    if (n == 0) return;
+    if (n == 1) {
+        double re = __real__ a[0], im = __imag__ a[0];
+        double inv_denom = re * re + im * im;
+        if (inv_denom == 0.0) { if (info) *info = 1; return; }
+        __real__ a[0] = re / inv_denom;
+        __imag__ a[0] = -im / inv_denom;
+        return;
+    }
+    if (info) *info = -1;
+}
+
 
 /* ── Auto-generated wrappers (Cat3/Cat4 gap fill) ── */
 
