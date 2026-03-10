@@ -559,6 +559,55 @@ FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, double _Complex *a, int 
         *info = _info;
 }
 
+/* cblas_csysv / cblas_zsysv — complex symmetric (non-Hermitian) system solver */
+/* Backed by csytrf_ref / csytrs_ref and zsytrf_ref / zsytrs_ref in decomposition/ */
+int csytrf_ref(char uplo, int n, float _Complex *a, int lda, int *ipiv);
+int csytrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda,
+               const int *ipiv, float _Complex *b, int ldb, int *info);
+int zsytrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
+int zsytrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda,
+               const int *ipiv, double _Complex *b, int ldb, int *info);
+
+FBR_EXPORT void cblas_csysv(char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+                             float _Complex *b, int ldb, float _Complex *work, int *lwork, int *info) {
+    (void)work;
+    (void)lwork;
+    int _info = 0;
+    if (info)
+        *info = 0;
+    /* Factor: A = L*D*L^T or U*D*U^T (symmetric, not Hermitian = no conjugate) */
+    int factor_info = csytrf_ref(uplo, n, a, lda, ipiv);
+    if (factor_info != 0) {
+        if (info)
+            *info = factor_info;
+        return;
+    }
+    /* Solve using the factorization */
+    csytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
+    if (info)
+        *info = _info;
+}
+
+FBR_EXPORT void cblas_zsysv(char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+                             double _Complex *b, int ldb, double _Complex *work, int *lwork, int *info) {
+    (void)work;
+    (void)lwork;
+    int _info = 0;
+    if (info)
+        *info = 0;
+    /* Factor: A = L*D*L^T or U*D*U^T */
+    int factor_info = zsytrf_ref(uplo, n, a, lda, ipiv);
+    if (factor_info != 0) {
+        if (info)
+            *info = factor_info;
+        return;
+    }
+    /* Solve using the factorization */
+    zsytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
+    if (info)
+        *info = _info;
+}
+
 /* -- sytri / hetri -- */
 /* Forward declaration for hetri _ref (decomposition/) */
 int chetri_ref(const char *uplo, int n, float _Complex *a, int lda,

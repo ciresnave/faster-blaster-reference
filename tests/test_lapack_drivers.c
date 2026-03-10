@@ -47,6 +47,16 @@ extern void cblas_zgtsv(int n, int nrhs,
                         double _Complex *dl, double _Complex *d, double _Complex *du,
                         double _Complex *b, int ldb, int *info);
 
+/* Complex symmetric solvers: CSYSV / ZSYSV */
+extern void cblas_csysv(char uplo, int n, int nrhs,
+                        float _Complex *a, int lda, int *ipiv,
+                        float _Complex *b, int ldb,
+                        float _Complex *work, int *lwork, int *info);
+extern void cblas_zsysv(char uplo, int n, int nrhs,
+                        double _Complex *a, int lda, int *ipiv,
+                        double _Complex *b, int ldb,
+                        double _Complex *work, int *lwork, int *info);
+
 /* Test GESV - Linear system solver */
 static void test_gesv_operations(void) {
     TEST_SUITE("LAPACK Drivers - GESV (Linear System Solver)");
@@ -246,6 +256,71 @@ static void test_hesv_gtsv_operations(void) {
     }
 }
 
+/* Test CSYSV (complex symmetric solve) and ZSYSV (double complex symmetric solve) */
+static void test_sysv_complex_operations(void) {
+    TEST_SUITE("LAPACK Drivers - CSYSV/ZSYSV (Complex Symmetric)");
+
+    /* ===== CSYSV: 2x2 diagonal complex symmetric ===== */
+    TEST_CASE("CSYSV uplo=U: diag A=[4+0i,9+0i], b=[8+4i,18]");
+    {
+        /* Note: csytrs_ref uses row-major b[i*ldb+col].
+         * With n=2, ldb=2, nrhs=1: row 0 at b[0], row 1 at b[2]. */
+        float _Complex a[4] = {
+            MAKE_CFLOAT(4.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f),
+            MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(9.0f, 0.0f)
+        };
+        int ipiv[2];
+        float _Complex b[4] = {
+            MAKE_CFLOAT(8.0f, 4.0f),  MAKE_CFLOAT(0.0f, 0.0f),
+            MAKE_CFLOAT(18.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f)
+        };
+        int lwork = 64;
+        float _Complex work[64];
+        int info = 0;
+        cblas_csysv('U', 2, 1, a, 2, ipiv, b, 2, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "CSYSV: info==0");
+        /* x[0]=(8+4i)/4=2+i, x[1]=18/9=2. Row-major: b[0]=x[0], b[2]=x[1]. */
+        ASSERT_TRUE(cabsf(b[0] - MAKE_CFLOAT(2.0f, 1.0f)) < 1e-5f, "CSYSV: x[0]=2+i");
+        ASSERT_TRUE(cabsf(b[2] - MAKE_CFLOAT(2.0f, 0.0f)) < 1e-5f, "CSYSV: x[1]=2 (at b[2])");
+    }
+
+    TEST_CASE("CSYSV n=1: a=[3+1i], b=[3+1i]");
+    {
+        float _Complex a[1] = { MAKE_CFLOAT(3.0f, 1.0f) };
+        int ipiv[1];
+        float _Complex b[1] = { MAKE_CFLOAT(3.0f, 1.0f) };
+        int lwork = 4;
+        float _Complex work[4];
+        int info = 0;
+        cblas_csysv('U', 1, 1, a, 1, ipiv, b, 1, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "CSYSV n=1: info==0");
+        /* x = (3+i)/(3+i) = 1+0i */
+        ASSERT_TRUE(cabsf(b[0] - MAKE_CFLOAT(1.0f, 0.0f)) < 1e-5f, "CSYSV n=1: x=1");
+    }
+
+    /* ===== ZSYSV: 2x2 diagonal double complex symmetric ===== */
+    TEST_CASE("ZSYSV uplo=U: diag A=[4+0i,16+0i], b=[4+8i,48]");
+    {
+        double _Complex a[4] = {
+            MAKE_CDOUBLE(4.0, 0.0), MAKE_CDOUBLE(0.0, 0.0),
+            MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(16.0, 0.0)
+        };
+        int ipiv[2];
+        double _Complex b[4] = {
+            MAKE_CDOUBLE(4.0, 8.0),   MAKE_CDOUBLE(0.0, 0.0),
+            MAKE_CDOUBLE(48.0, 0.0),  MAKE_CDOUBLE(0.0, 0.0)
+        };
+        int lwork = 64;
+        double _Complex work[64];
+        int info = 0;
+        cblas_zsysv('U', 2, 1, a, 2, ipiv, b, 2, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "ZSYSV: info==0");
+        /* x = [(4+8i)/4, 48/16] = [1+2i, 3] */
+        ASSERT_TRUE(cabs(b[0] - MAKE_CDOUBLE(1.0, 2.0)) < 1e-12, "ZSYSV: x[0]=1+2i");
+        ASSERT_TRUE(cabs(b[2] - MAKE_CDOUBLE(3.0, 0.0)) < 1e-12, "ZSYSV: x[1]=3 (at b[2])");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -258,6 +333,7 @@ int main(int argc, char **argv) {
     test_potrf_operations();
     test_geev_operations();
     test_hesv_gtsv_operations();
+    test_sysv_complex_operations();
 
     print_test_summary("LAPACK Drivers");
 
