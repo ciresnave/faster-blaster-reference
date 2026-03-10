@@ -10,8 +10,11 @@ void ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *
     float beta;
 
     *info = 0;
-    if (n <= 1)
+    if (n <= 1) {
+        if (n == 1)
+            d[0] = a[0];   /* sole diagonal element */
         return;
+    }
 
     /* Workspace dimension check */
     nb = 64; /* Using fixed block size */

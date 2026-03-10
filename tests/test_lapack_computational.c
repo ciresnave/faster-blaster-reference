@@ -162,6 +162,36 @@ extern void cblas_zhetrd(int layout, int uplo, int n, double _Complex *a, int ld
                          double *d, double *e, double _Complex *tau,
                          double _Complex *work, int lwork, int *info);
 
+/* SYTRD (real): Reduce real symmetric matrix to tridiagonal form.
+ * void return — info is output parameter. */
+extern void cblas_ssytrd(int layout, int uplo, int n, float  *a, int lda,
+                         float  *d, float  *e, float  *tau,
+                         float  *work, int lwork, int *info);
+
+/* GELQF: LQ factorization A = L*Q. info=0 on success. */
+extern int cblas_sgelqf(int layout, int m, int n, float  *a, int lda,
+                        float  *tau, float  *work, int lwork, int *info);
+extern int cblas_dgelqf(int layout, int m, int n, double *a, int lda,
+                        double *tau, double *work, int lwork, int *info);
+extern int cblas_cgelqf(int layout, int m, int n, float  _Complex *a, int lda,
+                        float  _Complex *tau, float  _Complex *work, int lwork, int *info);
+extern int cblas_zgelqf(int layout, int m, int n, double _Complex *a, int lda,
+                        double _Complex *tau, double _Complex *work, int lwork, int *info);
+
+/* GEBRD extra precisions (S/C/Z — D already declared above) */
+extern int cblas_sgebrd(int layout, int m, int n, float  *a, int lda,
+                        float  *d, float  *e, float  *tauq, float  *taup);
+extern int cblas_cgebrd(int layout, int m, int n, float  _Complex *a, int lda,
+                        float  *d, float  *e, float  _Complex *tauq, float  _Complex *taup);
+extern int cblas_zgebrd(int layout, int m, int n, double _Complex *a, int lda,
+                        double *d, double *e, double _Complex *tauq, double _Complex *taup);
+
+/* SORMLQ: Apply orthogonal matrix Q from LQ factorization (single precision).
+ * void return — info is output parameter. */
+extern void cblas_sormlq(char side, char trans, int m, int n, int k,
+                         const float *a, int lda, const float *tau,
+                         float *c, int ldc, float *work, int lwork, int *info);
+
 /* ORMQR/UNMQR: Apply Q from GEQRF to a matrix C. Need work buffer. */
 /* side: 141=CblasLeft, 142=CblasRight; trans: 111=NoTrans, 112=Trans, 113=ConjTrans */
 extern int cblas_sormqr(int layout, int side, int trans, int m, int n, int k,
@@ -559,6 +589,20 @@ static void test_sytrd_operations(void) {
         ASSERT_TRUE(d[0] != 0.0, "DSYTRD diagonal element d[0] nonzero");
         ASSERT_TRUE(e[0] != 0.0 || e[1] != 0.0, "DSYTRD off-diagonal has elements");
     }
+
+    TEST_CASE("SSYTRD: Reduce 1x1 symmetric matrix to tridiagonal (single precision)");
+    {
+        /* 1x1 matrix: tridiagonal reduction is trivially d[0]=a[0,0], no off-diagonal */
+        int n = 1, lda = 1, lwork = 16, info;
+        int uplo = 121; /* CblasUpper */
+        float a[1] = {7.0f};
+        float d[1], e[1], tau[1], work[16];
+
+        cblas_ssytrd(0, uplo, n, a, lda, d, e, tau, work, lwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "SSYTRD info=0 for 1x1 matrix");
+        ASSERT_EQ_FLT(d[0], 7.0f, 1e-6f, "SSYTRD d[0] equals a[0,0] = 7.0");
+    }
 }
 
 /* Test GEBRD - Reduction to bidiagonal form */
@@ -575,6 +619,51 @@ static void test_gebrd_operations(void) {
 
         ASSERT_EQ_INT(info, 0, "DGEBRD successful reduction");
         ASSERT_TRUE(d[0] != 0.0, "DGEBRD diagonal element d[0] nonzero");
+    }
+
+    TEST_CASE("SGEBRD: Reduce 1x1 matrix to bidiagonal (single precision)");
+    {
+        /* 1x1 matrix: bidiagonal reduction trivially gives d[0] = a[0] */
+        int m = 1, n = 1, lda = 1;
+        float a[1] = {6.0f};
+        float d[1], e[1], tauq[1], taup[1];
+
+        int info = cblas_sgebrd(0, m, n, a, lda, d, e, tauq, taup);
+
+        ASSERT_EQ_INT(info, 0, "SGEBRD info=0");
+        ASSERT_EQ_FLT(d[0], 6.0f, 1e-6f, "SGEBRD d[0] = a[0,0] = 6.0");
+    }
+
+    TEST_CASE("CGEBRD: Reduce 1x1 complex matrix to bidiagonal (complex single)");
+    {
+        /* 1x1 matrix: d[0] = |a[0,0]| = 5.0 for a[0]=(3+4i) */
+        int m = 1, n = 1, lda = 1;
+        float _Complex a[1];
+        float d[1], e[1];
+        float _Complex tauq[1], taup[1];
+        ((float *)&a[0])[0] = 3.0f;
+        ((float *)&a[0])[1] = 4.0f;
+
+        int info = cblas_cgebrd(0, m, n, a, lda, d, e, tauq, taup);
+
+        ASSERT_EQ_INT(info, 0, "CGEBRD info=0");
+        ASSERT_EQ_FLT(d[0], 5.0f, 1e-5f, "CGEBRD d[0] = |3+4i| = 5.0");
+    }
+
+    TEST_CASE("ZGEBRD: Reduce 1x1 complex matrix to bidiagonal (complex double)");
+    {
+        /* 1x1 matrix: d[0] = |a[0,0]| = sqrt(16+9) = 5 for a[0]=(4+3i) */
+        int m = 1, n = 1, lda = 1;
+        double _Complex a[1];
+        double d[1], e[1];
+        double _Complex tauq[1], taup[1];
+        ((double *)&a[0])[0] = 4.0;
+        ((double *)&a[0])[1] = 3.0;
+
+        int info = cblas_zgebrd(0, m, n, a, lda, d, e, tauq, taup);
+
+        ASSERT_EQ_INT(info, 0, "ZGEBRD info=0");
+        ASSERT_EQ_DBL(d[0], 5.0, 1e-10, "ZGEBRD d[0] = |4+3i| = 5.0");
     }
 }
 
@@ -593,6 +682,78 @@ static void test_ormlq_operations(void) {
         cblas_dormlq('L', 'N', m, n, k, a, lda, tau, c, ldc, work, lwork, &info);
 
         ASSERT_EQ_INT(info, 0, "DORMLQ successful application");
+    }
+
+    TEST_CASE("SORMLQ: Apply Q from LQ factorization to identity (single precision)");
+    {
+        /* tau=0 means Q=I, so applying Q to C leaves C unchanged */
+        int m = 2, n = 2, k = 2, lda = 2, ldc = 2, lwork = 100, info;
+        float tau[2] = {0.0f, 0.0f};
+        float work[100];
+        float a[] = {1.0f, 2.0f, 3.0f, 4.0f};
+        float c[] = {1.0f, 0.0f, 0.0f, 1.0f};
+
+        cblas_sormlq('L', 'N', m, n, k, a, lda, tau, c, ldc, work, lwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "SORMLQ successful application");
+    }
+}
+
+/* Test GELQF - LQ factorization */
+static void test_gelqf_operations(void) {
+    TEST_SUITE("LAPACK Computational - GELQF (LQ Factorization)");
+
+    TEST_CASE("DGELQF: LQ factorization of 1x1 matrix (double precision)");
+    {
+        /* 1x1 matrix [5]: LQ gives L=5*Q_scalar; for a>0 the Householder gives tau=0 */
+        int m = 1, n = 1, lda = 1, lwork = 16, info = -1;
+        double a[1] = {5.0};
+        double tau[1], work[16];
+
+        int ret = cblas_dgelqf(0, m, n, a, lda, tau, work, lwork, &info);
+
+        ASSERT_EQ_INT(ret, 0, "DGELQF return value 0");
+        ASSERT_EQ_INT(info, 0, "DGELQF info=0");
+    }
+
+    TEST_CASE("SGELQF: LQ factorization of 1x1 matrix (single precision)");
+    {
+        int m = 1, n = 1, lda = 1, lwork = 16, info = -1;
+        float a[1] = {3.0f};
+        float tau[1], work[16];
+
+        int ret = cblas_sgelqf(0, m, n, a, lda, tau, work, lwork, &info);
+
+        ASSERT_EQ_INT(ret, 0, "SGELQF return value 0");
+        ASSERT_EQ_INT(info, 0, "SGELQF info=0");
+    }
+
+    TEST_CASE("CGELQF: LQ factorization of 1x1 complex matrix (complex single)");
+    {
+        int m = 1, n = 1, lda = 1, lwork = 16, info = -1;
+        float _Complex a[1];
+        float _Complex tau[1], work[16];
+        ((float *)&a[0])[0] = 3.0f;
+        ((float *)&a[0])[1] = 4.0f;
+
+        int ret = cblas_cgelqf(0, m, n, a, lda, tau, work, lwork, &info);
+
+        ASSERT_EQ_INT(ret, 0, "CGELQF return value 0");
+        ASSERT_EQ_INT(info, 0, "CGELQF info=0");
+    }
+
+    TEST_CASE("ZGELQF: LQ factorization of 1x1 complex matrix (complex double)");
+    {
+        int m = 1, n = 1, lda = 1, lwork = 16, info = -1;
+        double _Complex a[1];
+        double _Complex tau[1], work[16];
+        ((double *)&a[0])[0] = 5.0;
+        ((double *)&a[0])[1] = 12.0;
+
+        int ret = cblas_zgelqf(0, m, n, a, lda, tau, work, lwork, &info);
+
+        ASSERT_EQ_INT(ret, 0, "ZGELQF return value 0");
+        ASSERT_EQ_INT(info, 0, "ZGELQF info=0");
     }
 }
 
@@ -1482,6 +1643,7 @@ int main(int argc, char **argv) {
     test_sytrd_operations();
     test_gebrd_operations();
     test_ormlq_operations();
+    test_gelqf_operations();
     test_sytrs_operations();
     test_getrs_operations();
     test_potrs_operations();
