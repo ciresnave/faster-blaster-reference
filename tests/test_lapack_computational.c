@@ -119,6 +119,14 @@ extern int cblas_cpotrs(int layout, int uplo, int n, int nrhs,
 extern int cblas_zpotrs(int layout, int uplo, int n, int nrhs,
                         const double _Complex *a, int lda, double _Complex *b, int ldb);
 
+/* Hermitian indefinite solve (after HETRF) — decomposition/ wrappers with extra *info */
+extern int cblas_chetrs(int layout, int uplo, int n, int nrhs,
+                        const float  _Complex *a, int lda, const int *ipiv,
+                        float  _Complex *b, int ldb, int *info);
+extern int cblas_zhetrs(int layout, int uplo, int n, int nrhs,
+                        const double _Complex *a, int lda, const int *ipiv,
+                        double _Complex *b, int ldb, int *info);
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -816,6 +824,45 @@ static void test_potrs_operations(void) {
     }
 }
 
+/* =========================================================================
+ * HETRS (C/Z precisions): Hermitian indefinite solve (A*X=B after HETRF)
+ * cblas_chetrs/zhetrs are in lapack_decomposition_cblas_wrappers.c;  they
+ * take an extra int *info parameter at the end (project convention).
+ * ========================================================================= */
+static void test_hetrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - HETRS (Hermitian Indefinite Solve)");
+
+    TEST_CASE("CHETRS: Solve 2x2 diagonal Hermitian system A=diag(4,3), b=[8,6]");
+    {
+        /* Pre-factored diagonal Hermitian A (already in factored form).   */
+        /* Expected x = [2, 2] (b stored row-major: b[i*ldb+0]).           */
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        float _Complex a[4]; int ipiv[2] = {0, 0}; float _Complex b[4]; int info;
+        a[0] = 4.0f; a[1] = 0.0f; a[2] = 0.0f; a[3] = 3.0f;
+        b[0] = 8.0f; b[1] = 0.0f; b[2] = 6.0f; b[3] = 0.0f;
+        int rc = cblas_chetrs(0, 121, n, nrhs, a, lda, ipiv, b, ldb, &info);
+        ASSERT_EQ_INT(rc | info, 0, "CHETRS returned 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 1.99f && REALPARTF(b[0]) < 2.01f,
+                    "CHETRS b[0*ldb+0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTF(b[2]) > 1.99f && REALPARTF(b[2]) < 2.01f,
+                    "CHETRS b[1*ldb+0] real \u2248 2.0");
+    }
+
+    TEST_CASE("ZHETRS: Solve 2x2 diagonal Hermitian system (double precision)");
+    {
+        int n = 2, nrhs = 1, lda = 2, ldb = 2;
+        double _Complex a[4]; int ipiv[2] = {0, 0}; double _Complex b[4]; int info;
+        a[0] = 4.0; a[1] = 0.0; a[2] = 0.0; a[3] = 3.0;
+        b[0] = 8.0; b[1] = 0.0; b[2] = 6.0; b[3] = 0.0;
+        int rc = cblas_zhetrs(0, 121, n, nrhs, a, lda, ipiv, b, ldb, &info);
+        ASSERT_EQ_INT(rc | info, 0, "ZHETRS returned 0");
+        ASSERT_TRUE(REALPARTD(b[0]) > 1.9999 && REALPARTD(b[0]) < 2.0001,
+                    "ZHETRS b[0*ldb+0] real \u2248 2.0");
+        ASSERT_TRUE(REALPARTD(b[2]) > 1.9999 && REALPARTD(b[2]) < 2.0001,
+                    "ZHETRS b[1*ldb+0] real \u2248 2.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -837,6 +884,7 @@ int main(int argc, char **argv) {
     test_sytrs_operations();
     test_getrs_operations();
     test_potrs_operations();
+    test_hetrs_operations();
 
     print_test_summary("LAPACK Computational");
 
