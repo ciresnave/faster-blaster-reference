@@ -25,6 +25,14 @@ extern int cblas_sgeqrf(int layout, int m, int n, float  *a, int lda, float  *ta
 extern int cblas_cgeqrf(int layout, int m, int n, float  _Complex *a, int lda, float  _Complex *tau);
 extern int cblas_zgeqrf(int layout, int m, int n, double _Complex *a, int lda, double _Complex *tau);
 
+/* Orthogonal/Unitary Q matrix reconstruction from QR */
+extern int cblas_sorgqr(int layout, int m, int n, int k, float  *a, int lda, const float  *tau);
+extern int cblas_dorgqr(int layout, int m, int n, int k, double *a, int lda, const double *tau);
+extern int cblas_cungqr(int layout, int m, int n, int k,
+                        float  _Complex *a, int lda, const float  _Complex *tau);
+extern int cblas_zungqr(int layout, int m, int n, int k,
+                        double _Complex *a, int lda, const double _Complex *tau);
+
 /* Symmetric tridiagonal reduction (uplo: 121=Upper, 122=Lower) */
 extern void cblas_dsytrd(int layout, int uplo, int n, double *a, int lda,
                          double *d, double *e, double *tau,
@@ -880,6 +888,71 @@ static void test_hetrs_operations(void) {
 }
 
 /* =========================================================================
+ * ORGQR/UNGQR: Reconstruct orthogonal/unitary Q matrix from GEQRF output.
+ * Test: GEQRF a 2x2 real matrix, then ORGQR to extract Q, verify Q^T*Q = I.
+ * Complex: use 1x1 — |Q[0]| == 1 after CUNGQR.
+ * Column-major (layout=102): a[col*lda + row], columns are contiguous.
+ * ========================================================================= */
+static void test_orgqr_ungqr_operations(void) {
+    TEST_SUITE("LAPACK Computational - ORGQR/UNGQR (Q Matrix Reconstruction)");
+
+    TEST_CASE("DORGQR: Reconstruct Q from 2x2 QR factorization (double)");
+    {
+        /* Column-major: a = {a11, a21, a12, a22} = {1, 3, 2, 4} */
+        int n = 2, lda = 2; double a[4]; double tau[2];
+        a[0] = 1.0; a[1] = 3.0; a[2] = 2.0; a[3] = 4.0;
+        cblas_dgeqrf(102, n, n, a, lda, tau);
+        int info = cblas_dorgqr(102, n, n, n, a, lda, tau);
+        ASSERT_EQ_INT(info, 0, "DORGQR info==0");
+        /* Q columns must be unit vectors: col1=(a[0],a[1]), col2=(a[2],a[3]) */
+        double col1_sq = a[0]*a[0] + a[1]*a[1];
+        double col2_sq = a[2]*a[2] + a[3]*a[3];
+        double dot_12  = a[0]*a[2] + a[1]*a[3];
+        ASSERT_EQ_DBL(col1_sq, 1.0, 1e-12, "DORGQR: col1 is unit vector");
+        ASSERT_EQ_DBL(col2_sq, 1.0, 1e-12, "DORGQR: col2 is unit vector");
+        ASSERT_EQ_DBL(dot_12, 0.0, 1e-12, "DORGQR: columns are orthogonal");
+    }
+
+    TEST_CASE("SORGQR: Reconstruct Q from 2x2 QR factorization (single)");
+    {
+        int n = 2, lda = 2; float a[4]; float tau[2];
+        a[0] = 1.0f; a[1] = 3.0f; a[2] = 2.0f; a[3] = 4.0f;
+        cblas_sgeqrf(102, n, n, a, lda, tau);
+        int info = cblas_sorgqr(102, n, n, n, a, lda, tau);
+        ASSERT_EQ_INT(info, 0, "SORGQR info==0");
+        float col1_sq = a[0]*a[0] + a[1]*a[1];
+        float col2_sq = a[2]*a[2] + a[3]*a[3];
+        ASSERT_TRUE(col1_sq > 0.999f && col1_sq < 1.001f, "SORGQR: col1 unit vector");
+        ASSERT_TRUE(col2_sq > 0.999f && col2_sq < 1.001f, "SORGQR: col2 unit vector");
+    }
+
+    TEST_CASE("CUNGQR: Reconstruct unitary Q from 1x1 QR (complex single)");
+    {
+        /* After GEQRF + UNGQR on 1x1, |a[0]| == 1 */
+        float _Complex a[1]; float _Complex tau[1];
+        ((float*)&a[0])[0] = 3.0f; ((float*)&a[0])[1] = 4.0f; /* a[0] = 3+4i */
+        cblas_cgeqrf(102, 1, 1, a, 1, tau);
+        int info = cblas_cungqr(102, 1, 1, 1, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "CUNGQR info==0");
+        float mag2 = REALPARTF(a[0])*REALPARTF(a[0]) +
+                     ((float*)&a[0])[1]*((float*)&a[0])[1];
+        ASSERT_TRUE(mag2 > 0.999f && mag2 < 1.001f, "CUNGQR |a[0]|^2 \u2248 1");
+    }
+
+    TEST_CASE("ZUNGQR: Reconstruct unitary Q from 1x1 QR (complex double)");
+    {
+        double _Complex a[1]; double _Complex tau[1];
+        ((double*)&a[0])[0] = 3.0; ((double*)&a[0])[1] = 4.0; /* a[0] = 3+4i */
+        cblas_zgeqrf(102, 1, 1, a, 1, tau);
+        int info = cblas_zungqr(102, 1, 1, 1, a, 1, tau);
+        ASSERT_EQ_INT(info, 0, "ZUNGQR info==0");
+        double mag2 = REALPARTD(a[0])*REALPARTD(a[0]) +
+                      ((double*)&a[0])[1]*((double*)&a[0])[1];
+        ASSERT_TRUE(mag2 > 0.9999 && mag2 < 1.0001, "ZUNGQR |a[0]|^2 \u2248 1");
+    }
+}
+
+/* =========================================================================
  * POTRI: Invert SPD matrix from its Cholesky factorization.
  * Uses POTRF first to get L, then POTRI to get A^{-1}.
  * Test with n=1 (layout-agnostic): A=[[v]] → L=[[sqrt(v)]] → A^{-1}=[[1/v]]
@@ -993,6 +1066,7 @@ int main(int argc, char **argv) {
     test_trtrs_operations();
     test_syev_operations();
     test_gesvd_operations();
+    test_orgqr_ungqr_operations();
     test_sytrd_operations();
     test_gebrd_operations();
     test_ormlq_operations();
