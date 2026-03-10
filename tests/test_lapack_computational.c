@@ -259,6 +259,28 @@ extern void cblas_chetri(char uplo, int n, float  _Complex *a, int lda, const in
 extern void cblas_zhetri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
                          double _Complex *work, int *info);
 
+/* General tridiagonal factorization / solve (GTTRF / GTTRS) */
+extern int cblas_sgttrf(int layout, int n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info);
+extern int cblas_dgttrf(int layout, int n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info);
+extern int cblas_cgttrf(int layout, int n, float  _Complex *dl, float  _Complex *d, float  _Complex *du, float  _Complex *du2, int *ipiv, int *info);
+extern int cblas_zgttrf(int layout, int n, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *du2, int *ipiv, int *info);
+
+extern int cblas_sgttrs(int layout, int trans, int n, int nrhs, const float *dl, const float *d, const float *du, const float *du2, const int *ipiv, float *b, int ldb, int *info);
+extern int cblas_dgttrs(int layout, int trans, int n, int nrhs, const double *dl, const double *d, const double *du, const double *du2, const int *ipiv, double *b, int ldb, int *info);
+extern int cblas_cgttrs(int layout, int trans, int n, int nrhs, const float  _Complex *dl, const float  _Complex *d, const float  _Complex *du, const float  _Complex *du2, const int *ipiv, float  _Complex *b, int ldb, int *info);
+extern int cblas_zgttrs(int layout, int trans, int n, int nrhs, const double _Complex *dl, const double _Complex *d, const double _Complex *du, const double _Complex *du2, const int *ipiv, double _Complex *b, int ldb, int *info);
+
+/* SPD/HPD tridiagonal factorization / solve (PTTRF / PTTRS) */
+extern int cblas_spttrf(int layout, int n, float  *d, float  *e, int *info);
+extern int cblas_dpttrf(int layout, int n, double *d, double *e, int *info);
+extern int cblas_cpttrf(int layout, int n, float  *d, float  _Complex *e, int *info);
+extern int cblas_zpttrf(int layout, int n, double *d, double _Complex *e, int *info);
+
+extern int cblas_spttrs(int layout, int n, int nrhs, const float  *d, const float  *e, float  *b, int ldb, int *info);
+extern int cblas_dpttrs(int layout, int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info);
+extern int cblas_cpttrs(int layout, int uplo, int n, int nrhs, const float  *d, const float  _Complex *e, float  _Complex *b, int ldb, int *info);
+extern int cblas_zpttrs(int layout, int uplo, int n, int nrhs, const double *d, const double _Complex *e, double _Complex *b, int ldb, int *info);
+
 /* Test GETRF - LU factorization */
 static void test_getrf_operations(void) {
     TEST_SUITE("LAPACK Computational - GETRF (LU Factorization)");
@@ -1621,6 +1643,258 @@ static void test_hetrd_operations(void) {
     }
 }
 
+/* =========================================================================
+ * GTTRF / GTTRS: LU factorization and solve of general tridiagonal matrix.
+ * Uses Thomas method (no pivoting). ipiv[i] = i+1 always.
+ * Test matrix: A = tridiag(1,4,1) of size 3.
+ * 112 = CblasTrans (T), 111 = CblasNoTrans (N).
+ * ========================================================================= */
+static void test_gttrf_gttrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - GTTRF/GTTRS (General Tridiagonal Factor/Solve)");
+
+    /* --- SGTTRF: factor 3x3 tridiag(1,4,1) --- */
+    TEST_CASE("SGTTRF: factor n=3 tridiag(1,4,1), check info and first multiplier");
+    {
+        int n = 3, info = 0;
+        float dl[2] = {1.0f, 1.0f};
+        float d[3]  = {4.0f, 4.0f, 4.0f};
+        float du[2] = {1.0f, 1.0f};
+        float du2[1]; int ipiv[3];
+        int rc = cblas_sgttrf(102, n, dl, d, du, du2, ipiv, &info);
+        ASSERT_EQ_INT(rc, 0, "SGTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "SGTTRF info == 0");
+        /* multiplier = dl[0] = 1/4 = 0.25 */
+        ASSERT_TRUE(dl[0] > 0.249f && dl[0] < 0.251f, "SGTTRF dl[0] == 0.25");
+        /* updated diagonal d[1] = 4 - 0.25*1 = 3.75 */
+        ASSERT_TRUE(d[1] > 3.749f && d[1] < 3.751f, "SGTTRF d[1] == 3.75");
+    }
+
+    /* --- DGTTRF: same in double --- */
+    TEST_CASE("DGTTRF: factor n=3 tridiag(1,4,1), check info and d[1]");
+    {
+        int n = 3, info = 0;
+        double dl[2] = {1.0, 1.0};
+        double d[3]  = {4.0, 4.0, 4.0};
+        double du[2] = {1.0, 1.0};
+        double du2[1]; int ipiv[3];
+        int rc = cblas_dgttrf(102, n, dl, d, du, du2, ipiv, &info);
+        ASSERT_EQ_INT(rc, 0, "DGTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "DGTTRF info == 0");
+        ASSERT_EQ_DBL(d[1], 3.75, 1e-12, "DGTTRF d[1] == 3.75");
+    }
+
+    /* --- CGTTRF: n=1 single complex diagonal, info=0 --- */
+    TEST_CASE("CGTTRF: n=1 complex diagonal, info=0 (no work done)");
+    {
+        int n = 1, info = 0;
+        float _Complex d[1]; float _Complex du2_dummy[1]; int ipiv[1];
+        ((float*)&d[0])[0] = 3.0f; ((float*)&d[0])[1] = 0.0f;
+        int rc = cblas_cgttrf(102, n, NULL, d, NULL, du2_dummy, ipiv, &info);
+        ASSERT_EQ_INT(info, 0, "CGTTRF n=1 info==0");
+        (void)rc;
+    }
+
+    /* --- ZGTTRF: n=1 double complex, info=0 --- */
+    TEST_CASE("ZGTTRF: n=1 complex double diagonal, info=0");
+    {
+        int n = 1, info = 0;
+        double _Complex d[1]; double _Complex du2_dummy[1]; int ipiv[1];
+        ((double*)&d[0])[0] = 5.0; ((double*)&d[0])[1] = 0.0;
+        int rc = cblas_zgttrf(102, n, NULL, d, NULL, du2_dummy, ipiv, &info);
+        ASSERT_EQ_INT(info, 0, "ZGTTRF n=1 info==0");
+        (void)rc;
+    }
+
+    /* --- SGTTRS: solve A*x=b with n=3 tridiag(1,4,1), b=[5,6,5] -> x=[1,1,1] --- */
+    TEST_CASE("SGTTRS: solve n=3 A*x=[5,6,5] -> x=[1,1,1] (NoTrans)");
+    {
+        int n = 3, info = 0;
+        float dl[2] = {1.0f, 1.0f};
+        float d[3]  = {4.0f, 4.0f, 4.0f};
+        float du[2] = {1.0f, 1.0f};
+        float du2[1]; int ipiv[3];
+        cblas_sgttrf(102, n, dl, d, du, du2, ipiv, &info);
+        float b[3] = {5.0f, 6.0f, 5.0f};
+        int rc = cblas_sgttrs(102, 111 /*NoTrans*/, n, 1, dl, d, du, du2, ipiv, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "SGTTRS return == 0");
+        ASSERT_EQ_INT(info, 0, "SGTTRS info == 0");
+        ASSERT_TRUE(b[0] > 0.999f && b[0] < 1.001f, "SGTTRS x[0] == 1");
+        ASSERT_TRUE(b[1] > 0.999f && b[1] < 1.001f, "SGTTRS x[1] == 1");
+        ASSERT_TRUE(b[2] > 0.999f && b[2] < 1.001f, "SGTTRS x[2] == 1");
+    }
+
+    /* --- DGTTRS: same in double --- */
+    TEST_CASE("DGTTRS: solve n=3 A*x=[5,6,5] -> x=[1,1,1] (double)");
+    {
+        int n = 3, info = 0;
+        double dl[2] = {1.0, 1.0};
+        double d[3]  = {4.0, 4.0, 4.0};
+        double du[2] = {1.0, 1.0};
+        double du2[1]; int ipiv[3];
+        cblas_dgttrf(102, n, dl, d, du, du2, ipiv, &info);
+        double b[3] = {5.0, 6.0, 5.0};
+        int rc = cblas_dgttrs(102, 111, n, 1, dl, d, du, du2, ipiv, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "DGTTRS return == 0");
+        ASSERT_EQ_DBL(b[0], 1.0, 1e-12, "DGTTRS x[0] == 1");
+        ASSERT_EQ_DBL(b[1], 1.0, 1e-12, "DGTTRS x[1] == 1");
+        ASSERT_EQ_DBL(b[2], 1.0, 1e-12, "DGTTRS x[2] == 1");
+    }
+
+    /* --- CGTTRS: n=1 solve [2+0i]*x = [6+0i] -> x=[3+0i] --- */
+    TEST_CASE("CGTTRS: n=1 complex solve 2*x=6, x=3 (single complex)");
+    {
+        int n = 1, info = 0;
+        float _Complex d[1]; float _Complex du2_dummy[1]; int ipiv[1];
+        ((float*)&d[0])[0] = 2.0f; ((float*)&d[0])[1] = 0.0f;
+        int rc_f = cblas_cgttrf(102, n, NULL, d, NULL, du2_dummy, ipiv, &info);
+        float _Complex b[1]; ((float*)&b[0])[0] = 6.0f; ((float*)&b[0])[1] = 0.0f;
+        int rc = cblas_cgttrs(102, 111, n, 1, NULL, d, NULL, du2_dummy, ipiv, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "CGTTRS return == 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 2.999f && REALPARTF(b[0]) < 3.001f, "CGTTRS x[0].real == 3");
+        (void)rc_f;
+    }
+
+    /* --- ZGTTRS: n=1 double complex --- */
+    TEST_CASE("ZGTTRS: n=1 double complex solve 2*x=8, x=4");
+    {
+        int n = 1, info = 0;
+        double _Complex d[1]; double _Complex du2_dummy[1]; int ipiv[1];
+        ((double*)&d[0])[0] = 2.0; ((double*)&d[0])[1] = 0.0;
+        int rc_f = cblas_zgttrf(102, n, NULL, d, NULL, du2_dummy, ipiv, &info);
+        double _Complex b[1]; ((double*)&b[0])[0] = 8.0; ((double*)&b[0])[1] = 0.0;
+        int rc = cblas_zgttrs(102, 111, n, 1, NULL, d, NULL, du2_dummy, ipiv, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "ZGTTRS return == 0");
+        ASSERT_EQ_DBL(REALPARTD(b[0]), 4.0, 1e-12, "ZGTTRS x[0].real == 4");
+        (void)rc_f;
+    }
+}
+
+/* =========================================================================
+ * PTTRF / PTTRS: L*D*L^T/L^H factorization and solve for SPD/HPD tridiagonal.
+ * Real test matrix: A = tridiag(-1, 2, -1), n=3 (positive definite).
+ * Complex test: 1x1 or 2x2 HPD matrices.
+ * 122 = CblasLower (uplo).
+ * ========================================================================= */
+static void test_pttrf_pttrs_operations(void) {
+    TEST_SUITE("LAPACK Computational - PTTRF/PTTRS (SPD/HPD Tridiagonal Factor/Solve)");
+
+    /* --- SPTTRF: n=3 SPD tridiag(-1,2,-1) --- */
+    TEST_CASE("SPTTRF: n=3 tridiag(-1,2,-1) SPD factorization, check d[0]>0");
+    {
+        int n = 3, info = 0;
+        float d[3]  = {2.0f, 2.0f, 2.0f};
+        float e[2]  = {-1.0f, -1.0f};
+        int rc = cblas_spttrf(102, n, d, e, &info);
+        ASSERT_EQ_INT(rc, 0, "SPTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "SPTTRF info == 0");
+        ASSERT_TRUE(d[0] > 0.0f, "SPTTRF d[0] > 0 (SPD maintained)");
+        ASSERT_TRUE(d[1] > 0.0f, "SPTTRF d[1] > 0");
+        ASSERT_TRUE(d[2] > 0.0f, "SPTTRF d[2] > 0");
+        /* e[0] = -1/2 = -0.5 */
+        ASSERT_TRUE(e[0] > -0.501f && e[0] < -0.499f, "SPTTRF e[0] == -0.5");
+    }
+
+    /* --- DPTTRF: same in double --- */
+    TEST_CASE("DPTTRF: n=3 tridiag(-1,2,-1) SPD factorization, check d[1]");
+    {
+        int n = 3, info = 0;
+        double d[3]  = {2.0, 2.0, 2.0};
+        double e[2]  = {-1.0, -1.0};
+        int rc = cblas_dpttrf(102, n, d, e, &info);
+        ASSERT_EQ_INT(rc, 0, "DPTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "DPTTRF info == 0");
+        /* d[1] = 2 - (-1)^2/2 = 2 - 0.5 = 1.5 */
+        ASSERT_EQ_DBL(d[1], 1.5, 1e-12, "DPTTRF d[1] == 1.5");
+    }
+
+    /* --- CPTTRF: n=2 HPD tridiag, d_real=[4,3], e_complex=[1+i] --- */
+    TEST_CASE("CPTTRF: n=2 HPD d=[4,3] e=[1+i], verify d[1]=2.5");
+    {
+        int n = 2, info = 0;
+        float d[2] = {4.0f, 3.0f};
+        float _Complex e[1];
+        ((float*)&e[0])[0] = 1.0f;   /* real=1 */
+        ((float*)&e[0])[1] = 1.0f;   /* imag=1 */
+        int rc = cblas_cpttrf(102, n, d, e, &info);
+        ASSERT_EQ_INT(rc, 0, "CPTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "CPTTRF info == 0");
+        /* d[1] = 3 - |1+i|^2/4 = 3 - 2/4 = 2.5 */
+        ASSERT_TRUE(d[1] > 2.499f && d[1] < 2.501f, "CPTTRF d[1] == 2.5");
+    }
+
+    /* --- ZPTTRF: n=2 same in double precision --- */
+    TEST_CASE("ZPTTRF: n=2 HPD d=[4,3] e=[1+i] (double), verify d[1]=2.5");
+    {
+        int n = 2, info = 0;
+        double d[2] = {4.0, 3.0};
+        double _Complex e[1];
+        ((double*)&e[0])[0] = 1.0; ((double*)&e[0])[1] = 1.0;
+        int rc = cblas_zpttrf(102, n, d, e, &info);
+        ASSERT_EQ_INT(rc, 0, "ZPTTRF return == 0");
+        ASSERT_EQ_INT(info, 0, "ZPTTRF info == 0");
+        ASSERT_EQ_DBL(d[1], 2.5, 1e-12, "ZPTTRF d[1] == 2.5");
+    }
+
+    /* --- SPTTRS: n=3 solve tridiag(-1,2,-1)*x=[2,2,2] -> x=[3,4,3] --- */
+    TEST_CASE("SPTTRS: n=3 solve A*x=[2,2,2] -> x=[3,4,3]");
+    {
+        int n = 3, info = 0;
+        float d[3]  = {2.0f, 2.0f, 2.0f};
+        float e[2]  = {-1.0f, -1.0f};
+        cblas_spttrf(102, n, d, e, &info);
+        float b[3] = {2.0f, 2.0f, 2.0f};
+        int rc = cblas_spttrs(102, n, 1, d, e, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "SPTTRS return == 0");
+        ASSERT_EQ_INT(info, 0, "SPTTRS info == 0");
+        ASSERT_TRUE(b[0] > 2.999f && b[0] < 3.001f, "SPTTRS x[0] == 3");
+        ASSERT_TRUE(b[1] > 3.999f && b[1] < 4.001f, "SPTTRS x[1] == 4");
+        ASSERT_TRUE(b[2] > 2.999f && b[2] < 3.001f, "SPTTRS x[2] == 3");
+    }
+
+    /* --- DPTTRS: same in double --- */
+    TEST_CASE("DPTTRS: n=3 solve tridiag(-1,2,-1)*x=[2,2,2] -> x=[3,4,3] (double)");
+    {
+        int n = 3, info = 0;
+        double d[3]  = {2.0, 2.0, 2.0};
+        double e[2]  = {-1.0, -1.0};
+        cblas_dpttrf(102, n, d, e, &info);
+        double b[3] = {2.0, 2.0, 2.0};
+        int rc = cblas_dpttrs(102, n, 1, d, e, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "DPTTRS return == 0");
+        ASSERT_EQ_DBL(b[0], 3.0, 1e-12, "DPTTRS x[0] == 3");
+        ASSERT_EQ_DBL(b[1], 4.0, 1e-12, "DPTTRS x[1] == 4");
+        ASSERT_EQ_DBL(b[2], 3.0, 1e-12, "DPTTRS x[2] == 3");
+    }
+
+    /* --- CPTTRS: n=1 solve d=[2]*x=[6+2i] -> x=[3+1i] --- */
+    TEST_CASE("CPTTRS: n=1 complex solve 2*x=6+2i -> x=3+1i");
+    {
+        int n = 1, info = 0;
+        float d[1] = {2.0f};
+        float _Complex e_dummy[1];   /* empty, not used for n=1 */
+        cblas_cpttrf(102, n, d, e_dummy, &info);
+        float _Complex b[1];
+        ((float*)&b[0])[0] = 6.0f; ((float*)&b[0])[1] = 2.0f;
+        int rc = cblas_cpttrs(102, 122 /*Lower*/, n, 1, d, e_dummy, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "CPTTRS return == 0");
+        ASSERT_TRUE(REALPARTF(b[0]) > 2.999f && REALPARTF(b[0]) < 3.001f, "CPTTRS x[0].real == 3");
+    }
+
+    /* --- ZPTTRS: n=1 double complex solve 2*x=4+6i -> x=2+3i --- */
+    TEST_CASE("ZPTTRS: n=1 double complex solve 2*x=4+6i -> x=2+3i");
+    {
+        int n = 1, info = 0;
+        double d[1] = {2.0};
+        double _Complex e_dummy[1];
+        cblas_zpttrf(102, n, d, e_dummy, &info);
+        double _Complex b[1];
+        ((double*)&b[0])[0] = 4.0; ((double*)&b[0])[1] = 6.0;
+        int rc = cblas_zpttrs(102, 122, n, 1, d, e_dummy, b, n, &info);
+        ASSERT_EQ_INT(rc, 0, "ZPTTRS return == 0");
+        ASSERT_EQ_DBL(REALPARTD(b[0]), 2.0, 1e-12, "ZPTTRS x[0].real == 2");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -1654,6 +1928,8 @@ int main(int argc, char **argv) {
     test_sygv_hegv_operations();
     test_gehrd_operations();
     test_hetrd_operations();
+    test_gttrf_gttrs_operations();
+    test_pttrf_pttrs_operations();
 
     print_test_summary("LAPACK Computational");
 

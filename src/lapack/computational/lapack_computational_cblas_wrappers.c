@@ -347,19 +347,7 @@ FBR_EXPORT void cblas_cgtrfs(int *info) {
     cgtrfs(info);
 }
 
-/* cgttrf */
-/* Forward declaration */
-extern void cgttrf(int *info);
-FBR_EXPORT void cblas_cgttrf(int *info) {
-    cgttrf(info);
-}
-
-/* cgttrs */
-/* Forward declaration */
-extern void cgttrs(int *info);
-FBR_EXPORT void cblas_cgttrs(int *info) {
-    cgttrs(info);
-}
+/* cgttrf / cgttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* chbtrf */
 /* Forward declaration */
@@ -564,19 +552,7 @@ FBR_EXPORT void cblas_cptrfs(int *info) {
     cptrfs(info);
 }
 
-/* cpttrf */
-/* Forward declaration */
-extern void cpttrf(int *info);
-FBR_EXPORT void cblas_cpttrf(int *info) {
-    cpttrf(info);
-}
-
-/* cpttrs */
-/* Forward declaration */
-extern void cpttrs(int *info);
-FBR_EXPORT void cblas_cpttrs(int *info) {
-    cpttrs(info);
-}
+/* cpttrf / cpttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cspcon */
 /* Forward declaration */
@@ -1042,26 +1018,7 @@ FBR_EXPORT void cblas_dgtsv(int n, int nrhs, double *dl, double *d, double *du, 
     dgtsv_(&_n, &_nrhs, dl, d, du, b, &_ldb, info);
 }
 
-/* dgttrf */
-/* Forward declaration */
-extern void dgttrf(const int *n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info);
-FBR_EXPORT void cblas_dgttrf(int n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info) {
-    int _n = n;
-    dgttrf(&_n, dl, d, du, du2, ipiv, info);
-}
-
-/* dgttrs */
-/* Forward declaration */
-extern void dgttrs(const char *trans, const int *n, const int *nrhs, double *dl, double *d, double *du, double *du2,
-                   const int *ipiv, double *B, const int *ldb, int *info);
-FBR_EXPORT void cblas_dgttrs(char trans, int n, int nrhs, double *dl, double *d, double *du, double *du2,
-                             const int *ipiv, double *B, int ldb, int *info) {
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    dgttrs(&_trans, &_n, &_nrhs, dl, d, du, du2, ipiv, B, &_ldb, info);
-}
+/* dgttrf / dgttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dlabrd */
 /* Forward declaration */
@@ -1932,26 +1889,7 @@ FBR_EXPORT void cblas_sgtsv(int n, int nrhs, float *dl, float *d, float *du, flo
     sgtsv_(&_n, &_nrhs, dl, d, du, b, &_ldb, info);
 }
 
-/* sgttrf */
-/* Forward declaration */
-extern void sgttrf(const int *n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info);
-FBR_EXPORT void cblas_sgttrf(int n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info) {
-    int _n = n;
-    sgttrf(&_n, dl, d, du, du2, ipiv, info);
-}
-
-/* sgttrs */
-/* Forward declaration */
-extern void sgttrs(const char *trans, const int *n, const int *nrhs, float *dl, float *d, float *du, float *du2,
-                   const int *ipiv, float *B, const int *ldb, int *info);
-FBR_EXPORT void cblas_sgttrs(char trans, int n, int nrhs, float *dl, float *d, float *du, float *du2, const int *ipiv,
-                             float *B, int ldb, int *info) {
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    sgttrs(&_trans, &_n, &_nrhs, dl, d, du, du2, ipiv, B, &_ldb, info);
-}
+/* sgttrf / sgttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* slabrd */
 /* Forward declaration */
@@ -2824,19 +2762,7 @@ FBR_EXPORT void cblas_zgtrfs(int *info) {
     zgtrfs(info);
 }
 
-/* zgttrf */
-/* Forward declaration */
-extern void zgttrf(int *info);
-FBR_EXPORT void cblas_zgttrf(int *info) {
-    zgttrf(info);
-}
-
-/* zgttrs */
-/* Forward declaration */
-extern void zgttrs(int *info);
-FBR_EXPORT void cblas_zgttrs(int *info) {
-    zgttrs(info);
-}
+/* zgttrf / zgttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zhbtrf */
 /* Forward declaration */
@@ -3034,19 +2960,7 @@ FBR_EXPORT void cblas_zptrfs(int *info) {
     zptrfs(info);
 }
 
-/* zpttrf */
-/* Forward declaration */
-extern void zpttrf(int *info);
-FBR_EXPORT void cblas_zpttrf(int *info) {
-    zpttrf(info);
-}
-
-/* zpttrs */
-/* Forward declaration */
-extern void zpttrs(int *info);
-FBR_EXPORT void cblas_zpttrs(int *info) {
-    zpttrs(info);
-}
+/* zpttrf / zpttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zspcon */
 /* Forward declaration */
@@ -3384,45 +3298,7 @@ FBR_EXPORT void cblas_dsytrf(char uplo, int n, double *a, int lda,
     dsytrf_(&uplo, &_n, a, &_lda, ipiv, work, &_lwork, info);
 }
 
-/* spttrf - Positive definite tridiagonal factorization (single precision) */
-/* Forward declaration */
-extern void spttrf_(const int *n, float *d, float *e, int *info);
-FBR_EXPORT void cblas_spttrf(int n, float *d, float *e, int *info) {
-    int _n = n;
-    spttrf_(&_n, d, e, info);
-}
-
-/* dpttrf - Positive definite tridiagonal factorization (double precision) */
-/* Forward declaration */
-extern void dpttrf_(const int *n, double *d, double *e, int *info);
-FBR_EXPORT void cblas_dpttrf(int n, double *d, double *e, int *info) {
-    int _n = n;
-    dpttrf_(&_n, d, e, info);
-}
-
-/* spttrs - Solve positive definite tridiagonal system (single precision) */
-/* Forward declaration */
-extern void spttrs_(const int *n, const int *nrhs, const float *d, const float *e,
-                    float *B, const int *ldb, int *info);
-FBR_EXPORT void cblas_spttrs(int n, int nrhs, const float *d, const float *e,
-                              float *B, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    spttrs_(&_n, &_nrhs, d, e, B, &_ldb, info);
-}
-
-/* dpttrs - Solve positive definite tridiagonal system (double precision) */
-/* Forward declaration */
-extern void dpttrs_(const int *n, const int *nrhs, const double *d, const double *e,
-                    double *B, const int *ldb, int *info);
-FBR_EXPORT void cblas_dpttrs(int n, int nrhs, const double *d, const double *e,
-                              double *B, int ldb, int *info) {
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    dpttrs_(&_n, &_nrhs, d, e, B, &_ldb, info);
-}
+/* spttrf / dpttrf / spttrs / dpttrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sgtcon - Condition number estimate for general tridiagonal matrix (single) */
 /* Forward declaration */

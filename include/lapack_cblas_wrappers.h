@@ -186,6 +186,32 @@ FBR_EXPORT int cblas_chegv(int layout, int itype, char jobz, int uplo, int n,
 FBR_EXPORT int cblas_zhegv(int layout, int itype, char jobz, int uplo, int n,
                            double_complex *a, int lda, double_complex *b, int ldb, double *w);
 
+/* =========================================================================
+ * GTTRF / GTTRS: LU factorization and solve for general tridiagonal matrix.
+ * ========================================================================= */
+FBR_EXPORT int cblas_sgttrf(int layout, int n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info);
+FBR_EXPORT int cblas_dgttrf(int layout, int n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info);
+FBR_EXPORT int cblas_cgttrf(int layout, int n, float_complex *dl, float_complex *d, float_complex *du, float_complex *du2, int *ipiv, int *info);
+FBR_EXPORT int cblas_zgttrf(int layout, int n, double_complex *dl, double_complex *d, double_complex *du, double_complex *du2, int *ipiv, int *info);
+
+FBR_EXPORT int cblas_sgttrs(int layout, int trans, int n, int nrhs, const float *dl, const float *d, const float *du, const float *du2, const int *ipiv, float *b, int ldb, int *info);
+FBR_EXPORT int cblas_dgttrs(int layout, int trans, int n, int nrhs, const double *dl, const double *d, const double *du, const double *du2, const int *ipiv, double *b, int ldb, int *info);
+FBR_EXPORT int cblas_cgttrs(int layout, int trans, int n, int nrhs, const float_complex *dl, const float_complex *d, const float_complex *du, const float_complex *du2, const int *ipiv, float_complex *b, int ldb, int *info);
+FBR_EXPORT int cblas_zgttrs(int layout, int trans, int n, int nrhs, const double_complex *dl, const double_complex *d, const double_complex *du, const double_complex *du2, const int *ipiv, double_complex *b, int ldb, int *info);
+
+/* =========================================================================
+ * PTTRF / PTTRS: L*D*L^T/L^H factorization and solve for SPD/HPD tridiagonal.
+ * ========================================================================= */
+FBR_EXPORT int cblas_spttrf(int layout, int n, float  *d, float  *e, int *info);
+FBR_EXPORT int cblas_dpttrf(int layout, int n, double *d, double *e, int *info);
+FBR_EXPORT int cblas_cpttrf(int layout, int n, float  *d, float_complex  *e, int *info);
+FBR_EXPORT int cblas_zpttrf(int layout, int n, double *d, double_complex *e, int *info);
+
+FBR_EXPORT int cblas_spttrs(int layout, int n, int nrhs, const float  *d, const float  *e, float  *b, int ldb, int *info);
+FBR_EXPORT int cblas_dpttrs(int layout, int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info);
+FBR_EXPORT int cblas_cpttrs(int layout, int uplo, int n, int nrhs, const float  *d, const float_complex  *e, float_complex  *b, int ldb, int *info);
+FBR_EXPORT int cblas_zpttrs(int layout, int uplo, int n, int nrhs, const double *d, const double_complex *e, double_complex *b, int ldb, int *info);
+
 #ifdef __cplusplus
 }
 #endif

@@ -158,3 +158,107 @@ FBR_EXPORT int cblas_zunmqr(int layout, int side, int trans, int m, int n, int k
     (void)layout;
     return zunmqr_ref(fb_side_p(side), fb_trans_p(trans),  m,  n,  k,  a,  lda,  tau,  c,  ldc,  work,  lwork,  info);
 }
+
+/* ============================================================================
+   GTTRF — LU factorization of general tridiagonal matrix
+   ============================================================================ */
+
+int sgttrf_ref(int n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info);
+int dgttrf_ref(int n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info);
+int cgttrf_ref(int n, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *du2, int *ipiv, int *info);
+int zgttrf_ref(int n, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *du2, int *ipiv, int *info);
+
+FBR_EXPORT int cblas_sgttrf(int layout, int n, float *dl, float *d, float *du, float *du2, int *ipiv, int *info) {
+    (void)layout;
+    return sgttrf_ref(n, dl, d, du, du2, ipiv, info);
+}
+FBR_EXPORT int cblas_dgttrf(int layout, int n, double *dl, double *d, double *du, double *du2, int *ipiv, int *info) {
+    (void)layout;
+    return dgttrf_ref(n, dl, d, du, du2, ipiv, info);
+}
+FBR_EXPORT int cblas_cgttrf(int layout, int n, float_complex *dl, float_complex *d, float_complex *du, float_complex *du2, int *ipiv, int *info) {
+    (void)layout;
+    return cgttrf_ref(n, dl, d, du, du2, ipiv, info);
+}
+FBR_EXPORT int cblas_zgttrf(int layout, int n, double_complex *dl, double_complex *d, double_complex *du, double_complex *du2, int *ipiv, int *info) {
+    (void)layout;
+    return zgttrf_ref(n, dl, d, du, du2, ipiv, info);
+}
+
+/* ============================================================================
+   GTTRS — Solve tridiagonal system using GTTRF factors
+   ============================================================================ */
+
+int sgttrs_ref(char trans, int n, int nrhs, const float *dl, const float *d, const float *du, const float *du2, const int *ipiv, float *b, int ldb, int *info);
+int dgttrs_ref(char trans, int n, int nrhs, const double *dl, const double *d, const double *du, const double *du2, const int *ipiv, double *b, int ldb, int *info);
+int cgttrs_ref(char trans, int n, int nrhs, const float _Complex *dl, const float _Complex *d, const float _Complex *du, const float _Complex *du2, const int *ipiv, float _Complex *b, int ldb, int *info);
+int zgttrs_ref(char trans, int n, int nrhs, const double _Complex *dl, const double _Complex *d, const double _Complex *du, const double _Complex *du2, const int *ipiv, double _Complex *b, int ldb, int *info);
+
+FBR_EXPORT int cblas_sgttrs(int layout, int trans, int n, int nrhs, const float *dl, const float *d, const float *du, const float *du2, const int *ipiv, float *b, int ldb, int *info) {
+    (void)layout;
+    return sgttrs_ref(fb_trans_c(trans), n, nrhs, dl, d, du, du2, ipiv, b, ldb, info);
+}
+FBR_EXPORT int cblas_dgttrs(int layout, int trans, int n, int nrhs, const double *dl, const double *d, const double *du, const double *du2, const int *ipiv, double *b, int ldb, int *info) {
+    (void)layout;
+    return dgttrs_ref(fb_trans_c(trans), n, nrhs, dl, d, du, du2, ipiv, b, ldb, info);
+}
+FBR_EXPORT int cblas_cgttrs(int layout, int trans, int n, int nrhs, const float_complex *dl, const float_complex *d, const float_complex *du, const float_complex *du2, const int *ipiv, float_complex *b, int ldb, int *info) {
+    (void)layout;
+    return cgttrs_ref(fb_trans_c(trans), n, nrhs, dl, d, du, du2, ipiv, b, ldb, info);
+}
+FBR_EXPORT int cblas_zgttrs(int layout, int trans, int n, int nrhs, const double_complex *dl, const double_complex *d, const double_complex *du, const double_complex *du2, const int *ipiv, double_complex *b, int ldb, int *info) {
+    (void)layout;
+    return zgttrs_ref(fb_trans_c(trans), n, nrhs, dl, d, du, du2, ipiv, b, ldb, info);
+}
+
+/* ============================================================================
+   PTTRF — L*D*L^T/L^H factorization of SPD/HPD tridiagonal matrix
+   ============================================================================ */
+
+int spttrf_ref(int n, float *d, float *e, int *info);
+int dpttrf_ref(int n, double *d, double *e, int *info);
+int cpttrf_ref(int n, float *d, float _Complex *e, int *info);
+int zpttrf_ref(int n, double *d, double _Complex *e, int *info);
+
+FBR_EXPORT int cblas_spttrf(int layout, int n, float *d, float *e, int *info) {
+    (void)layout;
+    return spttrf_ref(n, d, e, info);
+}
+FBR_EXPORT int cblas_dpttrf(int layout, int n, double *d, double *e, int *info) {
+    (void)layout;
+    return dpttrf_ref(n, d, e, info);
+}
+FBR_EXPORT int cblas_cpttrf(int layout, int n, float *d, float_complex *e, int *info) {
+    (void)layout;
+    return cpttrf_ref(n, d, e, info);
+}
+FBR_EXPORT int cblas_zpttrf(int layout, int n, double *d, double_complex *e, int *info) {
+    (void)layout;
+    return zpttrf_ref(n, d, e, info);
+}
+
+/* ============================================================================
+   PTTRS — Solve SPD/HPD tridiagonal system using PTTRF factors
+   ============================================================================ */
+
+int spttrs_ref(int n, int nrhs, const float *d, const float *e, float *b, int ldb, int *info);
+int dpttrs_ref(int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info);
+int cpttrs_ref(char uplo, int n, int nrhs, const float *d, const float _Complex *e, float _Complex *b, int ldb, int *info);
+int zpttrs_ref(char uplo, int n, int nrhs, const double *d, const double _Complex *e, double _Complex *b, int ldb, int *info);
+
+FBR_EXPORT int cblas_spttrs(int layout, int n, int nrhs, const float *d, const float *e, float *b, int ldb, int *info) {
+    (void)layout;
+    return spttrs_ref(n, nrhs, d, e, b, ldb, info);
+}
+FBR_EXPORT int cblas_dpttrs(int layout, int n, int nrhs, const double *d, const double *e, double *b, int ldb, int *info) {
+    (void)layout;
+    return dpttrs_ref(n, nrhs, d, e, b, ldb, info);
+}
+FBR_EXPORT int cblas_cpttrs(int layout, int uplo, int n, int nrhs, const float *d, const float_complex *e, float_complex *b, int ldb, int *info) {
+    (void)layout;
+    return cpttrs_ref(fb_uplo_c(uplo), n, nrhs, d, e, b, ldb, info);
+}
+FBR_EXPORT int cblas_zpttrs(int layout, int uplo, int n, int nrhs, const double *d, const double_complex *e, double_complex *b, int ldb, int *info) {
+    (void)layout;
+    return zpttrs_ref(fb_uplo_c(uplo), n, nrhs, d, e, b, ldb, info);
+}
