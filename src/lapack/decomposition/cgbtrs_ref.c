@@ -63,14 +63,13 @@ LAPACK_KERNEL int cgbtrs_ref(char trans, int n, int kl, int ku, int nrhs,
 
     if (is_notrans) {
         /* Solve L*y = b (forward substitution) */
+        /* L[i,k] is stored at column k, row kl+ku+(i-k) in standard LAPACK band storage */
         for (i = 0; i < n; i++) {
             int i_start = (i > kl) ? (i - kl) : 0;
             for (j = 0; j < nrhs; j++) {
                 for (k = i_start; k < i; k++) {
-                    int band_idx = kl + ku + k - i;
-                    if (band_idx >= 0) {
-                        B[i + j * ldb] -= AB[band_idx + i * ldab] * B[k + j * ldb];
-                    }
+                    int band_idx = kl + ku + i - k;  /* positive offset, below diagonal */
+                    B[i + j * ldb] -= AB[band_idx + k * ldab] * B[k + j * ldb];  /* col k */
                 }
             }
         }
@@ -106,14 +105,13 @@ LAPACK_KERNEL int cgbtrs_ref(char trans, int n, int kl, int ku, int nrhs,
         }
 
         /* Transpose: Solve L^T*x = y (backward substitution) */
+        /* L[k,i] for k>i stored at column i, row kl+ku+(k-i) */
         for (i = n - 1; i >= 0; i--) {
-            int i_start = (i > kl) ? (i - kl) : 0;
+            int i_end = (i + kl < n) ? (i + kl) : (n - 1);
             for (j = 0; j < nrhs; j++) {
-                for (k = i_start; k < i; k++) {
-                    int band_idx = kl + ku + k - i;
-                    if (band_idx >= 0) {
-                        B[i + j * ldb] -= AB[band_idx + i * ldab] * B[k + j * ldb];
-                    }
+                for (k = i + 1; k <= i_end; k++) {
+                    int band_idx = kl + ku + k - i;  /* positive offset, below diag of col i */
+                    B[i + j * ldb] -= AB[band_idx + i * ldab] * B[k + j * ldb];  /* col i */
                 }
             }
         }
@@ -135,15 +133,14 @@ LAPACK_KERNEL int cgbtrs_ref(char trans, int n, int kl, int ku, int nrhs,
         }
 
         /* Conjugate transpose: Solve L^H*x = y */
+        /* L[k,i] for k>i stored at column i, row kl+ku+(k-i) */
         for (i = n - 1; i >= 0; i--) {
-            int i_start = (i > kl) ? (i - kl) : 0;
+            int i_end = (i + kl < n) ? (i + kl) : (n - 1);
             for (j = 0; j < nrhs; j++) {
-                for (k = i_start; k < i; k++) {
+                for (k = i + 1; k <= i_end; k++) {
                     int band_idx = kl + ku + k - i;
-                    if (band_idx >= 0) {
-                        elem = conjf(AB[band_idx + i * ldab]);
-                        B[i + j * ldb] -= elem * B[k + j * ldb];
-                    }
+                    elem = conjf(AB[band_idx + i * ldab]);
+                    B[i + j * ldb] -= elem * B[k + j * ldb];
                 }
             }
         }

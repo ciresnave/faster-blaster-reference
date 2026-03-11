@@ -110,6 +110,37 @@ extern void cblas_sgbsv(int n, int kl, int ku, int nrhs, float *ab, int ldab, in
 extern void cblas_dgbsv(int n, int kl, int ku, int nrhs, double *ab, int ldab, int *ipiv, double *b, int ldb,
                         int *info);
 
+/* General eigenvalue: SGEEV (single precision, no work needed in CBLAS wrapper) */
+extern int cblas_sgeev(int layout, char jobvl, char jobvr, int n,
+                       float *a, int lda, float *wr, float *wi,
+                       float *vl, int ldvl, float *vr, int ldvr);
+
+/* Generalized symmetric/Hermitian eigenvalue: SSYGV/DSYGV/CHEGV/ZHEGV */
+extern int cblas_ssygv(int layout, int itype, char jobz, int uplo, int n,
+                       float *a, int lda, float *b, int ldb, float *w);
+extern int cblas_dsygv(int layout, int itype, char jobz, int uplo, int n,
+                       double *a, int lda, double *b, int ldb, double *w);
+extern int cblas_chegv(int layout, int itype, char jobz, int uplo, int n,
+                       float _Complex *a, int lda, float _Complex *b, int ldb, float *w);
+extern int cblas_zhegv(int layout, int itype, char jobz, int uplo, int n,
+                       double _Complex *a, int lda, double _Complex *b, int ldb, double *w);
+
+/* Complex banded solvers: CGBSV/ZGBSV */
+extern void cblas_cgbsv(int n, int kl, int ku, int nrhs,
+                        float _Complex *ab, int ldab, int *ipiv,
+                        float _Complex *b, int ldb, int *info);
+extern void cblas_zgbsv(int n, int kl, int ku, int nrhs,
+                        double _Complex *ab, int ldab, int *ipiv,
+                        double _Complex *b, int ldb, int *info);
+
+/* Complex SVD: CGESVD/ZGESVD */
+extern int cblas_cgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        float _Complex *a, int lda, float *s,
+                        float _Complex *u, int ldu, float _Complex *vt, int ldvt, float *superb);
+extern int cblas_zgesvd(int layout, char jobu, char jobvt, int m, int n,
+                        double _Complex *a, int lda, double *s,
+                        double _Complex *u, int ldu, double _Complex *vt, int ldvt, double *superb);
+
 /* Test GESV - Linear system solver */
 static void test_gesv_operations(void) {
     TEST_SUITE("LAPACK Drivers - GESV (Linear System Solver)");
@@ -913,6 +944,168 @@ static void test_gels_gbsv_operations(void) {
     }
 }
 
+/* ==========================================================================
+ * Extended: SGEEV / SSYGV / DSYGV / CHEGV / ZHEGV / CGBSV / ZGBSV /
+ *           CGESVD / ZGESVD
+ * ========================================================================== */
+static void test_geev_sygv_extended(void) {
+    TEST_SUITE("LAPACK Drivers - SGEEV/SYGV/HEGV/CGBSV/CGESVD (Extended)");
+
+    /* SGEEV: 2x2 diagonal A = diag(1,2) => eigenvalues [1,2], wi=[0,0] */
+    TEST_CASE("SGEEV jobvl='N' jobvr='N': diag([1,2]) => wr sorted [1,2], wi=[0,0]");
+    {
+        /* Column-major: A[0][0]=1, A[1][1]=2 => a = {1,0,0,2} */
+        float a[4] = {1.0f, 0.0f, 0.0f, 2.0f};
+        float wr[2] = {0.0f, 0.0f};
+        float wi[2] = {0.0f, 0.0f};
+        int ret = cblas_sgeev(0, 'N', 'N', 2, a, 2, wr, wi, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(ret, 0, "SGEEV: info==0");
+        float ev0 = (wr[0] < wr[1]) ? wr[0] : wr[1];
+        float ev1 = (wr[0] < wr[1]) ? wr[1] : wr[0];
+        ASSERT_TRUE(fabsf(ev0 - 1.0f) < 1e-5f, "SGEEV: smaller eigenvalue=1.0");
+        ASSERT_TRUE(fabsf(ev1 - 2.0f) < 1e-5f, "SGEEV: larger eigenvalue=2.0");
+        ASSERT_TRUE(fabsf(wi[0]) < 1e-5f, "SGEEV: wi[0]=0");
+        ASSERT_TRUE(fabsf(wi[1]) < 1e-5f, "SGEEV: wi[1]=0");
+    }
+
+    /* SSYGV: A=diag(2,6), B=diag(1,2), itype=1 => eigenvalues [2,3] (A*x=lam*B*x) */
+    TEST_CASE("SSYGV itype=1 jobz='N' uplo=Upper: diag([2,6]) vs diag([1,2]) => w=[2,3]");
+    {
+        float a[4] = {2.0f, 0.0f, 0.0f, 6.0f};
+        float b[4] = {1.0f, 0.0f, 0.0f, 2.0f};
+        float w[2] = {0.0f, 0.0f};
+        int ret = cblas_ssygv(0, 1, 'N', 121, 2, a, 2, b, 2, w);
+        ASSERT_EQ_INT(ret, 0, "SSYGV: info==0");
+        ASSERT_TRUE(fabsf(w[0] - 2.0f) < 1e-5f, "SSYGV: w[0]=2.0");
+        ASSERT_TRUE(fabsf(w[1] - 3.0f) < 1e-5f, "SSYGV: w[1]=3.0");
+    }
+
+    /* DSYGV: same as SSYGV in double precision */
+    TEST_CASE("DSYGV itype=1 jobz='N' uplo=Upper: diag([2,6]) vs diag([1,2]) => w=[2,3]");
+    {
+        double a[4] = {2.0, 0.0, 0.0, 6.0};
+        double b[4] = {1.0, 0.0, 0.0, 2.0};
+        double w[2] = {0.0, 0.0};
+        int ret = cblas_dsygv(0, 1, 'N', 121, 2, a, 2, b, 2, w);
+        ASSERT_EQ_INT(ret, 0, "DSYGV: info==0");
+        ASSERT_TRUE(fabs(w[0] - 2.0) < 1e-12, "DSYGV: w[0]=2.0");
+        ASSERT_TRUE(fabs(w[1] - 3.0) < 1e-12, "DSYGV: w[1]=3.0");
+    }
+
+    /* CHEGV: A=diag(2+0i,5+0i), B=I, itype=1 => eigenvalues [2,5] */
+    TEST_CASE("CHEGV itype=1 jobz='N' uplo=Upper: diag([2,5]) vs I => w=[2,5]");
+    {
+        float _Complex a[4] = {
+            MAKE_CFLOAT(2.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f),
+            MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(5.0f, 0.0f)
+        };
+        float _Complex b[4] = {
+            MAKE_CFLOAT(1.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f),
+            MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(1.0f, 0.0f)
+        };
+        float w[2] = {0.0f, 0.0f};
+        int ret = cblas_chegv(0, 1, 'N', 121, 2, a, 2, b, 2, w);
+        ASSERT_EQ_INT(ret, 0, "CHEGV: info==0");
+        ASSERT_TRUE(fabsf(w[0] - 2.0f) < 1e-5f, "CHEGV: w[0]=2.0");
+        ASSERT_TRUE(fabsf(w[1] - 5.0f) < 1e-5f, "CHEGV: w[1]=5.0");
+    }
+
+    /* ZHEGV: A=diag(3+0i,7+0i), B=I, itype=1 => eigenvalues [3,7] */
+    TEST_CASE("ZHEGV itype=1 jobz='N' uplo=Upper: diag([3,7]) vs I => w=[3,7]");
+    {
+        double _Complex a[4] = {
+            MAKE_CDOUBLE(3.0, 0.0), MAKE_CDOUBLE(0.0, 0.0),
+            MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(7.0, 0.0)
+        };
+        double _Complex b[4] = {
+            MAKE_CDOUBLE(1.0, 0.0), MAKE_CDOUBLE(0.0, 0.0),
+            MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(1.0, 0.0)
+        };
+        double w[2] = {0.0, 0.0};
+        int ret = cblas_zhegv(0, 1, 'N', 121, 2, a, 2, b, 2, w);
+        ASSERT_EQ_INT(ret, 0, "ZHEGV: info==0");
+        ASSERT_TRUE(fabs(w[0] - 3.0) < 1e-12, "ZHEGV: w[0]=3.0");
+        ASSERT_TRUE(fabs(w[1] - 7.0) < 1e-12, "ZHEGV: w[1]=7.0");
+    }
+
+    /* CGBSV: complex banded (same tridiagonal as SGBSV, real-valued data)
+     * A = [[4,1,0],[1,4,1],[0,1,4]], b=[5+0i,6+0i,5+0i] => x=[1+0i,1+0i,1+0i] */
+    TEST_CASE("CGBSV: 3x3 complex tridiag [[4,1,0],[1,4,1],[0,1,4]], b=[5,6,5]+0i => x=[1,1,1]+0i");
+    {
+        float _Complex ab[12] = {
+            MAKE_CFLOAT(0.0f,0.0f), MAKE_CFLOAT(0.0f,0.0f),
+            MAKE_CFLOAT(4.0f,0.0f), MAKE_CFLOAT(1.0f,0.0f),
+            MAKE_CFLOAT(0.0f,0.0f), MAKE_CFLOAT(1.0f,0.0f),
+            MAKE_CFLOAT(4.0f,0.0f), MAKE_CFLOAT(1.0f,0.0f),
+            MAKE_CFLOAT(0.0f,0.0f), MAKE_CFLOAT(1.0f,0.0f),
+            MAKE_CFLOAT(4.0f,0.0f), MAKE_CFLOAT(0.0f,0.0f)
+        };
+        float _Complex b[3] = {
+            MAKE_CFLOAT(5.0f,0.0f), MAKE_CFLOAT(6.0f,0.0f), MAKE_CFLOAT(5.0f,0.0f)
+        };
+        int ipiv[3] = {0};
+        int info = 0;
+        cblas_cgbsv(3, 1, 1, 1, ab, 4, ipiv, b, 3, &info);
+        ASSERT_EQ_INT(info, 0, "CGBSV: info==0");
+        ASSERT_TRUE(cabsf(b[0] - MAKE_CFLOAT(1.0f, 0.0f)) < 1e-5f, "CGBSV: x[0]=1+0i");
+        ASSERT_TRUE(cabsf(b[1] - MAKE_CFLOAT(1.0f, 0.0f)) < 1e-5f, "CGBSV: x[1]=1+0i");
+        ASSERT_TRUE(cabsf(b[2] - MAKE_CFLOAT(1.0f, 0.0f)) < 1e-5f, "CGBSV: x[2]=1+0i");
+    }
+
+    /* ZGBSV: double complex banded (same tridiagonal, real-valued data) */
+    TEST_CASE("ZGBSV: 3x3 complex tridiag [[4,1,0],[1,4,1],[0,1,4]], b=[5,6,5]+0i => x=[1,1,1]+0i");
+    {
+        double _Complex ab[12] = {
+            MAKE_CDOUBLE(0.0,0.0), MAKE_CDOUBLE(0.0,0.0),
+            MAKE_CDOUBLE(4.0,0.0), MAKE_CDOUBLE(1.0,0.0),
+            MAKE_CDOUBLE(0.0,0.0), MAKE_CDOUBLE(1.0,0.0),
+            MAKE_CDOUBLE(4.0,0.0), MAKE_CDOUBLE(1.0,0.0),
+            MAKE_CDOUBLE(0.0,0.0), MAKE_CDOUBLE(1.0,0.0),
+            MAKE_CDOUBLE(4.0,0.0), MAKE_CDOUBLE(0.0,0.0)
+        };
+        double _Complex b[3] = {
+            MAKE_CDOUBLE(5.0,0.0), MAKE_CDOUBLE(6.0,0.0), MAKE_CDOUBLE(5.0,0.0)
+        };
+        int ipiv[3] = {0};
+        int info = 0;
+        cblas_zgbsv(3, 1, 1, 1, ab, 4, ipiv, b, 3, &info);
+        ASSERT_EQ_INT(info, 0, "ZGBSV: info==0");
+        ASSERT_TRUE(cabs(b[0] - MAKE_CDOUBLE(1.0, 0.0)) < 1e-12, "ZGBSV: x[0]=1+0i");
+        ASSERT_TRUE(cabs(b[1] - MAKE_CDOUBLE(1.0, 0.0)) < 1e-12, "ZGBSV: x[1]=1+0i");
+        ASSERT_TRUE(cabs(b[2] - MAKE_CDOUBLE(1.0, 0.0)) < 1e-12, "ZGBSV: x[2]=1+0i");
+    }
+
+    /* CGESVD: complex 2x2 diagonal [[3+0i,0],[0,2+0i]] => singular values [3,2] */
+    TEST_CASE("CGESVD jobu='N' jobvt='N': complex diag([3,2]) => s=[3,2]");
+    {
+        float _Complex a[4] = {
+            MAKE_CFLOAT(3.0f,0.0f), MAKE_CFLOAT(0.0f,0.0f),
+            MAKE_CFLOAT(0.0f,0.0f), MAKE_CFLOAT(2.0f,0.0f)
+        };
+        float s[2] = {0.0f, 0.0f};
+        float superb[1] = {0.0f};
+        int ret = cblas_cgesvd(0, 'N', 'N', 2, 2, a, 2, s, NULL, 1, NULL, 2, superb);
+        ASSERT_EQ_INT(ret, 0, "CGESVD: info==0");
+        ASSERT_TRUE(fabsf(s[0] - 3.0f) < 1e-5f, "CGESVD: s[0]=3.0");
+        ASSERT_TRUE(fabsf(s[1] - 2.0f) < 1e-5f, "CGESVD: s[1]=2.0");
+    }
+
+    /* ZGESVD: double complex 2x2 diagonal [[4+0i,0],[0,1+0i]] => singular values [4,1] */
+    TEST_CASE("ZGESVD jobu='N' jobvt='N': complex diag([4,1]) => s=[4,1]");
+    {
+        double _Complex a[4] = {
+            MAKE_CDOUBLE(4.0,0.0), MAKE_CDOUBLE(0.0,0.0),
+            MAKE_CDOUBLE(0.0,0.0), MAKE_CDOUBLE(1.0,0.0)
+        };
+        double s[2] = {0.0, 0.0};
+        double superb[1] = {0.0};
+        int ret = cblas_zgesvd(0, 'N', 'N', 2, 2, a, 2, s, NULL, 1, NULL, 2, superb);
+        ASSERT_EQ_INT(ret, 0, "ZGESVD: info==0");
+        ASSERT_TRUE(fabs(s[0] - 4.0) < 1e-10, "ZGESVD: s[0]=4.0");
+        ASSERT_TRUE(fabs(s[1] - 1.0) < 1e-10, "ZGESVD: s[1]=1.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -930,6 +1123,7 @@ int main(int argc, char **argv) {
     test_syev_heev_operations();
     test_gesvd_gesdd_operations();
     test_gels_gbsv_operations();
+    test_geev_sygv_extended();
 
     print_test_summary("LAPACK Drivers");
 

@@ -953,20 +953,34 @@ FBR_EXPORT void zgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
  * ScaLAPACK batch 2 stubs: banded LU, generalized eigen, sym-indef solve
  * ======================================================================== */
 
+/* Forward declarations for cgbtrf_/cgbtrs_/zgbtrf_/zgbtrs_ */
+extern void cgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
+                    float_complex *ab, const int *ldab, int *ipiv, int *info);
+extern void cgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+                    const int *nrhs, const float_complex *ab, const int *ldab,
+                    const int *ipiv, float_complex *b, const int *ldb, int *info);
+extern void zgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
+                    double_complex *ab, const int *ldab, int *ipiv, int *info);
+extern void zgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+                    const int *nrhs, const double_complex *ab, const int *ldab,
+                    const int *ipiv, double_complex *b, const int *ldb, int *info);
+
 FBR_EXPORT void cgbsv_(int *n, int *kl, int *ku, int *nrhs,
             float_complex *ab, int *ldab, int *ipiv,
             float_complex *b, int *ldb, int *info) {
-    (void)n; (void)kl; (void)ku; (void)nrhs;
-    (void)ab; (void)ldab; (void)ipiv; (void)b; (void)ldb;
-    if (info) *info = 0;
+    const char trans = 'N';
+    cgbtrf_(n, n, kl, ku, ab, ldab, ipiv, info);
+    if (*info != 0) return;
+    cgbtrs_(&trans, n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void zgbsv_(int *n, int *kl, int *ku, int *nrhs,
             double_complex *ab, int *ldab, int *ipiv,
             double_complex *b, int *ldb, int *info) {
-    (void)n; (void)kl; (void)ku; (void)nrhs;
-    (void)ab; (void)ldab; (void)ipiv; (void)b; (void)ldb;
-    if (info) *info = 0;
+    const char trans = 'N';
+    zgbtrf_(n, n, kl, ku, ab, ldab, ipiv, info);
+    if (*info != 0) return;
+    zgbtrs_(&trans, n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void ssygv_(int *itype, const char *jobz, const char *uplo, int *n,

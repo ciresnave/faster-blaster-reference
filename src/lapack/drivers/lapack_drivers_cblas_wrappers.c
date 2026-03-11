@@ -715,6 +715,23 @@ FBR_EXPORT void cblas_cbdsdc(void) {
     cbdsdc();
 }
 
+/* cgbsv */
+/* Forward declaration */
+extern void cgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   float _Complex *ab, int *ldab, int *ipiv,
+                   float _Complex *b, int *ldb, int *info);
+FBR_EXPORT void cblas_cgbsv(int n, int kl, int ku, int nrhs,
+                             float _Complex *ab, int ldab, int *ipiv,
+                             float _Complex *b, int ldb, int *info) {
+    int _n = n;
+    int _kl = kl;
+    int _ku = ku;
+    int _nrhs = nrhs;
+    int _ldab = ldab;
+    int _ldb = ldb;
+    cgbsv_(&_n, &_kl, &_ku, &_nrhs, ab, &_ldab, ipiv, b, &_ldb, info);
+}
+
 /* cgbsvx */
 /* Forward declaration */
 FBR_EXPORT void cblas_cgbsvx(char fact, char trans, int n, int kl, int ku, int nrhs, float _Complex *ab, int ldab, float _Complex *afb, int ldafb, int *ipiv, char equed, float *r_vec, float *c_vec, float _Complex *b, int ldb, float _Complex *x, int *ldx, float rcond, float *ferr, float *berr, float _Complex *work, float *rwork, int *iwork, int *info) {
@@ -2151,6 +2168,23 @@ int cblas_strevc(char side, char howmny, int *select, int n, float *t, int ldt, 
 extern void zbdsdc(void);
 FBR_EXPORT void cblas_zbdsdc(void) {
     zbdsdc();
+}
+
+/* zgbsv */
+/* Forward declaration */
+extern void zgbsv_(int *n, int *kl, int *ku, int *nrhs,
+                   double _Complex *ab, int *ldab, int *ipiv,
+                   double _Complex *b, int *ldb, int *info);
+FBR_EXPORT void cblas_zgbsv(int n, int kl, int ku, int nrhs,
+                             double _Complex *ab, int ldab, int *ipiv,
+                             double _Complex *b, int ldb, int *info) {
+    int _n = n;
+    int _kl = kl;
+    int _ku = ku;
+    int _nrhs = nrhs;
+    int _ldab = ldab;
+    int _ldb = ldb;
+    zgbsv_(&_n, &_kl, &_ku, &_nrhs, ab, &_ldab, ipiv, b, &_ldb, info);
 }
 
 /* zgbsvx */

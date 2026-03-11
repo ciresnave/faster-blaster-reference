@@ -116,7 +116,7 @@ void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              float _Complex *work, float *rwork, int *iwork, int *info);
 void cgbtrf(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,
              int *info);
-void cgbtrs(int *info);
+void cgbtrs(const char *trans, const int *n, const int *kl, const int *ku, const int *nrhs, const float _Complex *AB, const int *ldab, const int *ipiv, float _Complex *B, const int *ldb, int *info);
 void cgebak(int *info);
 void cgebal(int *info);
 void cgebd2(int *info);
@@ -567,7 +567,7 @@ void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb,
              double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
              double _Complex *work, double *rwork, int *iwork, int *info);
-void zgbtrs(int *info);
+void zgbtrs(const char *trans, const int *n, const int *kl, const int *ku, const int *nrhs, const double _Complex *AB, const int *ldab, const int *ipiv, double _Complex *B, const int *ldb, int *info);
 void zgebak(int *info);
 void zgebal(int *info);
 void zgebd2(int *info);
@@ -760,7 +760,7 @@ void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              float _Complex *work, float *rwork, int *iwork, int *info);
 void cgbtrf(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv,
              int *info);
-void cgbtrs(int *info);
+void cgbtrs(const char *trans, const int *n, const int *kl, const int *ku, const int *nrhs, const float _Complex *AB, const int *ldab, const int *ipiv, float _Complex *B, const int *ldb, int *info);
 void cgebak(int *info);
 void cgebal(int *info);
 void cgebd2(int *info);
@@ -1211,7 +1211,7 @@ void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb,
              double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
              double _Complex *work, double *rwork, int *iwork, int *info);
-void zgbtrs(int *info);
+void zgbtrs(const char *trans, const int *n, const int *kl, const int *ku, const int *nrhs, const double _Complex *AB, const int *ldab, const int *ipiv, double _Complex *B, const int *ldb, int *info);
 void zgebak(int *info);
 void zgebal(int *info);
 void zgebd2(int *info);
