@@ -99,62 +99,79 @@ int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int
                 double aii = (__real__ a[i + (((long)i) * ((long)lda))]);
                 double ajj = (__real__ a[j + (((long)j) * ((long)lda))]);
                 double _Complex aij = a[i + (((long)j) * ((long)lda))];
-                
-                if (((__real__ aij) != 0.0) || ((__imag__ aij) != 0.0)) {
-                    // Compute Givens rotation angle
-                    double diff = ajj - aii;
-                    double theta = 0.5 * atan(2.0 * (__real__ aij) / (diff + 1e-20));
-                    double c = cos(theta);
-                    double s = sin(theta);
-                    
-                    // Rotate A: A' = G^H * A * G
-                    for (int k = 0; k < n; k++) {
-                        if (k != i && k != j) {
-                            double _Complex aik = a[i + (((long)k) * ((long)lda))];
-                            double _Complex ajk = a[j + (((long)k) * ((long)lda))];
-                            
-                            double re_ik = (c * (__real__ aik)) - (s * (__real__ ajk));
-                            double im_ik = (c * (__imag__ aik)) - (s * (__imag__ ajk));
-                            double re_jk = (s * (__real__ aik)) + (c * (__real__ ajk));
-                            double im_jk = (s * (__imag__ aik)) + (c * (__imag__ ajk));
-                            
-                            (__real__ a[i + (((long)k) * ((long)lda))]) = re_ik;
-                            (__imag__ a[i + (((long)k) * ((long)lda))]) = im_ik;
-                            (__real__ a[k + (((long)i) * ((long)lda))]) = re_ik;
-                            (__imag__ a[k + (((long)i) * ((long)lda))]) = -(im_ik);
-                            (__real__ a[j + (((long)k) * ((long)lda))]) = re_jk;
-                            (__imag__ a[j + (((long)k) * ((long)lda))]) = im_jk;
-                            (__real__ a[k + (((long)j) * ((long)lda))]) = re_jk;
-                            (__imag__ a[k + (((long)j) * ((long)lda))]) = -(im_jk);
-                        }
+
+                double mag_aij = sqrt(((__real__ aij) * (__real__ aij)) + ((__imag__ aij) * (__imag__ aij)));
+                if (mag_aij < 1e-20) {
+                    continue;
+                }
+
+                /* Complex Jacobi: use |a_ij| for rotation angle, factor out phase */
+                double diff = ajj - aii;
+                double theta = 0.5 * atan2(2.0 * mag_aij, diff);
+                double c = cos(theta);
+                double s = sin(theta);
+
+                /* phase = a_ij / |a_ij| = e^(i*phi) */
+                double phase_re = (__real__ aij) / mag_aij;
+                double phase_im = (__imag__ aij) / mag_aij;
+
+                /* Rotate rows/cols k != i, k != j:
+                 *   new A[i,k] =  c * A[i,k] - conj(phase)*s * A[j,k]
+                 *   new A[j,k] =  phase*s * A[i,k] + c * A[j,k]
+                 * and Hermitian conjugates for A[k,i], A[k,j]. */
+                for (int k = 0; k < n; k++) {
+                    if (k != i && k != j) {
+                        double _Complex aik = a[i + (((long)k) * ((long)lda))];
+                        double _Complex ajk = a[j + (((long)k) * ((long)lda))];
+
+                        double re_ik =
+                            (c * (__real__ aik)) - (s * ((phase_re * (__real__ ajk)) + (phase_im * (__imag__ ajk))));
+                        double im_ik =
+                            (c * (__imag__ aik)) - (s * ((phase_re * (__imag__ ajk)) - (phase_im * (__real__ ajk))));
+                        double re_jk =
+                            (s * ((phase_re * (__real__ aik)) - (phase_im * (__imag__ aik)))) + (c * (__real__ ajk));
+                        double im_jk =
+                            (s * ((phase_re * (__imag__ aik)) + (phase_im * (__real__ aik)))) + (c * (__imag__ ajk));
+
+                        (__real__ a[i + (((long)k) * ((long)lda))]) = re_ik;
+                        (__imag__ a[i + (((long)k) * ((long)lda))]) = im_ik;
+                        (__real__ a[k + (((long)i) * ((long)lda))]) = re_ik;
+                        (__imag__ a[k + (((long)i) * ((long)lda))]) = -(im_ik);
+                        (__real__ a[j + (((long)k) * ((long)lda))]) = re_jk;
+                        (__imag__ a[j + (((long)k) * ((long)lda))]) = im_jk;
+                        (__real__ a[k + (((long)j) * ((long)lda))]) = re_jk;
+                        (__imag__ a[k + (((long)j) * ((long)lda))]) = -(im_jk);
                     }
-                    
-                    // Update diagonal (should become more diagonal)
-                    (__real__ a[i + (((long)i) * ((long)lda))]) = (c * c * aii) + (s * s * ajj);
-                    (__imag__ a[i + (((long)i) * ((long)lda))]) = 0.0;
-                    (__real__ a[j + (((long)j) * ((long)lda))]) = (s * s * aii) + (c * c * ajj);
-                    (__imag__ a[j + (((long)j) * ((long)lda))]) = 0.0;
-                    (__real__ a[i + (((long)j) * ((long)lda))]) = 0.0;
-                    (__imag__ a[i + (((long)j) * ((long)lda))]) = 0.0;
-                    (__real__ a[j + (((long)i) * ((long)lda))]) = 0.0;
-                    (__imag__ a[j + (((long)i) * ((long)lda))]) = 0.0;
-                    
-                    // Rotate eigenvectors
-                    if (*jobz == 'V') {
-                        for (int k = 0; k < n; k++) {
-                            double _Complex zki = z[k + (((long)i) * ((long)ldz))];
-                            double _Complex zkj = z[k + (((long)j) * ((long)ldz))];
-                            
-                            double re = (c * (__real__ zki)) - (s * (__real__ zkj));
-                            double im = (c * (__imag__ zki)) - (s * (__imag__ zkj));
-                            (__real__ z[k + (((long)i) * ((long)ldz))]) = re;
-                            (__imag__ z[k + (((long)i) * ((long)ldz))]) = im;
-                            
-                            re = (s * (__real__ zki)) + (c * (__real__ zkj));
-                            im = (s * (__imag__ zki)) + (c * (__imag__ zkj));
-                            (__real__ z[k + (((long)j) * ((long)ldz))]) = re;
-                            (__imag__ z[k + (((long)j) * ((long)ldz))]) = im;
-                        }
+                }
+
+                /* Update diagonal elements: uses |a_ij| (real quantity) */
+                (__real__ a[i + (((long)i) * ((long)lda))]) = ((c * c * aii) + (s * s * ajj)) - (2.0 * c * s * mag_aij);
+                (__imag__ a[i + (((long)i) * ((long)lda))]) = 0.0;
+                (__real__ a[j + (((long)j) * ((long)lda))]) = ((s * s * aii) + (c * c * ajj)) + (2.0 * c * s * mag_aij);
+                (__imag__ a[j + (((long)j) * ((long)lda))]) = 0.0;
+                (__real__ a[i + (((long)j) * ((long)lda))]) = 0.0;
+                (__imag__ a[i + (((long)j) * ((long)lda))]) = 0.0;
+                (__real__ a[j + (((long)i) * ((long)lda))]) = 0.0;
+                (__imag__ a[j + (((long)i) * ((long)lda))]) = 0.0;
+
+                /* Rotate eigenvectors (if requested) */
+                if (*jobz == 'V') {
+                    for (int k = 0; k < n; k++) {
+                        double _Complex zki = z[k + (((long)i) * ((long)ldz))];
+                        double _Complex zkj = z[k + (((long)j) * ((long)ldz))];
+
+                        double re_zi =
+                            (c * (__real__ zki)) + (s * ((phase_re * (__real__ zkj)) - (phase_im * (__imag__ zkj))));
+                        double im_zi =
+                            (c * (__imag__ zki)) + (s * ((phase_re * (__imag__ zkj)) + (phase_im * (__real__ zkj))));
+                        double re_zj =
+                            -(s * ((phase_re * (__real__ zki)) + (phase_im * (__imag__ zki)))) + (c * (__real__ zkj));
+                        double im_zj =
+                            -(s * ((phase_re * (__imag__ zki)) - (phase_im * (__real__ zki)))) + (c * (__imag__ zkj));
+                        (__real__ z[k + (((long)i) * ((long)ldz))]) = re_zi;
+                        (__imag__ z[k + (((long)i) * ((long)ldz))]) = im_zi;
+                        (__real__ z[k + (((long)j) * ((long)ldz))]) = re_zj;
+                        (__imag__ z[k + (((long)j) * ((long)ldz))]) = im_zj;
                     }
                 }
             }

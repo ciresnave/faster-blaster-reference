@@ -1,6 +1,6 @@
 ﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
-int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup, double *work, int lwork, int *info);
+int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup);
 int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, double *c, int ldc,
                double *work, int *info);
 int dormbr_ref(char vect, char side, char trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc,
@@ -32,7 +32,7 @@ int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *
         return *info;
     }
 
-    status = dgebrd_ref(m, n, a, lda, s, work, work + minmn, work + 2*minmn, work + 3*minmn, lwork - 3*minmn, &dummy);
+    status = dgebrd_ref(m, n, a, lda, s, work, work + minmn, work + 2 * minmn);
     if (status != 0) {
         *info = status;
         return *info;

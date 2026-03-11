@@ -1,6 +1,6 @@
 ﻿#include "../include/complex_math_builtins.h"
 /* Forward declarations */
-int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup, double *work, int lwork, int *info);
+int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup);
 int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, double *c, int ldc,
                double *work, int *info);
 int dormbr_ref(char vect, char side, char trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc,
@@ -24,7 +24,7 @@ int dgesdd_ref(char jobz, int m, int n, double *a, int lda, double *s, double *u
         return *info;
     }
 
-    status = dgebrd_ref(m, n, a, lda, s, work, work + minmn, work + 2*minmn, work + 3*minmn, lwork - 3*minmn, &dummy);
+    status = dgebrd_ref(m, n, a, lda, s, work, work + minmn, work + 2 * minmn);
     if (status != 0) {
         *info = status;
         return *info;
@@ -34,6 +34,18 @@ int dgesdd_ref(char jobz, int m, int n, double *a, int lda, double *s, double *u
     if (status != 0) {
         *info = status;
         return *info;
+    }
+
+    /* Sort singular values descending (insertion sort over minmn elements).
+     * dbdsqr_ref may return them in ascending order; LAPACK convention is descending. */
+    for (int p = 1; p < minmn; p++) {
+        double key = s[p];
+        int q = p - 1;
+        while (q >= 0 && s[q] < key) {
+            s[q + 1] = s[q];
+            q--;
+        }
+        s[q + 1] = key;
     }
 
     if (wantq == 2) {
@@ -54,5 +66,3 @@ int dgesdd_ref(char jobz, int m, int n, double *a, int lda, double *s, double *u
 
     return 0;
 }
-
-

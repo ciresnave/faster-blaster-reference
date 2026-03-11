@@ -41,14 +41,16 @@ int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e,
             d[i] = alpha;
             tauq[i] = tau;
 
-            // Store reflection vector below diagonal
-            if (i < m - 1) {
-                for (int j = i + 1; j < m; ++j) {
-                    long pos = ((long)i * (long)lda) + (long)j;
-                    a[pos] = (a[pos] - a[idx]) / (d[i] - a[idx] + 1.0e-10);
+            // Store reflection vector below diagonal (only when a reflection is needed)
+            if (tau != 0.0) {
+                if (i < m - 1) {
+                    for (int j = i + 1; j < m; ++j) {
+                        long pos = ((long)i * (long)lda) + (long)j;
+                        a[pos] /= (a[idx] - d[i]);
+                    }
                 }
+                a[idx] = 1.0;
             }
-            a[idx] = 1.0;
 
             // Apply reflection to columns [i+1, n)
             if (i + 1 < n && tau != 0.0) {
@@ -98,14 +100,16 @@ int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e,
             e[i] = alpha;
             taup[i] = tau;
 
-            // Store reflection vector right of superdiagonal
-            if (i + 2 < n) {
-                for (int j = i + 2; j < n; ++j) {
-                    long pos = ((long)i * (long)lda) + (long)j;
-                    a[pos] = (a[pos] - a[idx]) / (e[i] - a[idx] + 1.0e-10);
+            // Store reflection vector right of superdiagonal (only when a reflection is needed)
+            if (tau != 0.0) {
+                if (i + 2 < n) {
+                    for (int j = i + 2; j < n; ++j) {
+                        long pos = ((long)i * (long)lda) + (long)j;
+                        a[pos] /= (a[idx] - e[i]);
+                    }
                 }
+                a[idx] = 1.0;
             }
-            a[idx] = 1.0;
 
             // Apply reflection to rows [i+1, m)
             if (i + 1 < m && tau != 0.0) {

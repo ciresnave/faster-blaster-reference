@@ -81,6 +81,35 @@ extern void cblas_dppsv(char uplo, int n, int nrhs, double *ap, double *b, int l
 extern void cblas_cppsv(char uplo, int n, int nrhs, float _Complex *ap, float _Complex *b, int ldb, int *info);
 extern void cblas_zppsv(char uplo, int n, int nrhs, double _Complex *ap, double _Complex *b, int ldb, int *info);
 
+/* Symmetric/Hermitian eigenvalue: SSYEV/DSYEV (int uplo: 121=Upper, 122=Lower) */
+extern int cblas_ssyev(int layout, char jobz, int uplo, int n, float *a, int lda, float *w);
+extern int cblas_dsyev(int layout, char jobz, int uplo, int n, double *a, int lda, double *w);
+extern int cblas_cheev(int layout, char jobz, int uplo, int n, float _Complex *a, int lda, float *w);
+extern int cblas_zheev(int layout, char jobz, int uplo, int n, double _Complex *a, int lda, double *w);
+
+/* SVD: SGESVD/DGESVD (superb is ignored by reference impl) */
+extern int cblas_sgesvd(int layout, char jobu, char jobvt, int m, int n, float *a, int lda, float *s, float *u, int ldu,
+                        float *vt, int ldvt, float *superb);
+extern int cblas_dgesvd(int layout, char jobu, char jobvt, int m, int n, double *a, int lda, double *s, double *u,
+                        int ldu, double *vt, int ldvt, double *superb);
+
+/* Divide-and-conquer SVD: SGESDD/DGESDD */
+extern int cblas_sgesdd(int layout, char jobz, int m, int n, float *a, int lda, float *s, float *u, int ldu, float *vt,
+                        int ldvt);
+extern int cblas_dgesdd(int layout, char jobz, int m, int n, double *a, int lda, double *s, double *u, int ldu,
+                        double *vt, int ldvt);
+
+/* Least-squares QR solver: SGELS/DGELS (lives in auxiliary wrappers) */
+extern void cblas_sgels(char trans, int m, int n, int nrhs, float *a, int lda, float *b, int ldb, float *work,
+                        int lwork, int *info);
+extern void cblas_dgels(char trans, int m, int n, int nrhs, double *a, int lda, double *b, int ldb, double *work,
+                        int lwork, int *info);
+
+/* Banded general linear solvers: SGBSV/DGBSV */
+extern void cblas_sgbsv(int n, int kl, int ku, int nrhs, float *ab, int ldab, int *ipiv, float *b, int ldb, int *info);
+extern void cblas_dgbsv(int n, int kl, int ku, int nrhs, double *ab, int ldab, int *ipiv, double *b, int ldb,
+                        int *info);
+
 /* Test GESV - Linear system solver */
 static void test_gesv_operations(void) {
     TEST_SUITE("LAPACK Drivers - GESV (Linear System Solver)");
@@ -586,6 +615,304 @@ static void test_posv_ptsv_pbsv_ppsv_operations(void) {
     }
 }
 
+/* =========================================================
+ * SYEV / HEEV — symmetric / Hermitian eigenvalue drivers
+ * cblas_ssyev / cblas_dsyev / cblas_cheev / cblas_zheev
+ * uplo: 121 = CblasUpper, 122 = CblasLower
+ * Eigenvalues returned ascending in w[].
+ * ========================================================= */
+static void test_syev_heev_operations(void) {
+    TEST_SUITE("LAPACK Drivers - SYEV/HEEV (Symmetric/Hermitian Eigenvalues)");
+
+    /* 2x2 symmetric [[2,1],[1,2]]: eigenvalues 1 and 3
+     * Column-major: a[0]=2, a[1]=1, a[2]=1, a[3]=2
+     * Trace=4, det=3 → λ1+λ2=4, λ1*λ2=3 */
+
+    TEST_CASE("SSYEV jobz='N': eigenvalues of [[2,1],[1,2]] => [1,3]");
+    {
+        float a[4] = {2.0f, 1.0f, 1.0f, 2.0f};
+        float w[2] = {0.0f, 0.0f};
+        int ret = cblas_ssyev(101, 'N', 121, 2, a, 2, w);
+        ASSERT_EQ_INT(ret, 0, "SSYEV: info==0");
+        ASSERT_TRUE(fabsf(w[0] - 1.0f) < 1e-5f, "SSYEV: w[0]=1.0");
+        ASSERT_TRUE(fabsf(w[1] - 3.0f) < 1e-5f, "SSYEV: w[1]=3.0");
+    }
+
+    TEST_CASE("DSYEV jobz='N': eigenvalues of [[2,1],[1,2]] => [1,3]");
+    {
+        double a[4] = {2.0, 1.0, 1.0, 2.0};
+        double w[2] = {0.0, 0.0};
+        int ret = cblas_dsyev(101, 'N', 121, 2, a, 2, w);
+        ASSERT_EQ_INT(ret, 0, "DSYEV: info==0");
+        ASSERT_TRUE(fabs(w[0] - 1.0) < 1e-12, "DSYEV: w[0]=1.0");
+        ASSERT_TRUE(fabs(w[1] - 3.0) < 1e-12, "DSYEV: w[1]=3.0");
+    }
+
+    TEST_CASE("DSYEV jobz='V': eigenvectors of [[2,1],[1,2]] orthonormal");
+    {
+        double a[4] = {2.0, 1.0, 1.0, 2.0};
+        double w[2] = {0.0, 0.0};
+        int ret = cblas_dsyev(101, 'V', 121, 2, a, 2, w);
+        ASSERT_EQ_INT(ret, 0, "DSYEV-V: info==0");
+        ASSERT_TRUE(fabs(w[0] - 1.0) < 1e-10, "DSYEV-V: w[0]=1.0");
+        ASSERT_TRUE(fabs(w[1] - 3.0) < 1e-10, "DSYEV-V: w[1]=3.0");
+        /* Eigenvectors in columns of a; check orthonormality */
+        double norm0 = a[0] * a[0] + a[1] * a[1];
+        double norm1 = a[2] * a[2] + a[3] * a[3];
+        double dot = a[0] * a[2] + a[1] * a[3];
+        ASSERT_TRUE(fabs(norm0 - 1.0) < 1e-10, "DSYEV-V: |v0|=1");
+        ASSERT_TRUE(fabs(norm1 - 1.0) < 1e-10, "DSYEV-V: |v1|=1");
+        ASSERT_TRUE(fabs(dot) < 1e-10, "DSYEV-V: v0.v1=0");
+    }
+
+    /* 3x3 symmetric diagonal: [[1,0,0],[0,2,0],[0,0,3]] → eigenvalues [1,2,3] */
+    TEST_CASE("DSYEV jobz='N': diagonal 3x3 => eigenvalues [1,2,3]");
+    {
+        double a[9] = {1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 3.0};
+        double w[3] = {0.0, 0.0, 0.0};
+        int ret = cblas_dsyev(101, 'N', 121, 3, a, 3, w);
+        ASSERT_EQ_INT(ret, 0, "DSYEV 3x3: info==0");
+        ASSERT_TRUE(fabs(w[0] - 1.0) < 1e-10, "DSYEV 3x3: w[0]=1");
+        ASSERT_TRUE(fabs(w[1] - 2.0) < 1e-10, "DSYEV 3x3: w[1]=2");
+        ASSERT_TRUE(fabs(w[2] - 3.0) < 1e-10, "DSYEV 3x3: w[2]=3");
+    }
+
+    /* Hermitian 2x2: [[2, i],[-i, 2]], eigenvalues 1 and 3
+     * Column-major (uplo=Lower): a[0]=2+0i, a[1]=0-1i, a[3]=2+0i */
+    TEST_CASE("CHEEV jobz='N': Hermitian [[2,i],[-i,2]] => eigenvalues [1,3]");
+    {
+        float _Complex a[4] = {
+            MAKE_CFLOAT(2.0f, 0.0f),  /* A[0,0] */
+            MAKE_CFLOAT(0.0f, -1.0f), /* A[1,0] lower triangle */
+            MAKE_CFLOAT(0.0f, 0.0f),  /* A[0,1] upper (ignored with uplo=Lower) */
+            MAKE_CFLOAT(2.0f, 0.0f)   /* A[1,1] */
+        };
+        float w[2] = {0.0f, 0.0f};
+        /* uplo=122 = CblasLower */
+        int ret = cblas_cheev(101, 'N', 122, 2, a, 2, w);
+        ASSERT_EQ_INT(ret, 0, "CHEEV: info==0");
+        ASSERT_TRUE(fabsf(w[0] - 1.0f) < 1e-5f, "CHEEV: w[0]=1.0");
+        ASSERT_TRUE(fabsf(w[1] - 3.0f) < 1e-5f, "CHEEV: w[1]=3.0");
+    }
+
+    TEST_CASE("ZHEEV jobz='N': Hermitian [[2,i],[-i,2]] => eigenvalues [1,3]");
+    {
+        double _Complex a[4] = {
+            MAKE_CDOUBLE(2.0, 0.0),  /* A[0,0] */
+            MAKE_CDOUBLE(0.0, -1.0), /* A[1,0] lower triangle */
+            MAKE_CDOUBLE(0.0, 0.0),  /* A[0,1] upper (ignored with uplo=Lower) */
+            MAKE_CDOUBLE(2.0, 0.0)   /* A[1,1] */
+        };
+        double w[2] = {0.0, 0.0};
+        int ret = cblas_zheev(101, 'N', 122, 2, a, 2, w);
+        ASSERT_EQ_INT(ret, 0, "ZHEEV: info==0");
+        ASSERT_TRUE(fabs(w[0] - 1.0) < 1e-12, "ZHEEV: w[0]=1.0");
+        ASSERT_TRUE(fabs(w[1] - 3.0) < 1e-12, "ZHEEV: w[1]=3.0");
+    }
+}
+
+/* =========================================================
+ * GESVD / GESDD — SVD drivers
+ * cblas_sgesvd / cblas_dgesvd / cblas_sgesdd / cblas_dgesdd
+ * Singular values returned descending in s[].
+ * ========================================================= */
+static void test_gesvd_gesdd_operations(void) {
+    TEST_SUITE("LAPACK Drivers - GESVD/GESDD (Singular Value Decomposition)");
+
+    /* 2x2 diagonal [[3,0],[0,2]], singular values [3,2] */
+
+    TEST_CASE("SGESVD jobu='N' jobvt='N': diagonal [[3,0],[0,2]] => s=[3,2]");
+    {
+        /* Column-major: a[0]=3, a[1]=0, a[2]=0, a[3]=2 */
+        float a[4] = {3.0f, 0.0f, 0.0f, 2.0f};
+        float s[2] = {0.0f, 0.0f};
+        float superb[1] = {0.0f};
+        /* jobu='N', jobvt='N': no U or VT computed; ldu/ldvt dummies */
+        int ret = cblas_sgesvd(101, 'N', 'N', 2, 2, a, 2, s, NULL, 1, NULL, 1, superb);
+        ASSERT_EQ_INT(ret, 0, "SGESVD: info==0");
+        ASSERT_TRUE(fabsf(s[0] - 3.0f) < 1e-5f, "SGESVD: s[0]=3.0");
+        ASSERT_TRUE(fabsf(s[1] - 2.0f) < 1e-5f, "SGESVD: s[1]=2.0");
+    }
+
+    TEST_CASE("DGESVD jobu='N' jobvt='N': diagonal [[3,0],[0,2]] => s=[3,2]");
+    {
+        double a[4] = {3.0, 0.0, 0.0, 2.0};
+        double s[2] = {0.0, 0.0};
+        double superb[1] = {0.0};
+        int ret = cblas_dgesvd(101, 'N', 'N', 2, 2, a, 2, s, NULL, 1, NULL, 1, superb);
+        ASSERT_EQ_INT(ret, 0, "DGESVD: info==0");
+        ASSERT_TRUE(fabs(s[0] - 3.0) < 1e-12, "DGESVD: s[0]=3.0");
+        ASSERT_TRUE(fabs(s[1] - 2.0) < 1e-12, "DGESVD: s[1]=2.0");
+    }
+
+    /* With jobu='A' / jobvt='A' to compute full U and VT */
+    TEST_CASE("DGESVD jobu='A' jobvt='A': diagonal [[3,0],[0,2]] has orthonormal U,VT");
+    {
+        double a[4] = {3.0, 0.0, 0.0, 2.0};
+        double s[2] = {0.0, 0.0};
+        double u[4] = {0.0};
+        double vt[4] = {0.0};
+        double superb[1] = {0.0};
+        int ret = cblas_dgesvd(101, 'A', 'A', 2, 2, a, 2, s, u, 2, vt, 2, superb);
+        ASSERT_EQ_INT(ret, 0, "DGESVD-A: info==0");
+        ASSERT_TRUE(fabs(s[0] - 3.0) < 1e-10, "DGESVD-A: s[0]=3.0");
+        ASSERT_TRUE(fabs(s[1] - 2.0) < 1e-10, "DGESVD-A: s[1]=2.0");
+        /* Check U columns are orthonormal */
+        double u_dot = u[0] * u[2] + u[1] * u[3];
+        double u0_norm = u[0] * u[0] + u[1] * u[1];
+        double u1_norm = u[2] * u[2] + u[3] * u[3];
+        ASSERT_TRUE(fabs(u0_norm - 1.0) < 1e-10, "DGESVD-A: |U[:,0]|=1");
+        ASSERT_TRUE(fabs(u1_norm - 1.0) < 1e-10, "DGESVD-A: |U[:,1]|=1");
+        ASSERT_TRUE(fabs(u_dot) < 1e-10, "DGESVD-A: U cols orthogonal");
+    }
+
+    /* 3x2 rank-2 matrix: A = [[1,0],[0,1],[0,0]] → s = [1,1] */
+    TEST_CASE("DGESVD 3x2 rank-2: A=[[1,0],[0,1],[0,0]] => s=[1,1]");
+    {
+        /* Column-major: col0=(1,0,0)^T, col1=(0,1,0)^T */
+        double a[6] = {1.0, 0.0, 0.0, 0.0, 1.0, 0.0};
+        double s[2] = {0.0, 0.0};
+        double superb[1] = {0.0};
+        int ret = cblas_dgesvd(101, 'N', 'N', 3, 2, a, 3, s, NULL, 1, NULL, 2, superb);
+        ASSERT_EQ_INT(ret, 0, "DGESVD 3x2: info==0");
+        ASSERT_TRUE(fabs(s[0] - 1.0) < 1e-10, "DGESVD 3x2: s[0]=1.0");
+        ASSERT_TRUE(fabs(s[1] - 1.0) < 1e-10, "DGESVD 3x2: s[1]=1.0");
+    }
+
+    /* GESDD: divide-and-conquer SVD — same diagonal test */
+    TEST_CASE("SGESDD jobz='N': diagonal [[3,0],[0,2]] => s=[3,2]");
+    {
+        float a[4] = {3.0f, 0.0f, 0.0f, 2.0f};
+        float s[2] = {0.0f, 0.0f};
+        int ret = cblas_sgesdd(101, 'N', 2, 2, a, 2, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(ret, 0, "SGESDD: info==0");
+        ASSERT_TRUE(fabsf(s[0] - 3.0f) < 1e-5f, "SGESDD: s[0]=3.0");
+        ASSERT_TRUE(fabsf(s[1] - 2.0f) < 1e-5f, "SGESDD: s[1]=2.0");
+    }
+
+    TEST_CASE("DGESDD jobz='N': diagonal [[4,0],[0,1]] => s=[4,1]");
+    {
+        double a[4] = {4.0, 0.0, 0.0, 1.0};
+        double s[2] = {0.0, 0.0};
+        int ret = cblas_dgesdd(101, 'N', 2, 2, a, 2, s, NULL, 1, NULL, 1);
+        ASSERT_EQ_INT(ret, 0, "DGESDD: info==0");
+        ASSERT_TRUE(fabs(s[0] - 4.0) < 1e-10, "DGESDD: s[0]=4.0");
+        ASSERT_TRUE(fabs(s[1] - 1.0) < 1e-10, "DGESDD: s[1]=1.0");
+    }
+}
+
+/* =========================================================
+ * GELS / GBSV — least-squares and banded linear solvers
+ * cblas_sgels / cblas_dgels  (in auxiliary wrappers)
+ * cblas_sgbsv / cblas_dgbsv  (in driver wrappers)
+ * ========================================================= */
+static void test_gels_gbsv_operations(void) {
+    TEST_SUITE("LAPACK Drivers - GELS/GBSV (Least-Squares and Banded Solvers)");
+
+    /* SGELS: overdetermined 3x2, exact solution [4,2]
+     * A = [[1,1],[1,2],[1,3]] (column-major), b = [6,8,10]
+     * Column-major A: a[0..2] = col0 = {1,1,1}, a[3..5] = col1 = {1,2,3}
+     * b stored with ldb=3: b[0]=6, b[1]=8, b[2]=10
+     * Solution in b[0..1]: x[0]=4, x[1]=2 */
+    TEST_CASE("SGELS trans='N': overdetermined 3x2, exact solution [4,2]");
+    {
+        float a[6] = {1.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f};
+        float b[3] = {6.0f, 8.0f, 10.0f};
+        float work[64] = {0.0f};
+        int info = 0;
+        cblas_sgels('N', 3, 2, 1, a, 3, b, 3, work, 64, &info);
+        ASSERT_EQ_INT(info, 0, "SGELS: info==0");
+        ASSERT_TRUE(fabsf(b[0] - 4.0f) < 1e-4f, "SGELS: x[0]=4.0");
+        ASSERT_TRUE(fabsf(b[1] - 2.0f) < 1e-4f, "SGELS: x[1]=2.0");
+    }
+
+    TEST_CASE("DGELS trans='N': overdetermined 3x2, exact solution [4,2]");
+    {
+        double a[6] = {1.0, 1.0, 1.0, 1.0, 2.0, 3.0};
+        double b[3] = {6.0, 8.0, 10.0};
+        double work[64] = {0.0};
+        int info = 0;
+        cblas_dgels('N', 3, 2, 1, a, 3, b, 3, work, 64, &info);
+        ASSERT_EQ_INT(info, 0, "DGELS: info==0");
+        ASSERT_TRUE(fabs(b[0] - 4.0) < 1e-10, "DGELS: x[0]=4.0");
+        ASSERT_TRUE(fabs(b[1] - 2.0) < 1e-10, "DGELS: x[1]=2.0");
+    }
+
+    /* DGELS: square 2x2 system solve (trans='N', m=n=2) */
+    TEST_CASE("DGELS trans='N': square 2x2, A=[[2,1],[1,3]], b=[5,10] => x=[1,3]");
+    {
+        /* Column-major: a[0]=2, a[1]=1, a[2]=1, a[3]=3 */
+        double a[4] = {2.0, 1.0, 1.0, 3.0};
+        double b[2] = {5.0, 10.0};
+        double work[32] = {0.0};
+        int info = 0;
+        cblas_dgels('N', 2, 2, 1, a, 2, b, 2, work, 32, &info);
+        ASSERT_EQ_INT(info, 0, "DGELS 2x2: info==0");
+        /* solve: 2x+y=5, x+3y=10 → x=1, y=3 */
+        ASSERT_TRUE(fabs(b[0] - 1.0) < 1e-10, "DGELS 2x2: x[0]=1.0");
+        ASSERT_TRUE(fabs(b[1] - 3.0) < 1e-10, "DGELS 2x2: x[1]=3.0");
+    }
+
+    /* SGBSV: 3x3 tridiagonal [[4,1,0],[1,4,1],[0,1,4]], b=[5,6,5] => x=[1,1,1]
+     * Banded storage with kl=1, ku=1, ldab=4 (=2*kl+ku+1):
+     * ab[(kl+ku)+(i-j) + j*ldab] = A[i][j]
+     * ab = {0,0,4,1, 0,1,4,1, 0,1,4,0}   (12 elements, 3 columns × 4 rows) */
+    TEST_CASE("SGBSV: 3x3 tridiagonal [[4,1,0],[1,4,1],[0,1,4]], b=[5,6,5] => x=[1,1,1]");
+    {
+        float ab[12] = {0.0f, 0.0f, 4.0f, 1.0f,  /* j=0: extra,ku,diag,kl */
+                        0.0f, 1.0f, 4.0f, 1.0f,  /* j=1: extra,ku,diag,kl */
+                        0.0f, 1.0f, 4.0f, 0.0f}; /* j=2: extra,ku,diag,kl */
+        float b[3] = {5.0f, 6.0f, 5.0f};
+        int ipiv[3] = {0};
+        int info = 0;
+        cblas_sgbsv(3, 1, 1, 1, ab, 4, ipiv, b, 3, &info);
+        ASSERT_EQ_INT(info, 0, "SGBSV: info==0");
+        ASSERT_TRUE(fabsf(b[0] - 1.0f) < 1e-5f, "SGBSV: x[0]=1.0");
+        ASSERT_TRUE(fabsf(b[1] - 1.0f) < 1e-5f, "SGBSV: x[1]=1.0");
+        ASSERT_TRUE(fabsf(b[2] - 1.0f) < 1e-5f, "SGBSV: x[2]=1.0");
+    }
+
+    TEST_CASE("DGBSV: 3x3 tridiagonal [[4,1,0],[1,4,1],[0,1,4]], b=[5,6,5] => x=[1,1,1]");
+    {
+        double ab[12] = {0.0, 0.0, 4.0, 1.0, 0.0, 1.0, 4.0, 1.0, 0.0, 1.0, 4.0, 0.0};
+        double b[3] = {5.0, 6.0, 5.0};
+        int ipiv[3] = {0};
+        int info = 0;
+        cblas_dgbsv(3, 1, 1, 1, ab, 4, ipiv, b, 3, &info);
+        ASSERT_EQ_INT(info, 0, "DGBSV: info==0");
+        ASSERT_TRUE(fabs(b[0] - 1.0) < 1e-12, "DGBSV: x[0]=1.0");
+        ASSERT_TRUE(fabs(b[1] - 1.0) < 1e-12, "DGBSV: x[1]=1.0");
+        ASSERT_TRUE(fabs(b[2] - 1.0) < 1e-12, "DGBSV: x[2]=1.0");
+    }
+
+    /* DGBSV: 4x4 tridiagonal [[2,-1,0,0],[-1,2,-1,0],[0,-1,2,-1],[0,0,-1,2]]
+     * b = [1,0,0,1] → solution = [1,1,1,1] (verify: 2-1=1, -1+2-1=0, -1+2-1=0, -1+2=1) */
+    TEST_CASE("DGBSV: 4x4 tridiagonal, b=[1,0,0,1] => x=[1,1,1,1]");
+    {
+        /* kl=1, ku=1, n=4, ldab=4 */
+        /* ab[(kl+ku)+(i-j) + j*ldab] = A[i][j]; kl+ku=2 */
+        /* A[0][0]=2 → ab[2+0*4]=ab[2]=2; A[1][0]=-1 → ab[3+0*4]=ab[3]=-1 */
+        /* A[0][1]=-1→ ab[1+1*4]=ab[5]=-1; A[1][1]=2→ab[6]=2; A[2][1]=-1→ab[7]=-1 */
+        /* A[1][2]=-1→ab[9]=-1; A[2][2]=2→ab[10]=2; A[3][2]=-1→ab[11]=-1 */
+        /* A[2][3]=-1→ab[2+(-1)+3*4]=ab[13]=-1; A[3][3]=2→ab[2+0+3*4]=ab[14]=2 */
+        double ab[16] = {
+            0.0, 0.0,  2.0, -1.0, /* j=0 */
+            0.0, -1.0, 2.0, -1.0, /* j=1 */
+            0.0, -1.0, 2.0, -1.0, /* j=2 */
+            0.0, -1.0, 2.0, 0.0   /* j=3 */
+        };
+        double b[4] = {1.0, 0.0, 0.0, 1.0};
+        int ipiv[4] = {0};
+        int info = 0;
+        cblas_dgbsv(4, 1, 1, 1, ab, 4, ipiv, b, 4, &info);
+        ASSERT_EQ_INT(info, 0, "DGBSV 4x4: info==0");
+        ASSERT_TRUE(fabs(b[0] - 1.0) < 1e-10, "DGBSV 4x4: x[0]=1.0");
+        ASSERT_TRUE(fabs(b[1] - 1.0) < 1e-10, "DGBSV 4x4: x[1]=1.0");
+        ASSERT_TRUE(fabs(b[2] - 1.0) < 1e-10, "DGBSV 4x4: x[2]=1.0");
+        ASSERT_TRUE(fabs(b[3] - 1.0) < 1e-10, "DGBSV 4x4: x[3]=1.0");
+    }
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -600,6 +927,9 @@ int main(int argc, char **argv) {
     test_hesv_gtsv_operations();
     test_sysv_complex_operations();
     test_posv_ptsv_pbsv_ppsv_operations();
+    test_syev_heev_operations();
+    test_gesvd_gesdd_operations();
+    test_gels_gbsv_operations();
 
     print_test_summary("LAPACK Drivers");
 

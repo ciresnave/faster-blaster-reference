@@ -13543,15 +13543,39 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\gbcon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gbcon_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gbcon_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gbcon_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\gbequ_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gbequ_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gbequ_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gbequ_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\gecon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gecon_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gecon_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gecon_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\gtcon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gtcon_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gtcon_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gtcon_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\lapack_decomposition_cblas_wrappers.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\lapack_decomposition_cblas_wrappers.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/lapack_decomposition_cblas_wrappers.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/lapack_decomposition_cblas_wrappers.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\lapack\\decomposition\\pbequ_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\pbequ_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/pbequ_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/pbequ_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
@@ -14341,9 +14365,33 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -DFBR_STATIC_LIB -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\fbr_lapack.dir\\src\\lapack\\decomposition\\gbcon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gbcon_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gbcon_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/fbr_lapack.dir/src/lapack/decomposition/gbcon_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -DFBR_STATIC_LIB -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\fbr_lapack.dir\\src\\lapack\\decomposition\\gbequ_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gbequ_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gbequ_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/fbr_lapack.dir/src/lapack/decomposition/gbequ_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -DFBR_STATIC_LIB -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\fbr_lapack.dir\\src\\lapack\\decomposition\\gecon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gecon_ref.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gecon_ref.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/fbr_lapack.dir/src/lapack/decomposition/gecon_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -DFBR_STATIC_LIB -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\fbr_lapack.dir\\src\\lapack\\decomposition\\gtcon_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\gtcon_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/gtcon_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/fbr_lapack.dir/src/lapack/decomposition/gtcon_ref.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -DFBR_STATIC_LIB -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\fbr_lapack.dir\\src\\lapack\\decomposition\\pbequ_ref.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\decomposition\\pbequ_ref.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/decomposition/pbequ_ref.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/fbr_lapack.dir/src/lapack/decomposition/pbequ_ref.c.obj"
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",

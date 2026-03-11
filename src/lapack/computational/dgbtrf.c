@@ -40,81 +40,65 @@ LAPACK_KERNEL void dgbtrf_(const int *m, const int *n, const int *kl, const int 
 
   /* Band LU factorization */
   for (j = 0; j < nn && j < mm; j++) {
-    /* Determine pivot column range */
-    int j_start = (j - ku_val >= 0) ? (j - ku_val) : 0;
+      int j_start = (j - ku_val >= 0) ? (j - ku_val) : 0;
+      int i_end = ((j + kl_val) < mm) ? (j + kl_val) : (mm - 1);
 
-    /* Determine pivot row range for column j */
-    int i_start = j;
-    int i_end = ((j + kl_val) < mm) ? (j + kl_val) : (mm - 1);
-
-    /* Find maximum element (partial pivoting) */
-    int pivot_row = j;
-    double max_val = fabs(AB[kl_val + ku_val + j - j + j * ldab_val]);
-
-    for (i = j + 1; i <= i_end; i++) {
-      int band_row = kl_val + ku_val + j - i;
-      if (band_row >= 0) {
-        double val = fabs(AB[band_row + j * ldab_val]);
-        if (val > max_val) {
-          max_val = val;
-          pivot_row = i;
-        }
-      }
-    }
-
-    ipiv[j] = pivot_row + 1; /* 1-based index */
-
-    /* Check for singularity */
-    if (max_val == 0.0) {
-      *info = j + 1;
-      return;
-    }
-
-    /* Swap rows if needed */
-    if (pivot_row != j) {
-      int kl_up = (j + kl_val >= nn) ? (nn - 1) : (j + kl_val);
-      for (l = j_start; l <= kl_up; l++) {
-        int band_j = kl_val + ku_val + j - l;
-        int band_piv = kl_val + ku_val + pivot_row - l;
-        if (band_j >= 0 && band_piv >= 0 && l < nn) {
-          tmp = AB[band_j + l * ldab_val];
-          AB[band_j + l * ldab_val] = AB[band_piv + l * ldab_val];
-          AB[band_piv + l * ldab_val] = tmp;
-        }
-      }
-    }
-
-    /* Compute LU factorization of submatrix */
-    diag = AB[kl_val + ku_val + j - j + j * ldab_val];
-
-    /* Scale column j below diagonal */
-    for (i = j + 1; i <= i_end; i++) {
-      int band_row = kl_val + ku_val + j - i;
-      if (band_row >= 0) {
-        AB[band_row + j * ldab_val] /= diag;
-      }
-    }
-
-    /* Update trailing submatrix */
-    ju = ((j + ku_val + 1) < nn) ? (j + ku_val + 1) : nn;
-
-    for (l = j + 1; l < ju; l++) {
-      int band_jl = kl_val + ku_val + j - l;
-      if (band_jl >= 0) {
-        tmp = AB[band_jl + l * ldab_val];
-
-        for (i = j + 1; i <= i_end; i++) {
-          int band_row = kl_val + ku_val + j - i;
-          int band_il = kl_val + ku_val + i - l;
-          if (band_row >= 0 && band_il >= 0) {
-            AB[band_il + l * ldab_val] -= AB[band_row + j * ldab_val] * tmp;
+      /* Find maximum element in column j (partial pivoting) */
+      int pivot_row = j;
+      double max_val = fabs(AB[(kl_val + ku_val) + j * ldab_val]);
+      for (i = j + 1; i <= i_end; i++) {
+          int brow = kl_val + ku_val + i - j;
+          double val = fabs(AB[brow + j * ldab_val]);
+          if (val > max_val) {
+              max_val = val;
+              pivot_row = i;
           }
-        }
-
-        AB[band_jl + l * ldab_val] = tmp;
       }
-    }
+
+      ipiv[j] = pivot_row + 1;
+
+      if (max_val == 0.0) {
+          *info = j + 1;
+          return;
+      }
+
+      /* Swap rows j and pivot_row across the band */
+      if (pivot_row != j) {
+          int kl_up = (j + kl_val < nn) ? (j + kl_val) : (nn - 1);
+          for (l = j_start; l <= kl_up; l++) {
+              int bj = kl_val + ku_val + j - l;
+              int bpv = kl_val + ku_val + pivot_row - l;
+              if (bj >= 0 && bpv >= 0 && l < nn) {
+                  tmp = AB[bj + l * ldab_val];
+                  AB[bj + l * ldab_val] = AB[bpv + l * ldab_val];
+                  AB[bpv + l * ldab_val] = tmp;
+              }
+          }
+      }
+
+      /* Diagonal pivot */
+      diag = AB[(kl_val + ku_val) + j * ldab_val];
+
+      /* Compute multipliers (store in lower band) */
+      for (i = j + 1; i <= i_end; i++) {
+          int brow = kl_val + ku_val + i - j;
+          AB[brow + j * ldab_val] /= diag;
+      }
+
+      /* Update trailing submatrix */
+      ju = ((j + ku_val + 1) < nn) ? (j + ku_val + 1) : nn;
+      for (l = j + 1; l < ju; l++) {
+          int bjl = kl_val + ku_val + j - l;
+          if (bjl >= 0) {
+              double pivot_col = AB[bjl + l * ldab_val];
+              for (i = j + 1; i <= i_end; i++) {
+                  int bmult = kl_val + ku_val + i - j;
+                  int bil = kl_val + ku_val + i - l;
+                  if (bil >= 0) {
+                      AB[bil + l * ldab_val] -= AB[bmult + j * ldab_val] * pivot_col;
+                  }
+              }
+          }
+      }
   }
 }
-
-

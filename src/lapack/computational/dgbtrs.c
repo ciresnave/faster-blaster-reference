@@ -76,11 +76,8 @@ LAPACK_KERNEL void dgbtrs_(const char *trans, const int *n, const int *kl, const
 
       for (j = 0; j < nrhs_val; j++) {
         for (k = i_start; k < i; k++) {
-          int band_idx = kl_val + ku_val + k - i;
-          if (band_idx >= 0) {
-            B[i + j * ldb_val] -=
-                AB[band_idx + i * ldab_val] * B[k + j * ldb_val];
-          }
+            int band_idx = kl_val + ku_val + i - k;
+            B[i + j * ldb_val] -= AB[band_idx + k * ldab_val] * B[k + j * ldb_val];
         }
       }
     }
@@ -126,11 +123,8 @@ LAPACK_KERNEL void dgbtrs_(const char *trans, const int *n, const int *kl, const
 
       for (j = 0; j < nrhs_val; j++) {
         for (k = i_start; k < i; k++) {
-          int band_idx = kl_val + ku_val + k - i;
-          if (band_idx >= 0) {
-            B[i + j * ldb_val] -=
-                AB[band_idx + i * ldab_val] * B[k + j * ldb_val];
-          }
+            int band_idx = kl_val + ku_val + i - k;
+            B[k + j * ldb_val] -= AB[band_idx + k * ldab_val] * B[i + j * ldb_val];
         }
       }
     }

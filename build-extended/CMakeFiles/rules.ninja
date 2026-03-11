@@ -26,7 +26,7 @@ rule C_COMPILER__faster_blaster_reference_unscanned_Release
 
 rule C_SHARED_LIBRARY_LINKER__faster_blaster_reference_Release
  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe $LANGUAGE_COMPILE_FLAGS $ARCH_FLAGS $LINK_FLAGS -o $TARGET_FILE -Wl,/IMPLIB:$TARGET_IMPLIB @$RSP_FILE && $POST_BUILD"
- description = Linking C shared library $TARGET_FILE
+ description = Linking C shared library $TARGET_FILE; Copying faster_blaster_reference.dll to tests/ directory
  rspfile = $RSP_FILE
  rspfile_content = $in $LINK_PATH $LINK_LIBRARIES
  restat = $RESTAT
