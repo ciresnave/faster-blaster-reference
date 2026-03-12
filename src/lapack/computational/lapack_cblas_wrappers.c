@@ -1573,3 +1573,65 @@ FBR_EXPORT int cblas_zpbrfs(int layout, int uplo, int n, int kd, int nrhs,
             ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* ===== BATCH 23: GTRFS/PTRFS complex (tridiagonal iterative refinement) ===== */
+extern void cgtrfs_(char*, int*, int*, float _Complex*, float _Complex*, float _Complex*, float _Complex*, float _Complex*, float _Complex*, float _Complex*, int*, float _Complex*, int*, float _Complex*, int*, float*, float*, float _Complex*, float*, int*);
+extern void zgtrfs_(char*, int*, int*, double _Complex*, double _Complex*, double _Complex*, double _Complex*, double _Complex*, double _Complex*, double _Complex*, int*, double _Complex*, int*, double _Complex*, int*, double*, double*, double _Complex*, double*, int*);
+extern void cptrfs_(char*, int*, int*, float*, float _Complex*, float*, float _Complex*, float _Complex*, int*, float _Complex*, int*, float*, float*, float _Complex*, float*, int*);
+extern void zptrfs_(char*, int*, int*, double*, double _Complex*, double*, double _Complex*, double _Complex*, int*, double _Complex*, int*, double*, double*, double _Complex*, double*, int*);
+
+/* cgtrfs */
+FBR_EXPORT int cblas_cgtrfs(int layout, int trans, int n, int nrhs,
+    float _Complex *dl, float _Complex *d, float _Complex *du,
+    float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2,
+    int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    cgtrfs_(&t, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* zgtrfs */
+FBR_EXPORT int cblas_zgtrfs(int layout, int trans, int n, int nrhs,
+    double _Complex *dl, double _Complex *d, double _Complex *du,
+    double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2,
+    int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    zgtrfs_(&t, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* cptrfs */
+FBR_EXPORT int cblas_cptrfs(int layout, int uplo, int n, int nrhs,
+    float *d, float _Complex *e, float *df, float _Complex *ef,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    cptrfs_(&ul, &n, &nrhs, d, e, df, ef, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* zptrfs */
+FBR_EXPORT int cblas_zptrfs(int layout, int uplo, int n, int nrhs,
+    double *d, double _Complex *e, double *df, double _Complex *ef,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    zptrfs_(&ul, &n, &nrhs, d, e, df, ef, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}

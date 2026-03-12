@@ -151,7 +151,7 @@ void cggglm(int* n, int* m, int* p, float _Complex* a, int* lda, float _Complex*
 void cgghrd(int *info);
 void cgglse(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info);
 void cgtcon(int *info);
-void cgtrfs(int *info);
+void cgtrfs_(char *trans, int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info); void cgtrfs(char *trans, int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgtsv(int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du,
             float _Complex *b, int *ldb, int *info);
 void cgtsvx(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl,
@@ -232,7 +232,7 @@ void cpptri(const char *uplo, const int *n, float _Complex *ap, int *info);
 void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
              const int *ldb, int *info);
 void cptcon(int *info);
-void cptrfs(int *info);
+void cptrfs_(char *uplo, int *n, int *nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info); void cptrfs(char *uplo, int *n, int *nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
 void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *df, float _Complex *ef, float _Complex *b, int *ldb,
@@ -602,7 +602,7 @@ void zggglm(int* n, int* m, int* p, double _Complex* a, int* lda, double _Comple
 void zgghrd(int *info);
 void zgglse(int* m, int* n, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* c, double _Complex* d, double _Complex* x, double _Complex* work, int* lwork, int* info);
 void zgtcon(int *info);
-void zgtrfs(int *info);
+void zgtrfs_(char *trans, int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info); void zgtrfs(char *trans, int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgtsv(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du,
             double _Complex *b, int *ldb, int *info);
 void zgtsvx(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
@@ -684,7 +684,7 @@ void zpptri(const char *uplo, const int *n, double _Complex *ap, int *info);
 void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
              const int *ldb, int *info);
 void zptcon(int *info);
-void zptrfs(int *info);
+void zptrfs_(char *uplo, int *n, int *nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info); void zptrfs(char *uplo, int *n, int *nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
 void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
              double *df, double _Complex *ef, double _Complex *b, int *ldb,
@@ -796,7 +796,7 @@ void cggglm(int* n, int* m, int* p, float _Complex* a, int* lda, float _Complex*
 void cgghrd(int *info);
 void cgglse(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info);
 void cgtcon(int *info);
-void cgtrfs(int *info);
+void cgtrfs_(char *trans, int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info); void cgtrfs(char *trans, int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgtsv(int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du,
             float _Complex *b, int *ldb, int *info);
 void cgtsvx(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl,
@@ -877,7 +877,7 @@ void cpptri(const char *uplo, const int *n, float _Complex *ap, int *info);
 void cpptrs(const char *uplo, const int *n, const int *nrhs, const float _Complex *ap, float _Complex *b,
              const int *ldb, int *info);
 void cptcon(int *info);
-void cptrfs(int *info);
+void cptrfs_(char *uplo, int *n, int *nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info); void cptrfs(char *uplo, int *n, int *nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
 void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *df, float _Complex *ef, float _Complex *b, int *ldb,
@@ -1247,7 +1247,7 @@ void zggglm(int* n, int* m, int* p, double _Complex* a, int* lda, double _Comple
 void zgghrd(int *info);
 void zgglse(int* m, int* n, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* c, double _Complex* d, double _Complex* x, double _Complex* work, int* lwork, int* info);
 void zgtcon(int *info);
-void zgtrfs(int *info);
+void zgtrfs_(char *trans, int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info); void zgtrfs(char *trans, int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgtsv(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du,
             double _Complex *b, int *ldb, int *info);
 void zgtsvx(char *fact, char *trans, int *n, int *nrhs, double _Complex *dl,
@@ -1329,7 +1329,7 @@ void zpptri(const char *uplo, const int *n, double _Complex *ap, int *info);
 void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
              const int *ldb, int *info);
 void zptcon(int *info);
-void zptrfs(int *info);
+void zptrfs_(char *uplo, int *n, int *nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info); void zptrfs(char *uplo, int *n, int *nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
 void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
              double *df, double _Complex *ef, double _Complex *b, int *ldb,

@@ -538,6 +538,11 @@ FBR_EXPORT int cblas_spbrfs(int layout, int uplo, int n, int kd, int nrhs, float
 FBR_EXPORT int cblas_dpbrfs(int layout, int uplo, int n, int kd, int nrhs, double *ab, int ldab, double *afb, int ldafb, double *b, int ldb, double *x, int ldx, double *ferr, double *berr, double *work, int *iwork);
 FBR_EXPORT int cblas_cpbrfs(int layout, int uplo, int n, int kd, int nrhs, float _Complex *ab, int ldab, float _Complex *afb, int ldafb, float _Complex *b, int ldb, float _Complex *x, int ldx, float *ferr, float *berr, float _Complex *work, float *rwork);
 FBR_EXPORT int cblas_zpbrfs(int layout, int uplo, int n, int kd, int nrhs, double _Complex *ab, int ldab, double _Complex *afb, int ldafb, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
+/* Batch 23: cgtrfs/zgtrfs/cptrfs/zptrfs */
+FBR_EXPORT int cblas_cgtrfs(int layout, int trans, int n, int nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int ldb, float _Complex *x, int ldx, float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zgtrfs(int layout, int trans, int n, int nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
+FBR_EXPORT int cblas_cptrfs(int layout, int uplo, int n, int nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int ldb, float _Complex *x, int ldx, float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zptrfs(int layout, int uplo, int n, int nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
 #ifdef __cplusplus
 }
 #endif
