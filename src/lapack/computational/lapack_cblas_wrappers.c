@@ -933,3 +933,22 @@ FBR_EXPORT int cblas_zhptrf(int layout, int uplo, int n, double _Complex *ap, in
     zhptrf_(&uplo_c, &n, ap, ipiv, &info);
     return info;
 }
+
+/* hptrs: Hermitian packed solve (c/z) */
+extern void chptrs_(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+extern void zhptrs_(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+
+FBR_EXPORT int cblas_chptrs(int layout, int uplo, int n, int nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int ldb) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    chptrs_(&uplo_c, &n, &nrhs, ap, ipiv, b, &ldb, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zhptrs(int layout, int uplo, int n, int nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int ldb) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zhptrs_(&uplo_c, &n, &nrhs, ap, ipiv, b, &ldb, &info);
+    return info;
+}
