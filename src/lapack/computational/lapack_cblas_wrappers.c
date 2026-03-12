@@ -799,3 +799,41 @@ FBR_EXPORT int cblas_ztrtri(int layout, int uplo, int diag, int n, double _Compl
     char diag_c = (diag == 132) ? 'U' : 'N';
     return ztrtri_ref(&uplo_c, &diag_c, n, a, lda);
 }
+
+/* =========================================================================
+ * PPTRI — invert symmetric/Hermitian positive-definite matrix (packed storage)
+ * given its Cholesky factor from PPTRF.
+ * ABI: (int layout, int uplo, int n, T *ap) -> int info
+ * ========================================================================= */
+extern void spptri_(const char *uplo, const int *n, float *ap, int *info);
+extern void dpptri_(const char *uplo, const int *n, double *ap, int *info);
+extern void cpptri_(const char *uplo, const int *n, float _Complex *ap, int *info);
+extern void zpptri_(const char *uplo, const int *n, double _Complex *ap, int *info);
+FBR_EXPORT int cblas_spptri(int layout, int uplo, int n, float *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    spptri_(&uplo_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_dpptri(int layout, int uplo, int n, double *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    dpptri_(&uplo_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_cpptri(int layout, int uplo, int n, float _Complex *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    cpptri_(&uplo_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zpptri(int layout, int uplo, int n, double _Complex *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zpptri_(&uplo_c, &n, ap, &info);
+    return info;
+}

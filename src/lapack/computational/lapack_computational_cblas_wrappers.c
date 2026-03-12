@@ -432,12 +432,7 @@ FBR_EXPORT void cblas_cpprfs(int *info) {
 
 /* cblas_cpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* cpptri */
-/* Forward declaration */
-extern void cpptri(int *info);
-FBR_EXPORT void cblas_cpptri(int *info) {
-    cpptri(info);
-}
+/* cblas_cpptri — now implemented in lapack_cblas_wrappers.c */
 
 /* cblas_cpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1297,12 +1292,7 @@ FBR_EXPORT void cblas_dpprfs(int *info) {
 
 /* cblas_dpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* dpptri */
-/* Forward declaration */
-extern void dpptri(int *info);
-FBR_EXPORT void cblas_dpptri(int *info) {
-    dpptri(info);
-}
+/* cblas_dpptri — now implemented in lapack_cblas_wrappers.c */
 
 /* cblas_dpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2074,12 +2064,7 @@ FBR_EXPORT void cblas_spprfs(int *info) {
 
 /* cblas_spptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* spptri */
-/* Forward declaration */
-extern void spptri(int *info);
-FBR_EXPORT void cblas_spptri(int *info) {
-    spptri(info);
-}
+/* cblas_spptri — now implemented in lapack_cblas_wrappers.c */
 
 /* cblas_spptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2546,12 +2531,7 @@ FBR_EXPORT void cblas_zpprfs(int *info) {
 
 /* cblas_zpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* zpptri */
-/* Forward declaration */
-extern void zpptri(int *info);
-FBR_EXPORT void cblas_zpptri(int *info) {
-    zpptri(info);
-}
+/* cblas_zpptri — now implemented in lapack_cblas_wrappers.c */
 
 /* cblas_zpptrs -- now implemented in lapack_decomposition_cblas_wrappers.c */
 

@@ -2,16 +2,17 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cpptri_(int *info);
+extern void cpptri_(const char *uplo, const int *n, float _Complex *ap, int *info);
 
 static void test_cpptri_basic(void) {
     TEST_SUITE("cpptri_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
+    char uplo = 'U';
+    int n = 0;
     int info = 0;
-        cpptri_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cpptri_ smoke test (n=0)");
+        cpptri_(&uplo, &n, NULL, &info);
+    ASSERT_EQ_INT(info, 0, "cpptri_ n=0 info");
     }
 }
 

@@ -2,16 +2,17 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void spptri_(int *info);
+extern void spptri_(const char *uplo, const int *n, float *ap, int *info);
 
 static void test_spptri_basic(void) {
     TEST_SUITE("spptri_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
+    char uplo = 'U';
+    int n = 0;
     int info = 0;
-        spptri_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "spptri_ smoke test (n=0)");
+        spptri_(&uplo, &n, NULL, &info);
+    ASSERT_EQ_INT(info, 0, "spptri_ n=0 info");
     }
 }
 
