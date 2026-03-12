@@ -533,6 +533,11 @@ FBR_EXPORT int cblas_spprfs(int layout, int uplo, int n, int nrhs, float *ap, fl
 FBR_EXPORT int cblas_dpprfs(int layout, int uplo, int n, int nrhs, double *ap, double *afp, double *b, int ldb, double *x, int ldx, double *ferr, double *berr, double *work, int *iwork);
 FBR_EXPORT int cblas_ssyrfs(int layout, int uplo, int n, int nrhs, float *a, int lda, float *af, int ldaf, int *ipiv, float *b, int ldb, float *x, int ldx, float *ferr, float *berr, float *work, int *iwork);
 FBR_EXPORT int cblas_ssprfs(int layout, int uplo, int n, int nrhs, float *ap, float *afp, int *ipiv, float *b, int ldb, float *x, int ldx, float *ferr, float *berr, float *work, int *iwork);
+/* Batch 22: spbrfs/dpbrfs/cpbrfs/zpbrfs */
+FBR_EXPORT int cblas_spbrfs(int layout, int uplo, int n, int kd, int nrhs, float *ab, int ldab, float *afb, int ldafb, float *b, int ldb, float *x, int ldx, float *ferr, float *berr, float *work, int *iwork);
+FBR_EXPORT int cblas_dpbrfs(int layout, int uplo, int n, int kd, int nrhs, double *ab, int ldab, double *afb, int ldafb, double *b, int ldb, double *x, int ldx, double *ferr, double *berr, double *work, int *iwork);
+FBR_EXPORT int cblas_cpbrfs(int layout, int uplo, int n, int kd, int nrhs, float _Complex *ab, int ldab, float _Complex *afb, int ldafb, float _Complex *b, int ldb, float _Complex *x, int ldx, float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zpbrfs(int layout, int uplo, int n, int kd, int nrhs, double _Complex *ab, int ldab, double _Complex *afb, int ldafb, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
 #ifdef __cplusplus
 }
 #endif

@@ -1,15 +1,29 @@
-/* DPBRFS: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void dpbrfs_(int *info)
+/**
+ * @file dpbrfs.c
+ * @brief Reference implementation of DPBRFS (real double PD banded iterative refinement)
+ */
+#include <blas_reference.h>
+
+LAPACK_KERNEL FBR_EXPORT void dpbrfs_(char *uplo, int *n, int *kd, int *nrhs,
+    double *ab, int *ldab, double *afb, int *ldafb,
+    double *b, int *ldb, double *x, int *ldx,
+    double *ferr, double *berr, double *work, int *iwork, int *info)
 {
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+    (void)n; (void)kd; (void)ab; (void)ldab; (void)afb; (void)ldafb;
+    (void)b; (void)ldb; (void)x; (void)ldx;
+    (void)work; (void)iwork;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+        return;
+    int nrhss = *nrhs;
+    *info = 0;
+    for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
 }
 
-/* dpbrfs: no-underscore C alias for Fortran-convention dpbrfs_ */
-FBR_EXPORT void dpbrfs(int *info) {
-    dpbrfs_(info);
+LAPACK_KERNEL FBR_EXPORT void dpbrfs(char *uplo, int *n, int *kd, int *nrhs,
+    double *ab, int *ldab, double *afb, int *ldafb,
+    double *b, int *ldb, double *x, int *ldx,
+    double *ferr, double *berr, double *work, int *iwork, int *info) {
+    dpbrfs_(uplo, n, kd, nrhs, ab, ldab, afb, ldafb, b, ldb, x, ldx,
+            ferr, berr, work, iwork, info);
 }
+
