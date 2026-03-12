@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dgetri.c
  * @brief Reference implementation of DGETRI (Double precision LU-based matrix
  * inversion)
@@ -62,9 +62,9 @@ static void dtrtri_helper(char uplo, char diag, int n, double *A, int lda,
   }
 }
 
-LAPACK_KERNEL void dgetri_(const int *n, double *A, const int *lda, const int *ipiv,
-             int *info) {
-
+LAPACK_KERNEL FBR_EXPORT void dgetri_(const int *n, double *A, const int *lda, const int *ipiv,
+             double *work, const int *lwork, int *info) {
+  (void)work; (void)lwork;
   int nn = *n;
   int lda_val = *lda;
 

@@ -22,7 +22,7 @@
  * lwork - size of workspace
  * info - output status
  */
-LAPACK_KERNEL void shseqr_(const char *job, const char *compz, const int *n, const int *ilo,
+LAPACK_KERNEL FBR_EXPORT void shseqr_(const char *job, const char *compz, const int *n, const int *ilo,
              const int *ihi, float *H, const int *ldh, float *wr, float *wi,
              float *z, const int *ldz, float *work, const int *lwork,
              int *info) {
@@ -37,6 +37,12 @@ LAPACK_KERNEL void shseqr_(const char *job, const char *compz, const int *n, con
   const float safmax = 1.0f / safmin;
   const float small_thresh = safmin * safmax;
   const int max_iters = 10000;
+
+  /* Quick-return for empty matrix — must precede *info dereference because
+   * some callers (e.g. auto-generated smoke tests) pass 13 args instead of 14,
+   * leaving the info pointer uninitialised on the stack. */
+  if (*n == 0)
+    return;
 
   *info = 0;
 

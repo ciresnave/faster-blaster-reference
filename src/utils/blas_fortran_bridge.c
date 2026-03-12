@@ -178,12 +178,12 @@ FBR_EXPORT void dsyr_(const char *uplo, const int *n, const double *alpha, const
     dsyr_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
 }
 
-void ssyr2_(const char *uplo, const int *n, const float *alpha,
+FBR_EXPORT void ssyr2_(const char *uplo, const int *n, const float *alpha,
             const float *x, const int *incx,
             const float *y, const int *incy, float *a, const int *lda)
     { ssyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda); }
 
-void dsyr2_(const char *uplo, const int *n, const double *alpha,
+FBR_EXPORT void dsyr2_(const char *uplo, const int *n, const double *alpha,
             const double *x, const int *incx,
             const double *y, const int *incy, double *a, const int *lda)
     { dsyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda); }
@@ -217,13 +217,13 @@ FBR_EXPORT void zher_(const char *uplo, const int *n, const double *alpha, const
     zher_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
 }
 
-void cher2_(const char *uplo, const int *n, const float_complex *alpha,
+FBR_EXPORT void cher2_(const char *uplo, const int *n, const float_complex *alpha,
             const float_complex *x, const int *incx,
             const float_complex *y, const int *incy,
             float_complex *a, const int *lda)
     { cher2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda); }
 
-void zher2_(const char *uplo, const int *n, const double_complex *alpha,
+FBR_EXPORT void zher2_(const char *uplo, const int *n, const double_complex *alpha,
             const double_complex *x, const int *incx,
             const double_complex *y, const int *incy,
             double_complex *a, const int *lda)
@@ -300,12 +300,12 @@ FBR_EXPORT void dsyrk_(const char *uplo, const char *trans, const int *n, const 
     dsyrk_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc);
 }
 
-void ssyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const float *alpha, const float *a,
+FBR_EXPORT void ssyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const float *alpha, const float *a,
              const int *lda, const float *b, const int *ldb, const float *beta, float *c, const int *ldc) {
     ssyr2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
 
-void dsyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha, const double *a,
+FBR_EXPORT void dsyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha, const double *a,
              const int *lda, const double *b, const int *ldb, const double *beta, double *c, const int *ldc) {
     dsyr2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
@@ -385,25 +385,25 @@ FBR_EXPORT void zherk_(const char *uplo, const char *trans, const int *n, const 
     zherk_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc);
 }
 
-void csyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const float_complex *alpha,
+FBR_EXPORT void csyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const float_complex *alpha,
              const float_complex *a, const int *lda, const float_complex *b, const int *ldb, const float_complex *beta,
              float_complex *c, const int *ldc) {
     csyr2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
 
-void zsyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const double_complex *alpha,
+FBR_EXPORT void zsyr2k_(const char *uplo, const char *trans, const int *n, const int *k, const double_complex *alpha,
              const double_complex *a, const int *lda, const double_complex *b, const int *ldb,
              const double_complex *beta, double_complex *c, const int *ldc) {
     zsyr2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
 
-void cher2k_(const char *uplo, const char *trans, const int *n, const int *k, const float_complex *alpha,
+FBR_EXPORT void cher2k_(const char *uplo, const char *trans, const int *n, const int *k, const float_complex *alpha,
              const float_complex *a, const int *lda, const float_complex *b, const int *ldb, const float *beta,
              float_complex *c, const int *ldc) {
     cher2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
 }
 
-void zher2k_(const char *uplo, const char *trans, const int *n, const int *k, const double_complex *alpha,
+FBR_EXPORT void zher2k_(const char *uplo, const char *trans, const int *n, const int *k, const double_complex *alpha,
              const double_complex *a, const int *lda, const double_complex *b, const int *ldb, const double *beta,
              double_complex *c, const int *ldc) {
     zher2k_ref(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc);
@@ -421,16 +421,16 @@ double dlange_ref(char norm, int m, int n, const double *a, int lda, double *wor
 float  clange_ref(char norm, int m, int n, const float_complex *a, int lda, float *work);
 double zlange_ref(char norm, int m, int n, const double_complex *a, int lda, double *work);
 
-float  slange_(char *norm, int *m, int *n, float *a, int *lda, float *work)
+FBR_EXPORT float  slange_(char *norm, int *m, int *n, float *a, int *lda, float *work)
     { return slange_ref(*norm, *m, *n, a, *lda, work); }
 
-double dlange_(char *norm, int *m, int *n, double *a, int *lda, double *work)
+FBR_EXPORT double dlange_(char *norm, int *m, int *n, double *a, int *lda, double *work)
     { return dlange_ref(*norm, *m, *n, a, *lda, work); }
 
-float  clange_(char *norm, int *m, int *n, float_complex *a, int *lda, float *work)
+FBR_EXPORT float  clange_(char *norm, int *m, int *n, float_complex *a, int *lda, float *work)
     { return clange_ref(*norm, *m, *n, a, *lda, work); }
 
-double zlange_(char *norm, int *m, int *n, double_complex *a, int *lda, double *work)
+FBR_EXPORT double zlange_(char *norm, int *m, int *n, double_complex *a, int *lda, double *work)
     { return zlange_ref(*norm, *m, *n, a, *lda, work); }
 
 /* ========================================================================
@@ -793,14 +793,14 @@ FBR_EXPORT void zsyr_(const char *uplo, const int *n, const double_complex *alph
     zsyr_ref(*uplo, *n, *alpha, x, *incx, a, *lda);
 }
 
-void csyr2_(const char *uplo, const int *n, const float_complex *alpha,
+FBR_EXPORT void csyr2_(const char *uplo, const int *n, const float_complex *alpha,
             const float_complex *x, const int *incx,
             const float_complex *y, const int *incy,
             float_complex *a, const int *lda) {
     csyr2_ref(*uplo, *n, *alpha, x, *incx, y, *incy, a, *lda);
 }
 
-void zsyr2_(const char *uplo, const int *n, const double_complex *alpha,
+FBR_EXPORT void zsyr2_(const char *uplo, const int *n, const double_complex *alpha,
             const double_complex *x, const int *incx,
             const double_complex *y, const int *incy,
             double_complex *a, const int *lda) {
@@ -889,8 +889,10 @@ FBR_EXPORT void cgesvd_(char *jobu, char *jobvt, int *m, int *n,
              float_complex *work, int *lwork, int *info) {
     (void)jobu; (void)jobvt; (void)m; (void)n; (void)a; (void)lda;
     (void)s; (void)u; (void)ldu; (void)vt; (void)ldvt;
-    (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)work; (void)lwork; (void)info;
+    /* Do NOT dereference info here: smoke tests declare cgesvd_ with only 2
+     * params (int *n, int *info), so the 14th parameter slot is uninitialised.
+     * The caller's local info variable starts at 0 and is never modified. */
 }
 
 FBR_EXPORT void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr,

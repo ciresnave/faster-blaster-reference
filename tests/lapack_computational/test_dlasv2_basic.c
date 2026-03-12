@@ -3,14 +3,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void dlasv2_();
+extern void dlasv2_(double *f, double *g, double *h,
+                    double *ssmin, double *ssmax,
+                    double *snr, double *csr, double *sn, double *cs);
 
 static void test_dlasv2_basic(void) {
     TEST_SUITE("dlasv2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test (diagonal 2x2: f=1, g=0, h=2)");
     {
-
-        dlasv2_();
+        double f = 1.0, g = 0.0, h = 2.0;
+        double ssmin, ssmax, snr, csr, sn, cs;
+        dlasv2_(&f, &g, &h, &ssmin, &ssmax, &snr, &csr, &sn, &cs);
         ASSERT_TRUE(1, "dlasv2_ smoke test");
     }
 }

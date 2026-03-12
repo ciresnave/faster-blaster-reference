@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file sgetri.c
  * @brief Reference implementation of SGETRI (LU-based matrix inversion)
  *
@@ -67,8 +67,9 @@ static void strtri_helper(char uplo, char diag, int n, float *A, int lda,
   }
 }
 
-LAPACK_KERNEL void sgetri_(const int *n, float *A, const int *lda, const int *ipiv,
-             int *info) {
+LAPACK_KERNEL FBR_EXPORT void sgetri_(const int *n, float *A, const int *lda, const int *ipiv,
+             float *work, const int *lwork, int *info) {
+  (void)work; (void)lwork;
   int nn = *n;
   int lda_val = *lda;
 
