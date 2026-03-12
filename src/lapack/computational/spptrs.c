@@ -1,19 +1,65 @@
-/* SPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void spptrs_(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
-    (void)uplo;
-    (void)n;
-    (void)nrhs;
-    (void)ap;
-    (void)b;
-    (void)ldb;
-    if (info != NULL) {
-        *info = 0;
-    } /* stub: not yet implemented */
+#include <blas_reference.h>
+
+/* SPPTRS_ - Solve using spptrf_ factorization (symmetric positive-definite packed) */
+LAPACK_KERNEL FBR_EXPORT void spptrs_(const char *uplo, const int *n, const int *nrhs,
+    const float *ap, float *b, const int *ldb, int *info) {
+    int n_val = *n, nrhs_val = *nrhs, ldb_val = *ldb;
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    *info = 0;
+    if (n_val < 0) { *info = -2; return; }
+    if (nrhs_val < 0) { *info = -3; return; }
+    if (n_val == 0 || nrhs_val == 0) return;
+
+    if (!is_lower) {
+        /* AP[j*(j+1)/2 + i] = U[i,j] for i<=j */
+        /* Solve U^T * Y = B */
+        for (int j = 0; j < nrhs_val; j++) {
+            float *bj = &b[j*ldb_val];
+            for (int k = 0; k < n_val; k++) {
+                bj[k] /= ap[k*(k+1)/2 + k];
+                for (int i = k+1; i < n_val; i++) {
+                    bj[i] -= ap[i*(i+1)/2 + k] * bj[k];
+                }
+            }
+        }
+        /* Solve U * X = Y */
+        for (int j = 0; j < nrhs_val; j++) {
+            float *bj = &b[j*ldb_val];
+            for (int k = n_val-1; k >= 0; k--) {
+                for (int i = k+1; i < n_val; i++) {
+                    bj[k] -= ap[i*(i+1)/2 + k] * bj[i];
+                }
+                bj[k] /= ap[k*(k+1)/2 + k];
+            }
+        }
+    } else {
+        /* AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
+        /* Solve L * Y = B */
+        for (int j = 0; j < nrhs_val; j++) {
+            float *bj = &b[j*ldb_val];
+            for (int k = 0; k < n_val; k++) {
+                int kstart = k*(2*n_val-k-1)/2;
+                bj[k] /= ap[kstart];
+                for (int i = k+1; i < n_val; i++) {
+                    bj[i] -= ap[kstart + (i-k)] * bj[k];
+                }
+            }
+        }
+        /* Solve L^T * X = Y */
+        for (int j = 0; j < nrhs_val; j++) {
+            float *bj = &b[j*ldb_val];
+            for (int k = n_val-1; k >= 0; k--) {
+                int kstart = k*(2*n_val-k-1)/2;
+                for (int i = k+1; i < n_val; i++) {
+                    bj[k] -= ap[kstart + (i-k)] * bj[i];
+                }
+                bj[k] /= ap[kstart];
+            }
+        }
+    }
 }
 
-/* spptrs: no-underscore C alias for Fortran-convention spptrs_ */
-FBR_EXPORT void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
+FBR_EXPORT void spptrs(const char *uplo, const int *n, const int *nrhs,
+    const float *ap, float *b, const int *ldb, int *info) {
     spptrs_(uplo, n, nrhs, ap, b, ldb, info);
 }
