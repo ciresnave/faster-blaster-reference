@@ -23,7 +23,7 @@
  * lwork - size of workspace
  * info - output status
  */
-LAPACK_KERNEL void dhseqr_(const char *job, const char *compz, const int *n, const int *ilo,
+LAPACK_KERNEL FBR_EXPORT void dhseqr_(const char *job, const char *compz, const int *n, const int *ilo,
              const int *ihi, double *H, const int *ldh, double *wr, double *wi,
              double *z, const int *ldz, double *work, const int *lwork,
              int *info) {
@@ -40,6 +40,10 @@ LAPACK_KERNEL void dhseqr_(const char *job, const char *compz, const int *n, con
   const int max_iters = 10000;
 
   *info = 0;
+
+  /* Quick-return for empty matrix */
+  if (*n == 0)
+    return;
 
   /* Validate inputs */
   if (*n < 0) {

@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /**
@@ -7,7 +8,7 @@
  * Computes the value of the one norm, Frobenius norm, infinity norm, or
  * the largest absolute value of any matrix element of a general matrix A.
  */
-double dlange_ref(char norm, int m, int n, const double *A, int lda) {
+FBR_EXPORT double dlange_ref(char norm, int m, int n, const double *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0;
     }

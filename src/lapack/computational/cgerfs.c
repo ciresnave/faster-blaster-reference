@@ -1,6 +1,7 @@
-﻿/* CGERFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CGERFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cgerfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cgerfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cgerfs_(int *info)
 }
 
 /* cgerfs: no-underscore C alias for Fortran-convention cgerfs_ */
-void cgerfs(int *info) {
+FBR_EXPORT void cgerfs(int *info) {
     cgerfs_(info);
 }

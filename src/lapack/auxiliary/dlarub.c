@@ -1,6 +1,6 @@
-﻿/* dlarub - Apply Householder transformations for bidiagonal reduction */
+/* dlarub - Apply Householder transformations for bidiagonal reduction */
 #include <blas_reference.h>
-LAPACK_AUX void dlarub_(int *m, int *n, int *ncc, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void dlarub_(int *m, int *n, int *ncc, double *a, int *lda,
                            double *tauq, double *taup, double *b, int *ldb,
                            double *rwork) {
   if (*m <= 0 || *n <= 0)

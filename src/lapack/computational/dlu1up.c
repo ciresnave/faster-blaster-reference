@@ -1,8 +1,8 @@
-﻿/* dlu1up - Rank-1 update of LU factorization
+/* dlu1up - Rank-1 update of LU factorization
  * Updates LU factorization after rank-1 modification */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dlu1up_(int *m, int *n, double *lu, int *ldu, double *y, int *k,
+LAPACK_KERNEL FBR_EXPORT void dlu1up_(int *m, int *n, double *lu, int *ldu, double *y, int *k,
              int *info) {
   if (!lu || !y) {
     *info = -1;

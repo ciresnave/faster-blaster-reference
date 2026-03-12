@@ -24,7 +24,7 @@ static inline float sprod_ref(int n, const float *x, int incx) {
 }
 
 /* Fortran interface: SPROD_(N, X, INCX) */
-float sprod_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float sprod_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return sprod_ref(*n_ptr, x, *incx_ptr);
 }
 

@@ -91,3 +91,6 @@ FBR_EXPORT void cblas_srotg(float *a, float *b, float *c, float *s) {
     srotg_ref(a, b, c, s);
 }
 
+FBR_EXPORT void srotg_(float *sa, float *sb, float *c, float *s) {
+    srotg_ref(sa, sb, c, s);
+}

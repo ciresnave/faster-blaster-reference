@@ -1,9 +1,9 @@
-﻿/* dorghr - Generate orthogonal matrix from Hessenberg reduction
+/* dorghr - Generate orthogonal matrix from Hessenberg reduction
  * Generates Q from Householder reflections used in reducing A to Hessenberg
  * form */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dorghr_(const int *m, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dorghr_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

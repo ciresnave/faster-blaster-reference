@@ -1,9 +1,9 @@
-﻿/* dpotf2 - Cholesky factorization (level 2)
+/* dpotf2 - Cholesky factorization (level 2)
  * Computes Cholesky factorization of symmetric positive definite matrix
  * A = L * L^T (lower) or A = U^T * U (upper) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dpotf2_(const int *m, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dpotf2_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
   int nn = *n;
   int lda_val = *lda;

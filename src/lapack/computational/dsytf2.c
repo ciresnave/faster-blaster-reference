@@ -1,4 +1,4 @@
-﻿/* dsytf2 - Symmetric factorization unblocked (double precision) */
+/* dsytf2 - Symmetric factorization unblocked (double precision) */
 
 /**
  * DSYTF2 - Symmetric indefinite factorization (unblocked)
@@ -18,7 +18,7 @@ extern void dsyr_(char *, int *, double *, double *, int *, double *, int *);
 extern int idamax_(int *, double *, int *);
 
 /* Symmetric factorization 2x2 block version */
-LAPACK_KERNEL void dsytf2_(const char *uplo, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dsytf2_(const char *uplo, const int *n, double *A, const int *lda,
              int *ipiv, int *info) {
   int n_val = *n;
   int ldav = *lda;

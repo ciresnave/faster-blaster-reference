@@ -119,6 +119,6 @@ FBR_EXPORT float cblas_scnrm2(int n, const float _Complex *x, int incx) {
 /**
  * Fortran-style wrapper for SCNRM2
  */
-float scnrm2_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT float scnrm2_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return scnrm2_ref(*n_ptr, x, *incx_ptr);
 }

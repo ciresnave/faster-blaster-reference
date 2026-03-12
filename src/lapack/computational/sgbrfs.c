@@ -1,6 +1,6 @@
-﻿/* sgbrfs */
+/* sgbrfs */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, float *ab,
+LAPACK_KERNEL FBR_EXPORT void sgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, float *ab,
              int *ldab, float *afb, int *ldafb, int *ipiv, float *b, int *ldb,
              float *x, int *ldx, float *ferr, float *berr, float *work,
              int *lwork, int *iwork, int *info) {

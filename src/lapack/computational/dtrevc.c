@@ -1,6 +1,7 @@
-﻿/* DTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtrevc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtrevc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtrevc_(int *info)
 }
 
 /* dtrevc: no-underscore C alias for Fortran-convention dtrevc_ */
-void dtrevc(int *info) {
+FBR_EXPORT void dtrevc(int *info) {
     dtrevc_(info);
 }

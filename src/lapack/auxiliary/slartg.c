@@ -1,7 +1,7 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
+LAPACK_AUX FBR_EXPORT void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
     float safmin = 1e-38f;
     float safmax = 1e+38f;
 
@@ -33,6 +33,6 @@ LAPACK_AUX void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
 }
 
 /* slartg: no-underscore C alias for Fortran-convention slartg_ */
-void slartg(float *f, float *g, float *cs, float *sn, float *r) {
+FBR_EXPORT void slartg(float *f, float *g, float *cs, float *sn, float *r) {
     slartg_(f, g, cs, sn, r);
 }

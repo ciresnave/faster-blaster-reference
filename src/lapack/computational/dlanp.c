@@ -1,7 +1,7 @@
-﻿/* Packed norm */
+/* Packed norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlanp_(const char *norm, const char *uplo, int *n, double *ap,
+LAPACK_KERNEL FBR_EXPORT void dlanp_(const char *norm, const char *uplo, int *n, double *ap,
             double *work, double *result) {
   int n_val = *n;
   int k = n_val * (n_val + 1) / 2;

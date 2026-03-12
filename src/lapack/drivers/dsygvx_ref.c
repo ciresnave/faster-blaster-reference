@@ -1,20 +1,21 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int dlanhe_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
-int dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
-int dpotrf_ref(char uplo, int n, double *a, int lda, int *info);
-int dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
+FBR_EXPORT int dlanhe_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
+FBR_EXPORT int dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work);
+FBR_EXPORT int dpotrf_ref(char uplo, int n, double *a, int lda, int *info);
+FBR_EXPORT int dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
               double *b, int ldb);
-int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
-int dstebz_ref(char range, char order, int n, double vl, double vu, int il, int iu, double abstol, const double *d, const double *e, int *m, 
+FBR_EXPORT int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+FBR_EXPORT int dstebz_ref(char range, char order, int n, double vl, double vu, int il, int iu, double abstol, const double *d, const double *e, int *m, 
                int *nsplit, double *w, int *iblock, int *isplit, double *work, int *iwork, int *info);
-int dstein_ref(int n, const double *d, const double *e, int m, const double *w, const int *iblock, const int *isplit,
+FBR_EXPORT int dstein_ref(int n, const double *d, const double *e, int m, const double *w, const int *iblock, const int *isplit,
                double *z, int ldz, double *work, int *iwork, int *ifail, int *info);
-int dormtr_ref(char side, char uplo, char trans, int m, int n, double *a, int lda, const double *tau, double *c, int ldc,
+FBR_EXPORT int dormtr_ref(char side, char uplo, char trans, int m, int n, double *a, int lda, const double *tau, double *c, int ldc,
                double *work, int lwork, int *info);
 
 /* DSYGVX - Generalized symmetric eigenvalue solver with range selection (double) */
-int dsygvx_ref(int itype, char jobz, char range, char uplo, int n, double *a, int lda, double *b, int ldb, double vl, double vu,
+FBR_EXPORT int dsygvx_ref(int itype, char jobz, char range, char uplo, int n, double *a, int lda, double *b, int ldb, double vl, double vu,
                int il, int iu, double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork, int *iwork, int *ifail, int *info)
 {
     int i, j, k;

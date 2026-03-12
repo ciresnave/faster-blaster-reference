@@ -1,7 +1,7 @@
-﻿/* dlaed3 - Update eigenvectors */
+/* dlaed3 - Update eigenvectors */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaed3_(int *k, int *n, int *n1, int *n2, double *d, double *q, int *ldq,
+LAPACK_KERNEL FBR_EXPORT void dlaed3_(int *k, int *n, int *n1, int *n2, double *d, double *q, int *ldq,
              double *rho, double *dlamda, double *q2, int *ldq2, int *indx,
              int *ctot, double *w, double *s, int *info) {
   int n_val = *n, k_val = *k, ldq_val = *ldq, ldq2_val = *ldq2;

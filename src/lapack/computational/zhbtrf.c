@@ -1,6 +1,7 @@
-﻿/* ZHBTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHBTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zhbtrf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zhbtrf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zhbtrf_(int *info)
 }
 
 /* zhbtrf: no-underscore C alias for Fortran-convention zhbtrf_ */
-void zhbtrf(int *info) {
+FBR_EXPORT void zhbtrf(int *info) {
     zhbtrf_(info);
 }

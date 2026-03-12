@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /**
@@ -22,7 +23,7 @@ extern void clarf_ref(char side, char trans, int m, int n, const float _Complex 
  *  1. Initialize Q as identity matrix (or first n columns of identity)
  *  2. Apply Householder reflections in reverse order (backward): H(k), H(k-1), ..., H(1)
  */
-int cungqr_ref(int m, int n, int k, float _Complex *a, int lda, const float _Complex *tau) {
+FBR_EXPORT int cungqr_ref(int m, int n, int k, float _Complex *a, int lda, const float _Complex *tau) {
 
     if (m < 0 || n < 0 || k < 0)
         return 1;

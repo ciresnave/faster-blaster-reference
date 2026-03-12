@@ -1,6 +1,6 @@
-﻿/* dlakp - Double precision perturbation bounds */
+/* dlakp - Double precision perturbation bounds */
 #include <blas_reference.h>
-LAPACK_AUX void dlakp_(int *n, double *d, double *e, int *k, double *z,
+LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *z,
                           double *w, double *lambd, double *relerr) {
   if (*n < 1) {
     *relerr = 0.0;

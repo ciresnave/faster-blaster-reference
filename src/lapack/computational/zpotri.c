@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zpotri_(const char *uplo, int *n, double _Complex *a, int *lda, int *info)
+LAPACK_KERNEL FBR_EXPORT void zpotri_(const char *uplo, int *n, double _Complex *a, int *lda, int *info)
 {
     (void)uplo;
     (void)n;

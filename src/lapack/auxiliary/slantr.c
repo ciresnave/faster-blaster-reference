@@ -1,11 +1,12 @@
 #include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <math.h>
 /**
  * SLANTR - Compute norm of a triangular matrix (single precision)
  * norm: 'M'=max-abs, 'I'=infinity-norm, '1'=one-norm, 'F'=Frobenius
  * uplo: 'U'=upper, 'L'=lower; diag: 'U'=unit, 'N'=non-unit
  */
-float slantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n, const float *a,
+FBR_EXPORT float slantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n, const float *a,
               const int *lda, float *work) {
     int i, j;
     float result = 0.0f, sum, value;

@@ -1,6 +1,6 @@
-﻿/* slalsa - Left singular vector update via bisection */
+/* slalsa - Left singular vector update via bisection */
 #include <blas_reference.h>
-LAPACK_KERNEL void slalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b, int *ldb,
+LAPACK_KERNEL FBR_EXPORT void slalsa_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b, int *ldb,
              float *bx, int *ldbx, float *u, int *ldu, float *vt, int *ldvt,
              int *k, float *difl, float *difr, float *z, float *poles,
              int *givcol, int *ldgcol, int *perm, float *givnum, float *c,

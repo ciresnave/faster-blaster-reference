@@ -13,7 +13,7 @@
 
 #include <string.h>
 
-LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k,
+LAPACK_KERNEL FBR_EXPORT void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k,
              float *d, float *q, const int *ldq, float *dsigma, float *u,
              const int *ldu, float *u2, const int *ldu2, float *vt,
              const int *ldvt, float *vt2, const int *ldvt2, int *idxc,
@@ -89,7 +89,7 @@ LAPACK_KERNEL void slasd3_(const int *nl, const int *nr, const int *sqre, const 
 }
 
 /* slasd3: no-underscore C alias for Fortran-convention slasd3_ */
-void slasd3(const int *nl, const int *nr, const int *sqre, const int *k,
+FBR_EXPORT void slasd3(const int *nl, const int *nr, const int *sqre, const int *k,
              float *d, float *q, const int *ldq, float *dsigma, float *u,
              const int *ldu, float *u2, const int *ldu2, float *vt,
              const int *ldvt, float *vt2, const int *ldvt2, int *idxc,

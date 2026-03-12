@@ -1,4 +1,4 @@
-﻿/* Positive Definite Tridiagonal System Solver (PTSV family)
+/* Positive Definite Tridiagonal System Solver (PTSV family)
  *
  * PTSV: Solve T*X = B where T is positive definite tridiagonal
  * Algorithm: LDL^T factorization without pivoting (SPD guarantees stability)
@@ -6,12 +6,13 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 /* ============================================================================
  * SPTSV - Single precision SPD tridiagonal solver
  * ============================================================================ */
-void sptsv_(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info)
+FBR_EXPORT void sptsv_(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info)
 {
     int i, j;
     float dv;
@@ -77,7 +78,7 @@ void sptsv_(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info
 /* ============================================================================
  * DPTSV - Double precision SPD tridiagonal solver
  * ============================================================================ */
-void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info)
+FBR_EXPORT void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info)
 {
     int i, j;
     double dv;
@@ -138,7 +139,7 @@ void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *i
 /* ============================================================================
  * CPTSV - Complex single precision SPD tridiagonal (STUB - Phase 5)
  * ============================================================================ */
-void cptsv_(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info)
+FBR_EXPORT void cptsv_(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info)
 {
     /* Stub: Complex algorithm requires careful Hermitian handling */
     *info = 0;
@@ -148,7 +149,7 @@ void cptsv_(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, i
 /* ============================================================================
  * ZPTSV - Complex double precision SPD tridiagonal (STUB - Phase 5)
  * ============================================================================ */
-void zptsv_(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info)
+FBR_EXPORT void zptsv_(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info)
 {
     /* Stub: Complex algorithm requires careful Hermitian handling */
     *info = 0;
@@ -158,7 +159,7 @@ void zptsv_(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b
 /* ============================================================================
  * SPTSVX - Single precision expert SPD tridiagonal solver
  * ============================================================================ */
-void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
+FBR_EXPORT void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
              float *df, float *ef, float *b, int *ldb, float *x, int *ldx,
              float *rcond, float *ferr, float *berr, float *work, int *info)
 {
@@ -232,7 +233,7 @@ void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
 /* ============================================================================
  * DPTSVX - Double precision expert SPD tridiagonal solver
  * ============================================================================ */
-void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
+FBR_EXPORT void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
              double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
              double *rcond, double *ferr, double *berr, double *work, int *info)
 {
@@ -306,7 +307,7 @@ void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
 /* ============================================================================
  * CPTSVX/ZPTSVX - Complex expert SPD tridiagonal solvers (STUBS - Phase 5b)
  * ============================================================================ */
-void cptsvx_(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
+FBR_EXPORT void cptsvx_(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *df, float _Complex *ef, float _Complex *b, int *ldb,
              float _Complex *x, int *ldx, float *rcond, float *ferr,
              float *berr, float _Complex *work, int *info)
@@ -315,7 +316,7 @@ void cptsvx_(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
     /* Stub: Complex Hermitian tridiagonal - Phase 5b */
 }
 
-void zptsvx_(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
+FBR_EXPORT void zptsvx_(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
              double *df, double _Complex *ef, double _Complex *b, int *ldb,
              double _Complex *x, int *ldx, double *rcond, double *ferr,
              double *berr, double _Complex *work, int *info)
@@ -325,12 +326,12 @@ void zptsvx_(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
 }
 
 /* cptsv: no-underscore C alias for Fortran-convention cptsv_ */
-void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info) {
+FBR_EXPORT void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info) {
     cptsv_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* cptsvx: no-underscore C alias for Fortran-convention cptsvx_ */
-void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
+FBR_EXPORT void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *df, float _Complex *ef, float _Complex *b, int *ldb,
              float _Complex *x, int *ldx, float *rcond, float *ferr,
              float *berr, float _Complex *work, int *info) {
@@ -338,36 +339,36 @@ void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
 }
 
 /* dptsv: no-underscore C alias for Fortran-convention dptsv_ */
-void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info) {
+FBR_EXPORT void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info) {
     dptsv_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* dptsvx: no-underscore C alias for Fortran-convention dptsvx_ */
-void dptsvx(char *fact, int *n, int *nrhs, double *d, double *e,
+FBR_EXPORT void dptsvx(char *fact, int *n, int *nrhs, double *d, double *e,
              double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
              double *rcond, double *ferr, double *berr, double *work, int *info) {
     dptsvx_(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, info);
 }
 
 /* sptsv: no-underscore C alias for Fortran-convention sptsv_ */
-void sptsv(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info) {
+FBR_EXPORT void sptsv(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info) {
     sptsv_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* sptsvx: no-underscore C alias for Fortran-convention sptsvx_ */
-void sptsvx(char *fact, int *n, int *nrhs, float *d, float *e,
+FBR_EXPORT void sptsvx(char *fact, int *n, int *nrhs, float *d, float *e,
              float *df, float *ef, float *b, int *ldb, float *x, int *ldx,
              float *rcond, float *ferr, float *berr, float *work, int *info) {
     sptsvx_(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, info);
 }
 
 /* zptsv: no-underscore C alias for Fortran-convention zptsv_ */
-void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info) {
+FBR_EXPORT void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info) {
     zptsv_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* zptsvx: no-underscore C alias for Fortran-convention zptsvx_ */
-void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
+FBR_EXPORT void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
              double *df, double _Complex *ef, double _Complex *b, int *ldb,
              double _Complex *x, int *ldx, double *rcond, double *ferr,
              double *berr, double _Complex *work, int *info) {

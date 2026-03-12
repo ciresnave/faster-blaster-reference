@@ -1,10 +1,11 @@
 #include <math.h>
+#include <fbr_export.h>
 #include "../../../include/complex_math_builtins.h"
 /**
  * DPOTRF - Cholesky factorization of symmetric positive-definite matrix (double precision)
  * Row-major storage: element (row,col) at a[row*lda + col].
  */
-int dpotrf_ref(char uplo, int n, double *a, int lda) {
+FBR_EXPORT int dpotrf_ref(char uplo, int n, double *a, int lda) {
     if (uplo != 'L' && uplo != 'U') { return -1; }
     if (n < 0) { return -2; }
     if (lda < ((n > 1) ? n : 1)) { return -4; }

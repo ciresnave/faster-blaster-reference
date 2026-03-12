@@ -1,8 +1,8 @@
-﻿/* sgbtrf - LU factorization with partial pivoting for banded matrices (single
+/* sgbtrf - LU factorization with partial pivoting for banded matrices (single
  * precision) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void sgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void sgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
              float *AB, const int *ldab, int *ipiv, int *info) {
   int mm = *m, nn = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;
   int i, j, jp, ju, l;

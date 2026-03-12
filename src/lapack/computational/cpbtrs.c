@@ -1,5 +1,6 @@
-﻿#include <stddef.h>
-void cpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
+#include <stddef.h>
+#include <fbr_export.h>
+FBR_EXPORT void cpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
              float _Complex *b, const int *ldb, int *info) {
     (void)uplo;
     (void)n;
@@ -15,7 +16,7 @@ void cpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, con
 }
 
 /* cpbtrs: no-underscore C alias for Fortran-convention cpbtrs_ */
-void cpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
+FBR_EXPORT void cpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float _Complex *ab, const int *ldab,
              float _Complex *b, const int *ldb, int *info) {
     cpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
 }

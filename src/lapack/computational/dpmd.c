@@ -5,7 +5,7 @@ extern void dstebz_(char *, char *, int *, double *, double *, int *, int *,
                     double *, double *, double *, int *, int *, double *, int *,
                     int *, double *, int *, int *);
 
-LAPACK_KERNEL void dpmd_(int *n, double *x, int *incx, double *y, int *incy, double *dist,
+LAPACK_KERNEL FBR_EXPORT void dpmd_(int *n, double *x, int *incx, double *y, int *incy, double *dist,
            int *info) {
   *info = 0;
 

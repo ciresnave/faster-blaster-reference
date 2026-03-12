@@ -1,7 +1,7 @@
-﻿/* dlalsd - SVD via bisection and QR */
+/* dlalsd - SVD via bisection and QR */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlalsd_(char *uplo, int *smlsiz, int *n, int *nrhs, double *d, double *e,
+LAPACK_KERNEL FBR_EXPORT void dlalsd_(char *uplo, int *smlsiz, int *n, int *nrhs, double *d, double *e,
              double *b, int *ldb, double *rcond, int *rank, double *work,
              int *lwork, int *iwork, int *info) {
   int n_val = *n, ldb_val = *ldb;

@@ -1,6 +1,6 @@
-﻿/* sbserr - Band system error correction */
+/* sbserr - Band system error correction */
 #include <blas_reference.h>
-LAPACK_AUX void sbserr_(int *n, int *nrhs, float *ab, int *ldab, float *afb,
+LAPACK_AUX FBR_EXPORT void sbserr_(int *n, int *nrhs, float *ab, int *ldab, float *afb,
                            int *ldafb, float *ipiv, float *x, int *ldx,
                            float *xact, int *ldxact, float *ferr, float *berr,
                            int *info) {

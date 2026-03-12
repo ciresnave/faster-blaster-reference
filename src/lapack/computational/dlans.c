@@ -1,7 +1,7 @@
-﻿/* Symmetric norm */
+/* Symmetric norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlans_(const char *norm, const char *uplo, int *n, double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dlans_(const char *norm, const char *uplo, int *n, double *a, int *lda,
             double *work, double *result) {
   int n_val = *n;
   int lda_val = *lda;

@@ -1,6 +1,6 @@
-﻿/* dlahv - Double precision Householder vector */
+/* dlahv - Double precision Householder vector */
 #include <blas_reference.h>
-LAPACK_AUX void dlahv_(int *n, double *x, double *tau, double *c,
+LAPACK_AUX FBR_EXPORT void dlahv_(int *n, double *x, double *tau, double *c,
                           double *s) {
   if (*n <= 0)
     return;

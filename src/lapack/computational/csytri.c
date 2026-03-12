@@ -1,6 +1,7 @@
-﻿/* CSYTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSYTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void csytri_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void csytri_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void csytri_(int *info)
 }
 
 /* csytri: no-underscore C alias for Fortran-convention csytri_ */
-void csytri(int *info) {
+FBR_EXPORT void csytri(int *info) {
     csytri_(info);
 }

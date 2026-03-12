@@ -1,12 +1,13 @@
 /* zsygvx: LAPACK stub — auto-repaired, replaces incorrect ztrsm_ body */
 #include <stddef.h>
+#include <fbr_export.h>
 
 /* Fortran-convention entry point (unspecified params — safe stub) */
-void zsygvx_()
+FBR_EXPORT void zsygvx_()
 {
 }
 
 /* C-alias entry point */
-void zsygvx() {
+FBR_EXPORT void zsygvx() {
     zsygvx_();
 }

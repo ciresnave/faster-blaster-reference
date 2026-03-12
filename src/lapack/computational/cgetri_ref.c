@@ -1,4 +1,5 @@
-﻿#include <stddef.h>
+#include <stddef.h>
+#include <fbr_export.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
 
@@ -8,7 +9,7 @@
  * Computes the inverse of a matrix A using the LU factorization computed by CGETRF.
  * Given PA = LU, computes A^-1 = U^-1 L^-1 P^T where P is permutation matrix.
  */
-int cgetri_ref(int n, float _Complex *a, int lda, const int *ipiv) {
+FBR_EXPORT int cgetri_ref(int n, float _Complex *a, int lda, const int *ipiv) {
     
     if (n < 0 || lda < (n > 1 ? n : 1)) { return 1; }
     if (n == 0) { return 0; }

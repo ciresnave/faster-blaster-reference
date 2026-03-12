@@ -1,4 +1,4 @@
-﻿/* slalsa2 - SVD-based least squares solver using divide-and-conquer (float)
+/* slalsa2 - SVD-based least squares solver using divide-and-conquer (float)
  * Solves least squares problem using stored divide-and-conquer SVD data */
 #include <blas_reference.h>
 #include <string.h>
@@ -8,7 +8,7 @@ extern void slalsa_(int *, int *, int *, int *, float *, int *, float *, int *,
                     float *, int *, int *, int *, int *, float *, float *,
                     float *, float *, int *, int *);
 
-LAPACK_KERNEL void slalsa2_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b, int *ldb,
+LAPACK_KERNEL FBR_EXPORT void slalsa2_(int *icompq, int *smlsiz, int *n, int *nrhs, float *b, int *ldb,
               float *bx, int *ldbx, float *u, int *ldu, float *vt, int *k,
               float *difl, float *difr, float *z, float *poles, int *givptr,
               int *givcol, int *ldgcol, int *perm, float *givnum, float *c,

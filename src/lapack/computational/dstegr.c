@@ -1,6 +1,7 @@
-﻿/* DSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dstegr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dstegr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dstegr_(int *info)
 }
 
 /* dstegr: no-underscore C alias for Fortran-convention dstegr_ */
-void dstegr(int *info) {
+FBR_EXPORT void dstegr(int *info) {
     dstegr_(info);
 }

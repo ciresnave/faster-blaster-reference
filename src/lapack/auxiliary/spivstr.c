@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file spivstr.c
  * @brief SPIVSTR - Analyze pivot structure
  * Determines permutation structure from IPIV
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void spivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
+LAPACK_AUX FBR_EXPORT void spivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
   if (*n <= 0)
     return;
 

@@ -28,7 +28,7 @@ double dasum_ref(int n, const double *x, int incx) {
     return sum;
 }
 
-double dasum_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dasum_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dasum_ref(*n_ptr, x, *incx_ptr);
 }
 

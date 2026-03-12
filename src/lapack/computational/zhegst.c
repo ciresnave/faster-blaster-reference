@@ -1,6 +1,7 @@
-﻿/* ZHEGST: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHEGST: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zhegst_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zhegst_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zhegst_(int *info)
 }
 
 /* zhegst: no-underscore C alias for Fortran-convention zhegst_ */
-void zhegst(int *info) {
+FBR_EXPORT void zhegst(int *info) {
     zhegst_(info);
 }

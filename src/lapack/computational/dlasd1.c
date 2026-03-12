@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DLASD1 - Merge two subproblems in divide-and-conquer SVD (double precision)
  * Same algorithm as SLASD1 but with double precision arithmetic.
  */
@@ -14,7 +14,7 @@ extern void dlasd3_(int *, int *, int *, int *, double *, double *, int *, doubl
                     double *, int *, double *, int *, int *, int *, double *, int *);
 extern void dlamrg_(const int *, const int *, const double *, const int *, const int *, int *);
 
-LAPACK_KERNEL void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu,
+LAPACK_KERNEL FBR_EXPORT void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu,
                            double *vt, int *ldvt, int *idxq, int *iwork, double *work, int *info) {
     *info = 0;
     int nlval = *nl;
@@ -60,7 +60,7 @@ LAPACK_KERNEL void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha
 }
 
 /* dlasd1: no-underscore C alias for Fortran-convention dlasd1_ */
-void dlasd1(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu,
+FBR_EXPORT void dlasd1(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu,
                            double *vt, int *ldvt, int *idxq, int *iwork, double *work, int *info) {
     dlasd1_(nl, nr, sqre, d, alpha, beta, u, ldu, vt, ldvt, idxq, iwork, work, info);
 }

@@ -1,6 +1,6 @@
-﻿/* slaed8 - Merge eigenvalue problem */
+/* slaed8 - Merge eigenvalue problem */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed8_(int *icompq, int *k, int *n, int *qsiz, float *d, float *q,
+LAPACK_KERNEL FBR_EXPORT void slaed8_(int *icompq, int *k, int *n, int *qsiz, float *d, float *q,
              int *ldq, int *indxq, float *rho, int *cutpnt, float *z,
              float *dlamda, float *q2, int *ldq2, float *w, int *perm,
              int *givptr, int *givcol, float *givnum, int *indxp, int *indx,

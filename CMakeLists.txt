@@ -387,8 +387,7 @@ list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
 # NOTE: [sd]lansy_ref.c and [cz]lanhe_ref.c are needed by cblas wrappers — keep them included
 # ScaLAPACK: remove only the alias file that duplicates scalapack_reference.c
 list(FILTER SCALAPACK_SOURCES EXCLUDE REGEX "scalapack_no_underscore_aliases\\.c$")
-# Unified GEMM: gemm_unified.c calls sgemm_/dgemm_/cgemm_/zgemm_ Fortran-style
-list(FILTER UNIFIED_SOURCES EXCLUDE REGEX "gemm_unified\\.c")
+# Unified GEMM: gemm_unified.c is compiled (calls sgemm_/dgemm_/cgemm_/zgemm_ within same DLL)
 # ============================================================================
 
 # Combine all sources - BLAS stable and complete

@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * SLARFG - Generate Householder reflection
@@ -6,7 +6,7 @@
  * Generates a Householder reflector H = I - tau*v*v^T from a vector x.
  * Returns the norm of x as *alpha, and the reflection vector v stored in x.
  */
-LAPACK_KERNEL void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau) {
+LAPACK_KERNEL FBR_EXPORT void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau) {
     int j;
     float beta, xnorm, safmin, rsafmn, one = 1.0f, zero = 0.0f;
     const float eps = 1.19209e-7f; /* Machine epsilon for float */
@@ -59,6 +59,6 @@ LAPACK_KERNEL void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau
 }
 
 /* slarfg: no-underscore C alias for Fortran-convention slarfg_ */
-void slarfg(int *n, float *alpha, float *x, int *incx, float *tau) {
+FBR_EXPORT void slarfg(int *n, float *alpha, float *x, int *incx, float *tau) {
     slarfg_(n, alpha, x, incx, tau);
 }

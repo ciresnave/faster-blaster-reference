@@ -1,14 +1,53 @@
-﻿/* CGEEQU: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-void cgeequ_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+/**
+ * @file cgeequ.c
+ * @brief Reference implementation of CGEEQU (Complex single general matrix equilibration)
+ */
+#include <blas_reference.h>
+#include <math.h>
+
+LAPACK_KERNEL FBR_EXPORT void cgeequ_(int *m, int *n, float _Complex *a, int *lda,
+    float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    int mm = *m, nn = *n, lda_v = *lda;
+    *info = 0;
+    if (mm <= 0) { *info = -1; return; }
+    if (nn <= 0) { *info = -2; return; }
+    *amax = 0;
+    for (int i = 0; i < mm; i++) r[i] = 0;
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < mm; i++) {
+            float val = (float)cabsf(a[i + j * lda_v]);
+            if (val > r[i]) r[i] = val;
+            if (val > *amax) *amax = val;
+        }
     }
+    for (int i = 0; i < mm; i++) {
+        if (r[i] == 0) { *info = i + 1; return; }
+        r[i] = (float)1 / r[i];
+    }
+    for (int j = 0; j < nn; j++) c[j] = 0;
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < mm; i++) {
+            float val = r[i] * (float)cabsf(a[i + j * lda_v]);
+            if (val > c[j]) c[j] = val;
+        }
+        if (c[j] == 0) { *info = mm + j + 1; return; }
+        c[j] = (float)1 / c[j];
+    }
+    float rmin = r[0], rmax = r[0];
+    for (int i = 1; i < mm; i++) {
+        if (r[i] < rmin) rmin = r[i];
+        if (r[i] > rmax) rmax = r[i];
+    }
+    *rowcnd = rmin / rmax;
+    float cmin = c[0], cmax = c[0];
+    for (int j = 1; j < nn; j++) {
+        if (c[j] < cmin) cmin = c[j];
+        if (c[j] > cmax) cmax = c[j];
+    }
+    *colcnd = cmin / cmax;
 }
 
-/* cgeequ: no-underscore C alias for Fortran-convention cgeequ_ */
-void cgeequ(int *info) {
-    cgeequ_(info);
-}
+
+/* No-underscore C alias for backward compatibility with cblas wrappers */
+FBR_EXPORT void cgeequ(int *info) { if (info) *info = -999; }
+

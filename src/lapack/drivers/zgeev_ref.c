@@ -1,13 +1,14 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int zgehrd_ref(int n, int ilo, int ihi, double _Complex *a, int lda, double _Complex *tau, double _Complex *work, int lwork, int *info);
-int zhseqr_ref(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w,
+FBR_EXPORT int zgehrd_ref(int n, int ilo, int ihi, double _Complex *a, int lda, double _Complex *tau, double _Complex *work, int lwork, int *info);
+FBR_EXPORT int zhseqr_ref(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w,
                double _Complex *z, int ldz, double _Complex *work, int lwork, int *info);
-int ztrevc_ref(char side, char howmny, int *select, int n, double _Complex *t, int ldt, double _Complex *vl, int ldvl,
+FBR_EXPORT int ztrevc_ref(char side, char howmny, int *select, int n, double _Complex *t, int ldt, double _Complex *vl, int ldvl,
                double _Complex *vr, int ldvr, int mm, int *m, double _Complex *work, double *rwork, int *info);
 
 /* ZGEEV - General eigenvalue decomposition (complex double precision) */
-int zgeev_ref(char jobvl, char jobvr, int n, double _Complex *a, int lda, double _Complex *w, double _Complex *vl, int ldvl,
+FBR_EXPORT int zgeev_ref(char jobvl, char jobvr, int n, double _Complex *a, int lda, double _Complex *w, double _Complex *vl, int ldvl,
               double _Complex *vr, int ldvr, double _Complex *work, int lwork, double *rwork, int *info)
 {
     int i, j, k;

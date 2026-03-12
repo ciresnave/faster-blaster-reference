@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file ilaenv.c
  * @brief ILAENV - Return tuning parameters for LAPACK routines
  * Returns optimal blocksize, crossover points, and other tuning values
@@ -7,7 +7,7 @@
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_AUX int ilaenv_(const int *ispec, const char *name, const char *opts, const int *n1,
+LAPACK_AUX FBR_EXPORT int ilaenv_(const int *ispec, const char *name, const char *opts, const int *n1,
             const int *n2, const int *n3, const int *n4) {
   // ispec specifies the parameter:
   // 1 = optimal blocksize

@@ -44,3 +44,6 @@ FBR_EXPORT void cblas_zranges(int n, const double _Complex *x, int incx, double 
     zranges_ref(n, x, incx, minval, maxval, range);
 }
 
+FBR_EXPORT void zranges_(const int *n, const double _Complex *x, const int *incx, double *minval, double *maxval, double *range_val) {
+    zranges_ref(*n, x, *incx, minval, maxval, range_val);
+}

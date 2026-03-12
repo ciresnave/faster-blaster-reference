@@ -1,6 +1,7 @@
-﻿/* DORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dormrz_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dormrz_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dormrz_(int *info)
 }
 
 /* dormrz: no-underscore C alias for Fortran-convention dormrz_ */
-void dormrz(int *info) {
+FBR_EXPORT void dormrz(int *info) {
     dormrz_(info);
 }

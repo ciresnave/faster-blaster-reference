@@ -1,6 +1,6 @@
-﻿/* slll - Low-rank approximation via truncation */
+/* slll - Low-rank approximation via truncation */
 #include <blas_reference.h>
-LAPACK_KERNEL void slll_(int *m, int *n, float *a, int *lda, int *r, float *s, float *u,
+LAPACK_KERNEL FBR_EXPORT void slll_(int *m, int *n, float *a, int *lda, int *r, float *s, float *u,
            int *ldu, float *v, int *ldv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldu_val = *ldu, ldv_val = *ldv;
   if (*m < 0) {

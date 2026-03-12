@@ -1,7 +1,7 @@
-﻿/* scher1 - Hermitian rank-1 update (single precision): A := alpha*x*x^T + A */
+/* scher1 - Hermitian rank-1 update (single precision): A := alpha*x*x^T + A */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void scher1_(char *uplo, int *n, float *alpha, float *x, int *incx, float *a,
+LAPACK_KERNEL FBR_EXPORT void scher1_(char *uplo, int *n, float *alpha, float *x, int *incx, float *a,
              int *lda) {
   if (!alpha || !x || !a)
     return;

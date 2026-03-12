@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Minimal C23 implementation of cunmbr
  * Auto-generated from rebuild script
  * Uses C23 complex number support with IEEE 754-2008 compliance
@@ -8,7 +8,7 @@
 #include "../../../include/blas_reference.h"
 #include <string.h>
 
-LAPACK_KERNEL void cunmbr_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void cunmbr_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
              float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
              int *ldvr, float_complex *work, int *lwork, float *rwork,
              int *info) {

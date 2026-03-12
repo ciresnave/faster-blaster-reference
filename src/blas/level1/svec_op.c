@@ -29,3 +29,7 @@ FBR_EXPORT void cblas_svec_op(int n, const float *x, int incx, const float *y, i
     svec_op_ref(n, x, incx, y, incy, z, incz, op);
 }
 
+FBR_EXPORT void svec_op_(const int *n, const float *x, const int *incx, const float *y, const int *incy, float *z,
+                         const int *incz, float (*op)(float, float)) {
+    svec_op_ref(*n, x, *incx, y, *incy, z, *incz, op);
+}

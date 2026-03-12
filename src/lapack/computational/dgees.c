@@ -1,9 +1,9 @@
-﻿/* dgees - Schur decomposition */
+/* dgees - Schur decomposition */
 #include <blas_reference.h>
 #include <stddef.h>
 
 
-LAPACK_KERNEL void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), int *n,
+LAPACK_KERNEL FBR_EXPORT void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), int *n,
                           double *a, int *lda, int *sdim, double *wr, double *wi, double *vs, int *ldvs, double *work,
                           int *lwork, int *bwork, int *info) {
     (void)jobvs;

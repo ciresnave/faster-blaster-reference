@@ -1,9 +1,9 @@
-﻿/* zgbtrs - Solve banded system using LU factorization (complex double) */
+/* zgbtrs - Solve banded system using LU factorization (complex double) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_KERNEL void zgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void zgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
              const int *nrhs, const double _Complex *AB, const int *ldab,
              const int *ipiv, double _Complex *B, const int *ldb, int *info) {
     int nn = *n, kl_val = *kl, ku_val = *ku, nrhs_val = *nrhs;
@@ -105,7 +105,7 @@ LAPACK_KERNEL void zgbtrs_(const char *trans, const int *n, const int *kl, const
 }
 
 /* zgbtrs: no-underscore C alias for Fortran-convention zgbtrs_ */
-void zgbtrs(const char *trans, const int *n, const int *kl, const int *ku,
+FBR_EXPORT void zgbtrs(const char *trans, const int *n, const int *kl, const int *ku,
             const int *nrhs, const double _Complex *AB, const int *ldab,
             const int *ipiv, double _Complex *B, const int *ldb, int *info) {
     zgbtrs_(trans, n, kl, ku, nrhs, AB, ldab, ipiv, B, ldb, info);

@@ -1,9 +1,9 @@
-﻿/* sptrfs */
+/* sptrfs */
 #include <blas_reference.h>
 #include <string.h>
 
 /* Packed triangular matrix refinement */
-LAPACK_KERNEL void sptrfs_(const char *uplo, const char *trans, const char *diag,
+LAPACK_KERNEL FBR_EXPORT void sptrfs_(const char *uplo, const char *trans, const char *diag,
              const int *n, const int *nrhs, const float *ap, const float *b,
              const int *ldb, float *x, const int *ldx, float *ferr, float *berr,
              float *work, int *info) {

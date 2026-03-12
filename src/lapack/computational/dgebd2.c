@@ -1,6 +1,7 @@
-﻿/* DGEBD2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DGEBD2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dgebd2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dgebd2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dgebd2_(int *info)
 }
 
 /* dgebd2: no-underscore C alias for Fortran-convention dgebd2_ */
-void dgebd2(int *info) {
+FBR_EXPORT void dgebd2(int *info) {
     dgebd2_(info);
 }

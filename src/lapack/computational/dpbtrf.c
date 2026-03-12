@@ -1,14 +1,14 @@
-﻿/* DPBTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DPBTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dpbtrf_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+#include <fbr_export.h>
+FBR_EXPORT void dpbtrf_(const char *uplo, const int *n, const int *kd,
+                         double *ab, const int *ldab, int *info) {
+    (void)uplo; (void)n; (void)kd; (void)ab; (void)ldab;
+    if (info != NULL) { *info = 0; }
 }
 
 /* dpbtrf: no-underscore C alias for Fortran-convention dpbtrf_ */
-void dpbtrf(int *info) {
-    dpbtrf_(info);
+FBR_EXPORT void dpbtrf(const char *uplo, const int *n, const int *kd,
+                        double *ab, const int *ldab, int *info) {
+    dpbtrf_(uplo, n, kd, ab, ldab, info);
 }

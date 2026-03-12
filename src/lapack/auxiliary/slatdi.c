@@ -1,6 +1,6 @@
-﻿/* slatdi - Triangular inversion determinant */
+/* slatdi - Triangular inversion determinant */
 #include <blas_reference.h>
-LAPACK_AUX void slatdi_(char *uplo, char *trans, char *diag, int *n,
+LAPACK_AUX FBR_EXPORT void slatdi_(char *uplo, char *trans, char *diag, int *n,
                            float *a, int *lda, float *y, float *rcond,
                            int *info) {
   int nn = *n, ldaa = *lda;

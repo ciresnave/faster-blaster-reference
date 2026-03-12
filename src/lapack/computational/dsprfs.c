@@ -1,8 +1,8 @@
-﻿/* dsprfs - Refine solution for packed symmetric system (stub) */
+/* dsprfs - Refine solution for packed symmetric system (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void dsprfs_(char *uplo, int *n, int *nrhs, double *ap,
+LAPACK_KERNEL FBR_EXPORT void dsprfs_(char *uplo, int *n, int *nrhs, double *ap,
                            double *afp, int *ipiv, double *b, int *ldb,
                            double *x, int *ldx, double *ferr, double *berr,
                            double *work, int *iwork, int *info) {

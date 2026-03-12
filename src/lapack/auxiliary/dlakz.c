@@ -1,8 +1,8 @@
-﻿/* dlakz - Compute secular equation bounds for divide-and-conquer eigenvalue
+/* dlakz - Compute secular equation bounds for divide-and-conquer eigenvalue
  * solver */
 #include <blas_reference.h>
 
-LAPACK_AUX void dlakz_(int *n, double *d, double *z, int *k, double *rho,
+LAPACK_AUX FBR_EXPORT void dlakz_(int *n, double *d, double *z, int *k, double *rho,
                           double *dlamda, double *w) {
   int nn = *n, kk = *k - 1; // Convert to 0-based
   double rho_val = *rho;

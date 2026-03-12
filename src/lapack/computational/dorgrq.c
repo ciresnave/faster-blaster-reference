@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * DORGRQ - Generate m-by-n matrix Q with orthonormal rows from RQ factorization
@@ -16,7 +16,7 @@
  *   lwork : Size of workspace
  *   info  : Status (0=success, <0=invalid param)
  */
-LAPACK_KERNEL void dorgrq_(const int *m, const int *n, const int *k, double *A,
+LAPACK_KERNEL FBR_EXPORT void dorgrq_(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
   int i, j, l;
@@ -83,7 +83,7 @@ LAPACK_KERNEL void dorgrq_(const int *m, const int *n, const int *k, double *A,
 }
 
 /* dorgrq: no-underscore C alias for Fortran-convention dorgrq_ */
-void dorgrq(const int *m, const int *n, const int *k, double *A,
+FBR_EXPORT void dorgrq(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
     dorgrq_(m, n, k, A, lda, tau, work, lwork, info);

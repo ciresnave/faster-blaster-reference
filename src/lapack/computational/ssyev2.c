@@ -1,4 +1,4 @@
-﻿/* ssyev2 - Direct 2x2 symmetric eigenvalue solver */
+/* ssyev2 - Direct 2x2 symmetric eigenvalue solver */
 #include <blas_reference.h>
 
 
@@ -10,7 +10,7 @@
    CS1, SN1: Cosine and sine of rotation
    INFO: Status
  */
-LAPACK_KERNEL void ssyev2_(const float *a, const float *b, const float *c, float *w1,
+LAPACK_KERNEL FBR_EXPORT void ssyev2_(const float *a, const float *b, const float *c, float *w1,
              float *w2, float *cs1, float *sn1, int *info) {
   *info = 0;
   float a_val = *a;

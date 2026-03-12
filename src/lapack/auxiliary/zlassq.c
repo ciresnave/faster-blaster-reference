@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlassq_(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
+LAPACK_AUX FBR_EXPORT void zlassq_(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
     int nn = *n, inc = *incx;
     if (nn <= 0 || inc <= 0)
         return;
@@ -24,6 +24,6 @@ LAPACK_AUX void zlassq_(int *n, double _Complex *x, int *incx, double *scale, do
 }
 
 /* zlassq: no-underscore C alias for Fortran-convention zlassq_ */
-void zlassq(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
+FBR_EXPORT void zlassq(int *n, double _Complex *x, int *incx, double *scale, double *sumsq) {
     zlassq_(n, x, incx, scale, sumsq);
 }

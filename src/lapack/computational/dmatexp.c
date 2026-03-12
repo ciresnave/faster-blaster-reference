@@ -1,6 +1,6 @@
-﻿/* dmatexp - Double precision matrix exponential */
+/* dmatexp - Double precision matrix exponential */
 #include <blas_reference.h>
-LAPACK_KERNEL void dmatexp_(int *n, double *a, int *lda, double *expa, int *ldexpa,
+LAPACK_KERNEL FBR_EXPORT void dmatexp_(int *n, double *a, int *lda, double *expa, int *ldexpa,
               int *info) {
   int n_val = *n, lda_val = *lda, ldexpa_val = *ldexpa;
   if (*n < 0) {

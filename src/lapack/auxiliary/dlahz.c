@@ -1,6 +1,6 @@
-﻿/* dlahz - Double precision Hessenberg similarity */
+/* dlahz - Double precision Hessenberg similarity */
 #include <blas_reference.h>
-LAPACK_AUX void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
+LAPACK_AUX FBR_EXPORT void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
                           double *tau, double *c, int *ldc, int *info) {
   if (*n < 0) {
     *info = -1;

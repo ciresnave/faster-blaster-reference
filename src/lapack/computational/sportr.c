@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /* sportr - Generate orthogonal matrix from POTRF (single precision) */
-LAPACK_KERNEL void sportr_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sportr_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   *info = 0;
   if (*m <= 0 || *n <= 0)

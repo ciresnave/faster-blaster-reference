@@ -1,6 +1,6 @@
-﻿/* sbdqri - Bidiagonal QR iteration (expert) */
+/* sbdqri - Bidiagonal QR iteration (expert) */
 #include <blas_reference.h>
-LAPACK_KERNEL void sbdqri_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
+LAPACK_KERNEL FBR_EXPORT void sbdqri_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
              float *work, int *info) {
   int n_val = *n, ldu_val = *ldu, ldv_val = *ldv;
   if (*n < 0) {

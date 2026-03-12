@@ -1,4 +1,4 @@
-﻿/* Positive Definite Condition Number Estimation (POCON family)
+/* Positive Definite Condition Number Estimation (POCON family)
  *
  * POCON/DPOCON: Estimate condition number of SPD matrix
  * Uses Cholesky factorization from POTRF
@@ -17,13 +17,14 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 
 /* ============================================================================
  * SPOCON - Single precision SPD condition number estimation
  * ============================================================================ */
-void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond,
+FBR_EXPORT void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond,
              float *work, int *iwork, int *info)
 {
     int i, j;
@@ -102,7 +103,7 @@ void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond,
 /* ============================================================================
  * DPOCON - Double precision SPD condition number estimation
  * ============================================================================ */
-void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, double *rcond,
+FBR_EXPORT void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, double *rcond,
              double *work, int *iwork, int *info)
 {
     int i, j;
@@ -179,7 +180,7 @@ void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, double *rco
 /* ============================================================================
  * CPOCON - Complex SPD condition number estimation (STUB - Phase 5b)
  * ============================================================================ */
-void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, float *rcond,
+FBR_EXPORT void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, float *rcond,
              float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
@@ -189,7 +190,7 @@ void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, floa
 /* ============================================================================
  * ZPOCON - Double complex SPD condition number estimation (STUB - Phase 5b)
  * ============================================================================ */
-void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, double *rcond,
+FBR_EXPORT void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, double *rcond,
              double _Complex *work, double *rwork, int *info)
 {
     *info = 0;
@@ -199,7 +200,7 @@ void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, do
 /* ============================================================================
  * SPPCON - Packed SPD condition number estimation
  * ============================================================================ */
-void sppcon_(char *uplo, int *n, float *ap, float *anorm, float *rcond,
+FBR_EXPORT void sppcon_(char *uplo, int *n, float *ap, float *anorm, float *rcond,
              float *work, int *iwork, int *info)
 {
     int i, kk;
@@ -274,7 +275,7 @@ void sppcon_(char *uplo, int *n, float *ap, float *anorm, float *rcond,
 /* ============================================================================
  * DPPCON - Packed SPD condition number estimation
  * ============================================================================ */
-void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *rcond,
+FBR_EXPORT void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *rcond,
              double *work, int *iwork, int *info)
 {
     int i, kk;
@@ -348,7 +349,7 @@ void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *rcond,
 /* ============================================================================
  * CPPCON - Packed complex SPD condition number (STUB)
  * ============================================================================ */
-void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
+FBR_EXPORT void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
              float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
@@ -358,7 +359,7 @@ void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
 /* ============================================================================
  * ZPPCON - Packed complex SPD condition number (STUB)
  * ============================================================================ */
-void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond,
+FBR_EXPORT void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond,
              double _Complex *work, double *rwork, int *info)
 {
     *info = 0;
@@ -368,28 +369,28 @@ void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rco
 /* ============================================================================
  * PBCON/SYBCON/HBCON - Banded/Symmetric condition (STUBS)
  * ============================================================================ */
-void spbcon_(char *uplo, int *n, int *kd, float *ab, int *ldab,
+FBR_EXPORT void spbcon_(char *uplo, int *n, int *kd, float *ab, int *ldab,
              float *anorm, float *rcond, float *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Banded SPD condition estimation */
 }
 
-void dpbcon_(char *uplo, int *n, int *kd, double *ab, int *ldab,
+FBR_EXPORT void dpbcon_(char *uplo, int *n, int *kd, double *ab, int *ldab,
              double *anorm, double *rcond, double *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Banded SPD condition estimation */
 }
 
-void cpbcon_(char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
+FBR_EXPORT void cpbcon_(char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
              float *anorm, float *rcond, float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
     /* Stub: Banded complex condition estimation */
 }
 
-void zpbcon_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+FBR_EXPORT void zpbcon_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
              double *anorm, double *rcond, double _Complex *work, double *rwork, int *info)
 {
     *info = 0;
@@ -399,42 +400,42 @@ void zpbcon_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
 /* ============================================================================
  * SYCON/HECON - Symmetric/Hermitian full matrix condition (STUBS)
  * ============================================================================ */
-void ssycon_(char *uplo, int *n, float *a, int *lda, int *ipiv,
+FBR_EXPORT void ssycon_(char *uplo, int *n, float *a, int *lda, int *ipiv,
              float *anorm, float *rcond, float *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Symmetric condition estimation (full) */
 }
 
-void dsycon_(char *uplo, int *n, double *a, int *lda, int *ipiv,
+FBR_EXPORT void dsycon_(char *uplo, int *n, double *a, int *lda, int *ipiv,
              double *anorm, double *rcond, double *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Symmetric condition estimation (full) */
 }
 
-void checon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
+FBR_EXPORT void checon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
              float *anorm, float *rcond, float _Complex *work, int *info)
 {
     *info = 0;
     /* Stub: Hermitian condition estimation */
 }
 
-void zhecon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
+FBR_EXPORT void zhecon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
              double *anorm, double *rcond, double _Complex *work, int *info)
 {
     *info = 0;
     /* Stub: Hermitian condition estimation */
 }
 
-void ccycon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
+FBR_EXPORT void ccycon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
              float *anorm, float *rcond, float _Complex *work, int *info)
 {
     *info = 0;
     /* Stub: Complex symmetric condition estimation */
 }
 
-void zcycon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
+FBR_EXPORT void zcycon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
              double *anorm, double *rcond, double _Complex *work, int *info)
 {
     *info = 0;

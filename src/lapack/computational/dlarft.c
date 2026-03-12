@@ -1,7 +1,7 @@
-﻿/* Triangular H */
+/* Triangular H */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlarft_(const char *direct, const char *storev, int *n, int *k, double *v,
+LAPACK_KERNEL FBR_EXPORT void dlarft_(const char *direct, const char *storev, int *n, int *k, double *v,
              int *ldv, double *tau, double *t, int *ldt, int *info) {
   int n_val = *n;
   int k_val = *k;
@@ -32,7 +32,7 @@ LAPACK_KERNEL void dlarft_(const char *direct, const char *storev, int *n, int *
 }
 
 /* dlarft: no-underscore C alias for Fortran-convention dlarft_ */
-void dlarft(const char *direct, const char *storev, int *n, int *k, double *v,
+FBR_EXPORT void dlarft(const char *direct, const char *storev, int *n, int *k, double *v,
              int *ldv, double *tau, double *t, int *ldt, int *info) {
     dlarft_(direct, storev, n, k, v, ldv, tau, t, ldt, info);
 }

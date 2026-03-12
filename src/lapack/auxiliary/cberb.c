@@ -1,7 +1,7 @@
 /* cberb - Compute componentwise relative backward error bound */
 #include <blas_reference.h>
 
-LAPACK_AUX void cberb_(int *n, int *nrhs, float *x, int *ldx, float *berr) {
+LAPACK_AUX FBR_EXPORT void cberb_(int *n, int *nrhs, float *x, int *ldx, float *berr) {
   if (!x || !berr)
     return;
   if (*n <= 0 || *nrhs <= 0)

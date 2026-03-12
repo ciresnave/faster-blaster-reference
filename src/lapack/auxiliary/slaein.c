@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void slaein_(int *rightv, int *noinit, int *n, float *d, float *e, float *e2, int *m, float *w, float *z,
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void slaein_(int *rightv, int *noinit, int *n, float *d, float *e, float *e2, int *m, float *w, float *z,
                         int *ldz, float *b, float *bwk, int *info) {
     *info = 0;
     int nn = *n, ldzv = *ldz;
@@ -11,7 +11,7 @@ LAPACK_AUX void slaein_(int *rightv, int *noinit, int *n, float *d, float *e, fl
 }
 
 /* slaein: no-underscore C alias for Fortran-convention slaein_ */
-void slaein(int *rightv, int *noinit, int *n, float *d, float *e, float *e2, int *m, float *w, float *z,
+FBR_EXPORT void slaein(int *rightv, int *noinit, int *n, float *d, float *e, float *e2, int *m, float *w, float *z,
                         int *ldz, float *b, float *bwk, int *info) {
     slaein_(rightv, noinit, n, d, e, e2, m, w, z, ldz, b, bwk, info);
 }

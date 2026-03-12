@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void clagtf_(int *n, float _Complex *a, float _Complex *lambda, float _Complex *b, float _Complex *c,
+LAPACK_AUX FBR_EXPORT void clagtf_(int *n, float _Complex *a, float _Complex *lambda, float _Complex *b, float _Complex *c,
                         float _Complex *tol, float _Complex *d, int *in, int *info) {
     *info = 0;
     int nn = *n;
@@ -16,7 +16,7 @@ LAPACK_AUX void clagtf_(int *n, float _Complex *a, float _Complex *lambda, float
 }
 
 /* clagtf: no-underscore C alias for Fortran-convention clagtf_ */
-void clagtf(int *n, float _Complex *a, float _Complex *lambda, float _Complex *b, float _Complex *c,
+FBR_EXPORT void clagtf(int *n, float _Complex *a, float _Complex *lambda, float _Complex *b, float _Complex *c,
                         float _Complex *tol, float _Complex *d, int *in, int *info) {
     clagtf_(n, a, lambda, b, c, tol, d, in, info);
 }

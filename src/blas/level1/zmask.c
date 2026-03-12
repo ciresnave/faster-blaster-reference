@@ -27,3 +27,6 @@ FBR_EXPORT void cblas_zmask(int n, const double _Complex *x, int incx, const int
     zmask_ref(n, x, incx, mask, y, incy);
 }
 
+FBR_EXPORT void zmask_(const int *n, const double _Complex *x, const int *incx, const int *mask, double _Complex *y, const int *incy) {
+    zmask_ref(*n, x, *incx, mask, y, *incy);
+}

@@ -77,4 +77,3 @@ void sswap_ref(int n, float *x, int incx, float *y, int incy) {
 FBR_EXPORT void cblas_sswap(int n, float *x, int incx, float *y, int incy) {
     sswap_ref(n, x, incx, y, incy);
 }
-

@@ -3,6 +3,6 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 
-void znstb_(int *n, double _Complex *a, int *lda, int *info) {
+FBR_EXPORT void znstb_(int *n, double _Complex *a, int *lda, int *info) {
     *info = 0;
 }

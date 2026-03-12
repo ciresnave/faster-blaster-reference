@@ -1,8 +1,8 @@
-﻿/* dsytrf - Symmetric factorization (stub) */
+/* dsytrf - Symmetric factorization (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void dsytrf_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work, int *lwork, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dsytrf_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work, int *lwork, int *info) {
     (void)uplo;
     (void)n;
     (void)a;

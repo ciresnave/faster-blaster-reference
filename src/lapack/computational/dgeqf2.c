@@ -1,4 +1,4 @@
-﻿/* dgeqf2 - Unblocked QR factorization (double, level 2 BLAS)
+/* dgeqf2 - Unblocked QR factorization (double, level 2 BLAS)
  * Computes QR factorization using Householder reflectors without blocking */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
@@ -8,7 +8,7 @@ extern void dlarfg_(int *, double *, double *, int *, double *);
 extern void dlarf_(char *, int *, int *, double *, int *, double *, double *,
                    int *, double *);
 
-LAPACK_KERNEL void dgeqf2_(int *m, int *n, double *a, int *lda, double *tau, double *work,
+LAPACK_KERNEL FBR_EXPORT void dgeqf2_(int *m, int *n, double *a, int *lda, double *tau, double *work,
              int *info) {
   *info = 0;
 

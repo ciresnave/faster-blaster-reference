@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
@@ -6,7 +7,7 @@
 /**
  * Forward declarations
  */
-void clarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void clarf_ref(char side, char trans, int m, int n,
                const float _Complex *v, int incv, float _Complex tau,
                float _Complex *c, int ldc);
 
@@ -15,7 +16,7 @@ void clarf_ref(char side, char trans, int m, int n,
  *
  * Same algorithm as SGEQP3 but for complex single precision matrices.
  */
-int cgeqp3_ref(int m, int n, float _Complex *a, int lda,
+FBR_EXPORT int cgeqp3_ref(int m, int n, float _Complex *a, int lda,
                 int *jpvt, float _Complex *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

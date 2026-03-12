@@ -1,4 +1,4 @@
-﻿/* dtrexc - Reorder Schur form by swapping diagonal blocks */
+/* dtrexc - Reorder Schur form by swapping diagonal blocks */
 #include <blas_reference.h>
 
 
@@ -14,7 +14,7 @@
    WORK: Workspace
    INFO: Status
  */
-LAPACK_KERNEL void dtrexc_(const char *compq, const int *n, double *t, const int *ldt,
+LAPACK_KERNEL FBR_EXPORT void dtrexc_(const char *compq, const int *n, double *t, const int *ldt,
              double *q, const int *ldq, int *ifst, int *ilst, double *work,
              int *info) {
   *info = 0;

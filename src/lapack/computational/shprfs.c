@@ -1,6 +1,6 @@
-﻿/* shprfs */
+/* shprfs */
 #include <blas_reference.h>
-LAPACK_KERNEL void shprfs_(const char *uplo, int *n, int *nrhs, float *ap, float *afp,
+LAPACK_KERNEL FBR_EXPORT void shprfs_(const char *uplo, int *n, int *nrhs, float *ap, float *afp,
              int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr,
              float *berr, float *work, int *lwork, int *iwork, int *info) {
   int n_val = *n;

@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
+LAPACK_KERNEL FBR_EXPORT void zunmqr_(const char *side, const char *trans, int *m, int *n, int *k,
     const double _Complex *a, int *lda, const double _Complex *tau,
     double _Complex *c, int *ldc, double _Complex *work, int *lwork, int *info)
 {

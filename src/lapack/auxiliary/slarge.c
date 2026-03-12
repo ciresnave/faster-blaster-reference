@@ -1,6 +1,6 @@
-﻿/* Eigenvalue perturb */
+/* Eigenvalue perturb */
 #include <blas_reference.h>
-LAPACK_AUX void slarge_(int *n, float *a, int *lda, int *iseed, float *work,
+LAPACK_AUX FBR_EXPORT void slarge_(int *n, float *a, int *lda, int *iseed, float *work,
                            int *info) {
   int lda_val = *lda;
   if (*n < 0) {
@@ -20,7 +20,7 @@ LAPACK_AUX void slarge_(int *n, float *a, int *lda, int *iseed, float *work,
 }
 
 /* slarge: no-underscore C alias for Fortran-convention slarge_ */
-void slarge(int *n, float *a, int *lda, int *iseed, float *work,
+FBR_EXPORT void slarge(int *n, float *a, int *lda, int *iseed, float *work,
                            int *info) {
     slarge_(n, a, lda, iseed, work, info);
 }

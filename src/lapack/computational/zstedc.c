@@ -1,6 +1,7 @@
-﻿/* ZSTEDC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZSTEDC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zstedc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zstedc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zstedc_(int *info)
 }
 
 /* zstedc: no-underscore C alias for Fortran-convention zstedc_ */
-void zstedc(int *info) {
+FBR_EXPORT void zstedc(int *info) {
     zstedc_(info);
 }

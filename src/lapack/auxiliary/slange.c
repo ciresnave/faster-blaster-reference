@@ -1,4 +1,4 @@
-﻿#include "../../../include/blas_reference.h"
+#include "../../../include/blas_reference.h"
 #include <stdlib.h>
 
 
@@ -20,7 +20,7 @@
  *
  * Returns: computed norm value
  */
-float slange_ref(char norm, int m, int n, const float *A, int lda) {
+FBR_EXPORT float slange_ref(char norm, int m, int n, const float *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0F;
     }

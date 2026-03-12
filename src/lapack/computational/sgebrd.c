@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -8,7 +8,7 @@
  * transformations: A = Q * B * P^T
  * The diagonal elements (d) and off-diagonal elements (e) are stored.
  */
-LAPACK_KERNEL void sgebrd_(const int *m, const int *n, float *A, const int *lda, float *d,
+LAPACK_KERNEL FBR_EXPORT void sgebrd_(const int *m, const int *n, float *A, const int *lda, float *d,
              float *e, float *tauq, float *taup, float *work, const int *lwork,
              int *info) {
   int i, minmn, nv, nh, nq, np;

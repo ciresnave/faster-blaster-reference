@@ -31,4 +31,3 @@ void dscal_ref(int n, double alpha, double *x, int incx) {
 FBR_EXPORT void cblas_dscal(int n, double alpha, double *x, int incx) {
     dscal_ref(n, alpha, x, incx);
 }
-

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file smlh.c
  * @brief SMLH - Multiply by Householder matrix from left
  * C := H * C where H = I - tau * v * v'
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void smlh_(int *m, int *n, float *tau, float *v, int *ldv,
+LAPACK_AUX FBR_EXPORT void smlh_(int *m, int *n, float *tau, float *v, int *ldv,
                          float *c, int *ldc, float *work) {
   if (*m <= 0 || *n <= 0)
     return;

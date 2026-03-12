@@ -1,4 +1,4 @@
-﻿/* General Eigenvalue Problem (GEEV family)
+/* General Eigenvalue Problem (GEEV family)
  *
  * GEEV: Eigenvalue decomposition of general (non-symmetric) matrices
  *       Computes all eigenvalues and (optionally) left/right eigenvectors
@@ -17,6 +17,7 @@
  */
 
 #include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 /* ---------------------------------------------------------------------------
@@ -222,7 +223,7 @@ static int sfrancis_qr(int n, float *h, int ldh, float *wr, float *wi) {
  * SGEEV - Single precision general eigenvalue solver
  * Uses Hessenberg reduction + Francis QR iteration
  * ============================================================================ */
-void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
+FBR_EXPORT void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
             float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
             float *work, int *lwork, int *info)
 {
@@ -333,7 +334,7 @@ void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
  *       src/lapack/computational/dgeev.c which uses dgehrd_/dhseqr_.
  *       This routine is renamed to avoid duplicate symbol conflicts.
  * ============================================================================ */
-void dgeev_diag_approx_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
+FBR_EXPORT void dgeev_diag_approx_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
             double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
             double *work, int *lwork, int *info)
 {
@@ -425,7 +426,7 @@ void dgeev_diag_approx_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
 /* ============================================================================
  * CGEEV/ZGEEV - Complex general eigenvalue solvers (STUBS)
  * ============================================================================ */
-void cgeev_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda,
+FBR_EXPORT void cgeev_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda,
             float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
             float _Complex *work, int *lwork, float *rwork, int *info)
 {
@@ -433,7 +434,7 @@ void cgeev_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda,
     /* Stub: Complex general eigenvalue solver - Phase 5b */
 }
 
-void zgeev_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda,
+FBR_EXPORT void zgeev_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda,
             double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
             double _Complex *work, int *lwork, double *rwork, int *info)
 {
@@ -444,7 +445,7 @@ void zgeev_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda,
 /* ============================================================================
  * SGEEVX/DGEEVX - Expert general eigenvalue solvers (STUBS)
  * ============================================================================ */
-void sgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void sgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, float *a, int *lda, float *wr, float *wi,
              float *vl, int *ldvl, float *vr, int *ldvr,
              int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
@@ -454,7 +455,7 @@ void sgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
     /* Stub: Expert general eigenvalue solver - Phase 5b */
 }
 
-void dgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void dgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, double *a, int *lda, double *wr, double *wi,
              double *vl, int *ldvl, double *vr, int *ldvr,
              int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,
@@ -464,7 +465,7 @@ void dgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
     /* Stub: Expert general eigenvalue solver - Phase 5b */
 }
 
-void cgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void cgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, float _Complex *a, int *lda, float _Complex *w,
              float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
              int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
@@ -474,7 +475,7 @@ void cgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
     /* Stub: Expert complex general eigenvalue solver - Phase 5b */
 }
 
-void zgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void zgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, double _Complex *a, int *lda, double _Complex *w,
              double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
              int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,
@@ -485,7 +486,7 @@ void zgeevx_(char *balanc, char *jobvl, char *jobvr, char *sense,
 }
 
 /* cgeevx: no-underscore C alias for Fortran-convention cgeevx_ */
-void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, float _Complex *a, int *lda, float _Complex *w,
              float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
              int *ilo, int *ihi, float *scale, float *abnrm, float *rconde,
@@ -494,7 +495,7 @@ void cgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
 }
 
 /* zgeevx: no-underscore C alias for Fortran-convention zgeevx_ */
-void zgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
+FBR_EXPORT void zgeevx(char *balanc, char *jobvl, char *jobvr, char *sense,
              int *n, double _Complex *a, int *lda, double _Complex *w,
              double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
              int *ilo, int *ihi, double *scale, double *abnrm, double *rconde,

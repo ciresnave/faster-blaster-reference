@@ -33,3 +33,6 @@ FBR_EXPORT void cblas_csrot(int n, float_complex *cx, int incx, float_complex *c
     csrot_ref(n, cx, incx, cy, incy, c, s);
 }
 
+FBR_EXPORT void csrot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float *s) {
+    csrot_ref(*n, cx, *incx, cy, *incy, *c, *s);
+}

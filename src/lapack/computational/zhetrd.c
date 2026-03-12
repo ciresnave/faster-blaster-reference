@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zhetrd_(const char *uplo, int *n, double _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zhetrd_(const char *uplo, int *n, double _Complex *a, int *lda,
     double *d, double *e, double _Complex *tau, double _Complex *work, int *lwork, int *info)
 {
     (void)uplo;

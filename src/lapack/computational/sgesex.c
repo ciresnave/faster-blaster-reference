@@ -1,6 +1,6 @@
-﻿/* sgesex - General system solve with extra precision refinement */
+/* sgesex - General system solve with extra precision refinement */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgesex_(char *trans, int *n, int *nrhs, float *a, int *lda, float *af,
+LAPACK_KERNEL FBR_EXPORT void sgesex_(char *trans, int *n, int *nrhs, float *a, int *lda, float *af,
              int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx,
              float *berr, int *n_err_bnds, float *err_bnds_norm,
              float *err_bnds_comp, int *nparams, float *params, float *work,

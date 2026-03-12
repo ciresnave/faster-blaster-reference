@@ -1,6 +1,7 @@
-﻿/* ZUNGR2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNGR2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zungr2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zungr2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zungr2_(int *info)
 }
 
 /* zungr2: no-underscore C alias for Fortran-convention zungr2_ */
-void zungr2(int *info) {
+FBR_EXPORT void zungr2(int *info) {
     zungr2_(info);
 }

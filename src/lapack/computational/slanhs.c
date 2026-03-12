@@ -1,4 +1,4 @@
-﻿/* slanhs — Compute the norm of an upper Hessenberg matrix (single precision) */
+/* slanhs — Compute the norm of an upper Hessenberg matrix (single precision) */
 #include <blas_reference.h>
 #include <math.h>
 
@@ -8,7 +8,7 @@
  *
  * Uses result output param (matches calling convention in wrappers)
  */
-void slanhs_(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
+FBR_EXPORT void slanhs_(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
     int nn = *n;
     int ldav = *lda;
     float value = 0.0F;
@@ -83,6 +83,6 @@ void slanhs_(const char *norm, int *n, float *a, int *lda, float *work, float *r
 }
 
 /* slanhs: no-underscore C alias */
-void slanhs(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
+FBR_EXPORT void slanhs(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
     slanhs_(norm, n, a, lda, work, result);
 }

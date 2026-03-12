@@ -1,6 +1,7 @@
-﻿/* DTRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtrrfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtrrfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtrrfs_(int *info)
 }
 
 /* dtrrfs: no-underscore C alias for Fortran-convention dtrrfs_ */
-void dtrrfs(int *info) {
+FBR_EXPORT void dtrrfs(int *info) {
     dtrrfs_(info);
 }

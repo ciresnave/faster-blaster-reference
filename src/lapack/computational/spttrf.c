@@ -1,6 +1,6 @@
-﻿/* spttrf - factorize tridiagonal matrix (single precision) */
+/* spttrf - factorize tridiagonal matrix (single precision) */
 #include <blas_reference.h>
-LAPACK_KERNEL void spttrf_(const int *n, float *d, float *e, int *info) {
+LAPACK_KERNEL FBR_EXPORT void spttrf_(const int *n, float *d, float *e, int *info) {
   int nn = *n;
   *info = 0;
 

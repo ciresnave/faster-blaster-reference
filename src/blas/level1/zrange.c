@@ -15,3 +15,6 @@ FBR_EXPORT void cblas_zrange(int n, double _Complex start, double _Complex step,
     zrange_ref(n, start, step, x);
 }
 
+FBR_EXPORT void zrange_(const int *n, const double _Complex *start, const double _Complex *step, double _Complex *x) {
+    zrange_ref(*n, *start, *step, x);
+}

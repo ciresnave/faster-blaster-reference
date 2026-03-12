@@ -29,3 +29,8 @@ FBR_EXPORT void cblas_cvec_op(int n, const float _Complex *x, int incx, const fl
     cvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }
 
+FBR_EXPORT void cvec_op_(const int *n, const float _Complex *x, const int *incx, const float _Complex *y,
+                         const int *incy, float _Complex *z, const int *incz,
+                         float _Complex (*op)(float _Complex, float _Complex)) {
+    cvec_op_ref(*n, x, *incx, y, *incy, z, *incz, op);
+}

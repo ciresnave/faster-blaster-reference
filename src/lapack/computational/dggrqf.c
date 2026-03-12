@@ -1,4 +1,4 @@
-﻿/* dggrqf - Generalized RQ factorization (double)
+/* dggrqf - Generalized RQ factorization (double)
  * Computes RQ factorization of matrix pair (A, B): A = R*Q, B = Z*T*Q */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
@@ -9,7 +9,7 @@ extern void dgerqf_(int *, int *, double *, int *, double *, double *, int *,
 extern void dormrq_(char *, char *, int *, int *, int *, double *, int *,
                     double *, double *, int *, double *, int *, int *);
 
-LAPACK_KERNEL void dggrqf_(const int *m, const int *p, const int *n, double *a,
+LAPACK_KERNEL FBR_EXPORT void dggrqf_(const int *m, const int *p, const int *n, double *a,
              const int *lda, double *taua, double *b, const int *ldb,
              double *taub, double *work, const int *lwork, int *info) {
   *info = 0;

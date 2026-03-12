@@ -1,6 +1,7 @@
-﻿/* DTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtgsna_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtgsna_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtgsna_(int *info)
 }
 
 /* dtgsna: no-underscore C alias for Fortran-convention dtgsna_ */
-void dtgsna(int *info) {
+FBR_EXPORT void dtgsna(int *info) {
     dtgsna_(info);
 }

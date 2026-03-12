@@ -1,14 +1,30 @@
-﻿/* SGEBAK: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-void sgebak_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+/**
+ * @file sgebak.c
+ * @brief Reference implementation of SGEBAK (Single backward balance transform)
+ */
+#include <blas_reference.h>
+
+LAPACK_KERNEL FBR_EXPORT void sgebak_(char *job, char *side, int *n, int *ilo, int *ihi,
+    float *scale, int *m, float *v, int *ldv, int *info) {
+    *info = 0;
+    int nn = *n, mm = *m;
+    if (nn <= 0 || mm <= 0) return;
+    if (*job == 'N' || *job == 'n') return;
+    int ilo_0 = *ilo - 1, ihi_0 = *ihi - 1;
+    /* Apply inverse scaling to eigenvectors */
+    if (*side == 'R' || *side == 'r') {
+        for (int i = ilo_0; i <= ihi_0; i++) {
+            float s = scale[i];
+            for (int j = 0; j < mm; j++) v[i + j * *ldv] *= s;
+        }
+    } else {
+        for (int i = ilo_0; i <= ihi_0; i++) {
+            float s = scale[i];
+            for (int j = 0; j < mm; j++) v[i + j * *ldv] /= s;
+        }
     }
 }
 
-/* sgebak: no-underscore C alias for Fortran-convention sgebak_ */
-void sgebak(int *info) {
-    sgebak_(info);
-}
+/* No-underscore C alias for backward compatibility with cblas wrappers */
+FBR_EXPORT void sgebak(int *info) { if (info) *info = -999; }
+

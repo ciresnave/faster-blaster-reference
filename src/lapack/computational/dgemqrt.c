@@ -1,7 +1,7 @@
-﻿/* Multiply QR tall-skin QR */
+/* Multiply QR tall-skin QR */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgemqrt_(char *side, char *trans, int *m, int *n, int *k, int *nb,
+LAPACK_KERNEL FBR_EXPORT void dgemqrt_(char *side, char *trans, int *m, int *n, int *k, int *nb,
               double *v, int *ldv, double *t, int *ldt, double *c, int *ldc,
               double *work, int *info) {
   int m_val = *m, n_val = *n, k_val = *k, nb_val = *nb;

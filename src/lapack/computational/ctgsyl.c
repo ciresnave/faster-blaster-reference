@@ -1,6 +1,7 @@
-﻿/* CTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ctgsyl_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ctgsyl_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ctgsyl_(int *info)
 }
 
 /* ctgsyl: no-underscore C alias for Fortran-convention ctgsyl_ */
-void ctgsyl(int *info) {
+FBR_EXPORT void ctgsyl(int *info) {
     ctgsyl_(info);
 }

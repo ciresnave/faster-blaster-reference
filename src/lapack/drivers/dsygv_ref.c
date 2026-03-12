@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 #include <string.h>
 
 /* Forward declarations — must match actual function signatures exactly */
 /* dpotrf_ref: row-major Cholesky, returns int (0=success, positive=singular pivot) */
-int dpotrf_ref(char uplo, int n, double *a, int lda);
+FBR_EXPORT int dpotrf_ref(char uplo, int n, double *a, int lda);
 /* dtrsm_ref: col-major triangular solve, returns void */
-void dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
+FBR_EXPORT void dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
                double *b, int ldb);
 
 /* -----------------------------------------------------------------------
@@ -110,7 +111,7 @@ static int jacobi_sym_eig_d(int n, double *A, int lda, double *d, double *v, int
  *
  * Mirrors ssygv_ref's algorithm exactly, using double instead of float.
  */
-int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double *b, int ldb, double *w,
+FBR_EXPORT int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double *b, int ldb, double *w,
               double *work, int lwork, int *info)
 {
     double alpha = 1.0;

@@ -1,7 +1,7 @@
-﻿/* sasum_batch - Batch absolute sum */
+/* sasum_batch - Batch absolute sum */
 #include <blas_reference.h>
 
-LAPACK_AUX void sasum_batch_(int *n, float *x, int *incx, int *batch_size,
+LAPACK_AUX FBR_EXPORT void sasum_batch_(int *n, float *x, int *incx, int *batch_size,
                                 float *sums) {
   if (!n || !x || !incx || !batch_size || !sums)
     return;

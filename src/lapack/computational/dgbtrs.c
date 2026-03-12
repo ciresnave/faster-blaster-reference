@@ -1,8 +1,8 @@
-﻿/* dgbtrs - Solve banded system using LU factorization (double precision) */
+/* dgbtrs - Solve banded system using LU factorization (double precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
              const int *nrhs, const double *AB, const int *ldab,
              const int *ipiv, double *B, const int *ldb, int *info) {
   int nn = *n, kl_val = *kl, ku_val = *ku, nrhs_val = *nrhs;

@@ -1,4 +1,4 @@
-﻿/* Apply Givens */
+/* Apply Givens */
 #include <blas_reference.h>
 
 
@@ -13,7 +13,7 @@
    A: Matrix
    LDA: Leading dimension
 */
-LAPACK_KERNEL void slasr_(const char *side, const char *pivot, const char *direct,
+LAPACK_KERNEL FBR_EXPORT void slasr_(const char *side, const char *pivot, const char *direct,
             const int *m, const int *n, const float *c, const float *s,
             float *a, const int *lda) {
   int m_val = *m;
@@ -96,7 +96,7 @@ LAPACK_KERNEL void slasr_(const char *side, const char *pivot, const char *direc
 }
 
 /* slasr: no-underscore C alias for Fortran-convention slasr_ */
-void slasr(const char *side, const char *pivot, const char *direct,
+FBR_EXPORT void slasr(const char *side, const char *pivot, const char *direct,
             const int *m, const int *n, const float *c, const float *s,
             float *a, const int *lda) {
     slasr_(side, pivot, direct, m, n, c, s, a, lda);

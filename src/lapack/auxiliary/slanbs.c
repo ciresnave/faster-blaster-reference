@@ -1,4 +1,4 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
@@ -13,7 +13,7 @@
  *  '1' - one-norm (max column sum)
  *  'I' - infinity norm (max row sum, same as '1' for symmetric)
  */
-LAPACK_AUX float slanbs_(const char *norm, const char *uplo, const int *n, const int *k,
+LAPACK_AUX FBR_EXPORT float slanbs_(const char *norm, const char *uplo, const int *n, const int *k,
               const float *AB, const int *ldab, float *work) {
   int i, j;
   float result = 0.0f, sum, value;

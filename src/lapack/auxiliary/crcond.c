@@ -1,7 +1,7 @@
 /* crcond - Compute reciprocal condition number for general complex matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void crcond_(char *norm, int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX FBR_EXPORT void crcond_(char *norm, int *n, float *a, int *lda, float *anorm,
                            float *rcond, int *info) {
   int nn = *n, lda_val = *lda;
   float anorm_val = *anorm;

@@ -1,6 +1,6 @@
-﻿/* slaed7 - D&C subproblem solution */
+/* slaed7 - D&C subproblem solution */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
+LAPACK_KERNEL FBR_EXPORT void slaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
              int *curpbm, float *d, float *q, int *ldq, int *indxq, float *rho,
              int *cutpnt, float *qstore, int *qptr, int *prmptr, int *perm,
              int *givptr, int *givcol, float *givnum, float *work, int *iwork,

@@ -1,6 +1,7 @@
-﻿/* SPPRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SPPRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void spprfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void spprfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void spprfs_(int *info)
 }
 
 /* spprfs: no-underscore C alias for Fortran-convention spprfs_ */
-void spprfs(int *info) {
+FBR_EXPORT void spprfs(int *info) {
     spprfs_(info);
 }

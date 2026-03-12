@@ -1,6 +1,6 @@
-﻿/* shetrd */
+/* shetrd */
 #include <blas_reference.h>
-LAPACK_KERNEL void shetrd_(const char *uplo, int *n, float *a, int *lda, float *d, float *e,
+LAPACK_KERNEL FBR_EXPORT void shetrd_(const char *uplo, int *n, float *a, int *lda, float *d, float *e,
              float *tau, float *work, int *lwork, int *info) {
   int n_val = *n;
   int lda_val = *lda;

@@ -1,10 +1,10 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
  * @brief ZLAQSB - Scale a complex double symmetric banded matrix A by complex scaling.
  */
-LAPACK_AUX void zlaqsb_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+LAPACK_AUX FBR_EXPORT void zlaqsb_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
                         double _Complex *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
@@ -25,7 +25,7 @@ LAPACK_AUX void zlaqsb_(char *uplo, int *n, double _Complex *a, int *lda, double
 }
 
 /* zlaqsb: no-underscore C alias for Fortran-convention zlaqsb_ */
-void zlaqsb(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+FBR_EXPORT void zlaqsb(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
                         double _Complex *amax, char *equed) {
     zlaqsb_(uplo, n, a, lda, s, scond, amax, equed);
 }

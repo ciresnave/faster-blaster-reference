@@ -1,8 +1,9 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 
 /* ZLANGE - Complex double-precision general matrix norm */
-double zlange_ref(char norm, int m, int n, const double _Complex *a, int lda, double *work) {
+FBR_EXPORT double zlange_ref(char norm, int m, int n, const double _Complex *a, int lda, double *work) {
     int i, j;
     double scale, sum, max_val = 0.0;
 

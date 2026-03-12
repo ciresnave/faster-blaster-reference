@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ILADLC - Find last non-zero column (double precision)
  *
  * PURPOSE:
@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX int iladlc_(int *m, int *n, double *a, int *lda) {
+LAPACK_AUX FBR_EXPORT int iladlc_(int *m, int *n, double *a, int *lda) {
   int mm = *m, nn = *n, ldav = *lda;
 
   if (nn == 0 || mm == 0)

@@ -1,6 +1,7 @@
-﻿/* DTZRZF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTZRZF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtzrzf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtzrzf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtzrzf_(int *info)
 }
 
 /* dtzrzf: no-underscore C alias for Fortran-convention dtzrzf_ */
-void dtzrzf(int *info) {
+FBR_EXPORT void dtzrzf(int *info) {
     dtzrzf_(info);
 }

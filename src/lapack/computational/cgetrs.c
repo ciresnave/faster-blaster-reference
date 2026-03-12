@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void cgetrs_(const char *trans, int *n, int *nrhs,
+LAPACK_KERNEL FBR_EXPORT void cgetrs_(const char *trans, int *n, int *nrhs,
     const float _Complex *a, int *lda, const int *ipiv,
     float _Complex *b, int *ldb, int *info)
 {

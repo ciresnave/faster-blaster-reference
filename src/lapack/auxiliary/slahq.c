@@ -1,6 +1,6 @@
-﻿/* slahq - Householder transformation applied */
+/* slahq - Householder transformation applied */
 #include <blas_reference.h>
-LAPACK_AUX void slahq_(int *n, float *tau, float *cs, float *work,
+LAPACK_AUX FBR_EXPORT void slahq_(int *n, float *tau, float *cs, float *work,
                           int *info) {
   if (*n < 0) {
     *info = -1;

@@ -8,6 +8,7 @@
  */
 
 #include "complex_math_builtins.h"
+#include <fbr_export.h>
 #include "lapack_cblas_wrappers.h"
 #include "lapack_forward_decls.h"
 #include <stdlib.h>
@@ -532,13 +533,13 @@ FBR_EXPORT int cblas_zhegvx(int layout, int itype, char jobz, char range, int up
 /* ============================================================ */
 
 /* --- Forward declarations (Fortran-convention implementations) --- */
-void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv,
+FBR_EXPORT void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv,
             float *b, int *ldb, float *work, int *lwork, int *info);
-void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv,
+FBR_EXPORT void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv,
             double *b, int *ldb, double *work, int *lwork, int *info);
-void ssytri_(const char *uplo, const int *n, float *a, const int *lda,
+FBR_EXPORT void ssytri_(const char *uplo, const int *n, float *a, const int *lda,
              const int *ipiv, float *work, int *info);
-void dsytri_(const char *uplo, const int *n, double *a, const int *lda,
+FBR_EXPORT void dsytri_(const char *uplo, const int *n, double *a, const int *lda,
              const int *ipiv, double *work, int *info);
 
 /* -- sysv / hesv -- */
@@ -1055,7 +1056,7 @@ FBR_EXPORT void cblas_chpsv(char uplo, int n, int nrhs, float _Complex *ap, int 
 
 /* chseqr */
 /* Forward declaration */
-int cblas_chseqr(char job, char compz, int n, int ilo, int ihi, float _Complex *h, int ldh, float _Complex *w, float _Complex *z, int ldz, float _Complex *work, int lwork, int *info) {
+FBR_EXPORT int cblas_chseqr(char job, char compz, int n, int ilo, int ihi, float _Complex *h, int ldh, float _Complex *w, float _Complex *z, int ldz, float _Complex *work, int lwork, int *info) {
     /* stub — underlying chseqr_ref not compiled */
     return -999;
 }
@@ -1172,7 +1173,7 @@ FBR_EXPORT void cblas_csysvxx(int n, int *info) {
 
 /* ctrevc */
 /* Forward declaration */
-int cblas_ctrevc(char side, char howmny, int *select, int n, float _Complex *t, int ldt, float _Complex *vl, int ldvl, float _Complex *vr, int ldvr, int mm, int *m, float _Complex *work, float *rwork, int *info) {
+FBR_EXPORT int cblas_ctrevc(char side, char howmny, int *select, int n, float _Complex *t, int ldt, float _Complex *vl, int ldvl, float _Complex *vr, int ldvr, int mm, int *m, float _Complex *work, float *rwork, int *info) {
     /* stub — underlying ctrevc_ref not compiled */
     return -999;
 }
@@ -1338,7 +1339,7 @@ FBR_EXPORT void cblas_dhetd2(void) {
 
 /* dhseqr */
 /* Forward declaration */
-int cblas_dhseqr(char job, char compz, int n, int ilo, int ihi, double *h, int ldh, double *wr, double *wi, double *z, int ldz, double *work, int lwork, int *info) {
+FBR_EXPORT int cblas_dhseqr(char job, char compz, int n, int ilo, int ihi, double *h, int ldh, double *wr, double *wi, double *z, int ldz, double *work, int lwork, int *info) {
     /* stub — underlying dhseqr_ref not compiled */
     return -999;
 }
@@ -1662,7 +1663,7 @@ FBR_EXPORT void cblas_dsysvxx(int n, int *info) {
 
 /* dtrevc */
 /* Forward declaration */
-int cblas_dtrevc(char side, char howmny, int *select, int n, double *t, int ldt, double *vl, int ldvl, double *vr, int ldvr, int mm, int *m, double *work, int *info) {
+FBR_EXPORT int cblas_dtrevc(char side, char howmny, int *select, int n, double *t, int ldt, double *vl, int ldvl, double *vr, int ldvr, int mm, int *m, double *work, int *info) {
     /* stub — underlying dtrevc_ref not compiled */
     return -999;
 }
@@ -1830,7 +1831,7 @@ FBR_EXPORT void cblas_shetd2(void) {
 
 /* shseqr */
 /* Forward declaration */
-int cblas_shseqr(char job, char compz, int n, int ilo, int ihi, float *h, int ldh, float *wr, float *wi, float *z, int ldz, float *work, int lwork, int *info) {
+FBR_EXPORT int cblas_shseqr(char job, char compz, int n, int ilo, int ihi, float *h, int ldh, float *wr, float *wi, float *z, int ldz, float *work, int lwork, int *info) {
     /* stub — underlying shseqr_ref not compiled */
     return -999;
 }
@@ -2157,7 +2158,7 @@ FBR_EXPORT void cblas_ssysvxx(int n, int *info) {
 
 /* strevc */
 /* Forward declaration */
-int cblas_strevc(char side, char howmny, int *select, int n, float *t, int ldt, float *vl, int ldvl, float *vr, int ldvr, int mm, int *m, float *work, int *info) {
+FBR_EXPORT int cblas_strevc(char side, char howmny, int *select, int n, float *t, int ldt, float *vl, int ldvl, float *vr, int ldvr, int mm, int *m, float *work, int *info) {
     /* stub — underlying strevc_ref not compiled */
     return -999;
 }
@@ -2522,7 +2523,7 @@ FBR_EXPORT void cblas_zhpsv(char uplo, int n, int nrhs, double _Complex *ap, int
 
 /* zhseqr */
 /* Forward declaration */
-int cblas_zhseqr(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w, double _Complex *z, int ldz, double _Complex *work, int lwork, int *info) {
+FBR_EXPORT int cblas_zhseqr(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w, double _Complex *z, int ldz, double _Complex *work, int lwork, int *info) {
     /* stub — underlying zhseqr_ref not compiled */
     return -999;
 }
@@ -2642,7 +2643,7 @@ FBR_EXPORT void cblas_zsysvxx(int n, int *info) {
 
 /* ztrevc */
 /* Forward declaration */
-int cblas_ztrevc(char side, char howmny, int *select, int n, double _Complex *t, int ldt, double _Complex *vl, int ldvl, double _Complex *vr, int ldvr, int mm, int *m, double _Complex *work, double *rwork, int *info) {
+FBR_EXPORT int cblas_ztrevc(char side, char howmny, int *select, int n, double _Complex *t, int ldt, double _Complex *vl, int ldvl, double _Complex *vr, int ldvr, int mm, int *m, double _Complex *work, double *rwork, int *info) {
     /* stub — underlying ztrevc_ref not compiled */
     return -999;
 }

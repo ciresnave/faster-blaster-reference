@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlagts_(int *job, int *n, double _Complex *a, double _Complex *b, double _Complex *c,
+LAPACK_AUX FBR_EXPORT void zlagts_(int *job, int *n, double _Complex *a, double _Complex *b, double _Complex *c,
                         double _Complex *d, int *in, double _Complex *y, double _Complex *tol, int *info) {
     *info = 0;
     int nn = *n;
@@ -19,7 +19,7 @@ LAPACK_AUX void zlagts_(int *job, int *n, double _Complex *a, double _Complex *b
 }
 
 /* zlagts: no-underscore C alias for Fortran-convention zlagts_ */
-void zlagts(int *job, int *n, double _Complex *a, double _Complex *b, double _Complex *c,
+FBR_EXPORT void zlagts(int *job, int *n, double _Complex *a, double _Complex *b, double _Complex *c,
                         double _Complex *d, int *in, double _Complex *y, double _Complex *tol, int *info) {
     zlagts_(job, n, a, b, c, d, in, y, tol, info);
 }

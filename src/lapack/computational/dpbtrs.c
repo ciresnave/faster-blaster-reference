@@ -1,6 +1,7 @@
-﻿/* DPBTRS: LAPACK Computational Routine - stub */
+/* DPBTRS: LAPACK Computational Routine - stub */
 #include <stddef.h>
-void dpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
+#include <fbr_export.h>
+FBR_EXPORT void dpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
              double *b, const int *ldb, int *info) {
     (void)uplo;
     (void)n;
@@ -16,7 +17,7 @@ void dpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, con
 }
 
 /* dpbtrs: no-underscore C alias for Fortran-convention dpbtrs_ */
-void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
+FBR_EXPORT void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double *ab, const int *ldab,
              double *b, const int *ldb, int *info) {
     dpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
 }

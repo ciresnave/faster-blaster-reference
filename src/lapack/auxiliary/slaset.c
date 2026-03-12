@@ -1,6 +1,6 @@
-﻿#include <string.h>
+#include <string.h>
 #include <blas_reference.h>
-LAPACK_AUX void slaset_(char *uplo, int *m, int *n, float *alpha,
+LAPACK_AUX FBR_EXPORT void slaset_(char *uplo, int *m, int *n, float *alpha,
                            float *beta, float *a, int *lda) {
   int mm = *m, nn = *n, ldav = *lda;
   float alph = *alpha, bet = *beta;
@@ -31,7 +31,7 @@ LAPACK_AUX void slaset_(char *uplo, int *m, int *n, float *alpha,
 }
 
 /* slaset: no-underscore C alias for Fortran-convention slaset_ */
-void slaset(char *uplo, int *m, int *n, float *alpha,
+FBR_EXPORT void slaset(char *uplo, int *m, int *n, float *alpha,
                            float *beta, float *a, int *lda) {
     slaset_(uplo, m, n, alpha, beta, a, lda);
 }

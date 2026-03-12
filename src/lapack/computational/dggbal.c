@@ -1,10 +1,10 @@
-﻿/* dggbal */
+/* dggbal */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
 #include <stdlib.h>
 
-LAPACK_KERNEL void dggbal_(const char *job, const int *n, double *a, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dggbal_(const char *job, const int *n, double *a, const int *lda,
              double *b, const int *ldb, int *ilo, int *ihi, double *lscale,
              double *rscale, double *work, int *info) {
   *info = 0;

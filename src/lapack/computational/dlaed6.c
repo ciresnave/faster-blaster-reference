@@ -6,7 +6,7 @@
 
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dlaed6_(int *kniter, int *orgati, double *rho, double *d, double *z,
+LAPACK_KERNEL FBR_EXPORT void dlaed6_(int *kniter, int *orgati, double *rho, double *d, double *z,
              double *finit, double *tau, int *info) {
   *info = 0;
   int niter = *kniter;
@@ -70,7 +70,7 @@ LAPACK_KERNEL void dlaed6_(int *kniter, int *orgati, double *rho, double *d, dou
 }
 
 /* dlaed6: no-underscore C alias for Fortran-convention dlaed6_ */
-void dlaed6(int *kniter, int *orgati, double *rho, double *d, double *z,
+FBR_EXPORT void dlaed6(int *kniter, int *orgati, double *rho, double *d, double *z,
              double *finit, double *tau, int *info) {
     dlaed6_(kniter, orgati, rho, d, z, finit, tau, info);
 }

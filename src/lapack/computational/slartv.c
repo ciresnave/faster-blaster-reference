@@ -1,4 +1,4 @@
-﻿/* Vector Givens */
+/* Vector Givens */
 #include <blas_reference.h>
 
 
@@ -13,7 +13,7 @@
    S: Sine values
    INCS: Increment for S
 */
-LAPACK_KERNEL void slartv_(const int *n, float *x, const int *incx, float *y, const int *incy,
+LAPACK_KERNEL FBR_EXPORT void slartv_(const int *n, float *x, const int *incx, float *y, const int *incy,
              const float *c, const int *incc, const float *s, const int *incs) {
   int n_val = *n;
   int incx_val = *incx;
@@ -38,7 +38,7 @@ LAPACK_KERNEL void slartv_(const int *n, float *x, const int *incx, float *y, co
 }
 
 /* slartv: no-underscore C alias for Fortran-convention slartv_ */
-void slartv(const int *n, float *x, const int *incx, float *y, const int *incy,
+FBR_EXPORT void slartv(const int *n, float *x, const int *incx, float *y, const int *incy,
              const float *c, const int *incc, const float *s, const int *incs) {
     slartv_(n, x, incx, y, incy, c, incc, s, incs);
 }

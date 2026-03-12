@@ -1,5 +1,6 @@
-﻿/* clarfg - Generate Householder reflection (complex single precision) */
+/* clarfg - Generate Householder reflection (complex single precision) */
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * CLARFG - Generate an elementary reflector (Householder reflection) - complex single precision
@@ -20,7 +21,7 @@
  *   incx:   The increment between elements of x
  *   tau:    [out] Complex scalar tau used in H = I - tau*v*v^H/2
  */
-void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
+FBR_EXPORT void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
     if (n <= 1) {
         *tau = 0.0F;
         return;
@@ -71,6 +72,6 @@ void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float
 
 
 /* Fortran-compatible wrapper for CLARFG */
-void clarfg_(int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *tau) {
+FBR_EXPORT void clarfg_(int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *tau) {
     clarfg_ref(*n, alpha, x, *incx, tau);
 }

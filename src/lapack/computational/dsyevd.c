@@ -1,9 +1,9 @@
-﻿/* Symmetric D&C */
+/* Symmetric D&C */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void dsyevd_(const char *jobz, const char *uplo, const int *n, double *a,
+LAPACK_KERNEL FBR_EXPORT void dsyevd_(const char *jobz, const char *uplo, const int *n, double *a,
              const int *lda, double *w, double *work, const int *lwork,
              int *iwork, const int *liwork, int *info) {
   int n_val = *n;

@@ -1,8 +1,8 @@
-﻿/* sorgtr - Generate orthogonal matrix from symmetric tridiagonal reduction
+/* sorgtr - Generate orthogonal matrix from symmetric tridiagonal reduction
  * (single precision) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void sorgtr_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sorgtr_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

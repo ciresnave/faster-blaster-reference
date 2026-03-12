@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /* Blocked LU factorization */
-LAPACK_KERNEL void sgetfb_(const int *m, const int *n, const int *nb, float *A,
+LAPACK_KERNEL FBR_EXPORT void sgetfb_(const int *m, const int *n, const int *nb, float *A,
              const int *lda, int *ipiv, int *info) {
   int m_val = *m;
   int n_val = *n;

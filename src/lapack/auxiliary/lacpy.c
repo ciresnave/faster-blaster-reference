@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
-LAPACK_AUX void slacpy_(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B,
+LAPACK_AUX FBR_EXPORT void slacpy_(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B,
                         const int *ldb) {
     {
         if (*m <= 0 || *n <= 0)
@@ -28,7 +28,7 @@ LAPACK_AUX void slacpy_(const char *uplo, const int *m, const int *n, const floa
     }
 }
 
-LAPACK_AUX void dlacpy_(const char *uplo, const int *m, const int *n, const double *A, const int *lda, double *B,
+LAPACK_AUX FBR_EXPORT void dlacpy_(const char *uplo, const int *m, const int *n, const double *A, const int *lda, double *B,
                         const int *ldb) {
     {
         if (*m <= 0 || *n <= 0)
@@ -56,13 +56,13 @@ LAPACK_AUX void dlacpy_(const char *uplo, const int *m, const int *n, const doub
 }
 
 /* dlacpy: no-underscore C alias for Fortran-convention dlacpy_ */
-void dlacpy(const char *uplo, const int *m, const int *n, const double *A, const int *lda, double *B,
+FBR_EXPORT void dlacpy(const char *uplo, const int *m, const int *n, const double *A, const int *lda, double *B,
                         const int *ldb) {
     dlacpy_(uplo, m, n, A, lda, B, ldb);
 }
 
 /* slacpy: no-underscore C alias for Fortran-convention slacpy_ */
-void slacpy(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B,
+FBR_EXPORT void slacpy(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B,
                         const int *ldb) {
     slacpy_(uplo, m, n, A, lda, B, ldb);
 }

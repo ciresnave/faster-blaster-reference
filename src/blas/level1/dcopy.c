@@ -41,4 +41,3 @@ void dcopy_ref(int n, const double *x, int incx, double *y, int incy) {
 FBR_EXPORT void cblas_dcopy(int n, const double *x, int incx, double *y, int incy) {
     dcopy_ref(n, x, incx, y, incy);
 }
-

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ormqr_ref.c - Apply orthogonal/unitary matrix Q from QR factorization
  * SORMQR/DORMQR - Single/Double precision
  *
@@ -11,12 +11,13 @@
  */
 
 #include <string.h>
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /* ============================================================================
  * SORMQR - Apply Q from QR (Single Precision)
  * ============================================================================ */
-void sormqr_(char *side, char *trans, int *m, int *n, int *k,
+FBR_EXPORT void sormqr_(char *side, char *trans, int *m, int *n, int *k,
              const float *a, int *lda, const float *tau,
              float *c, int *ldc, float *work, int *lwork, int *info)
 {
@@ -143,7 +144,7 @@ void sormqr_(char *side, char *trans, int *m, int *n, int *k,
 /* ============================================================================
  * DORMQR - Apply Q from QR (Double Precision)
  * ============================================================================ */
-void dormqr_(char *side, char *trans, int *m, int *n, int *k,
+FBR_EXPORT void dormqr_(char *side, char *trans, int *m, int *n, int *k,
              const double *a, int *lda, const double *tau,
              double *c, int *ldc, double *work, int *lwork, int *info)
 {
@@ -270,14 +271,14 @@ void dormqr_(char *side, char *trans, int *m, int *n, int *k,
 /* ============================================================================
  * CUNMQR/ZUNMQR - Apply unitary matrix Q (Complex) - Phase 5b
  * ============================================================================ */
-void cunmqr_(char *side, char *trans, int *m, int *n, int *k,
+FBR_EXPORT void cunmqr_(char *side, char *trans, int *m, int *n, int *k,
              const float _Complex *a, int *lda, const float _Complex *tau,
              float _Complex *c, int *ldc, float _Complex *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex Householder application from QR - Deferred */
 }
 
-void zunmqr_(char *side, char *trans, int *m, int *n, int *k,
+FBR_EXPORT void zunmqr_(char *side, char *trans, int *m, int *n, int *k,
              const double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *c, int *ldc, double _Complex *work, int *lwork, int *info)
 {

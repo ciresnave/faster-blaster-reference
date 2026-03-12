@@ -1,6 +1,6 @@
-﻿/* dpttrf - factorize tridiagonal matrix (double precision) */
+/* dpttrf - factorize tridiagonal matrix (double precision) */
 #include <blas_reference.h>
-LAPACK_KERNEL void dpttrf_(const int *n, double *d, double *e, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dpttrf_(const int *n, double *d, double *e, int *info) {
   int nn = *n;
   *info = 0;
 

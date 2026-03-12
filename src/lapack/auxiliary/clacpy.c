@@ -1,9 +1,9 @@
-﻿/* Copy a general matrix */
+/* Copy a general matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_AUX void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
+LAPACK_AUX FBR_EXPORT void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
     if (*uplo == 'U' || *uplo == 'u') {
         for (int j = 0; j < *n; j++)
             for (int i = 0; i < (j + 1 < *m ? j + 1 : *m); i++)
@@ -18,6 +18,6 @@ LAPACK_AUX void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, 
 }
 
 /* clacpy: no-underscore C alias for Fortran-convention clacpy_ */
-void clacpy(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
+FBR_EXPORT void clacpy(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
     clacpy_(uplo, m, n, a, lda, b, ldb);
 }

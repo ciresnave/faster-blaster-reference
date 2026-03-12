@@ -1,4 +1,4 @@
-﻿/*
+/*
  * orgqr_ref.c - Generate orthogonal/unitary matrix Q from QR factorization
  * SORGQR/DORGQR - Single/Double precision
  *
@@ -8,11 +8,12 @@
  */
 
 #include <string.h>
+#include <fbr_export.h>
 
 /* ============================================================================
  * SORGQR - Generate Q from QR (Single Precision)
  * ============================================================================ */
-void sorgqr_(int *m, int *n, int *k,
+FBR_EXPORT void sorgqr_(int *m, int *n, int *k,
              float *a, int *lda, const float *tau,
              float *work, int *lwork, int *info)
 {
@@ -74,7 +75,7 @@ void sorgqr_(int *m, int *n, int *k,
 /* ============================================================================
  * DORGQR - Generate Q from QR (Double Precision)
  * ============================================================================ */
-void dorgqr_(int *m, int *n, int *k,
+FBR_EXPORT void dorgqr_(int *m, int *n, int *k,
              double *a, int *lda, const double *tau,
              double *work, int *lwork, int *info)
 {
@@ -136,14 +137,14 @@ void dorgqr_(int *m, int *n, int *k,
 /* ============================================================================
  * CUNGQR/ZUNGQR - Generate unitary matrix Q (Complex) - Phase 5b
  * ============================================================================ */
-void cungqr_(int *m, int *n, int *k,
+FBR_EXPORT void cungqr_(int *m, int *n, int *k,
              float _Complex *a, int *lda, const float _Complex *tau,
              float _Complex *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex orthogonal/unitary matrix generation - Deferred */
 }
 
-void zungqr_(int *m, int *n, int *k,
+FBR_EXPORT void zungqr_(int *m, int *n, int *k,
              double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *work, int *lwork, int *info)
 {
@@ -151,7 +152,7 @@ void zungqr_(int *m, int *n, int *k,
 }
 
 /* zungqr: no-underscore C alias for Fortran-convention zungqr_ */
-void zungqr(int *m, int *n, int *k,
+FBR_EXPORT void zungqr(int *m, int *n, int *k,
              double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *work, int *lwork, int *info) {
     zungqr_(m, n, k, a, lda, tau, work, lwork, info);

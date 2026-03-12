@@ -1,6 +1,6 @@
-﻿/* slahs - Householder similarity transformation */
+/* slahs - Householder similarity transformation */
 #include <blas_reference.h>
-LAPACK_AUX void slahs_(char *side, char *trans, int *m, int *n, float *h,
+LAPACK_AUX FBR_EXPORT void slahs_(char *side, char *trans, int *m, int *n, float *h,
                           int *ldh, float *tau, float *c, int *ldc, int *info) {
   int m_val = *m, n_val = *n, ldh_val = *ldh, ldc_val = *ldc;
   if (*m < 0) {

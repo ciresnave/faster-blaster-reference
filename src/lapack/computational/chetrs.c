@@ -1,6 +1,7 @@
-﻿/* CHETRS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CHETRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void chetrs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void chetrs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void chetrs_(int *info)
 }
 
 /* chetrs: no-underscore C alias for Fortran-convention chetrs_ */
-void chetrs(int *info) {
+FBR_EXPORT void chetrs(int *info) {
     chetrs_(info);
 }

@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void ssyequb_(const char *uplo, int *n, const float *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void ssyequb_(const char *uplo, int *n, const float *a, int *lda,
                              float *s, float *scond, float *amax, float *work, int *info)
 {
     (void)uplo; (void)a; (void)lda; (void)s; (void)scond; (void)amax; (void)work;
@@ -16,7 +16,7 @@ LAPACK_KERNEL void ssyequb_(const char *uplo, int *n, const float *a, int *lda,
     if (amax)  *amax  = 1.0f;
 }
 
-LAPACK_KERNEL void dsyequb_(const char *uplo, int *n, const double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dsyequb_(const char *uplo, int *n, const double *a, int *lda,
                              double *s, double *scond, double *amax, double *work, int *info)
 {
     (void)uplo; (void)a; (void)lda; (void)s; (void)scond; (void)amax; (void)work;
@@ -27,7 +27,7 @@ LAPACK_KERNEL void dsyequb_(const char *uplo, int *n, const double *a, int *lda,
     if (amax)  *amax  = 1.0;
 }
 
-LAPACK_KERNEL void cheequb_(const char *uplo, int *n, const float _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void cheequb_(const char *uplo, int *n, const float _Complex *a, int *lda,
                              float *s, float *scond, float *amax, float _Complex *work, int *info)
 {
     (void)uplo; (void)a; (void)lda; (void)s; (void)scond; (void)amax; (void)work;
@@ -38,7 +38,7 @@ LAPACK_KERNEL void cheequb_(const char *uplo, int *n, const float _Complex *a, i
     if (amax)  *amax  = 1.0f;
 }
 
-LAPACK_KERNEL void zheequb_(const char *uplo, int *n, const double _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zheequb_(const char *uplo, int *n, const double _Complex *a, int *lda,
                              double *s, double *scond, double *amax, double _Complex *work, int *info)
 {
     (void)uplo; (void)a; (void)lda; (void)s; (void)scond; (void)amax; (void)work;
@@ -50,18 +50,18 @@ LAPACK_KERNEL void zheequb_(const char *uplo, int *n, const double _Complex *a, 
 }
 
 /* No-underscore C aliases */
-void ssyequb(const char *uplo, int *n, const float *a, int *lda,
+FBR_EXPORT void ssyequb(const char *uplo, int *n, const float *a, int *lda,
              float *s, float *scond, float *amax, float *work, int *info)
 { ssyequb_(uplo, n, a, lda, s, scond, amax, work, info); }
 
-void dsyequb(const char *uplo, int *n, const double *a, int *lda,
+FBR_EXPORT void dsyequb(const char *uplo, int *n, const double *a, int *lda,
              double *s, double *scond, double *amax, double *work, int *info)
 { dsyequb_(uplo, n, a, lda, s, scond, amax, work, info); }
 
-void cheequb(const char *uplo, int *n, const float _Complex *a, int *lda,
+FBR_EXPORT void cheequb(const char *uplo, int *n, const float _Complex *a, int *lda,
              float *s, float *scond, float *amax, float _Complex *work, int *info)
 { cheequb_(uplo, n, a, lda, s, scond, amax, work, info); }
 
-void zheequb(const char *uplo, int *n, const double _Complex *a, int *lda,
+FBR_EXPORT void zheequb(const char *uplo, int *n, const double _Complex *a, int *lda,
              double *s, double *scond, double *amax, double _Complex *work, int *info)
 { zheequb_(uplo, n, a, lda, s, scond, amax, work, info); }

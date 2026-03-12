@@ -1,10 +1,11 @@
-﻿/**
+/**
  * dlangt - Return norm of tridiagonal matrix (double precision)
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
-double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
+FBR_EXPORT double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
     int nn = *n;
     double value = 0.0;
     char norm_type = *norm;

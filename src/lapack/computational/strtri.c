@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file strtri.c
  * @brief Reference implementation of STRTRI (Triangular matrix inversion)
  *
@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_KERNEL void strtri_(const char *uplo, const char *diag, const int *n, float *A,
+LAPACK_KERNEL FBR_EXPORT void strtri_(const char *uplo, const char *diag, const int *n, float *A,
              const int *lda, int *info) {
 
   int nn = *n;

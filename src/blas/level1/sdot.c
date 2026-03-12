@@ -89,7 +89,7 @@ float sdot_ref(int n, const float *x, int incx, const float *y, int incy) {
  * @param incy_ptr  Pointer to stride for Y
  * @return          Dot product result
  */
-float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr) {
+FBR_EXPORT float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr) {
     return sdot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 

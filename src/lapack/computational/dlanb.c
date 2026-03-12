@@ -1,8 +1,8 @@
-﻿/* Band norm */
+/* Band norm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dlanb_(const char *norm, int *n, int *k, double *ab, int *ldab,
+LAPACK_KERNEL FBR_EXPORT void dlanb_(const char *norm, int *n, int *k, double *ab, int *ldab,
             double *work, double *result) {
   int n_val = *n;
   int k_val = *k;

@@ -1,6 +1,7 @@
-﻿/* ZTPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZTPCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ztpcon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ztpcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ztpcon_(int *info)
 }
 
 /* ztpcon: no-underscore C alias for Fortran-convention ztpcon_ */
-void ztpcon(int *info) {
+FBR_EXPORT void ztpcon(int *info) {
     ztpcon_(info);
 }

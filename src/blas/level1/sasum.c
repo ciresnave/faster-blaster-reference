@@ -53,7 +53,7 @@ float sasum_ref(int n, const float *x, int incx) {
  * @param incx_ptr  Pointer to stride
  * @return         Sum of absolute values
  */
-float sasum_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float sasum_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return sasum_ref(*n_ptr, x, *incx_ptr);
 }
 

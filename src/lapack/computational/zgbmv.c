@@ -1,3 +1,4 @@
-﻿/* General banded */
-void zgbmv_() { }
+#include <fbr_export.h>
+/* General banded */
+FBR_EXPORT void zgbmv_() { }
 

@@ -1,4 +1,4 @@
-﻿/* Condition Number Estimation (GECON family)
+/* Condition Number Estimation (GECON family)
  *
  * GECON/DGECON: Estimate condition number of general matrix
  * Uses factored form from GETRF (LU factorization)
@@ -18,13 +18,14 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 
 /* ============================================================================
  * SGECON - Single precision condition number estimation
  * ============================================================================ */
-void sgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond,
+FBR_EXPORT void sgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond,
              float *work, int *iwork, int *info)
 {
     int i, j, k;
@@ -98,7 +99,7 @@ void sgecon_(char *norm, int *n, float *a, int *lda, float *anorm, float *rcond,
 /* ============================================================================
  * DGECON - Double precision condition number estimation
  * ============================================================================ */
-void dgecon_(char *norm, int *n, double *a, int *lda, double *anorm, double *rcond,
+FBR_EXPORT void dgecon_(char *norm, int *n, double *a, int *lda, double *anorm, double *rcond,
              double *work, int *iwork, int *info)
 {
     int i, j, k;
@@ -167,14 +168,14 @@ void dgecon_(char *norm, int *n, double *a, int *lda, double *anorm, double *rco
 /* ============================================================================
  * CGECON/ZGECON - Complex condition number estimation (STUBS - Phase 5b)
  * ============================================================================ */
-void cgecon_(char *norm, int *n, float _Complex *a, int *lda, float *anorm,
+FBR_EXPORT void cgecon_(char *norm, int *n, float _Complex *a, int *lda, float *anorm,
              float *rcond, float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
     /* Stub: Complex condition estimation - Phase 5b */
 }
 
-void zgecon_(char *norm, int *n, double _Complex *a, int *lda, double *anorm,
+FBR_EXPORT void zgecon_(char *norm, int *n, double _Complex *a, int *lda, double *anorm,
              double *rcond, double _Complex *work, double *rwork, int *info)
 {
     *info = 0;
@@ -184,21 +185,21 @@ void zgecon_(char *norm, int *n, double _Complex *a, int *lda, double *anorm,
 /* ============================================================================
  * GBRCON/PBRCON - Banded/Packed condition estimation (STUBS)
  * ============================================================================ */
-void sgbrcon_(char *norm, int *n, int *kl, int *ku, float *ab, int *ldab,
+FBR_EXPORT void sgbrcon_(char *norm, int *n, int *kl, int *ku, float *ab, int *ldab,
               int *ipiv, float *anorm, float *rcond, float *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Banded condition estimation */
 }
 
-void dgbrcon_(char *norm, int *n, int *kl, int *ku, double *ab, int *ldab,
+FBR_EXPORT void dgbrcon_(char *norm, int *n, int *kl, int *ku, double *ab, int *ldab,
               int *ipiv, double *anorm, double *rcond, double *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Banded condition estimation */
 }
 
-void cgbrcon_(char *norm, int *n, int *kl, int *ku, float _Complex *ab, int *ldab,
+FBR_EXPORT void cgbrcon_(char *norm, int *n, int *kl, int *ku, float _Complex *ab, int *ldab,
               int *ipiv, float *anorm, float *rcond, float _Complex *work, float *rwork,
               int *info)
 {
@@ -206,7 +207,7 @@ void cgbrcon_(char *norm, int *n, int *kl, int *ku, float _Complex *ab, int *lda
     /* Stub: Complex banded condition estimation */
 }
 
-void zgbrcon_(char *norm, int *n, int *kl, int *ku, double _Complex *ab, int *ldab,
+FBR_EXPORT void zgbrcon_(char *norm, int *n, int *kl, int *ku, double _Complex *ab, int *ldab,
               int *ipiv, double *anorm, double *rcond, double _Complex *work, double *rwork,
               int *info)
 {
@@ -217,28 +218,28 @@ void zgbrcon_(char *norm, int *n, int *kl, int *ku, double _Complex *ab, int *ld
 /* ============================================================================
  * SPOCON/DPOCON - SPD condition estimation (STUBS)
  * ============================================================================ */
-void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond,
+FBR_EXPORT void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond,
              float *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: SPD condition estimation */
 }
 
-void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, double *rcond,
+FBR_EXPORT void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, double *rcond,
              double *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: SPD condition estimation */
 }
 
-void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, float *rcond,
+FBR_EXPORT void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, float *rcond,
              float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
     /* Stub: Complex SPD condition estimation */
 }
 
-void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, double *rcond,
+FBR_EXPORT void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, double *rcond,
              double _Complex *work, double *rwork, int *info)
 {
     *info = 0;
@@ -248,28 +249,28 @@ void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, do
 /* ============================================================================
  * PPCON/PBCON - Packed condition estimation (STUBS)
  * ============================================================================ */
-void sppcon_(char *uplo, int *n, float *ap, float *anorm, float *rcond,
+FBR_EXPORT void sppcon_(char *uplo, int *n, float *ap, float *anorm, float *rcond,
              float *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Packed condition estimation */
 }
 
-void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *rcond,
+FBR_EXPORT void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *rcond,
              double *work, int *iwork, int *info)
 {
     *info = 0;
     /* Stub: Packed condition estimation */
 }
 
-void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
+FBR_EXPORT void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
              float _Complex *work, float *rwork, int *info)
 {
     *info = 0;
     /* Stub: Complex packed condition estimation */
 }
 
-void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond,
+FBR_EXPORT void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond,
              double _Complex *work, double *rwork, int *info)
 {
     *info = 0;

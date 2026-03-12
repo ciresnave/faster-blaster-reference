@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * Forward declare LARFG reference implementation
@@ -27,7 +28,7 @@ extern void clarf_ref(char side, char trans, int m, int n, const float _Complex 
  *    1. Generate Householder reflection for column k
  *    2. Apply reflection to remaining columns
  */
-int cgeqrf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
+FBR_EXPORT int cgeqrf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
     
     if (m < 0 || n < 0) {
         return 1;  /* Invalid dimensions */

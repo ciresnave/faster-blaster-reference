@@ -1,9 +1,9 @@
-﻿/* syrfs */
+/* syrfs */
 #include <blas_reference.h>
 #include <string.h>
 
 /* Symmetric refinement */
-LAPACK_KERNEL void syrfs_(const char *uplo, const int *n, const int *nrhs, const float *A,
+LAPACK_KERNEL FBR_EXPORT void syrfs_(const char *uplo, const int *n, const int *nrhs, const float *A,
             const int *lda, const float *af, const int *ldaf, const int *ipiv,
             const float *B, const int *ldb, float *X, const int *ldx,
             float *ferr, float *berr, float *work, int *iwork, int *info) {

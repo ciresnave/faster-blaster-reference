@@ -1,7 +1,7 @@
-﻿/* dlaed7 - D&C subproblem solution */
+/* dlaed7 - D&C subproblem solution */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
+LAPACK_KERNEL FBR_EXPORT void dlaed7_(int *icompq, int *n, int *qsiz, int *tlvls, int *curlvl,
              int *curpbm, double *d, double *q, int *ldq, int *indxq,
              double *rho, int *cutpnt, double *qstore, int *qptr, int *prmptr,
              int *perm, int *givptr, int *givcol, double *givnum, double *work,

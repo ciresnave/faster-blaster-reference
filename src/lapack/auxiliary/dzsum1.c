@@ -1,7 +1,7 @@
-﻿/* dzsum1 - Sum absolute values (stub) */
+/* dzsum1 - Sum absolute values (stub) */
 #include <blas_reference.h>
 
-LAPACK_AUX double dzsum1_(int *n, double _Complex *cx, int *incx) {
+LAPACK_AUX FBR_EXPORT double dzsum1_(int *n, double _Complex *cx, int *incx) {
     int nn = n ? *n : 0;
     int inc = incx ? *incx : 1;
     double sum = 0.0;

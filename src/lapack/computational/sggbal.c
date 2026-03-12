@@ -1,9 +1,9 @@
-﻿/* sggbal */
+/* sggbal */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void sggbal_(const char *job, const int *n, float *a, const int *lda, float *b,
+LAPACK_KERNEL FBR_EXPORT void sggbal_(const char *job, const int *n, float *a, const int *lda, float *b,
              const int *ldb, int *ilo, int *ihi, float *lscale, float *rscale,
              float *work, int *info) {
   *info = 0;

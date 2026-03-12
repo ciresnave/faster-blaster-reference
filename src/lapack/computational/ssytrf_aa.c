@@ -1,4 +1,4 @@
-﻿/* SSYTRF_AA - Bunch-Kaufman factorization symmetric with Aasen's algorithm
+/* SSYTRF_AA - Bunch-Kaufman factorization symmetric with Aasen's algorithm
  * (single) */
 #include <blas_reference.h>
 #include <string.h>
@@ -6,7 +6,7 @@
 #define ABS(x) (((x) >= 0) ? (x) : -(x))
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
-LAPACK_KERNEL void ssytrf_aa_(const char *uplo, const int *n, float *a, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void ssytrf_aa_(const char *uplo, const int *n, float *a, const int *lda,
                 int *ipiv, float *work, const int *lwork, int *info) {
   /* SSYTRF_AA: Aasen's algorithm for symmetric indefinite factorization
    * Computes A = L*T*L^T or A = U*T*U^T where T is tridiagonal
@@ -144,7 +144,7 @@ LAPACK_KERNEL void ssytrf_aa_(const char *uplo, const int *n, float *a, const in
 }
 
 /* ssytrf_aa: no-underscore C alias for Fortran-convention ssytrf_aa_ */
-void ssytrf_aa(const char *uplo, const int *n, float *a, const int *lda,
+FBR_EXPORT void ssytrf_aa(const char *uplo, const int *n, float *a, const int *lda,
                 int *ipiv, float *work, const int *lwork, int *info) {
     ssytrf_aa_(uplo, n, a, lda, ipiv, work, lwork, info);
 }

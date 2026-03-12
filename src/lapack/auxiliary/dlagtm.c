@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
                         int *ldx, double *beta, double *b, int *ldb) {
     int nn = *n, nrhss = *nrhs, ldxv = *ldx, ldbv = *ldb;
 
@@ -11,7 +11,7 @@ LAPACK_AUX void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *d
 }
 
 /* dlagtm: no-underscore C alias for Fortran-convention dlagtm_ */
-void dlagtm(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
+FBR_EXPORT void dlagtm(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
                         int *ldx, double *beta, double *b, int *ldb) {
     dlagtm_(trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb);
 }

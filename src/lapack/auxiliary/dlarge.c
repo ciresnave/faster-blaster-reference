@@ -1,6 +1,6 @@
-﻿/* Eigenvalue perturb */
+/* Eigenvalue perturb */
 #include <blas_reference.h>
-LAPACK_AUX void dlarge_(int *n, double *a, int *lda, int *iseed,
+LAPACK_AUX FBR_EXPORT void dlarge_(int *n, double *a, int *lda, int *iseed,
                            double *work, int *info) {
   int lda_val = *lda;
   if (*n < 0) {
@@ -20,7 +20,7 @@ LAPACK_AUX void dlarge_(int *n, double *a, int *lda, int *iseed,
 }
 
 /* dlarge: no-underscore C alias for Fortran-convention dlarge_ */
-void dlarge(int *n, double *a, int *lda, int *iseed,
+FBR_EXPORT void dlarge(int *n, double *a, int *lda, int *iseed,
                            double *work, int *info) {
     dlarge_(n, a, lda, iseed, work, info);
 }

@@ -1,9 +1,9 @@
-﻿/* dlarfb - Apply block Householder reflector */
+/* dlarfb - Apply block Householder reflector */
 #include <blas_reference.h>
 #include <stddef.h>
 
 
-LAPACK_KERNEL void dlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *V,
+LAPACK_KERNEL FBR_EXPORT void dlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *V,
                            int *ldv, double *T, int *ldt, double *C, int *ldc, double *work, int *ldwork) {
     (void)side;
     (void)trans;

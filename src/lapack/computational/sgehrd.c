@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -8,7 +8,7 @@
  * similarity transformation: A = Q * H * Q^T
  * Only the submatrix A(ilo:ihi, ilo:ihi) is reduced to Hessenberg form.
  */
-LAPACK_KERNEL void sgehrd_(const int *n, const int *ilo, const int *ihi, float *A,
+LAPACK_KERNEL FBR_EXPORT void sgehrd_(const int *n, const int *ilo, const int *ihi, float *A,
              const int *lda, float *tau, float *work, const int *lwork,
              int *info) {
   int i, nv, ncol, nrow;
@@ -87,7 +87,7 @@ LAPACK_KERNEL void sgehrd_(const int *n, const int *ilo, const int *ihi, float *
 }
 
 /* sgehrd: no-underscore C alias for Fortran-convention sgehrd_ */
-void sgehrd(const int *n, const int *ilo, const int *ihi, float *A,
+FBR_EXPORT void sgehrd(const int *n, const int *ilo, const int *ihi, float *A,
              const int *lda, float *tau, float *work, const int *lwork,
              int *info) {
     sgehrd_(n, ilo, ihi, A, lda, tau, work, lwork, info);

@@ -1,7 +1,7 @@
-﻿/* SVD 2x2 */
+/* SVD 2x2 */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlasv_(int *n, double *d, double *e, double *u, int *ldu, double *v,
+LAPACK_KERNEL FBR_EXPORT void dlasv_(int *n, double *d, double *e, double *u, int *ldu, double *v,
             int *ldv, double *cs, double *sn, int *info) {
   int n_val = *n;
   int ldu_val = *ldu;

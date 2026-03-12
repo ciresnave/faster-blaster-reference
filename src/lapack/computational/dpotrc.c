@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Cholesky solve with rcond estimation */
-LAPACK_KERNEL void dpotrc_(const char *uplo, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dpotrc_(const char *uplo, const int *n, double *A, const int *lda,
              double *work, double *rcond, int *info) {
   int n_val = *n;
   int lda_val = *lda;

@@ -1,6 +1,6 @@
-﻿/* sconvx - Convex combination of two matrices */
+/* sconvx - Convex combination of two matrices */
 #include <blas_reference.h>
-LAPACK_KERNEL void sconvx_(int *m, int *n, float *a, int *lda, float *b, int *ldb,
+LAPACK_KERNEL FBR_EXPORT void sconvx_(int *m, int *n, float *a, int *lda, float *b, int *ldb,
              float *alpha, float *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldb_val = *ldb,
       ldresult_val = *ldresult;

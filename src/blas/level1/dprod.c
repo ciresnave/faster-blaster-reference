@@ -24,7 +24,7 @@ static inline double dprod_ref(int n, const double *x, int incx) {
 }
 
 /* Fortran interface: DPROD_(N, X, INCX) */
-double dprod_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dprod_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dprod_ref(*n_ptr, x, *incx_ptr);
 }
 

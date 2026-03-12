@@ -1,8 +1,8 @@
-﻿/* sgees - Schur decomposition (stub) */
+/* sgees - Schur decomposition (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), int *n,
+LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), int *n,
                           float *a, int *lda, int *sdim, float *wr, float *wi, float *vs, int *ldvs, float *work,
                           int *lwork, int *bwork, int *info) {
     (void)jobvs;

@@ -1,6 +1,6 @@
-﻿/* sggev3 - Generalized eigenvalues and eigenvectors via QR iteration */
+/* sggev3 - Generalized eigenvalues and eigenvectors via QR iteration */
 #include <blas_reference.h>
-LAPACK_KERNEL void sggev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b,
+LAPACK_KERNEL FBR_EXPORT void sggev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b,
              int *ldb, float *alphar, float *alphai, float *beta, float *vl,
              int *ldvl, float *vr, int *ldvr, float *work, int *lwork,
              int *info) {

@@ -1,6 +1,6 @@
-﻿/* dpoevd */
+/* dpoevd */
 #include <blas_reference.h>
-LAPACK_KERNEL void dpoevd_(const char *jobz, const char *uplo, int *n, double *ap, double *w,
+LAPACK_KERNEL FBR_EXPORT void dpoevd_(const char *jobz, const char *uplo, int *n, double *ap, double *w,
              double *z, int *ldz, double *work, int *lwork, int *iwork,
              int *liwork, int *info) {
   int n_val = *n;

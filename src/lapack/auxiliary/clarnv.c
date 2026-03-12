@@ -1,4 +1,4 @@
-﻿/* Generate random vector */
+/* Generate random vector */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
@@ -9,7 +9,7 @@ static float random_f() {
 static double random_d() {
     return ((double)rand()) / (double)RAND_MAX;
 }
-LAPACK_AUX void clarnv_(int *idist, unsigned int *iseed, int *n, float_complex *x) {
+LAPACK_AUX FBR_EXPORT void clarnv_(int *idist, unsigned int *iseed, int *n, float_complex *x) {
     if (*idist == 1) {
         // Uniform on [0, 1]
         for (int i = 0; i < *n; i++) {
@@ -31,7 +31,7 @@ LAPACK_AUX void clarnv_(int *idist, unsigned int *iseed, int *n, float_complex *
         }
     }
 }
-LAPACK_AUX void slarnv_(int *idist, unsigned int *iseed, int *n, float *x) {
+LAPACK_AUX FBR_EXPORT void slarnv_(int *idist, unsigned int *iseed, int *n, float *x) {
     if (*idist == 1) {
         for (int i = 0; i < *n; i++) {
             x[i] = random_f();
@@ -48,7 +48,7 @@ LAPACK_AUX void slarnv_(int *idist, unsigned int *iseed, int *n, float *x) {
         }
     }
 }
-LAPACK_AUX void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
+LAPACK_AUX FBR_EXPORT void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
     if (*idist == 1) {
         for (int i = 0; i < *n; i++) {
             x[i] = random_d();
@@ -67,16 +67,16 @@ LAPACK_AUX void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
 }
 
 /* clarnv: no-underscore C alias for Fortran-convention clarnv_ */
-void clarnv(int *idist, unsigned int *iseed, int *n, float_complex *x) {
+FBR_EXPORT void clarnv(int *idist, unsigned int *iseed, int *n, float_complex *x) {
     clarnv_(idist, iseed, n, x);
 }
 
 /* dlarnv: no-underscore C alias for Fortran-convention dlarnv_ */
-void dlarnv(int *idist, unsigned int *iseed, int *n, double *x) {
+FBR_EXPORT void dlarnv(int *idist, unsigned int *iseed, int *n, double *x) {
     dlarnv_(idist, iseed, n, x);
 }
 
 /* slarnv: no-underscore C alias for Fortran-convention slarnv_ */
-void slarnv(int *idist, unsigned int *iseed, int *n, float *x) {
+FBR_EXPORT void slarnv(int *idist, unsigned int *iseed, int *n, float *x) {
     slarnv_(idist, iseed, n, x);
 }

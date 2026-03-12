@@ -1,6 +1,7 @@
-﻿/* CPPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CPPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cpptri_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cpptri_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cpptri_(int *info)
 }
 
 /* cpptri: no-underscore C alias for Fortran-convention cpptri_ */
-void cpptri(int *info) {
+FBR_EXPORT void cpptri(int *info) {
     cpptri_(info);
 }

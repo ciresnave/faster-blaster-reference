@@ -1,4 +1,4 @@
-﻿/* dstev2 - Direct 2x2 tridiagonal eigenvalue solver */
+/* dstev2 - Direct 2x2 tridiagonal eigenvalue solver */
 #include <blas_reference.h>
 
 
@@ -6,7 +6,7 @@
    (double precision) For tridiagonal matrix T = [[a, b], [b, c]] Returns
    eigenvalues and eigenvector components
  */
-LAPACK_KERNEL void dstev2_(const double *a, const double *b, const double *c, double *w1,
+LAPACK_KERNEL FBR_EXPORT void dstev2_(const double *a, const double *b, const double *c, double *w1,
              double *w2, double *cs1, double *sn1, int *info) {
   *info = 0;
   double a_val = *a;

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file spivot.c
  * @brief SPIVOT - Apply pivot reordering to matrix rows
  * Reorders rows of A according to pivot vector IPIV
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void spivot_(int *n, float *a, int *lda, int *ipiv) {
+LAPACK_AUX FBR_EXPORT void spivot_(int *n, float *a, int *lda, int *ipiv) {
   if (*n <= 0 || *lda < *n)
     return;
 

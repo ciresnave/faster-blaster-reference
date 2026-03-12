@@ -1,6 +1,7 @@
-﻿/* CBDSQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CBDSQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cbdsqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cbdsqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cbdsqr_(int *info)
 }
 
 /* cbdsqr: no-underscore C alias for Fortran-convention cbdsqr_ */
-void cbdsqr(int *info) {
+FBR_EXPORT void cbdsqr(int *info) {
     cbdsqr_(info);
 }

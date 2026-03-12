@@ -12,7 +12,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2, float *ssmin,
+LAPACK_KERNEL FBR_EXPORT void slasv3_(float *f, float *g, float *h, float *sv1, float *sv2, float *ssmin,
              float *ssmax, float *snr, float *thr, int *info) {
   *info = 0;
 

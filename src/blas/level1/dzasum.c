@@ -27,7 +27,7 @@ double dzasum_ref(int n, const double _Complex *x, int incx) {
     return sum;
 }
 
-double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return dzasum_ref(*n_ptr, x, *incx_ptr);
 }
 

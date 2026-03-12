@@ -1,6 +1,7 @@
-﻿/* CSTEDC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSTEDC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cstedc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cstedc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cstedc_(int *info)
 }
 
 /* cstedc: no-underscore C alias for Fortran-convention cstedc_ */
-void cstedc(int *info) {
+FBR_EXPORT void cstedc(int *info) {
     cstedc_(info);
 }

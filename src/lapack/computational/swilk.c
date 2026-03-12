@@ -2,7 +2,7 @@
 #include "blas_complex.h"
  * Computes the eigenvalue of trailing 2x2 block closest to corner element */
 #include <blas_reference.h>
-LAPACK_KERNEL void swilk_(char *side, char *uvs, int *m, int *n, float *c, float *v,
+LAPACK_KERNEL FBR_EXPORT void swilk_(char *side, char *uvs, int *m, int *n, float *c, float *v,
             float *pivot, int *info) {
   *info = 0;
 

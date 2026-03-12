@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
     if (*forwrd) {
@@ -17,6 +17,6 @@ LAPACK_AUX void slapmt_(int *forwrd, int *m, int *n, float *x, int *ldx, int *k)
 }
 
 /* slapmt: no-underscore C alias for Fortran-convention slapmt_ */
-void slapmt(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
+FBR_EXPORT void slapmt(int *forwrd, int *m, int *n, float *x, int *ldx, int *k) {
     slapmt_(forwrd, m, n, x, ldx, k);
 }

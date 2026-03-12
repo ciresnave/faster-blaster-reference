@@ -1,13 +1,14 @@
-﻿#include <stddef.h>
+#include <stddef.h>
+#include <fbr_export.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
  * Forward declarations
  */
-void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau);
+FBR_EXPORT void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau);
 
-void clarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void clarf_ref(char side, char trans, int m, int n,
                const float _Complex *v, int incv, float _Complex tau,
                float _Complex *c, int ldc);
 
@@ -20,7 +21,7 @@ void clarf_ref(char side, char trans, int m, int n,
  *   R is min(m,n)-by-n upper trapezoidal
  *   Q is an m-by-m unitary matrix
  */
-int cgerqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
+FBR_EXPORT int cgerqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }
     if (m == 0 || n == 0) { return 0; }

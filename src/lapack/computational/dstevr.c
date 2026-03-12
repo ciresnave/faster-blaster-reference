@@ -1,6 +1,7 @@
-﻿/* DSTEVR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DSTEVR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dstevr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dstevr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dstevr_(int *info)
 }
 
 /* dstevr: no-underscore C alias for Fortran-convention dstevr_ */
-void dstevr(int *info) {
+FBR_EXPORT void dstevr(int *info) {
     dstevr_(info);
 }

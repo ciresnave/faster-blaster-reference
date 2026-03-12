@@ -1,6 +1,7 @@
-﻿/* ZSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zsycon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zsycon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zsycon_(int *info)
 }
 
 /* zsycon: no-underscore C alias for Fortran-convention zsycon_ */
-void zsycon(int *info) {
+FBR_EXPORT void zsycon(int *info) {
     zsycon_(info);
 }

@@ -1,4 +1,4 @@
-﻿/* clansb — Compute the norm of a symmetric banded matrix (complex single) */
+/* clansb — Compute the norm of a symmetric banded matrix (complex single) */
 #include <blas_reference.h>
 #include <math.h>
 
@@ -8,7 +8,7 @@
  * Or AB(1+i-j, j) = A(i,j) for j<=i<=min(n-1, j+k) (lower)
  * ldab = leading dimension of AB.
  */
-LAPACK_AUX float clansb_(char *norm, char *uplo, int *n, int *k, float _Complex *ab, int *ldab, float *work) {
+LAPACK_AUX FBR_EXPORT float clansb_(char *norm, char *uplo, int *n, int *k, float _Complex *ab, int *ldab, float *work) {
     int nn = *n;
     int kk = *k;
     int ldabv = *ldab;

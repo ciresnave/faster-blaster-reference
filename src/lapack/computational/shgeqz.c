@@ -1,6 +1,6 @@
-﻿/* shgeqz - Hessenberg QZ iteration for generalized eigenvalues */
+/* shgeqz - Hessenberg QZ iteration for generalized eigenvalues */
 #include <blas_reference.h>
-LAPACK_KERNEL void shgeqz_(char *job, char *compq, char *compz, int *n, int *ilo, int *ihi,
+LAPACK_KERNEL FBR_EXPORT void shgeqz_(char *job, char *compq, char *compz, int *n, int *ilo, int *ihi,
              float *h, int *ldh, float *t, int *ldt, float *alphar,
              float *alphai, float *beta, float *q, int *ldq, float *z, int *ldz,
              float *work, int *lwork, int *info) {

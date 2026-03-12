@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * ZLANGE - Compute norm of matrix (double complex)
@@ -19,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int lda) {
+FBR_EXPORT double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0;
     }

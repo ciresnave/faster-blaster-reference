@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file dlarto.c
  * @brief DLARTO - Orthogonal transformation (double)
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dlarto_(int *dir, int *m, int *n, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void dlarto_(int *dir, int *m, int *n, double *a, int *lda,
                            double *c, double *s) {
   if (*m <= 0 || *n <= 0)
     return;

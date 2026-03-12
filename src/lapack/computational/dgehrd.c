@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dgehrd_(int *n, int *ilo, int *ihi, double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dgehrd_(int *n, int *ilo, int *ihi, double *a, int *lda,
     double *tau, double *work, int *lwork, int *info)
 {
     (void)n;

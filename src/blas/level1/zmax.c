@@ -28,7 +28,7 @@ static inline double zmax_ref(int n, const double _Complex *x, int incx) {
 }
 
 /* Fortran interface: ZMAX_(N, X, INCX) */
-double zmax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double zmax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return zmax_ref(*n_ptr, x, *incx_ptr);
 }
 

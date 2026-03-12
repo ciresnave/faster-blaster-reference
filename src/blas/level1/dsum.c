@@ -24,7 +24,7 @@ static inline double dsum_ref(int n, const double *x, int incx) {
 }
 
 /* Fortran interface: DSUM_(N, X, INCX) */
-double dsum_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dsum_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dsum_ref(*n_ptr, x, *incx_ptr);
 }
 

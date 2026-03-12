@@ -1,6 +1,6 @@
-﻿/* Symmetric norm */
+/* Symmetric norm */
 #include <blas_reference.h>
-LAPACK_KERNEL void slans_(const char *norm, const char *uplo, int *n, float *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void slans_(const char *norm, const char *uplo, int *n, float *a, int *lda,
             float *work, float *result) {
   int n_val = *n;
   int lda_val = *lda;

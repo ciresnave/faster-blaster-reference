@@ -1,10 +1,10 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
  * @brief ZLAQHP - Scale a complex double Hermitian packed matrix A by complex scaling.
  */
-LAPACK_AUX void zlaqhp_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+LAPACK_AUX FBR_EXPORT void zlaqhp_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
                         double _Complex *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
@@ -25,7 +25,7 @@ LAPACK_AUX void zlaqhp_(char *uplo, int *n, double _Complex *a, int *lda, double
 }
 
 /* zlaqhp: no-underscore C alias for Fortran-convention zlaqhp_ */
-void zlaqhp(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+FBR_EXPORT void zlaqhp(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
                         double _Complex *amax, char *equed) {
     zlaqhp_(uplo, n, a, lda, s, scond, amax, equed);
 }

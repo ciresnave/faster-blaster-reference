@@ -1,7 +1,7 @@
-﻿/* dgesveq */
+/* dgesveq */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgesveq_(int *m, int *n, double *a, int *lda, double *b, int *ldb,
+LAPACK_KERNEL FBR_EXPORT void dgesveq_(int *m, int *n, double *a, int *lda, double *b, int *ldb,
               double *x, int *ldx, double *work, int *lwork, int *info) {
   int m_val = *m;
   int n_val = *n;

@@ -22,7 +22,7 @@ static inline int zmt_is_one(double_complex a) {
     return (__real__(a) == 1.0 && __imag__(a) == 0.0);
 }
 
-void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 double_complex alpha, const double_complex *restrict a, int lda,
                 const double_complex *restrict b, int ldb,
                 double_complex beta, double_complex *restrict c, int ldc) {
@@ -65,14 +65,14 @@ void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
     }
 }
 
-void zgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void zgemmt(char uplo, char transa, char transb, int n, int k,
             double_complex alpha, const double_complex *a, int lda,
             const double_complex *b, int ldb,
             double_complex beta, double_complex *c, int ldc) {
     zgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
 }
 
-void zgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
+FBR_EXPORT void zgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
              double_complex *alpha, const double_complex *a, int *lda,
              const double_complex *b, int *ldb,
              double_complex *beta, double_complex *c, int *ldc) {

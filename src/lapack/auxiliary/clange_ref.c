@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * CLANGE - Compute norm of matrix (single complex)
@@ -19,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-float clange_ref(const char *norm, int m, int n, const float _Complex *a, int lda) {
+FBR_EXPORT float clange_ref(const char *norm, int m, int n, const float _Complex *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0F;
     }

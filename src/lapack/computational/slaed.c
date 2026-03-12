@@ -1,6 +1,6 @@
-﻿/* slaed - Merge eigenvalues in D&C SVD */
+/* slaed - Merge eigenvalues in D&C SVD */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed_(int *icompq, int *qsiz, int *n, float *d, float *e, float *q,
+LAPACK_KERNEL FBR_EXPORT void slaed_(int *icompq, int *qsiz, int *n, float *d, float *e, float *q,
             int *ldq, float *indxq, float *rho, int *cutpnt, float *z,
             float *dlamda, float *w, int *indx, int *indxp, int *coltyp,
             int *info) {

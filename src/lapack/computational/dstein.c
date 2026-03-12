@@ -1,4 +1,4 @@
-﻿/* dstein */
+/* dstein */
 #include <blas_reference.h>
 
 
@@ -9,7 +9,7 @@
    dimension WORK: Workspace IWORK: Integer workspace IFAIL: Failure information
    INFO: Status
 */
-LAPACK_KERNEL void dstein_(const int *n, const double *d, const double *e, const int *m,
+LAPACK_KERNEL FBR_EXPORT void dstein_(const int *n, const double *d, const double *e, const int *m,
              double *w, const int *iblock, const int *isplit, double *z,
              const int *ldz, double *work, int *iwork, int *ifail, int *info) {
   *info = 0;

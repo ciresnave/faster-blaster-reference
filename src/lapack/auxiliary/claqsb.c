@@ -1,10 +1,10 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 /**
  * @brief CLAQSB - Scale a complex symmetric banded float matrix A by complex scaling.
  */
-LAPACK_AUX void claqsb_(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
+LAPACK_AUX FBR_EXPORT void claqsb_(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
                         float _Complex *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
@@ -25,7 +25,7 @@ LAPACK_AUX void claqsb_(char *uplo, int *n, float _Complex *a, int *lda, float _
 }
 
 /* claqsb: no-underscore C alias for Fortran-convention claqsb_ */
-void claqsb(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
+FBR_EXPORT void claqsb(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
                         float _Complex *amax, char *equed) {
     claqsb_(uplo, n, a, lda, s, scond, amax, equed);
 }

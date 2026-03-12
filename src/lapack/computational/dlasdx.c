@@ -1,7 +1,7 @@
-﻿/* dlasdx - Double precision intermediate singular values */
+/* dlasdx - Double precision intermediate singular values */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *z,
+LAPACK_KERNEL FBR_EXPORT void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *z,
              double *deltak, double *delta, double *rho, int *nk, double *z2,
              double *work, int *info) {
   if (*nl < 0) {

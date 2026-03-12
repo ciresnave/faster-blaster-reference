@@ -1,4 +1,4 @@
-﻿/*
+/*
  * sytri_ref.c - Symmetric Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a symmetric matrix using LDL^T factorization
@@ -18,7 +18,7 @@
 /* SSYTRI - LAPACK: Symmetric Matrix Inversion (Single Precision)           */
 /* ========================================================================= */
 
-void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv,
+FBR_EXPORT void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv,
              float *work, int *info)
 {
     int i, j, k;
@@ -169,7 +169,7 @@ FBR_EXPORT void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipi
 /* DSYTRI - LAPACK: Symmetric Matrix Inversion (Double Precision)           */
 /* ========================================================================= */
 
-void dsytri_(char *uplo, int *n, double *a, int *lda, const int *ipiv,
+FBR_EXPORT void dsytri_(char *uplo, int *n, double *a, int *lda, const int *ipiv,
              double *work, int *info)
 {
     int i, j, k;
@@ -305,7 +305,7 @@ FBR_EXPORT void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ip
 /* CHETRI - LAPACK: Hermitian Matrix Inversion (Complex Single) - Phase 5b  */
 /* ========================================================================= */
 
-void chetri_(char *uplo, int *n, _Complex float *a, int *lda, const int *ipiv,
+FBR_EXPORT void chetri_(char *uplo, int *n, _Complex float *a, int *lda, const int *ipiv,
              _Complex float *work, int *info)
 {
     /* Phase 5b: Hermitian matrix inversion
@@ -323,7 +323,7 @@ FBR_EXPORT void cblas_chetri(char uplo, int n, _Complex float *a, int lda, const
 /* ZHETRI - LAPACK: Hermitian Matrix Inversion (Complex Double) - Phase 5b  */
 /* ========================================================================= */
 
-void zhetri_(char *uplo, int *n, _Complex double *a, int *lda, const int *ipiv,
+FBR_EXPORT void zhetri_(char *uplo, int *n, _Complex double *a, int *lda, const int *ipiv,
              _Complex double *work, int *info)
 {
     /* Phase 5b: Hermitian matrix inversion
@@ -341,7 +341,7 @@ FBR_EXPORT void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, cons
 /* CSYTRI - Complex Symmetric Matrix Inversion (Complex Single Precision)   */
 /* ========================================================================= */
 
-void csytri_(char *uplo, int *n, float _Complex *a, int *lda, const int *ipiv,
+FBR_EXPORT void csytri_(char *uplo, int *n, float _Complex *a, int *lda, const int *ipiv,
              float _Complex *work, int *info)
 {
     int i, j, k;
@@ -455,7 +455,7 @@ FBR_EXPORT void cblas_csytri(char uplo, int n, float _Complex *a, int lda, const
 /* ZSYTRI - Complex Symmetric Matrix Inversion (Complex Double Precision)   */
 /* ========================================================================= */
 
-void zsytri_(char *uplo, int *n, double _Complex *a, int *lda, const int *ipiv,
+FBR_EXPORT void zsytri_(char *uplo, int *n, double _Complex *a, int *lda, const int *ipiv,
              double _Complex *work, int *info)
 {
     int i, j, k;
@@ -561,7 +561,7 @@ FBR_EXPORT void cblas_zsytri(char uplo, int n, double _Complex *a, int lda, cons
 /* Packed Variants - Phase 5b                                               */
 /* ========================================================================= */
 
-void ssptri_(char *uplo, int *n, float *ap, const int *ipiv,
+FBR_EXPORT void ssptri_(char *uplo, int *n, float *ap, const int *ipiv,
              float *work, int *info)
 {
     /* Phase 5b: Packed symmetric inversion
@@ -569,7 +569,7 @@ void ssptri_(char *uplo, int *n, float *ap, const int *ipiv,
      */
 }
 
-void dsptri_(char *uplo, int *n, double *ap, const int *ipiv,
+FBR_EXPORT void dsptri_(char *uplo, int *n, double *ap, const int *ipiv,
              double *work, int *info)
 {
     /* Phase 5b: Packed symmetric inversion

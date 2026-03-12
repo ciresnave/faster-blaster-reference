@@ -1,11 +1,12 @@
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /* Forward declarations — must match actual function signatures exactly */
-int zpotrf_ref(char uplo, int n, double _Complex *a, int lda);
-void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha,
+FBR_EXPORT int zpotrf_ref(char uplo, int n, double _Complex *a, int lda);
+FBR_EXPORT void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha,
                const double _Complex *a, int lda, double _Complex *b, int ldb);
-int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda,
+FBR_EXPORT int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda,
               double *w, double _Complex *z, int ldz);
 
 /*
@@ -20,7 +21,7 @@ int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int
  *   3. Solve standard eigenproblem via zheev_ref (Jacobi)
  *   4. Back-transform eigenvectors Z = L^{-1} Z (itype 1)
  */
-int zhegv_ref(int itype, char jobz, char uplo, int n,
+FBR_EXPORT int zhegv_ref(int itype, char jobz, char uplo, int n,
               double _Complex *a, int lda,
               double _Complex *b, int ldb,
               double *w,

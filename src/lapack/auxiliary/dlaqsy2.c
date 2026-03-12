@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @file dlaqsy2.c
  * @brief DLAQSY2 - Symmetric equilibration (double)
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void dlaqsy2_(char *uplo, int *n, double *a, int *lda, double *s,
+LAPACK_AUX FBR_EXPORT void dlaqsy2_(char *uplo, int *n, double *a, int *lda, double *s,
                             double *scond, double *amax, char *equed) {
   if (!a || !s)
     return;

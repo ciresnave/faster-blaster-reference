@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgetrf_(int *m, int *n, double *A, int *lda, int *ipiv,
+LAPACK_KERNEL FBR_EXPORT void dgetrf_(int *m, int *n, double *A, int *lda, int *ipiv,
              int *info) {
   int i, j, k, minmn, ipiv_k;
   double pivot_val, abs_val, inv_diag, temp, akj;

@@ -4,7 +4,7 @@
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgivnm_(double *a, double *b, double *c, double *s, double *r) {
+LAPACK_KERNEL FBR_EXPORT void dgivnm_(double *a, double *b, double *c, double *s, double *r) {
   double abs_a = fabs(*a);
   double abs_b = fabs(*b);
 

@@ -1,9 +1,9 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @brief DLAQHP - Scale a real symmetric/Hermitian packed double matrix A.
  */
-LAPACK_AUX void dlaqhp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void dlaqhp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
     int lda_v = *lda;

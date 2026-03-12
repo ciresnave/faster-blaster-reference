@@ -1,6 +1,6 @@
-﻿/* Band reduction */
+/* Band reduction */
 #include <blas_reference.h>
-LAPACK_AUX void dlarbd_(int *n, double *d, double *e, double *tauq,
+LAPACK_AUX FBR_EXPORT void dlarbd_(int *n, double *d, double *e, double *tauq,
                            double *taup, double *x, int *ldx, double *y,
                            int *ldy, int *info) {
   if (*n < 0) {

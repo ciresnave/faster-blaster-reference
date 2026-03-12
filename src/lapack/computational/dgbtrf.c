@@ -1,9 +1,9 @@
-﻿/* dgbtrf - LU factorization with partial pivoting for banded matrices (double
+/* dgbtrf - LU factorization with partial pivoting for banded matrices (double
  * precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void dgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
              double *AB, const int *ldab, int *ipiv, int *info) {
   int mm = *m, nn = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;
   int i, j, jp, ju, l;

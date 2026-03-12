@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -8,7 +9,7 @@
  * from either the left or the right. H is represented in the form:
  *   H = I - tau * v * v^H (for Hermitian reflector)
  */
-void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv,
+FBR_EXPORT void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv,
                float _Complex tau, float _Complex *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
     
@@ -130,7 +131,7 @@ void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int
 
 
 /* Fortran-compatible wrapper for CLARF */
-void clarf_(char *side, char *trans, int *m, int *n,
+FBR_EXPORT void clarf_(char *side, char *trans, int *m, int *n,
             float _Complex *v, int *incv,
             float _Complex *tau, float _Complex *c, int *ldc) {
     clarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);

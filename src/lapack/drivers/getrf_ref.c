@@ -1,4 +1,4 @@
-﻿/* LU Factorization (GETRF family)
+/* LU Factorization (GETRF family)
  *
  * GETRF/DGETRF: Compute LU factorization with partial pivoting
  *               A = P*L*U, where P is permutation, L lower triangular, U upper
@@ -15,13 +15,14 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 #include <string.h>
 
 /* ============================================================================
  * SGETRF - Single precision LU factorization
  * ============================================================================ */
-void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
 {
     int i, j, k, minmn, kk;
     float pivot_val, max_val, aii;
@@ -101,7 +102,7 @@ void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
 /* ============================================================================
  * DGETRF - Double precision LU factorization
  * ============================================================================ */
-void dgetrf_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void dgetrf_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
 {
     int i, j, k, minmn;
     double pivot_val, max_val, aii;
@@ -181,13 +182,13 @@ void dgetrf_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
 /* ============================================================================
  * CGETRF/ZGETRF - Complex LU factorization (STUBS)
  * ============================================================================ */
-void cgetrf_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void cgetrf_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex LU factorization - Phase 5b */
 }
 
-void zgetrf_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void zgetrf_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex LU factorization - Phase 5b */
@@ -196,25 +197,25 @@ void zgetrf_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
 /* ============================================================================
  * SGETF2/DGETF2 - Unblocked LU (driver variants) (STUBS)
  * ============================================================================ */
-void sgetf2_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void sgetf2_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Unblocked LU factorization - Phase 5b */
 }
 
-void dgetf2_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void dgetf2_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Unblocked LU factorization - Phase 5b */
 }
 
-void cgetf2_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void cgetf2_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex unblocked LU - Phase 5b */
 }
 
-void zgetf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void zgetf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex unblocked LU - Phase 5b */
@@ -223,25 +224,25 @@ void zgetf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
 /* ============================================================================
  * SGETRF2/DGETRF2 - Recursive LU (variants) (STUBS)
  * ============================================================================ */
-void sgetrf2_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void sgetrf2_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Recursive LU factorization - Phase 5b */
 }
 
-void dgetrf2_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void dgetrf2_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Recursive LU factorization - Phase 5b */
 }
 
-void cgetrf2_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void cgetrf2_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex recursive LU - Phase 5b */
 }
 
-void zgetrf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void zgetrf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: Complex recursive LU - Phase 5b */
@@ -250,14 +251,14 @@ void zgetrf2_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info
 /* ============================================================================
  * SGETFR/DGETFR - Expert LU with column exchange (STUBS)
  * ============================================================================ */
-void sgetfr_(int *m, int *n, float *a, int *lda, int *ipiv,
+FBR_EXPORT void sgetfr_(int *m, int *n, float *a, int *lda, int *ipiv,
              int *jcol, int *jacol, float *work, int *info)
 {
     *info = 0;
     /* Stub: LU with column exchange - Phase 5b */
 }
 
-void dgetfr_(int *m, int *n, double *a, int *lda, int *ipiv,
+FBR_EXPORT void dgetfr_(int *m, int *n, double *a, int *lda, int *ipiv,
              int *jcol, int *jacol, double *work, int *info)
 {
     *info = 0;
@@ -267,13 +268,13 @@ void dgetfr_(int *m, int *n, double *a, int *lda, int *ipiv,
 /* ============================================================================
  * GETF2X/GETRF_XX - Batch/GPU variants (STUBS)
  * ============================================================================ */
-void sgetf2x_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void sgetf2x_(int *m, int *n, float *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: GPU-optimized LU - Phase 5b */
 }
 
-void dgetf2x_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
+FBR_EXPORT void dgetf2x_(int *m, int *n, double *a, int *lda, int *ipiv, int *info)
 {
     *info = 0;
     /* Stub: GPU-optimized LU - Phase 5b */

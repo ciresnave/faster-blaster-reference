@@ -1,7 +1,7 @@
-﻿/* scher2 - Hermitian rank-2 update: A := alpha*x*y^T + alpha*y*x^T + A */
+/* scher2 - Hermitian rank-2 update: A := alpha*x*y^T + alpha*y*x^T + A */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void scher2_(char *uplo, int *n, float *alpha, float *x, int *incx, float *y,
+LAPACK_KERNEL FBR_EXPORT void scher2_(char *uplo, int *n, float *alpha, float *x, int *incx, float *y,
              int *incy, float *a, int *lda) {
   if (!alpha || !x || !y || !a)
     return;

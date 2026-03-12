@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * SORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
@@ -17,7 +17,7 @@
  *   lwork : Size of workspace
  *   info  : Status (0=success, <0=invalid param)
  */
-LAPACK_KERNEL void sorgql_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sorgql_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int i, j, l, irows;
   float aii;
@@ -84,7 +84,7 @@ LAPACK_KERNEL void sorgql_(const int *m, const int *n, const int *k, float *A, c
 }
 
 /* sorgql: no-underscore C alias for Fortran-convention sorgql_ */
-void sorgql(const int *m, const int *n, const int *k, float *A, const int *lda,
+FBR_EXPORT void sorgql(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
     sorgql_(m, n, k, A, lda, tau, work, lwork, info);
 }

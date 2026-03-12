@@ -11,7 +11,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rtol1,
+LAPACK_KERNEL FBR_EXPORT void slasv4_(float *d1, float *d2, float *d3, float *d4, float *rtol1,
              float *rtol2, float *sigma, float *theta, float *cs, float *sn,
              int *info) {
   *info = 0;

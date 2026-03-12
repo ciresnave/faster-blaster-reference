@@ -1,6 +1,6 @@
-﻿/* sgbsvx - Banded general system solve with expert error bounds */
+/* sgbsvx - Banded general system solve with expert error bounds */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+LAPACK_KERNEL FBR_EXPORT void sgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              float *ab, int *ldab, float *afb, int *ldafb, int *ipiv,
              char *equed, float *r, float *c, float *b, int *ldb, float *x,
              int *ldx, float *rcond, float *ferr, float *berr, float *work,

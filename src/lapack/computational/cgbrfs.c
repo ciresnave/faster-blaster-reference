@@ -1,6 +1,7 @@
-﻿/* CGBRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CGBRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cgbrfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cgbrfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cgbrfs_(int *info)
 }
 
 /* cgbrfs: no-underscore C alias for Fortran-convention cgbrfs_ */
-void cgbrfs(int *info) {
+FBR_EXPORT void cgbrfs(int *info) {
     cgbrfs_(info);
 }

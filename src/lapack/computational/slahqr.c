@@ -1,6 +1,6 @@
-﻿/* Hessenberg QR via explicit shift */
+/* Hessenberg QR via explicit shift */
 #include <blas_reference.h>
-LAPACK_KERNEL void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
+LAPACK_KERNEL FBR_EXPORT void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
              int *ldh, float *wr, float *wi, int *iloz, int *ihiz, float *z,
              int *ldz, int *info) {
   int n_val = *n, ldh_val = *ldh, ldz_val = *ldz;
@@ -36,7 +36,7 @@ LAPACK_KERNEL void slahqr_(char *job, char *compz, int *n, int *ilo, int *ihi, f
 }
 
 /* slahqr: no-underscore C alias for Fortran-convention slahqr_ */
-void slahqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
+FBR_EXPORT void slahqr(char *job, char *compz, int *n, int *ilo, int *ihi, float *h,
              int *ldh, float *wr, float *wi, int *iloz, int *ihiz, float *z,
              int *ldz, int *info) {
     slahqr_(job, compz, n, ilo, ihi, h, ldh, wr, wi, iloz, ihiz, z, ldz, info);

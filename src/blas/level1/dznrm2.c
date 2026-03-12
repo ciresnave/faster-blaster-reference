@@ -39,7 +39,7 @@ static inline double dznrm2_ref(int n, const double_complex *x, int incx) {
 }
 
 /* Fortran wrapper: trailing underscore, pass-by-reference */
-double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr) {
+FBR_EXPORT double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr) {
     return dznrm2_ref(*n_ptr, x, *incx_ptr);
 }
 

@@ -1,9 +1,9 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * SORMLQ - Multiply by Q from LQ factorization (single precision)
  */
-LAPACK_KERNEL void sormlq_(const char *side, const char *trans, const int *m, const int *n,
+LAPACK_KERNEL FBR_EXPORT void sormlq_(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const float *A, const int *lda, const float *tau,
              float *C, const int *ldc, float *work, const int *lwork,
              int *info) {
@@ -88,7 +88,7 @@ LAPACK_KERNEL void sormlq_(const char *side, const char *trans, const int *m, co
 }
 
 /* sormlq: no-underscore C alias for Fortran-convention sormlq_ */
-void sormlq(const char *side, const char *trans, const int *m, const int *n,
+FBR_EXPORT void sormlq(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const float *A, const int *lda, const float *tau,
              float *C, const int *ldc, float *work, const int *lwork,
              int *info) {

@@ -1,7 +1,7 @@
 /* cgycon - Estimate reciprocal condition number of complex symmetric matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void cgycon_(char *uplo, int *n, float *a, int *lda, int *ipiv,
+LAPACK_AUX FBR_EXPORT void cgycon_(char *uplo, int *n, float *a, int *lda, int *ipiv,
                            float *anorm, float *rcond, float *work, int *info) {
   int nn = *n, lda_val = *lda;
   float anorm_val = *anorm;

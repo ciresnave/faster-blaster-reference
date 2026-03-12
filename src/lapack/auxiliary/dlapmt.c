@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
     if (*forwrd) {
@@ -17,6 +17,6 @@ LAPACK_AUX void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k
 }
 
 /* dlapmt: no-underscore C alias for Fortran-convention dlapmt_ */
-void dlapmt(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
+FBR_EXPORT void dlapmt(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
     dlapmt_(forwrd, m, n, x, ldx, k);
 }

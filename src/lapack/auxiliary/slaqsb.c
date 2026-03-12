@@ -1,10 +1,10 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @brief SLAQSB - Scale a symmetric banded float matrix A by row/column scaling.
  * Treated as dense with lda. Sets A(i,j) := s(i)*A(i,j)*s(j) when scond < thresh.
  */
-LAPACK_AUX void slaqsb_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void slaqsb_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
     int lda_v = *lda;
@@ -24,6 +24,6 @@ LAPACK_AUX void slaqsb_(char *uplo, int *n, float *a, int *lda, float *s, float 
 }
 
 /* slaqsb: no-underscore C alias for Fortran-convention slaqsb_ */
-void slaqsb(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+FBR_EXPORT void slaqsb(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     slaqsb_(uplo, n, a, lda, s, scond, amax, equed);
 }

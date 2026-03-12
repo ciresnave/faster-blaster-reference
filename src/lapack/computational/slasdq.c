@@ -1,6 +1,6 @@
-﻿/* Bidiagonal SVD */
+/* Bidiagonal SVD */
 #include <blas_reference.h>
-LAPACK_KERNEL void slasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
+LAPACK_KERNEL FBR_EXPORT void slasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
              float *d, float *e, float *vt, int *ldvt, float *u, int *ldu,
              float *c, int *ldc, float *work, int *info) {
   int n_val = *n;
@@ -41,7 +41,7 @@ LAPACK_KERNEL void slasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *
 }
 
 /* slasdq: no-underscore C alias for Fortran-convention slasdq_ */
-void slasdq(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
+FBR_EXPORT void slasdq(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
              float *d, float *e, float *vt, int *ldvt, float *u, int *ldu,
              float *c, int *ldc, float *work, int *info) {
     slasdq_(uplo, sqre, n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info);

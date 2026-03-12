@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * CHEEV - Compute eigendecomposition of Hermitian matrix (single complex)
@@ -20,7 +21,7 @@
  * Returns:
  *  0 on success
  */
-int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda, float *w, float _Complex *z, int ldz) {
+FBR_EXPORT int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda, float *w, float _Complex *z, int ldz) {
     if (n < 0) {
         return -3;
     }

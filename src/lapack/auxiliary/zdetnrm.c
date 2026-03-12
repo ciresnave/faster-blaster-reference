@@ -1,7 +1,7 @@
-﻿/* zdetnrm - Compute determinant norm */
+/* zdetnrm - Compute determinant norm */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void zdetnrm_(int *n, double *a, int *lda, double *det) {
+LAPACK_AUX FBR_EXPORT void zdetnrm_(int *n, double *a, int *lda, double *det) {
   if (!n || !a || !lda || !det)
     return;
 

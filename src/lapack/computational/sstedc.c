@@ -10,7 +10,7 @@
  * Uses divide-and-conquer algorithm to find all eigenvalues and eigenvectors
  * of a symmetric tridiagonal matrix.
  */
-LAPACK_KERNEL void sstedc_(const char *compz, const int *n, float *d, float *e, float *z,
+LAPACK_KERNEL FBR_EXPORT void sstedc_(const char *compz, const int *n, float *d, float *e, float *z,
              const int *ldz, float *work, const int *lwork, int *iwork,
              const int *liwork, int *info) {
   int i, j, k, m, start, end, iinfo;
@@ -136,7 +136,7 @@ LAPACK_KERNEL void sstedc_(const char *compz, const int *n, float *d, float *e, 
 }
 
 /* sstedc: no-underscore C alias for Fortran-convention sstedc_ */
-void sstedc(const char *compz, const int *n, float *d, float *e, float *z,
+FBR_EXPORT void sstedc(const char *compz, const int *n, float *d, float *e, float *z,
              const int *ldz, float *work, const int *lwork, int *iwork,
              const int *liwork, int *info) {
     sstedc_(compz, n, d, e, z, ldz, work, lwork, iwork, liwork, info);

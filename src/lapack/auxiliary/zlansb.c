@@ -1,6 +1,7 @@
 #include "blas_complex.h"
+#include <fbr_export.h>
 
-double zlansb_(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+FBR_EXPORT double zlansb_(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
     double value = 0.0;
     
@@ -19,6 +20,6 @@ double zlansb_(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int 
 }
 
 /* zlansb: no-underscore C alias for Fortran-convention zlansb_ */
-double zlansb(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+FBR_EXPORT double zlansb(char *norm, char *uplo, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
     return zlansb_(norm, uplo, n, k, ab, ldab, work);
 }

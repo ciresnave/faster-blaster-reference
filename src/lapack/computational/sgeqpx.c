@@ -1,6 +1,6 @@
-﻿/* sgeqpx */
+/* sgeqpx */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgeqpx_(int *m, int *n, float *a, int *lda, int *jpvt, float *tau,
+LAPACK_KERNEL FBR_EXPORT void sgeqpx_(int *m, int *n, float *a, int *lda, int *jpvt, float *tau,
              float *work, int *lwork, int *info) {
   int m_val = *m;
   int n_val = *n;

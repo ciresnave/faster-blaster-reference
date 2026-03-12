@@ -1,6 +1,7 @@
-﻿/* CUNGL2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNGL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cungl2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cungl2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cungl2_(int *info)
 }
 
 /* cungl2: no-underscore C alias for Fortran-convention cungl2_ */
-void cungl2(int *info) {
+FBR_EXPORT void cungl2(int *info) {
     cungl2_(info);
 }

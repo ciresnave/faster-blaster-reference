@@ -27,3 +27,6 @@ FBR_EXPORT void cblas_dmask(int n, const double *x, int incx, const int *mask, d
     dmask_ref(n, x, incx, mask, y, incy);
 }
 
+FBR_EXPORT void dmask_(const int *n, const double *x, const int *incx, const int *mask, double *y, const int *incy) {
+    dmask_ref(*n, x, *incx, mask, y, *incy);
+}

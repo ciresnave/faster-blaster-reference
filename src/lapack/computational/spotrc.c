@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Cholesky solve with rcond estimation */
-LAPACK_KERNEL void spotrc_(const char *uplo, const int *n, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void spotrc_(const char *uplo, const int *n, float *A, const int *lda,
              float *work, float *rcond, int *info) {
   int n_val = *n;
   int lda_val = *lda;

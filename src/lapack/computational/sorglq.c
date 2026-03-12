@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -17,7 +17,7 @@
  *   lwork : Size of workspace
  *   info  : Status (0=success, <0=invalid param)
  */
-LAPACK_KERNEL void sorglq_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sorglq_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int i, j, l;
   float aii;

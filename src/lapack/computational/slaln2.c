@@ -1,6 +1,6 @@
-﻿/* slaln2 - Solve 2×2 linear system */
+/* slaln2 - Solve 2×2 linear system */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaln2_(int *ltrans, int *na, int *nw, float *smin, float *ca, float *a,
+LAPACK_KERNEL FBR_EXPORT void slaln2_(int *ltrans, int *na, int *nw, float *smin, float *ca, float *a,
              int *lda, float *d1, float *d2, float *b, int *ldb, float *wl,
              float *wr, float *x, int *ldx, float *scale, float *xnorm,
              int *info) {

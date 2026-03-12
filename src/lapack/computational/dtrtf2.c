@@ -1,4 +1,4 @@
-﻿/* dtrtf2 - Triangular factorization (level 2 unblocked version) */
+/* dtrtf2 - Triangular factorization (level 2 unblocked version) */
 #include <blas_reference.h>
 #include "blas_complex.h"
 /* DTRTF2 - Compute RFP format representation of triangular matrix (double
@@ -7,7 +7,7 @@
    Matrix size A: Input/output triangular matrix LDA: Leading dimension INFO:
    Status
  */
-LAPACK_KERNEL void dtrtf2_(const char *transr, const char *uplo, const char *diag,
+LAPACK_KERNEL FBR_EXPORT void dtrtf2_(const char *transr, const char *uplo, const char *diag,
              const int *n, double *a, const int *lda, int *info) {
   *info = 0;
   int n_val = *n;

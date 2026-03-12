@@ -1,7 +1,7 @@
 /* clasr - Apply a sequence of plane rotations to a complex matrix */
 #include <blas_reference.h>
 
-LAPACK_AUX void clasr_(char *side, char *pivot, char *direct, int *m, int *n,
+LAPACK_AUX FBR_EXPORT void clasr_(char *side, char *pivot, char *direct, int *m, int *n,
                        float *c, float *s, float _Complex *a, int *lda) {
     (void)side; (void)pivot; (void)direct; (void)m; (void)n;
     (void)c; (void)s; (void)a; (void)lda;
@@ -9,7 +9,7 @@ LAPACK_AUX void clasr_(char *side, char *pivot, char *direct, int *m, int *n,
 }
 
 /* clasr: no-underscore C alias for Fortran-convention clasr_ */
-void clasr(char *side, char *pivot, char *direct, int *m, int *n,
+FBR_EXPORT void clasr(char *side, char *pivot, char *direct, int *m, int *n,
            float *c, float *s, float _Complex *a, int *lda) {
     clasr_(side, pivot, direct, m, n, c, s, a, lda);
 }

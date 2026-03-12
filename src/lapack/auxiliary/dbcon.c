@@ -1,6 +1,6 @@
-﻿/* dbcon - Double precision banded matrix condition number */
+/* dbcon - Double precision banded matrix condition number */
 #include <blas_reference.h>
-LAPACK_AUX void dbcon_(char *uplo, char *diag, int *n, int *kd, double *ab,
+LAPACK_AUX FBR_EXPORT void dbcon_(char *uplo, char *diag, int *n, int *kd, double *ab,
                           int *ldab, double *anorm, double *rcond, double *work,
                           int *info) {
   int n_val = *n, ldab_val = *ldab, kd_val = *kd;

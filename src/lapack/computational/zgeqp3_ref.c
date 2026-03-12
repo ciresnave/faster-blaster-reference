@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
@@ -6,7 +7,7 @@
 /**
  * Forward declarations
  */
-void zlarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n,
                const double _Complex *v, int incv, double _Complex tau,
                double _Complex *c, int ldc);
 
@@ -15,7 +16,7 @@ void zlarf_ref(char side, char trans, int m, int n,
  *
  * Same algorithm as SGEQP3 but for complex double precision matrices.
  */
-int zgeqp3_ref(int m, int n, double _Complex *a, int lda,
+FBR_EXPORT int zgeqp3_ref(int m, int n, double _Complex *a, int lda,
                 int *jpvt, double _Complex *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

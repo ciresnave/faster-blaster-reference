@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file slarll.c
  * @brief SLARLL - Apply list of rotations to lower triangular matrix
  * Applies sequence of Givens rotations
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slarll_(int *n, float *c, float *s, float *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void slarll_(int *n, float *c, float *s, float *a, int *lda) {
   if (*n <= 1)
     return;
 

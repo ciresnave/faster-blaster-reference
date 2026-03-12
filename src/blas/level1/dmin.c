@@ -26,7 +26,7 @@ static inline double dmin_ref(int n, const double *x, int incx) {
 }
 
 /* Fortran interface: DMIN_(N, X, INCX) */
-double dmin_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dmin_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dmin_ref(*n_ptr, x, *incx_ptr);
 }
 

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * SLASD0 - Divide-and-conquer SVD initialization
  *
  * Computes the singular values of an upper bidiagonal matrix B
@@ -21,7 +21,7 @@ extern void slasdq_(const char *, const int *, const int *, const int *,
                     const int *, float *, const int *, float *, const int *,
                     float *, int *);
 
-LAPACK_KERNEL void slasd0_(const int *n, const int *sqre, float *d, const float *e, float *u,
+LAPACK_KERNEL FBR_EXPORT void slasd0_(const int *n, const int *sqre, float *d, const float *e, float *u,
              const int *ldu, float *vt, const int *ldvt, const int *smlsiz,
              int *iwork, float *work, int *info) {
   *info = 0;
@@ -101,7 +101,7 @@ LAPACK_KERNEL void slasd0_(const int *n, const int *sqre, float *d, const float 
 }
 
 /* slasd0: no-underscore C alias for Fortran-convention slasd0_ */
-void slasd0(const int *n, const int *sqre, float *d, const float *e, float *u,
+FBR_EXPORT void slasd0(const int *n, const int *sqre, float *d, const float *e, float *u,
              const int *ldu, float *vt, const int *ldvt, const int *smlsiz,
              int *iwork, float *work, int *info) {
     slasd0_(n, sqre, d, e, u, ldu, vt, ldvt, smlsiz, iwork, work, info);

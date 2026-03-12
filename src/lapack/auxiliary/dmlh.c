@@ -1,6 +1,6 @@
-﻿/* dmlh - Apply Householder reflector from the left: C := (I - tau*v*v**T)*C */
+/* dmlh - Apply Householder reflector from the left: C := (I - tau*v*v**T)*C */
 #include <blas_reference.h>
-LAPACK_AUX void dmlh_(int *m, int *n, double *tau, double *v, int *ldv,
+LAPACK_AUX FBR_EXPORT void dmlh_(int *m, int *n, double *tau, double *v, int *ldv,
                          double *c, int *ldc, double *work) {
   if (*m <= 0 || *n <= 0)
     return;

@@ -1,14 +1,15 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tauq, float _Complex *taup, 
+FBR_EXPORT int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tauq, float _Complex *taup, 
                float _Complex *work, int lwork, int *info);
-int sbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, float *d, float *e, float *vt, int ldvt, float *u, int ldu, 
+FBR_EXPORT int sbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, float *d, float *e, float *vt, int ldvt, float *u, int ldu, 
                float *c, int ldc, float *work, int *info);
-int cunmbr_ref(char vect, char side, char trans, int m, int n, int k, const float _Complex *a, int lda, const float _Complex *tau, 
+FBR_EXPORT int cunmbr_ref(char vect, char side, char trans, int m, int n, int k, const float _Complex *a, int lda, const float _Complex *tau, 
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
 
 /* CGESDD - Complex single-precision divide-and-conquer singular value decomposition */
-int cgesdd_ref(char jobz, int m, int n, float _Complex *a, int lda, float *s, float _Complex *u, int ldu, 
+FBR_EXPORT int cgesdd_ref(char jobz, int m, int n, float _Complex *a, int lda, float *s, float _Complex *u, int ldu, 
                float _Complex *vt, int ldvt, float _Complex *work, int lwork, int *iwork, int *info)
 {
     int i, j, k, minmn, wantq, wantt;

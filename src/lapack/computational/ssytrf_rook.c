@@ -1,4 +1,4 @@
-﻿/* SSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
+/* SSYTRF_ROOK - Bunch-Kaufman factorization symmetric with rook pivoting
  * (single) */
 #include <blas_reference.h>
 #include <string.h>
@@ -17,7 +17,7 @@ static void sswap_row_col(int n, float *a, int lda, int i, int j) {
   }
 }
 
-LAPACK_KERNEL void ssytrf_rook_(const char *uplo, const int *n, float *a, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void ssytrf_rook_(const char *uplo, const int *n, float *a, const int *lda,
                   int *ipiv, float *work, const int *lwork, int *info) {
   /* SSYTRF_ROOK: Bunch-Kaufman factorization using rook pivoting
    * Computes A = U*D*U^T or A = L*D*L^T with rook pivoting
@@ -286,7 +286,7 @@ LAPACK_KERNEL void ssytrf_rook_(const char *uplo, const int *n, float *a, const 
 }
 
 /* ssytrf_rook: no-underscore C alias for Fortran-convention ssytrf_rook_ */
-void ssytrf_rook(const char *uplo, const int *n, float *a, const int *lda,
+FBR_EXPORT void ssytrf_rook(const char *uplo, const int *n, float *a, const int *lda,
                   int *ipiv, float *work, const int *lwork, int *info) {
     ssytrf_rook_(uplo, n, a, lda, ipiv, work, lwork, info);
 }

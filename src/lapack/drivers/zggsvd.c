@@ -1,12 +1,13 @@
 /* zggsvd: LAPACK stub — auto-repaired, replaces incorrect ztrsm_ body */
 #include <stddef.h>
+#include <fbr_export.h>
 
 /* Fortran-convention entry point (unspecified params — safe stub) */
-void zggsvd_()
+FBR_EXPORT void zggsvd_()
 {
 }
 
 /* C-alias entry point */
-void zggsvd() {
+FBR_EXPORT void zggsvd() {
     zggsvd_();
 }

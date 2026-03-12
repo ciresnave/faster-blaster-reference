@@ -1,6 +1,7 @@
-﻿/* ZSTEIN: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZSTEIN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zstein_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zstein_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zstein_(int *info)
 }
 
 /* zstein: no-underscore C alias for Fortran-convention zstein_ */
-void zstein(int *info) {
+FBR_EXPORT void zstein(int *info) {
     zstein_(info);
 }

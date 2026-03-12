@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void spotri_(const char *uplo, const int *n, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void spotri_(const char *uplo, const int *n, float *A, const int *lda,
              int *info) {
   *info = 0;
   if (*n <= 0)

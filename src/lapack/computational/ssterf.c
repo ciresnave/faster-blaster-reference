@@ -7,7 +7,7 @@
    E: Subdiagonal elements
    INFO: Status (0=success, >0=number of non-converged values)
 */
-LAPACK_KERNEL void ssterf_(const int *n, float *d, float *e, int *info) {
+LAPACK_KERNEL FBR_EXPORT void ssterf_(const int *n, float *d, float *e, int *info) {
   *info = 0;
   int n_val = *n;
 
@@ -124,6 +124,6 @@ LAPACK_KERNEL void ssterf_(const int *n, float *d, float *e, int *info) {
 }
 
 /* ssterf: no-underscore C alias for Fortran-convention ssterf_ */
-void ssterf(const int *n, float *d, float *e, int *info) {
+FBR_EXPORT void ssterf(const int *n, float *d, float *e, int *info) {
     ssterf_(n, d, e, info);
 }

@@ -1,4 +1,4 @@
-﻿/* Generate orthogonal matrix from bidiagonal reduction */
+/* Generate orthogonal matrix from bidiagonal reduction */
 #include <blas_reference.h>
 
 #include <stdlib.h>
@@ -16,7 +16,7 @@
    LWORK: Workspace size
    INFO: Error flag
 */
-LAPACK_KERNEL void sorgbr_(const char *vect, const int *m, const int *n, const int *k,
+LAPACK_KERNEL FBR_EXPORT void sorgbr_(const char *vect, const int *m, const int *n, const int *k,
              float *a, const int *lda, const float *tau, float *work,
              const int *lwork, int *info) {
   int m_val = *m;
@@ -89,7 +89,7 @@ LAPACK_KERNEL void sorgbr_(const char *vect, const int *m, const int *n, const i
 }
 
 /* sorgbr: no-underscore C alias for Fortran-convention sorgbr_ */
-void sorgbr(const char *vect, const int *m, const int *n, const int *k,
+FBR_EXPORT void sorgbr(const char *vect, const int *m, const int *n, const int *k,
              float *a, const int *lda, const float *tau, float *work,
              const int *lwork, int *info) {
     sorgbr_(vect, m, n, k, a, lda, tau, work, lwork, info);

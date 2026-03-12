@@ -1,6 +1,7 @@
-﻿/* SORGR2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SORGR2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void sorgr2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void sorgr2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void sorgr2_(int *info)
 }
 
 /* sorgr2: no-underscore C alias for Fortran-convention sorgr2_ */
-void sorgr2(int *info) {
+FBR_EXPORT void sorgr2(int *info) {
     sorgr2_(info);
 }

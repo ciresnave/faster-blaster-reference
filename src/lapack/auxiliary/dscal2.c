@@ -1,4 +1,4 @@
-﻿/* dscal2 - Scale vector by scalar
+/* dscal2 - Scale vector by scalar
  *
  * Purpose:
  * Scales a double precision vector x by a scalar alpha
@@ -10,7 +10,7 @@
  *   incx  - Increment for x
  */
 #include <blas_reference.h>
-LAPACK_AUX void dscal2_(int *n, double *alpha, double *x, int *incx) {
+LAPACK_AUX FBR_EXPORT void dscal2_(int *n, double *alpha, double *x, int *incx) {
   if (!alpha || !x)
     return;
 

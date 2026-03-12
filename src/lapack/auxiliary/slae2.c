@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file slae2.c
  * @brief SLAE2 - Compute eigenvalues of 2x2 symmetric matrix
  * Given matrix [[a,b],[b,c]], computes eigenvalues rt1 >= rt2
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slae2_(const float *a, const float *b, const float *c,
+LAPACK_AUX FBR_EXPORT void slae2_(const float *a, const float *b, const float *c,
                           float *rt1, float *rt2) {
   // Eigenvalues of [[a,b],[b,c]]
   // Characteristic equation: lambda^2 - (a+c)*lambda + (ac-b^2) = 0

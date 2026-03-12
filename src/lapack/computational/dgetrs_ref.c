@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DGETRS - Solve linear system using LU factorization (double precision)
  *
@@ -7,7 +8,7 @@
  *
  * Row-major storage: element (row, col) at a[row*lda + col].
  */
-int dgetrs_ref(char trans, int n, int nrhs, const double *a, int lda,
+FBR_EXPORT int dgetrs_ref(char trans, int n, int nrhs, const double *a, int lda,
                const int *ipiv, double *b, int ldb) {
 
     if (n < 0 || nrhs < 0 || lda < (n > 1 ? n : 1) || ldb < (n > 1 ? n : 1)) {

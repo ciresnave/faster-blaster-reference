@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /* Double precision packed triangular matrix refinement */
-LAPACK_KERNEL void dptrfs_(const char *uplo, const char *trans, const char *diag,
+LAPACK_KERNEL FBR_EXPORT void dptrfs_(const char *uplo, const char *trans, const char *diag,
              const int *n, const int *nrhs, const double *ap, const double *b,
              const int *ldb, double *x, const int *ldx, double *ferr,
              double *berr, double *work, int *info) {
@@ -21,7 +21,7 @@ LAPACK_KERNEL void dptrfs_(const char *uplo, const char *trans, const char *diag
 }
 
 /* dptrfs: no-underscore C alias for Fortran-convention dptrfs_ */
-void dptrfs(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void dptrfs(const char *uplo, const char *trans, const char *diag,
              const int *n, const int *nrhs, const double *ap, const double *b,
              const int *ldb, double *x, const int *ldx, double *ferr,
              double *berr, double *work, int *info) {

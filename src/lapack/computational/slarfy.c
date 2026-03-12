@@ -1,6 +1,6 @@
-﻿/* Apply H with Y */
+/* Apply H with Y */
 #include <blas_reference.h>
-LAPACK_KERNEL void slarfy_(const char *uplo, int *n, float *v, int *incv, float *tau,
+LAPACK_KERNEL FBR_EXPORT void slarfy_(const char *uplo, int *n, float *v, int *incv, float *tau,
              float *c, int *ldc, float *work, int *info) {
   int n_val = *n;
   int incv_val = *incv;

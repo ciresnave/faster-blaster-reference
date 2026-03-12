@@ -1,9 +1,9 @@
-﻿/* Generalized QR */
+/* Generalized QR */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void sggqrf_(const int *m, const int *p, const int *n, float *a, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sggqrf_(const int *m, const int *p, const int *n, float *a, const int *lda,
              float *taua, float *b, const int *ldb, float *taub, float *work,
              const int *lwork, int *info) {
   int m_val = *m;

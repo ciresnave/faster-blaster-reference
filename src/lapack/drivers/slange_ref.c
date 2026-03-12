@@ -1,6 +1,7 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* SLANGE - Single-precision general matrix norm */
-float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
+FBR_EXPORT float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
 {
     int i, j;
     float scale, sum, max_val = 0.0f;

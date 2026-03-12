@@ -72,4 +72,3 @@ void scopy_ref(int n, const float *x, int incx, float *y, int incy) {
 FBR_EXPORT void cblas_scopy(int n, const float *x, int incx, float *y, int incy) {
     scopy_ref(n, x, incx, y, incy);
 }
-

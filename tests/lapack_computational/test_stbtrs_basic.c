@@ -2,15 +2,15 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void stbtrs_(int *info);
+extern void stbtrs_(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info);
 
 static void test_stbtrs_basic(void) {
     TEST_SUITE("stbtrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    int info = 0;
-        stbtrs_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
+    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, kd = 0, nrhs = 0, ldab = 1, ldb = 1, info = 0;
+    stbtrs_(&uplo, &trans, &diag, &n, &kd, &nrhs, NULL, &ldab, NULL, &ldb, &info);
+    (void)info; /* info may vary for degenerate input */
     ASSERT_TRUE(1, "stbtrs_ smoke test (n=0)");
     }
 }

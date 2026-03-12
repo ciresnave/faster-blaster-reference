@@ -1,9 +1,9 @@
-﻿/* sgtrfs */
+/* sgtrfs */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void sgtrfs_(const char *trans, const int *n, const int *nrhs, const float *dl,
+LAPACK_KERNEL FBR_EXPORT void sgtrfs_(const char *trans, const int *n, const int *nrhs, const float *dl,
              const float *d, const float *du, const float *dlf, const float *df,
              const float *duf, const float *du2, const int *ipiv,
              const float *b, const int *ldb, float *x, const int *ldx,

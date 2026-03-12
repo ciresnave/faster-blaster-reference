@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlapmt_(int *forwrd, int *m, int *n, double _Complex *x, int *ldx, int *k) {
+LAPACK_AUX FBR_EXPORT void zlapmt_(int *forwrd, int *m, int *n, double _Complex *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
     if (*forwrd) {
@@ -18,6 +18,6 @@ LAPACK_AUX void zlapmt_(int *forwrd, int *m, int *n, double _Complex *x, int *ld
 }
 
 /* zlapmt: no-underscore C alias for Fortran-convention zlapmt_ */
-void zlapmt(int *forwrd, int *m, int *n, double _Complex *x, int *ldx, int *k) {
+FBR_EXPORT void zlapmt(int *forwrd, int *m, int *n, double _Complex *x, int *ldx, int *k) {
     zlapmt_(forwrd, m, n, x, ldx, k);
 }

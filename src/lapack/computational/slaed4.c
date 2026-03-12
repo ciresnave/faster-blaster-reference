@@ -1,6 +1,6 @@
-﻿/* slaed4 - Solve secular equation */
+/* slaed4 - Solve secular equation */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed4_(int *n, int *i, float *d, float *z, float *delta, float *rho,
+LAPACK_KERNEL FBR_EXPORT void slaed4_(int *n, int *i, float *d, float *z, float *delta, float *rho,
              float *f, float *info_ptr) {
   int n_val = *n, i_val = *i;
   if (*n < 1) {

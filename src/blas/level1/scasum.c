@@ -27,7 +27,7 @@ float scasum_ref(int n, const float _Complex *x, int incx) {
     return sum;
 }
 
-float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return scasum_ref(*n_ptr, x, *incx_ptr);
 }
 

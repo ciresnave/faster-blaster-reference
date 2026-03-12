@@ -1,6 +1,6 @@
-﻿/* General norm */
+/* General norm */
 #include <blas_reference.h>
-LAPACK_KERNEL void slangs_(const char *norm, int *m, int *n, float *a, int *lda, float *work,
+LAPACK_KERNEL FBR_EXPORT void slangs_(const char *norm, int *m, int *n, float *a, int *lda, float *work,
              float *result) {
   int m_val = *m;
   int n_val = *n;

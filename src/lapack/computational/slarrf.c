@@ -1,7 +1,8 @@
-﻿/* RRR refinement */
-void slarrf_() { }
+#include <fbr_export.h>
+/* RRR refinement */
+FBR_EXPORT void slarrf_() { }
 
 /* slarrf: no-underscore C alias for Fortran-convention slarrf_ */
-void slarrf() {
+FBR_EXPORT void slarrf() {
     slarrf_();
 }

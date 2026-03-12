@@ -1,6 +1,6 @@
-﻿/* Triangular norm */
+/* Triangular norm */
 #include <blas_reference.h>
-LAPACK_KERNEL void slant_(const char *norm, const char *uplo, const char *diag, int *n,
+LAPACK_KERNEL FBR_EXPORT void slant_(const char *norm, const char *uplo, const char *diag, int *n,
             float *a, int *lda, float *work, float *result) {
   int n_val = *n;
   int lda_val = *lda;

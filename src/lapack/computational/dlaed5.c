@@ -6,7 +6,7 @@
 
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dlaed5_(int *i, double *d, double *z, double *delta, double *rho,
+LAPACK_KERNEL FBR_EXPORT void dlaed5_(int *i, double *d, double *z, double *delta, double *rho,
              double *dlam) {
   int ival = *i;
 
@@ -57,7 +57,7 @@ LAPACK_KERNEL void dlaed5_(int *i, double *d, double *z, double *delta, double *
 }
 
 /* dlaed5: no-underscore C alias for Fortran-convention dlaed5_ */
-void dlaed5(int *i, double *d, double *z, double *delta, double *rho,
+FBR_EXPORT void dlaed5(int *i, double *d, double *z, double *delta, double *rho,
              double *dlam) {
     dlaed5_(i, d, z, delta, rho, dlam);
 }

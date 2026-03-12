@@ -1,6 +1,7 @@
-﻿/* SORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SORMRZ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void sormrz_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void sormrz_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void sormrz_(int *info)
 }
 
 /* sormrz: no-underscore C alias for Fortran-convention sormrz_ */
-void sormrz(int *info) {
+FBR_EXPORT void sormrz(int *info) {
     sormrz_(info);
 }

@@ -7,7 +7,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
                            double _Complex *x, int *incx, double *beta, double *y, int *incy) {
     int mm = *m, nn = *n, kll = *kl, kuu = *ku;
     int lda = *ldab;
@@ -73,7 +73,7 @@ LAPACK_AUX void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double 
 }
 
 /* zla_gbamv: no-underscore C alias for Fortran-convention zla_gbamv_ */
-void zla_gbamv(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
+FBR_EXPORT void zla_gbamv(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
                            double _Complex *x, int *incx, double *beta, double *y, int *incy) {
     zla_gbamv_(trans, m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy);
 }

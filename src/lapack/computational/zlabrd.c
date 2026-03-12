@@ -1,6 +1,7 @@
-﻿/* ZLABRD: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZLABRD: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zlabrd_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zlabrd_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zlabrd_(int *info)
 }
 
 /* zlabrd: no-underscore C alias for Fortran-convention zlabrd_ */
-void zlabrd(int *info) {
+FBR_EXPORT void zlabrd(int *info) {
     zlabrd_(info);
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * XERBLA - Error handler for LAPACK routines
  *
  * PURPOSE:
@@ -10,7 +10,7 @@
 #include <blas_reference.h>
 #include <stdlib.h>
 
-LAPACK_AUX void xerbla_(char *srname, int *info) {
+LAPACK_AUX FBR_EXPORT void xerbla_(char *srname, int *info) {
   fprintf(stderr,
           "** On entry to %6s, parameter number %2d had an illegal value\n",
           srname, *info);

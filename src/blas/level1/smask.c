@@ -27,3 +27,6 @@ FBR_EXPORT void cblas_smask(int n, const float *x, int incx, const int *mask, fl
     smask_ref(n, x, incx, mask, y, incy);
 }
 
+FBR_EXPORT void smask_(const int *n, const float *x, const int *incx, const int *mask, float *y, const int *incy) {
+    smask_ref(*n, x, *incx, mask, y, *incy);
+}

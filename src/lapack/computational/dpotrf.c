@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void dpotrf_(char *uplo, int *n, double *A, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dpotrf_(char *uplo, int *n, double *A, int *lda,
              int *info) {
   int i, j, k;
   double ajj, inv_diag, aij;

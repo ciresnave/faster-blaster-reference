@@ -17,7 +17,7 @@ extern void sscal_(int *, float *, float *, int *);
 extern void ssyr_(char *, int *, float *, float *, int *, float *, int *);
 extern int isamax_(int *, float *, int *);
 
-LAPACK_KERNEL void ssytf2_(const char *uplo, const int *n, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void ssytf2_(const char *uplo, const int *n, float *A, const int *lda,
              int *ipiv, int *info) {
   int n_val = *n;
   int ldav = *lda;

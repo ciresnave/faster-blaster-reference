@@ -33,3 +33,6 @@ FBR_EXPORT void cblas_zdrot(int n, double_complex *zx, int incx, double_complex 
     zdrot_ref(n, zx, incx, zy, incy, c, s);
 }
 
+FBR_EXPORT void zdrot_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy, const double *c, const double *s) {
+    zdrot_ref(*n, zx, *incx, zy, *incy, *c, *s);
+}

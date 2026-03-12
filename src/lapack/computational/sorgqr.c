@@ -1,9 +1,9 @@
-﻿/* sorgqr - Generate orthogonal matrix Q from QR factorization (single
+/* sorgqr - Generate orthogonal matrix Q from QR factorization (single
  * precision) */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void sorgqr_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sorgqr_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int i, j, l, ib, iws;
   float aii, sum;

@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /* Solve tridiagonal system using LU factorization from DGTTRF */
-LAPACK_KERNEL void dgttrs_(const char *trans, const int *n, const int *nrhs, double *dl,
+LAPACK_KERNEL FBR_EXPORT void dgttrs_(const char *trans, const int *n, const int *nrhs, double *dl,
              double *d, double *du, double *du2, const int *ipiv, double *B,
              const int *ldb, int *info) {
   int n_val = *n;
@@ -51,7 +51,7 @@ LAPACK_KERNEL void dgttrs_(const char *trans, const int *n, const int *nrhs, dou
 }
 
 /* dgttrs: no-underscore C alias for Fortran-convention dgttrs_ */
-void dgttrs(const char *trans, const int *n, const int *nrhs, double *dl,
+FBR_EXPORT void dgttrs(const char *trans, const int *n, const int *nrhs, double *dl,
              double *d, double *du, double *du2, const int *ipiv, double *B,
              const int *ldb, int *info) {
     dgttrs_(trans, n, nrhs, dl, d, du, du2, ipiv, B, ldb, info);

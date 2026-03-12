@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /* Helper: index for packed upper triangle (column-major, i <= j) */
 static inline int packed_idx_upper(int i, int j) { return j * (j + 1) / 2 + i; }
@@ -9,7 +9,7 @@ static inline int packed_idx_lower(int i, int j, int n) {
 }
 
 /* ssptrf - Real symmetric packed indefinite factorization (single precision) */
-LAPACK_KERNEL void ssptrf_(const char *uplo, const int *n, float *ap, int *ipiv, float *work,
+LAPACK_KERNEL FBR_EXPORT void ssptrf_(const char *uplo, const int *n, float *ap, int *ipiv, float *work,
              int *info) {
   int nn = *n;
   *info = 0;

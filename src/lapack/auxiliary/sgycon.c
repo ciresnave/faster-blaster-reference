@@ -1,6 +1,6 @@
-﻿/* sgycon - General matrix condition number */
+/* sgycon - General matrix condition number */
 #include <blas_reference.h>
-LAPACK_AUX void sgycon_(char *norm, int *n, float *a, int *lda, int *ipiv,
+LAPACK_AUX FBR_EXPORT void sgycon_(char *norm, int *n, float *a, int *lda, int *ipiv,
                            float *anorm, float *rcond, float *work, int *iwork,
                            int *info) {
   if (*n < 0) {

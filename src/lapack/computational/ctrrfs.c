@@ -1,6 +1,7 @@
-﻿/* CTRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CTRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ctrrfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ctrrfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ctrrfs_(int *info)
 }
 
 /* ctrrfs: no-underscore C alias for Fortran-convention ctrrfs_ */
-void ctrrfs(int *info) {
+FBR_EXPORT void ctrrfs(int *info) {
     ctrrfs_(info);
 }

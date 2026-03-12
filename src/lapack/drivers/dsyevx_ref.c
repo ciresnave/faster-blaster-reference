@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
-int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
+FBR_EXPORT int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+FBR_EXPORT int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
                double *c, int ldc, double *work, int lwork, int *info);
 
 /* DSYEVX - Selective eigenvalue decomposition (double precision) */
-int dsyevx_ref(char jobz, char range, char uplo, int n, double *a, int lda, double vl, double vu, int il, int iu,
+FBR_EXPORT int dsyevx_ref(char jobz, char range, char uplo, int n, double *a, int lda, double vl, double vu, int il, int iu,
                double abstol, int *m, double *w, double *z, int ldz, double *work, int lwork, int *iwork, int *ifail, int *info)
 {
     int i, j, k;

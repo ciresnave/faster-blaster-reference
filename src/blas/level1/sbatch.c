@@ -30,3 +30,6 @@ FBR_EXPORT void cblas_sbatch(int n, float alpha, const float *x, int incx, float
     sbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
 
+FBR_EXPORT void sbatch_(const int *n, const float *alpha, const float *x, const int *incx, float *y, const int *incy, const int *batch_count) {
+    sbatch_ref(*n, *alpha, x, *incx, y, *incy, *batch_count);
+}

@@ -1,6 +1,7 @@
-﻿/* ZUNGQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNGQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zungqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zungqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {

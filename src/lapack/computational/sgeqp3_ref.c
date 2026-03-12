@@ -1,13 +1,14 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 
 /**
  * Forward declarations of GEQRF and LARF
  */
-int sgeqrf_ref(int m, int n, float *a, int lda, float *tau);
+FBR_EXPORT int sgeqrf_ref(int m, int n, float *a, int lda, float *tau);
 
-void slarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
                const float *v, int incv, float tau,
                float *c, int ldc);
 
@@ -33,7 +34,7 @@ void slarf_ref(char side, char trans, int m, int n,
  *    - Apply to remaining columns
  *    - Update norms
  */
-int sgeqp3_ref(int m, int n, float *a, int lda,
+FBR_EXPORT int sgeqp3_ref(int m, int n, float *a, int lda,
                 int *jpvt, float *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

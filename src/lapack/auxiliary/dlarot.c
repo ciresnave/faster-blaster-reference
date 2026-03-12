@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file dlarot.c
  * @brief DLAROT - Apply plane rotation (double)
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dlarot_(int *lplr, int *lpmtr, int *nrot, int *lda,
+LAPACK_AUX FBR_EXPORT void dlarot_(int *lplr, int *lpmtr, int *nrot, int *lda,
                            double *a, int *xl, int *xr, double *c, double *s) {
   if (*nrot <= 0)
     return;

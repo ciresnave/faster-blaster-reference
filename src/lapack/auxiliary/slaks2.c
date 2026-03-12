@@ -1,7 +1,7 @@
-﻿/* slaks2 - Compute shift for 2x2 eigenvalue problem */
+/* slaks2 - Compute shift for 2x2 eigenvalue problem */
 #include <blas_reference.h>
 
-LAPACK_AUX void slaks2_(int *n, float *a, int *lda, float *b, float *shift) {
+LAPACK_AUX FBR_EXPORT void slaks2_(int *n, float *a, int *lda, float *b, float *shift) {
   if (!n || !a || !lda || !b || !shift)
     return;
 

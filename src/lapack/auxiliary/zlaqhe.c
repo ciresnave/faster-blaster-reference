@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlaqhe_(char *uplo, int *n, double _Complex *a, int *lda, double *s, double *scond, double *amax,
+LAPACK_AUX FBR_EXPORT void zlaqhe_(char *uplo, int *n, double _Complex *a, int *lda, double *s, double *scond, double *amax,
                         char *equed) {
     int nn = *n, ldav = *lda;
     double thresh = 0.1;
@@ -26,7 +26,7 @@ LAPACK_AUX void zlaqhe_(char *uplo, int *n, double _Complex *a, int *lda, double
 }
 
 /* zlaqhe: no-underscore C alias for Fortran-convention zlaqhe_ */
-void zlaqhe(char *uplo, int *n, double _Complex *a, int *lda, double *s, double *scond, double *amax,
+FBR_EXPORT void zlaqhe(char *uplo, int *n, double _Complex *a, int *lda, double *s, double *scond, double *amax,
                         char *equed) {
     zlaqhe_(uplo, n, a, lda, s, scond, amax, equed);
 }

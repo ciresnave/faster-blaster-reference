@@ -1,6 +1,7 @@
-﻿/* ZTGEXC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZTGEXC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ztgexc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ztgexc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ztgexc_(int *info)
 }
 
 /* ztgexc: no-underscore C alias for Fortran-convention ztgexc_ */
-void ztgexc(int *info) {
+FBR_EXPORT void ztgexc(int *info) {
     ztgexc_(info);
 }

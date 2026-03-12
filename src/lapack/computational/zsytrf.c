@@ -1,6 +1,7 @@
-﻿/* ZSYTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZSYTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zsytrf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zsytrf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zsytrf_(int *info)
 }
 
 /* zsytrf: no-underscore C alias for Fortran-convention zsytrf_ */
-void zsytrf(int *info) {
+FBR_EXPORT void zsytrf(int *info) {
     zsytrf_(info);
 }

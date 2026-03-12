@@ -1,4 +1,4 @@
-﻿/* sstein */
+/* sstein */
 #include <blas_reference.h>
 
 
@@ -17,7 +17,7 @@
    IFAIL: Failure information
    INFO: Status
 */
-LAPACK_KERNEL void sstein_(const int *n, const float *d, const float *e, const int *m,
+LAPACK_KERNEL FBR_EXPORT void sstein_(const int *n, const float *d, const float *e, const int *m,
              float *w, const int *iblock, const int *isplit, float *z,
              const int *ldz, float *work, int *iwork, int *ifail, int *info) {
   *info = 0;

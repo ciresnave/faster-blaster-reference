@@ -1,8 +1,8 @@
-﻿/* dgbcon - estimate condition number of banded matrix (double precision) */
+/* dgbcon - estimate condition number of banded matrix (double precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgbcon_(const char *norm, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void dgbcon_(const char *norm, const int *n, const int *kl, const int *ku,
              const double *AB, const int *ldab, const int *ipiv,
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {

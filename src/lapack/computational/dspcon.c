@@ -1,6 +1,7 @@
-﻿/* DSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dspcon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dspcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dspcon_(int *info)
 }
 
 /* dspcon: no-underscore C alias for Fortran-convention dspcon_ */
-void dspcon(int *info) {
+FBR_EXPORT void dspcon(int *info) {
     dspcon_(info);
 }

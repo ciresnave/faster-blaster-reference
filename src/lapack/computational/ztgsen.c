@@ -1,6 +1,7 @@
-﻿/* ZTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ztgsen_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ztgsen_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ztgsen_(int *info)
 }
 
 /* ztgsen: no-underscore C alias for Fortran-convention ztgsen_ */
-void ztgsen(int *info) {
+FBR_EXPORT void ztgsen(int *info) {
     ztgsen_(info);
 }

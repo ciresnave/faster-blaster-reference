@@ -1,6 +1,6 @@
-﻿/* slahr - Long residual computation */
+/* slahr - Long residual computation */
 #include <blas_reference.h>
-LAPACK_AUX void slahr_(float *a, float *b, float *r, float *s) {
+LAPACK_AUX FBR_EXPORT void slahr_(float *a, float *b, float *r, float *s) {
   if (*a == 0.0f || *b == 0.0f) {
     *r = 0.0f;
     *s = 0.0f;

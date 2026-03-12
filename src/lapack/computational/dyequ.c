@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Symmetric matrix equilibration - compute row scaling factors */
-LAPACK_KERNEL void dyequ_(const char *uplo, const int *n, const double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dyequ_(const char *uplo, const int *n, const double *A, const int *lda,
             double *s, double *scond, double *amax, int *info) {
   int n_val = *n;
   int lda_val = *lda;

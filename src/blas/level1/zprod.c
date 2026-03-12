@@ -24,7 +24,7 @@ static inline double _Complex zprod_ref(int n, const double _Complex *x, int inc
 }
 
 /* Fortran interface: ZPROD_(N, X, INCX) */
-double _Complex zprod_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double _Complex zprod_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return zprod_ref(*n_ptr, x, *incx_ptr);
 }
 

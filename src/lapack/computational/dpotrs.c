@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void dpotrs_(const char *uplo, const int *n, const int *nrhs, const double *A,
+LAPACK_KERNEL FBR_EXPORT void dpotrs_(const char *uplo, const int *n, const int *nrhs, const double *A,
              const int *lda, double *B, const int *ldb, int *info) {
   int i, j, k;
   double sum;

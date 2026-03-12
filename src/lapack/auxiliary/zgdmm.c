@@ -1,9 +1,10 @@
-﻿#include "blas_attributes.h"
+#include "blas_attributes.h"
+#include <fbr_export.h>
 #include "blas_complex.h"
 /* zgdmm - General diagonal matrix multiply (double_complex) */
 
 LAPACK_AUX
-void zgdmm_(const char *side, const int *m, const int *n, const double *d, const double *a, const int *lda, double *b,
+FBR_EXPORT void zgdmm_(const char *side, const int *m, const int *n, const double *d, const double *a, const int *lda, double *b,
             const int *ldb) {
     if (!side || !m || !n || !d || !a || !lda || !b || !ldb) {
         return;

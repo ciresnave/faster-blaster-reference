@@ -1,9 +1,9 @@
-﻿/* ssytri */
+/* ssytri */
 #include <blas_reference.h>
 #include <string.h>
 
 /* Symmetric matrix inversion from factorization */
-LAPACK_KERNEL void ssytri_(const char *uplo, const int *n, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void ssytri_(const char *uplo, const int *n, float *A, const int *lda,
              const int *ipiv, float *work, int *info) {
   int n_val = *n;
   int lda_val = *lda;

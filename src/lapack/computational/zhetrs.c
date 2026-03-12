@@ -1,6 +1,7 @@
-﻿/* ZHETRS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHETRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zhetrs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zhetrs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zhetrs_(int *info)
 }
 
 /* zhetrs: no-underscore C alias for Fortran-convention zhetrs_ */
-void zhetrs(int *info) {
+FBR_EXPORT void zhetrs(int *info) {
     zhetrs_(info);
 }

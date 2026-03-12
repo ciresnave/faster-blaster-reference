@@ -1,6 +1,7 @@
-﻿/* ZUNGQL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNGQL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zungql_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zungql_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zungql_(int *info)
 }
 
 /* zungql: no-underscore C alias for Fortran-convention zungql_ */
-void zungql(int *info) {
+FBR_EXPORT void zungql(int *info) {
     zungql_(info);
 }

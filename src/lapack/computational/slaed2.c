@@ -1,6 +1,6 @@
-﻿/* slaed2 - Merge eigenvalues for subproblems */
+/* slaed2 - Merge eigenvalues for subproblems */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed2_(int *k, int *n, int *n1, float *d, float *q, int *ldq, int *indxq,
+LAPACK_KERNEL FBR_EXPORT void slaed2_(int *k, int *n, int *n1, float *d, float *q, int *ldq, int *indxq,
              float *rho, float *z, float *dlamda, float *w, int *indx,
              int *indxc, int *indxp, int *coltyp, int *info) {
   int n_val = *n, ldq_val = *ldq;

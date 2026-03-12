@@ -1,6 +1,7 @@
-﻿/* CSYGST: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSYGST: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void csygst_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void csygst_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void csygst_(int *info)
 }
 
 /* csygst: no-underscore C alias for Fortran-convention csygst_ */
-void csygst(int *info) {
+FBR_EXPORT void csygst(int *info) {
     csygst_(info);
 }

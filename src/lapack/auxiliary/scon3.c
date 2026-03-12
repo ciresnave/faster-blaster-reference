@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file scon3.c
  * @brief SCON3 - Estimate reciprocal of infinity-norm condition number
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void scon3_(int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX FBR_EXPORT void scon3_(int *n, float *a, int *lda, float *anorm,
                           float *rcond, int *info) {
   if (!a || !anorm || *n <= 0) {
     *info = -1;

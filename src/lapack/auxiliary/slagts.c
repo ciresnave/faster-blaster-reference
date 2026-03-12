@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void slagts_(int *job, int *n, float *a, float *b, float *c, float *d, int *in, float *y, float *tol,
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void slagts_(int *job, int *n, float *a, float *b, float *c, float *d, int *in, float *y, float *tol,
                         int *info) {
     *info = 0;
     int nn = *n;
@@ -18,7 +18,7 @@ LAPACK_AUX void slagts_(int *job, int *n, float *a, float *b, float *c, float *d
 }
 
 /* slagts: no-underscore C alias for Fortran-convention slagts_ */
-void slagts(int *job, int *n, float *a, float *b, float *c, float *d, int *in, float *y, float *tol,
+FBR_EXPORT void slagts(int *job, int *n, float *a, float *b, float *c, float *d, int *in, float *y, float *tol,
                         int *info) {
     slagts_(job, n, a, b, c, d, in, y, tol, info);
 }

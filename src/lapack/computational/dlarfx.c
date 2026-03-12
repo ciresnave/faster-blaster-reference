@@ -1,7 +1,7 @@
-﻿/* dlarfx */
+/* dlarfx */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlarfx_(const char *side, int *m, int *n, double *v, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dlarfx_(const char *side, int *m, int *n, double *v, double *tau,
              double *c, int *ldc, double *work, int *info) {
   int m_val = *m;
   int n_val = *n;

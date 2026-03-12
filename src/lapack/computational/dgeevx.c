@@ -1,7 +1,8 @@
-﻿/* General eigenvalues (expert) */
-void dgeevx_() { }
+#include <fbr_export.h>
+/* General eigenvalues (expert) */
+FBR_EXPORT void dgeevx_() { }
 
 /* dgeevx: no-underscore C alias for Fortran-convention dgeevx_ */
-void dgeevx() {
+FBR_EXPORT void dgeevx() {
     dgeevx_();
 }

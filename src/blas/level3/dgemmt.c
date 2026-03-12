@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 double alpha, const double *restrict a, int lda,
                 const double *restrict b, int ldb,
                 double beta, double *restrict c, int ldc) {
@@ -39,14 +39,14 @@ void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
     }
 }
 
-void dgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void dgemmt(char uplo, char transa, char transb, int n, int k,
             double alpha, const double *a, int lda,
             const double *b, int ldb,
             double beta, double *c, int ldc) {
     dgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
 }
 
-void dgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
+FBR_EXPORT void dgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
              double *alpha, const double *a, int *lda,
              const double *b, int *ldb,
              double *beta, double *c, int *ldc) {

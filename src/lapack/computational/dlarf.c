@@ -1,7 +1,7 @@
-﻿/* dlarf - apply Householder reflection to matrix (double precision) */
+/* dlarf - apply Householder reflection to matrix (double precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlarf_(const char *side, const int *m, const int *n, const double *v,
+LAPACK_KERNEL FBR_EXPORT void dlarf_(const char *side, const int *m, const int *n, const double *v,
             const int *incv, const double *tau, double *C, const int *ldc,
             double *work) {
   int mm = *m;

@@ -1,6 +1,7 @@
-﻿/* DTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTGSEN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtgsen_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtgsen_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtgsen_(int *info)
 }
 
 /* dtgsen: no-underscore C alias for Fortran-convention dtgsen_ */
-void dtgsen(int *info) {
+FBR_EXPORT void dtgsen(int *info) {
     dtgsen_(info);
 }

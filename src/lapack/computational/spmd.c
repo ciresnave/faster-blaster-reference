@@ -5,7 +5,7 @@ extern void sstebz_(char *, char *, int *, float *, float *, int *, int *,
                     float *, float *, float *, int *, int *, float *, int *,
                     int *, float *, int *, int *);
 
-LAPACK_KERNEL void spmd_(int *n, float *x, int *incx, float *y, int *incy, float *dist,
+LAPACK_KERNEL FBR_EXPORT void spmd_(int *n, float *x, int *incx, float *y, int *incy, float *dist,
            int *info) {
   *info = 0;
 

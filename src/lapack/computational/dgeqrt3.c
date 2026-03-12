@@ -1,10 +1,10 @@
-﻿/* dgeqrt3 */
+/* dgeqrt3 */
 #include <blas_reference.h>
 #include <stdlib.h>
 #include <string.h>
 
 /* QR factorization (recursive) */
-LAPACK_KERNEL void dgeqrt3_(const int *m, const int *n, double *A, const int *lda, double *T,
+LAPACK_KERNEL FBR_EXPORT void dgeqrt3_(const int *m, const int *n, double *A, const int *lda, double *T,
               const int *ldt, int *info) {
   int m_val = *m;
   int n_val = *n;

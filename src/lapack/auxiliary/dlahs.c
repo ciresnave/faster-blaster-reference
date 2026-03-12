@@ -1,6 +1,6 @@
-﻿/* dlahs - Double precision Householder similarity */
+/* dlahs - Double precision Householder similarity */
 #include <blas_reference.h>
-LAPACK_AUX void dlahs_(char *side, char *trans, int *m, int *n, double *h,
+LAPACK_AUX FBR_EXPORT void dlahs_(char *side, char *trans, int *m, int *n, double *h,
                           int *ldh, double *tau, double *c, int *ldc,
                           int *info) {
   int m_val = *m, n_val = *n, ldh_val = *ldh, ldc_val = *ldc;

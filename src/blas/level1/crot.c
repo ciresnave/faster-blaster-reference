@@ -32,3 +32,6 @@ FBR_EXPORT void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy
     crot_ref(n, cx, incx, cy, incy, c, s);
 }
 
+FBR_EXPORT void crot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float _Complex *s) {
+    crot_ref(*n, cx, *incx, cy, *incy, *c, *s);
+}

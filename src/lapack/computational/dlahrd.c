@@ -1,7 +1,7 @@
-﻿/* dlahrd */
+/* dlahrd */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlahrd_(int *n, int *k, int *nb, double *a, int *lda, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dlahrd_(int *n, int *k, int *nb, double *a, int *lda, double *tau,
              double *t, int *ldt, double *y, int *ldy, int *info) {
   int n_val = *n;
   int k_val = *k;

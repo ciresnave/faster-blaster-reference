@@ -1,3 +1,4 @@
-﻿/* dlange */
-void dlange_() { }
+#include <fbr_export.h>
+/* dlange */
+FBR_EXPORT void dlange_() { }
 

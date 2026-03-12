@@ -1,6 +1,7 @@
-﻿/* CPBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CPBEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cpbequ_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cpbequ_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cpbequ_(int *info)
 }
 
 /* cpbequ: no-underscore C alias for Fortran-convention cpbequ_ */
-void cpbequ(int *info) {
+FBR_EXPORT void cpbequ(int *info) {
     cpbequ_(info);
 }

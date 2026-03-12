@@ -1,6 +1,7 @@
-﻿/* ZHETRI: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHETRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zhetri_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zhetri_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zhetri_(int *info)
 }
 
 /* zhetri: no-underscore C alias for Fortran-convention zhetri_ */
-void zhetri(int *info) {
+FBR_EXPORT void zhetri(int *info) {
     zhetri_(info);
 }

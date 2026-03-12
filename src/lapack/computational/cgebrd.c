@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void cgebrd_(int *m, int *n, float _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void cgebrd_(int *m, int *n, float _Complex *a, int *lda,
     float *d, float *e, float _Complex *tauq, float _Complex *taup,
     float _Complex *work, int *lwork, int *info)
 {

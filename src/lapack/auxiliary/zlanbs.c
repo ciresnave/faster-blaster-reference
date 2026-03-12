@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 /* zlanbs - Compute norm of double_complex band symmetric matrix */
-LAPACK_AUX double zlanbs_(const char *norm, const int *m, const int *n, const int *kl, const int *ku, const double *ab,
+LAPACK_AUX FBR_EXPORT double zlanbs_(const char *norm, const int *m, const int *n, const int *kl, const int *ku, const double *ab,
                           const int *ldab, double *work) {
     if (!ab) {
         return 0.0;

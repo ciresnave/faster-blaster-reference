@@ -33,7 +33,7 @@ int idamax_ref(int n, const double *x, int incx) {
 
     return max_idx;
 }
-int idamax_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT int idamax_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return idamax_ref(*n_ptr, x, *incx_ptr);
 }
 

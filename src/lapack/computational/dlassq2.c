@@ -1,10 +1,10 @@
-﻿/* dlassq2 - Compute sum of squares for Euclidean norm
+/* dlassq2 - Compute sum of squares for Euclidean norm
  * Used in norm computations, returns scale and sumsq such that norm =
  * scale*sqrt(sumsq) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dlassq2_(int *n, double *x, int *incx, double *scale, double *sumsq) {
+LAPACK_KERNEL FBR_EXPORT void dlassq2_(int *n, double *x, int *incx, double *scale, double *sumsq) {
   if (!x || *n <= 0)
     return;
 

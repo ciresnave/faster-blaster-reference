@@ -1,6 +1,7 @@
-﻿/* CSTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSTEQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void csteqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void csteqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void csteqr_(int *info)
 }
 
 /* csteqr: no-underscore C alias for Fortran-convention csteqr_ */
-void csteqr(int *info) {
+FBR_EXPORT void csteqr(int *info) {
     csteqr_(info);
 }

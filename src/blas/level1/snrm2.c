@@ -77,7 +77,7 @@ float snrm2_ref(int n, const float *x, int incx) {
  * @param incx_ptr  Pointer to stride
  * @return         Euclidean norm
  */
-float snrm2_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float snrm2_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return snrm2_ref(*n_ptr, x, *incx_ptr);
 }
 

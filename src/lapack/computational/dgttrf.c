@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /* Tridiagonal factorization with partial pivoting */
-LAPACK_KERNEL void dgttrf_(const int *n, double *dl, double *d, double *du, double *du2,
+LAPACK_KERNEL FBR_EXPORT void dgttrf_(const int *n, double *dl, double *d, double *du, double *du2,
              int *ipiv, int *info) {
   int n_val = *n;
   *info = 0;
@@ -42,7 +42,7 @@ LAPACK_KERNEL void dgttrf_(const int *n, double *dl, double *d, double *du, doub
 }
 
 /* dgttrf: no-underscore C alias for Fortran-convention dgttrf_ */
-void dgttrf(const int *n, double *dl, double *d, double *du, double *du2,
+FBR_EXPORT void dgttrf(const int *n, double *dl, double *d, double *du, double *du2,
              int *ipiv, int *info) {
     dgttrf_(n, dl, d, du, du2, ipiv, info);
 }

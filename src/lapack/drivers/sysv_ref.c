@@ -1,4 +1,4 @@
-﻿/*
+/*
  * sysv_ref.c - Symmetric Indefinite Solve - Reference Implementation
  * 
  * Solves symmetric linear system A*X = B using LDL^T factorization
@@ -18,7 +18,7 @@
 /* SSYSV - LAPACK: Symmetric Indefinite Solve (Single Precision)            */
 /* ========================================================================= */
 
-void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
+FBR_EXPORT void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
             int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info)
 {
     int i, j, k;
@@ -160,7 +160,7 @@ void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
     *info = 0;
 }
 
-void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda,
+FBR_EXPORT void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda,
                  int *ipiv, float *b, int ldb, float *work, int lwork, int *info)
 {
     ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, info);
@@ -170,7 +170,7 @@ void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda,
 /* DSYSV - LAPACK: Symmetric Indefinite Solve (Double Precision)            */
 /* ========================================================================= */
 
-void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda,
+FBR_EXPORT void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda,
             int *ipiv, double *b, int *ldb, double *work, int *lwork, int *info)
 {
     int i, j, k;
@@ -312,7 +312,7 @@ void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda,
     *info = 0;
 }
 
-void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda,
+FBR_EXPORT void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda,
                  int *ipiv, double *b, int ldb, double *work, int lwork, int *info)
 {
     dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, info);
@@ -322,7 +322,7 @@ void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda,
 /* CHESV - LAPACK: Hermitian Indefinite Solve (Complex Single) - Phase 5b   */
 /* ========================================================================= */
 
-void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
+FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
             int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info)
 {
     /* Phase 5b: Hermitian linear system solver
@@ -340,7 +340,7 @@ FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, _Complex float *a, int l
 /* ZHESV - LAPACK: Hermitian Indefinite Solve (Complex Double) - Phase 5b   */
 /* ========================================================================= */
 
-void zhesv_(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
+FBR_EXPORT void zhesv_(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
             int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info)
 {
     /* Phase 5b: Hermitian linear system solver
@@ -358,7 +358,7 @@ FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, _Complex double *a, int 
 /* SSYSVX - LAPACK: Symmetric Expert Solve - Phase 5b                       */
 /* ========================================================================= */
 
-void ssysvx_(char *fact, char *uplo, int *n, int *nrhs,
+FBR_EXPORT void ssysvx_(char *fact, char *uplo, int *n, int *nrhs,
              float *a, int *lda, float *af, int *ldaf, int *ipiv,
              float *b, int *ldb, float *x, int *ldx,
              float *rcond, float *ferr, float *berr,
@@ -374,7 +374,7 @@ void ssysvx_(char *fact, char *uplo, int *n, int *nrhs,
 /* DSYSVX - LAPACK: Symmetric Expert Solve - Phase 5b                       */
 /* ========================================================================= */
 
-void dsysvx_(char *fact, char *uplo, int *n, int *nrhs,
+FBR_EXPORT void dsysvx_(char *fact, char *uplo, int *n, int *nrhs,
              double *a, int *lda, double *af, int *ldaf, int *ipiv,
              double *b, int *ldb, double *x, int *ldx,
              double *rcond, double *ferr, double *berr,
@@ -390,7 +390,7 @@ void dsysvx_(char *fact, char *uplo, int *n, int *nrhs,
 /* RFP Format Variants - Phase 5b                                            */
 /* ========================================================================= */
 
-void ssysv_rk_(char *uplo, int *n, int *nrhs, float *a, int *lda,
+FBR_EXPORT void ssysv_rk_(char *uplo, int *n, int *nrhs, float *a, int *lda,
                float *e, int *ipiv, float *b, int *ldb,
                float *work, int *lwork, int *info)
 {
@@ -399,7 +399,7 @@ void ssysv_rk_(char *uplo, int *n, int *nrhs, float *a, int *lda,
      */
 }
 
-void dsysv_rk_(char *uplo, int *n, int *nrhs, double *a, int *lda,
+FBR_EXPORT void dsysv_rk_(char *uplo, int *n, int *nrhs, double *a, int *lda,
                double *e, int *ipiv, double *b, int *ldb,
                double *work, int *lwork, int *info)
 {

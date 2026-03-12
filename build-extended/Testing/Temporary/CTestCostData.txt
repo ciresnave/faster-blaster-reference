@@ -1,4064 +1,2037 @@
-test_blas_level1 1 0.0109391
-test_blas_level1_extended 4 0.00289595
-test_blas_level2 1 0.0111814
-test_blas_level2_extended 4 0.0029951
-test_blas_level3_extended 4 0.00256958
-BLAS_Level3 1 0.0147134
-LAPACK_Drivers 1 0.0106551
-LAPACK_Computational 1 0.0098223
-LAPACK_Auxiliary 1 0.0115069
-test_axpby_batch_ext_basic 0 0
-test_caxpy_basic 0 0
-test_cbatch_basic 0 0
-test_ccopy_basic 0 0
-test_cdotc_basic 0 0
-test_cdotu_basic 0 0
-test_cmask_basic 0 0
-test_cmax_basic 0 0
-test_cmin_basic 0 0
-test_cnrm2_basic 0 0
-test_cprod_basic 0 0
-test_crange_basic 0 0
-test_cranges_basic 0 0
-test_crot_basic 0 0
-test_crotg_basic 0 0
-test_cscal_basic 0 0
-test_csrot_basic 0 0
-test_csscal_basic 0 0
-test_cstride_basic 0 0
-test_csum_basic 0 0
-test_cswap_basic 0 0
-test_cvec_op_basic 0 0
-test_dasum_basic 0 0
-test_daxpy_basic 0 0
-test_dbatch_basic 0 0
-test_dcopy_basic 0 0
-test_ddot_basic 0 0
-test_dmask_basic 0 0
-test_dmax_basic 0 0
-test_dmin_basic 0 0
-test_dnrm2_basic 0 0
-test_dprod_basic 0 0
-test_drange_basic 0 0
-test_dranges_basic 0 0
-test_drot_basic 0 0
-test_drotg_basic 0 0
-test_drotm_basic 0 0
-test_drotmg_basic 0 0
-test_dscal_basic 0 0
-test_dsdot_basic 0 0
-test_dstride_basic 0 0
-test_dsum_basic 0 0
-test_dswap_basic 0 0
-test_dvec_op_basic 0 0
-test_dzasum_basic 0 0
-test_dznrm2_basic 0 0
-test_icamax_basic 0 0
-test_idamax_basic 0 0
-test_isamax_basic 0 0
-test_izamax_basic 0 0
-test_sasum_basic 0 0
-test_saxpy_basic 0 0
-test_sbatch_basic 0 0
-test_scasum_basic 0 0
-test_scnrm2_basic 0 0
-test_scopy_basic 0 0
-test_sdot_basic 0 0
-test_sdsdot_basic 0 0
-test_smask_basic 0 0
-test_smax_basic 0 0
-test_smin_basic 0 0
-test_snrm2_basic 0 0
-test_sprod_basic 0 0
-test_srange_basic 0 0
-test_sranges_basic 0 0
-test_srot_basic 0 0
-test_srotg_basic 0 0
-test_srotm_basic 0 0
-test_srotmg_basic 0 0
-test_sscal_basic 0 0
-test_sstride_basic 0 0
-test_ssum_basic 0 0
-test_sswap_basic 0 0
-test_svec_op_basic 0 0
-test_zaxpy_basic 0 0
-test_zbatch_basic 0 0
-test_zcopy_basic 0 0
-test_zdotc_basic 0 0
-test_zdotu_basic 0 0
-test_zdrot_basic 0 0
-test_zdscal_basic 0 0
-test_zmask_basic 0 0
-test_zmax_basic 0 0
-test_zmin_basic 0 0
-test_znrm2_basic 0 0
-test_zprod_basic 0 0
-test_zrange_basic 0 0
-test_zranges_basic 0 0
-test_zrot_basic 0 0
-test_zrotg_basic 0 0
-test_zscal_basic 0 0
-test_zstride_basic 0 0
-test_zsum_basic 0 0
-test_zswap_basic 0 0
-test_zvec_op_basic 0 0
-test_cgbmv_basic 0 0
-test_cgemv_basic 0 0
-test_cgerc_basic 0 0
-test_cgeru_basic 0 0
-test_chbmv_basic 0 0
-test_chemv_basic 0 0
-test_cher2_basic 0 0
-test_cher_basic 0 0
-test_chpmv_basic 0 0
-test_chpr2_basic 0 0
-test_chpr_basic 0 0
-test_csbmv_basic 0 0
-test_cspmv_basic 0 0
-test_cspr2_basic 0 0
-test_cspr_basic 0 0
-test_csymv_basic 0 0
-test_csyr2_basic 0 0
-test_csyr_basic 0 0
-test_ctbmv_basic 0 0
-test_ctbsv_basic 0 0
-test_ctpmv_basic 0 0
-test_ctpsv_basic 0 0
-test_ctrmv_basic 0 0
-test_ctrsv_basic 0 0
-test_dbmv_basic 0 0
-test_dgbmv_basic 0 0
-test_dgemv_basic 0 0
-test_dger_basic 0 0
-test_dhbmv_basic 0 0
-test_dher2_basic 0 0
-test_dher_basic 0 0
-test_dhpmv_basic 0 0
-test_dsbmv_basic 0 0
-test_dspmv_basic 0 0
-test_dspr2_basic 0 0
-test_dspr_basic 0 0
-test_dsymv_basic 0 0
-test_dsyr2_basic 0 0
-test_dsyr_basic 0 0
-test_dtbmv_basic 0 0
-test_dtbsv_basic 0 0
-test_dtpmv_basic 0 0
-test_dtpsv_basic 0 0
-test_dtrmv_basic 0 0
-test_dtrsv_basic 0 0
-test_sbmv_basic 0 0
-test_sgbmv_basic 0 0
-test_sgemv_basic 0 0
-test_sger_basic 0 0
-test_shbmv_basic 0 0
-test_sher2_basic 0 0
-test_sher_basic 0 0
-test_shpmv_basic 0 0
-test_ssbmv_basic 0 0
-test_sspmv_basic 0 0
-test_sspr2_basic 0 0
-test_sspr_basic 0 0
-test_ssymv_basic 0 0
-test_ssyr2_basic 0 0
-test_ssyr_basic 0 0
-test_stbmv_basic 0 0
-test_stbsv_basic 0 0
-test_stpmv_basic 0 0
-test_stpsv_basic 0 0
-test_strmv_basic 0 0
-test_strsv_basic 0 0
-test_tbsv_hbmv_basic 0 0
-test_zgbmv_basic 0 0
-test_zgemv_basic 0 0
-test_zgerc_basic 0 0
-test_zgeru_basic 0 0
-test_zhbmv_basic 0 0
-test_zhemv_basic 0 0
-test_zher2_basic 0 0
-test_zher_basic 0 0
-test_zhpmv_basic 0 0
-test_zhpr2_basic 0 0
-test_zhpr_basic 0 0
-test_zsbmv_basic 0 0
-test_zspmv_basic 0 0
-test_zspr2_basic 0 0
-test_zspr_basic 0 0
-test_zsymv_basic 0 0
-test_zsyr2_basic 0 0
-test_zsyr_basic 0 0
-test_ztbmv_basic 0 0
-test_ztbsv_basic 0 0
-test_ztpmv_basic 0 0
-test_ztpsv_basic 0 0
-test_ztrmv_basic 0 0
-test_ztrsv_basic 0 0
-test_blas_ext_batch_ops 0 0
-test_blas_ext_compat_basic 0 0
-test_cblas_batch_ext 0 0
-test_cgemm_basic 0 0
-test_chemm_basic 0 0
-test_cher2k_basic 0 0
-test_cherk_basic 0 0
-test_csymm_basic 0 0
-test_csyr2k_basic 0 0
-test_csyrk_basic 0 0
-test_ctrmm_basic 0 0
-test_ctrsm_basic 0 0
-test_dgemm_basic 0 0
-test_dsymm_basic 0 0
-test_dsyr2k_basic 0 0
-test_dsyrk_basic 0 0
-test_dtrmm_basic 0 0
-test_dtrsm_basic 0 0
-test_gemmt_basic 0 0
-test_gemv_batch_basic 0 0
-test_mixed_precision_gemm_basic 0 0
-test_mkl_jit_ext_basic 0 0
-test_mkl_matcopy_ext_basic 0 0
-test_sgemm_basic 0 0
-test_ssymm_basic 0 0
-test_ssyr2k_basic 0 0
-test_ssyrk_basic 0 0
-test_strmm_basic 0 0
-test_strsm_basic 0 0
-test_trsm_symm_batch_basic 0 0
-test_zgemm_basic 0 0
-test_zhemm_basic 0 0
-test_zher2k_basic 0 0
-test_zherk_basic 0 0
-test_zsymm_basic 0 0
-test_zsyr2k_basic 0 0
-test_zsyrk_basic 0 0
-test_ztrmm_basic 0 0
-test_ztrsm_basic 0 0
-test_fb_chem_basic 0 0
-test_fb_chem_extended_ops 0 0
-test_fb_dnn_basic 0 0
-test_fb_dnn_extended_ops 0 0
-test_fb_dnn_generic_ops_basic 0 0
-test_fb_fft_1d_basic 0 0
-test_fb_fft_2d_basic 0 0
-test_fb_fft_generic_ops_basic 0 0
-test_fb_fft_stride_basic 0 0
-test_fb_geodl_basic 0 0
-test_fb_geodl_extended_ops 0 0
-test_cbdsvd_basic 0 0
-test_cberb_basic 0 0
-test_cbserr_basic 0 0
-test_ccon2_basic 0 0
-test_ccon3_basic 0 0
-test_cdetnrm_basic 0 0
-test_cdgmm_basic 0 0
-test_cgbmvx_basic 0 0
-test_cgdmm_basic 0 0
-test_cgejp_basic 0 0
-test_cgelss2_basic 0 0
-test_cgelsy_basic 0 0
-test_cgemm_batch_basic 0 0
-test_cgesdd_basic 0 0
-test_cgrow_basic 0 0
-test_cgrowf_basic 0 0
-test_cgycon_basic 0 0
-test_cheevd_basic 0 0
-test_cheevx_basic 0 0
-test_chegv_basic 0 0
-test_chegvd_basic 0 0
-test_chegvx_basic 0 0
-test_chemmx_basic 0 0
-test_chemv2_basic 0 0
-test_cher2kx_basic 0 0
-test_cherkx_basic 0 0
-test_chesvx_basic 0 0
-test_cla_gbamv_basic 0 0
-test_clacgv_basic 0 0
-test_clacn2_basic 0 0
-test_clacon_basic 0 0
-test_clacpy_basic 0 0
-test_clacrm_basic 0 0
-test_clacrt_basic 0 0
-test_cladiv_basic 0 0
-test_claein_basic 0 0
-test_claesy_basic 0 0
-test_claexc_basic 0 0
-test_clagge_basic 0 0
-test_clags2_basic 0 0
-test_clagsy_basic 0 0
-test_clagtf_basic 0 0
-test_clagtm_basic 0 0
-test_clagts_basic 0 0
-test_clagv2_basic 0 0
-test_clahb_basic 0 0
-test_clahr2_basic 0 0
-test_clahrd_basic 0 0
-test_claic1_basic 0 0
-test_clangb_basic 0 0
-test_clange_basic 0 0
-test_clangt_basic 0 0
-test_clanhb_basic 0 0
-test_clanhe_basic 0 0
-test_clanhp_basic 0 0
-test_clanhs_basic 0 0
-test_clansb_basic 0 0
-test_clansp_basic 0 0
-test_clansy_basic 0 0
-test_clantb_basic 0 0
-test_clantp_basic 0 0
-test_clantr_basic 0 0
-test_clapmt_basic 0 0
-test_claqgb_basic 0 0
-test_claqge_basic 0 0
-test_claqhe_basic 0 0
-test_claqhp_basic 0 0
-test_claqp2_basic 0 0
-test_claqps_basic 0 0
-test_claqsb_basic 0 0
-test_claqsp_basic 0 0
-test_claqsy_basic 0 0
-test_clarf_basic 0 0
-test_clarfb_basic 0 0
-test_clarfg_basic 0 0
-test_clarft_basic 0 0
-test_clarfx_basic 0 0
-test_clargv_basic 0 0
-test_clarnt_basic 0 0
-test_clarnv_basic 0 0
-test_clarrl_basic 0 0
-test_clarrm_basic 0 0
-test_clartg_basic 0 0
-test_clartv_basic 0 0
-test_clarz_basic 0 0
-test_clarzb_basic 0 0
-test_clarzt_basic 0 0
-test_clas2_basic 0 0
-test_clascl_basic 0 0
-test_claset_basic 0 0
-test_classq_basic 0 0
-test_claswp_basic 0 0
-test_clasy2_basic 0 0
-test_clatbs_basic 0 0
-test_clatdf_basic 0 0
-test_clatps_basic 0 0
-test_clatrd_basic 0 0
-test_clatrs_basic 0 0
-test_clatrz_basic 0 0
-test_clauu2_basic 0 0
-test_clauum_basic 0 0
-test_clay2_basic 0 0
-test_cmlh_basic 0 0
-test_cmlm_basic 0 0
-test_cmlr_basic 0 0
-test_cnstb_basic 0 0
-test_cpcon_basic 0 0
-test_cpertb_basic 0 0
-test_cpivot_basic 0 0
-test_cpivstr_basic 0 0
-test_crcond_basic 0 0
-test_csrscl_basic 0 0
-test_csymmx_basic 0 0
-test_csyr2kx_basic 0 0
-test_csyrkx_basic 0 0
-test_csysvx_basic 0 0
-test_ctbmv2_basic 0 0
-test_ctgex2_basic 0 0
-test_ctoleq_basic 0 0
-test_ctpmv2_basic 0 0
-test_ctrsm_ex_basic 0 0
-test_ctzrqf_basic 0 0
-test_cunm2r_basic 0 0
-test_cunmlq3_basic 0 0
-test_dasum_batch_basic 0 0
-test_dbcon_basic 0 0
-test_dberb_basic 0 0
-test_dbserr_basic 0 0
-test_dcon2_basic 0 0
-test_dcon3_basic 0 0
-test_dconst_basic 0 0
-test_ddbsequ_basic 0 0
-test_ddetnrm_basic 0 0
-test_ddgmm_basic 0 0
-test_ddot_batch_basic 0 0
-test_dgbmvx_basic 0 0
-test_dgbmvx_stub_basic 0 0
-test_dgdmm_basic 0 0
-test_dgelsd_basic 0 0
-test_dgelss2_basic 0 0
-test_dgelsy_basic 0 0
-test_dgemm_batch_basic 0 0
-test_dgemm_diag_basic 0 0
-test_dgmm_batch_ext_basic 0 0
-test_dgrow_basic 0 0
-test_dgrowf_basic 0 0
-test_dgycon_basic 0 0
-test_dla_gbamv_basic 0 0
-test_dlabad_basic 0 0
-test_dlaccl_basic 0 0
-test_dlacnv_basic 0 0
-test_dlacon_basic 0 0
-test_dlacpy_basic 0 0
-test_dlacsf_basic 0 0
-test_dlactx_basic 0 0
-test_dlacul_basic 0 0
-test_dladiv_basic 0 0
-test_dlae2_basic 0 0
-test_dlaebz_basic 0 0
-test_dlaeda_basic 0 0
-test_dlaein_basic 0 0
-test_dlaesy_basic 0 0
-test_dlaev2_basic 0 0
-test_dlaevx_basic 0 0
-test_dlaexc_basic 0 0
-test_dlafex_basic 0 0
-test_dlag2s_basic 0 0
-test_dlagge_basic 0 0
-test_dlagn2_basic 0 0
-test_dlags2_basic 0 0
-test_dlagsy_basic 0 0
-test_dlagtf_basic 0 0
-test_dlagtm_basic 0 0
-test_dlagts_basic 0 0
-test_dlagv2_basic 0 0
-test_dlahb_basic 0 0
-test_dlahd_basic 0 0
-test_dlahp_basic 0 0
-test_dlahq_basic 0 0
-test_dlahr_basic 0 0
-test_dlahs_basic 0 0
-test_dlahv_basic 0 0
-test_dlahy_basic 0 0
-test_dlahz_basic 0 0
-test_dlaic1_basic 0 0
-test_dlakf2_basic 0 0
-test_dlakn_basic 0 0
-test_dlakp_basic 0 0
-test_dlaks2_basic 0 0
-test_dlaks_basic 0 0
-test_dlakx_basic 0 0
-test_dlakz_basic 0 0
-test_dlalsd2_basic 0 0
-test_dlamch_basic 0 0
-test_dlancb_basic 0 0
-test_dlaneg_basic 0 0
-test_dlangb_basic 0 0
-test_dlangt_basic 0 0
-test_dlanhe_basic 0 0
-test_dlannb_basic 0 0
-test_dlansb_basic 0 0
-test_dlansp_basic 0 0
-test_dlanst_basic 0 0
-test_dlansy2_basic 0 0
-test_dlansy_basic 0 0
-test_dlantb_basic 0 0
-test_dlantd_basic 0 0
-test_dlantg_basic 0 0
-test_dlanth_basic 0 0
-test_dlantp_basic 0 0
-test_dlantr_basic 0 0
-test_dlapmt_basic 0 0
-test_dlapy2_basic 0 0
-test_dlapy3_basic 0 0
-test_dlaqgb_basic 0 0
-test_dlaqge2_basic 0 0
-test_dlaqge_basic 0 0
-test_dlaqhp_basic 0 0
-test_dlaqp2_basic 0 0
-test_dlaqr0_basic 0 0
-test_dlaqr1_basic 0 0
-test_dlaqr2_basic 0 0
-test_dlaqsb_basic 0 0
-test_dlaqsp_basic 0 0
-test_dlaqsy2_basic 0 0
-test_dlaqsy_basic 0 0
-test_dlar1v_basic 0 0
-test_dlar2v_basic 0 0
-test_dlara_basic 0 0
-test_dlarbd_basic 0 0
-test_dlarc_basic 0 0
-test_dlarf2_basic 0 0
-test_dlarfx2_basic 0 0
-test_dlarge_basic 0 0
-test_dlarlj_basic 0 0
-test_dlarlk_basic 0 0
-test_dlarll_basic 0 0
-test_dlarlt_basic 0 0
-test_dlarnd_basic 0 0
-test_dlarnv_basic 0 0
-test_dlarog_basic 0 0
-test_dlarot_basic 0 0
-test_dlarow_basic 0 0
-test_dlarp_basic 0 0
-test_dlarra_basic 0 0
-test_dlarrb_basic 0 0
-test_dlarrc_basic 0 0
-test_dlarrd_basic 0 0
-test_dlarre_basic 0 0
-test_dlarrj_basic 0 0
-test_dlarrk_basic 0 0
-test_dlarrr_basic 0 0
-test_dlarrt_basic 0 0
-test_dlarrv_basic 0 0
-test_dlarrw_basic 0 0
-test_dlarrx_basic 0 0
-test_dlars_basic 0 0
-test_dlart_basic 0 0
-test_dlartg_basic 0 0
-test_dlartj_basic 0 0
-test_dlarto_basic 0 0
-test_dlarts_basic 0 0
-test_dlaru_basic 0 0
-test_dlarub_basic 0 0
-test_dlaruv_basic 0 0
-test_dlarz_basic 0 0
-test_dlarzb_basic 0 0
-test_dlarzt_basic 0 0
-test_dlas2_basic 0 0
-test_dlascl_basic 0 0
-test_dlasd5_basic 0 0
-test_dlasd6_basic 0 0
-test_dlasd7_basic 0 0
-test_dlasd8_basic 0 0
-test_dlaser_basic 0 0
-test_dlaset_basic 0 0
-test_dlasor_basic 0 0
-test_dlasq4_basic 0 0
-test_dlasq5_basic 0 0
-test_dlasq6_basic 0 0
-test_dlasrt_basic 0 0
-test_dlassq_basic 0 0
-test_dlasw_basic 0 0
-test_dlaswp_basic 0 0
-test_dlasy2_basic 0 0
-test_dlasyf_basic 0 0
-test_dlatb4_basic 0 0
-test_dlatb5_basic 0 0
-test_dlatbs_basic 0 0
-test_dlatdf_basic 0 0
-test_dlatdi_basic 0 0
-test_dlatdl_basic 0 0
-test_dlatem_basic 0 0
-test_dlaten_basic 0 0
-test_dlater_basic 0 0
-test_dlates_basic 0 0
-test_dlatet_basic 0 0
-test_dlatps_basic 0 0
-test_dlatrd_basic 0 0
-test_dlatrs_basic 0 0
-test_dlatrz_basic 0 0
-test_dlauu2_basic 0 0
-test_dlauum_basic 0 0
-test_dlay2_basic 0 0
-test_dlayri_basic 0 0
-test_dmlh_basic 0 0
-test_dmlm_basic 0 0
-test_dmlr_basic 0 0
-test_dnorm_batch_basic 0 0
-test_dnrm2_batch_basic 0 0
-test_dnstb_basic 0 0
-test_dorm2r_basic 0 0
-test_dormlq3_basic 0 0
-test_dpcon_basic 0 0
-test_dpertb_basic 0 0
-test_dpivot_basic 0 0
-test_dpivstr_basic 0 0
-test_dprec_basic 0 0
-test_drcond_basic 0 0
-test_drscl2_basic 0 0
-test_drscl_basic 0 0
-test_dscal2_basic 0 0
-test_dtgex2_basic 0 0
-test_dtol_basic 0 0
-test_dtoleq_basic 0 0
-test_dtrsm_ex_basic 0 0
-test_dtzrqf_basic 0 0
-test_dzsum1_basic 0 0
-test_icmax1_basic 0 0
-test_iladlc_basic 0 0
-test_iladlr_basic 0 0
-test_ilaenv_basic 0 0
-test_lacpy_basic 0 0
-test_lascl_basic 0 0
-test_laswp_basic 0 0
-test_lsame_basic 0 0
-test_sasum_batch_basic 0 0
-test_sbase_basic 0 0
-test_sbcon_basic 0 0
-test_sberb_basic 0 0
-test_sbserr_basic 0 0
-test_scon2_basic 0 0
-test_scon3_basic 0 0
-test_sconst_basic 0 0
-test_scsum1_basic 0 0
-test_sdbsequ_basic 0 0
-test_sdetnrm_basic 0 0
-test_sdgmm_basic 0 0
-test_sdot_batch_basic 0 0
-test_sgbmvx_basic 0 0
-test_sgbmvx_stub_basic 0 0
-test_sgdmm_basic 0 0
-test_sgelsd_basic 0 0
-test_sgelss2_basic 0 0
-test_sgelsy_basic 0 0
-test_sgemm_batch_basic 0 0
-test_sgemm_diag_basic 0 0
-test_sgrow_basic 0 0
-test_sgrowf_basic 0 0
-test_sgycon_basic 0 0
-test_sla_gbamv_basic 0 0
-test_slabad_basic 0 0
-test_slaccl_basic 0 0
-test_slacnv_basic 0 0
-test_slacon_basic 0 0
-test_slacpy_basic 0 0
-test_slacsf_basic 0 0
-test_slactx_basic 0 0
-test_slacul_basic 0 0
-test_sladiv_basic 0 0
-test_slae2_basic 0 0
-test_slaebz_basic 0 0
-test_slaeda_basic 0 0
-test_slaein_basic 0 0
-test_slaesy_basic 0 0
-test_slaev2_basic 0 0
-test_slaevx_basic 0 0
-test_slaexc_basic 0 0
-test_slafex_basic 0 0
-test_slag2d_basic 0 0
-test_slagge_basic 0 0
-test_slagn2_basic 0 0
-test_slags2_basic 0 0
-test_slagsy_basic 0 0
-test_slagtf_basic 0 0
-test_slagtm_basic 0 0
-test_slagts_basic 0 0
-test_slagv2_basic 0 0
-test_slahb_basic 0 0
-test_slahd_basic 0 0
-test_slahp_basic 0 0
-test_slahq_basic 0 0
-test_slahr_basic 0 0
-test_slahs_basic 0 0
-test_slahv_basic 0 0
-test_slahy_basic 0 0
-test_slahz_basic 0 0
-test_slaic1_basic 0 0
-test_slakf2_basic 0 0
-test_slakn_basic 0 0
-test_slakp_basic 0 0
-test_slaks2_basic 0 0
-test_slaks_basic 0 0
-test_slakx_basic 0 0
-test_slakz_basic 0 0
-test_slalsd2_basic 0 0
-test_slamch_basic 0 0
-test_slancb_basic 0 0
-test_slaneg_basic 0 0
-test_slangb_basic 0 0
-test_slangt_basic 0 0
-test_slanhe_basic 0 0
-test_slannb_basic 0 0
-test_slansb_basic 0 0
-test_slansp_basic 0 0
-test_slanst_basic 0 0
-test_slansy2_basic 0 0
-test_slansy_basic 0 0
-test_slantb_basic 0 0
-test_slantd_basic 0 0
-test_slantg_basic 0 0
-test_slanth_basic 0 0
-test_slantp_basic 0 0
-test_slantr_basic 0 0
-test_slapmt_basic 0 0
-test_slapy2_basic 0 0
-test_slapy3_basic 0 0
-test_slaqgb_basic 0 0
-test_slaqge2_basic 0 0
-test_slaqge_basic 0 0
-test_slaqhp_basic 0 0
-test_slaqp2_basic 0 0
-test_slaqr0_basic 0 0
-test_slaqr1_basic 0 0
-test_slaqr2_basic 0 0
-test_slaqsb_basic 0 0
-test_slaqsp_basic 0 0
-test_slaqsy2_basic 0 0
-test_slaqsy_basic 0 0
-test_slar1v_basic 0 0
-test_slar2v_basic 0 0
-test_slara_basic 0 0
-test_slarbd_basic 0 0
-test_slarc_basic 0 0
-test_slarf2_basic 0 0
-test_slarfx2_basic 0 0
-test_slarge_basic 0 0
-test_slarlj_basic 0 0
-test_slarlk_basic 0 0
-test_slarll_basic 0 0
-test_slarlt_basic 0 0
-test_slarnd_basic 0 0
-test_slarnv_basic 0 0
-test_slarog_basic 0 0
-test_slarot_basic 0 0
-test_slarow_basic 0 0
-test_slarp_basic 0 0
-test_slarra_basic 0 0
-test_slarrb_basic 0 0
-test_slarrc_basic 0 0
-test_slarrd_basic 0 0
-test_slarre_basic 0 0
-test_slarri_basic 0 0
-test_slarrj_basic 0 0
-test_slarrk_basic 0 0
-test_slarrr_basic 0 0
-test_slarrt_basic 0 0
-test_slarrv_basic 0 0
-test_slarrw_basic 0 0
-test_slarrx_basic 0 0
-test_slars_basic 0 0
-test_slart_basic 0 0
-test_slartg_basic 0 0
-test_slartj_basic 0 0
-test_slarto_basic 0 0
-test_slarts_basic 0 0
-test_slaru_basic 0 0
-test_slarub_basic 0 0
-test_slaruv_basic 0 0
-test_slarz_basic 0 0
-test_slarzb_basic 0 0
-test_slarzt_basic 0 0
-test_slas2_basic 0 0
-test_slascl_basic 0 0
-test_slasd5_basic 0 0
-test_slasd6_basic 0 0
-test_slasd7_basic 0 0
-test_slasd8_basic 0 0
-test_slaser_basic 0 0
-test_slaset_basic 0 0
-test_slasor_basic 0 0
-test_slasq4_basic 0 0
-test_slasq5_basic 0 0
-test_slasq6_basic 0 0
-test_slasrt_basic 0 0
-test_slassq_basic 0 0
-test_slasw_basic 0 0
-test_slaswp_basic 0 0
-test_slasy2_basic 0 0
-test_slasyf_basic 0 0
-test_slatb4_basic 0 0
-test_slatb5_basic 0 0
-test_slatbs_basic 0 0
-test_slatdf_basic 0 0
-test_slatdi_basic 0 0
-test_slatdl_basic 0 0
-test_slatem_basic 0 0
-test_slaten_basic 0 0
-test_slater_basic 0 0
-test_slates_basic 0 0
-test_slatet_basic 0 0
-test_slatps_basic 0 0
-test_slatrd_basic 0 0
-test_slatrs_basic 0 0
-test_slatrz_basic 0 0
-test_slauu2_basic 0 0
-test_slauum_basic 0 0
-test_slay2_basic 0 0
-test_slayri_basic 0 0
-test_smlh_basic 0 0
-test_smlm_basic 0 0
-test_smlr_basic 0 0
-test_snorm_batch_basic 0 0
-test_snrm2_batch_basic 0 0
-test_snstb_basic 0 0
-test_sorm2r_basic 0 0
-test_sormlq3_basic 0 0
-test_spcon_basic 0 0
-test_spertb_basic 0 0
-test_spivot_basic 0 0
-test_spivstr_basic 0 0
-test_sprec_basic 0 0
-test_srcond_basic 0 0
-test_srscl2_basic 0 0
-test_srscl_basic 0 0
-test_sscal2_basic 0 0
-test_stgex2_basic 0 0
-test_stol_basic 0 0
-test_stoleq_basic 0 0
-test_strsm_ex_basic 0 0
-test_stzrqf_basic 0 0
-test_xerbla_basic 0 0
-test_zbase_basic 0 0
-test_zbcon_basic 0 0
-test_zbdsvd_basic 0 0
-test_zberb_basic 0 0
-test_zbserr_basic 0 0
-test_zcon2_basic 0 0
-test_zcon3_basic 0 0
-test_zconst_basic 0 0
-test_zdetnrm_basic 0 0
-test_zdgmm_basic 0 0
-test_zdrscl_basic 0 0
-test_zgbmvx_basic 0 0
-test_zgdmm_basic 0 0
-test_zgejp_basic 0 0
-test_zgelss2_basic 0 0
-test_zgelsy_basic 0 0
-test_zgemm_batch_basic 0 0
-test_zgesdd_basic 0 0
-test_zgrow_basic 0 0
-test_zgrowf_basic 0 0
-test_zgycon_basic 0 0
-test_zheevd_basic 0 0
-test_zheevx_basic 0 0
-test_zhegv_basic 0 0
-test_zhegvd_basic 0 0
-test_zhegvx_basic 0 0
-test_zhemmx_basic 0 0
-test_zhemv2_basic 0 0
-test_zher2kx_basic 0 0
-test_zherkx_basic 0 0
-test_zhesvx_basic 0 0
-test_zla_gbamv_basic 0 0
-test_zlacgv_basic 0 0
-test_zlacn2_basic 0 0
-test_zlacon_basic 0 0
-test_zlacpy_basic 0 0
-test_zlacrm_basic 0 0
-test_zlacrt_basic 0 0
-test_zladiv_basic 0 0
-test_zlaein_basic 0 0
-test_zlaesy_basic 0 0
-test_zlaexc_basic 0 0
-test_zlagge_basic 0 0
-test_zlags2_basic 0 0
-test_zlagsy_basic 0 0
-test_zlagtf_basic 0 0
-test_zlagtm_basic 0 0
-test_zlagts_basic 0 0
-test_zlagv2_basic 0 0
-test_zlahb_basic 0 0
-test_zlahr2_basic 0 0
-test_zlahrd_basic 0 0
-test_zlaic1_basic 0 0
-test_zlangb_basic 0 0
-test_zlange_basic 0 0
-test_zlangt_basic 0 0
-test_zlanhb_basic 0 0
-test_zlanhe_basic 0 0
-test_zlanhp_basic 0 0
-test_zlanhs_basic 0 0
-test_zlansb_basic 0 0
-test_zlansp_basic 0 0
-test_zlansy_basic 0 0
-test_zlantb_basic 0 0
-test_zlantp_basic 0 0
-test_zlantr_basic 0 0
-test_zlapmt_basic 0 0
-test_zlaqgb_basic 0 0
-test_zlaqge_basic 0 0
-test_zlaqhe_basic 0 0
-test_zlaqhp_basic 0 0
-test_zlaqp2_basic 0 0
-test_zlaqps_basic 0 0
-test_zlaqsb_basic 0 0
-test_zlaqsp_basic 0 0
-test_zlaqsy_basic 0 0
-test_zlarf_basic 0 0
-test_zlarfb_basic 0 0
-test_zlarfg_basic 0 0
-test_zlarft_basic 0 0
-test_zlarfx_basic 0 0
-test_zlargv_basic 0 0
-test_zlarnt_basic 0 0
-test_zlarnv_basic 0 0
-test_zlarrl_basic 0 0
-test_zlarrm_basic 0 0
-test_zlartg_basic 0 0
-test_zlartv_basic 0 0
-test_zlarz_basic 0 0
-test_zlarzb_basic 0 0
-test_zlarzt_basic 0 0
-test_zlas2_basic 0 0
-test_zlascl_basic 0 0
-test_zlaset_basic 0 0
-test_zlassq_basic 0 0
-test_zlaswp_basic 0 0
-test_zlasy2_basic 0 0
-test_zlatbs_basic 0 0
-test_zlatdf_basic 0 0
-test_zlatps_basic 0 0
-test_zlatrd_basic 0 0
-test_zlatrs_basic 0 0
-test_zlatrz_basic 0 0
-test_zlauu2_basic 0 0
-test_zlauum_basic 0 0
-test_zlay2_basic 0 0
-test_zmlh_basic 0 0
-test_zmlm_basic 0 0
-test_zmlr_basic 0 0
-test_znstb_basic 0 0
-test_zpcon_basic 0 0
-test_zpertb_basic 0 0
-test_zpivot_basic 0 0
-test_zpivstr_basic 0 0
-test_zprec_basic 0 0
-test_zrcond_basic 0 0
-test_zsymmx_basic 0 0
-test_zsyr2kx_basic 0 0
-test_zsyrkx_basic 0 0
-test_zsysvx_basic 0 0
-test_ztbmv2_basic 0 0
-test_ztgex2_basic 0 0
-test_ztol_basic 0 0
-test_ztoleq_basic 0 0
-test_ztpmv2_basic 0 0
-test_ztrsm_ex_basic 0 0
-test_ztzrqf_basic 0 0
-test_zunm2r_basic 0 0
-test_zunmlq3_basic 0 0
-test_carno_basic 0 0
-test_cbdqri_basic 0 0
-test_cbdsqr_basic 0 0
-test_ccher1_basic 0 0
-test_ccher2_basic 0 0
-test_ccycl_basic 0 0
-test_cgbcon_basic 0 0
-test_cgbequ_basic 0 0
-test_cgbrfs_basic 0 0
-test_cgbtrf_basic 0 0
-test_cgbtrs_basic 0 0
-test_cgbtrs_new_basic 0 0
-test_cgebak_basic 0 0
-test_cgebal_basic 0 0
-test_cgebd2_basic 0 0
-test_cgebrd_basic 0 0
-test_cgecon_basic 0 0
-test_cgeequ_basic 0 0
-test_cgees_basic 0 0
-test_cgeev_basic 0 0
-test_cgehd2_basic 0 0
-test_cgehrd_basic 0 0
-test_cgelq2_basic 0 0
-test_cgelqf_basic 0 0
-test_cgeql2_basic 0 0
-test_cgeqlf_basic 0 0
-test_cgeqp3_basic 0 0
-test_cgeqpf_basic 0 0
-test_cgeqrf_basic 0 0
-test_cgerfs_basic 0 0
-test_cgerq2_basic 0 0
-test_cgerqf_basic 0 0
-test_cgetrf_basic 0 0
-test_cgetri_basic 0 0
-test_cgetrs_basic 0 0
-test_cggbak_basic 0 0
-test_cggbal_basic 0 0
-test_cgghrd_basic 0 0
-test_cgivnm_basic 0 0
-test_cgtcon_basic 0 0
-test_cgtrfs_basic 0 0
-test_cgttrf_basic 0 0
-test_cgttrs_basic 0 0
-test_chbtrf_basic 0 0
-test_checon_basic 0 0
-test_cheev_basic 0 0
-test_chegst_basic 0 0
-test_cherfs_basic 0 0
-test_chetrd_basic 0 0
-test_chetrf_basic 0 0
-test_chetrf_rook_basic 0 0
-test_chetri_basic 0 0
-test_chetrs_basic 0 0
-test_chgeqz_basic 0 0
-test_chpcon_basic 0 0
-test_chprfs_basic 0 0
-test_chptrf_basic 0 0
-test_chptri_basic 0 0
-test_chptrs_basic 0 0
-test_chqr2_basic 0 0
-test_chqr_basic 0 0
-test_chseqr_basic 0 0
-test_ckry_basic 0 0
-test_clabrd_basic 0 0
-test_clahqr_basic 0 0
-test_clll_basic 0 0
-test_clu1up_basic 0 0
-test_cmatexp_basic 0 0
-test_cmatpow_basic 0 0
-test_corgbr_basic 0 0
-test_corghr_basic 0 0
-test_cormqr_basic 0 0
-test_cpbcon_basic 0 0
-test_cpbequ_basic 0 0
-test_cpbrfs_basic 0 0
-test_cpbtrf_basic 0 0
-test_cpbtrs_basic 0 0
-test_cpmd_basic 0 0
-test_cpocon_basic 0 0
-test_cpoequ_basic 0 0
-test_cpoevd_basic 0 0
-test_cpoevx_basic 0 0
-test_cporfs_basic 0 0
-test_cpotrf_basic 0 0
-test_cpotri_basic 0 0
-test_cpotrs_basic 0 0
-test_cppcon_basic 0 0
-test_cppequ_basic 0 0
-test_cpprfs_basic 0 0
-test_cpptrf_basic 0 0
-test_cpptri_basic 0 0
-test_cpptrs_basic 0 0
-test_cptcon_basic 0 0
-test_cptrfs_basic 0 0
-test_cpttrf_basic 0 0
-test_cpttrs_basic 0 0
-test_cspcon_basic 0 0
-test_csprfs_basic 0 0
-test_csptrf_basic 0 0
-test_csptri_basic 0 0
-test_csptrs_basic 0 0
-test_cstedc_basic 0 0
-test_cstegr_basic 0 0
-test_cstein_basic 0 0
-test_csteqr_basic 0 0
-test_cstev_order_basic 0 0
-test_csy2tr_basic 0 0
-test_csycon_basic 0 0
-test_csygst_basic 0 0
-test_csyrfs_basic 0 0
-test_csytrd_basic 0 0
-test_csytrf_basic 0 0
-test_csytrf_rook_basic 0 0
-test_csytri2_basic 0 0
-test_csytri_basic 0 0
-test_csytrs_basic 0 0
-test_ctbcon_basic 0 0
-test_ctbrfs_basic 0 0
-test_ctbtrs_basic 0 0
-test_ctgevc_basic 0 0
-test_ctgexc_basic 0 0
-test_ctgsen_basic 0 0
-test_ctgsja_basic 0 0
-test_ctgsna_basic 0 0
-test_ctgsy2_basic 0 0
-test_ctgsyl_basic 0 0
-test_ctpcon_basic 0 0
-test_ctprfs_basic 0 0
-test_ctptri_basic 0 0
-test_ctptrs_basic 0 0
-test_ctr2sy_basic 0 0
-test_ctrcon_basic 0 0
-test_ctrevc_basic 0 0
-test_ctrexc_basic 0 0
-test_ctrfs_basic 0 0
-test_ctrord_basic 0 0
-test_ctrrfs_basic 0 0
-test_ctrsen_basic 0 0
-test_ctrtri_basic 0 0
-test_ctrtrs_basic 0 0
-test_ctzrzf_basic 0 0
-test_cung2l_basic 0 0
-test_cungbr_basic 0 0
-test_cunghr_basic 0 0
-test_cungl2_basic 0 0
-test_cunglq_basic 0 0
-test_cungql_basic 0 0
-test_cungqr_basic 0 0
-test_cungr2_basic 0 0
-test_cungrq_basic 0 0
-test_cungtr_basic 0 0
-test_cunmbr_basic 0 0
-test_cunmhr_basic 0 0
-test_cunmlq_basic 0 0
-test_cunmql_basic 0 0
-test_cunmqr_basic 0 0
-test_cunmr3_basic 0 0
-test_cunmrq_basic 0 0
-test_cunmrz_basic 0 0
-test_cwilk_basic 0 0
-test_cyrfs_basic 0 0
-test_darno_basic 0 0
-test_dbdqri_basic 0 0
-test_dbdsdc_basic 0 0
-test_dbdsqr_basic 0 0
-test_dcher1_basic 0 0
-test_dcher2_basic 0 0
-test_dconvt_basic 0 0
-test_dconvx_basic 0 0
-test_dcycl_basic 0 0
-test_dgbcon_basic 0 0
-test_dgbequ_basic 0 0
-test_dgbrfs_basic 0 0
-test_dgbsv_basic 0 0
-test_dgbsvx_basic 0 0
-test_dgbtrf_basic 0 0
-test_dgbtrs_basic 0 0
-test_dgebak_basic 0 0
-test_dgebal_basic 0 0
-test_dgebd2_basic 0 0
-test_dgebrd_basic 0 0
-test_dgecon_basic 0 0
-test_dgeequ_basic 0 0
-test_dgeesx_basic 0 0
-test_dgeev2_basic 0 0
-test_dgeev3_basic 0 0
-test_dgeevx_basic 0 0
-test_dgefsx_basic 0 0
-test_dgehd2_basic 0 0
-test_dgehrd_basic 0 0
-test_dgejp_basic 0 0
-test_dgelq2_basic 0 0
-test_dgelqf_basic 0 0
-test_dgemqrt_basic 0 0
-test_dgeqf2_basic 0 0
-test_dgeqfb_basic 0 0
-test_dgeql2_basic 0 0
-test_dgeqlf_basic 0 0
-test_dgeqp3_basic 0 0
-test_dgeqpf_basic 0 0
-test_dgeqpx_basic 0 0
-test_dgeqr2_basic 0 0
-test_dgeqrf_basic 0 0
-test_dgeqrt3_basic 0 0
-test_dgeqrt_basic 0 0
-test_dgerfs_basic 0 0
-test_dgerq2_basic 0 0
-test_dgerqf_basic 0 0
-test_dgesex_basic 0 0
-test_dgesve_basic 0 0
-test_dgesveq_basic 0 0
-test_dgesvx_basic 0 0
-test_dgetf2_basic 0 0
-test_dgetfb_basic 0 0
-test_dgetrf_basic 0 0
-test_dgetri_basic 0 0
-test_dgetrs_basic 0 0
-test_dggbak_basic 0 0
-test_dggbal_basic 0 0
-test_dggesx_basic 0 0
-test_dggev2_basic 0 0
-test_dggev3_basic 0 0
-test_dggev_basic 0 0
-test_dggevx_basic 0 0
-test_dgghrd_basic 0 0
-test_dggqrf_basic 0 0
-test_dggrqf_basic 0 0
-test_dggsvd_basic 0 0
-test_dggsvp_basic 0 0
-test_dgivnm_basic 0 0
-test_dgtcon_basic 0 0
-test_dgtrfs_basic 0 0
-test_dgtsv_basic 0 0
-test_dgtsvx_basic 0 0
-test_dgttrf_basic 0 0
-test_dgttrs_basic 0 0
-test_dhetrd_basic 0 0
-test_dhgeqz_basic 0 0
-test_dhqr2_basic 0 0
-test_dhqr_basic 0 0
-test_dhseqr_basic 0 0
-test_dkry_basic 0 0
-test_dlabrd_basic 0 0
-test_dlaed0_basic 0 0
-test_dlaed1_basic 0 0
-test_dlaed2_basic 0 0
-test_dlaed3_basic 0 0
-test_dlaed4_basic 0 0
-test_dlaed5_basic 0 0
-test_dlaed6_basic 0 0
-test_dlaed7_basic 0 0
-test_dlaed8_basic 0 0
-test_dlaed9_basic 0 0
-test_dlaed_basic 0 0
-test_dlage_basic 0 0
-test_dlagy_basic 0 0
-test_dlahqr_basic 0 0
-test_dlahr2_basic 0 0
-test_dlahrd_basic 0 0
-test_dlaidx_basic 0 0
-test_dlaln2_basic 0 0
-test_dlals0_basic 0 0
-test_dlalsa2_basic 0 0
-test_dlalsa_basic 0 0
-test_dlalsd_basic 0 0
-test_dlanb_basic 0 0
-test_dlange_basic 0 0
-test_dlangs_basic 0 0
-test_dlanhs_basic 0 0
-test_dlanp_basic 0 0
-test_dlans_basic 0 0
-test_dlant_basic 0 0
-test_dlaqhb_basic 0 0
-test_dlaqps_basic 0 0
-test_dlaqtr_basic 0 0
-test_dlarf_basic 0 0
-test_dlarfb_basic 0 0
-test_dlarfg_basic 0 0
-test_dlarfp_basic 0 0
-test_dlarft_basic 0 0
-test_dlarfx_basic 0 0
-test_dlarfy_basic 0 0
-test_dlargv_basic 0 0
-test_dlarrf_basic 0 0
-test_dlartv_basic 0 0
-test_dlasd0_basic 0 0
-test_dlasd1_basic 0 0
-test_dlasd2_basic 0 0
-test_dlasd3_basic 0 0
-test_dlasd4_basic 0 0
-test_dlasda_basic 0 0
-test_dlasdq_basic 0 0
-test_dlasdt_basic 0 0
-test_dlasdx_basic 0 0
-test_dlasq1_basic 0 0
-test_dlasq2_basic 0 0
-test_dlasq3_basic 0 0
-test_dlasq_basic 0 0
-test_dlasr_basic 0 0
-test_dlassq2_basic 0 0
-test_dlasv2_basic 0 0
-test_dlasv3_basic 0 0
-test_dlasv4_basic 0 0
-test_dlasv_basic 0 0
-test_dlasvc_basic 0 0
-test_dlll_basic 0 0
-test_dlu1up_basic 0 0
-test_dmatexp_basic 0 0
-test_dmatpow_basic 0 0
-test_dorber_basic 0 0
-test_dorg2l_basic 0 0
-test_dorgbd_basic 0 0
-test_dorgbr_basic 0 0
-test_dorghr_basic 0 0
-test_dorgl2_basic 0 0
-test_dorglq_basic 0 0
-test_dorgql_basic 0 0
-test_dorgqr_basic 0 0
-test_dorgr2_basic 0 0
-test_dorgrq_basic 0 0
-test_dorgtr_basic 0 0
-test_dormbr_basic 0 0
-test_dormhr_basic 0 0
-test_dormlq_basic 0 0
-test_dormql_basic 0 0
-test_dormqr_basic 0 0
-test_dormr3_basic 0 0
-test_dormrq_basic 0 0
-test_dormrz_basic 0 0
-test_dormtr_basic 0 0
-test_dpbcon_basic 0 0
-test_dpbequ_basic 0 0
-test_dpbrfs_basic 0 0
-test_dpbtrf_basic 0 0
-test_dpbtrs_basic 0 0
-test_dpmd_basic 0 0
-test_dpocon_basic 0 0
-test_dpoequ_basic 0 0
-test_dpoevd_basic 0 0
-test_dpoevx_basic 0 0
-test_dporfs_basic 0 0
-test_dportr_basic 0 0
-test_dposvx_basic 0 0
-test_dpotf2_basic 0 0
-test_dpotf3_basic 0 0
-test_dpotfb_basic 0 0
-test_dpotrc_basic 0 0
-test_dpotrf_basic 0 0
-test_dpotri_basic 0 0
-test_dpotrs_basic 0 0
-test_dppcon_basic 0 0
-test_dppequ_basic 0 0
-test_dpprfs_basic 0 0
-test_dpptrf_basic 0 0
-test_dpptri_basic 0 0
-test_dpptrs_basic 0 0
-test_dptcon_basic 0 0
-test_dptrfs_basic 0 0
-test_dpttrf_basic 0 0
-test_dpttrs_basic 0 0
-test_dsbtrf_basic 0 0
-test_dspcon_basic 0 0
-test_dsprfs_basic 0 0
-test_dsptrf_basic 0 0
-test_dsptri_basic 0 0
-test_dsptrs_basic 0 0
-test_dstebz_basic 0 0
-test_dstedc_basic 0 0
-test_dstegr_basic 0 0
-test_dstein_basic 0 0
-test_dsteqr_basic 0 0
-test_dsterf_basic 0 0
-test_dstev2_basic 0 0
-test_dstev3_basic 0 0
-test_dstev_basic 0 0
-test_dstev_order_basic 0 0
-test_dstevd_basic 0 0
-test_dstevr_basic 0 0
-test_dstevx_basic 0 0
-test_dstr2sy_basic 0 0
-test_dsy2tr_basic 0 0
-test_dsycon_basic 0 0
-test_dsyev2_basic 0 0
-test_dsyev_basic 0 0
-test_dsyevd_basic 0 0
-test_dsyevr_basic 0 0
-test_dsyevx_basic 0 0
-test_dsygst_basic 0 0
-test_dsyrfs_basic 0 0
-test_dsytf2_basic 0 0
-test_dsytrd_basic 0 0
-test_dsytrf_basic 0 0
-test_dsytrf_rook_basic 0 0
-test_dsytri2_basic 0 0
-test_dsytri_basic 0 0
-test_dsytrs_basic 0 0
-test_dtbcon_basic 0 0
-test_dtbrfs_basic 0 0
-test_dtbtrs_basic 0 0
-test_dtgevc_basic 0 0
-test_dtgexc_basic 0 0
-test_dtgsen_basic 0 0
-test_dtgsja_basic 0 0
-test_dtgsna_basic 0 0
-test_dtgsy2_basic 0 0
-test_dtgsyl_basic 0 0
-test_dtiequ_basic 0 0
-test_dtorhr_basic 0 0
-test_dtpcon_basic 0 0
-test_dtprfs_basic 0 0
-test_dtptri_basic 0 0
-test_dtptrs_basic 0 0
-test_dtr2sy_basic 0 0
-test_dtrcon_basic 0 0
-test_dtrevc_basic 0 0
-test_dtrexc_basic 0 0
-test_dtrfs_basic 0 0
-test_dtrord_basic 0 0
-test_dtrrfs_basic 0 0
-test_dtrsen_basic 0 0
-test_dtrtf2_basic 0 0
-test_dtrtri_basic 0 0
-test_dtrtrs_basic 0 0
-test_dtzrzf_basic 0 0
-test_dwilk_basic 0 0
-test_dyequ_basic 0 0
-test_orgqr_ref_basic 0 0
-test_ormqr_ref_basic 0 0
-test_sarno_basic 0 0
-test_sbdqri_basic 0 0
-test_sbdsdc_basic 0 0
-test_sbdsqr_basic 0 0
-test_scher1_basic 0 0
-test_scher2_basic 0 0
-test_sconvt_basic 0 0
-test_sconvx_basic 0 0
-test_scycl_basic 0 0
-test_sgbcon_basic 0 0
-test_sgbequ_basic 0 0
-test_sgbrfs_basic 0 0
-test_sgbsv_basic 0 0
-test_sgbsvx_basic 0 0
-test_sgbtrf_basic 0 0
-test_sgbtrs_basic 0 0
-test_sgebak_basic 0 0
-test_sgebal_basic 0 0
-test_sgebd2_basic 0 0
-test_sgebrd_basic 0 0
-test_sgecon_basic 0 0
-test_sgeequ_basic 0 0
-test_sgeesx_basic 0 0
-test_sgeev2_basic 0 0
-test_sgeev3_basic 0 0
-test_sgeevx_basic 0 0
-test_sgefsx_basic 0 0
-test_sgehd2_basic 0 0
-test_sgehrd_basic 0 0
-test_sgejp_basic 0 0
-test_sgelq2_basic 0 0
-test_sgelqf_basic 0 0
-test_sgemqrt_basic 0 0
-test_sgeqf2_basic 0 0
-test_sgeqfb_basic 0 0
-test_sgeql2_basic 0 0
-test_sgeqlf_basic 0 0
-test_sgeqp3_basic 0 0
-test_sgeqpf_basic 0 0
-test_sgeqpx_basic 0 0
-test_sgeqr2_basic 0 0
-test_sgeqrf_basic 0 0
-test_sgeqrt3_basic 0 0
-test_sgeqrt_basic 0 0
-test_sgerfs_basic 0 0
-test_sgerq2_basic 0 0
-test_sgerqf_basic 0 0
-test_sgesex_basic 0 0
-test_sgesve_basic 0 0
-test_sgesveq_basic 0 0
-test_sgesvx_basic 0 0
-test_sgetf2_basic 0 0
-test_sgetfb_basic 0 0
-test_sgetrf_basic 0 0
-test_sgetri_basic 0 0
-test_sgetrs_basic 0 0
-test_sggbak_basic 0 0
-test_sggbal_basic 0 0
-test_sggesx_basic 0 0
-test_sggev2_basic 0 0
-test_sggev3_basic 0 0
-test_sggev_basic 0 0
-test_sggevx_basic 0 0
-test_sgghrd_basic 0 0
-test_sggqrf_basic 0 0
-test_sggrqf_basic 0 0
-test_sggsvd_basic 0 0
-test_sggsvp_basic 0 0
-test_sgivnm_basic 0 0
-test_sgtcon_basic 0 0
-test_sgtrfs_basic 0 0
-test_sgtsv_basic 0 0
-test_sgtsvx_basic 0 0
-test_sgttrf_basic 0 0
-test_sgttrs_basic 0 0
-test_sherfs_basic 0 0
-test_shetrd_basic 0 0
-test_shgeqz_basic 0 0
-test_shprfs_basic 0 0
-test_shqr2_basic 0 0
-test_shqr_basic 0 0
-test_shseqr_basic 0 0
-test_skry_basic 0 0
-test_slabrd_basic 0 0
-test_slaed0_basic 0 0
-test_slaed1_basic 0 0
-test_slaed2_basic 0 0
-test_slaed3_basic 0 0
-test_slaed4_basic 0 0
-test_slaed5_basic 0 0
-test_slaed6_basic 0 0
-test_slaed7_basic 0 0
-test_slaed8_basic 0 0
-test_slaed9_basic 0 0
-test_slaed_basic 0 0
-test_slage_basic 0 0
-test_slagy_basic 0 0
-test_slahqr_basic 0 0
-test_slahr2_basic 0 0
-test_slahrd_basic 0 0
-test_slaidx_basic 0 0
-test_slaln2_basic 0 0
-test_slals0_basic 0 0
-test_slalsa2_basic 0 0
-test_slalsa_basic 0 0
-test_slalsd_basic 0 0
-test_slanb_basic 0 0
-test_slange_basic 0 0
-test_slangs_basic 0 0
-test_slanhs_basic 0 0
-test_slanp_basic 0 0
-test_slans_basic 0 0
-test_slant_basic 0 0
-test_slaqhb_basic 0 0
-test_slaqps_basic 0 0
-test_slaqtr_basic 0 0
-test_slarf_basic 0 0
-test_slarfb_basic 0 0
-test_slarfg_basic 0 0
-test_slarfp_basic 0 0
-test_slarft_basic 0 0
-test_slarfx_basic 0 0
-test_slarfy_basic 0 0
-test_slargv_basic 0 0
-test_slarrf_basic 0 0
-test_slartv_basic 0 0
-test_slasd0_basic 0 0
-test_slasd1_basic 0 0
-test_slasd2_basic 0 0
-test_slasd3_basic 0 0
-test_slasd4_basic 0 0
-test_slasda_basic 0 0
-test_slasdq_basic 0 0
-test_slasdt_basic 0 0
-test_slasdx_basic 0 0
-test_slasq1_basic 0 0
-test_slasq2_basic 0 0
-test_slasq3_basic 0 0
-test_slasq_basic 0 0
-test_slasr_basic 0 0
-test_slassq2_basic 0 0
-test_slasv2_basic 0 0
-test_slasv3_basic 0 0
-test_slasv4_basic 0 0
-test_slasv_basic 0 0
-test_slasvc_basic 0 0
-test_slll_basic 0 0
-test_slu1up_basic 0 0
-test_smatexp_basic 0 0
-test_smatpow_basic 0 0
-test_sorber_basic 0 0
-test_sorg2l_basic 0 0
-test_sorgbd_basic 0 0
-test_sorgbr_basic 0 0
-test_sorghr_basic 0 0
-test_sorgl2_basic 0 0
-test_sorglq_basic 0 0
-test_sorgql_basic 0 0
-test_sorgqr_basic 0 0
-test_sorgr2_basic 0 0
-test_sorgrq_basic 0 0
-test_sorgtr_basic 0 0
-test_sormbr_basic 0 0
-test_sormhr_basic 0 0
-test_sormlq_basic 0 0
-test_sormql_basic 0 0
-test_sormqr_basic 0 0
-test_sormr3_basic 0 0
-test_sormrq_basic 0 0
-test_sormrz_basic 0 0
-test_sormtr_basic 0 0
-test_spbcon_basic 0 0
-test_spbequ_basic 0 0
-test_spbrfs_basic 0 0
-test_spbtrf_basic 0 0
-test_spbtrs_basic 0 0
-test_spmd_basic 0 0
-test_spocon_basic 0 0
-test_spoequ_basic 0 0
-test_spoevd_basic 0 0
-test_spoevx_basic 0 0
-test_sporfs_basic 0 0
-test_sportr_basic 0 0
-test_sposvx_basic 0 0
-test_spotf2_basic 0 0
-test_spotf3_basic 0 0
-test_spotfb_basic 0 0
-test_spotrc_basic 0 0
-test_spotrf_basic 0 0
-test_spotri_basic 0 0
-test_spotrs_basic 0 0
-test_sppcon_basic 0 0
-test_sppequ_basic 0 0
-test_spprfs_basic 0 0
-test_spptrf_basic 0 0
-test_spptri_basic 0 0
-test_spptrs_basic 0 0
-test_sprfs_basic 0 0
-test_sptcon_basic 0 0
-test_spteqr_basic 0 0
-test_sptrfs_basic 0 0
-test_spttrf_basic 0 0
-test_spttrs_basic 0 0
-test_ssbtrf_basic 0 0
-test_sspcon_basic 0 0
-test_ssprfs_basic 0 0
-test_ssptrf_basic 0 0
-test_ssptri_basic 0 0
-test_ssptrs_basic 0 0
-test_sstebz_basic 0 0
-test_sstedc_basic 0 0
-test_sstegr_basic 0 0
-test_sstein_basic 0 0
-test_ssteqr_basic 0 0
-test_ssterf_basic 0 0
-test_sstev2_basic 0 0
-test_sstev3_basic 0 0
-test_sstev_basic 0 0
-test_sstev_order_basic 0 0
-test_sstevd_basic 0 0
-test_sstevr_basic 0 0
-test_sstevx_basic 0 0
-test_ssy2tr_basic 0 0
-test_ssycon_basic 0 0
-test_ssyev2_basic 0 0
-test_ssyev_basic 0 0
-test_ssyevd_basic 0 0
-test_ssyevr_basic 0 0
-test_ssyevx_basic 0 0
-test_ssygst_basic 0 0
-test_ssyrfs_basic 0 0
-test_ssytf2_basic 0 0
-test_ssytrd_basic 0 0
-test_ssytrf_aa_basic 0 0
-test_ssytrf_basic 0 0
-test_ssytrf_rook_basic 0 0
-test_ssytri2_basic 0 0
-test_ssytri_basic 0 0
-test_ssytrs_basic 0 0
-test_stbcon_basic 0 0
-test_stbrfs_basic 0 0
-test_stbtrs_basic 0 0
-test_stgevc_basic 0 0
-test_stgexc_basic 0 0
-test_stgsen_basic 0 0
-test_stgsja_basic 0 0
-test_stgsna_basic 0 0
-test_stgsy2_basic 0 0
-test_stgsyl_basic 0 0
-test_stiequ_basic 0 0
-test_storhr_basic 0 0
-test_stpcon_basic 0 0
-test_stprfs_basic 0 0
-test_stptri_basic 0 0
-test_stptrs_basic 0 0
-test_str2sy_basic 0 0
-test_strcon_basic 0 0
-test_strevc_basic 0 0
-test_strexc_basic 0 0
-test_strfs_basic 0 0
-test_strord_basic 0 0
-test_strrfs_basic 0 0
-test_strsen_basic 0 0
-test_strtf2_basic 0 0
-test_strtri_basic 0 0
-test_strtrs_basic 0 0
-test_stzrzf_basic 0 0
-test_swilk_basic 0 0
-test_syequ_basic 0 0
-test_syrfs_basic 0 0
-test_zarno_basic 0 0
-test_zbdqri_basic 0 0
-test_zbdsqr_basic 0 0
-test_zcher1_basic 0 0
-test_zcher2_basic 0 0
-test_zcycl_basic 0 0
-test_zgbcon_basic 0 0
-test_zgbequ_basic 0 0
-test_zgbrfs_basic 0 0
-test_zgbtrf_basic 0 0
-test_zgbtrs_basic 0 0
-test_zgebak_basic 0 0
-test_zgebal_basic 0 0
-test_zgebd2_basic 0 0
-test_zgebrd_basic 0 0
-test_zgecon_basic 0 0
-test_zgeequ_basic 0 0
-test_zgees_basic 0 0
-test_zgeev_basic 0 0
-test_zgehd2_basic 0 0
-test_zgehrd_basic 0 0
-test_zgelq2_basic 0 0
-test_zgelqf_basic 0 0
-test_zgeql2_basic 0 0
-test_zgeqlf_basic 0 0
-test_zgeqp3_basic 0 0
-test_zgeqpf_basic 0 0
-test_zgeqrf_basic 0 0
-test_zgerfs_basic 0 0
-test_zgerq2_basic 0 0
-test_zgerqf_basic 0 0
-test_zgesvd_basic 0 0
-test_zgetrf_basic 0 0
-test_zgetri_basic 0 0
-test_zgetrs_basic 0 0
-test_zggbak_basic 0 0
-test_zggbal_basic 0 0
-test_zgghrd_basic 0 0
-test_zgivnm_basic 0 0
-test_zgtcon_basic 0 0
-test_zgtrfs_basic 0 0
-test_zgttrf_basic 0 0
-test_zgttrs_basic 0 0
-test_zhbtrf_basic 0 0
-test_zhecon_basic 0 0
-test_zheev_basic 0 0
-test_zhegst_basic 0 0
-test_zherfs_basic 0 0
-test_zhetrd_basic 0 0
-test_zhetrf_basic 0 0
-test_zhetrf_rook_basic 0 0
-test_zhetri_basic 0 0
-test_zhetrs_basic 0 0
-test_zhgeqz_basic 0 0
-test_zhpcon_basic 0 0
-test_zhprfs_basic 0 0
-test_zhptrf_basic 0 0
-test_zhptri_basic 0 0
-test_zhptrs_basic 0 0
-test_zhqr2_basic 0 0
-test_zhqr_basic 0 0
-test_zhseqr_basic 0 0
-test_zkry_basic 0 0
-test_zlabrd_basic 0 0
-test_zlahqr_basic 0 0
-test_zlll_basic 0 0
-test_zlu1up_basic 0 0
-test_zmatexp_basic 0 0
-test_zmatpow_basic 0 0
-test_zorgbr_basic 0 0
-test_zorghr_basic 0 0
-test_zpbcon_basic 0 0
-test_zpbequ_basic 0 0
-test_zpbrfs_basic 0 0
-test_zpbtrf_basic 0 0
-test_zpbtrs_basic 0 0
-test_zpmd_basic 0 0
-test_zpocon_basic 0 0
-test_zpoequ_basic 0 0
-test_zpoevd_basic 0 0
-test_zpoevx_basic 0 0
-test_zporfs_basic 0 0
-test_zpotrf_basic 0 0
-test_zpotri_basic 0 0
-test_zpotrs_basic 0 0
-test_zppcon_basic 0 0
-test_zppequ_basic 0 0
-test_zpprfs_basic 0 0
-test_zpptrf_basic 0 0
-test_zpptri_basic 0 0
-test_zpptrs_basic 0 0
-test_zptcon_basic 0 0
-test_zptrfs_basic 0 0
-test_zpttrf_basic 0 0
-test_zpttrs_basic 0 0
-test_zspcon_basic 0 0
-test_zsprfs_basic 0 0
-test_zsptrf_basic 0 0
-test_zsptri_basic 0 0
-test_zsptrs_basic 0 0
-test_zstedc_basic 0 0
-test_zstegr_basic 0 0
-test_zstein_basic 0 0
-test_zsteqr_basic 0 0
-test_zstev_order_basic 0 0
-test_zsy2tr_basic 0 0
-test_zsycon_basic 0 0
-test_zsygst_basic 0 0
-test_zsyrfs_basic 0 0
-test_zsytrd_basic 0 0
-test_zsytrf_basic 0 0
-test_zsytrf_rook_basic 0 0
-test_zsytri_basic 0 0
-test_zsytrs_basic 0 0
-test_ztbcon_basic 0 0
-test_ztbrfs_basic 0 0
-test_ztbtrs_basic 0 0
-test_ztgevc_basic 0 0
-test_ztgexc_basic 0 0
-test_ztgsen_basic 0 0
-test_ztgsja_basic 0 0
-test_ztgsna_basic 0 0
-test_ztgsy2_basic 0 0
-test_ztgsyl_basic 0 0
-test_ztpcon_basic 0 0
-test_ztprfs_basic 0 0
-test_ztptri_basic 0 0
-test_ztptrs_basic 0 0
-test_ztr2sy_basic 0 0
-test_ztrcon_basic 0 0
-test_ztrevc_basic 0 0
-test_ztrexc_basic 0 0
-test_ztrfs_basic 0 0
-test_ztrord_basic 0 0
-test_ztrrfs_basic 0 0
-test_ztrsen_basic 0 0
-test_ztrtri_basic 0 0
-test_ztrtrs_basic 0 0
-test_ztzrzf_basic 0 0
-test_zung2l_basic 0 0
-test_zungbr_basic 0 0
-test_zunghr_basic 0 0
-test_zungl2_basic 0 0
-test_zunglq_basic 0 0
-test_zungql_basic 0 0
-test_zungqr_basic 0 0
-test_zungr2_basic 0 0
-test_zungrq_basic 0 0
-test_zungtr_basic 0 0
-test_zunmbr_basic 0 0
-test_zunmhr_basic 0 0
-test_zunmlq_basic 0 0
-test_zunmql_basic 0 0
-test_zunmqr_basic 0 0
-test_zunmr3_basic 0 0
-test_zunmrq_basic 0 0
-test_zunmrz_basic 0 0
-test_zwilk_basic 0 0
-test_zyrfs_basic 0 0
-test_banded_eigenvalue_ref_basic 0 0
-test_banded_linear_drivers_ref_basic 0 0
-test_cbdsdc_basic 0 0
-test_cgbsv_basic 0 0
-test_cgbsvx_basic 0 0
-test_cgeesx_basic 0 0
-test_cgeevx_basic 0 0
-test_cgels_basic 0 0
-test_cgelsd_basic 0 0
-test_cgelss_basic 0 0
-test_cgesv_basic 0 0
-test_cgesvd_basic 0 0
-test_cgesvx_basic 0 0
-test_cgesvxx_basic 0 0
-test_cgges_basic 0 0
-test_cggesx_basic 0 0
-test_cggev_basic 0 0
-test_cggevx_basic 0 0
-test_cggglm_basic 0 0
-test_cgglse_basic 0 0
-test_cggsvd3_basic 0 0
-test_cggsvd_basic 0 0
-test_cgtsv_basic 0 0
-test_cgtsvx_basic 0 0
-test_chbev_basic 0 0
-test_chbevd_basic 0 0
-test_chbevx_basic 0 0
-test_chbgv_basic 0 0
-test_chbgvd_basic 0 0
-test_chbgvx_basic 0 0
-test_cheevr_basic 0 0
-test_chesv_basic 0 0
-test_chesvxx_basic 0 0
-test_chpev_basic 0 0
-test_chpevd_basic 0 0
-test_chpevx_basic 0 0
-test_chpgv_basic 0 0
-test_chpgvd_basic 0 0
-test_chpgvx_basic 0 0
-test_chpsv_basic 0 0
-test_chpsvx_basic 0 0
-test_condition_estimation_ref_basic 0 0
-test_cpbsv_basic 0 0
-test_cpbsvx_basic 0 0
-test_cposv_basic 0 0
-test_cposvx_basic 0 0
-test_cposvxx_basic 0 0
-test_cppsv_basic 0 0
-test_cppsvx_basic 0 0
-test_cptsv_basic 0 0
-test_cptsvx_basic 0 0
-test_cspsv_basic 0 0
-test_cspsvx_basic 0 0
-test_csygv_basic 0 0
-test_csygvd_basic 0 0
-test_csygvx_basic 0 0
-test_csysv_basic 0 0
-test_csysvxx_basic 0 0
-test_dgees_basic 0 0
-test_dgelss_basic 0 0
-test_dgesdd_basic 0 0
-test_dgesvxx_basic 0 0
-test_dgges_basic 0 0
-test_dggglm_basic 0 0
-test_dgglse_basic 0 0
-test_dhetd2_basic 0 0
-test_dpbsv_basic 0 0
-test_dpbsvx_basic 0 0
-test_dposvxx_basic 0 0
-test_dppsv_basic 0 0
-test_dppsvx_basic 0 0
-test_dptsv_basic 0 0
-test_dptsvx_basic 0 0
-test_dsbev_basic 0 0
-test_dsbevd_basic 0 0
-test_dsbevx_basic 0 0
-test_dsbgv_basic 0 0
-test_dsbgvd_basic 0 0
-test_dsbgvx_basic 0 0
-test_dspev_basic 0 0
-test_dspevd_basic 0 0
-test_dspevx_basic 0 0
-test_dspgv_basic 0 0
-test_dspgvd_basic 0 0
-test_dspgvx_basic 0 0
-test_dspsv_basic 0 0
-test_dspsvx_basic 0 0
-test_dsygv_basic 0 0
-test_dsygvd_basic 0 0
-test_dsygvx_basic 0 0
-test_dsysv_basic 0 0
-test_dsysvx_basic 0 0
-test_dsysvxx_basic 0 0
-test_dysvx_basic 0 0
-test_eigenvalue_refinement_ref_basic 0 0
-test_extra_precise_stubs_basic 0 0
-test_gbsvx_ref_basic 0 0
-test_gbtrf_ref_basic 0 0
-test_gebrd_ref_basic 0 0
-test_gecon_ref_basic 0 0
-test_geev_ref_basic 0 0
-test_geqrf_ref_basic 0 0
-test_gerfs_ref_basic 0 0
-test_gesv_ref_basic 0 0
-test_getrf_ref_basic 0 0
-test_getri_ref_basic 0 0
-test_iterative_refinement_ref_basic 0 0
-test_missing_stubs_basic 0 0
-test_packed_eigenvalue_ref_basic 0 0
-test_packed_solvers_ref_basic 0 0
-test_pocon_ref_basic 0 0
-test_posv_pbsv_ppsv_impl_basic 0 0
-test_potrf_ref_basic 0 0
-test_potri_ref_basic 0 0
-test_ptsv_ref_basic 0 0
-test_qr_householder_ref_basic 0 0
-test_sbev_ref_basic 0 0
-test_sgees_basic 0 0
-test_sgelss_basic 0 0
-test_sgesdd_basic 0 0
-test_sgesvxx_basic 0 0
-test_sgges_basic 0 0
-test_sggglm_basic 0 0
-test_sgglse_basic 0 0
-test_shetd2_basic 0 0
-test_spbsv_basic 0 0
-test_spbsvx_basic 0 0
-test_sposvxx_basic 0 0
-test_sppsv_basic 0 0
-test_sppsvx_basic 0 0
-test_spsv_ref_basic 0 0
-test_sptsv_basic 0 0
-test_sptsvx_basic 0 0
-test_ssbev_basic 0 0
-test_ssbevd_basic 0 0
-test_ssbevx_basic 0 0
-test_ssbgv_basic 0 0
-test_ssbgvd_basic 0 0
-test_ssbgvx_basic 0 0
-test_sspev_basic 0 0
-test_sspevd_basic 0 0
-test_sspevx_basic 0 0
-test_sspgv_basic 0 0
-test_sspgvd_basic 0 0
-test_sspgvx_basic 0 0
-test_sspsv_basic 0 0
-test_sspsvx_basic 0 0
-test_ssygv_basic 0 0
-test_ssygvd_basic 0 0
-test_ssygvx_basic 0 0
-test_ssysv_basic 0 0
-test_ssysvx_basic 0 0
-test_ssysvxx_basic 0 0
-test_stev_ref_basic 0 0
-test_syev_ref_basic 0 0
-test_sysv_ref_basic 0 0
-test_sysvx_basic 0 0
-test_sytri_ref_basic 0 0
-test_tridiagonal_eigen_ref_basic 0 0
-test_trtri_ref_basic 0 0
-test_zbdsdc_basic 0 0
-test_zgbsv_basic 0 0
-test_zgbsvx_basic 0 0
-test_zgeesx_basic 0 0
-test_zgeevx_basic 0 0
-test_zgels_basic 0 0
-test_zgelsd_basic 0 0
-test_zgelss_basic 0 0
-test_zgesv_basic 0 0
-test_zgesvx_basic 0 0
-test_zgesvxx_basic 0 0
-test_zgges_basic 0 0
-test_zggesx_basic 0 0
-test_zggev_basic 0 0
-test_zggevx_basic 0 0
-test_zggglm_basic 0 0
-test_zgglse_basic 0 0
-test_zggsvd3_basic 0 0
-test_zggsvd_basic 0 0
-test_zgtsv_basic 0 0
-test_zgtsvx_basic 0 0
-test_zhbev_basic 0 0
-test_zhbevd_basic 0 0
-test_zhbevx_basic 0 0
-test_zhbgv_basic 0 0
-test_zhbgvd_basic 0 0
-test_zhbgvx_basic 0 0
-test_zheevr_basic 0 0
-test_zhesv_basic 0 0
-test_zhesvxx_basic 0 0
-test_zhpev_basic 0 0
-test_zhpevd_basic 0 0
-test_zhpevx_basic 0 0
-test_zhpgv_basic 0 0
-test_zhpgvd_basic 0 0
-test_zhpgvx_basic 0 0
-test_zhpsv_basic 0 0
-test_zhpsvx_basic 0 0
-test_zpbsv_basic 0 0
-test_zpbsvx_basic 0 0
-test_zposv_basic 0 0
-test_zposvx_basic 0 0
-test_zposvxx_basic 0 0
-test_zppsv_basic 0 0
-test_zppsvx_basic 0 0
-test_zptsv_basic 0 0
-test_zptsvx_basic 0 0
-test_zspsv_basic 0 0
-test_zspsvx_basic 0 0
-test_zsygv_basic 0 0
-test_zsygvd_basic 0 0
-test_zsygvx_basic 0 0
-test_zsysv_basic 0 0
-test_zsysvxx_basic 0 0
-test_dgeev_basic 0 0
-test_dgels_basic 0 0
-test_dgesv_basic 0 0
-test_dgesvd_basic 0 0
-test_dposv_basic 0 0
-test_sgeev_basic 0 0
-test_sgels_basic 0 0
-test_sgesv_basic 0 0
-test_sgesvd_basic 0 0
-test_sposv_basic 0 0
-test_fb_lpgemm_basic 0 0
-test_fb_lpgemm_extended_ops 0 0
-test_fb_vmath_explog_basic 0 0
-test_fb_vmath_generic_ops_basic 0 0
-test_fb_vmath_hyperbolic_basic 0 0
-test_fb_vmath_power_basic 0 0
-test_fb_vmath_special_basic 0 0
-test_fb_vmath_trig_basic 0 0
-test_fb_nccl_ops 0 0
-test_fb_prim_extended_ops 0 0
-test_fb_reduce_basic 0 0
-test_fb_scatter_basic 0 0
-test_fb_sort_basic 0 0
-test_fb_rng_continuous_basic 0 0
-test_fb_rng_discrete_basic 0 0
-test_fb_rng_gaussian_basic 0 0
-test_fb_rng_generic_ops_basic 0 0
-test_fb_rng_state_basic 0 0
-test_fb_rng_uniform_basic 0 0
-test_scalapack_basic 0 0
-test_scalapack_pblas_complex_sym 0 0
-test_scalapack_pc_ops 0 0
-test_scalapack_pd_ops 0 0
-test_scalapack_ps_ops 0 0
-test_scalapack_pz_ops 0 0
-test_fb_sparse_create_basic 0 0
-test_fb_sparse_generic_ops_basic 0 0
-test_fb_sparse_ops_basic 0 0
-test_fb_sparse_solvers_basic 0 0
-test_fb_sparse_spmv_basic 0 0
-test_mkl_sparse_ext_basic 0 0
-test_fb_stats_basic 0 0
-test_fb_stats_extended_ops 0 0
-test_fb_tensor_basic 0 0
-test_fb_tensor_extended_ops 0 0
-test_fb_gemm_unified_basic 0 0
-test_fb_norm_unified_basic 0 0
-test_fb_other_ops_basic 0 0
-test_fb_reduction_unified_basic 0 0
+test_blas_level1 14 0.00984455
+test_blas_level1_extended 17 0.00718114
+test_blas_level2 14 0.0100689
+test_blas_level2_extended 17 0.00681463
+test_blas_level3_extended 17 0.00760526
+BLAS_Level3 14 0.00948166
+LAPACK_Drivers 14 0.00892552
+LAPACK_Computational 14 0.0115741
+LAPACK_Auxiliary 14 0.0118569
+test_axpby_batch_ext_basic 13 0.00890776
+test_caxpy_basic 14 0.00836021
+test_cbatch_basic 13 0.00896896
+test_ccopy_basic 13 0.00931243
+test_cdotc_basic 13 0.00893691
+test_cdotu_basic 13 0.0103095
+test_cmask_basic 13 0.0129162
+test_cmax_basic 13 0.00913815
+test_cmin_basic 13 0.00902963
+test_cnrm2_basic 13 0.00914238
+test_cprod_basic 13 0.00908491
+test_crange_basic 13 0.00848147
+test_cranges_basic 13 0.00739584
+test_crot_basic 13 0.00976768
+test_crotg_basic 13 0.00893545
+test_cscal_basic 13 0.00813975
+test_csrot_basic 13 0.0105505
+test_csscal_basic 13 0.00944411
+test_cstride_basic 13 0.00925318
+test_csum_basic 13 0.00868644
+test_cswap_basic 13 0.0108468
+test_cvec_op_basic 13 0.00969723
+test_dasum_basic 13 0.00841339
+test_daxpy_basic 14 0.00904202
+test_dbatch_basic 13 0.00896847
+test_dcopy_basic 15 0.00856378
+test_ddot_basic 15 0.00748835
+test_dmask_basic 15 0.00680422
+test_dmax_basic 15 0.00691946
+test_dmin_basic 15 0.00683396
+test_dnrm2_basic 15 0.00839426
+test_dprod_basic 15 0.00866935
+test_drange_basic 15 0.00792251
+test_dranges_basic 15 0.00680362
+test_drot_basic 15 0.00787565
+test_drotg_basic 15 0.00784859
+test_drotm_basic 15 0.00733515
+test_drotmg_basic 15 0.010046
+test_dscal_basic 15 0.0073536
+test_dsdot_basic 15 0.00832515
+test_dstride_basic 15 0.00775723
+test_dsum_basic 15 0.00716207
+test_dswap_basic 15 0.00936121
+test_dvec_op_basic 15 0.00848784
+test_dzasum_basic 15 0.00699373
+test_dznrm2_basic 15 0.00740682
+test_icamax_basic 15 0.00741496
+test_idamax_basic 15 0.00640535
+test_isamax_basic 15 0.00719975
+test_izamax_basic 15 0.00687344
+test_sasum_basic 15 0.00765749
+test_saxpy_basic 15 0.00864486
+test_sbatch_basic 15 0.00736202
+test_scasum_basic 15 0.00798045
+test_scnrm2_basic 15 0.00629981
+test_scopy_basic 15 0.00666243
+test_sdot_basic 15 0.00698714
+test_sdsdot_basic 15 0.00928582
+test_smask_basic 15 0.00905354
+test_smax_basic 15 0.00773741
+test_smin_basic 15 0.00771362
+test_snrm2_basic 15 0.00921094
+test_sprod_basic 15 0.00742105
+test_srange_basic 15 0.00660007
+test_sranges_basic 15 0.00693158
+test_srot_basic 15 0.0104355
+test_srotg_basic 15 0.00739838
+test_srotm_basic 15 0.0086454
+test_srotmg_basic 15 0.0076009
+test_sscal_basic 15 0.00671313
+test_sstride_basic 15 0.00936494
+test_ssum_basic 15 0.0112266
+test_sswap_basic 15 0.00887256
+test_svec_op_basic 15 0.00859169
+test_zaxpy_basic 15 0.00834435
+test_zbatch_basic 15 0.00702618
+test_zcopy_basic 15 0.00879409
+test_zdotc_basic 15 0.00801917
+test_zdotu_basic 15 0.00734157
+test_zdrot_basic 15 0.0085198
+test_zdscal_basic 15 0.00781252
+test_zmask_basic 15 0.0080593
+test_zmax_basic 15 0.00734568
+test_zmin_basic 15 0.00662364
+test_znrm2_basic 15 0.00688549
+test_zprod_basic 15 0.00682695
+test_zrange_basic 15 0.00689554
+test_zranges_basic 15 0.00875788
+test_zrot_basic 15 0.00743783
+test_zrotg_basic 15 0.00876426
+test_zscal_basic 15 0.00607155
+test_zstride_basic 15 0.0111334
+test_zsum_basic 15 0.00673451
+test_zswap_basic 15 0.00918006
+test_zvec_op_basic 15 0.00843927
+test_cgbmv_basic 15 0.00868016
+test_cgemv_basic 15 0.0084963
+test_cgerc_basic 15 0.00856416
+test_cgeru_basic 15 0.00865409
+test_chbmv_basic 15 0.00766481
+test_chemv_basic 15 0.00755665
+test_cher2_basic 15 0.00673981
+test_cher_basic 15 0.00889556
+test_chpmv_basic 15 0.00874363
+test_chpr2_basic 15 0.00940431
+test_chpr_basic 15 0.0067045
+test_csbmv_basic 15 0.0072662
+test_cspmv_basic 15 0.00800459
+test_cspr2_basic 15 0.00759001
+test_cspr_basic 15 0.00764368
+test_csymv_basic 15 0.00816848
+test_csyr2_basic 15 0.00823435
+test_csyr_basic 15 0.00734079
+test_ctbmv_basic 15 0.00929165
+test_ctbsv_basic 15 0.00730827
+test_ctpmv_basic 15 0.00821314
+test_ctpsv_basic 15 0.00743851
+test_ctrmv_basic 15 0.00789427
+test_ctrsv_basic 15 0.00878165
+test_dbmv_basic 15 0.00638782
+test_dgbmv_basic 15 0.0077921
+test_dgemv_basic 15 0.00990375
+test_dger_basic 15 0.00855132
+test_dhbmv_basic 15 0.00712238
+test_dher2_basic 15 0.00810856
+test_dher_basic 15 0.00905013
+test_dhpmv_basic 15 0.0101282
+test_dsbmv_basic 15 0.00790978
+test_dspmv_basic 15 0.00660745
+test_dspr2_basic 15 0.00966824
+test_dspr_basic 15 0.00825472
+test_dsymv_basic 15 0.00989427
+test_dsyr2_basic 15 0.00952274
+test_dsyr_basic 15 0.00816316
+test_dtbmv_basic 15 0.00627004
+test_dtbsv_basic 15 0.00677762
+test_dtpmv_basic 15 0.00771328
+test_dtpsv_basic 15 0.00784302
+test_dtrmv_basic 15 0.00664766
+test_dtrsv_basic 15 0.00951703
+test_sbmv_basic 15 0.00840913
+test_sgbmv_basic 15 0.00661709
+test_sgemv_basic 15 0.00746463
+test_sger_basic 15 0.00736379
+test_shbmv_basic 15 0.00702323
+test_sher2_basic 15 0.00833928
+test_sher_basic 15 0.00770142
+test_shpmv_basic 15 0.00741752
+test_ssbmv_basic 15 0.0136586
+test_sspmv_basic 15 0.00833336
+test_sspr2_basic 15 0.00671306
+test_sspr_basic 15 0.00937931
+test_ssymv_basic 15 0.00748552
+test_ssyr2_basic 15 0.00873293
+test_ssyr_basic 15 0.00759255
+test_stbmv_basic 15 0.00750827
+test_stbsv_basic 15 0.00752363
+test_stpmv_basic 15 0.0470373
+test_stpsv_basic 15 0.00888825
+test_strmv_basic 15 0.0110139
+test_strsv_basic 15 0.00971024
+test_tbsv_hbmv_basic 15 0.00689469
+test_zgbmv_basic 15 0.00855483
+test_zgemv_basic 15 0.00718041
+test_zgerc_basic 15 0.00819285
+test_zgeru_basic 15 0.00759885
+test_zhbmv_basic 15 0.00859758
+test_zhemv_basic 15 0.00803264
+test_zher2_basic 15 0.0079905
+test_zher_basic 15 0.00742443
+test_zhpmv_basic 15 0.00783351
+test_zhpr2_basic 15 0.00941684
+test_zhpr_basic 15 0.00740074
+test_zsbmv_basic 15 0.00776835
+test_zspmv_basic 15 0.00868945
+test_zspr2_basic 15 0.00716849
+test_zspr_basic 15 0.00797504
+test_zsymv_basic 15 0.0105196
+test_zsyr2_basic 15 0.00872143
+test_zsyr_basic 15 0.00798736
+test_ztbmv_basic 15 0.00925158
+test_ztbsv_basic 15 0.00697301
+test_ztpmv_basic 15 0.00608901
+test_ztpsv_basic 15 0.00824236
+test_ztrmv_basic 15 0.0077844
+test_ztrsv_basic 15 0.00760434
+test_blas_ext_batch_ops 15 0.00898769
+test_blas_ext_compat_basic 15 0.00847752
+test_cblas_batch_ext 15 0.00849675
+test_cgemm_basic 15 0.00743505
+test_chemm_basic 15 0.00777956
+test_cher2k_basic 15 0.00784456
+test_cherk_basic 15 0.007046
+test_csymm_basic 15 0.0087671
+test_csyr2k_basic 15 0.00950369
+test_csyrk_basic 15 0.00672834
+test_ctrmm_basic 15 0.00689387
+test_ctrsm_basic 15 0.00786462
+test_dgemm_basic 15 0.00742561
+test_dsymm_basic 15 0.00717391
+test_dsyr2k_basic 15 0.00644623
+test_dsyrk_basic 15 0.00939675
+test_dtrmm_basic 15 0.00723907
+test_dtrsm_basic 15 0.00880353
+test_gemmt_basic 15 0.00636452
+test_gemv_batch_basic 15 0.00731568
+test_mixed_precision_gemm_basic 15 0.00897852
+test_mkl_jit_ext_basic 15 0.00793071
+test_mkl_matcopy_ext_basic 15 0.00817334
+test_sgemm_basic 15 0.00832288
+test_ssymm_basic 15 0.00688496
+test_ssyr2k_basic 15 0.00712845
+test_ssyrk_basic 15 0.00791043
+test_strmm_basic 15 0.00868549
+test_strsm_basic 15 0.00748623
+test_trsm_symm_batch_basic 15 0.0123807
+test_zgemm_basic 15 0.00838663
+test_zhemm_basic 15 0.00617811
+test_zher2k_basic 15 0.00761667
+test_zherk_basic 15 0.00675673
+test_zsymm_basic 15 0.00741622
+test_zsyr2k_basic 15 0.00684267
+test_zsyrk_basic 15 0.0083977
+test_ztrmm_basic 15 0.00744075
+test_ztrsm_basic 15 0.00826275
+test_fb_chem_basic 15 0.00745799
+test_fb_chem_extended_ops 15 0.00865509
+test_fb_dnn_basic 15 0.00894865
+test_fb_dnn_extended_ops 15 0.00753852
+test_fb_dnn_generic_ops_basic 15 0.00745932
+test_fb_fft_1d_basic 15 0.00969923
+test_fb_fft_2d_basic 15 0.00726492
+test_fb_fft_generic_ops_basic 15 0.00831817
+test_fb_fft_stride_basic 15 0.00844531
+test_fb_geodl_basic 15 0.006878
+test_fb_geodl_extended_ops 15 0.00874127
+test_cbdsvd_basic 15 0.00696089
+test_cberb_basic 15 0.00934367
+test_cbserr_basic 15 0.00807114
+test_ccon2_basic 15 0.00636024
+test_ccon3_basic 15 0.00726419
+test_cdetnrm_basic 15 0.0074837
+test_cdgmm_basic 15 0.00737961
+test_cgbmvx_basic 15 0.00854201
+test_cgdmm_basic 15 0.00933209
+test_cgejp_basic 15 0.00647647
+test_cgelss2_basic 15 0.00726922
+test_cgelsy_basic 15 0.00812791
+test_cgemm_batch_basic 15 0.00763764
+test_cgesdd_basic 15 0.00819916
+test_cgrow_basic 15 0.00685679
+test_cgrowf_basic 15 0.00925925
+test_cgycon_basic 15 0.00939953
+test_cheevd_basic 15 0.00852703
+test_cheevx_basic 15 0.00921112
+test_chegv_basic 15 0.00789689
+test_chegvd_basic 15 0.00746783
+test_chegvx_basic 15 0.00745977
+test_chemmx_basic 15 0.00797953
+test_chemv2_basic 15 0.00827566
+test_cher2kx_basic 15 0.00746106
+test_cherkx_basic 15 0.00746586
+test_chesvx_basic 15 0.00730872
+test_cla_gbamv_basic 15 0.00734228
+test_clacgv_basic 15 0.0064644
+test_clacn2_basic 15 0.00880102
+test_clacon_basic 15 0.00807529
+test_clacpy_basic 15 0.00802595
+test_clacrm_basic 15 0.00794391
+test_clacrt_basic 15 0.00669404
+test_cladiv_basic 15 0.00741069
+test_claein_basic 15 0.00837283
+test_claesy_basic 15 0.00672661
+test_claexc_basic 15 0.00738151
+test_clagge_basic 15 0.00668889
+test_clags2_basic 15 0.0123315
+test_clagsy_basic 15 0.00840777
+test_clagtf_basic 15 0.0081721
+test_clagtm_basic 15 0.0121355
+test_clagts_basic 15 0.00921595
+test_clagv2_basic 15 0.00783816
+test_clahb_basic 15 0.00629797
+test_clahr2_basic 15 0.00815053
+test_clahrd_basic 15 0.008474
+test_claic1_basic 15 0.0109931
+test_clangb_basic 15 0.00764766
+test_clange_basic 15 0.00814517
+test_clangt_basic 15 0.00722144
+test_clanhb_basic 15 0.00741641
+test_clanhe_basic 15 0.00806492
+test_clanhp_basic 15 0.00698383
+test_clanhs_basic 15 0.00671116
+test_clansb_basic 15 0.00578943
+test_clansp_basic 15 0.00838575
+test_clansy_basic 15 0.00884581
+test_clantb_basic 15 0.00675619
+test_clantp_basic 15 0.0092
+test_clantr_basic 15 0.00963388
+test_clapmt_basic 15 0.00751136
+test_claqgb_basic 15 0.00565744
+test_claqge_basic 15 0.00805798
+test_claqhe_basic 15 0.00737098
+test_claqhp_basic 15 0.007276
+test_claqp2_basic 15 0.00871878
+test_claqps_basic 15 0.00702879
+test_claqsb_basic 15 0.00819678
+test_claqsp_basic 15 0.00882032
+test_claqsy_basic 15 0.00690846
+test_clarf_basic 15 0.0082618
+test_clarfb_basic 15 0.00668896
+test_clarfg_basic 15 0.00673731
+test_clarft_basic 15 0.00749031
+test_clarfx_basic 15 0.0111001
+test_clargv_basic 15 0.00821302
+test_clarnt_basic 15 0.00635126
+test_clarnv_basic 15 0.00726947
+test_clarrl_basic 15 0.00693939
+test_clarrm_basic 15 0.00697859
+test_clartg_basic 15 0.00727044
+test_clartv_basic 15 0.00634704
+test_clarz_basic 15 0.00806852
+test_clarzb_basic 15 0.00814755
+test_clarzt_basic 15 0.00734271
+test_clas2_basic 15 0.00691596
+test_clascl_basic 15 0.00838017
+test_claset_basic 15 0.00610748
+test_classq_basic 15 0.00749086
+test_claswp_basic 15 0.00738342
+test_clasy2_basic 15 0.00718056
+test_clatbs_basic 15 0.00737889
+test_clatdf_basic 15 0.00883135
+test_clatps_basic 15 0.00628172
+test_clatrd_basic 15 0.00662671
+test_clatrs_basic 15 0.0078816
+test_clatrz_basic 15 0.00799705
+test_clauu2_basic 15 0.00687944
+test_clauum_basic 15 0.00744234
+test_clay2_basic 15 0.00733777
+test_cmlh_basic 15 0.00738839
+test_cmlm_basic 15 0.00689479
+test_cmlr_basic 15 0.00902172
+test_cnstb_basic 15 0.0080444
+test_cpcon_basic 15 0.00802511
+test_cpertb_basic 15 0.0076135
+test_cpivot_basic 15 0.00841901
+test_cpivstr_basic 15 0.00688583
+test_crcond_basic 15 0.00712036
+test_csrscl_basic 15 0.00873511
+test_csymmx_basic 15 0.00855258
+test_csyr2kx_basic 15 0.00634313
+test_csyrkx_basic 15 0.00688758
+test_csysvx_basic 15 0.00694696
+test_ctbmv2_basic 15 0.00717359
+test_ctgex2_basic 15 0.00637296
+test_ctoleq_basic 15 0.00741129
+test_ctpmv2_basic 15 0.00918175
+test_ctrsm_ex_basic 15 0.00783554
+test_ctzrqf_basic 15 0.00818076
+test_cunm2r_basic 15 0.00864057
+test_cunmlq3_basic 15 0.00697228
+test_dasum_batch_basic 15 0.00707345
+test_dbcon_basic 15 0.00741747
+test_dberb_basic 15 0.00806537
+test_dbserr_basic 15 0.00753179
+test_dcon2_basic 15 0.00860346
+test_dcon3_basic 15 0.00864874
+test_dconst_basic 15 0.00692476
+test_ddbsequ_basic 15 0.0068652
+test_ddetnrm_basic 15 0.00763888
+test_ddgmm_basic 15 0.00698993
+test_ddot_batch_basic 15 0.00756787
+test_dgbmvx_basic 15 0.00820644
+test_dgbmvx_stub_basic 15 0.00831325
+test_dgdmm_basic 15 0.00687769
+test_dgelsd_basic 15 0.00740372
+test_dgelss2_basic 15 0.00769232
+test_dgelsy_basic 15 0.00669076
+test_dgemm_batch_basic 15 0.00670548
+test_dgemm_diag_basic 15 0.00697758
+test_dgmm_batch_ext_basic 15 0.00903412
+test_dgrow_basic 15 0.00814028
+test_dgrowf_basic 15 0.00835894
+test_dgycon_basic 15 0.00721655
+test_dla_gbamv_basic 15 0.0111759
+test_dlabad_basic 15 0.011653
+test_dlaccl_basic 15 0.00824675
+test_dlacnv_basic 15 0.00724163
+test_dlacon_basic 15 0.0060979
+test_dlacpy_basic 15 0.0091925
+test_dlacsf_basic 15 0.00868169
+test_dlactx_basic 15 0.00938118
+test_dlacul_basic 15 0.00762168
+test_dladiv_basic 15 0.00734596
+test_dlae2_basic 15 0.00689841
+test_dlaebz_basic 15 0.00610312
+test_dlaeda_basic 15 0.00925543
+test_dlaein_basic 15 0.0087974
+test_dlaesy_basic 15 0.00815723
+test_dlaev2_basic 15 0.00791855
+test_dlaevx_basic 15 0.00847094
+test_dlaexc_basic 15 0.00933107
+test_dlafex_basic 15 0.00624441
+test_dlag2s_basic 15 0.00824891
+test_dlagge_basic 15 0.00760991
+test_dlagn2_basic 15 0.00885826
+test_dlags2_basic 15 0.00673446
+test_dlagsy_basic 15 0.00621147
+test_dlagtf_basic 15 0.00692919
+test_dlagtm_basic 15 0.00662959
+test_dlagts_basic 15 0.00783926
+test_dlagv2_basic 15 0.00688876
+test_dlahb_basic 15 0.00691069
+test_dlahd_basic 15 0.0129275
+test_dlahp_basic 15 0.00873088
+test_dlahq_basic 15 0.0104255
+test_dlahr_basic 15 0.00696479
+test_dlahs_basic 15 0.0068723
+test_dlahv_basic 15 0.00689847
+test_dlahy_basic 15 0.0129016
+test_dlahz_basic 15 0.00999399
+test_dlaic1_basic 15 0.00942885
+test_dlakf2_basic 15 0.00821193
+test_dlakn_basic 15 0.00741855
+test_dlakp_basic 15 0.0074944
+test_dlaks2_basic 15 0.00815357
+test_dlaks_basic 15 0.00665948
+test_dlakx_basic 15 0.0081511
+test_dlakz_basic 15 0.00789274
+test_dlalsd2_basic 15 0.0073647
+test_dlamch_basic 15 0.0068046
+test_dlancb_basic 15 0.00736819
+test_dlaneg_basic 15 0.00773008
+test_dlangb_basic 15 0.00731263
+test_dlangt_basic 15 0.0087195
+test_dlanhe_basic 15 0.00966024
+test_dlannb_basic 15 0.00780649
+test_dlansb_basic 15 0.0099537
+test_dlansp_basic 15 0.00875397
+test_dlanst_basic 15 0.00610631
+test_dlansy2_basic 15 0.00767357
+test_dlansy_basic 15 0.00918445
+test_dlantb_basic 15 0.00725774
+test_dlantd_basic 15 0.00686601
+test_dlantg_basic 15 0.00842186
+test_dlanth_basic 15 0.00775154
+test_dlantp_basic 15 0.00695289
+test_dlantr_basic 15 0.00724076
+test_dlapmt_basic 15 0.00934512
+test_dlapy2_basic 15 0.00662129
+test_dlapy3_basic 15 0.0071128
+test_dlaqgb_basic 15 0.00626759
+test_dlaqge2_basic 15 0.00881909
+test_dlaqge_basic 15 0.0078265
+test_dlaqhp_basic 15 0.00921295
+test_dlaqp2_basic 15 0.00722937
+test_dlaqr0_basic 15 0.00813991
+test_dlaqr1_basic 15 0.00748522
+test_dlaqr2_basic 15 0.00849757
+test_dlaqsb_basic 15 0.00921497
+test_dlaqsp_basic 15 0.00716089
+test_dlaqsy2_basic 15 0.00748817
+test_dlaqsy_basic 15 0.0068857
+test_dlar1v_basic 15 0.0109832
+test_dlar2v_basic 15 0.00915102
+test_dlara_basic 15 0.00745227
+test_dlarbd_basic 15 0.00695195
+test_dlarc_basic 15 0.00681878
+test_dlarf2_basic 15 0.00682786
+test_dlarfx2_basic 15 0.00610251
+test_dlarge_basic 15 0.00684121
+test_dlarlj_basic 15 0.0080233
+test_dlarlk_basic 15 0.00675489
+test_dlarll_basic 15 0.00620782
+test_dlarlt_basic 15 0.00736387
+test_dlarnd_basic 15 0.00926494
+test_dlarnv_basic 15 0.00766517
+test_dlarog_basic 15 0.00817262
+test_dlarot_basic 15 0.00849484
+test_dlarow_basic 15 0.00755835
+test_dlarp_basic 15 0.00890688
+test_dlarra_basic 15 0.00959957
+test_dlarrb_basic 15 0.00824344
+test_dlarrc_basic 15 0.00819915
+test_dlarrd_basic 15 0.0091655
+test_dlarre_basic 15 0.00714807
+test_dlarrj_basic 15 0.00958458
+test_dlarrk_basic 15 0.00853348
+test_dlarrr_basic 15 0.00682572
+test_dlarrt_basic 15 0.00674552
+test_dlarrv_basic 15 0.0104618
+test_dlarrw_basic 15 0.00721403
+test_dlarrx_basic 15 0.00939706
+test_dlars_basic 15 0.00690125
+test_dlart_basic 15 0.0068211
+test_dlartg_basic 15 0.00919112
+test_dlartj_basic 15 0.00769458
+test_dlarto_basic 15 0.00673203
+test_dlarts_basic 15 0.00785517
+test_dlaru_basic 15 0.00853353
+test_dlarub_basic 15 0.0073376
+test_dlaruv_basic 15 0.007352
+test_dlarz_basic 15 0.00741626
+test_dlarzb_basic 15 0.00740979
+test_dlarzt_basic 15 0.00758452
+test_dlas2_basic 15 0.00759655
+test_dlascl_basic 15 0.00663321
+test_dlasd5_basic 15 0.00798735
+test_dlasd6_basic 15 0.00883329
+test_dlasd7_basic 15 0.00835533
+test_dlasd8_basic 15 0.00721351
+test_dlaser_basic 15 0.00691916
+test_dlaset_basic 15 0.00763199
+test_dlasor_basic 15 0.00630158
+test_dlasq4_basic 15 0.00687109
+test_dlasq5_basic 15 0.00871755
+test_dlasq6_basic 15 0.00690703
+test_dlasrt_basic 15 0.00680171
+test_dlassq_basic 15 0.00735073
+test_dlasw_basic 15 0.00935189
+test_dlaswp_basic 15 0.00903649
+test_dlasy2_basic 15 0.00796552
+test_dlasyf_basic 15 0.00806524
+test_dlatb4_basic 15 0.00883587
+test_dlatb5_basic 15 0.00785664
+test_dlatbs_basic 15 0.00938251
+test_dlatdf_basic 15 0.00728741
+test_dlatdi_basic 15 0.00748913
+test_dlatdl_basic 15 0.0074623
+test_dlatem_basic 15 0.00800364
+test_dlaten_basic 15 0.00795551
+test_dlater_basic 15 0.00829993
+test_dlates_basic 15 0.00751964
+test_dlatet_basic 15 0.00744662
+test_dlatps_basic 15 0.00752296
+test_dlatrd_basic 15 0.00892335
+test_dlatrs_basic 15 0.0074269
+test_dlatrz_basic 15 0.00742748
+test_dlauu2_basic 15 0.00763541
+test_dlauum_basic 15 0.00705133
+test_dlay2_basic 15 0.00698531
+test_dlayri_basic 15 0.00778753
+test_dmlh_basic 15 0.00835819
+test_dmlm_basic 15 0.00728852
+test_dmlr_basic 15 0.00762765
+test_dnorm_batch_basic 15 0.0102661
+test_dnrm2_batch_basic 15 0.00681948
+test_dnstb_basic 15 0.00678854
+test_dorm2r_basic 15 0.00607833
+test_dormlq3_basic 15 0.00620812
+test_dpcon_basic 15 0.00800088
+test_dpertb_basic 15 0.0068506
+test_dpivot_basic 15 0.00923184
+test_dpivstr_basic 15 0.00676769
+test_dprec_basic 15 0.00864194
+test_drcond_basic 15 0.00784152
+test_drscl2_basic 15 0.00776754
+test_drscl_basic 15 0.00817506
+test_dscal2_basic 15 0.00774657
+test_dtgex2_basic 15 0.00746525
+test_dtol_basic 15 0.00847715
+test_dtoleq_basic 15 0.00768213
+test_dtrsm_ex_basic 15 0.00606951
+test_dtzrqf_basic 15 0.00710987
+test_dzsum1_basic 15 0.00901315
+test_icmax1_basic 15 0.00858124
+test_iladlc_basic 15 0.00609549
+test_iladlr_basic 15 0.00791958
+test_ilaenv_basic 15 0.00878267
+test_lacpy_basic 15 0.0093092
+test_lascl_basic 15 0.00696505
+test_laswp_basic 15 0.00695672
+test_lsame_basic 15 0.00804367
+test_sasum_batch_basic 15 0.00870403
+test_sbase_basic 15 0.00682663
+test_sbcon_basic 15 0.00753026
+test_sberb_basic 15 0.00769627
+test_sbserr_basic 15 0.00740911
+test_scon2_basic 15 0.0118083
+test_scon3_basic 15 0.00798912
+test_sconst_basic 15 0.00912338
+test_scsum1_basic 15 0.00897164
+test_sdbsequ_basic 15 0.00671279
+test_sdetnrm_basic 15 0.00817071
+test_sdgmm_basic 15 0.00881889
+test_sdot_batch_basic 15 0.00798759
+test_sgbmvx_basic 15 0.00833914
+test_sgbmvx_stub_basic 15 0.00767929
+test_sgdmm_basic 15 0.00730089
+test_sgelsd_basic 15 0.00665848
+test_sgelss2_basic 15 0.00913838
+test_sgelsy_basic 15 0.00841887
+test_sgemm_batch_basic 15 0.00682123
+test_sgemm_diag_basic 15 0.00790008
+test_sgrow_basic 15 0.00671069
+test_sgrowf_basic 15 0.00712869
+test_sgycon_basic 15 0.00714326
+test_sla_gbamv_basic 15 0.00801349
+test_slabad_basic 15 0.00855406
+test_slaccl_basic 15 0.0074666
+test_slacnv_basic 15 0.00740181
+test_slacon_basic 15 0.0115026
+test_slacpy_basic 15 0.00716677
+test_slacsf_basic 15 0.00678795
+test_slactx_basic 15 0.00686938
+test_slacul_basic 15 0.00737781
+test_sladiv_basic 15 0.00750324
+test_slae2_basic 15 0.00692459
+test_slaebz_basic 15 0.0103736
+test_slaeda_basic 15 0.00750102
+test_slaein_basic 15 0.00855994
+test_slaesy_basic 15 0.00877166
+test_slaev2_basic 15 0.00665489
+test_slaevx_basic 15 0.00772476
+test_slaexc_basic 15 0.00620661
+test_slafex_basic 15 0.00677941
+test_slag2d_basic 15 0.00702946
+test_slagge_basic 15 0.0071498
+test_slagn2_basic 15 0.00849384
+test_slags2_basic 15 0.00805592
+test_slagsy_basic 15 0.00683484
+test_slagtf_basic 15 0.00786835
+test_slagtm_basic 15 0.00729368
+test_slagts_basic 15 0.00734309
+test_slagv2_basic 15 0.00756256
+test_slahb_basic 15 0.00695384
+test_slahd_basic 15 0.00883786
+test_slahp_basic 15 0.00742538
+test_slahq_basic 15 0.00659326
+test_slahr_basic 15 0.00930455
+test_slahs_basic 15 0.00747511
+test_slahv_basic 15 0.00797433
+test_slahy_basic 15 0.00870358
+test_slahz_basic 15 0.00612667
+test_slaic1_basic 15 0.00785911
+test_slakf2_basic 15 0.00918081
+test_slakn_basic 15 0.00739219
+test_slakp_basic 15 0.0068879
+test_slaks2_basic 15 0.00856937
+test_slaks_basic 15 0.00683563
+test_slakx_basic 15 0.00622999
+test_slakz_basic 15 0.00732499
+test_slalsd2_basic 15 0.00862681
+test_slamch_basic 15 0.00691395
+test_slancb_basic 15 0.00735453
+test_slaneg_basic 15 0.00635584
+test_slangb_basic 15 0.00715856
+test_slangt_basic 15 0.00776593
+test_slanhe_basic 15 0.00824437
+test_slannb_basic 15 0.00877919
+test_slansb_basic 15 0.00656319
+test_slansp_basic 15 0.00795873
+test_slanst_basic 15 0.0068006
+test_slansy2_basic 15 0.00756725
+test_slansy_basic 15 0.00748383
+test_slantb_basic 15 0.00878866
+test_slantd_basic 15 0.00736783
+test_slantg_basic 15 0.00682416
+test_slanth_basic 15 0.007466
+test_slantp_basic 15 0.00855776
+test_slantr_basic 15 0.00884564
+test_slapmt_basic 15 0.00866679
+test_slapy2_basic 15 0.00721279
+test_slapy3_basic 15 0.00789221
+test_slaqgb_basic 15 0.00910213
+test_slaqge2_basic 15 0.00802757
+test_slaqge_basic 15 0.00768735
+test_slaqhp_basic 15 0.00855629
+test_slaqp2_basic 15 0.00915442
+test_slaqr0_basic 15 0.00840598
+test_slaqr1_basic 15 0.00731132
+test_slaqr2_basic 15 0.00683067
+test_slaqsb_basic 15 0.0076995
+test_slaqsp_basic 15 0.00672396
+test_slaqsy2_basic 15 0.00737157
+test_slaqsy_basic 15 0.00805376
+test_slar1v_basic 15 0.007866
+test_slar2v_basic 15 0.00748845
+test_slara_basic 15 0.00829069
+test_slarbd_basic 15 0.00656289
+test_slarc_basic 15 0.00869397
+test_slarf2_basic 15 0.00687026
+test_slarfx2_basic 15 0.00799677
+test_slarge_basic 15 0.00692118
+test_slarlj_basic 15 0.00670747
+test_slarlk_basic 15 0.00745613
+test_slarll_basic 15 0.00753928
+test_slarlt_basic 15 0.00722918
+test_slarnd_basic 15 0.00779059
+test_slarnv_basic 15 0.00617607
+test_slarog_basic 15 0.00857875
+test_slarot_basic 15 0.00786318
+test_slarow_basic 15 0.0111898
+test_slarp_basic 15 0.0075523
+test_slarra_basic 15 0.00698901
+test_slarrb_basic 15 0.00686869
+test_slarrc_basic 15 0.00800914
+test_slarrd_basic 15 0.00734814
+test_slarre_basic 15 0.00874667
+test_slarri_basic 15 0.00775337
+test_slarrj_basic 15 0.00745648
+test_slarrk_basic 15 0.00705796
+test_slarrr_basic 15 0.00673738
+test_slarrt_basic 15 0.00694419
+test_slarrv_basic 15 0.00705313
+test_slarrw_basic 15 0.00632408
+test_slarrx_basic 15 0.00681445
+test_slars_basic 15 0.00694554
+test_slart_basic 15 0.00818322
+test_slartg_basic 15 0.0100025
+test_slartj_basic 15 0.00678985
+test_slarto_basic 15 0.00722591
+test_slarts_basic 15 0.0111872
+test_slaru_basic 15 0.0468343
+test_slarub_basic 15 0.0100316
+test_slaruv_basic 15 0.00860529
+test_slarz_basic 15 0.00805213
+test_slarzb_basic 15 0.0110077
+test_slarzt_basic 15 0.00923646
+test_slas2_basic 15 0.00873203
+test_slascl_basic 15 0.00692465
+test_slasd5_basic 15 0.00923443
+test_slasd6_basic 15 0.00959212
+test_slasd7_basic 15 0.00771559
+test_slasd8_basic 15 0.00789637
+test_slaser_basic 15 0.00748798
+test_slaset_basic 15 0.00840202
+test_slasor_basic 15 0.0067958
+test_slasq4_basic 15 0.00810497
+test_slasq5_basic 15 0.0114065
+test_slasq6_basic 15 0.00647069
+test_slasrt_basic 15 0.00689721
+test_slassq_basic 15 0.00637708
+test_slasw_basic 15 0.00877173
+test_slaswp_basic 15 0.0078568
+test_slasy2_basic 15 0.00738558
+test_slasyf_basic 15 0.00948312
+test_slatb4_basic 15 0.00851147
+test_slatb5_basic 15 0.0076338
+test_slatbs_basic 15 0.00726777
+test_slatdf_basic 15 0.00797933
+test_slatdi_basic 15 0.00834992
+test_slatdl_basic 15 0.00633083
+test_slatem_basic 15 0.0091163
+test_slaten_basic 15 0.00755971
+test_slater_basic 15 0.00621682
+test_slates_basic 15 0.00808383
+test_slatet_basic 15 0.00670309
+test_slatps_basic 15 0.0082566
+test_slatrd_basic 15 0.00744706
+test_slatrs_basic 15 0.009096
+test_slatrz_basic 15 0.00668611
+test_slauu2_basic 15 0.00821063
+test_slauum_basic 15 0.0076121
+test_slay2_basic 15 0.00751157
+test_slayri_basic 15 0.00666162
+test_smlh_basic 15 0.0103153
+test_smlm_basic 15 0.00688643
+test_smlr_basic 15 0.00729228
+test_snorm_batch_basic 15 0.00728957
+test_snrm2_batch_basic 15 0.00690013
+test_snstb_basic 15 0.00945686
+test_sorm2r_basic 15 0.00821255
+test_sormlq3_basic 15 0.0073882
+test_spcon_basic 15 0.00834976
+test_spertb_basic 15 0.00784685
+test_spivot_basic 15 0.00831035
+test_spivstr_basic 15 0.00603186
+test_sprec_basic 15 0.00746064
+test_srcond_basic 15 0.00687542
+test_srscl2_basic 15 0.00684427
+test_srscl_basic 15 0.0073485
+test_sscal2_basic 15 0.0111874
+test_stgex2_basic 15 0.00831516
+test_stol_basic 15 0.00826474
+test_stoleq_basic 15 0.00751268
+test_strsm_ex_basic 15 0.00894044
+test_stzrqf_basic 15 0.00750648
+test_xerbla_basic 15 0.0068644
+test_zbase_basic 15 0.00870781
+test_zbcon_basic 15 0.00694392
+test_zbdsvd_basic 15 0.00896332
+test_zberb_basic 15 0.00687229
+test_zbserr_basic 15 0.00665393
+test_zcon2_basic 15 0.00799381
+test_zcon3_basic 15 0.00797938
+test_zconst_basic 15 0.00757637
+test_zdetnrm_basic 15 0.00723483
+test_zdgmm_basic 15 0.00811308
+test_zdrscl_basic 15 0.00686392
+test_zgbmvx_basic 15 0.0080918
+test_zgdmm_basic 15 0.00678687
+test_zgejp_basic 15 0.0095482
+test_zgelss2_basic 15 0.0083178
+test_zgelsy_basic 15 0.00662406
+test_zgemm_batch_basic 15 0.00636377
+test_zgesdd_basic 15 0.00829065
+test_zgrow_basic 15 0.00670977
+test_zgrowf_basic 15 0.00691988
+test_zgycon_basic 15 0.00624291
+test_zheevd_basic 15 0.00853431
+test_zheevx_basic 15 0.00882844
+test_zhegv_basic 15 0.00751608
+test_zhegvd_basic 15 0.00782563
+test_zhegvx_basic 15 0.00869428
+test_zhemmx_basic 15 0.00916603
+test_zhemv2_basic 15 0.00805905
+test_zher2kx_basic 15 0.00883362
+test_zherkx_basic 15 0.00745602
+test_zhesvx_basic 15 0.00679146
+test_zla_gbamv_basic 15 0.00670447
+test_zlacgv_basic 15 0.00722573
+test_zlacn2_basic 15 0.00888743
+test_zlacon_basic 15 0.00848598
+test_zlacpy_basic 15 0.00893286
+test_zlacrm_basic 15 0.0117256
+test_zlacrt_basic 15 0.0067743
+test_zladiv_basic 15 0.0106445
+test_zlaein_basic 15 0.00797646
+test_zlaesy_basic 15 0.00728796
+test_zlaexc_basic 15 0.00877268
+test_zlagge_basic 15 0.00630494
+test_zlags2_basic 15 0.00761055
+test_zlagsy_basic 15 0.00928979
+test_zlagtf_basic 15 0.00718026
+test_zlagtm_basic 15 0.0108973
+test_zlagts_basic 15 0.00897739
+test_zlagv2_basic 15 0.00801145
+test_zlahb_basic 15 0.00819784
+test_zlahr2_basic 15 0.00958984
+test_zlahrd_basic 15 0.00873626
+test_zlaic1_basic 15 0.00929887
+test_zlangb_basic 15 0.00769165
+test_zlange_basic 15 0.00730941
+test_zlangt_basic 15 0.00737587
+test_zlanhb_basic 15 0.00742833
+test_zlanhe_basic 15 0.00811216
+test_zlanhp_basic 15 0.0077617
+test_zlanhs_basic 15 0.00806013
+test_zlansb_basic 15 0.00892208
+test_zlansp_basic 15 0.00763586
+test_zlansy_basic 15 0.00766055
+test_zlantb_basic 15 0.00758147
+test_zlantp_basic 15 0.00853552
+test_zlantr_basic 15 0.00744532
+test_zlapmt_basic 15 0.00846287
+test_zlaqgb_basic 15 0.00892102
+test_zlaqge_basic 15 0.00839663
+test_zlaqhe_basic 15 0.00766063
+test_zlaqhp_basic 15 0.00762357
+test_zlaqp2_basic 15 0.00682438
+test_zlaqps_basic 15 0.00812242
+test_zlaqsb_basic 15 0.00843966
+test_zlaqsp_basic 15 0.00900148
+test_zlaqsy_basic 15 0.00863279
+test_zlarf_basic 15 0.00745767
+test_zlarfb_basic 15 0.00679438
+test_zlarfg_basic 15 0.00844808
+test_zlarft_basic 15 0.00861129
+test_zlarfx_basic 15 0.00792354
+test_zlargv_basic 15 0.00875409
+test_zlarnt_basic 15 0.0093779
+test_zlarnv_basic 15 0.00673753
+test_zlarrl_basic 15 0.0087031
+test_zlarrm_basic 15 0.00923962
+test_zlartg_basic 15 0.00848069
+test_zlartv_basic 15 0.00912226
+test_zlarz_basic 15 0.00742471
+test_zlarzb_basic 15 0.00752219
+test_zlarzt_basic 15 0.00692363
+test_zlas2_basic 15 0.00801076
+test_zlascl_basic 15 0.00770532
+test_zlaset_basic 15 0.00776803
+test_zlassq_basic 15 0.00769285
+test_zlaswp_basic 15 0.00695623
+test_zlasy2_basic 15 0.00750652
+test_zlatbs_basic 15 0.00792266
+test_zlatdf_basic 15 0.00741149
+test_zlatps_basic 15 0.00707367
+test_zlatrd_basic 15 0.00793597
+test_zlatrs_basic 15 0.00995056
+test_zlatrz_basic 15 0.00674981
+test_zlauu2_basic 15 0.00735882
+test_zlauum_basic 15 0.00686133
+test_zlay2_basic 15 0.00754501
+test_zmlh_basic 15 0.00669036
+test_zmlm_basic 15 0.00789649
+test_zmlr_basic 15 0.00810086
+test_znstb_basic 15 0.00940092
+test_zpcon_basic 15 0.00745573
+test_zpertb_basic 15 0.00743322
+test_zpivot_basic 15 0.0069241
+test_zpivstr_basic 15 0.00714201
+test_zprec_basic 15 0.007392
+test_zrcond_basic 15 0.00609963
+test_zsymmx_basic 15 0.00936491
+test_zsyr2kx_basic 15 0.00874789
+test_zsyrkx_basic 15 0.00740115
+test_zsysvx_basic 15 0.00775774
+test_ztbmv2_basic 15 0.00669262
+test_ztgex2_basic 15 0.00735001
+test_ztol_basic 15 0.00735826
+test_ztoleq_basic 15 0.00726825
+test_ztpmv2_basic 15 0.00751014
+test_ztrsm_ex_basic 15 0.00692267
+test_ztzrqf_basic 15 0.00844935
+test_zunm2r_basic 15 0.00817697
+test_zunmlq3_basic 15 0.00856523
+test_carno_basic 15 0.0068876
+test_cbdqri_basic 15 0.00695582
+test_cbdsqr_basic 15 0.00730346
+test_ccher1_basic 15 0.00695715
+test_ccher2_basic 15 0.00730126
+test_ccycl_basic 15 0.00686783
+test_cgbcon_basic 15 0.00919932
+test_cgbequ_basic 13 0.00266465
+test_cgbrfs_basic 15 0.00777122
+test_cgbtrf_basic 15 0.00778056
+test_cgbtrs_basic 15 0.00930887
+test_cgbtrs_new_basic 15 0.00751665
+test_cgebak_basic 13 0.00203548
+test_cgebal_basic 13 0.00269542
+test_cgebd2_basic 15 0.00771713
+test_cgebrd_basic 15 0.00933109
+test_cgecon_basic 13 0.00278534
+test_cgeequ_basic 13 0.00193027
+test_cgees_basic 15 0.00663576
+test_cgeev_basic 15 0.00741167
+test_cgehd2_basic 15 0.00925131
+test_cgehrd_basic 15 0.00898633
+test_cgelq2_basic 15 0.00765124
+test_cgelqf_basic 15 0.00753273
+test_cgeql2_basic 15 0.00737061
+test_cgeqlf_basic 15 0.00741674
+test_cgeqp3_basic 15 0.00747563
+test_cgeqpf_basic 15 0.00727401
+test_cgeqrf_basic 15 0.00695036
+test_cgerfs_basic 15 0.00832035
+test_cgerq2_basic 15 0.00824852
+test_cgerqf_basic 15 0.00693206
+test_cgetrf_basic 15 0.00797452
+test_cgetri_basic 15 0.00735015
+test_cgetrs_basic 15 0.00712456
+test_cggbak_basic 15 0.00747902
+test_cggbal_basic 15 0.00796499
+test_cgghrd_basic 15 0.00769381
+test_cgivnm_basic 15 0.00762968
+test_cgtcon_basic 15 0.00834336
+test_cgtrfs_basic 15 0.00818431
+test_cgttrf_basic 15 0.00739305
+test_cgttrs_basic 15 0.00770388
+test_chbtrf_basic 15 0.00918962
+test_checon_basic 15 0.00662377
+test_cheev_basic 15 0.00867197
+test_chegst_basic 15 0.00851112
+test_cherfs_basic 15 0.00683422
+test_chetrd_basic 15 0.00865349
+test_chetrf_basic 15 0.00949729
+test_chetrf_rook_basic 15 0.0070817
+test_chetri_basic 10 0.0107973
+test_chetrs_basic 15 0.00786878
+test_chgeqz_basic 15 0.00774776
+test_chpcon_basic 15 0.00913235
+test_chprfs_basic 15 0.00991751
+test_chptrf_basic 15 0.0085337
+test_chptri_basic 15 0.00771598
+test_chptrs_basic 15 0.00931142
+test_chqr2_basic 15 0.00791102
+test_chqr_basic 15 0.00849685
+test_chseqr_basic 11 0.0105694
+test_ckry_basic 15 0.00818386
+test_clabrd_basic 15 0.00712439
+test_clahqr_basic 15 0.00644963
+test_clll_basic 15 0.0202943
+test_clu1up_basic 15 0.00638447
+test_cmatexp_basic 15 0.00725673
+test_cmatpow_basic 15 0.00755879
+test_corgbr_basic 15 0.00787613
+test_corghr_basic 15 0.00745728
+test_cormqr_basic 15 0.00764666
+test_cpbcon_basic 15 0.00645498
+test_cpbequ_basic 15 0.00756209
+test_cpbrfs_basic 15 0.00730611
+test_cpbtrf_basic 15 0.00744986
+test_cpbtrs_basic 15 0.00739333
+test_cpmd_basic 15 0.00738497
+test_cpocon_basic 15 0.00698265
+test_cpoequ_basic 15 0.00739316
+test_cpoevd_basic 15 0.00688899
+test_cpoevx_basic 15 0.00776144
+test_cporfs_basic 15 0.00730226
+test_cpotrf_basic 15 0.00690017
+test_cpotri_basic 15 0.00785762
+test_cpotrs_basic 15 0.00767118
+test_cppcon_basic 15 0.00660304
+test_cppequ_basic 15 0.00753891
+test_cpprfs_basic 15 0.00664582
+test_cpptrf_basic 15 0.00681301
+test_cpptri_basic 15 0.00770402
+test_cpptrs_basic 15 0.00796583
+test_cptcon_basic 15 0.00794415
+test_cptrfs_basic 15 0.00791675
+test_cpttrf_basic 15 0.00749422
+test_cpttrs_basic 15 0.00754485
+test_cspcon_basic 15 0.00692497
+test_csprfs_basic 15 0.00688009
+test_csptrf_basic 15 0.00869391
+test_csptri_basic 15 0.0077161
+test_csptrs_basic 15 0.00699147
+test_cstedc_basic 15 0.00767862
+test_cstegr_basic 15 0.00731126
+test_cstein_basic 15 0.0085929
+test_csteqr_basic 15 0.0062017
+test_cstev_order_basic 15 0.00729825
+test_csy2tr_basic 15 0.00811864
+test_csycon_basic 15 0.00770428
+test_csygst_basic 15 0.00767138
+test_csyrfs_basic 15 0.00748948
+test_csytrd_basic 15 0.00697394
+test_csytrf_basic 15 0.00793093
+test_csytrf_rook_basic 15 0.00871133
+test_csytri2_basic 15 0.00732005
+test_csytri_basic 15 0.00670928
+test_csytrs_basic 15 0.00686173
+test_ctbcon_basic 15 0.00772679
+test_ctbrfs_basic 15 0.00693539
+test_ctbtrs_basic 13 0.00249879
+test_ctgevc_basic 15 0.00921366
+test_ctgexc_basic 15 0.00741207
+test_ctgsen_basic 15 0.007221
+test_ctgsja_basic 15 0.00833162
+test_ctgsna_basic 15 0.00675185
+test_ctgsy2_basic 15 0.00726357
+test_ctgsyl_basic 15 0.00895002
+test_ctpcon_basic 15 0.00885822
+test_ctprfs_basic 15 0.00608787
+test_ctptri_basic 15 0.00829604
+test_ctptrs_basic 13 0.0035368
+test_ctr2sy_basic 15 0.00942762
+test_ctrcon_basic 13 0.00288406
+test_ctrevc_basic 15 0.00869985
+test_ctrexc_basic 15 0.00713429
+test_ctrfs_basic 15 0.00678505
+test_ctrord_basic 15 0.0075981
+test_ctrrfs_basic 15 0.00893362
+test_ctrsen_basic 15 0.00884561
+test_ctrtri_basic 15 0.00785476
+test_ctrtrs_basic 15 0.00725244
+test_ctzrzf_basic 15 0.00963618
+test_cung2l_basic 15 0.00701122
+test_cungbr_basic 15 0.0106603
+test_cunghr_basic 15 0.00673761
+test_cungl2_basic 15 0.00798867
+test_cunglq_basic 15 0.00742226
+test_cungql_basic 15 0.00840678
+test_cungqr_basic 15 0.0069059
+test_cungr2_basic 15 0.00775577
+test_cungrq_basic 15 0.00793257
+test_cungtr_basic 15 0.0115181
+test_cunmbr_basic 15 0.00810758
+test_cunmhr_basic 15 0.00767985
+test_cunmlq_basic 15 0.00923822
+test_cunmql_basic 15 0.00764443
+test_cunmqr_basic 15 0.00767398
+test_cunmr3_basic 15 0.00900456
+test_cunmrq_basic 15 0.00741743
+test_cunmrz_basic 15 0.00732515
+test_cwilk_basic 15 0.00733275
+test_cyrfs_basic 15 0.00740579
+test_darno_basic 15 0.00687926
+test_dbdqri_basic 15 0.00740743
+test_dbdsdc_basic 15 0.00840353
+test_dbdsqr_basic 15 0.00818504
+test_dcher1_basic 15 0.00850346
+test_dcher2_basic 15 0.0077526
+test_dconvt_basic 15 0.00845158
+test_dconvx_basic 15 0.00741093
+test_dcycl_basic 15 0.00683562
+test_dgbcon_basic 15 0.00852755
+test_dgbequ_basic 13 0.00340454
+test_dgbrfs_basic 15 0.00782646
+test_dgbsv_basic 15 0.00793507
+test_dgbsvx_basic 15 0.00667223
+test_dgbtrf_basic 15 0.00745195
+test_dgbtrs_basic 15 0.00764117
+test_dgebak_basic 13 0.00340173
+test_dgebal_basic 13 0.00165398
+test_dgebd2_basic 15 0.00766397
+test_dgebrd_basic 15 0.00685701
+test_dgecon_basic 13 0.00220622
+test_dgeequ_basic 13 0.00226122
+test_dgeesx_basic 15 0.00739234
+test_dgeev2_basic 15 0.00706906
+test_dgeev3_basic 15 0.00701548
+test_dgeevx_basic 15 0.0067466
+test_dgefsx_basic 15 0.00751227
+test_dgehd2_basic 15 0.00902538
+test_dgehrd_basic 15 0.00812732
+test_dgejp_basic 15 0.00744601
+test_dgelq2_basic 15 0.0080344
+test_dgelqf_basic 15 0.00938957
+test_dgemqrt_basic 15 0.00749507
+test_dgeqf2_basic 15 0.00938467
+test_dgeqfb_basic 15 0.0081891
+test_dgeql2_basic 15 0.00763125
+test_dgeqlf_basic 15 0.00943402
+test_dgeqp3_basic 15 0.00828688
+test_dgeqpf_basic 15 0.00639267
+test_dgeqpx_basic 15 0.00980275
+test_dgeqr2_basic 15 0.00868626
+test_dgeqrf_basic 15 0.00740453
+test_dgeqrt3_basic 15 0.00627669
+test_dgeqrt_basic 15 0.00565459
+test_dgerfs_basic 15 0.00917933
+test_dgerq2_basic 15 0.0069207
+test_dgerqf_basic 15 0.00779657
+test_dgesex_basic 15 0.00779276
+test_dgesve_basic 15 0.00919152
+test_dgesveq_basic 15 0.00749204
+test_dgesvx_basic 15 0.0085635
+test_dgetf2_basic 15 0.00985663
+test_dgetfb_basic 15 0.00778776
+test_dgetrf_basic 15 0.00725452
+test_dgetri_basic 10 0.010742
+test_dgetrs_basic 15 0.00734075
+test_dggbak_basic 15 0.00748544
+test_dggbal_basic 15 0.00828365
+test_dggesx_basic 15 0.00688621
+test_dggev2_basic 15 0.00655534
+test_dggev3_basic 15 0.00737068
+test_dggev_basic 15 0.00878023
+test_dggevx_basic 15 0.00718311
+test_dgghrd_basic 15 0.00745865
+test_dggqrf_basic 15 0.00784555
+test_dggrqf_basic 15 0.00841759
+test_dggsvd_basic 15 0.0071722
+test_dggsvp_basic 15 0.00735572
+test_dgivnm_basic 15 0.00796568
+test_dgtcon_basic 15 0.00740769
+test_dgtrfs_basic 15 0.00693877
+test_dgtsv_basic 15 0.0040256
+test_dgtsvx_basic 15 0.0115891
+test_dgttrf_basic 15 0.0073385
+test_dgttrs_basic 15 0.00671719
+test_dhetrd_basic 15 0.00727384
+test_dhgeqz_basic 15 0.00717764
+test_dhqr2_basic 15 0.00743507
+test_dhqr_basic 15 0.00747194
+test_dhseqr_basic 10 0.00939807
+test_dkry_basic 15 0.00777372
+test_dlabrd_basic 15 0.0070243
+test_dlaed0_basic 15 0.00751844
+test_dlaed1_basic 15 0.00793861
+test_dlaed2_basic 15 0.00752865
+test_dlaed3_basic 15 0.00819478
+test_dlaed4_basic 15 0.00746941
+test_dlaed5_basic 15 0.00737657
+test_dlaed6_basic 15 0.00698039
+test_dlaed7_basic 15 0.00664841
+test_dlaed8_basic 15 0.0069584
+test_dlaed9_basic 15 0.00937943
+test_dlaed_basic 15 0.00626795
+test_dlage_basic 15 0.0095322
+test_dlagy_basic 15 0.00907777
+test_dlahqr_basic 15 0.00692236
+test_dlahr2_basic 15 0.0078549
+test_dlahrd_basic 15 0.00686377
+test_dlaidx_basic 15 0.00720199
+test_dlaln2_basic 15 0.00698763
+test_dlals0_basic 15 0.00735679
+test_dlalsa2_basic 15 0.00958123
+test_dlalsa_basic 15 0.00564438
+test_dlalsd_basic 15 0.00740661
+test_dlanb_basic 15 0.00819432
+test_dlange_basic 10 0.0106077
+test_dlangs_basic 15 0.00639939
+test_dlanhs_basic 15 0.00679237
+test_dlanp_basic 15 0.00687254
+test_dlans_basic 15 0.00867011
+test_dlant_basic 15 0.00910648
+test_dlaqhb_basic 15 0.0072086
+test_dlaqps_basic 15 0.00704383
+test_dlaqtr_basic 15 0.00925972
+test_dlarf_basic 15 0.00711129
+test_dlarfb_basic 15 0.00871932
+test_dlarfg_basic 15 0.00738583
+test_dlarfp_basic 15 0.00676073
+test_dlarft_basic 15 0.00634915
+test_dlarfx_basic 15 0.00743639
+test_dlarfy_basic 15 0.00913457
+test_dlargv_basic 15 0.00747997
+test_dlarrf_basic 15 0.0073912
+test_dlartv_basic 15 0.00722263
+test_dlasd0_basic 15 0.0095368
+test_dlasd1_basic 15 0.00796351
+test_dlasd2_basic 15 0.00684961
+test_dlasd3_basic 15 0.00700668
+test_dlasd4_basic 15 0.00636254
+test_dlasda_basic 15 0.0088191
+test_dlasdq_basic 15 0.00680427
+test_dlasdt_basic 15 0.00796798
+test_dlasdx_basic 15 0.00701069
+test_dlasq1_basic 15 0.00806951
+test_dlasq2_basic 15 0.00793887
+test_dlasq3_basic 15 0.00855883
+test_dlasq_basic 15 0.00677936
+test_dlasr_basic 15 0.00628107
+test_dlassq2_basic 15 0.00664144
+test_dlasv2_basic 10 0.0109417
+test_dlasv3_basic 15 0.00696571
+test_dlasv4_basic 15 0.00678031
+test_dlasv_basic 15 0.00839515
+test_dlasvc_basic 15 0.00628935
+test_dlll_basic 15 0.00578064
+test_dlu1up_basic 15 0.00824644
+test_dmatexp_basic 15 0.00690922
+test_dmatpow_basic 15 0.00785427
+test_dorber_basic 15 0.00721547
+test_dorg2l_basic 15 0.00621675
+test_dorgbd_basic 15 0.00918405
+test_dorgbr_basic 15 0.00910985
+test_dorghr_basic 15 0.00727424
+test_dorgl2_basic 15 0.00828873
+test_dorglq_basic 15 0.0072028
+test_dorgql_basic 15 0.00736694
+test_dorgqr_basic 15 0.00823455
+test_dorgr2_basic 15 0.00930012
+test_dorgrq_basic 15 0.00978774
+test_dorgtr_basic 15 0.00801703
+test_dormbr_basic 15 0.00709554
+test_dormhr_basic 15 0.00839934
+test_dormlq_basic 15 0.00813685
+test_dormql_basic 15 0.00848416
+test_dormqr_basic 15 0.00773618
+test_dormr3_basic 15 0.00771747
+test_dormrq_basic 15 0.00741677
+test_dormrz_basic 15 0.00699811
+test_dormtr_basic 15 0.00754511
+test_dpbcon_basic 15 0.008081
+test_dpbequ_basic 15 0.00861721
+test_dpbrfs_basic 15 0.00772547
+test_dpbtrf_basic 15 0.00749258
+test_dpbtrs_basic 15 0.00683658
+test_dpmd_basic 15 0.00747644
+test_dpocon_basic 13 0.00167271
+test_dpoequ_basic 15 0.00825492
+test_dpoevd_basic 15 0.00744636
+test_dpoevx_basic 15 0.0078691
+test_dporfs_basic 15 0.00852164
+test_dportr_basic 15 0.0077615
+test_dposvx_basic 15 0.0111139
+test_dpotf2_basic 15 0.00921439
+test_dpotf3_basic 15 0.00878027
+test_dpotfb_basic 15 0.00724692
+test_dpotrc_basic 15 0.00657366
+test_dpotrf_basic 15 0.00952937
+test_dpotri_basic 15 0.008064
+test_dpotrs_basic 15 0.00946752
+test_dppcon_basic 15 0.00993194
+test_dppequ_basic 15 0.0128225
+test_dpprfs_basic 15 0.00640851
+test_dpptrf_basic 15 0.00687721
+test_dpptri_basic 15 0.00740404
+test_dpptrs_basic 15 0.00765763
+test_dptcon_basic 15 0.00724219
+test_dptrfs_basic 15 0.00818134
+test_dpttrf_basic 15 0.0061866
+test_dpttrs_basic 15 0.00717858
+test_dsbtrf_basic 15 0.00688976
+test_dspcon_basic 15 0.00715249
+test_dsprfs_basic 15 0.00806938
+test_dsptrf_basic 15 0.00739943
+test_dsptri_basic 15 0.00808287
+test_dsptrs_basic 15 0.00808509
+test_dstebz_basic 15 0.00731548
+test_dstedc_basic 15 0.00749626
+test_dstegr_basic 15 0.01047
+test_dstein_basic 15 0.00738257
+test_dsteqr_basic 15 0.00788061
+test_dsterf_basic 15 0.00741692
+test_dstev2_basic 15 0.00732892
+test_dstev3_basic 15 0.00901275
+test_dstev_basic 15 0.0078506
+test_dstev_order_basic 15 0.0075585
+test_dstevd_basic 15 0.0070169
+test_dstevr_basic 15 0.00942257
+test_dstevx_basic 15 0.00916633
+test_dstr2sy_basic 15 0.00751612
+test_dsy2tr_basic 15 0.00796471
+test_dsycon_basic 15 0.00699756
+test_dsyev2_basic 15 0.00695151
+test_dsyev_basic 15 0.00920715
+test_dsyevd_basic 15 0.00727148
+test_dsyevr_basic 15 0.00675719
+test_dsyevx_basic 15 0.00838587
+test_dsygst_basic 15 0.00797496
+test_dsyrfs_basic 15 0.00665984
+test_dsytf2_basic 15 0.00717752
+test_dsytrd_basic 15 0.00780936
+test_dsytrf_basic 15 0.00737026
+test_dsytrf_rook_basic 15 0.00819658
+test_dsytri2_basic 15 0.00784296
+test_dsytri_basic 15 0.00760315
+test_dsytrs_basic 15 0.0081123
+test_dtbcon_basic 13 0.0023099
+test_dtbrfs_basic 15 0.00855928
+test_dtbtrs_basic 13 0.00242848
+test_dtgevc_basic 15 0.00863663
+test_dtgexc_basic 15 0.00739583
+test_dtgsen_basic 15 0.00794453
+test_dtgsja_basic 15 0.00589504
+test_dtgsna_basic 15 0.00906837
+test_dtgsy2_basic 15 0.00886053
+test_dtgsyl_basic 15 0.00793332
+test_dtiequ_basic 15 0.00664765
+test_dtorhr_basic 15 0.00851983
+test_dtpcon_basic 13 0.00179792
+test_dtprfs_basic 15 0.00811613
+test_dtptri_basic 15 0.00692887
+test_dtptrs_basic 13 0.00243626
+test_dtr2sy_basic 15 0.00826822
+test_dtrcon_basic 13 0.00243659
+test_dtrevc_basic 15 0.00615491
+test_dtrexc_basic 15 0.00687064
+test_dtrfs_basic 15 0.00731363
+test_dtrord_basic 15 0.00785585
+test_dtrrfs_basic 15 0.00633192
+test_dtrsen_basic 15 0.00662739
+test_dtrtf2_basic 15 0.00747956
+test_dtrtri_basic 15 0.00669115
+test_dtrtrs_basic 15 0.00822256
+test_dtzrzf_basic 15 0.00768037
+test_dwilk_basic 15 0.00750427
+test_dyequ_basic 15 0.00737668
+test_orgqr_ref_basic 15 0.00684318
+test_ormqr_ref_basic 15 0.00909612
+test_sarno_basic 15 0.00698695
+test_sbdqri_basic 15 0.0068324
+test_sbdsdc_basic 15 0.00651788
+test_sbdsqr_basic 15 0.00818005
+test_scher1_basic 15 0.00805645
+test_scher2_basic 15 0.00772392
+test_sconvt_basic 15 0.00731639
+test_sconvx_basic 15 0.00620787
+test_scycl_basic 15 0.00641819
+test_sgbcon_basic 15 0.00617671
+test_sgbequ_basic 13 0.00177091
+test_sgbrfs_basic 15 0.00743829
+test_sgbsv_basic 15 0.00685472
+test_sgbsvx_basic 15 0.00637899
+test_sgbtrf_basic 15 0.00573033
+test_sgbtrs_basic 15 0.00733904
+test_sgebak_basic 13 0.00229808
+test_sgebal_basic 13 0.00226638
+test_sgebd2_basic 15 0.00757682
+test_sgebrd_basic 15 0.00897971
+test_sgecon_basic 13 0.00166818
+test_sgeequ_basic 13 0.00228586
+test_sgeesx_basic 15 0.00636573
+test_sgeev2_basic 15 0.00747573
+test_sgeev3_basic 15 0.00679358
+test_sgeevx_basic 15 0.00954819
+test_sgefsx_basic 15 0.00642855
+test_sgehd2_basic 15 0.00862191
+test_sgehrd_basic 15 0.0205338
+test_sgejp_basic 15 0.00802835
+test_sgelq2_basic 15 0.00664203
+test_sgelqf_basic 15 0.00734045
+test_sgemqrt_basic 15 0.0103392
+test_sgeqf2_basic 15 0.00749736
+test_sgeqfb_basic 15 0.00700017
+test_sgeql2_basic 15 0.00690603
+test_sgeqlf_basic 15 0.00745171
+test_sgeqp3_basic 15 0.0096071
+test_sgeqpf_basic 15 0.00921241
+test_sgeqpx_basic 15 0.00736461
+test_sgeqr2_basic 15 0.00941235
+test_sgeqrf_basic 15 0.00863133
+test_sgeqrt3_basic 15 0.00831389
+test_sgeqrt_basic 15 0.00868483
+test_sgerfs_basic 15 0.00788423
+test_sgerq2_basic 15 0.00872683
+test_sgerqf_basic 15 0.00775305
+test_sgesex_basic 15 0.00682393
+test_sgesve_basic 15 0.00862649
+test_sgesveq_basic 15 0.0096382
+test_sgesvx_basic 15 0.00770341
+test_sgetf2_basic 15 0.00867866
+test_sgetfb_basic 15 0.0116587
+test_sgetrf_basic 11 0.0107
+test_sgetri_basic 10 0.0111589
+test_sgetrs_basic 15 0.00723344
+test_sggbak_basic 15 0.0077112
+test_sggbal_basic 15 0.00629935
+test_sggesx_basic 15 0.00803835
+test_sggev2_basic 15 0.00619525
+test_sggev3_basic 15 0.00724944
+test_sggev_basic 15 0.00687834
+test_sggevx_basic 15 0.00731273
+test_sgghrd_basic 15 0.00683234
+test_sggqrf_basic 15 0.00745664
+test_sggrqf_basic 15 0.0117142
+test_sggsvd_basic 15 0.0085622
+test_sggsvp_basic 15 0.00818245
+test_sgivnm_basic 15 0.00723363
+test_sgtcon_basic 15 0.00638948
+test_sgtrfs_basic 15 0.00865773
+test_sgtsv_basic 15 0.00640199
+test_sgtsvx_basic 15 0.00819195
+test_sgttrf_basic 15 0.00677817
+test_sgttrs_basic 15 0.00742717
+test_sherfs_basic 15 0.00694496
+test_shetrd_basic 15 0.00714307
+test_shgeqz_basic 15 0.00715464
+test_shprfs_basic 15 0.00746214
+test_shqr2_basic 15 0.00702939
+test_shqr_basic 15 0.00661422
+test_shseqr_basic 10 0.00911457
+test_skry_basic 15 0.00749518
+test_slabrd_basic 15 0.00652856
+test_slaed0_basic 15 0.00678795
+test_slaed1_basic 15 0.00664254
+test_slaed2_basic 15 0.00664387
+test_slaed3_basic 15 0.00738487
+test_slaed4_basic 15 0.00673236
+test_slaed5_basic 15 0.00840231
+test_slaed6_basic 15 0.00698528
+test_slaed7_basic 15 0.0087962
+test_slaed8_basic 15 0.00808831
+test_slaed9_basic 15 0.0074918
+test_slaed_basic 15 0.00772086
+test_slage_basic 15 0.00866623
+test_slagy_basic 15 0.00785683
+test_slahqr_basic 15 0.00790498
+test_slahr2_basic 15 0.00711319
+test_slahrd_basic 15 0.00802252
+test_slaidx_basic 15 0.00739325
+test_slaln2_basic 15 0.00665856
+test_slals0_basic 15 0.00742082
+test_slalsa2_basic 15 0.00867559
+test_slalsa_basic 15 0.00838862
+test_slalsd_basic 15 0.00774904
+test_slanb_basic 15 0.00863553
+test_slange_basic 10 0.0101404
+test_slangs_basic 15 0.0068809
+test_slanhs_basic 15 0.00780757
+test_slanp_basic 15 0.00682704
+test_slans_basic 15 0.00688091
+test_slant_basic 15 0.00785336
+test_slaqhb_basic 15 0.00688148
+test_slaqps_basic 15 0.0088171
+test_slaqtr_basic 15 0.00887169
+test_slarf_basic 15 0.00907025
+test_slarfb_basic 15 0.0068676
+test_slarfg_basic 15 0.00920366
+test_slarfp_basic 15 0.00617343
+test_slarft_basic 15 0.00883325
+test_slarfx_basic 15 0.00751153
+test_slarfy_basic 15 0.00920087
+test_slargv_basic 15 0.00786861
+test_slarrf_basic 15 0.00907861
+test_slartv_basic 15 0.0079263
+test_slasd0_basic 15 0.00687538
+test_slasd1_basic 15 0.00739793
+test_slasd2_basic 15 0.00863146
+test_slasd3_basic 15 0.0067478
+test_slasd4_basic 15 0.00964468
+test_slasda_basic 15 0.00886957
+test_slasdq_basic 15 0.00634318
+test_slasdt_basic 15 0.00876096
+test_slasdx_basic 15 0.00776881
+test_slasq1_basic 15 0.00822631
+test_slasq2_basic 15 0.00748391
+test_slasq3_basic 15 0.00889713
+test_slasq_basic 15 0.00741239
+test_slasr_basic 15 0.00698502
+test_slassq2_basic 15 0.00749262
+test_slasv2_basic 10 0.0117207
+test_slasv3_basic 15 0.00946892
+test_slasv4_basic 15 0.00686655
+test_slasv_basic 15 0.00778909
+test_slasvc_basic 15 0.00798813
+test_slll_basic 15 0.00840823
+test_slu1up_basic 15 0.00669316
+test_smatexp_basic 15 0.00845881
+test_smatpow_basic 15 0.00731075
+test_sorber_basic 15 0.00691551
+test_sorg2l_basic 15 0.00822612
+test_sorgbd_basic 15 0.00945961
+test_sorgbr_basic 15 0.00687229
+test_sorghr_basic 15 0.00733099
+test_sorgl2_basic 15 0.00773597
+test_sorglq_basic 15 0.00700166
+test_sorgql_basic 15 0.0080003
+test_sorgqr_basic 15 0.00665599
+test_sorgr2_basic 15 0.00752816
+test_sorgrq_basic 15 0.00743059
+test_sorgtr_basic 15 0.0075062
+test_sormbr_basic 15 0.00662034
+test_sormhr_basic 15 0.00689241
+test_sormlq_basic 15 0.0087693
+test_sormql_basic 15 0.00717561
+test_sormqr_basic 10 0.0101111
+test_sormr3_basic 15 0.0462677
+test_sormrq_basic 15 0.00686128
+test_sormrz_basic 15 0.00867103
+test_sormtr_basic 15 0.00745857
+test_spbcon_basic 15 0.0109894
+test_spbequ_basic 15 0.00905082
+test_spbrfs_basic 15 0.00779778
+test_spbtrf_basic 15 0.00685191
+test_spbtrs_basic 15 0.0080124
+test_spmd_basic 15 0.00672164
+test_spocon_basic 13 0.00227432
+test_spoequ_basic 15 0.00804612
+test_spoevd_basic 15 0.00660159
+test_spoevx_basic 15 0.00942808
+test_sporfs_basic 15 0.00715084
+test_sportr_basic 15 0.00773406
+test_sposvx_basic 15 0.00786984
+test_spotf2_basic 15 0.00897313
+test_spotf3_basic 15 0.00814096
+test_spotfb_basic 15 0.00782788
+test_spotrc_basic 15 0.00746057
+test_spotrf_basic 16 0.00773054
+test_spotri_basic 15 0.00733457
+test_spotrs_basic 15 0.00830825
+test_sppcon_basic 15 0.00942905
+test_sppequ_basic 15 0.0104374
+test_spprfs_basic 15 0.00718924
+test_spptrf_basic 15 0.00949654
+test_spptri_basic 15 0.00690222
+test_spptrs_basic 15 0.00691893
+test_sprfs_basic 15 0.0117793
+test_sptcon_basic 15 0.00740521
+test_spteqr_basic 15 0.00995584
+test_sptrfs_basic 15 0.00718803
+test_spttrf_basic 15 0.00731306
+test_spttrs_basic 15 0.00696009
+test_ssbtrf_basic 15 0.00763242
+test_sspcon_basic 15 0.00783875
+test_ssprfs_basic 15 0.0104049
+test_ssptrf_basic 15 0.00743939
+test_ssptri_basic 15 0.00742672
+test_ssptrs_basic 15 0.00685933
+test_sstebz_basic 15 0.0109409
+test_sstedc_basic 15 0.00734536
+test_sstegr_basic 15 0.00678623
+test_sstein_basic 15 0.00628275
+test_ssteqr_basic 15 0.00605193
+test_ssterf_basic 15 0.00789255
+test_sstev2_basic 15 0.00744809
+test_sstev3_basic 15 0.0105749
+test_sstev_basic 15 0.00685024
+test_sstev_order_basic 15 0.0122068
+test_sstevd_basic 15 0.00751308
+test_sstevr_basic 15 0.00809148
+test_sstevx_basic 15 0.00836
+test_ssy2tr_basic 15 0.00619449
+test_ssycon_basic 15 0.00839738
+test_ssyev2_basic 15 0.00741368
+test_ssyev_basic 15 0.00724646
+test_ssyevd_basic 15 0.00744588
+test_ssyevr_basic 15 0.00684395
+test_ssyevx_basic 15 0.00961321
+test_ssygst_basic 15 0.00734982
+test_ssyrfs_basic 15 0.00890195
+test_ssytf2_basic 15 0.00743031
+test_ssytrd_basic 15 0.00708824
+test_ssytrf_aa_basic 15 0.00732948
+test_ssytrf_basic 15 0.0080032
+test_ssytrf_rook_basic 15 0.00721443
+test_ssytri2_basic 15 0.00594351
+test_ssytri_basic 15 0.00804847
+test_ssytrs_basic 15 0.00742596
+test_stbcon_basic 13 0.00169402
+test_stbrfs_basic 15 0.00847709
+test_stbtrs_basic 13 0.00220142
+test_stgevc_basic 15 0.00855886
+test_stgexc_basic 15 0.0079895
+test_stgsen_basic 15 0.00889894
+test_stgsja_basic 15 0.00608392
+test_stgsna_basic 15 0.0114372
+test_stgsy2_basic 15 0.00682881
+test_stgsyl_basic 15 0.00691921
+test_stiequ_basic 15 0.00877731
+test_storhr_basic 15 0.00767618
+test_stpcon_basic 13 0.00216581
+test_stprfs_basic 15 0.00710788
+test_stptri_basic 15 0.00733147
+test_stptrs_basic 13 0.00163137
+test_str2sy_basic 15 0.0088503
+test_strcon_basic 13 0.00227602
+test_strevc_basic 15 0.00832205
+test_strexc_basic 15 0.00706169
+test_strfs_basic 15 0.00822439
+test_strord_basic 15 0.00734358
+test_strrfs_basic 15 0.00612809
+test_strsen_basic 15 0.00736419
+test_strtf2_basic 15 0.00800839
+test_strtri_basic 15 0.0064743
+test_strtrs_basic 15 0.00748452
+test_stzrzf_basic 15 0.0392649
+test_swilk_basic 15 0.00827515
+test_syequ_basic 15 0.00755048
+test_syrfs_basic 15 0.00646039
+test_zarno_basic 15 0.00640678
+test_zbdqri_basic 15 0.00793093
+test_zbdsqr_basic 15 0.00734809
+test_zcher1_basic 15 0.00801464
+test_zcher2_basic 15 0.00684981
+test_zcycl_basic 15 0.00713316
+test_zgbcon_basic 15 0.00771536
+test_zgbequ_basic 13 0.00227025
+test_zgbrfs_basic 15 0.00715932
+test_zgbtrf_basic 15 0.00699954
+test_zgbtrs_basic 15 0.00624565
+test_zgebak_basic 13 0.00171254
+test_zgebal_basic 13 0.0021888
+test_zgebd2_basic 15 0.0082206
+test_zgebrd_basic 15 0.00847253
+test_zgecon_basic 13 0.00211478
+test_zgeequ_basic 13 0.00155388
+test_zgees_basic 15 0.00746907
+test_zgeev_basic 15 0.0074068
+test_zgehd2_basic 15 0.0071577
+test_zgehrd_basic 15 0.00869871
+test_zgelq2_basic 15 0.00656721
+test_zgelqf_basic 15 0.00746799
+test_zgeql2_basic 15 0.00903861
+test_zgeqlf_basic 15 0.00860948
+test_zgeqp3_basic 15 0.00726117
+test_zgeqpf_basic 15 0.00742993
+test_zgeqrf_basic 15 0.00728975
+test_zgerfs_basic 15 0.00742291
+test_zgerq2_basic 15 0.00661972
+test_zgerqf_basic 15 0.00677082
+test_zgesvd_basic 15 0.00794735
+test_zgetrf_basic 15 0.00738711
+test_zgetri_basic 15 0.00641389
+test_zgetrs_basic 15 0.00746124
+test_zggbak_basic 15 0.00797734
+test_zggbal_basic 15 0.00862162
+test_zgghrd_basic 15 0.00785951
+test_zgivnm_basic 15 0.00760044
+test_zgtcon_basic 15 0.00873515
+test_zgtrfs_basic 15 0.00736348
+test_zgttrf_basic 15 0.00797692
+test_zgttrs_basic 15 0.00749064
+test_zhbtrf_basic 15 0.00657899
+test_zhecon_basic 15 0.00747092
+test_zheev_basic 15 0.00699365
+test_zhegst_basic 15 0.00765452
+test_zherfs_basic 15 0.00727764
+test_zhetrd_basic 15 0.00622143
+test_zhetrf_basic 15 0.00733707
+test_zhetrf_rook_basic 15 0.00677234
+test_zhetri_basic 15 0.0104289
+test_zhetrs_basic 15 0.00575964
+test_zhgeqz_basic 15 0.00829088
+test_zhpcon_basic 15 0.00660166
+test_zhprfs_basic 15 0.00880648
+test_zhptrf_basic 15 0.00789275
+test_zhptri_basic 15 0.00732416
+test_zhptrs_basic 15 0.00689218
+test_zhqr2_basic 15 0.0088482
+test_zhqr_basic 15 0.00843061
+test_zhseqr_basic 11 0.00908579
+test_zkry_basic 15 0.0101365
+test_zlabrd_basic 15 0.00682914
+test_zlahqr_basic 15 0.00637321
+test_zlll_basic 15 0.0065825
+test_zlu1up_basic 15 0.00728256
+test_zmatexp_basic 15 0.0083155
+test_zmatpow_basic 15 0.00730322
+test_zorgbr_basic 15 0.00799368
+test_zorghr_basic 15 0.00647209
+test_zpbcon_basic 15 0.00663123
+test_zpbequ_basic 15 0.00784384
+test_zpbrfs_basic 15 0.00608471
+test_zpbtrf_basic 15 0.00686947
+test_zpbtrs_basic 15 0.00815335
+test_zpmd_basic 15 0.00696554
+test_zpocon_basic 15 0.00806625
+test_zpoequ_basic 15 0.00920426
+test_zpoevd_basic 15 0.00842834
+test_zpoevx_basic 15 0.0071667
+test_zporfs_basic 15 0.00748283
+test_zpotrf_basic 15 0.0239213
+test_zpotri_basic 15 0.00896149
+test_zpotrs_basic 15 0.00732085
+test_zppcon_basic 15 0.00640744
+test_zppequ_basic 15 0.00690798
+test_zpprfs_basic 15 0.00730465
+test_zpptrf_basic 15 0.00754285
+test_zpptri_basic 15 0.00738021
+test_zpptrs_basic 15 0.00837269
+test_zptcon_basic 15 0.00697084
+test_zptrfs_basic 15 0.00827399
+test_zpttrf_basic 15 0.0086264
+test_zpttrs_basic 15 0.00880086
+test_zspcon_basic 15 0.00815494
+test_zsprfs_basic 15 0.00682808
+test_zsptrf_basic 15 0.00718053
+test_zsptri_basic 15 0.00755881
+test_zsptrs_basic 15 0.00628663
+test_zstedc_basic 15 0.00725762
+test_zstegr_basic 15 0.00816846
+test_zstein_basic 15 0.00659374
+test_zsteqr_basic 15 0.00912401
+test_zstev_order_basic 15 0.00637944
+test_zsy2tr_basic 15 0.00799755
+test_zsycon_basic 15 0.00780338
+test_zsygst_basic 15 0.00645398
+test_zsyrfs_basic 15 0.00695021
+test_zsytrd_basic 15 0.00733865
+test_zsytrf_basic 15 0.00612311
+test_zsytrf_rook_basic 15 0.00657256
+test_zsytri_basic 15 0.00838824
+test_zsytrs_basic 15 0.00739362
+test_ztbcon_basic 15 0.00571826
+test_ztbrfs_basic 15 0.00812707
+test_ztbtrs_basic 13 0.00225381
+test_ztgevc_basic 15 0.00673271
+test_ztgexc_basic 15 0.00732394
+test_ztgsen_basic 15 0.00915521
+test_ztgsja_basic 15 0.0066285
+test_ztgsna_basic 15 0.00746729
+test_ztgsy2_basic 15 0.00734817
+test_ztgsyl_basic 15 0.00478709
+test_ztpcon_basic 15 0.00678623
+test_ztprfs_basic 15 0.00719834
+test_ztptri_basic 15 0.00755514
+test_ztptrs_basic 13 0.00240935
+test_ztr2sy_basic 15 0.00710888
+test_ztrcon_basic 13 0.00185292
+test_ztrevc_basic 15 0.00781353
+test_ztrexc_basic 15 0.00681928
+test_ztrfs_basic 15 0.00926352
+test_ztrord_basic 15 0.00680584
+test_ztrrfs_basic 15 0.00766753
+test_ztrsen_basic 15 0.00862335
+test_ztrtri_basic 15 0.00696341
+test_ztrtrs_basic 15 0.00580133
+test_ztzrzf_basic 15 0.00881012
+test_zung2l_basic 15 0.00809615
+test_zungbr_basic 15 0.00640571
+test_zunghr_basic 15 0.0091856
+test_zungl2_basic 15 0.00738449
+test_zunglq_basic 15 0.007176
+test_zungql_basic 15 0.007842
+test_zungqr_basic 15 0.00873544
+test_zungr2_basic 15 0.00842345
+test_zungrq_basic 15 0.0065104
+test_zungtr_basic 15 0.00769797
+test_zunmbr_basic 15 0.00809425
+test_zunmhr_basic 15 0.00607023
+test_zunmlq_basic 15 0.00841997
+test_zunmql_basic 15 0.0077104
+test_zunmqr_basic 15 0.00771061
+test_zunmr3_basic 15 0.00620555
+test_zunmrq_basic 15 0.0075994
+test_zunmrz_basic 15 0.00808756
+test_zwilk_basic 15 0.00716217
+test_zyrfs_basic 15 0.00769049
+test_banded_eigenvalue_ref_basic 16 0.00758565
+test_banded_linear_drivers_ref_basic 15 0.00771521
+test_cbdsdc_basic 15 0.0087014
+test_cgbsv_basic 15 0.00839947
+test_cgbsvx_basic 15 0.00678207
+test_cgeesx_basic 15 0.00786903
+test_cgeevx_basic 15 0.00856183
+test_cgels_basic 15 0.00686289
+test_cgelsd_basic 15 0.00684357
+test_cgelss_basic 15 0.00687294
+test_cgesv_basic 15 0.00915147
+test_cgesvd_basic 10 0.0114983
+test_cgesvx_basic 15 0.006754
+test_cgesvxx_basic 15 0.00775308
+test_cgges_basic 15 0.00924315
+test_cggesx_basic 15 0.0068065
+test_cggev_basic 15 0.00712364
+test_cggevx_basic 15 0.0078516
+test_cggglm_basic 15 0.00776334
+test_cgglse_basic 15 0.00798749
+test_cggsvd3_basic 15 0.00885934
+test_cggsvd_basic 15 0.0068159
+test_cgtsv_basic 15 0.00702839
+test_cgtsvx_basic 15 0.00868813
+test_chbev_basic 15 0.00659741
+test_chbevd_basic 15 0.00776667
+test_chbevx_basic 15 0.00674797
+test_chbgv_basic 15 0.00787933
+test_chbgvd_basic 15 0.0112427
+test_chbgvx_basic 15 0.00753463
+test_cheevr_basic 15 0.00751602
+test_chesv_basic 15 0.00909762
+test_chesvxx_basic 15 0.00679265
+test_chpev_basic 15 0.00788579
+test_chpevd_basic 15 0.00782336
+test_chpevx_basic 15 0.00685084
+test_chpgv_basic 15 0.00763225
+test_chpgvd_basic 15 0.00728775
+test_chpgvx_basic 15 0.00770802
+test_chpsv_basic 15 0.0080267
+test_chpsvx_basic 15 0.0061313
+test_condition_estimation_ref_basic 15 0.00759422
+test_cpbsv_basic 10 0.0104967
+test_cpbsvx_basic 15 0.00740978
+test_cposv_basic 15 0.00727175
+test_cposvx_basic 15 0.00794493
+test_cposvxx_basic 15 0.00722179
+test_cppsv_basic 10 0.0104448
+test_cppsvx_basic 15 0.0065653
+test_cptsv_basic 15 0.00750557
+test_cptsvx_basic 15 0.00822304
+test_cspsv_basic 15 0.0075494
+test_cspsvx_basic 15 0.00933398
+test_csygv_basic 15 0.00748782
+test_csygvd_basic 15 0.00672876
+test_csygvx_basic 15 0.00728536
+test_csysv_basic 15 0.00820056
+test_csysvxx_basic 15 0.0074737
+test_dgees_basic 15 0.00674802
+test_dgelss_basic 15 0.00729712
+test_dgesdd_basic 15 0.00782281
+test_dgesvxx_basic 15 0.00749653
+test_dgges_basic 15 0.00741862
+test_dggglm_basic 15 0.00827456
+test_dgglse_basic 15 0.00736186
+test_dhetd2_basic 15 0.0086064
+test_dpbsv_basic 10 0.0108701
+test_dpbsvx_basic 15 0.00772268
+test_dposvxx_basic 15 0.0069395
+test_dppsv_basic 10 0.00996057
+test_dppsvx_basic 15 0.00787131
+test_dptsv_basic 15 0.00758391
+test_dptsvx_basic 15 0.00645442
+test_dsbev_basic 15 0.00747575
+test_dsbevd_basic 15 0.00659331
+test_dsbevx_basic 15 0.00669285
+test_dsbgv_basic 15 0.00739609
+test_dsbgvd_basic 15 0.00784476
+test_dsbgvx_basic 15 0.00644621
+test_dspev_basic 15 0.0074965
+test_dspevd_basic 15 0.00747311
+test_dspevx_basic 15 0.00625811
+test_dspgv_basic 15 0.00848543
+test_dspgvd_basic 15 0.00691014
+test_dspgvx_basic 15 0.00689559
+test_dspsv_basic 15 0.00676462
+test_dspsvx_basic 15 0.00745008
+test_dsygv_basic 15 0.00735485
+test_dsygvd_basic 15 0.008758
+test_dsygvx_basic 15 0.00804663
+test_dsysv_basic 15 0.00692047
+test_dsysvx_basic 15 0.00785128
+test_dsysvxx_basic 15 0.00692239
+test_dysvx_basic 15 0.00885587
+test_eigenvalue_refinement_ref_basic 10 0.0111801
+test_extra_precise_stubs_basic 15 0.00632214
+test_gbsvx_ref_basic 15 0.00768365
+test_gbtrf_ref_basic 15 0.00763352
+test_gebrd_ref_basic 15 0.00731567
+test_gecon_ref_basic 15 0.00616907
+test_geev_ref_basic 15 0.00635354
+test_geqrf_ref_basic 15 0.00633599
+test_gerfs_ref_basic 15 0.00719519
+test_gesv_ref_basic 15 0.0082399
+test_getrf_ref_basic 15 0.00640889
+test_getri_ref_basic 15 0.00882235
+test_iterative_refinement_ref_basic 15 0.00762195
+test_missing_stubs_basic 15 0.00886357
+test_packed_eigenvalue_ref_basic 16 0.0072842
+test_packed_solvers_ref_basic 15 0.00758409
+test_pocon_ref_basic 15 0.00659167
+test_posv_pbsv_ppsv_impl_basic 15 0.00731463
+test_potrf_ref_basic 15 0.0066121
+test_potri_ref_basic 15 0.00853318
+test_ptsv_ref_basic 15 0.00602615
+test_qr_householder_ref_basic 15 0.00642937
+test_sbev_ref_basic 15 0.00719322
+test_sgees_basic 15 0.00759785
+test_sgelss_basic 15 0.00611648
+test_sgesdd_basic 15 0.0067883
+test_sgesvxx_basic 15 0.00731179
+test_sgges_basic 15 0.0078263
+test_sggglm_basic 15 0.00798801
+test_sgglse_basic 15 0.00679652
+test_shetd2_basic 15 0.00781306
+test_spbsv_basic 10 0.0101943
+test_spbsvx_basic 15 0.00676662
+test_sposvxx_basic 15 0.00742507
+test_sppsv_basic 10 0.0157996
+test_sppsvx_basic 15 0.00936018
+test_spsv_ref_basic 15 0.0087888
+test_sptsv_basic 15 0.00696009
+test_sptsvx_basic 15 0.00766561
+test_ssbev_basic 15 0.00718347
+test_ssbevd_basic 15 0.00695181
+test_ssbevx_basic 15 0.00782869
+test_ssbgv_basic 15 0.00808389
+test_ssbgvd_basic 15 0.00870564
+test_ssbgvx_basic 15 0.00638093
+test_sspev_basic 15 0.00710105
+test_sspevd_basic 15 0.00788994
+test_sspevx_basic 15 0.00948561
+test_sspgv_basic 15 0.00777268
+test_sspgvd_basic 15 0.00984444
+test_sspgvx_basic 15 0.00749942
+test_sspsv_basic 15 0.00917552
+test_sspsvx_basic 15 0.00686545
+test_ssygv_basic 15 0.00728786
+test_ssygvd_basic 15 0.00656412
+test_ssygvx_basic 15 0.0109897
+test_ssysv_basic 15 0.00785334
+test_ssysvx_basic 15 0.00704427
+test_ssysvxx_basic 15 0.0103109
+test_stev_ref_basic 15 0.00813707
+test_syev_ref_basic 15 0.00675684
+test_sysv_ref_basic 15 0.00818513
+test_sysvx_basic 15 0.00842727
+test_sytri_ref_basic 15 0.00700479
+test_tridiagonal_eigen_ref_basic 15 0.00745325
+test_trtri_ref_basic 15 0.00815716
+test_zbdsdc_basic 15 0.00661249
+test_zgbsv_basic 15 0.00720362
+test_zgbsvx_basic 15 0.00630345
+test_zgeesx_basic 15 0.00713453
+test_zgeevx_basic 15 0.00997492
+test_zgels_basic 15 0.00994302
+test_zgelsd_basic 15 0.00797425
+test_zgelss_basic 15 0.00719563
+test_zgesv_basic 15 0.00764493
+test_zgesvx_basic 15 0.00717977
+test_zgesvxx_basic 15 0.010157
+test_zgges_basic 15 0.00928725
+test_zggesx_basic 15 0.00870095
+test_zggev_basic 15 0.00684106
+test_zggevx_basic 15 0.00768723
+test_zggglm_basic 15 0.00587584
+test_zgglse_basic 15 0.00765058
+test_zggsvd3_basic 15 0.00770925
+test_zggsvd_basic 15 0.00679377
+test_zgtsv_basic 15 0.00853522
+test_zgtsvx_basic 15 0.00739459
+test_zhbev_basic 15 0.00669537
+test_zhbevd_basic 15 0.00824601
+test_zhbevx_basic 15 0.00748542
+test_zhbgv_basic 15 0.00742998
+test_zhbgvd_basic 15 0.00671716
+test_zhbgvx_basic 15 0.00878597
+test_zheevr_basic 15 0.00789334
+test_zhesv_basic 15 0.00748275
+test_zhesvxx_basic 15 0.00768745
+test_zhpev_basic 15 0.00841487
+test_zhpevd_basic 15 0.00643168
+test_zhpevx_basic 15 0.00911659
+test_zhpgv_basic 15 0.00879304
+test_zhpgvd_basic 15 0.00690726
+test_zhpgvx_basic 15 0.00667259
+test_zhpsv_basic 15 0.00669741
+test_zhpsvx_basic 15 0.00676004
+test_zpbsv_basic 10 0.0108699
+test_zpbsvx_basic 15 0.047539
+test_zposv_basic 15 0.00731619
+test_zposvx_basic 15 0.00717915
+test_zposvxx_basic 15 0.0075483
+test_zppsv_basic 10 0.01071
+test_zppsvx_basic 15 0.00743987
+test_zptsv_basic 15 0.00863699
+test_zptsvx_basic 15 0.00778597
+test_zspsv_basic 15 0.00781595
+test_zspsvx_basic 15 0.00686481
+test_zsygv_basic 15 0.00742555
+test_zsygvd_basic 15 0.00810652
+test_zsygvx_basic 15 0.00715632
+test_zsysv_basic 15 0.00743274
+test_zsysvxx_basic 15 0.00747083
+test_dgeev_basic 15 0.00882884
+test_dgels_basic 15 0.00745534
+test_dgesv_basic 15 0.00778609
+test_dgesvd_basic 15 0.00772478
+test_dposv_basic 15 0.00808016
+test_sgeev_basic 11 0.00996915
+test_sgels_basic 15 0.00776353
+test_sgesv_basic 15 0.00662421
+test_sgesvd_basic 15 0.00824277
+test_sposv_basic 10 0.0102753
+test_fb_lpgemm_basic 15 0.0077745
+test_fb_lpgemm_extended_ops 15 0.0361513
+test_fb_vmath_explog_basic 15 0.00813839
+test_fb_vmath_generic_ops_basic 15 0.00756106
+test_fb_vmath_hyperbolic_basic 15 0.00826693
+test_fb_vmath_power_basic 15 0.00674668
+test_fb_vmath_special_basic 15 0.00680488
+test_fb_vmath_trig_basic 15 0.00787569
+test_fb_nccl_ops 15 0.00919894
+test_fb_prim_extended_ops 15 0.00959248
+test_fb_reduce_basic 15 0.0061922
+test_fb_scatter_basic 15 0.00672049
+test_fb_sort_basic 15 0.00913745
+test_fb_rng_continuous_basic 15 0.00783079
+test_fb_rng_discrete_basic 15 0.0367048
+test_fb_rng_gaussian_basic 15 0.00726877
+test_fb_rng_generic_ops_basic 15 0.00765174
+test_fb_rng_state_basic 15 0.0080287
+test_fb_rng_uniform_basic 15 0.00749418
+test_scalapack_basic 15 0.00810661
+test_scalapack_pblas_complex_sym 15 0.00788239
+test_scalapack_pc_ops 15 0.00669372
+test_scalapack_pd_ops 15 0.00679045
+test_scalapack_ps_ops 15 0.00853076
+test_scalapack_pz_ops 15 0.00628898
+test_fb_sparse_create_basic 15 0.0232843
+test_fb_sparse_generic_ops_basic 15 0.00827036
+test_fb_sparse_ops_basic 15 0.00871018
+test_fb_sparse_solvers_basic 15 0.010601
+test_fb_sparse_spmv_basic 15 0.00636499
+test_mkl_sparse_ext_basic 15 0.00828112
+test_fb_stats_basic 15 0.00764111
+test_fb_stats_extended_ops 15 0.00804671
+test_fb_tensor_basic 15 0.00667145
+test_fb_tensor_extended_ops 15 0.00727075
+test_fb_gemm_unified_basic 15 0.00988007
+test_fb_norm_unified_basic 15 0.00810933
+test_fb_other_ops_basic 15 0.00749346
+test_fb_reduction_unified_basic 15 0.0092488
 ---
-test_axpby_batch_ext_basic
-test_caxpy_basic
-test_cbatch_basic
-test_ccopy_basic
-test_cdotc_basic
-test_cdotu_basic
-test_cmask_basic
-test_cmax_basic
-test_cmin_basic
-test_cnrm2_basic
-test_cprod_basic
-test_crange_basic
-test_cranges_basic
-test_crot_basic
-test_crotg_basic
-test_cscal_basic
-test_csrot_basic
-test_csscal_basic
-test_cstride_basic
-test_csum_basic
-test_cswap_basic
-test_cvec_op_basic
-test_dasum_basic
-test_daxpy_basic
-test_dbatch_basic
-test_dcopy_basic
-test_ddot_basic
-test_dmask_basic
-test_dmax_basic
-test_dmin_basic
-test_dnrm2_basic
-test_dprod_basic
-test_drange_basic
-test_dranges_basic
-test_drot_basic
-test_drotg_basic
-test_drotm_basic
-test_drotmg_basic
-test_dscal_basic
-test_dsdot_basic
-test_dstride_basic
-test_dsum_basic
-test_dswap_basic
-test_dvec_op_basic
-test_dzasum_basic
-test_dznrm2_basic
-test_icamax_basic
-test_idamax_basic
-test_isamax_basic
-test_izamax_basic
-test_sasum_basic
-test_saxpy_basic
-test_sbatch_basic
-test_scasum_basic
-test_scnrm2_basic
-test_scopy_basic
-test_sdot_basic
-test_sdsdot_basic
-test_smask_basic
-test_smax_basic
-test_smin_basic
-test_snrm2_basic
-test_sprod_basic
-test_srange_basic
-test_sranges_basic
-test_srot_basic
-test_srotg_basic
-test_srotm_basic
-test_srotmg_basic
-test_sscal_basic
-test_sstride_basic
-test_ssum_basic
-test_sswap_basic
-test_svec_op_basic
-test_zaxpy_basic
-test_zbatch_basic
-test_zcopy_basic
-test_zdotc_basic
-test_zdotu_basic
-test_zdrot_basic
-test_zdscal_basic
-test_zmask_basic
-test_zmax_basic
-test_zmin_basic
-test_znrm2_basic
-test_zprod_basic
-test_zrange_basic
-test_zranges_basic
-test_zrot_basic
-test_zrotg_basic
-test_zscal_basic
-test_zstride_basic
-test_zsum_basic
-test_zswap_basic
-test_zvec_op_basic
-test_cgbmv_basic
-test_cgemv_basic
-test_cgerc_basic
-test_cgeru_basic
-test_chbmv_basic
-test_chemv_basic
-test_cher2_basic
-test_cher_basic
-test_chpmv_basic
-test_chpr2_basic
-test_chpr_basic
-test_csbmv_basic
-test_cspmv_basic
-test_cspr2_basic
-test_cspr_basic
-test_csymv_basic
-test_csyr2_basic
-test_csyr_basic
-test_ctbmv_basic
-test_ctbsv_basic
-test_ctpmv_basic
-test_ctpsv_basic
-test_ctrmv_basic
-test_ctrsv_basic
-test_dbmv_basic
-test_dgbmv_basic
-test_dgemv_basic
-test_dger_basic
-test_dhbmv_basic
-test_dher2_basic
-test_dher_basic
-test_dhpmv_basic
-test_dsbmv_basic
-test_dspmv_basic
-test_dspr2_basic
-test_dspr_basic
-test_dsymv_basic
-test_dsyr2_basic
-test_dsyr_basic
-test_dtbmv_basic
-test_dtbsv_basic
-test_dtpmv_basic
-test_dtpsv_basic
-test_dtrmv_basic
-test_dtrsv_basic
-test_sbmv_basic
-test_sgbmv_basic
-test_sgemv_basic
-test_sger_basic
-test_shbmv_basic
-test_sher2_basic
-test_sher_basic
-test_shpmv_basic
-test_ssbmv_basic
-test_sspmv_basic
-test_sspr2_basic
-test_sspr_basic
-test_ssymv_basic
-test_ssyr2_basic
-test_ssyr_basic
-test_stbmv_basic
-test_stbsv_basic
-test_stpmv_basic
-test_stpsv_basic
-test_strmv_basic
-test_strsv_basic
-test_tbsv_hbmv_basic
-test_zgbmv_basic
-test_zgemv_basic
-test_zgerc_basic
-test_zgeru_basic
-test_zhbmv_basic
-test_zhemv_basic
-test_zher2_basic
-test_zher_basic
-test_zhpmv_basic
-test_zhpr2_basic
-test_zhpr_basic
-test_zsbmv_basic
-test_zspmv_basic
-test_zspr2_basic
-test_zspr_basic
-test_zsymv_basic
-test_zsyr2_basic
-test_zsyr_basic
-test_ztbmv_basic
-test_ztbsv_basic
-test_ztpmv_basic
-test_ztpsv_basic
-test_ztrmv_basic
-test_ztrsv_basic
-test_blas_ext_batch_ops
-test_blas_ext_compat_basic
-test_cblas_batch_ext
-test_cgemm_basic
-test_chemm_basic
-test_cher2k_basic
-test_cherk_basic
-test_csymm_basic
-test_csyr2k_basic
-test_csyrk_basic
-test_ctrmm_basic
-test_ctrsm_basic
-test_dgemm_basic
-test_dsymm_basic
-test_dsyr2k_basic
-test_dsyrk_basic
-test_dtrmm_basic
-test_dtrsm_basic
-test_gemmt_basic
-test_gemv_batch_basic
-test_mixed_precision_gemm_basic
-test_mkl_jit_ext_basic
-test_mkl_matcopy_ext_basic
-test_sgemm_basic
-test_ssymm_basic
-test_ssyr2k_basic
-test_ssyrk_basic
-test_strmm_basic
-test_strsm_basic
-test_trsm_symm_batch_basic
-test_zgemm_basic
-test_zhemm_basic
-test_zher2k_basic
-test_zherk_basic
-test_zsymm_basic
-test_zsyr2k_basic
-test_zsyrk_basic
-test_ztrmm_basic
-test_ztrsm_basic
-test_fb_chem_basic
-test_fb_chem_extended_ops
-test_fb_dnn_basic
-test_fb_dnn_extended_ops
-test_fb_dnn_generic_ops_basic
-test_fb_fft_1d_basic
-test_fb_fft_2d_basic
-test_fb_fft_generic_ops_basic
-test_fb_fft_stride_basic
-test_fb_geodl_basic
-test_fb_geodl_extended_ops
-test_cbdsvd_basic
-test_cberb_basic
-test_cbserr_basic
-test_ccon2_basic
-test_ccon3_basic
-test_cdetnrm_basic
-test_cdgmm_basic
-test_cgbmvx_basic
-test_cgdmm_basic
-test_cgejp_basic
-test_cgelss2_basic
-test_cgelsy_basic
-test_cgemm_batch_basic
-test_cgesdd_basic
-test_cgrow_basic
-test_cgrowf_basic
-test_cgycon_basic
-test_cheevd_basic
-test_cheevx_basic
-test_chegv_basic
-test_chegvd_basic
-test_chegvx_basic
-test_chemmx_basic
-test_chemv2_basic
-test_cher2kx_basic
-test_cherkx_basic
-test_chesvx_basic
-test_cla_gbamv_basic
-test_clacgv_basic
-test_clacn2_basic
-test_clacon_basic
-test_clacpy_basic
-test_clacrm_basic
-test_clacrt_basic
-test_cladiv_basic
-test_claein_basic
-test_claesy_basic
-test_claexc_basic
-test_clagge_basic
-test_clags2_basic
-test_clagsy_basic
-test_clagtf_basic
-test_clagtm_basic
-test_clagts_basic
-test_clagv2_basic
-test_clahb_basic
-test_clahr2_basic
-test_clahrd_basic
-test_claic1_basic
-test_clangb_basic
-test_clange_basic
-test_clangt_basic
-test_clanhb_basic
-test_clanhe_basic
-test_clanhp_basic
-test_clanhs_basic
-test_clansb_basic
-test_clansp_basic
-test_clansy_basic
-test_clantb_basic
-test_clantp_basic
-test_clantr_basic
-test_clapmt_basic
-test_claqgb_basic
-test_claqge_basic
-test_claqhe_basic
-test_claqhp_basic
-test_claqp2_basic
-test_claqps_basic
-test_claqsb_basic
-test_claqsp_basic
-test_claqsy_basic
-test_clarf_basic
-test_clarfb_basic
-test_clarfg_basic
-test_clarft_basic
-test_clarfx_basic
-test_clargv_basic
-test_clarnt_basic
-test_clarnv_basic
-test_clarrl_basic
-test_clarrm_basic
-test_clartg_basic
-test_clartv_basic
-test_clarz_basic
-test_clarzb_basic
-test_clarzt_basic
-test_clas2_basic
-test_clascl_basic
-test_claset_basic
-test_classq_basic
-test_claswp_basic
-test_clasy2_basic
-test_clatbs_basic
-test_clatdf_basic
-test_clatps_basic
-test_clatrd_basic
-test_clatrs_basic
-test_clatrz_basic
-test_clauu2_basic
-test_clauum_basic
-test_clay2_basic
-test_cmlh_basic
-test_cmlm_basic
-test_cmlr_basic
-test_cnstb_basic
-test_cpcon_basic
-test_cpertb_basic
-test_cpivot_basic
-test_cpivstr_basic
-test_crcond_basic
-test_csrscl_basic
-test_csymmx_basic
-test_csyr2kx_basic
-test_csyrkx_basic
-test_csysvx_basic
-test_ctbmv2_basic
-test_ctgex2_basic
-test_ctoleq_basic
-test_ctpmv2_basic
-test_ctrsm_ex_basic
-test_ctzrqf_basic
-test_cunm2r_basic
-test_cunmlq3_basic
-test_dasum_batch_basic
-test_dbcon_basic
-test_dberb_basic
-test_dbserr_basic
-test_dcon2_basic
-test_dcon3_basic
-test_dconst_basic
-test_ddbsequ_basic
-test_ddetnrm_basic
-test_ddgmm_basic
-test_ddot_batch_basic
-test_dgbmvx_basic
-test_dgbmvx_stub_basic
-test_dgdmm_basic
-test_dgelsd_basic
-test_dgelss2_basic
-test_dgelsy_basic
-test_dgemm_batch_basic
-test_dgemm_diag_basic
-test_dgmm_batch_ext_basic
-test_dgrow_basic
-test_dgrowf_basic
-test_dgycon_basic
-test_dla_gbamv_basic
-test_dlabad_basic
-test_dlaccl_basic
-test_dlacnv_basic
-test_dlacon_basic
-test_dlacpy_basic
-test_dlacsf_basic
-test_dlactx_basic
-test_dlacul_basic
-test_dladiv_basic
-test_dlae2_basic
-test_dlaebz_basic
-test_dlaeda_basic
-test_dlaein_basic
-test_dlaesy_basic
-test_dlaev2_basic
-test_dlaevx_basic
-test_dlaexc_basic
-test_dlafex_basic
-test_dlag2s_basic
-test_dlagge_basic
-test_dlagn2_basic
-test_dlags2_basic
-test_dlagsy_basic
-test_dlagtf_basic
-test_dlagtm_basic
-test_dlagts_basic
-test_dlagv2_basic
-test_dlahb_basic
-test_dlahd_basic
-test_dlahp_basic
-test_dlahq_basic
-test_dlahr_basic
-test_dlahs_basic
-test_dlahv_basic
-test_dlahy_basic
-test_dlahz_basic
-test_dlaic1_basic
-test_dlakf2_basic
-test_dlakn_basic
-test_dlakp_basic
-test_dlaks2_basic
-test_dlaks_basic
-test_dlakx_basic
-test_dlakz_basic
-test_dlalsd2_basic
-test_dlamch_basic
-test_dlancb_basic
-test_dlaneg_basic
-test_dlangb_basic
-test_dlangt_basic
-test_dlanhe_basic
-test_dlannb_basic
-test_dlansb_basic
-test_dlansp_basic
-test_dlanst_basic
-test_dlansy2_basic
-test_dlansy_basic
-test_dlantb_basic
-test_dlantd_basic
-test_dlantg_basic
-test_dlanth_basic
-test_dlantp_basic
-test_dlantr_basic
-test_dlapmt_basic
-test_dlapy2_basic
-test_dlapy3_basic
-test_dlaqgb_basic
-test_dlaqge2_basic
-test_dlaqge_basic
-test_dlaqhp_basic
-test_dlaqp2_basic
-test_dlaqr0_basic
-test_dlaqr1_basic
-test_dlaqr2_basic
-test_dlaqsb_basic
-test_dlaqsp_basic
-test_dlaqsy2_basic
-test_dlaqsy_basic
-test_dlar1v_basic
-test_dlar2v_basic
-test_dlara_basic
-test_dlarbd_basic
-test_dlarc_basic
-test_dlarf2_basic
-test_dlarfx2_basic
-test_dlarge_basic
-test_dlarlj_basic
-test_dlarlk_basic
-test_dlarll_basic
-test_dlarlt_basic
-test_dlarnd_basic
-test_dlarnv_basic
-test_dlarog_basic
-test_dlarot_basic
-test_dlarow_basic
-test_dlarp_basic
-test_dlarra_basic
-test_dlarrb_basic
-test_dlarrc_basic
-test_dlarrd_basic
-test_dlarre_basic
-test_dlarrj_basic
-test_dlarrk_basic
-test_dlarrr_basic
-test_dlarrt_basic
-test_dlarrv_basic
-test_dlarrw_basic
-test_dlarrx_basic
-test_dlars_basic
-test_dlart_basic
-test_dlartg_basic
-test_dlartj_basic
-test_dlarto_basic
-test_dlarts_basic
-test_dlaru_basic
-test_dlarub_basic
-test_dlaruv_basic
-test_dlarz_basic
-test_dlarzb_basic
-test_dlarzt_basic
-test_dlas2_basic
-test_dlascl_basic
-test_dlasd5_basic
-test_dlasd6_basic
-test_dlasd7_basic
-test_dlasd8_basic
-test_dlaser_basic
-test_dlaset_basic
-test_dlasor_basic
-test_dlasq4_basic
-test_dlasq5_basic
-test_dlasq6_basic
-test_dlasrt_basic
-test_dlassq_basic
-test_dlasw_basic
-test_dlaswp_basic
-test_dlasy2_basic
-test_dlasyf_basic
-test_dlatb4_basic
-test_dlatb5_basic
-test_dlatbs_basic
-test_dlatdf_basic
-test_dlatdi_basic
-test_dlatdl_basic
-test_dlatem_basic
-test_dlaten_basic
-test_dlater_basic
-test_dlates_basic
-test_dlatet_basic
-test_dlatps_basic
-test_dlatrd_basic
-test_dlatrs_basic
-test_dlatrz_basic
-test_dlauu2_basic
-test_dlauum_basic
-test_dlay2_basic
-test_dlayri_basic
-test_dmlh_basic
-test_dmlm_basic
-test_dmlr_basic
-test_dnorm_batch_basic
-test_dnrm2_batch_basic
-test_dnstb_basic
-test_dorm2r_basic
-test_dormlq3_basic
-test_dpcon_basic
-test_dpertb_basic
-test_dpivot_basic
-test_dpivstr_basic
-test_dprec_basic
-test_drcond_basic
-test_drscl2_basic
-test_drscl_basic
-test_dscal2_basic
-test_dtgex2_basic
-test_dtol_basic
-test_dtoleq_basic
-test_dtrsm_ex_basic
-test_dtzrqf_basic
-test_dzsum1_basic
-test_icmax1_basic
-test_iladlc_basic
-test_iladlr_basic
-test_ilaenv_basic
-test_lacpy_basic
-test_lascl_basic
-test_laswp_basic
-test_lsame_basic
-test_sasum_batch_basic
-test_sbase_basic
-test_sbcon_basic
-test_sberb_basic
-test_sbserr_basic
-test_scon2_basic
-test_scon3_basic
-test_sconst_basic
-test_scsum1_basic
-test_sdbsequ_basic
-test_sdetnrm_basic
-test_sdgmm_basic
-test_sdot_batch_basic
-test_sgbmvx_basic
-test_sgbmvx_stub_basic
-test_sgdmm_basic
-test_sgelsd_basic
-test_sgelss2_basic
-test_sgelsy_basic
-test_sgemm_batch_basic
-test_sgemm_diag_basic
-test_sgrow_basic
-test_sgrowf_basic
-test_sgycon_basic
-test_sla_gbamv_basic
-test_slabad_basic
-test_slaccl_basic
-test_slacnv_basic
-test_slacon_basic
-test_slacpy_basic
-test_slacsf_basic
-test_slactx_basic
-test_slacul_basic
-test_sladiv_basic
-test_slae2_basic
-test_slaebz_basic
-test_slaeda_basic
-test_slaein_basic
-test_slaesy_basic
-test_slaev2_basic
-test_slaevx_basic
-test_slaexc_basic
-test_slafex_basic
-test_slag2d_basic
-test_slagge_basic
-test_slagn2_basic
-test_slags2_basic
-test_slagsy_basic
-test_slagtf_basic
-test_slagtm_basic
-test_slagts_basic
-test_slagv2_basic
-test_slahb_basic
-test_slahd_basic
-test_slahp_basic
-test_slahq_basic
-test_slahr_basic
-test_slahs_basic
-test_slahv_basic
-test_slahy_basic
-test_slahz_basic
-test_slaic1_basic
-test_slakf2_basic
-test_slakn_basic
-test_slakp_basic
-test_slaks2_basic
-test_slaks_basic
-test_slakx_basic
-test_slakz_basic
-test_slalsd2_basic
-test_slamch_basic
-test_slancb_basic
-test_slaneg_basic
-test_slangb_basic
-test_slangt_basic
-test_slanhe_basic
-test_slannb_basic
-test_slansb_basic
-test_slansp_basic
-test_slanst_basic
-test_slansy2_basic
-test_slansy_basic
-test_slantb_basic
-test_slantd_basic
-test_slantg_basic
-test_slanth_basic
-test_slantp_basic
-test_slantr_basic
-test_slapmt_basic
-test_slapy2_basic
-test_slapy3_basic
-test_slaqgb_basic
-test_slaqge2_basic
-test_slaqge_basic
-test_slaqhp_basic
-test_slaqp2_basic
-test_slaqr0_basic
-test_slaqr1_basic
-test_slaqr2_basic
-test_slaqsb_basic
-test_slaqsp_basic
-test_slaqsy2_basic
-test_slaqsy_basic
-test_slar1v_basic
-test_slar2v_basic
-test_slara_basic
-test_slarbd_basic
-test_slarc_basic
-test_slarf2_basic
-test_slarfx2_basic
-test_slarge_basic
-test_slarlj_basic
-test_slarlk_basic
-test_slarll_basic
-test_slarlt_basic
-test_slarnd_basic
-test_slarnv_basic
-test_slarog_basic
-test_slarot_basic
-test_slarow_basic
-test_slarp_basic
-test_slarra_basic
-test_slarrb_basic
-test_slarrc_basic
-test_slarrd_basic
-test_slarre_basic
-test_slarri_basic
-test_slarrj_basic
-test_slarrk_basic
-test_slarrr_basic
-test_slarrt_basic
-test_slarrv_basic
-test_slarrw_basic
-test_slarrx_basic
-test_slars_basic
-test_slart_basic
-test_slartg_basic
-test_slartj_basic
-test_slarto_basic
-test_slarts_basic
-test_slaru_basic
-test_slarub_basic
-test_slaruv_basic
-test_slarz_basic
-test_slarzb_basic
-test_slarzt_basic
-test_slas2_basic
-test_slascl_basic
-test_slasd5_basic
-test_slasd6_basic
-test_slasd7_basic
-test_slasd8_basic
-test_slaser_basic
-test_slaset_basic
-test_slasor_basic
-test_slasq4_basic
-test_slasq5_basic
-test_slasq6_basic
-test_slasrt_basic
-test_slassq_basic
-test_slasw_basic
-test_slaswp_basic
-test_slasy2_basic
-test_slasyf_basic
-test_slatb4_basic
-test_slatb5_basic
-test_slatbs_basic
-test_slatdf_basic
-test_slatdi_basic
-test_slatdl_basic
-test_slatem_basic
-test_slaten_basic
-test_slater_basic
-test_slates_basic
-test_slatet_basic
-test_slatps_basic
-test_slatrd_basic
-test_slatrs_basic
-test_slatrz_basic
-test_slauu2_basic
-test_slauum_basic
-test_slay2_basic
-test_slayri_basic
-test_smlh_basic
-test_smlm_basic
-test_smlr_basic
-test_snorm_batch_basic
-test_snrm2_batch_basic
-test_snstb_basic
-test_sorm2r_basic
-test_sormlq3_basic
-test_spcon_basic
-test_spertb_basic
-test_spivot_basic
-test_spivstr_basic
-test_sprec_basic
-test_srcond_basic
-test_srscl2_basic
-test_srscl_basic
-test_sscal2_basic
-test_stgex2_basic
-test_stol_basic
-test_stoleq_basic
-test_strsm_ex_basic
-test_stzrqf_basic
-test_xerbla_basic
-test_zbase_basic
-test_zbcon_basic
-test_zbdsvd_basic
-test_zberb_basic
-test_zbserr_basic
-test_zcon2_basic
-test_zcon3_basic
-test_zconst_basic
-test_zdetnrm_basic
-test_zdgmm_basic
-test_zdrscl_basic
-test_zgbmvx_basic
-test_zgdmm_basic
-test_zgejp_basic
-test_zgelss2_basic
-test_zgelsy_basic
-test_zgemm_batch_basic
-test_zgesdd_basic
-test_zgrow_basic
-test_zgrowf_basic
-test_zgycon_basic
-test_zheevd_basic
-test_zheevx_basic
-test_zhegv_basic
-test_zhegvd_basic
-test_zhegvx_basic
-test_zhemmx_basic
-test_zhemv2_basic
-test_zher2kx_basic
-test_zherkx_basic
-test_zhesvx_basic
-test_zla_gbamv_basic
-test_zlacgv_basic
-test_zlacn2_basic
-test_zlacon_basic
-test_zlacpy_basic
-test_zlacrm_basic
-test_zlacrt_basic
-test_zladiv_basic
-test_zlaein_basic
-test_zlaesy_basic
-test_zlaexc_basic
-test_zlagge_basic
-test_zlags2_basic
-test_zlagsy_basic
-test_zlagtf_basic
-test_zlagtm_basic
-test_zlagts_basic
-test_zlagv2_basic
-test_zlahb_basic
-test_zlahr2_basic
-test_zlahrd_basic
-test_zlaic1_basic
-test_zlangb_basic
-test_zlange_basic
-test_zlangt_basic
-test_zlanhb_basic
-test_zlanhe_basic
-test_zlanhp_basic
-test_zlanhs_basic
-test_zlansb_basic
-test_zlansp_basic
-test_zlansy_basic
-test_zlantb_basic
-test_zlantp_basic
-test_zlantr_basic
-test_zlapmt_basic
-test_zlaqgb_basic
-test_zlaqge_basic
-test_zlaqhe_basic
-test_zlaqhp_basic
-test_zlaqp2_basic
-test_zlaqps_basic
-test_zlaqsb_basic
-test_zlaqsp_basic
-test_zlaqsy_basic
-test_zlarf_basic
-test_zlarfb_basic
-test_zlarfg_basic
-test_zlarft_basic
-test_zlarfx_basic
-test_zlargv_basic
-test_zlarnt_basic
-test_zlarnv_basic
-test_zlarrl_basic
-test_zlarrm_basic
-test_zlartg_basic
-test_zlartv_basic
-test_zlarz_basic
-test_zlarzb_basic
-test_zlarzt_basic
-test_zlas2_basic
-test_zlascl_basic
-test_zlaset_basic
-test_zlassq_basic
-test_zlaswp_basic
-test_zlasy2_basic
-test_zlatbs_basic
-test_zlatdf_basic
-test_zlatps_basic
-test_zlatrd_basic
-test_zlatrs_basic
-test_zlatrz_basic
-test_zlauu2_basic
-test_zlauum_basic
-test_zlay2_basic
-test_zmlh_basic
-test_zmlm_basic
-test_zmlr_basic
-test_znstb_basic
-test_zpcon_basic
-test_zpertb_basic
-test_zpivot_basic
-test_zpivstr_basic
-test_zprec_basic
-test_zrcond_basic
-test_zsymmx_basic
-test_zsyr2kx_basic
-test_zsyrkx_basic
-test_zsysvx_basic
-test_ztbmv2_basic
-test_ztgex2_basic
-test_ztol_basic
-test_ztoleq_basic
-test_ztpmv2_basic
-test_ztrsm_ex_basic
-test_ztzrqf_basic
-test_zunm2r_basic
-test_zunmlq3_basic
-test_carno_basic
-test_cbdqri_basic
-test_cbdsqr_basic
-test_ccher1_basic
-test_ccher2_basic
-test_ccycl_basic
-test_cgbcon_basic
-test_cgbequ_basic
-test_cgbrfs_basic
-test_cgbtrf_basic
-test_cgbtrs_basic
-test_cgbtrs_new_basic
-test_cgebak_basic
-test_cgebal_basic
-test_cgebd2_basic
-test_cgebrd_basic
-test_cgecon_basic
-test_cgeequ_basic
-test_cgees_basic
-test_cgeev_basic
-test_cgehd2_basic
-test_cgehrd_basic
-test_cgelq2_basic
-test_cgelqf_basic
-test_cgeql2_basic
-test_cgeqlf_basic
-test_cgeqp3_basic
-test_cgeqpf_basic
-test_cgeqrf_basic
-test_cgerfs_basic
-test_cgerq2_basic
-test_cgerqf_basic
-test_cgetrf_basic
-test_cgetri_basic
-test_cgetrs_basic
-test_cggbak_basic
-test_cggbal_basic
-test_cgghrd_basic
-test_cgivnm_basic
-test_cgtcon_basic
-test_cgtrfs_basic
-test_cgttrf_basic
-test_cgttrs_basic
-test_chbtrf_basic
-test_checon_basic
-test_cheev_basic
-test_chegst_basic
-test_cherfs_basic
-test_chetrd_basic
-test_chetrf_basic
-test_chetrf_rook_basic
-test_chetri_basic
-test_chetrs_basic
-test_chgeqz_basic
-test_chpcon_basic
-test_chprfs_basic
-test_chptrf_basic
-test_chptri_basic
-test_chptrs_basic
-test_chqr2_basic
-test_chqr_basic
-test_chseqr_basic
-test_ckry_basic
-test_clabrd_basic
-test_clahqr_basic
-test_clll_basic
-test_clu1up_basic
-test_cmatexp_basic
-test_cmatpow_basic
-test_corgbr_basic
-test_corghr_basic
-test_cormqr_basic
-test_cpbcon_basic
-test_cpbequ_basic
-test_cpbrfs_basic
-test_cpbtrf_basic
-test_cpbtrs_basic
-test_cpmd_basic
-test_cpocon_basic
-test_cpoequ_basic
-test_cpoevd_basic
-test_cpoevx_basic
-test_cporfs_basic
-test_cpotrf_basic
-test_cpotri_basic
-test_cpotrs_basic
-test_cppcon_basic
-test_cppequ_basic
-test_cpprfs_basic
-test_cpptrf_basic
-test_cpptri_basic
-test_cpptrs_basic
-test_cptcon_basic
-test_cptrfs_basic
-test_cpttrf_basic
-test_cpttrs_basic
-test_cspcon_basic
-test_csprfs_basic
-test_csptrf_basic
-test_csptri_basic
-test_csptrs_basic
-test_cstedc_basic
-test_cstegr_basic
-test_cstein_basic
-test_csteqr_basic
-test_cstev_order_basic
-test_csy2tr_basic
-test_csycon_basic
-test_csygst_basic
-test_csyrfs_basic
-test_csytrd_basic
-test_csytrf_basic
-test_csytrf_rook_basic
-test_csytri2_basic
-test_csytri_basic
-test_csytrs_basic
-test_ctbcon_basic
-test_ctbrfs_basic
-test_ctbtrs_basic
-test_ctgevc_basic
-test_ctgexc_basic
-test_ctgsen_basic
-test_ctgsja_basic
-test_ctgsna_basic
-test_ctgsy2_basic
-test_ctgsyl_basic
-test_ctpcon_basic
-test_ctprfs_basic
-test_ctptri_basic
-test_ctptrs_basic
-test_ctr2sy_basic
-test_ctrcon_basic
-test_ctrevc_basic
-test_ctrexc_basic
-test_ctrfs_basic
-test_ctrord_basic
-test_ctrrfs_basic
-test_ctrsen_basic
-test_ctrtri_basic
-test_ctrtrs_basic
-test_ctzrzf_basic
-test_cung2l_basic
-test_cungbr_basic
-test_cunghr_basic
-test_cungl2_basic
-test_cunglq_basic
-test_cungql_basic
-test_cungqr_basic
-test_cungr2_basic
-test_cungrq_basic
-test_cungtr_basic
-test_cunmbr_basic
-test_cunmhr_basic
-test_cunmlq_basic
-test_cunmql_basic
-test_cunmqr_basic
-test_cunmr3_basic
-test_cunmrq_basic
-test_cunmrz_basic
-test_cwilk_basic
-test_cyrfs_basic
-test_darno_basic
-test_dbdqri_basic
-test_dbdsdc_basic
-test_dbdsqr_basic
-test_dcher1_basic
-test_dcher2_basic
-test_dconvt_basic
-test_dconvx_basic
-test_dcycl_basic
-test_dgbcon_basic
-test_dgbequ_basic
-test_dgbrfs_basic
-test_dgbsv_basic
-test_dgbsvx_basic
-test_dgbtrf_basic
-test_dgbtrs_basic
-test_dgebak_basic
-test_dgebal_basic
-test_dgebd2_basic
-test_dgebrd_basic
-test_dgecon_basic
-test_dgeequ_basic
-test_dgeesx_basic
-test_dgeev2_basic
-test_dgeev3_basic
-test_dgeevx_basic
-test_dgefsx_basic
-test_dgehd2_basic
-test_dgehrd_basic
-test_dgejp_basic
-test_dgelq2_basic
-test_dgelqf_basic
-test_dgemqrt_basic
-test_dgeqf2_basic
-test_dgeqfb_basic
-test_dgeql2_basic
-test_dgeqlf_basic
-test_dgeqp3_basic
-test_dgeqpf_basic
-test_dgeqpx_basic
-test_dgeqr2_basic
-test_dgeqrf_basic
-test_dgeqrt3_basic
-test_dgeqrt_basic
-test_dgerfs_basic
-test_dgerq2_basic
-test_dgerqf_basic
-test_dgesex_basic
-test_dgesve_basic
-test_dgesveq_basic
-test_dgesvx_basic
-test_dgetf2_basic
-test_dgetfb_basic
-test_dgetrf_basic
-test_dgetri_basic
-test_dgetrs_basic
-test_dggbak_basic
-test_dggbal_basic
-test_dggesx_basic
-test_dggev2_basic
-test_dggev3_basic
-test_dggev_basic
-test_dggevx_basic
-test_dgghrd_basic
-test_dggqrf_basic
-test_dggrqf_basic
-test_dggsvd_basic
-test_dggsvp_basic
-test_dgivnm_basic
-test_dgtcon_basic
-test_dgtrfs_basic
-test_dgtsv_basic
-test_dgtsvx_basic
-test_dgttrf_basic
-test_dgttrs_basic
-test_dhetrd_basic
-test_dhgeqz_basic
-test_dhqr2_basic
-test_dhqr_basic
-test_dhseqr_basic
-test_dkry_basic
-test_dlabrd_basic
-test_dlaed0_basic
-test_dlaed1_basic
-test_dlaed2_basic
-test_dlaed3_basic
-test_dlaed4_basic
-test_dlaed5_basic
-test_dlaed6_basic
-test_dlaed7_basic
-test_dlaed8_basic
-test_dlaed9_basic
-test_dlaed_basic
-test_dlage_basic
-test_dlagy_basic
-test_dlahqr_basic
-test_dlahr2_basic
-test_dlahrd_basic
-test_dlaidx_basic
-test_dlaln2_basic
-test_dlals0_basic
-test_dlalsa2_basic
-test_dlalsa_basic
-test_dlalsd_basic
-test_dlanb_basic
-test_dlange_basic
-test_dlangs_basic
-test_dlanhs_basic
-test_dlanp_basic
-test_dlans_basic
-test_dlant_basic
-test_dlaqhb_basic
-test_dlaqps_basic
-test_dlaqtr_basic
-test_dlarf_basic
-test_dlarfb_basic
-test_dlarfg_basic
-test_dlarfp_basic
-test_dlarft_basic
-test_dlarfx_basic
-test_dlarfy_basic
-test_dlargv_basic
-test_dlarrf_basic
-test_dlartv_basic
-test_dlasd0_basic
-test_dlasd1_basic
-test_dlasd2_basic
-test_dlasd3_basic
-test_dlasd4_basic
-test_dlasda_basic
-test_dlasdq_basic
-test_dlasdt_basic
-test_dlasdx_basic
-test_dlasq1_basic
-test_dlasq2_basic
-test_dlasq3_basic
-test_dlasq_basic
-test_dlasr_basic
-test_dlassq2_basic
-test_dlasv2_basic
-test_dlasv3_basic
-test_dlasv4_basic
-test_dlasv_basic
-test_dlasvc_basic
-test_dlll_basic
-test_dlu1up_basic
-test_dmatexp_basic
-test_dmatpow_basic
-test_dorber_basic
-test_dorg2l_basic
-test_dorgbd_basic
-test_dorgbr_basic
-test_dorghr_basic
-test_dorgl2_basic
-test_dorglq_basic
-test_dorgql_basic
-test_dorgqr_basic
-test_dorgr2_basic
-test_dorgrq_basic
-test_dorgtr_basic
-test_dormbr_basic
-test_dormhr_basic
-test_dormlq_basic
-test_dormql_basic
-test_dormqr_basic
-test_dormr3_basic
-test_dormrq_basic
-test_dormrz_basic
-test_dormtr_basic
-test_dpbcon_basic
-test_dpbequ_basic
-test_dpbrfs_basic
-test_dpbtrf_basic
-test_dpbtrs_basic
-test_dpmd_basic
-test_dpocon_basic
-test_dpoequ_basic
-test_dpoevd_basic
-test_dpoevx_basic
-test_dporfs_basic
-test_dportr_basic
-test_dposvx_basic
-test_dpotf2_basic
-test_dpotf3_basic
-test_dpotfb_basic
-test_dpotrc_basic
-test_dpotrf_basic
-test_dpotri_basic
-test_dpotrs_basic
-test_dppcon_basic
-test_dppequ_basic
-test_dpprfs_basic
-test_dpptrf_basic
-test_dpptri_basic
-test_dpptrs_basic
-test_dptcon_basic
-test_dptrfs_basic
-test_dpttrf_basic
-test_dpttrs_basic
-test_dsbtrf_basic
-test_dspcon_basic
-test_dsprfs_basic
-test_dsptrf_basic
-test_dsptri_basic
-test_dsptrs_basic
-test_dstebz_basic
-test_dstedc_basic
-test_dstegr_basic
-test_dstein_basic
-test_dsteqr_basic
-test_dsterf_basic
-test_dstev2_basic
-test_dstev3_basic
-test_dstev_basic
-test_dstev_order_basic
-test_dstevd_basic
-test_dstevr_basic
-test_dstevx_basic
-test_dstr2sy_basic
-test_dsy2tr_basic
-test_dsycon_basic
-test_dsyev2_basic
-test_dsyev_basic
-test_dsyevd_basic
-test_dsyevr_basic
-test_dsyevx_basic
-test_dsygst_basic
-test_dsyrfs_basic
-test_dsytf2_basic
-test_dsytrd_basic
-test_dsytrf_basic
-test_dsytrf_rook_basic
-test_dsytri2_basic
-test_dsytri_basic
-test_dsytrs_basic
-test_dtbcon_basic
-test_dtbrfs_basic
-test_dtbtrs_basic
-test_dtgevc_basic
-test_dtgexc_basic
-test_dtgsen_basic
-test_dtgsja_basic
-test_dtgsna_basic
-test_dtgsy2_basic
-test_dtgsyl_basic
-test_dtiequ_basic
-test_dtorhr_basic
-test_dtpcon_basic
-test_dtprfs_basic
-test_dtptri_basic
-test_dtptrs_basic
-test_dtr2sy_basic
-test_dtrcon_basic
-test_dtrevc_basic
-test_dtrexc_basic
-test_dtrfs_basic
-test_dtrord_basic
-test_dtrrfs_basic
-test_dtrsen_basic
-test_dtrtf2_basic
-test_dtrtri_basic
-test_dtrtrs_basic
-test_dtzrzf_basic
-test_dwilk_basic
-test_dyequ_basic
-test_orgqr_ref_basic
-test_ormqr_ref_basic
-test_sarno_basic
-test_sbdqri_basic
-test_sbdsdc_basic
-test_sbdsqr_basic
-test_scher1_basic
-test_scher2_basic
-test_sconvt_basic
-test_sconvx_basic
-test_scycl_basic
-test_sgbcon_basic
-test_sgbequ_basic
-test_sgbrfs_basic
-test_sgbsv_basic
-test_sgbsvx_basic
-test_sgbtrf_basic
-test_sgbtrs_basic
-test_sgebak_basic
-test_sgebal_basic
-test_sgebd2_basic
-test_sgebrd_basic
-test_sgecon_basic
-test_sgeequ_basic
-test_sgeesx_basic
-test_sgeev2_basic
-test_sgeev3_basic
-test_sgeevx_basic
-test_sgefsx_basic
-test_sgehd2_basic
-test_sgehrd_basic
-test_sgejp_basic
-test_sgelq2_basic
-test_sgelqf_basic
-test_sgemqrt_basic
-test_sgeqf2_basic
-test_sgeqfb_basic
-test_sgeql2_basic
-test_sgeqlf_basic
-test_sgeqp3_basic
-test_sgeqpf_basic
-test_sgeqpx_basic
-test_sgeqr2_basic
-test_sgeqrf_basic
-test_sgeqrt3_basic
-test_sgeqrt_basic
-test_sgerfs_basic
-test_sgerq2_basic
-test_sgerqf_basic
-test_sgesex_basic
-test_sgesve_basic
-test_sgesveq_basic
-test_sgesvx_basic
-test_sgetf2_basic
-test_sgetfb_basic
-test_sgetrf_basic
-test_sgetri_basic
-test_sgetrs_basic
-test_sggbak_basic
-test_sggbal_basic
-test_sggesx_basic
-test_sggev2_basic
-test_sggev3_basic
-test_sggev_basic
-test_sggevx_basic
-test_sgghrd_basic
-test_sggqrf_basic
-test_sggrqf_basic
-test_sggsvd_basic
-test_sggsvp_basic
-test_sgivnm_basic
-test_sgtcon_basic
-test_sgtrfs_basic
-test_sgtsv_basic
-test_sgtsvx_basic
-test_sgttrf_basic
-test_sgttrs_basic
-test_sherfs_basic
-test_shetrd_basic
-test_shgeqz_basic
-test_shprfs_basic
-test_shqr2_basic
-test_shqr_basic
-test_shseqr_basic
-test_skry_basic
-test_slabrd_basic
-test_slaed0_basic
-test_slaed1_basic
-test_slaed2_basic
-test_slaed3_basic
-test_slaed4_basic
-test_slaed5_basic
-test_slaed6_basic
-test_slaed7_basic
-test_slaed8_basic
-test_slaed9_basic
-test_slaed_basic
-test_slage_basic
-test_slagy_basic
-test_slahqr_basic
-test_slahr2_basic
-test_slahrd_basic
-test_slaidx_basic
-test_slaln2_basic
-test_slals0_basic
-test_slalsa2_basic
-test_slalsa_basic
-test_slalsd_basic
-test_slanb_basic
-test_slange_basic
-test_slangs_basic
-test_slanhs_basic
-test_slanp_basic
-test_slans_basic
-test_slant_basic
-test_slaqhb_basic
-test_slaqps_basic
-test_slaqtr_basic
-test_slarf_basic
-test_slarfb_basic
-test_slarfg_basic
-test_slarfp_basic
-test_slarft_basic
-test_slarfx_basic
-test_slarfy_basic
-test_slargv_basic
-test_slarrf_basic
-test_slartv_basic
-test_slasd0_basic
-test_slasd1_basic
-test_slasd2_basic
-test_slasd3_basic
-test_slasd4_basic
-test_slasda_basic
-test_slasdq_basic
-test_slasdt_basic
-test_slasdx_basic
-test_slasq1_basic
-test_slasq2_basic
-test_slasq3_basic
-test_slasq_basic
-test_slasr_basic
-test_slassq2_basic
-test_slasv2_basic
-test_slasv3_basic
-test_slasv4_basic
-test_slasv_basic
-test_slasvc_basic
-test_slll_basic
-test_slu1up_basic
-test_smatexp_basic
-test_smatpow_basic
-test_sorber_basic
-test_sorg2l_basic
-test_sorgbd_basic
-test_sorgbr_basic
-test_sorghr_basic
-test_sorgl2_basic
-test_sorglq_basic
-test_sorgql_basic
-test_sorgqr_basic
-test_sorgr2_basic
-test_sorgrq_basic
-test_sorgtr_basic
-test_sormbr_basic
-test_sormhr_basic
-test_sormlq_basic
-test_sormql_basic
-test_sormqr_basic
-test_sormr3_basic
-test_sormrq_basic
-test_sormrz_basic
-test_sormtr_basic
-test_spbcon_basic
-test_spbequ_basic
-test_spbrfs_basic
-test_spbtrf_basic
-test_spbtrs_basic
-test_spmd_basic
-test_spocon_basic
-test_spoequ_basic
-test_spoevd_basic
-test_spoevx_basic
-test_sporfs_basic
-test_sportr_basic
-test_sposvx_basic
-test_spotf2_basic
-test_spotf3_basic
-test_spotfb_basic
-test_spotrc_basic
-test_spotrf_basic
-test_spotri_basic
-test_spotrs_basic
-test_sppcon_basic
-test_sppequ_basic
-test_spprfs_basic
-test_spptrf_basic
-test_spptri_basic
-test_spptrs_basic
-test_sprfs_basic
-test_sptcon_basic
-test_spteqr_basic
-test_sptrfs_basic
-test_spttrf_basic
-test_spttrs_basic
-test_ssbtrf_basic
-test_sspcon_basic
-test_ssprfs_basic
-test_ssptrf_basic
-test_ssptri_basic
-test_ssptrs_basic
-test_sstebz_basic
-test_sstedc_basic
-test_sstegr_basic
-test_sstein_basic
-test_ssteqr_basic
-test_ssterf_basic
-test_sstev2_basic
-test_sstev3_basic
-test_sstev_basic
-test_sstev_order_basic
-test_sstevd_basic
-test_sstevr_basic
-test_sstevx_basic
-test_ssy2tr_basic
-test_ssycon_basic
-test_ssyev2_basic
-test_ssyev_basic
-test_ssyevd_basic
-test_ssyevr_basic
-test_ssyevx_basic
-test_ssygst_basic
-test_ssyrfs_basic
-test_ssytf2_basic
-test_ssytrd_basic
-test_ssytrf_aa_basic
-test_ssytrf_basic
-test_ssytrf_rook_basic
-test_ssytri2_basic
-test_ssytri_basic
-test_ssytrs_basic
-test_stbcon_basic
-test_stbrfs_basic
-test_stbtrs_basic
-test_stgevc_basic
-test_stgexc_basic
-test_stgsen_basic
-test_stgsja_basic
-test_stgsna_basic
-test_stgsy2_basic
-test_stgsyl_basic
-test_stiequ_basic
-test_storhr_basic
-test_stpcon_basic
-test_stprfs_basic
-test_stptri_basic
-test_stptrs_basic
-test_str2sy_basic
-test_strcon_basic
-test_strevc_basic
-test_strexc_basic
-test_strfs_basic
-test_strord_basic
-test_strrfs_basic
-test_strsen_basic
-test_strtf2_basic
-test_strtri_basic
-test_strtrs_basic
-test_stzrzf_basic
-test_swilk_basic
-test_syequ_basic
-test_syrfs_basic
-test_zarno_basic
-test_zbdqri_basic
-test_zbdsqr_basic
-test_zcher1_basic
-test_zcher2_basic
-test_zcycl_basic
-test_zgbcon_basic
-test_zgbequ_basic
-test_zgbrfs_basic
-test_zgbtrf_basic
-test_zgbtrs_basic
-test_zgebak_basic
-test_zgebal_basic
-test_zgebd2_basic
-test_zgebrd_basic
-test_zgecon_basic
-test_zgeequ_basic
-test_zgees_basic
-test_zgeev_basic
-test_zgehd2_basic
-test_zgehrd_basic
-test_zgelq2_basic
-test_zgelqf_basic
-test_zgeql2_basic
-test_zgeqlf_basic
-test_zgeqp3_basic
-test_zgeqpf_basic
-test_zgeqrf_basic
-test_zgerfs_basic
-test_zgerq2_basic
-test_zgerqf_basic
-test_zgesvd_basic
-test_zgetrf_basic
-test_zgetri_basic
-test_zgetrs_basic
-test_zggbak_basic
-test_zggbal_basic
-test_zgghrd_basic
-test_zgivnm_basic
-test_zgtcon_basic
-test_zgtrfs_basic
-test_zgttrf_basic
-test_zgttrs_basic
-test_zhbtrf_basic
-test_zhecon_basic
-test_zheev_basic
-test_zhegst_basic
-test_zherfs_basic
-test_zhetrd_basic
-test_zhetrf_basic
-test_zhetrf_rook_basic
-test_zhetri_basic
-test_zhetrs_basic
-test_zhgeqz_basic
-test_zhpcon_basic
-test_zhprfs_basic
-test_zhptrf_basic
-test_zhptri_basic
-test_zhptrs_basic
-test_zhqr2_basic
-test_zhqr_basic
-test_zhseqr_basic
-test_zkry_basic
-test_zlabrd_basic
-test_zlahqr_basic
-test_zlll_basic
-test_zlu1up_basic
-test_zmatexp_basic
-test_zmatpow_basic
-test_zorgbr_basic
-test_zorghr_basic
-test_zpbcon_basic
-test_zpbequ_basic
-test_zpbrfs_basic
-test_zpbtrf_basic
-test_zpbtrs_basic
-test_zpmd_basic
-test_zpocon_basic
-test_zpoequ_basic
-test_zpoevd_basic
-test_zpoevx_basic
-test_zporfs_basic
-test_zpotrf_basic
-test_zpotri_basic
-test_zpotrs_basic
-test_zppcon_basic
-test_zppequ_basic
-test_zpprfs_basic
-test_zpptrf_basic
-test_zpptri_basic
-test_zpptrs_basic
-test_zptcon_basic
-test_zptrfs_basic
-test_zpttrf_basic
-test_zpttrs_basic
-test_zspcon_basic
-test_zsprfs_basic
-test_zsptrf_basic
-test_zsptri_basic
-test_zsptrs_basic
-test_zstedc_basic
-test_zstegr_basic
-test_zstein_basic
-test_zsteqr_basic
-test_zstev_order_basic
-test_zsy2tr_basic
-test_zsycon_basic
-test_zsygst_basic
-test_zsyrfs_basic
-test_zsytrd_basic
-test_zsytrf_basic
-test_zsytrf_rook_basic
-test_zsytri_basic
-test_zsytrs_basic
-test_ztbcon_basic
-test_ztbrfs_basic
-test_ztbtrs_basic
-test_ztgevc_basic
-test_ztgexc_basic
-test_ztgsen_basic
-test_ztgsja_basic
-test_ztgsna_basic
-test_ztgsy2_basic
-test_ztgsyl_basic
-test_ztpcon_basic
-test_ztprfs_basic
-test_ztptri_basic
-test_ztptrs_basic
-test_ztr2sy_basic
-test_ztrcon_basic
-test_ztrevc_basic
-test_ztrexc_basic
-test_ztrfs_basic
-test_ztrord_basic
-test_ztrrfs_basic
-test_ztrsen_basic
-test_ztrtri_basic
-test_ztrtrs_basic
-test_ztzrzf_basic
-test_zung2l_basic
-test_zungbr_basic
-test_zunghr_basic
-test_zungl2_basic
-test_zunglq_basic
-test_zungql_basic
-test_zungqr_basic
-test_zungr2_basic
-test_zungrq_basic
-test_zungtr_basic
-test_zunmbr_basic
-test_zunmhr_basic
-test_zunmlq_basic
-test_zunmql_basic
-test_zunmqr_basic
-test_zunmr3_basic
-test_zunmrq_basic
-test_zunmrz_basic
-test_zwilk_basic
-test_zyrfs_basic
-test_banded_eigenvalue_ref_basic
-test_banded_linear_drivers_ref_basic
-test_cbdsdc_basic
-test_cgbsv_basic
-test_cgbsvx_basic
-test_cgeesx_basic
-test_cgeevx_basic
-test_cgels_basic
-test_cgelsd_basic
-test_cgelss_basic
-test_cgesv_basic
-test_cgesvd_basic
-test_cgesvx_basic
-test_cgesvxx_basic
-test_cgges_basic
-test_cggesx_basic
-test_cggev_basic
-test_cggevx_basic
-test_cggglm_basic
-test_cgglse_basic
-test_cggsvd3_basic
-test_cggsvd_basic
-test_cgtsv_basic
-test_cgtsvx_basic
-test_chbev_basic
-test_chbevd_basic
-test_chbevx_basic
-test_chbgv_basic
-test_chbgvd_basic
-test_chbgvx_basic
-test_cheevr_basic
-test_chesv_basic
-test_chesvxx_basic
-test_chpev_basic
-test_chpevd_basic
-test_chpevx_basic
-test_chpgv_basic
-test_chpgvd_basic
-test_chpgvx_basic
-test_chpsv_basic
-test_chpsvx_basic
-test_condition_estimation_ref_basic
-test_cpbsv_basic
-test_cpbsvx_basic
-test_cposv_basic
-test_cposvx_basic
-test_cposvxx_basic
-test_cppsv_basic
-test_cppsvx_basic
-test_cptsv_basic
-test_cptsvx_basic
-test_cspsv_basic
-test_cspsvx_basic
-test_csygv_basic
-test_csygvd_basic
-test_csygvx_basic
-test_csysv_basic
-test_csysvxx_basic
-test_dgees_basic
-test_dgelss_basic
-test_dgesdd_basic
-test_dgesvxx_basic
-test_dgges_basic
-test_dggglm_basic
-test_dgglse_basic
-test_dhetd2_basic
-test_dpbsv_basic
-test_dpbsvx_basic
-test_dposvxx_basic
-test_dppsv_basic
-test_dppsvx_basic
-test_dptsv_basic
-test_dptsvx_basic
-test_dsbev_basic
-test_dsbevd_basic
-test_dsbevx_basic
-test_dsbgv_basic
-test_dsbgvd_basic
-test_dsbgvx_basic
-test_dspev_basic
-test_dspevd_basic
-test_dspevx_basic
-test_dspgv_basic
-test_dspgvd_basic
-test_dspgvx_basic
-test_dspsv_basic
-test_dspsvx_basic
-test_dsygv_basic
-test_dsygvd_basic
-test_dsygvx_basic
-test_dsysv_basic
-test_dsysvx_basic
-test_dsysvxx_basic
-test_dysvx_basic
-test_eigenvalue_refinement_ref_basic
-test_extra_precise_stubs_basic
-test_gbsvx_ref_basic
-test_gbtrf_ref_basic
-test_gebrd_ref_basic
-test_gecon_ref_basic
-test_geev_ref_basic
-test_geqrf_ref_basic
-test_gerfs_ref_basic
-test_gesv_ref_basic
-test_getrf_ref_basic
-test_getri_ref_basic
-test_iterative_refinement_ref_basic
-test_missing_stubs_basic
-test_packed_eigenvalue_ref_basic
-test_packed_solvers_ref_basic
-test_pocon_ref_basic
-test_posv_pbsv_ppsv_impl_basic
-test_potrf_ref_basic
-test_potri_ref_basic
-test_ptsv_ref_basic
-test_qr_householder_ref_basic
-test_sbev_ref_basic
-test_sgees_basic
-test_sgelss_basic
-test_sgesdd_basic
-test_sgesvxx_basic
-test_sgges_basic
-test_sggglm_basic
-test_sgglse_basic
-test_shetd2_basic
-test_spbsv_basic
-test_spbsvx_basic
-test_sposvxx_basic
-test_sppsv_basic
-test_sppsvx_basic
-test_spsv_ref_basic
-test_sptsv_basic
-test_sptsvx_basic
-test_ssbev_basic
-test_ssbevd_basic
-test_ssbevx_basic
-test_ssbgv_basic
-test_ssbgvd_basic
-test_ssbgvx_basic
-test_sspev_basic
-test_sspevd_basic
-test_sspevx_basic
-test_sspgv_basic
-test_sspgvd_basic
-test_sspgvx_basic
-test_sspsv_basic
-test_sspsvx_basic
-test_ssygv_basic
-test_ssygvd_basic
-test_ssygvx_basic
-test_ssysv_basic
-test_ssysvx_basic
-test_ssysvxx_basic
-test_stev_ref_basic
-test_syev_ref_basic
-test_sysv_ref_basic
-test_sysvx_basic
-test_sytri_ref_basic
-test_tridiagonal_eigen_ref_basic
-test_trtri_ref_basic
-test_zbdsdc_basic
-test_zgbsv_basic
-test_zgbsvx_basic
-test_zgeesx_basic
-test_zgeevx_basic
-test_zgels_basic
-test_zgelsd_basic
-test_zgelss_basic
-test_zgesv_basic
-test_zgesvx_basic
-test_zgesvxx_basic
-test_zgges_basic
-test_zggesx_basic
-test_zggev_basic
-test_zggevx_basic
-test_zggglm_basic
-test_zgglse_basic
-test_zggsvd3_basic
-test_zggsvd_basic
-test_zgtsv_basic
-test_zgtsvx_basic
-test_zhbev_basic
-test_zhbevd_basic
-test_zhbevx_basic
-test_zhbgv_basic
-test_zhbgvd_basic
-test_zhbgvx_basic
-test_zheevr_basic
-test_zhesv_basic
-test_zhesvxx_basic
-test_zhpev_basic
-test_zhpevd_basic
-test_zhpevx_basic
-test_zhpgv_basic
-test_zhpgvd_basic
-test_zhpgvx_basic
-test_zhpsv_basic
-test_zhpsvx_basic
-test_zpbsv_basic
-test_zpbsvx_basic
-test_zposv_basic
-test_zposvx_basic
-test_zposvxx_basic
-test_zppsv_basic
-test_zppsvx_basic
-test_zptsv_basic
-test_zptsvx_basic
-test_zspsv_basic
-test_zspsvx_basic
-test_zsygv_basic
-test_zsygvd_basic
-test_zsygvx_basic
-test_zsysv_basic
-test_zsysvxx_basic
-test_dgeev_basic
-test_dgels_basic
-test_dgesv_basic
-test_dgesvd_basic
-test_dposv_basic
-test_sgeev_basic
-test_sgels_basic
-test_sgesv_basic
-test_sgesvd_basic
-test_sposv_basic
-test_fb_lpgemm_basic
-test_fb_lpgemm_extended_ops
-test_fb_vmath_explog_basic
-test_fb_vmath_generic_ops_basic
-test_fb_vmath_hyperbolic_basic
-test_fb_vmath_power_basic
-test_fb_vmath_special_basic
-test_fb_vmath_trig_basic
-test_fb_nccl_ops
-test_fb_prim_extended_ops
-test_fb_reduce_basic
-test_fb_scatter_basic
-test_fb_sort_basic
-test_fb_rng_continuous_basic
-test_fb_rng_discrete_basic
-test_fb_rng_gaussian_basic
-test_fb_rng_generic_ops_basic
-test_fb_rng_state_basic
-test_fb_rng_uniform_basic
-test_scalapack_basic
-test_scalapack_pblas_complex_sym
-test_scalapack_pc_ops
-test_scalapack_pd_ops
-test_scalapack_ps_ops
-test_scalapack_pz_ops
-test_fb_sparse_create_basic
-test_fb_sparse_generic_ops_basic
-test_fb_sparse_ops_basic
-test_fb_sparse_solvers_basic
-test_fb_sparse_spmv_basic
-test_mkl_sparse_ext_basic
-test_fb_stats_basic
-test_fb_stats_extended_ops
-test_fb_tensor_basic
-test_fb_tensor_extended_ops
-test_fb_gemm_unified_basic
-test_fb_norm_unified_basic
-test_fb_other_ops_basic
-test_fb_reduction_unified_basic

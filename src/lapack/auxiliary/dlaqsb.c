@@ -1,9 +1,9 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @brief DLAQSB - Scale a symmetric banded double matrix A by row/column scaling.
  */
-LAPACK_AUX void dlaqsb_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void dlaqsb_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
     int lda_v = *lda;
@@ -23,6 +23,6 @@ LAPACK_AUX void dlaqsb_(char *uplo, int *n, double *a, int *lda, double *s, doub
 }
 
 /* dlaqsb: no-underscore C alias for Fortran-convention dlaqsb_ */
-void dlaqsb(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+FBR_EXPORT void dlaqsb(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     dlaqsb_(uplo, n, a, lda, s, scond, amax, equed);
 }

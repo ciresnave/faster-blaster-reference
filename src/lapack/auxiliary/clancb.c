@@ -1,7 +1,7 @@
-﻿/* clancb - Compute norm of complex band matrix */
+/* clancb - Compute norm of complex band matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX float clancb_(char *norm, int *n, int *kd, float *ab, int *ldab, float *work) {
+LAPACK_AUX FBR_EXPORT float clancb_(char *norm, int *n, int *kd, float *ab, int *ldab, float *work) {
   if (!norm || !n || !kd || !ab || !ldab)
     return 0.0f;
 

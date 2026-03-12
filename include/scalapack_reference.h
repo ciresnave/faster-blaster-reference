@@ -49,22 +49,22 @@ extern "C" {
  * ========================================================================= */
 
 /** Initialize BLACS context (no-op) */
-void blacs_get_(int *icontxt, int *what, int *val);
-void blacs_gridinit_(int *icontxt, const char *order, int *nprow, int *npcol);
-void blacs_gridinfo_(int *icontxt, int *nprow, int *npcol, int *myrow, int *mycol);
-void blacs_gridexit_(int *icontxt);
-void blacs_exit_(int *cont);
+FBR_EXPORT void blacs_get_(int *icontxt, int *what, int *val);
+FBR_EXPORT void blacs_gridinit_(int *icontxt, const char *order, int *nprow, int *npcol);
+FBR_EXPORT void blacs_gridinfo_(int *icontxt, int *nprow, int *npcol, int *myrow, int *mycol);
+FBR_EXPORT void blacs_gridexit_(int *icontxt);
+FBR_EXPORT void blacs_exit_(int *cont);
 
 /* =========================================================================
  * Descriptor Utilities
  * ========================================================================= */
 
 /** Initialize descriptor array */
-void descinit_(int *desc, int *m, int *n, int *mb, int *nb,
+FBR_EXPORT void descinit_(int *desc, int *m, int *n, int *mb, int *nb,
                int *irsrc, int *icsrc, int *ictxt, int *lld, int *info);
 
 /** Get local array size from descriptor */
-int numroc_(int *n, int *nb, int *iproc, int *isrcproc, int *nprocs);
+FBR_EXPORT int numroc_(int *n, int *nb, int *iproc, int *isrcproc, int *nprocs);
 
 /* =========================================================================
  * PBLAS LEVEL 1 (52 operations: 13 × 4 precisions)
@@ -255,11 +255,11 @@ FBR_EXPORT void pdsyr2_(const char *uplo, int *n, double *alpha,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              const double *y, int *iy, int *jy, int *descy, int *incy,
              double *a, int *ia, int *ja, int *desca);
-void pcher2_(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcher2_(const char *uplo, int *n, float _Complex *alpha,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
              float _Complex *a, int *ia, int *ja, int *desca);
-void pzher2_(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzher2_(const char *uplo, int *n, double _Complex *alpha,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
              double _Complex *a, int *ia, int *ja, int *desca);
@@ -327,11 +327,11 @@ FBR_EXPORT void pdsyr2k_(const char *uplo, const char *trans, int *n, int *k,
               double *alpha, const double *a, int *ia, int *ja, int *desca,
               const double *b, int *ib, int *jb, int *descb,
               double *beta, double *c, int *ic, int *jc, int *descc);
-void pcher2k_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pcher2k_(const char *uplo, const char *trans, int *n, int *k,
               float _Complex *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *b, int *ib, int *jb, int *descb,
               float *beta, float _Complex *c, int *ic, int *jc, int *descc);
-void pzher2k_(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pzher2k_(const char *uplo, const char *trans, int *n, int *k,
               double _Complex *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *b, int *ib, int *jb, int *descb,
               double *beta, double _Complex *c, int *ic, int *jc, int *descc);
@@ -604,13 +604,13 @@ FBR_EXPORT void pzgerfs_(const char *trans, int *n, int *nrhs,
 FBR_EXPORT void pcdot_(int *n, float _Complex *dot,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const float _Complex *y, int *iy, int *jy, int *descy, int *incy);
-void pcdot(int *n, float _Complex *dot,
+FBR_EXPORT void pcdot(int *n, float _Complex *dot,
            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
            const float _Complex *y, int *iy, int *jy, int *descy, int *incy);
 FBR_EXPORT void pzdot_(int *n, double _Complex *dot,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const double _Complex *y, int *iy, int *jy, int *descy, int *incy);
-void pzdot(int *n, double _Complex *dot,
+FBR_EXPORT void pzdot(int *n, double _Complex *dot,
            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
            const double _Complex *y, int *iy, int *jy, int *descy, int *incy);
 
@@ -619,7 +619,7 @@ FBR_EXPORT void pcger_(int *m, int *n, float _Complex *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
             float _Complex *a, int *ia, int *ja, int *desca);
-void pcger(int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcger(int *m, int *n, float _Complex *alpha,
            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
            const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
            float _Complex *a, int *ia, int *ja, int *desca);
@@ -627,7 +627,7 @@ FBR_EXPORT void pzger_(int *m, int *n, double _Complex *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
             double _Complex *a, int *ia, int *ja, int *desca);
-void pzger(int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzger(int *m, int *n, double _Complex *alpha,
            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
            const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
            double _Complex *a, int *ia, int *ja, int *desca);
@@ -639,7 +639,7 @@ FBR_EXPORT void pcsymm_(const char *side, const char *uplo, int *m, int *n,
              const float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *beta,
              float _Complex *c, int *ic, int *jc, int *descc);
-void pcsymm(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pcsymm(const char *side, const char *uplo, int *m, int *n,
             float _Complex *alpha,
             const float _Complex *a, int *ia, int *ja, int *desca,
             const float _Complex *b, int *ib, int *jb, int *descb,
@@ -651,7 +651,7 @@ FBR_EXPORT void pzsymm_(const char *side, const char *uplo, int *m, int *n,
              const double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *beta,
              double _Complex *c, int *ic, int *jc, int *descc);
-void pzsymm(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pzsymm(const char *side, const char *uplo, int *m, int *n,
             double _Complex *alpha,
             const double _Complex *a, int *ia, int *ja, int *desca,
             const double _Complex *b, int *ib, int *jb, int *descb,
@@ -664,7 +664,7 @@ FBR_EXPORT void pcsymv_(const char *uplo, int *n, float _Complex *alpha,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *beta,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy);
-void pcsymv(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcsymv(const char *uplo, int *n, float _Complex *alpha,
             const float _Complex *a, int *ia, int *ja, int *desca,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             float _Complex *beta,
@@ -674,7 +674,7 @@ FBR_EXPORT void pzsymv_(const char *uplo, int *n, double _Complex *alpha,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *beta,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy);
-void pzsymv(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzsymv(const char *uplo, int *n, double _Complex *alpha,
             const double _Complex *a, int *ia, int *ja, int *desca,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             double _Complex *beta,
@@ -684,13 +684,13 @@ void pzsymv(const char *uplo, int *n, double _Complex *alpha,
 FBR_EXPORT void pcsyr_(const char *uplo, int *n, float _Complex *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             float _Complex *a, int *ia, int *ja, int *desca);
-void pcsyr(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcsyr(const char *uplo, int *n, float _Complex *alpha,
            const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
            float _Complex *a, int *ia, int *ja, int *desca);
 FBR_EXPORT void pzsyr_(const char *uplo, int *n, double _Complex *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             double _Complex *a, int *ia, int *ja, int *desca);
-void pzsyr(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzsyr(const char *uplo, int *n, double _Complex *alpha,
            const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
            double _Complex *a, int *ia, int *ja, int *desca);
 
@@ -699,7 +699,7 @@ FBR_EXPORT void pcsyr2_(const char *uplo, int *n, float _Complex *alpha,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
              float _Complex *a, int *ia, int *ja, int *desca);
-void pcsyr2(const char *uplo, int *n, float _Complex *alpha,
+FBR_EXPORT void pcsyr2(const char *uplo, int *n, float _Complex *alpha,
             const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const float _Complex *y, int *iy, int *jy, int *descy, int *incy,
             float _Complex *a, int *ia, int *ja, int *desca);
@@ -707,7 +707,7 @@ FBR_EXPORT void pzsyr2_(const char *uplo, int *n, double _Complex *alpha,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
              double _Complex *a, int *ia, int *ja, int *desca);
-void pzsyr2(const char *uplo, int *n, double _Complex *alpha,
+FBR_EXPORT void pzsyr2(const char *uplo, int *n, double _Complex *alpha,
             const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
             const double _Complex *y, int *iy, int *jy, int *descy, int *incy,
             double _Complex *a, int *ia, int *ja, int *desca);
@@ -718,7 +718,7 @@ FBR_EXPORT void pcsyrk_(const char *uplo, const char *trans, int *n, int *k,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *beta,
              float _Complex *c, int *ic, int *jc, int *descc);
-void pcsyrk(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pcsyrk(const char *uplo, const char *trans, int *n, int *k,
             float _Complex *alpha,
             const float _Complex *a, int *ia, int *ja, int *desca,
             float _Complex *beta,
@@ -728,7 +728,7 @@ FBR_EXPORT void pzsyrk_(const char *uplo, const char *trans, int *n, int *k,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *beta,
              double _Complex *c, int *ic, int *jc, int *descc);
-void pzsyrk(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pzsyrk(const char *uplo, const char *trans, int *n, int *k,
             double _Complex *alpha,
             const double _Complex *a, int *ia, int *ja, int *desca,
             double _Complex *beta,

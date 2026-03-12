@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
-int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
+FBR_EXPORT int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+FBR_EXPORT int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
                double *c, int ldc, double *work, int lwork, int *info);
 
 /* DSYEVD - Divide and conquer symmetric eigenvalue solver (double precision) */
-int dsyevd_ref(char jobz, char uplo, int n, double *a, int lda, double *w, double *work, int lwork, int *info)
+FBR_EXPORT int dsyevd_ref(char jobz, char uplo, int n, double *a, int lda, double *w, double *work, int lwork, int *info)
 {
     int i, j, k;
     double *e = NULL;

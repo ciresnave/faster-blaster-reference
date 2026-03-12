@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * SLANSY - Compute norm of symmetric matrix (single precision)
  *
@@ -18,7 +19,7 @@
  * Returns:
  *  The norm value
  */
-float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int lda) {
+FBR_EXPORT float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int lda) {
     if (n < 0 || lda < ((n > 1) ? n : 1)) {
         return -1.0f;
     }

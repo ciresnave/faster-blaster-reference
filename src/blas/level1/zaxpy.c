@@ -43,4 +43,3 @@ FBR_EXPORT void cblas_zaxpy(int n, const double _Complex *alpha, const double _C
                  int incy) {
     zaxpy_ref(n, *alpha, x, incx, y, incy);
 }
-

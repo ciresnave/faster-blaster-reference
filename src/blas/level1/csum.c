@@ -24,7 +24,7 @@ static inline float _Complex csum_ref(int n, const float _Complex *x, int incx) 
 }
 
 /* Fortran interface: CSUM_(N, X, INCX) */
-float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return csum_ref(*n_ptr, x, *incx_ptr);
 }
 

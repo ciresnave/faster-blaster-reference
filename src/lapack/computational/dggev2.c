@@ -1,7 +1,7 @@
-﻿/* dggev2 - Generalized eigenvalues and eigenvectors */
+/* dggev2 - Generalized eigenvalues and eigenvectors */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dggev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *b,
+LAPACK_KERNEL FBR_EXPORT void dggev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *b,
              int *ldb, double *alphar, double *alphai, double *beta, double *vl,
              int *ldvl, double *vr, int *ldvr, double *work, int *lwork,
              int *info) {

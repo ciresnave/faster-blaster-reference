@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 
-float slamch_(const char *cmach)
+FBR_EXPORT float slamch_(const char *cmach)
 {{
     /* CMACH: E, EPS, S, B, P, N, RND, MIN, U, O */
     switch (*cmach) {{
@@ -26,7 +26,7 @@ float slamch_(const char *cmach)
     }}
 }}
 
-double dlamch_(const char *cmach)
+FBR_EXPORT double dlamch_(const char *cmach)
 {{
     switch (*cmach) {{
         case 'E': return DBL_EPSILON;
@@ -52,11 +52,11 @@ double dlamch_(const char *cmach)
 }}
 
 /* dlamch: no-underscore C alias for Fortran-convention dlamch_ */
-double dlamch(const char *cmach) {
+FBR_EXPORT double dlamch(const char *cmach) {
     return dlamch_(cmach);
 }
 
 /* slamch: no-underscore C alias for Fortran-convention slamch_ */
-float slamch(const char *cmach) {
+FBR_EXPORT float slamch(const char *cmach) {
     return slamch_(cmach);
 }

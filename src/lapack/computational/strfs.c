@@ -1,6 +1,6 @@
-﻿/* strfs */
+/* strfs */
 #include <blas_reference.h>
-LAPACK_KERNEL void strfs_(const char *uplo, const char *trans, const char *diag, int *n,
+LAPACK_KERNEL FBR_EXPORT void strfs_(const char *uplo, const char *trans, const char *diag, int *n,
             int *nrhs, float *a, int *lda, float *b, int *ldb, float *x,
             int *ldx, float *ferr, float *berr, float *work, int *iwork,
             int *info) {

@@ -1,9 +1,9 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 /* DLAS2: Compute the singular values of the 2-by-2 matrix
  *   [ A  B ]
  *   [ 0  C ]
  * Output: RT1 = SSMIN (smaller), RT2 = SSMAX (larger singular value). */
-LAPACK_AUX void dlas2_(double *a, double *b, double *c, double *rt1, double *rt2) {
+LAPACK_AUX FBR_EXPORT void dlas2_(double *a, double *b, double *c, double *rt1, double *rt2) {
     double fa = fabs(*a);
     double ga = fabs(*b);
     double ha = fabs(*c);
@@ -46,6 +46,6 @@ LAPACK_AUX void dlas2_(double *a, double *b, double *c, double *rt1, double *rt2
 }
 
 /* dlas2: no-underscore C alias for Fortran-convention dlas2_ */
-void dlas2(double *a, double *b, double *c, double *rt1, double *rt2) {
+FBR_EXPORT void dlas2(double *a, double *b, double *c, double *rt1, double *rt2) {
     dlas2_(a, b, c, rt1, rt2);
 }

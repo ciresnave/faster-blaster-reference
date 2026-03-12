@@ -1,9 +1,9 @@
-﻿/* spotfb */
+/* spotfb */
 #include <blas_reference.h>
 #include <string.h>
 
 /* Blocked Cholesky factorization */
-LAPACK_KERNEL void spotfb_(const char *uplo, const int *n, const int *nb, float *A,
+LAPACK_KERNEL FBR_EXPORT void spotfb_(const char *uplo, const int *n, const int *nb, float *A,
              const int *lda, int *info) {
   int n_val = *n;
   int nb_val = *nb;

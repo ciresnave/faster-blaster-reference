@@ -1,4 +1,4 @@
-﻿/* Tridiagonal Eigenvalue Solver (STEV family)
+/* Tridiagonal Eigenvalue Solver (STEV family)
  *
  * SSTEV/DSTEV: Compute all eigenvalues and optionally eigenvectors of
  *              a real symmetric/Hermitian tridiagonal matrix
@@ -13,6 +13,7 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,7 +24,7 @@
 /* ============================================================================
  * SSTEV - Single precision tridiagonal eigenvalue solver
  * ============================================================================ */
-void sstev_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *info)
+FBR_EXPORT void sstev_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *info)
 {
     int i, j, m, l, l1, k;
     float p, q, r, s, c, f, g, h, dd;
@@ -176,7 +177,7 @@ void sstev_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *w
 /* ============================================================================
  * DSTEV - Double precision tridiagonal eigenvalue solver
  * ============================================================================ */
-void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, double *work, int *info)
+FBR_EXPORT void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, double *work, int *info)
 {
     int i, j, m, l, l1, k;
     double p, q, r, s, c, f, g, h, dd;
@@ -329,7 +330,7 @@ void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, doubl
 /* ============================================================================
  * SSTEVX/DSTEVX - Tridiagonal eigenvalue solver with range selection (STUBS)
  * ============================================================================ */
-void sstevx_(char *jobz, char *range, int *n, float *d, float *e,
+FBR_EXPORT void sstevx_(char *jobz, char *range, int *n, float *d, float *e,
              float *vl, float *vu, int *il, int *iu, float *abstol,
              int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *info)
 {
@@ -416,7 +417,7 @@ void sstevx_(char *jobz, char *range, int *n, float *d, float *e,
     free(work_full);
 }
 
-void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
+FBR_EXPORT void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
              double *vl, double *vu, int *il, int *iu, double *abstol,
              int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *info)
 {
@@ -499,21 +500,21 @@ void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
     free(work_full);
 }
 
-void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz,
+FBR_EXPORT void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz,
              float *work, int *lwork, int *iwork, int *liwork, int *info)
 {
     *info = 0;
     /* Phase 5b: Divide-and-conquer algorithm - Deferred */
 }
 
-void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz,
+FBR_EXPORT void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz,
              double *work, int *lwork, int *iwork, int *liwork, int *info)
 {
     *info = 0;
     /* Phase 5b: Divide-and-conquer algorithm - Deferred */
 }
 
-void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
+FBR_EXPORT void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
              float *vl, float *vu, int *il, int *iu, float *abstol, int *m,
              float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
              int *iwork, int *liwork, int *info)
@@ -522,7 +523,7 @@ void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
     /* Phase 5b: Relatively robust representation algorithm - Deferred */
 }
 
-void dstevr_(char *jobz, char *range, int *n, double *d, double *e,
+FBR_EXPORT void dstevr_(char *jobz, char *range, int *n, double *d, double *e,
              double *vl, double *vu, int *il, int *iu, double *abstol, int *m,
              double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
              int *iwork, int *liwork, int *info)

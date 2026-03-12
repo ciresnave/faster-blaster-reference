@@ -1,6 +1,6 @@
-﻿/* slafex - Find index of maximum element */
+/* slafex - Find index of maximum element */
 #include <blas_reference.h>
-LAPACK_AUX void slafex_(int *n, float *a, int *lda, int *idx) {
+LAPACK_AUX FBR_EXPORT void slafex_(int *n, float *a, int *lda, int *idx) {
   int max_idx = 0;
   float max_val = 0.0f;
   for (int j = 0; j < *n; j++) {

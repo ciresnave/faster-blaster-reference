@@ -59,7 +59,7 @@ int isamax_ref(int n, const float *x, int incx) {
  * @param incx_ptr  Pointer to stride
  * @return         1-based index of maximum
  */
-int isamax_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT int isamax_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return isamax_ref(*n_ptr, x, *incx_ptr);
 }
 

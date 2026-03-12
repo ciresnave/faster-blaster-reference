@@ -1,9 +1,10 @@
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DPOTRS - Solve linear system using Cholesky factorization (double precision)
  * Row-major storage: element (row,col) at a[row*lda + col], b[row*ldb + col].
  */
-int dpotrs_ref(char uplo, int n, const double *a, int lda, double *b, int ldb, int nrhs) {
+FBR_EXPORT int dpotrs_ref(char uplo, int n, const double *a, int lda, double *b, int ldb, int nrhs) {
     if (uplo != 'L' && uplo != 'U') { return -1; }
     if (n < 0 || nrhs < 0) { return -2; }
     if (lda < ((n > 1) ? n : 1)) { return -4; }

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Minimal C23 implementation of zcher1
  * Auto-generated from rebuild script
  * Uses C23 complex number support with IEEE 754-2008 compliance
@@ -8,7 +8,7 @@
 #include "../../../include/blas_reference.h"
 #include <string.h>
 
-LAPACK_KERNEL void zcher1_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zcher1_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
              double_complex *w, double_complex *vl, int *ldvl,
              double_complex *vr, int *ldvr, double_complex *work, int *lwork,
              double *rwork, int *info) {

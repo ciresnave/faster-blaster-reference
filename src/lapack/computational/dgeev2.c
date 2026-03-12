@@ -1,7 +1,7 @@
-﻿/* dgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
+/* dgeev2 - Eigenvalues and eigenvectors via explicit shift QR */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgeev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *wr,
+LAPACK_KERNEL FBR_EXPORT void dgeev2_(char *jobvl, char *jobvr, int *n, double *a, int *lda, double *wr,
              double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
              double *work, int *lwork, int *info) {
   int n_val = *n, lda_val = *lda, ldvl_val = *ldvl, ldvr_val = *ldvr;

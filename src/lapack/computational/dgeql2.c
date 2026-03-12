@@ -1,6 +1,7 @@
-﻿/* DGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dgeql2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dgeql2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dgeql2_(int *info)
 }
 
 /* dgeql2: no-underscore C alias for Fortran-convention dgeql2_ */
-void dgeql2(int *info) {
+FBR_EXPORT void dgeql2(int *info) {
     dgeql2_(info);
 }

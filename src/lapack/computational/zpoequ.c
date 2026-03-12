@@ -1,6 +1,7 @@
-﻿/* ZPOEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZPOEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zpoequ_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zpoequ_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zpoequ_(int *info)
 }
 
 /* zpoequ: no-underscore C alias for Fortran-convention zpoequ_ */
-void zpoequ(int *info) {
+FBR_EXPORT void zpoequ(int *info) {
     zpoequ_(info);
 }

@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -22,7 +23,7 @@
  *
  * Returns: None
  */
-void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau) {
+FBR_EXPORT void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau) {
     if (n <= 1) {
         *tau = 0.0;
         return;
@@ -68,6 +69,6 @@ void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, dou
 
 
 /* Fortran-compatible wrapper for ZLARFG */
-void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau) {
+FBR_EXPORT void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau) {
     zlarfg_ref(*n, alpha, x, *incx, tau);
 }

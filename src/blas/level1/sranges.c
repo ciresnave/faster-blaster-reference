@@ -34,3 +34,6 @@ FBR_EXPORT void cblas_sranges(int n, const float *x, int incx, float *minval, fl
     sranges_ref(n, x, incx, minval, maxval, range);
 }
 
+FBR_EXPORT void sranges_(const int *n, const float *x, const int *incx, float *minval, float *maxval, float *range_val) {
+    sranges_ref(*n, x, *incx, minval, maxval, range_val);
+}

@@ -34,3 +34,6 @@ FBR_EXPORT void cblas_dranges(int n, const double *x, int incx, double *minval, 
     dranges_ref(n, x, incx, minval, maxval, range);
 }
 
+FBR_EXPORT void dranges_(const int *n, const double *x, const int *incx, double *minval, double *maxval, double *range_val) {
+    dranges_ref(*n, x, *incx, minval, maxval, range_val);
+}

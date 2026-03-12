@@ -26,7 +26,7 @@ static inline float smax_ref(int n, const float *x, int incx) {
 }
 
 /* Fortran interface: SMAX_(N, X, INCX) */
-float smax_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float smax_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return smax_ref(*n_ptr, x, *incx_ptr);
 }
 

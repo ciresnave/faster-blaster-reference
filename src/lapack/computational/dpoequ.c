@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Positive definite matrix equilibration */
-LAPACK_KERNEL void dpoequ_(const int *n, const double *A, const int *lda, double *s,
+LAPACK_KERNEL FBR_EXPORT void dpoequ_(const int *n, const double *A, const int *lda, double *s,
              double *scond, double *amax, int *info) {
   int n_val = *n;
   int lda_val = *lda;

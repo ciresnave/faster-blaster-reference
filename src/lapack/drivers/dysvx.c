@@ -1,12 +1,13 @@
 /* dysvx: LAPACK stub — auto-repaired, replaces incorrect ztrsm_ body */
 #include <stddef.h>
+#include <fbr_export.h>
 
 /* Fortran-convention entry point (unspecified params — safe stub) */
-void dysvx_()
+FBR_EXPORT void dysvx_()
 {
 }
 
 /* C-alias entry point */
-void dysvx() {
+FBR_EXPORT void dysvx() {
     dysvx_();
 }

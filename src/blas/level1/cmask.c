@@ -27,3 +27,6 @@ FBR_EXPORT void cblas_cmask(int n, const float _Complex *x, int incx, const int 
     cmask_ref(n, x, incx, mask, y, incy);
 }
 
+FBR_EXPORT void cmask_(const int *n, const float _Complex *x, const int *incx, const int *mask, float _Complex *y, const int *incy) {
+    cmask_ref(*n, x, *incx, mask, y, *incy);
+}

@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 
-LAPACK_KERNEL void cpotrf_(const char *uplo, const int *n, float_complex *A,
+LAPACK_KERNEL FBR_EXPORT void cpotrf_(const char *uplo, const int *n, float_complex *A,
                             const int *lda, int *info)
 {
     int i, j, k;

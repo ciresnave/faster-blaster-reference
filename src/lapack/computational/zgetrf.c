@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zgetrf_(int *m, int *n, double _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zgetrf_(int *m, int *n, double _Complex *a, int *lda,
     int *ipiv, int *info)
 {
     (void)m;

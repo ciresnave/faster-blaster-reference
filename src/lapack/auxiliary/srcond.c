@@ -1,6 +1,6 @@
-﻿/* srcond - Estimate reciprocal condition number using diagonal approximation */
+/* srcond - Estimate reciprocal condition number using diagonal approximation */
 #include <blas_reference.h>
-LAPACK_AUX void srcond_(int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX FBR_EXPORT void srcond_(int *n, float *a, int *lda, float *anorm,
                            float *rcond, int *info) {
   if (*n <= 0) {
     *info = -1;

@@ -1,4 +1,4 @@
-﻿/* strexc - Reorder Schur form by swapping diagonal blocks */
+/* strexc - Reorder Schur form by swapping diagonal blocks */
 #include <blas_reference.h>
 
 
@@ -14,7 +14,7 @@
    WORK: Workspace
    INFO: Status
  */
-LAPACK_KERNEL void strexc_(const char *compq, const int *n, float *t, const int *ldt,
+LAPACK_KERNEL FBR_EXPORT void strexc_(const char *compq, const int *n, float *t, const int *ldt,
              float *q, const int *ldq, int *ifst, int *ilst, float *work,
              int *info) {
   *info = 0;

@@ -1,4 +1,4 @@
-﻿/* dcher2 - Hermitian rank-2 update double */
+/* dcher2 - Hermitian rank-2 update double */
 #include <blas_reference.h>
 #include "blas_complex.h"
 /**
@@ -13,7 +13,7 @@
 #include "../../../include/blas_attributes.h"
 extern void zher2_(char *, int *, double *, double *, int *, double *, int *,
                    double *, int *);
-LAPACK_KERNEL void dcher2_(char *uplo, int *n, double *alpha, double *x, int *incx, double *y,
+LAPACK_KERNEL FBR_EXPORT void dcher2_(char *uplo, int *n, double *alpha, double *x, int *incx, double *y,
              int *incy, double *a, int *lda) {
   if (!alpha || !x || !y || !a)
     return;

@@ -1,6 +1,7 @@
-﻿/* SPBCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SPBCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void spbcon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void spbcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void spbcon_(int *info)
 }
 
 /* spbcon: no-underscore C alias for Fortran-convention spbcon_ */
-void spbcon(int *info) {
+FBR_EXPORT void spbcon(int *info) {
     spbcon_(info);
 }

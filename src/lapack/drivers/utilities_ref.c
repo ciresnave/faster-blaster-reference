@@ -1,6 +1,7 @@
 #include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* SLAMCH - Single-precision machine precision constants */
-float slamch_ref(char cmach)
+FBR_EXPORT float slamch_ref(char cmach)
 {
     switch (toupper(cmach)) {
         case 'E':  /* Machine epsilon (relative) */
@@ -29,7 +30,7 @@ float slamch_ref(char cmach)
 }
 
 /* DLAMCH - Double-precision machine precision constants */
-double dlamch_ref(char cmach)
+FBR_EXPORT double dlamch_ref(char cmach)
 {
     switch (toupper(cmach)) {
         case 'E':
@@ -58,7 +59,7 @@ double dlamch_ref(char cmach)
 }
 
 /* ILAENV - Environment inquiry for optimization parameters */
-int ilaenv_ref(int ispec, const char *name, const char *opts, int n1, int n2, int n3, int n4)
+FBR_EXPORT int ilaenv_ref(int ispec, const char *name, const char *opts, int n1, int n2, int n3, int n4)
 {
     /* Return default tuning parameters for LAPACK routines */
     switch (ispec) {
@@ -100,13 +101,13 @@ int ilaenv_ref(int ispec, const char *name, const char *opts, int n1, int n2, in
 }
 
 /* LSAME - Check if two characters are the same (case-insensitive) */
-int lsame_ref(char ca, char cb)
+FBR_EXPORT int lsame_ref(char ca, char cb)
 {
     return toupper(ca) == toupper(cb);
 }
 
 /* SLASRT - Sort vector in ascending/descending order */
-void slasrt_ref(char id, int n, float *d)
+FBR_EXPORT void slasrt_ref(char id, int n, float *d)
 {
     if (n <= 1) return;
     
@@ -131,7 +132,7 @@ void slasrt_ref(char id, int n, float *d)
 }
 
 /* DLASRT - Double-precision vector sort */
-void dlasrt_ref(char id, int n, double *d)
+FBR_EXPORT void dlasrt_ref(char id, int n, double *d)
 {
     if (n <= 1) return;
     

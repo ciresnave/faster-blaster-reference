@@ -1,7 +1,8 @@
-﻿/* Tridiagonal D&C */
-void dstevd_() { }
+#include <fbr_export.h>
+/* Tridiagonal D&C */
+FBR_EXPORT void dstevd_() { }
 
 /* dstevd: no-underscore C alias for Fortran-convention dstevd_ */
-void dstevd() {
+FBR_EXPORT void dstevd() {
     dstevd_();
 }

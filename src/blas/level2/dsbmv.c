@@ -21,8 +21,8 @@
  * @param y Output vector (n elements, modified in-place)
  * @param incy Stride for y
  */
-__attribute__((noinline)) void dsbmv_ref(char uplo, int n, int k, double alpha, const double *a, int lda,
-                                         const double *x, int incx, double beta, double *y, int incy) {
+FBR_EXPORT __attribute__((noinline)) void dsbmv_ref(char uplo, int n, int k, double alpha, const double *a, int lda,
+                                                    const double *x, int incx, double beta, double *y, int incy) {
     if (n <= 0)
         return;
     if (alpha == 0.0 && beta == 1.0)

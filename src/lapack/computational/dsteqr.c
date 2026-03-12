@@ -1,7 +1,8 @@
-﻿/* QR for tridiagonal */
-void dsteqr_() { }
+#include <fbr_export.h>
+/* QR for tridiagonal */
+FBR_EXPORT void dsteqr_() { }
 
 /* dsteqr: no-underscore C alias for Fortran-convention dsteqr_ */
-void dsteqr() {
+FBR_EXPORT void dsteqr() {
     dsteqr_();
 }

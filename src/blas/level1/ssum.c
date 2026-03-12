@@ -24,7 +24,7 @@ static inline float ssum_ref(int n, const float *x, int incx) {
 }
 
 /* Fortran interface: SSUM_(N, X, INCX) */
-float ssum_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float ssum_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return ssum_ref(*n_ptr, x, *incx_ptr);
 }
 

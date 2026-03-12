@@ -34,3 +34,6 @@ FBR_EXPORT void cblas_sstride(int n, float alpha, const float *x, int incx, floa
     sstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 
+FBR_EXPORT void sstride_(const int *n, const float *alpha, const float *x, const int *incx, float *y, const int *incy, const int *stride) {
+    sstride_ref(*n, *alpha, x, *incx, y, *incy, *stride);
+}

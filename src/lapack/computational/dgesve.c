@@ -1,7 +1,7 @@
-﻿/* dgesve - Double precision general system solve with optional refinement */
+/* dgesve - Double precision general system solve with optional refinement */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgesve_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dgesve_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
              double *af, int *ldaf, int *ipiv, double *b, int *ldb, double *x,
              int *ldx, double *rcond, double *berr, int *n_err_bnds,
              double *err_bnds_norm, double *err_bnds_comp, int *nparams,

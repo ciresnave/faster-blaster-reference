@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void dpotri_(const char *uplo, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dpotri_(const char *uplo, const int *n, double *A, const int *lda,
              int *info) {
   *info = 0;
   if (*n <= 0)

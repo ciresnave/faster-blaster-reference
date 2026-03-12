@@ -1,9 +1,9 @@
-﻿/* strsen */
+/* strsen */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void strsen_(const char *compq, const char *select, const int *n, float *t,
+LAPACK_KERNEL FBR_EXPORT void strsen_(const char *compq, const char *select, const int *n, float *t,
              const int *ldt, float *q, const int *ldq, float *w, int *m,
              float *s, float *sep, float *work, const int *lwork, int *iwork,
              const int *liwork, int *info) {

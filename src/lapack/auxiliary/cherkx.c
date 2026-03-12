@@ -1,6 +1,6 @@
 ﻿/* cherkx - Hermitian rank-k update extended */
 #include <blas_reference.h>
-LAPACK_AUX void cherkx_(char *uplo, char *trans, int *n, int *k,
+LAPACK_AUX FBR_EXPORT void cherkx_(char *uplo, char *trans, int *n, int *k,
                            float *alpha, float *a, int *lda, float *b, int *ldb,
                            float *beta, float *c, int *ldc) {
   if (!alpha || !a || !b || !beta || !c)

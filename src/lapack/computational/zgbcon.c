@@ -1,6 +1,7 @@
-﻿/* ZGBCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZGBCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zgbcon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zgbcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zgbcon_(int *info)
 }
 
 /* zgbcon: no-underscore C alias for Fortran-convention zgbcon_ */
-void zgbcon(int *info) {
+FBR_EXPORT void zgbcon(int *info) {
     zgbcon_(info);
 }

@@ -1,6 +1,6 @@
-﻿/* slancb - Norm computation for banded matrix */
+/* slancb - Norm computation for banded matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slancb_(char *norm, int *n, int *kl, int *ku, float *ab,
+LAPACK_AUX FBR_EXPORT void slancb_(char *norm, int *n, int *kl, int *ku, float *ab,
                            int *ldab, float *work) {
   float nrmval = 0.0f;
   int n_val = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;

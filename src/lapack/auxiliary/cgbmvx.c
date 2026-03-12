@@ -1,7 +1,8 @@
-﻿/* General banded extra */
-void cgbmvx_() { }
+#include <blas_reference.h>
+/* General banded extra */
+FBR_EXPORT void cgbmvx_() { }
 
 /* cgbmvx: no-underscore C alias for Fortran-convention cgbmvx_ */
-void cgbmvx() {
+FBR_EXPORT void cgbmvx() {
     cgbmvx_();
 }

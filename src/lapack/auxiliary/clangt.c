@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file clangt.c
  * @brief CLANGT - Return the value of the 1-norm, Frobenius norm, infinity-norm,
  *                 or the largest absolute value of a complex general tridiagonal matrix.
@@ -12,7 +12,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX float clangt_(char *norm, int *n, float _Complex *dl,
+LAPACK_AUX FBR_EXPORT float clangt_(char *norm, int *n, float _Complex *dl,
                          float _Complex *d, float _Complex *du) {
     int nn = *n;
     float value = 0.0f;

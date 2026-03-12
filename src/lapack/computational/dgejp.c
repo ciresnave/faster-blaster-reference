@@ -1,4 +1,4 @@
-﻿/* GE with pivot */
+/* GE with pivot */
 #include <blas_reference.h>
 
 /**
@@ -16,7 +16,7 @@
 extern void dswap_(int *, double *, int *, double *, int *);
 extern double dnrm2_(int *, double *, int *);
 
-LAPACK_KERNEL void dgejp_(int *m, int *n, double *a, int *lda, int *piv, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dgejp_(int *m, int *n, double *a, int *lda, int *piv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;
   if (*m < 0) {
     *info = -1;

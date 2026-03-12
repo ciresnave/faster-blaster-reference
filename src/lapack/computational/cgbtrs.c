@@ -1,9 +1,9 @@
-﻿/* cgbtrs - Solve banded system using LU factorization (complex single) */
+/* cgbtrs - Solve banded system using LU factorization (complex single) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_KERNEL void cgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
+LAPACK_KERNEL FBR_EXPORT void cgbtrs_(const char *trans, const int *n, const int *kl, const int *ku,
              const int *nrhs, const float _Complex *AB, const int *ldab,
              const int *ipiv, float _Complex *B, const int *ldb, int *info) {
     int nn = *n, kl_val = *kl, ku_val = *ku, nrhs_val = *nrhs;
@@ -105,7 +105,7 @@ LAPACK_KERNEL void cgbtrs_(const char *trans, const int *n, const int *kl, const
 }
 
 /* cgbtrs: no-underscore C alias for Fortran-convention cgbtrs_ */
-void cgbtrs(const char *trans, const int *n, const int *kl, const int *ku,
+FBR_EXPORT void cgbtrs(const char *trans, const int *n, const int *kl, const int *ku,
             const int *nrhs, const float _Complex *AB, const int *ldab,
             const int *ipiv, float _Complex *B, const int *ldb, int *info) {
     cgbtrs_(trans, n, kl, ku, nrhs, AB, ldab, ipiv, B, ldb, info);

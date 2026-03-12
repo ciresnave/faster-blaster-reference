@@ -2,7 +2,7 @@
  * Computes c, s, r such that [ c s ]*[a] = [r] with proper scaling to avoid
  * overflow */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgivnm_(float *a, float *b, float *c, float *s, float *r) {
+LAPACK_KERNEL FBR_EXPORT void sgivnm_(float *a, float *b, float *c, float *s, float *r) {
   float abs_a = fabsf(*a);
   float abs_b = fabsf(*b);
 

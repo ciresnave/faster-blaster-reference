@@ -6,7 +6,7 @@
 extern void daxpy_(int *, double *, double *, int *, double *, int *);
 extern double dnrm2_(int *, double *, int *);
 
-LAPACK_KERNEL void dconvt_(int *n, double *x, int *incx, double *h, int *inch, double *y,
+LAPACK_KERNEL FBR_EXPORT void dconvt_(int *n, double *x, int *incx, double *h, int *inch, double *y,
              int *incy, int *info) {
   *info = 0;
 

@@ -1,3 +1,4 @@
-﻿/* slange */
-void slange_() { }
+#include <fbr_export.h>
+/* slange */
+FBR_EXPORT void slange_() { }
 

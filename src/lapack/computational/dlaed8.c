@@ -1,7 +1,7 @@
-﻿/* dlaed8 - Merge eigenvalue problem */
+/* dlaed8 - Merge eigenvalue problem */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaed8_(int *icompq, int *k, int *n, int *qsiz, double *d, double *q,
+LAPACK_KERNEL FBR_EXPORT void dlaed8_(int *icompq, int *k, int *n, int *qsiz, double *d, double *q,
              int *ldq, int *indxq, double *rho, int *cutpnt, double *z,
              double *dlamda, double *q2, int *ldq2, double *w, int *perm,
              int *givptr, int *givcol, double *givnum, int *indxp, int *indx,

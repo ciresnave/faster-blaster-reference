@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void cgetrf_(int *m, int *n, float _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void cgetrf_(int *m, int *n, float _Complex *a, int *lda,
     int *ipiv, int *info)
 {
     (void)m;

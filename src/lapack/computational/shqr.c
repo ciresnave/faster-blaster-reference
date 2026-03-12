@@ -1,6 +1,6 @@
-﻿/* shqr - Householder QR with householder representation */
+/* shqr - Householder QR with householder representation */
 #include <blas_reference.h>
-LAPACK_KERNEL void shqr_(int *m, int *n, float *h, int *ldh, float *tau, int *info) {
+LAPACK_KERNEL FBR_EXPORT void shqr_(int *m, int *n, float *h, int *ldh, float *tau, int *info) {
   int m_val = *m, n_val = *n, ldh_val = *ldh;
   if (*m < 0) {
     *info = -1;

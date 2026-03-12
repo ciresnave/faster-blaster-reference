@@ -7,7 +7,7 @@
 extern void dlaed4_(int *, int *, double *, double *, double *, double *,
                     double *, int *);
 
-LAPACK_KERNEL void dlaed9_(int *k, int *kstart, int *kstop, int *n, double *d, double *z,
+LAPACK_KERNEL FBR_EXPORT void dlaed9_(int *k, int *kstart, int *kstop, int *n, double *d, double *z,
              double *rho, double *dlamda, double *w, double *s, int *info) {
   *info = 0;
 

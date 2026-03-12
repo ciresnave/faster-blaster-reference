@@ -1,6 +1,7 @@
-﻿/* CGTTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CGTTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cgttrs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cgttrs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cgttrs_(int *info)
 }
 
 /* cgttrs: no-underscore C alias for Fortran-convention cgttrs_ */
-void cgttrs(int *info) {
+FBR_EXPORT void cgttrs(int *info) {
     cgttrs_(info);
 }

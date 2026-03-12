@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @file zlacgv.c
@@ -6,7 +6,7 @@
  */
 
 LAPACK_AUX
-void zlacgv_(int *n, double _Complex *x, int *incx) {
+FBR_EXPORT void zlacgv_(int *n, double _Complex *x, int *incx) {
     int nn = *n;
     int inc = *incx;
     if (nn <= 0 || inc <= 0) {

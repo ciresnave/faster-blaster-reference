@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file dpertb.c
  * @brief DPERTB - Perturbation bound (double)
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dpertb_(int *n, double *d, double *e, double *sep,
+LAPACK_AUX FBR_EXPORT void dpertb_(int *n, double *d, double *e, double *sep,
                            double *bound) {
   if (*n <= 0)
     return;

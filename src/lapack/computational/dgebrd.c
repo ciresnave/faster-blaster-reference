@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <lapack_forward_decls.h>
 #include <string.h>
 
@@ -9,7 +9,7 @@
  * transformations: A = Q * B * P^T
  * The diagonal elements (d) and off-diagonal elements (e) are stored.
  */
-LAPACK_KERNEL void dgebrd_(const int *m, const int *n, double *A, const int *lda, double *d,
+LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, const int *lda, double *d,
              double *e, double *tauq, double *taup, double *work,
              const int *lwork, int *info) {
   int i, minmn, nv, nh, nq, np;

@@ -24,7 +24,7 @@ static inline double sdsdot_ref(int n, float sb, const float *sx, int incx, cons
 }
 
 /* Fortran wrapper: trailing underscore, pass-by-reference */
-double sdsdot_(const int *n_ptr, const float *sb_ptr, const float *sx, const int *incx_ptr, const float *sy, const int *incy_ptr) {
+FBR_EXPORT double sdsdot_(const int *n_ptr, const float *sb_ptr, const float *sx, const int *incx_ptr, const float *sy, const int *incy_ptr) {
     return sdsdot_ref(*n_ptr, *sb_ptr, sx, *incx_ptr, sy, *incy_ptr);
 }
 

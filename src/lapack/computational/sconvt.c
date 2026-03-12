@@ -4,7 +4,7 @@
 extern void saxpy_(int *, float *, float *, int *, float *, int *);
 extern float snrm2_(int *, float *, int *);
 
-LAPACK_KERNEL void sconvt_(int *n, float *x, int *incx, float *h, int *inch, float *y,
+LAPACK_KERNEL FBR_EXPORT void sconvt_(int *n, float *x, int *incx, float *h, int *inch, float *y,
              int *incy, int *info) {
   *info = 0;
 

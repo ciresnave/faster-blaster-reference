@@ -1,9 +1,9 @@
-﻿/* Generalized SVD prep */
+/* Generalized SVD prep */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void sggsvp_(const char *jobu, const char *jobv, const char *jobq, const int *m,
+LAPACK_KERNEL FBR_EXPORT void sggsvp_(const char *jobu, const char *jobv, const char *jobq, const int *m,
              const int *p, const int *n, float *a, const int *lda, float *b,
              const int *ldb, const float *tola, const float *tolb, int *k,
              int *l, float *u, const int *ldu, float *v, const int *ldv,

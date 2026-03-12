@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 
 /**
  * SLARF - Apply an elementary reflector H to a general matrix C
@@ -20,7 +21,7 @@
  *   c:      The m-by-n matrix C to which H is applied
  *   ldc:    The leading dimension of C
  */
-void slarf_ref(char side, char trans, int m, int n, const float *v, int incv,
+FBR_EXPORT void slarf_ref(char side, char trans, int m, int n, const float *v, int incv,
                float tau, float *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
     

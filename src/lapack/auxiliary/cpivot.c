@@ -1,6 +1,6 @@
-﻿/* cpivot - Apply pivot permutation to vector */
+/* cpivot - Apply pivot permutation to vector */
 #include <blas_reference.h>
-LAPACK_AUX void cpivot_(char *direct, char *pivoting, int *m, int *n,
+LAPACK_AUX FBR_EXPORT void cpivot_(char *direct, char *pivoting, int *m, int *n,
                            float *a, int *lda, int *ipiv) {
   if (!a || !ipiv)
     return;

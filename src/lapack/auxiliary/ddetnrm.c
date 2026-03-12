@@ -1,9 +1,9 @@
-﻿/* ddetnrm - Normalize determinant to base and exponent form */
+/* ddetnrm - Normalize determinant to base and exponent form */
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
 
-LAPACK_AUX void ddetnrm_(double *det, double *base, int *exp) {
+LAPACK_AUX FBR_EXPORT void ddetnrm_(double *det, double *base, int *exp) {
   if (*det == 0.0) {
     *base = 1.0;
     *exp = 0;

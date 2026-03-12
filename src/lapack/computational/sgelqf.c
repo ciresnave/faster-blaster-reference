@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void sgelqf_(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
+LAPACK_KERNEL FBR_EXPORT void sgelqf_(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
     int i, j, k, minmn;
     float alpha, norm, sigma, inv_sigma, beta;
 
@@ -56,6 +56,6 @@ LAPACK_KERNEL void sgelqf_(int *m, int *n, float *A, int *lda, float *tau, float
 }
 
 /* sgelqf: no-underscore C alias for Fortran-convention sgelqf_ */
-void sgelqf(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
+FBR_EXPORT void sgelqf(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
     sgelqf_(m, n, A, lda, tau, work, lwork, info);
 }

@@ -1,6 +1,6 @@
-﻿/* slanth - Norm of Hessenberg matrix */
+/* slanth - Norm of Hessenberg matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slanth_(char *norm, int *n, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void slanth_(char *norm, int *n, float *a, int *lda,
                            float *work) {
   float nrmval = 0.0f;
   int lda_val = *lda;

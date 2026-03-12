@@ -15,3 +15,6 @@ FBR_EXPORT void cblas_crange(int n, float _Complex start, float _Complex step, f
     crange_ref(n, start, step, x);
 }
 
+FBR_EXPORT void crange_(const int *n, const float _Complex *start, const float _Complex *step, float _Complex *x) {
+    crange_ref(*n, *start, *step, x);
+}

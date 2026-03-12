@@ -1,11 +1,11 @@
-﻿/* dcycl - Cyclic reduction for tridiagonal systems (double)
+/* dcycl - Cyclic reduction for tridiagonal systems (double)
  * Solves tridiagonal system using cyclic reduction algorithm */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 #include <stdlib.h>
 #include <string.h>
 
-LAPACK_KERNEL void dcycl_(int *m, int *n, double *a, int *lda, int *shift, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dcycl_(int *m, int *n, double *a, int *lda, int *shift, int *info) {
   *info = 0;
 
   /* Validate parameters */

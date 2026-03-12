@@ -5,7 +5,7 @@ static int fb_abs_int(int value) {
 }
 
 BLAS_L1_KERNEL
-void saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, int incy) {
+FBR_EXPORT void saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, int incy) {
     if (n <= 0) {
         return;
     }
@@ -21,7 +21,7 @@ void saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, 
 }
 
 BLAS_L1_KERNEL
-void daxpby(int n, double alpha, const double *x, int incx, double beta, double *y, int incy) {
+FBR_EXPORT void daxpby(int n, double alpha, const double *x, int incx, double beta, double *y, int incy) {
     if (n <= 0) {
         return;
     }
@@ -37,7 +37,7 @@ void daxpby(int n, double alpha, const double *x, int incx, double beta, double 
 }
 
 BLAS_L1_KERNEL
-void caxpby(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex beta, float _Complex *y,
+FBR_EXPORT void caxpby(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex beta, float _Complex *y,
             int incy) {
     if (n <= 0) {
         return;
@@ -54,7 +54,7 @@ void caxpby(int n, float _Complex alpha, const float _Complex *x, int incx, floa
 }
 
 BLAS_L1_KERNEL
-void zaxpby(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex beta, double _Complex *y,
+FBR_EXPORT void zaxpby(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex beta, double _Complex *y,
             int incy) {
     if (n <= 0) {
         return;
@@ -89,7 +89,7 @@ FBR_EXPORT void cblas_zaxpby(int n, const double _Complex *alpha, const double _
 }
 
 BLAS_L1_KERNEL
-void saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
+FBR_EXPORT void saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -103,7 +103,7 @@ void saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int inc
 }
 
 BLAS_L1_KERNEL
-void daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count) {
+FBR_EXPORT void daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -117,7 +117,7 @@ void daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int 
 }
 
 BLAS_L1_KERNEL
-void caxpy_batch(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy,
+FBR_EXPORT void caxpy_batch(int n, float _Complex alpha, const float _Complex *x, int incx, float _Complex *y, int incy,
                  int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -132,7 +132,7 @@ void caxpy_batch(int n, float _Complex alpha, const float _Complex *x, int incx,
 }
 
 BLAS_L1_KERNEL
-void zaxpy_batch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy,
+FBR_EXPORT void zaxpy_batch(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy,
                  int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -165,7 +165,7 @@ FBR_EXPORT void cblas_zaxpy_batch(int n, const double _Complex *alpha, const dou
 }
 
 BLAS_L1_KERNEL
-void saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long stride_x, float *y, int incy,
+FBR_EXPORT void saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long stride_x, float *y, int incy,
                          long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -177,7 +177,7 @@ void saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long
 }
 
 BLAS_L1_KERNEL
-void daxpy_batch_strided(int n, double alpha, const double *x, int incx, long long stride_x, double *y, int incy,
+FBR_EXPORT void daxpy_batch_strided(int n, double alpha, const double *x, int incx, long long stride_x, double *y, int incy,
                          long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -189,7 +189,7 @@ void daxpy_batch_strided(int n, double alpha, const double *x, int incx, long lo
 }
 
 BLAS_L1_KERNEL
-void caxpy_batch_strided(int n, float _Complex alpha, const float _Complex *x, int incx, long long stride_x,
+FBR_EXPORT void caxpy_batch_strided(int n, float _Complex alpha, const float _Complex *x, int incx, long long stride_x,
                          float _Complex *y, int incy, long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -201,7 +201,7 @@ void caxpy_batch_strided(int n, float _Complex alpha, const float _Complex *x, i
 }
 
 BLAS_L1_KERNEL
-void zaxpy_batch_strided(int n, double _Complex alpha, const double _Complex *x, int incx, long long stride_x,
+FBR_EXPORT void zaxpy_batch_strided(int n, double _Complex alpha, const double _Complex *x, int incx, long long stride_x,
                          double _Complex *y, int incy, long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -235,7 +235,7 @@ FBR_EXPORT void cblas_zaxpy_batch_strided(int n, const double _Complex *alpha, c
 }
 
 BLAS_L1_KERNEL
-void scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_count) {
+FBR_EXPORT void scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -249,7 +249,7 @@ void scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_
 }
 
 BLAS_L1_KERNEL
-void dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batch_count) {
+FBR_EXPORT void dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -263,7 +263,7 @@ void dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batc
 }
 
 BLAS_L1_KERNEL
-void ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -277,7 +277,7 @@ void ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, in
 }
 
 BLAS_L1_KERNEL
-void zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
+FBR_EXPORT void zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, int incy, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
     }
@@ -307,7 +307,7 @@ FBR_EXPORT void cblas_zcopy_batch(int n, const double _Complex *x, int incx, dou
 }
 
 BLAS_L1_KERNEL
-void scopy_batch_strided(int n, const float *x, int incx, long long stride_x, float *y, int incy, long long stride_y,
+FBR_EXPORT void scopy_batch_strided(int n, const float *x, int incx, long long stride_x, float *y, int incy, long long stride_y,
                          int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -319,7 +319,7 @@ void scopy_batch_strided(int n, const float *x, int incx, long long stride_x, fl
 }
 
 BLAS_L1_KERNEL
-void dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, double *y, int incy,
+FBR_EXPORT void dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, double *y, int incy,
                          long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -331,7 +331,7 @@ void dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, d
 }
 
 BLAS_L1_KERNEL
-void ccopy_batch_strided(int n, const float _Complex *x, int incx, long long stride_x, float _Complex *y, int incy,
+FBR_EXPORT void ccopy_batch_strided(int n, const float _Complex *x, int incx, long long stride_x, float _Complex *y, int incy,
                          long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;
@@ -343,7 +343,7 @@ void ccopy_batch_strided(int n, const float _Complex *x, int incx, long long str
 }
 
 BLAS_L1_KERNEL
-void zcopy_batch_strided(int n, const double _Complex *x, int incx, long long stride_x, double _Complex *y,
+FBR_EXPORT void zcopy_batch_strided(int n, const double _Complex *x, int incx, long long stride_x, double _Complex *y,
                          int incy, long long stride_y, int batch_count) {
     if (n <= 0 || batch_count <= 0) {
         return;

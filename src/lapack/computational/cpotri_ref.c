@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * CPOTRI - Compute matrix inverse from Cholesky factorization (single complex)
@@ -16,7 +17,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-int cpotri_ref(char uplo, int n, float _Complex *a, int lda) {
+FBR_EXPORT int cpotri_ref(char uplo, int n, float _Complex *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

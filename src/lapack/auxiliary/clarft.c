@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * CLARFT - Form triangular factor T of a block reflector (complex single precision)
@@ -10,7 +11,7 @@
  * This is used in QR factorization to apply multiple Householder reflections
  * efficiently via the block operation: C := H*C = (I - V*T*V^H)*C
  */
-void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v, int ldv,
+FBR_EXPORT void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v, int ldv,
                 const float _Complex *tau, float _Complex *t, int ldt) {
     
     if (n <= 0 || k <= 0) {
@@ -193,7 +194,7 @@ void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v,
 
 
 /* Fortran-compatible wrapper for CLARFT */
-void clarft_(char *direct, char *storev, int *n, int *k,
+FBR_EXPORT void clarft_(char *direct, char *storev, int *n, int *k,
              float _Complex *v, int *ldv,
              float _Complex *tau, float _Complex *t, int *ldt) {
     clarft_ref(*direct, *storev, *n, *k, v, *ldv, tau, t, *ldt);

@@ -1,4 +1,4 @@
-﻿/* Apply Householder */
+/* Apply Householder */
 #include <blas_reference.h>
 
 
@@ -13,7 +13,7 @@
    LDC: Leading dimension of C
    WORK: Workspace
 */
-LAPACK_KERNEL void slarf_(const char *side, const int *m, const int *n, const float *v,
+LAPACK_KERNEL FBR_EXPORT void slarf_(const char *side, const int *m, const int *n, const float *v,
             const int *incv, const float *tau, float *c, const int *ldc,
             float *work) {
   int m_val = *m;
@@ -73,7 +73,7 @@ LAPACK_KERNEL void slarf_(const char *side, const int *m, const int *n, const fl
 }
 
 /* slarf: no-underscore C alias for Fortran-convention slarf_ */
-void slarf(const char *side, const int *m, const int *n, const float *v,
+FBR_EXPORT void slarf(const char *side, const int *m, const int *n, const float *v,
             const int *incv, const float *tau, float *c, const int *ldc,
             float *work) {
     slarf_(side, m, n, v, incv, tau, c, ldc, work);

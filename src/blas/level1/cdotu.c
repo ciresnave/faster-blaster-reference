@@ -114,7 +114,7 @@ float _Complex cdotu_ref(int n, const float _Complex *x, int incx, const float _
  * @param incy_ptr  Pointer to stride for y
  * @return          Dot product result
  */
-float _Complex cdotu_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, const float _Complex *y,
+FBR_EXPORT float _Complex cdotu_(const int *n_ptr, const float _Complex *x, const int *incx_ptr, const float _Complex *y,
                       const int *incy_ptr) {
     return cdotu_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }

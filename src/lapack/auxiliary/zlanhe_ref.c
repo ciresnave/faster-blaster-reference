@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * ZLANHE - Compute norm of Hermitian matrix (double complex)
@@ -19,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-double zlanhe_ref(const char *norm, const char *uplo, int n, const double _Complex *a, int lda) {
+FBR_EXPORT double zlanhe_ref(const char *norm, const char *uplo, int n, const double _Complex *a, int lda) {
     if (n < 0 || lda < ((n > 1) ? n : 1)) {
         return -1.0;
     }

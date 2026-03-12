@@ -1,8 +1,8 @@
-﻿/* dorgtr - Generate orthogonal matrix from symmetric tridiagonal reduction
+/* dorgtr - Generate orthogonal matrix from symmetric tridiagonal reduction
  * Generates Q from Householder reflections used in DSYTRD */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dorgtr_(const int *m, const int *n, const int *k, double *A,
+LAPACK_KERNEL FBR_EXPORT void dorgtr_(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
   int mm = *m;

@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *A,
+LAPACK_KERNEL FBR_EXPORT void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *A,
              const int *lda, const int *ipiv, float *B, const int *ldb,
              int *info) {
   int i, j, k, ipiv_i;
@@ -75,7 +75,7 @@ LAPACK_KERNEL void sgetrs_(const char *trans, const int *n, const int *nrhs, con
 }
 
 /* sgetrs: no-underscore C alias for Fortran-convention sgetrs_ */
-void sgetrs(const char *trans, const int *n, const int *nrhs, const float *A,
+FBR_EXPORT void sgetrs(const char *trans, const int *n, const int *nrhs, const float *A,
              const int *lda, const int *ipiv, float *B, const int *ldb,
              int *info) {
     sgetrs_(trans, n, nrhs, A, lda, ipiv, B, ldb, info);

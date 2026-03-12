@@ -29,3 +29,7 @@ FBR_EXPORT void cblas_dvec_op(int n, const double *x, int incx, const double *y,
     dvec_op_ref(n, x, incx, y, incy, z, incz, op);
 }
 
+FBR_EXPORT void dvec_op_(const int *n, const double *x, const int *incx, const double *y, const int *incy, double *z,
+                         const int *incz, double (*op)(double, double)) {
+    dvec_op_ref(*n, x, *incx, y, *incy, z, *incz, op);
+}

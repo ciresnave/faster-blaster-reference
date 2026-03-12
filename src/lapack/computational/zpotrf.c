@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void zpotrf_(const char *uplo, const int *n, double_complex *A, const int *lda, int *info) {
+LAPACK_KERNEL FBR_EXPORT void zpotrf_(const char *uplo, const int *n, double_complex *A, const int *lda, int *info) {
     int i, j, k;
     double ajj;
     int is_upper;

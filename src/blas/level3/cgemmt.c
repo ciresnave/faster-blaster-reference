@@ -27,7 +27,7 @@ static inline int cmt_is_one(float_complex a) {
     return (__real__(a) == 1.0f && __imag__(a) == 0.0f);
 }
 
-void cgemmt_ref(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 float_complex alpha, const float_complex *restrict a, int lda,
                 const float_complex *restrict b, int ldb,
                 float_complex beta, float_complex *restrict c, int ldc) {
@@ -70,14 +70,14 @@ void cgemmt_ref(char uplo, char transa, char transb, int n, int k,
     }
 }
 
-void cgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void cgemmt(char uplo, char transa, char transb, int n, int k,
             float_complex alpha, const float_complex *a, int lda,
             const float_complex *b, int ldb,
             float_complex beta, float_complex *c, int ldc) {
     cgemmt_ref(uplo, transa, transb, n, k, alpha, a, lda, b, ldb, beta, c, ldc);
 }
 
-void cgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
+FBR_EXPORT void cgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
              float_complex *alpha, const float_complex *a, int *lda,
              const float_complex *b, int *ldb,
              float_complex *beta, float_complex *c, int *ldc) {

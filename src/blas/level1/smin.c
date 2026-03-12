@@ -26,7 +26,7 @@ static inline float smin_ref(int n, const float *x, int incx) {
 }
 
 /* Fortran interface: SMIN_(N, X, INCX) */
-float smin_(const int *n_ptr, const float *x, const int *incx_ptr) {
+FBR_EXPORT float smin_(const int *n_ptr, const float *x, const int *incx_ptr) {
     return smin_ref(*n_ptr, x, *incx_ptr);
 }
 

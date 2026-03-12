@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 /* zmlm - double_complex matrix multiply C := A*B */
 LAPACK_AUX
-void zmlm_(const int *m, const int *n, const int *k, const double *a, const int *lda, const double *b, const int *ldb,
+FBR_EXPORT void zmlm_(const int *m, const int *n, const int *k, const double *a, const int *lda, const double *b, const int *ldb,
            double *c, const int *ldc) {
     if (!a || !b || !c) {
         return;

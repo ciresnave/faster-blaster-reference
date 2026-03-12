@@ -1,9 +1,9 @@
-﻿/* dposvx - Symmetric positive definite solve with expert features
+/* dposvx - Symmetric positive definite solve with expert features
  * Expert driver: equilibrates, factors (Cholesky), solves, refines, estimates
  * condition */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dposvx_(const int *m, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dposvx_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

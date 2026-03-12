@@ -1,9 +1,9 @@
-﻿/* spotf2 - Cholesky factorization (level 2, single precision)
+/* spotf2 - Cholesky factorization (level 2, single precision)
  * Computes Cholesky factorization of symmetric positive definite matrix
  * A = L * L^T (lower) or A = U^T * U (upper) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void spotf2_(const int *m, const int *n, float *A, const int *lda, float *work,
+LAPACK_KERNEL FBR_EXPORT void spotf2_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
   int nn = *n;
   int lda_val = *lda;

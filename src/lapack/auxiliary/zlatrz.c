@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
+LAPACK_AUX FBR_EXPORT void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
                         double _Complex *work) {
     int mm = *m, nn = *n, ll = *l, ldav = *lda;
 
@@ -13,7 +13,7 @@ LAPACK_AUX void zlatrz_(int *m, int *n, int *l, double _Complex *a, int *lda, do
 }
 
 /* zlatrz: no-underscore C alias for Fortran-convention zlatrz_ */
-void zlatrz(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
+FBR_EXPORT void zlatrz(int *m, int *n, int *l, double _Complex *a, int *lda, double _Complex *tau,
                         double _Complex *work) {
     zlatrz_(m, n, l, a, lda, tau, work);
 }

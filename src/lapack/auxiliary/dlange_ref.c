@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DLANGE - Compute norm of matrix (double precision)
  *
@@ -18,7 +19,7 @@
  * Returns:
  *  The norm value
  */
-double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
+FBR_EXPORT double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0;
     }

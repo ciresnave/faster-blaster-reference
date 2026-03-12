@@ -1,8 +1,8 @@
-﻿/* sormhr - Apply orthogonal matrix from Hessenberg (stub) */
+/* sormhr - Apply orthogonal matrix from Hessenberg (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void sormhr_(char *side, char *trans, int *m, int *n,
+LAPACK_KERNEL FBR_EXPORT void sormhr_(char *side, char *trans, int *m, int *n,
                            int *ilo, int *ihi, float *a, int *lda,
                            float *tau, float *c, int *ldc, float *work,
                            int *lwork, int *info) {

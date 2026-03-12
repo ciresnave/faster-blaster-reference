@@ -32,3 +32,6 @@ FBR_EXPORT void cblas_zrotg(double_complex *a, double_complex *b, double *c, dou
     zrotg_ref(a, b, c, s);
 }
 
+FBR_EXPORT void zrotg_(double _Complex *a, double _Complex *b, double *c, double _Complex *s) {
+    zrotg_ref(a, b, c, s);
+}

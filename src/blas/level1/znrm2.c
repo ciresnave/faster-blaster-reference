@@ -101,7 +101,7 @@ double znrm2_ref(int n, const double _Complex *x, int incx) {
  * @param incx_ptr  Pointer to stride for vector
  * @return          Euclidean norm ||x||_2
  */
-double znrm2_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double znrm2_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return znrm2_ref(*n_ptr, x, *incx_ptr);
 }
 

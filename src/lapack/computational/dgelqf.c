@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
              double *work, int *lwork, int *info) {
   int i, j, k, minmn;
   double alpha, norm, sigma, inv_sigma, beta;
@@ -58,7 +58,7 @@ LAPACK_KERNEL void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
 }
 
 /* dgelqf: no-underscore C alias for Fortran-convention dgelqf_ */
-void dgelqf(int *m, int *n, double *A, int *lda, double *tau,
+FBR_EXPORT void dgelqf(int *m, int *n, double *A, int *lda, double *tau,
              double *work, int *lwork, int *info) {
     dgelqf_(m, n, A, lda, tau, work, lwork, info);
 }

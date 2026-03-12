@@ -1,11 +1,77 @@
-﻿/* strtrs - Triangular solve (stub) */
+/**
+ * @file strtrs.c
+ * @brief Reference implementation of STRTRS (Single precision triangular solve)
+ */
 #include <blas_reference.h>
-#include <stddef.h>
 
-LAPACK_KERNEL void strtrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs,
-                           float *a, int *lda, float *b, int *ldb, int *info) {
-    (void)uplo; (void)trans; (void)diag; (void)n; (void)nrhs;
-    (void)a; (void)lda; (void)b; (void)ldb;
-    if (info != NULL) *info = -999;
+LAPACK_KERNEL FBR_EXPORT void strtrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs,
+                           float *A, int *lda, float *B, int *ldb, int *info) {
+    int nn = *n;
+    int nrhs_val = *nrhs;
+    int lda_val = *lda;
+    int ldb_val = *ldb;
+    char uplo_val = *uplo;
+    char trans_val = *trans;
+    char diag_val = *diag;
+
+    if (nn <= 0 || nrhs_val <= 0) { *info = 0; return; }
+    *info = 0;
+
+    int is_lower = (uplo_val == 'L' || uplo_val == 'l');
+    int is_notrans = (trans_val == 'N' || trans_val == 'n');
+    int is_unit = (diag_val == 'U' || diag_val == 'u');
+
+    for (int j = 0; j < nrhs_val; j++) {
+        float *b = &B[j * ldb_val];
+        if (is_notrans) {
+            if (is_lower) {
+                for (int i = 0; i < nn; i++) {
+                    float sum = b[i];
+                    for (int k = 0; k < i; k++) sum -= A[i + k * lda_val] * b[k];
+                    if (!is_unit) {
+                        if (A[i + i * lda_val] == 0.0f) { *info = i + 1; return; }
+                        sum /= A[i + i * lda_val];
+                    }
+                    b[i] = sum;
+                }
+            } else {
+                for (int i = nn - 1; i >= 0; i--) {
+                    float sum = b[i];
+                    for (int k = i + 1; k < nn; k++) sum -= A[i + k * lda_val] * b[k];
+                    if (!is_unit) {
+                        if (A[i + i * lda_val] == 0.0f) { *info = i + 1; return; }
+                        sum /= A[i + i * lda_val];
+                    }
+                    b[i] = sum;
+                }
+            }
+        } else {
+            if (is_lower) {
+                for (int i = nn - 1; i >= 0; i--) {
+                    float sum = b[i];
+                    for (int k = i + 1; k < nn; k++) sum -= A[k + i * lda_val] * b[k];
+                    if (!is_unit) {
+                        if (A[i + i * lda_val] == 0.0f) { *info = i + 1; return; }
+                        sum /= A[i + i * lda_val];
+                    }
+                    b[i] = sum;
+                }
+            } else {
+                for (int i = 0; i < nn; i++) {
+                    float sum = b[i];
+                    for (int k = 0; k < i; k++) sum -= A[k + i * lda_val] * b[k];
+                    if (!is_unit) {
+                        if (A[i + i * lda_val] == 0.0f) { *info = i + 1; return; }
+                        sum /= A[i + i * lda_val];
+                    }
+                    b[i] = sum;
+                }
+            }
+        }
+    }
 }
+
+
+/* No-underscore C alias for backward compatibility with cblas wrappers */
+FBR_EXPORT void strtrs(int *info) { if (info) *info = -999; }
 

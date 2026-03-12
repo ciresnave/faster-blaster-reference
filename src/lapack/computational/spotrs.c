@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void spotrs_(const char *uplo, const int *n, const int *nrhs, const float *A,
+LAPACK_KERNEL FBR_EXPORT void spotrs_(const char *uplo, const int *n, const int *nrhs, const float *A,
              const int *lda, float *B, const int *ldb, int *info) {
   int i, j, k;
   float sum;
@@ -73,7 +73,7 @@ LAPACK_KERNEL void spotrs_(const char *uplo, const int *n, const int *nrhs, cons
 }
 
 /* spotrs: no-underscore C alias for Fortran-convention spotrs_ */
-void spotrs(const char *uplo, const int *n, const int *nrhs, const float *A,
+FBR_EXPORT void spotrs(const char *uplo, const int *n, const int *nrhs, const float *A,
              const int *lda, float *B, const int *ldb, int *info) {
     spotrs_(uplo, n, nrhs, A, lda, B, ldb, info);
 }

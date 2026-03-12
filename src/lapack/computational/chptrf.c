@@ -1,6 +1,7 @@
-﻿/* CHPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CHPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void chptrf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void chptrf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void chptrf_(int *info)
 }
 
 /* chptrf: no-underscore C alias for Fortran-convention chptrf_ */
-void chptrf(int *info) {
+FBR_EXPORT void chptrf(int *info) {
     chptrf_(info);
 }

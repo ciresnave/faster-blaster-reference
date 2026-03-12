@@ -1,6 +1,6 @@
-﻿/* sgesve - General system solve with optional refinement */
+/* sgesve - General system solve with optional refinement */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgesve_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void sgesve_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
              float *af, int *ldaf, int *ipiv, float *b, int *ldb, float *x,
              int *ldx, float *rcond, float *berr, int *n_err_bnds,
              float *err_bnds_norm, float *err_bnds_comp, int *nparams,

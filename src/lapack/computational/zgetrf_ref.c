@@ -1,4 +1,5 @@
-﻿#include <stddef.h>
+#include <stddef.h>
+#include <fbr_export.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
 
@@ -22,7 +23,7 @@
  *    3. Compute multipliers L[i,k] = A[i,k] / A[k,k]
  *    4. Update trailing submatrix using rank-1 update
  */
-int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
+FBR_EXPORT int zgetrf_ref(int m, int n, double _Complex *a, int lda, int *ipiv) {
     
     if (m < 0 || n < 0 || lda < (n > 1 ? n : 1)) {
         return 1;  /* Invalid dimensions */

@@ -1,12 +1,12 @@
-﻿/* sgeqpf - QR factorization with column pivoting (float, deprecated)
+/* sgeqpf - QR factorization with column pivoting (float, deprecated)
  * Wrapper to sgeqp3 for backward compatibility
  * DEPRECATED: Use sgeqp3 instead for better performance */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void sgeqp3_(const int *m, const int *n, float *A, const int *lda, int *jpvt,
+LAPACK_KERNEL FBR_EXPORT void sgeqp3_(const int *m, const int *n, float *A, const int *lda, int *jpvt,
              float *tau, float *work, const int *lwork, int *info);
 
-LAPACK_KERNEL void sgeqpf_(const int *m, const int *n, float *a, const int *lda, int *jpvt,
+LAPACK_KERNEL FBR_EXPORT void sgeqpf_(const int *m, const int *n, float *a, const int *lda, int *jpvt,
              float *tau, float *work, int *info) {
   /* Parameter validation */
   *info = 0;

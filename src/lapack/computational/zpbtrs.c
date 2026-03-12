@@ -1,6 +1,7 @@
-﻿/* ZPBTRS: LAPACK Computational Routine - stub */
+/* ZPBTRS: LAPACK Computational Routine - stub */
 #include <stddef.h>
-void zpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
+#include <fbr_export.h>
+FBR_EXPORT void zpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
              double _Complex *b, const int *ldb, int *info) {
     (void)uplo;
     (void)n;
@@ -16,7 +17,7 @@ void zpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs, con
 }
 
 /* zpbtrs: no-underscore C alias for Fortran-convention zpbtrs_ */
-void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
+FBR_EXPORT void zpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const double _Complex *ab, const int *ldab,
              double _Complex *b, const int *ldb, int *info) {
     zpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
 }

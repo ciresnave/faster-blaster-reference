@@ -1,7 +1,7 @@
-﻿/* dlage - Form matrix A from L and U factors */
+/* dlage - Form matrix A from L and U factors */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlage_(int *m, int *n, double *l, int *ldl, double *u, int *ldu, double *a,
+LAPACK_KERNEL FBR_EXPORT void dlage_(int *m, int *n, double *l, int *ldl, double *u, int *ldu, double *a,
             int *lda, int *info) {
   int m_val = *m, n_val = *n, ldl_val = *ldl, ldu_val = *ldu, lda_val = *lda;
   if (*m < 0) {

@@ -1,4 +1,4 @@
-﻿/* sgbsv - General banded system solver (single precision)
+/* sgbsv - General banded system solver (single precision)
  * Factor using SGBTRF, then solve using SGBTRS. */
 #include <blas_reference.h>
 
@@ -7,7 +7,7 @@ extern void sgbtrf_(const int *m, const int *n, const int *kl, const int *ku, fl
 extern void sgbtrs_(const char *trans, const int *n, const int *kl, const int *ku, const int *nrhs, const float *ab,
                     const int *ldab, const int *ipiv, float *b, const int *ldb, int *info);
 
-LAPACK_KERNEL void sgbsv_(int *n, int *kl, int *ku, int *nrhs, float *ab, int *ldab,
+LAPACK_KERNEL FBR_EXPORT void sgbsv_(int *n, int *kl, int *ku, int *nrhs, float *ab, int *ldab,
                           int *ipiv, float *b, int *ldb, int *info) {
     const char trans = 'N';
     sgbtrf_(n, n, kl, ku, ab, ldab, ipiv, info);

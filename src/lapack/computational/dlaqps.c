@@ -1,4 +1,4 @@
-﻿/* Simplified panel factorization with column pivoting (double) */
+/* Simplified panel factorization with column pivoting (double) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 #include <string.h>
@@ -25,7 +25,7 @@ static double d_householder_panel(int len, double *x, int inc, double *tau) {
   return beta;
 }
 
-LAPACK_KERNEL void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double *a, int *lda,
              int *jpvt, double *tau, double *vn1, double *vn2, double *auxv,
              double *f, int *ldf, int *info) {
   int m_val = *m;
@@ -116,7 +116,7 @@ LAPACK_KERNEL void dlaqps_(int *m, int *n, int *offset, int *nb, int *kb, double
 }
 
 /* dlaqps: no-underscore C alias for Fortran-convention dlaqps_ */
-void dlaqps(int *m, int *n, int *offset, int *nb, int *kb, double *a, int *lda,
+FBR_EXPORT void dlaqps(int *m, int *n, int *offset, int *nb, int *kb, double *a, int *lda,
              int *jpvt, double *tau, double *vn1, double *vn2, double *auxv,
              double *f, int *ldf, int *info) {
     dlaqps_(m, n, offset, nb, kb, a, lda, jpvt, tau, vn1, vn2, auxv, f, ldf, info);

@@ -1,6 +1,6 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
+LAPACK_AUX FBR_EXPORT void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
                         double *amax, char *equed) {
     int mm = *m, nn = *n, ldav = *lda;
     double thresh = 0.1;
@@ -34,7 +34,7 @@ LAPACK_AUX void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *
 }
 
 /* dlaqge: no-underscore C alias for Fortran-convention dlaqge_ */
-void dlaqge(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
+FBR_EXPORT void dlaqge(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
                         double *amax, char *equed) {
     dlaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
 }

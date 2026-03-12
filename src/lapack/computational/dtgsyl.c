@@ -1,6 +1,7 @@
-﻿/* DTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtgsyl_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtgsyl_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtgsyl_(int *info)
 }
 
 /* dtgsyl: no-underscore C alias for Fortran-convention dtgsyl_ */
-void dtgsyl(int *info) {
+FBR_EXPORT void dtgsyl(int *info) {
     dtgsyl_(info);
 }

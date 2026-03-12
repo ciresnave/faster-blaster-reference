@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void sormrq_(const char *side, const char *trans, const int *m, const int *n,
+LAPACK_KERNEL FBR_EXPORT void sormrq_(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const float *A, const int *lda, const float *tau,
              float *C, const int *ldc, float *work, const int *lwork,
              int *info) {
@@ -89,7 +89,7 @@ LAPACK_KERNEL void sormrq_(const char *side, const char *trans, const int *m, co
 }
 
 /* sormrq: no-underscore C alias for Fortran-convention sormrq_ */
-void sormrq(const char *side, const char *trans, const int *m, const int *n,
+FBR_EXPORT void sormrq(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const float *A, const int *lda, const float *tau,
              float *C, const int *ldc, float *work, const int *lwork,
              int *info) {

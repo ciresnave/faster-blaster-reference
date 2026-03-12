@@ -1,6 +1,6 @@
-﻿/* slaccl - Column scaling (absolute values) */
+/* slaccl - Column scaling (absolute values) */
 #include <blas_reference.h>
-LAPACK_AUX void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
+LAPACK_AUX FBR_EXPORT void slaccl_(int *m, int *n, float *a, int *lda, float *c) {
   int lda_val = *lda;
   for (int j = 0; j < *n; j++) {
     float scale = fabs(c[j]);

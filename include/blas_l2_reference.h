@@ -57,7 +57,7 @@ BLAS_L2_KERNEL void ssymv_ref(char uplo, int n, float alpha, const float *a, int
                               float beta, float *y, int incy);
 
 /* SBMV operations */
-BLAS_L2_KERNEL void ssbmv_ref(char uplo, int n, int k, float alpha, const float *a, int lda, const float *x, int incx,
+FBR_EXPORT void ssbmv_ref(char uplo, int n, int k, float alpha, const float *a, int lda, const float *x, int incx,
                               float beta, float *y, int incy);
 
 /* SPMV operations */
@@ -78,7 +78,7 @@ BLAS_L2_KERNEL void stpmv_ref(char uplo, char trans, char diag, int n, const flo
 BLAS_L2_KERNEL void strsv_ref(char uplo, char trans, char diag, int n, const float *a, int lda, float *x, int incx);
 
 /* TBSV operations */
-BLAS_L2_KERNEL void stbsv_ref(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x,
+FBR_EXPORT void stbsv_ref(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x,
                               int incx);
 
 /* TPSV operations */
@@ -119,7 +119,7 @@ BLAS_L2_KERNEL void dsymv_ref(char uplo, int n, double alpha, const double *a, i
                               double beta, double *y, int incy);
 
 /* SBMV operations */
-BLAS_L2_KERNEL void dsbmv_ref(char uplo, int n, int k, double alpha, const double *a, int lda, const double *x,
+FBR_EXPORT void dsbmv_ref(char uplo, int n, int k, double alpha, const double *a, int lda, const double *x,
                               int incx, double beta, double *y, int incy);
 
 /* SPMV operations */
@@ -140,7 +140,7 @@ BLAS_L2_KERNEL void dtpmv_ref(char uplo, char trans, char diag, int n, const dou
 BLAS_L2_KERNEL void dtrsv_ref(char uplo, char trans, char diag, int n, const double *a, int lda, double *x, int incx);
 
 /* TBSV operations */
-BLAS_L2_KERNEL void dtbsv_ref(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
+FBR_EXPORT void dtbsv_ref(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
                               int incx);
 
 /* TPSV operations */

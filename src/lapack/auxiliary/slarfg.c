@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /**
@@ -22,7 +23,7 @@
  *
  * Returns: None
  */
-void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
+FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
     if (n <= 1) {
         *tau = 0.0F;
         return;

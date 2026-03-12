@@ -1,9 +1,9 @@
-﻿/* dorgqr - Generate orthogonal matrix Q from QR factorization (double
+/* dorgqr - Generate orthogonal matrix Q from QR factorization (double
  * precision) */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void dorgqr_(const int *m, const int *n, const int *k, double *A,
+LAPACK_KERNEL FBR_EXPORT void dorgqr_(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
   int i, j, l, ib, iws;

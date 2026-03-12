@@ -1,7 +1,7 @@
-﻿/* dgefsx - General linear system with expert error bounds */
+/* dgefsx - General linear system with expert error bounds */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgefsx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void dgefsx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda,
              double *af, int *ldaf, int *ipiv, char *equed, double *r,
              double *c, double *b, int *ldb, double *x, int *ldx, double *rcond,
              double *ferr, double *berr, double *work, int *lwork, int *iwork,

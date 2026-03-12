@@ -1,8 +1,8 @@
-﻿/* sormtr - Apply orthogonal matrix from tridiagonal (stub) */
+/* sormtr - Apply orthogonal matrix from tridiagonal (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void sormtr_(char *side, char *uplo, char *trans,
+LAPACK_KERNEL FBR_EXPORT void sormtr_(char *side, char *uplo, char *trans,
                            int *m, int *n, float *a, int *lda,
                            float *tau, float *c, int *ldc, float *work,
                            int *lwork, int *info) {

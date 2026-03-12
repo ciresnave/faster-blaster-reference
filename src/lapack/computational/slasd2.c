@@ -14,7 +14,7 @@
 
 #include <string.h>
 
-LAPACK_KERNEL void slasd2_(const int *nl, const int *nr, const int *sqre, int *k, float *d,
+LAPACK_KERNEL FBR_EXPORT void slasd2_(const int *nl, const int *nr, const int *sqre, int *k, float *d,
              float *z, float *alpha, float *beta, float *u, const int *ldu,
              float *vt, const int *ldvt, float *dsigma, float *u2,
              const int *ldu2, float *vt2, const int *ldvt2, int *idxp, int *idx,
@@ -115,7 +115,7 @@ LAPACK_KERNEL void slasd2_(const int *nl, const int *nr, const int *sqre, int *k
 }
 
 /* slasd2: no-underscore C alias for Fortran-convention slasd2_ */
-void slasd2(const int *nl, const int *nr, const int *sqre, int *k, float *d,
+FBR_EXPORT void slasd2(const int *nl, const int *nr, const int *sqre, int *k, float *d,
              float *z, float *alpha, float *beta, float *u, const int *ldu,
              float *vt, const int *ldvt, float *dsigma, float *u2,
              const int *ldu2, float *vt2, const int *ldvt2, int *idxp, int *idx,

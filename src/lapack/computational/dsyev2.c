@@ -1,4 +1,4 @@
-﻿/* dsyev2 - Direct 2x2 symmetric eigenvalue solver */
+/* dsyev2 - Direct 2x2 symmetric eigenvalue solver */
 #include <blas_reference.h>
 
 
@@ -7,7 +7,7 @@
    (off-diagonal) C: C parameter W1, W2: Output eigenvalues CS1, SN1: Cosine and
    sine of rotation INFO: Status
  */
-LAPACK_KERNEL void dsyev2_(const double *a, const double *b, const double *c, double *w1,
+LAPACK_KERNEL FBR_EXPORT void dsyev2_(const double *a, const double *b, const double *c, double *w1,
              double *w2, double *cs1, double *sn1, int *info) {
   *info = 0;
   double a_val = *a;

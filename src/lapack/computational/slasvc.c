@@ -1,4 +1,4 @@
-﻿/* slasvc - Compute singular vectors via differential quotient-difference (DQDS)
+/* slasvc - Compute singular vectors via differential quotient-difference (DQDS)
  * Used in SVD computation to refine singular vectors from singular values */
 #include <blas_reference.h>
 #include <string.h>
@@ -6,7 +6,7 @@
 extern void slasd4_(int *, int *, float *, float *, float *, float *, float *,
                     float *, int *);
 
-LAPACK_KERNEL void slasvc_(float *d, int *n, float *q, float *u, float *v, float *info_ptr) {
+LAPACK_KERNEL FBR_EXPORT void slasvc_(float *d, int *n, float *q, float *u, float *v, float *info_ptr) {
   *info_ptr = 0;
 
   if (*n < 0) {

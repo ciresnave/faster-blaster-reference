@@ -1,6 +1,7 @@
-﻿/* DTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtgevc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtgevc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtgevc_(int *info)
 }
 
 /* dtgevc: no-underscore C alias for Fortran-convention dtgevc_ */
-void dtgevc(int *info) {
+FBR_EXPORT void dtgevc(int *info) {
     dtgevc_(info);
 }

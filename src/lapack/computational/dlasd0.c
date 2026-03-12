@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DLASD0 - Divide-and-conquer SVD initialization (double precision)
  * Same algorithm as SLASD0 but with double precision arithmetic.
  */
@@ -16,7 +16,7 @@ extern void dlasdq_(const char *, const int *, const int *, const int *,
                     const int *, double *, const int *, double *, const int *,
                     double *, int *);
 
-LAPACK_KERNEL void dlasd0_(const int *n, const int *sqre, double *d, const double *e,
+LAPACK_KERNEL FBR_EXPORT void dlasd0_(const int *n, const int *sqre, double *d, const double *e,
              double *u, const int *ldu, double *vt, const int *ldvt,
              const int *smlsiz, int *iwork, double *work, int *info) {
   *info = 0;
@@ -88,7 +88,7 @@ LAPACK_KERNEL void dlasd0_(const int *n, const int *sqre, double *d, const doubl
 }
 
 /* dlasd0: no-underscore C alias for Fortran-convention dlasd0_ */
-void dlasd0(const int *n, const int *sqre, double *d, const double *e,
+FBR_EXPORT void dlasd0(const int *n, const int *sqre, double *d, const double *e,
              double *u, const int *ldu, double *vt, const int *ldvt,
              const int *smlsiz, int *iwork, double *work, int *info) {
     dlasd0_(n, sqre, d, e, u, ldu, vt, ldvt, smlsiz, iwork, work, info);

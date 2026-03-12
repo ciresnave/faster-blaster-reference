@@ -1,6 +1,7 @@
-﻿/* CUNMR3: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNMR3: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cunmr3_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cunmr3_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cunmr3_(int *info)
 }
 
 /* cunmr3: no-underscore C alias for Fortran-convention cunmr3_ */
-void cunmr3(int *info) {
+FBR_EXPORT void cunmr3(int *info) {
     cunmr3_(info);
 }

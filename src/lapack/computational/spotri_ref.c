@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * SPOTRI - Compute matrix inverse from Cholesky factorization (single precision)
  *
@@ -15,7 +16,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-int spotri_ref(char uplo, int n, float *a, int lda) {
+FBR_EXPORT int spotri_ref(char uplo, int n, float *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

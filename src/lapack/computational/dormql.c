@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void dormql_(const char *side, const char *trans, const int *m, const int *n,
+LAPACK_KERNEL FBR_EXPORT void dormql_(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const double *A, const int *lda, const double *tau,
              double *C, const int *ldc, double *work, const int *lwork,
              int *info) {
@@ -89,7 +89,7 @@ LAPACK_KERNEL void dormql_(const char *side, const char *trans, const int *m, co
 }
 
 /* dormql: no-underscore C alias for Fortran-convention dormql_ */
-void dormql(const char *side, const char *trans, const int *m, const int *n,
+FBR_EXPORT void dormql(const char *side, const char *trans, const int *m, const int *n,
              const int *k, const double *A, const int *lda, const double *tau,
              double *C, const int *ldc, double *work, const int *lwork,
              int *info) {

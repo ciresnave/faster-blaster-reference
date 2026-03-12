@@ -1,3 +1,4 @@
-﻿/* QR singular values */
-void dlasq_() { }
+#include <fbr_export.h>
+/* QR singular values */
+FBR_EXPORT void dlasq_() { }
 

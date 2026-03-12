@@ -1,6 +1,7 @@
-﻿/* ZBDSQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZBDSQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zbdsqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zbdsqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zbdsqr_(int *info)
 }
 
 /* zbdsqr: no-underscore C alias for Fortran-convention zbdsqr_ */
-void zbdsqr(int *info) {
+FBR_EXPORT void zbdsqr(int *info) {
     zbdsqr_(info);
 }

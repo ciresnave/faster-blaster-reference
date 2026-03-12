@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /**
@@ -22,7 +23,7 @@ extern void zlarf_ref(char side, char trans, int m, int n, const double _Complex
  *  1. Initialize Q as identity matrix (or first n columns of identity)
  *  2. Apply Householder reflections in reverse order (backward): H(k), H(k-1), ..., H(1)
  */
-int zungqr_ref(int m, int n, int k, double _Complex *a, int lda, const double _Complex *tau) {
+FBR_EXPORT int zungqr_ref(int m, int n, int k, double _Complex *a, int lda, const double _Complex *tau) {
 
     if (m < 0 || n < 0 || k < 0)
         return 1;

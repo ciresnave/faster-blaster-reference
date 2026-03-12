@@ -1,7 +1,7 @@
-﻿/* dtoleq - Tolerance-based equality test (double) */
+/* dtoleq - Tolerance-based equality test (double) */
 #include <blas_reference.h>
 
-LAPACK_AUX void dtoleq_(double *a, double *b, double *eps, int *result) {
+LAPACK_AUX FBR_EXPORT void dtoleq_(double *a, double *b, double *eps, int *result) {
   if (!a || !b || !eps || !result)
     return;
 

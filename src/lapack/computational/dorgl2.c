@@ -1,6 +1,7 @@
-﻿/* DORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DORGL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dorgl2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dorgl2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dorgl2_(int *info)
 }
 
 /* dorgl2: no-underscore C alias for Fortran-convention dorgl2_ */
-void dorgl2(int *info) {
+FBR_EXPORT void dorgl2(int *info) {
     dorgl2_(info);
 }

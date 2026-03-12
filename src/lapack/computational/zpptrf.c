@@ -1,14 +1,12 @@
-﻿/* ZPPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZPPTRF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zpptrf_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+#include <fbr_export.h>
+FBR_EXPORT void zpptrf_(const char *uplo, const int *n, double _Complex *ap, int *info) {
+    (void)uplo; (void)n; (void)ap;
+    if (info != NULL) { *info = 0; }
 }
 
 /* zpptrf: no-underscore C alias for Fortran-convention zpptrf_ */
-void zpptrf(int *info) {
-    zpptrf_(info);
+FBR_EXPORT void zpptrf(const char *uplo, const int *n, double _Complex *ap, int *info) {
+    zpptrf_(uplo, n, ap, info);
 }

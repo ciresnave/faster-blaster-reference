@@ -8,7 +8,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
+LAPACK_KERNEL FBR_EXPORT void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
              float *dlam) {
   int ival = *i;
 
@@ -64,7 +64,7 @@ LAPACK_KERNEL void slaed5_(int *i, float *d, float *z, float *delta, float *rho,
 }
 
 /* slaed5: no-underscore C alias for Fortran-convention slaed5_ */
-void slaed5(int *i, float *d, float *z, float *delta, float *rho,
+FBR_EXPORT void slaed5(int *i, float *d, float *z, float *delta, float *rho,
              float *dlam) {
     slaed5_(i, d, z, delta, rho, dlam);
 }

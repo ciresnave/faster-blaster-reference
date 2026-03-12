@@ -34,7 +34,7 @@ int icamax_ref(int n, const float _Complex *x, int incx) {
     return max_idx;
 }
 
-int icamax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT int icamax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return icamax_ref(*n_ptr, x, *incx_ptr);
 }
 

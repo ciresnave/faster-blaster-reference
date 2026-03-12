@@ -1,6 +1,7 @@
-﻿/* ZHERFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHERFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zherfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zherfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zherfs_(int *info)
 }
 
 /* zherfs: no-underscore C alias for Fortran-convention zherfs_ */
-void zherfs(int *info) {
+FBR_EXPORT void zherfs(int *info) {
     zherfs_(info);
 }

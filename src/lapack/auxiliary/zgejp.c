@@ -1,6 +1,6 @@
-﻿/* zgejp - Apply Jacobi pivot permutation */
+/* zgejp - Apply Jacobi pivot permutation */
 #include <blas_reference.h>
-LAPACK_AUX void zgejp_(int *m, int *n, double *a, int *lda, int *ipiv,
+LAPACK_AUX FBR_EXPORT void zgejp_(int *m, int *n, double *a, int *lda, int *ipiv,
                           int *info) {
   if (!m || !n || !a || !lda || !ipiv || !info) {
     if (info)

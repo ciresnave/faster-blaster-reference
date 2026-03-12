@@ -1,6 +1,7 @@
-﻿/* CTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CTGSNA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ctgsna_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ctgsna_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ctgsna_(int *info)
 }
 
 /* ctgsna: no-underscore C alias for Fortran-convention ctgsna_ */
-void ctgsna(int *info) {
+FBR_EXPORT void ctgsna(int *info) {
     ctgsna_(info);
 }

@@ -1,6 +1,7 @@
-﻿/* CUNGQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNGQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cungqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cungqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cungqr_(int *info)
 }
 
 /* cungqr: no-underscore C alias for Fortran-convention cungqr_ */
-void cungqr(int *info) {
+FBR_EXPORT void cungqr(int *info) {
     cungqr_(info);
 }

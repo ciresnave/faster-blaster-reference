@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file slaqge2.c
  * @brief SLAQGE2 - Equilibrate general matrix (improved variant)
  * Similar to SLAQGE but with refined algorithm
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void slaqge2_(int *m, int *n, float *a, int *lda, float *r,
+LAPACK_AUX FBR_EXPORT void slaqge2_(int *m, int *n, float *a, int *lda, float *r,
                             float *c, float *rowcnd, float *colcnd, float *amax,
                             char *equed) {
   if (!a || !r || !c)

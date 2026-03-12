@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 #include <string.h>
 
@@ -11,7 +11,7 @@
  * written as A = U * S * V^T where S is diagonal.
  */
 #include <stddef.h>
-LAPACK_KERNEL void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru,
+LAPACK_KERNEL FBR_EXPORT void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru,
              const int *ncc, double *d, double *e, double *VT, const int *ldvt,
              double *U, const int *ldu, double *C, const int *ldc, double *work,
              int *info) {
@@ -153,7 +153,7 @@ LAPACK_KERNEL void dbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
 }
 
 /* dbdsqr: no-underscore C alias for Fortran-convention dbdsqr_ */
-void dbdsqr(const char *uplo, const int *n, const int *ncvt, const int *nru,
+FBR_EXPORT void dbdsqr(const char *uplo, const int *n, const int *ncvt, const int *nru,
              const int *ncc, double *d, double *e, double *VT, const int *ldvt,
              double *U, const int *ldu, double *C, const int *ldc, double *work,
              int *info) {

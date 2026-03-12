@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zheev_(const char *jobz, const char *uplo, int *n,
+LAPACK_KERNEL FBR_EXPORT void zheev_(const char *jobz, const char *uplo, int *n,
     double _Complex *a, int *lda, double *w,
     double _Complex *work, int *lwork, double *rwork, int *info)
 {

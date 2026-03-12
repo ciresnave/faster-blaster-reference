@@ -1,10 +1,11 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 #include <string.h>
 
 
 /* SLACN2 - Estimate single-precision matrix norm using Hager's algorithm */
-int slacn2_ref(int n, float *v, float *x, int *isgn, float *est, int *kase, int *iseed)
+FBR_EXPORT int slacn2_ref(int n, float *v, float *x, int *isgn, float *est, int *kase, int *iseed)
 {
     /* Simplified Hager norm estimation for condition number
      * This returns a reasonable estimate without full implementation */
@@ -61,7 +62,7 @@ int slacn2_ref(int n, float *v, float *x, int *isgn, float *est, int *kase, int 
 }
 
 /* DLACN2 - Estimate double-precision matrix norm using Hager's algorithm */
-int dlacn2_ref(int n, double *v, double *x, int *isgn, double *est, int *kase, int *iseed)
+FBR_EXPORT int dlacn2_ref(int n, double *v, double *x, int *isgn, double *est, int *kase, int *iseed)
 {
     static int jump = 0;
     static double est_old = 0.0, scl = 0.0;
@@ -113,7 +114,7 @@ int dlacn2_ref(int n, double *v, double *x, int *isgn, double *est, int *kase, i
 }
 
 /* CLACN2 - Estimate complex single-precision matrix norm */
-int clacn2_ref(int n, float _Complex *v, float _Complex *x, int *isgn, float *est, int *kase, int *iseed)
+FBR_EXPORT int clacn2_ref(int n, float _Complex *v, float _Complex *x, int *isgn, float *est, int *kase, int *iseed)
 {
     static int jump = 0;
     static float est_old = 0.0f;
@@ -166,7 +167,7 @@ int clacn2_ref(int n, float _Complex *v, float _Complex *x, int *isgn, float *es
 }
 
 /* ZLACN2 - Estimate complex double-precision matrix norm */
-int zlacn2_ref(int n, double _Complex *v, double _Complex *x, int *isgn, double *est, int *kase, int *iseed)
+FBR_EXPORT int zlacn2_ref(int n, double _Complex *v, double _Complex *x, int *isgn, double *est, int *kase, int *iseed)
 {
     static int jump = 0;
     static double est_old = 0.0;

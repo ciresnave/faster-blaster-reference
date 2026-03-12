@@ -1,8 +1,8 @@
-﻿/* sgtsvx - Tridiagonal system solver with refinement (stub) */
+/* sgtsvx - Tridiagonal system solver with refinement (stub) */
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_KERNEL void sgtsvx_(char *fact, char *trans, int *n, int *nrhs,
+LAPACK_KERNEL FBR_EXPORT void sgtsvx_(char *fact, char *trans, int *n, int *nrhs,
                            float *dl, float *d, float *du, float *dlf,
                            float *df, float *duf, float *du2, int *ipiv,
                            float *b, int *ldb, float *x, int *ldx,

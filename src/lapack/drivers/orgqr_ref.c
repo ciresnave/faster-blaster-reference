@@ -1,4 +1,4 @@
-﻿/*
+/*
  * orgqr_ref.c - Explicit Q Generation from QR - Reference Implementation
  * 
  * Generates the orthogonal/unitary matrix Q from QR factorization
@@ -6,6 +6,7 @@
  */
 
 #include "../../../include/lapack_reference.h"
+#include <fbr_export.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -16,7 +17,7 @@
 /* SORGQR - LAPACK: Generate Q from QR (Single Precision)                   */
 /* ========================================================================= */
 
-void sorgqr_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
+FBR_EXPORT void sorgqr_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
              float *work, int *lwork, int *info)
 {
     int i, j, l, nb, ii;
@@ -123,7 +124,7 @@ void sorgqr_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
     }
 }
 
-void cblas_sorgqr(int m, int n, int k, float *a, int lda, const float *tau,
+FBR_EXPORT void cblas_sorgqr(int m, int n, int k, float *a, int lda, const float *tau,
                   int *info)
 {
     int lwork = n;  /* Minimal workspace */
@@ -142,7 +143,7 @@ void cblas_sorgqr(int m, int n, int k, float *a, int lda, const float *tau,
 /* DORGQR - LAPACK: Generate Q from QR (Double Precision)                   */
 /* ========================================================================= */
 
-void dorgqr_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
+FBR_EXPORT void dorgqr_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
              double *work, int *lwork, int *info)
 {
     int i, j, l, nb, ii;
@@ -246,7 +247,7 @@ void dorgqr_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
     }
 }
 
-void cblas_dorgqr(int m, int n, int k, double *a, int lda, const double *tau,
+FBR_EXPORT void cblas_dorgqr(int m, int n, int k, double *a, int lda, const double *tau,
                   int *info)
 {
     int lwork = n;  /* Minimal workspace */
@@ -265,7 +266,7 @@ void cblas_dorgqr(int m, int n, int k, double *a, int lda, const double *tau,
 /* CUNGQR - LAPACK: Generate Q from QR (Complex Single) - Phase 5b          */
 /* ========================================================================= */
 
-void cungqr_(int *m, int *n, int *k, _Complex float *a, int *lda, const _Complex float *tau,
+FBR_EXPORT void cungqr_(int *m, int *n, int *k, _Complex float *a, int *lda, const _Complex float *tau,
              _Complex float *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex Q generation
@@ -274,7 +275,7 @@ void cungqr_(int *m, int *n, int *k, _Complex float *a, int *lda, const _Complex
      */
 }
 
-void cblas_cungqr(int m, int n, int k, _Complex float *a, int lda, const _Complex float *tau,
+FBR_EXPORT void cblas_cungqr(int m, int n, int k, _Complex float *a, int lda, const _Complex float *tau,
                   int *info)
 {
     /* Phase 5b stub */
@@ -284,7 +285,7 @@ void cblas_cungqr(int m, int n, int k, _Complex float *a, int lda, const _Comple
 /* ZUNGQR - LAPACK: Generate Q from QR (Complex Double) - Phase 5b          */
 /* ========================================================================= */
 
-void zungqr_(int *m, int *n, int *k, _Complex double *a, int *lda, const _Complex double *tau,
+FBR_EXPORT void zungqr_(int *m, int *n, int *k, _Complex double *a, int *lda, const _Complex double *tau,
              _Complex double *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex Q generation
@@ -293,7 +294,7 @@ void zungqr_(int *m, int *n, int *k, _Complex double *a, int *lda, const _Comple
      */
 }
 
-void cblas_zungqr(int m, int n, int k, _Complex double *a, int lda, const _Complex double *tau,
+FBR_EXPORT void cblas_zungqr(int m, int n, int k, _Complex double *a, int lda, const _Complex double *tau,
                   int *info)
 {
     /* Phase 5b stub */
@@ -303,7 +304,7 @@ void cblas_zungqr(int m, int n, int k, _Complex double *a, int lda, const _Compl
 /* Unblocked/Blocked Variants - Phase 5b                                    */
 /* ========================================================================= */
 
-void sorgqr2_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
+FBR_EXPORT void sorgqr2_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
               float *work, int *lwork, int *info)
 {
     /* Phase 5b: Unblocked variant
@@ -311,7 +312,7 @@ void sorgqr2_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
      */
 }
 
-void dorgqr2_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
+FBR_EXPORT void dorgqr2_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
               double *work, int *lwork, int *info)
 {
     /* Phase 5b: Unblocked variant
@@ -319,7 +320,7 @@ void dorgqr2_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
      */
 }
 
-void sorgqr_batch_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
+FBR_EXPORT void sorgqr_batch_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
                    float *work, int *lwork, int *batch_size, int *info)
 {
     /* Phase 5b: Batch QR generation
@@ -327,7 +328,7 @@ void sorgqr_batch_(int *m, int *n, int *k, float *a, int *lda, const float *tau,
      */
 }
 
-void dorgqr_batch_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
+FBR_EXPORT void dorgqr_batch_(int *m, int *n, int *k, double *a, int *lda, const double *tau,
                    double *work, int *lwork, int *batch_size, int *info)
 {
     /* Phase 5b: Batch QR generation

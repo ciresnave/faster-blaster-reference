@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file srscl2.c
  * @brief SRSCL2 - Rescale vector with error checking
  * Similar to SRSCL but with INFO parameter
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void srscl2_(int *n, float *alpha, float *x, int *incx,
+LAPACK_AUX FBR_EXPORT void srscl2_(int *n, float *alpha, float *x, int *incx,
                            int *info) {
   *info = 0;
   if (!alpha || !x) {

@@ -1,6 +1,6 @@
-﻿/* dconst - Fill double precision matrix with constant value */
+/* dconst - Fill double precision matrix with constant value */
 #include <blas_reference.h>
-LAPACK_AUX void dconst_(int *n, double *val, double *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void dconst_(int *n, double *val, double *a, int *lda) {
   int nn = *n, lda_val = *lda;
   double value = *val;
 

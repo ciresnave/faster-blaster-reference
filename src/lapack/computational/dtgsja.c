@@ -1,6 +1,7 @@
-﻿/* DTGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DTGSJA: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dtgsja_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dtgsja_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dtgsja_(int *info)
 }
 
 /* dtgsja: no-underscore C alias for Fortran-convention dtgsja_ */
-void dtgsja(int *info) {
+FBR_EXPORT void dtgsja(int *info) {
     dtgsja_(info);
 }

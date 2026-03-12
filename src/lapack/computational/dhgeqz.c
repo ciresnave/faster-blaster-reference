@@ -1,7 +1,7 @@
-﻿/* dhgeqz - Double precision Hessenberg QZ iteration */
+/* dhgeqz - Double precision Hessenberg QZ iteration */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dhgeqz_(char *job, char *compq, char *compz, int *n, int *ilo, int *ihi,
+LAPACK_KERNEL FBR_EXPORT void dhgeqz_(char *job, char *compq, char *compz, int *n, int *ilo, int *ihi,
              double *h, int *ldh, double *t, int *ldt, double *alphar,
              double *alphai, double *beta, double *q, int *ldq, double *z,
              int *ldz, double *work, int *lwork, int *info) {

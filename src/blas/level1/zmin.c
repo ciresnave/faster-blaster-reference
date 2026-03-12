@@ -28,7 +28,7 @@ static inline double zmin_ref(int n, const double _Complex *x, int incx) {
 }
 
 /* Fortran interface: ZMIN_(N, X, INCX) */
-double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return zmin_ref(*n_ptr, x, *incx_ptr);
 }
 

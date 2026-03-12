@@ -1,9 +1,9 @@
-﻿/* dormqr - Apply orthogonal matrix Q from QR factorization to matrix C (double
+/* dormqr - Apply orthogonal matrix Q from QR factorization to matrix C (double
  * precision) */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void dormqr_(char *side, char *trans, int *m, int *n,
+LAPACK_KERNEL FBR_EXPORT void dormqr_(char *side, char *trans, int *m, int *n,
              int *k, double *A, int *lda, double *tau,
              double *C, int *ldc, double *work, int *lwork,
              int *info) {

@@ -1,4 +1,4 @@
-﻿/* dormbr - Multiply by orthogonal matrix from bidiagonal reduction
+/* dormbr - Multiply by orthogonal matrix from bidiagonal reduction
  * Applies Q or P^T from bidiagonal reduction to another matrix */
 
 /**
@@ -18,7 +18,7 @@ extern void dormqr_(char *, char *, int *, int *, int *, double *, int *, double
 extern void dormlq_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
                     int *);
 
-LAPACK_KERNEL void dormbr_(const int *m, const int *n, double *A, const int *lda, double *work, const int *lwork,
+LAPACK_KERNEL FBR_EXPORT void dormbr_(const int *m, const int *n, double *A, const int *lda, double *work, const int *lwork,
                            int *info) {
     int mm = *m;
     int nn = *n;

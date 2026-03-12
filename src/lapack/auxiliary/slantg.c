@@ -1,6 +1,6 @@
-﻿/* slantg - Triangular matrix with gap */
+/* slantg - Triangular matrix with gap */
 #include <blas_reference.h>
-LAPACK_AUX void slantg_(int *n, float *d, int *offd, float *x, int *lda,
+LAPACK_AUX FBR_EXPORT void slantg_(int *n, float *d, int *offd, float *x, int *lda,
                            float *g, float *tol, float *work) {
   if (*n < 0 || *lda < *n)
     return;

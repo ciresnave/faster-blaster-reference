@@ -1,6 +1,6 @@
-﻿/* dlaevx - Double precision eigenvalue bounds */
+/* dlaevx - Double precision eigenvalue bounds */
 #include <blas_reference.h>
-LAPACK_AUX void dlaevx_(int *n, double *d, double *e, double *e2, int *m,
+LAPACK_AUX FBR_EXPORT void dlaevx_(int *n, double *d, double *e, double *e2, int *m,
                            double *w, int *iblock, int *isplit, double *work,
                            int *iwork, int *info) {
   if (*n < 0) {

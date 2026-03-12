@@ -1,6 +1,6 @@
-﻿/* slagsy - Generate symmetric random test matrix */
+/* slagsy - Generate symmetric random test matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slagsy_(int *n, int *k, float *d, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void slagsy_(int *n, int *k, float *d, float *a, int *lda,
                            int *iseed, float *work, int *info) {
   int n_val = *n, lda_val = *lda;
   if (*n < 0) {

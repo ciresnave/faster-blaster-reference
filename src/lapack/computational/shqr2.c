@@ -10,7 +10,7 @@ extern void slarf_(char *, int *, int *, float *, int *, float *, float *,
 extern void sgemv_(char *, int *, int *, float *, float *, int *, float *,
                    int *, float *, float *, int *);
 
-LAPACK_KERNEL void shqr2_(int *m, int *n, float *a, int *lda, float *tau, float *work,
+LAPACK_KERNEL FBR_EXPORT void shqr2_(int *m, int *n, float *a, int *lda, float *tau, float *work,
             int *info) {
   *info = 0;
 

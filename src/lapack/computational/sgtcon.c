@@ -1,9 +1,9 @@
-﻿/* sgtcon */
+/* sgtcon */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void sgtcon_(const char *norm, const int *n, const float *dl, const float *d,
+LAPACK_KERNEL FBR_EXPORT void sgtcon_(const char *norm, const int *n, const float *dl, const float *d,
              const float *du, const float *du2, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
              int *info) {

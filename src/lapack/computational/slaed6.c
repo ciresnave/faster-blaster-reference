@@ -8,7 +8,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z,
+LAPACK_KERNEL FBR_EXPORT void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z,
              float *finit, float *tau, int *info) {
   *info = 0;
   int niter = *kniter;
@@ -82,7 +82,7 @@ LAPACK_KERNEL void slaed6_(int *kniter, int *orgati, float *rho, float *d, float
 }
 
 /* slaed6: no-underscore C alias for Fortran-convention slaed6_ */
-void slaed6(int *kniter, int *orgati, float *rho, float *d, float *z,
+FBR_EXPORT void slaed6(int *kniter, int *orgati, float *rho, float *d, float *z,
              float *finit, float *tau, int *info) {
     slaed6_(kniter, orgati, rho, d, z, finit, tau, info);
 }

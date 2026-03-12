@@ -1,4 +1,4 @@
-﻿/**
+/**
  * SLASD1 - Merge two subproblems in divide-and-conquer SVD
  *
  * Computes the SVD of the bidiagonal matrix formed by merging
@@ -21,7 +21,7 @@ extern void slasd3_(int *, int *, int *, int *, float *, float *, int *, float *
                     float *, int *, float *, int *, int *, int *, float *, int *);
 extern void slamrg_(const int *, const int *, const float *, const int *, const int *, int *);
 
-LAPACK_KERNEL void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu,
+LAPACK_KERNEL FBR_EXPORT void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu,
                            float *vt, int *ldvt, int *idxq, int *iwork, float *work, int *info) {
     *info = 0;
     int nlval = *nl;
@@ -79,7 +79,7 @@ LAPACK_KERNEL void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, 
 }
 
 /* slasd1: no-underscore C alias for Fortran-convention slasd1_ */
-void slasd1(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu,
+FBR_EXPORT void slasd1(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu,
                            float *vt, int *ldvt, int *idxq, int *iwork, float *work, int *info) {
     slasd1_(nl, nr, sqre, d, alpha, beta, u, ldu, vt, ldvt, idxq, iwork, work, info);
 }

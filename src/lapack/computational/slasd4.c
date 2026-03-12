@@ -1,6 +1,6 @@
-﻿/* SVD secular equation */
+/* SVD secular equation */
 #include <blas_reference.h>
-LAPACK_KERNEL void slasd4_(int *n, float *d, float *z, float *delta, float *rho, float *sigma,
+LAPACK_KERNEL FBR_EXPORT void slasd4_(int *n, float *d, float *z, float *delta, float *rho, float *sigma,
              float *work, int *info) {
   int n_val = *n;
   float rho_val = *rho;
@@ -27,7 +27,7 @@ LAPACK_KERNEL void slasd4_(int *n, float *d, float *z, float *delta, float *rho,
 }
 
 /* slasd4: no-underscore C alias for Fortran-convention slasd4_ */
-void slasd4(int *n, float *d, float *z, float *delta, float *rho, float *sigma,
+FBR_EXPORT void slasd4(int *n, float *d, float *z, float *delta, float *rho, float *sigma,
              float *work, int *info) {
     slasd4_(n, d, z, delta, rho, sigma, work, info);
 }

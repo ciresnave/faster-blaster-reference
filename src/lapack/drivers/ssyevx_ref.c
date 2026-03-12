@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
-int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
-int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, int lda, const float *tau,
+FBR_EXPORT int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
+FBR_EXPORT int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
+FBR_EXPORT int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, int lda, const float *tau,
                float *c, int ldc, float *work, int lwork, int *info);
 
 /* SSYEVX - Selective eigenvalue decomposition (single precision) */
-int ssyevx_ref(char jobz, char range, char uplo, int n, float *a, int lda, float vl, float vu, int il, int iu,
+FBR_EXPORT int ssyevx_ref(char jobz, char range, char uplo, int n, float *a, int lda, float vl, float vu, int il, int iu,
                float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork, int *iwork, int *ifail, int *info)
 {
     int i, j, k;

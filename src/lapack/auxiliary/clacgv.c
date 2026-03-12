@@ -1,8 +1,8 @@
-﻿/* clacgv - Conjugate complex vector */
+/* clacgv - Conjugate complex vector */
 #include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_AUX void clacgv_(int *n, float _Complex *x, int *incx) {
+LAPACK_AUX FBR_EXPORT void clacgv_(int *n, float _Complex *x, int *incx) {
     int nn = n ? *n : 0;
     int inc = incx ? *incx : 1;
     for (int i = 0; i < nn; i++) {

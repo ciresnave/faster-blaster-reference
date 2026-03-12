@@ -46,7 +46,7 @@ float cnrm2_ref(int n, const float_complex *x, int incx) {
 /**
  * Fortran-style wrapper for CNRM2
  */
-float cnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr) {
+FBR_EXPORT float cnrm2_(const int *n_ptr, const float_complex *x, const int *incx_ptr) {
     return cnrm2_ref(*n_ptr, x, *incx_ptr);
 }
 

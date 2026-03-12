@@ -45,7 +45,7 @@ double ddot_ref(int n, const double *x, int incx, const double *y, int incy) {
 
     return sum;
 }
-double ddot_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr) {
+FBR_EXPORT double ddot_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr) {
     return ddot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
 }
 

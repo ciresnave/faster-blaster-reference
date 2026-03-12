@@ -1,4 +1,4 @@
-﻿/*
+/*
  * getri_ref.c - General Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a general matrix A using LU factorization
@@ -6,6 +6,7 @@
  */
 
 #include "../../../include/lapack_reference.h"
+#include <fbr_export.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -16,7 +17,7 @@
 /* SGETRI - LAPACK: General Matrix Inversion (Single Precision)             */
 /* ========================================================================= */
 
-void sgetri_(int *n, float *a, int *lda, const int *ipiv,
+FBR_EXPORT void sgetri_(int *n, float *a, int *lda, const int *ipiv,
              float *work, int *lwork, int *info)
 {
     int i, j, k;
@@ -107,7 +108,7 @@ void sgetri_(int *n, float *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-void cblas_sgetri(int n, float *a, int lda, const int *ipiv, int *info)
+FBR_EXPORT void cblas_sgetri(int n, float *a, int lda, const int *ipiv, int *info)
 {
     int lwork = n;  /* Minimal workspace */
     float *work = (float *)malloc(lwork * sizeof(float));
@@ -125,7 +126,7 @@ void cblas_sgetri(int n, float *a, int lda, const int *ipiv, int *info)
 /* DGETRI - LAPACK: General Matrix Inversion (Double Precision)             */
 /* ========================================================================= */
 
-void dgetri_(int *n, double *a, int *lda, const int *ipiv,
+FBR_EXPORT void dgetri_(int *n, double *a, int *lda, const int *ipiv,
              double *work, int *lwork, int *info)
 {
     int i, j, k;
@@ -216,7 +217,7 @@ void dgetri_(int *n, double *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-void cblas_dgetri(int n, double *a, int lda, const int *ipiv, int *info)
+FBR_EXPORT void cblas_dgetri(int n, double *a, int lda, const int *ipiv, int *info)
 {
     int lwork = n;  /* Minimal workspace */
     double *work = (double *)malloc(lwork * sizeof(double));
@@ -234,7 +235,7 @@ void cblas_dgetri(int n, double *a, int lda, const int *ipiv, int *info)
 /* CGETRI - LAPACK: General Matrix Inversion (Complex Single) - Phase 5b    */
 /* ========================================================================= */
 
-void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv,
+FBR_EXPORT void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv,
              _Complex float *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex matrix inversion
@@ -243,7 +244,7 @@ void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv,
      */
 }
 
-void cblas_cgetri(int n, _Complex float *a, int lda, const int *ipiv, int *info)
+FBR_EXPORT void cblas_cgetri(int n, _Complex float *a, int lda, const int *ipiv, int *info)
 {
     /* Phase 5b stub */
 }
@@ -252,7 +253,7 @@ void cblas_cgetri(int n, _Complex float *a, int lda, const int *ipiv, int *info)
 /* ZGETRI - LAPACK: General Matrix Inversion (Complex Double) - Phase 5b    */
 /* ========================================================================= */
 
-void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv,
+FBR_EXPORT void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv,
              _Complex double *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex matrix inversion
@@ -261,7 +262,7 @@ void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv,
      */
 }
 
-void cblas_zgetri(int n, _Complex double *a, int lda, const int *ipiv, int *info)
+FBR_EXPORT void cblas_zgetri(int n, _Complex double *a, int lda, const int *ipiv, int *info)
 {
     /* Phase 5b stub */
 }
@@ -270,7 +271,7 @@ void cblas_zgetri(int n, _Complex double *a, int lda, const int *ipiv, int *info
 /* Blocked/Unblocked Variants - Phase 5b                                    */
 /* ========================================================================= */
 
-void sgetri2_(int *n, float *a, int *lda, const int *ipiv,
+FBR_EXPORT void sgetri2_(int *n, float *a, int *lda, const int *ipiv,
               float *work, int *lwork, int *info)
 {
     /* Phase 5b: Recursive inversion
@@ -278,7 +279,7 @@ void sgetri2_(int *n, float *a, int *lda, const int *ipiv,
      */
 }
 
-void dgetri2_(int *n, double *a, int *lda, const int *ipiv,
+FBR_EXPORT void dgetri2_(int *n, double *a, int *lda, const int *ipiv,
               double *work, int *lwork, int *info)
 {
     /* Phase 5b: Recursive inversion
@@ -286,7 +287,7 @@ void dgetri2_(int *n, double *a, int *lda, const int *ipiv,
      */
 }
 
-void sgetri_fix_(int *n, float *a, int *lda, const int *ipiv,
+FBR_EXPORT void sgetri_fix_(int *n, float *a, int *lda, const int *ipiv,
                  float *work, int *lwork, int *info)
 {
     /* Phase 5b: Fixed-size blocking variant
@@ -294,7 +295,7 @@ void sgetri_fix_(int *n, float *a, int *lda, const int *ipiv,
      */
 }
 
-void dgetri_fix_(int *n, double *a, int *lda, const int *ipiv,
+FBR_EXPORT void dgetri_fix_(int *n, double *a, int *lda, const int *ipiv,
                  double *work, int *lwork, int *info)
 {
     /* Phase 5b: Fixed-size blocking variant

@@ -1,7 +1,7 @@
-﻿/* dlaed4 - Solve secular equation */
+/* dlaed4 - Solve secular equation */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaed4_(int *n, int *i, double *d, double *z, double *delta, double *rho,
+LAPACK_KERNEL FBR_EXPORT void dlaed4_(int *n, int *i, double *d, double *z, double *delta, double *rho,
              double *f, double *info_ptr) {
   int n_val = *n, i_val = *i;
   if (*n < 1) {

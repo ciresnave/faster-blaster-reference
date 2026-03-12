@@ -1,6 +1,6 @@
-﻿/* Packed norm */
+/* Packed norm */
 #include <blas_reference.h>
-LAPACK_KERNEL void slanp_(const char *norm, const char *uplo, int *n, float *ap, float *work,
+LAPACK_KERNEL FBR_EXPORT void slanp_(const char *norm, const char *uplo, int *n, float *ap, float *work,
             float *result) {
   int n_val = *n;
   int k = n_val * (n_val + 1) / 2;

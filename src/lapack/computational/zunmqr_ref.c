@@ -1,11 +1,12 @@
-﻿#include <stddef.h>
+#include <stddef.h>
+#include <fbr_export.h>
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
  * Forward declarations of LARF
  */
-void zlarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n,
                const double _Complex *v, int incv, double _Complex tau,
                double _Complex *c, int ldc);
 
@@ -28,7 +29,7 @@ void zlarf_ref(char side, char trans, int m, int n,
  * - For each Householder reflection H(i), apply it to C using LARF
  * - Handle workspace allocation
  */
-int zunmqr_ref(char side, char trans, int m, int n, int k,
+FBR_EXPORT int zunmqr_ref(char side, char trans, int m, int n, int k,
                const double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc) {
     

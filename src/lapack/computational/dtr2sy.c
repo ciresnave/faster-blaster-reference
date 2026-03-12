@@ -1,8 +1,8 @@
-﻿/* dtr2sy - Convert triangular to symmetric (double precision) */
+/* dtr2sy - Convert triangular to symmetric (double precision) */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void dtr2sy_(char *uplo, char *diag, int *n, double *a, int *lda, double *b,
+LAPACK_KERNEL FBR_EXPORT void dtr2sy_(char *uplo, char *diag, int *n, double *a, int *lda, double *b,
              int *ldb) {
   if (!a || !b)
     return;

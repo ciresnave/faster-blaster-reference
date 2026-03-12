@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
-int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
+FBR_EXPORT int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
+FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+FBR_EXPORT int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
 
 /* ZHEEVX - Selective hermitian eigenvalue decomposition (complex double precision) */
-int zheevx_ref(char jobz, char range, char uplo, int n, double _Complex *a, int lda, double vl, double vu, int il, int iu,
+FBR_EXPORT int zheevx_ref(char jobz, char range, char uplo, int n, double _Complex *a, int lda, double vl, double vu, int il, int iu,
                double abstol, int *m, double *w, double _Complex *z, int ldz, double _Complex *work, int lwork, double *rwork, int *iwork, int *ifail, int *info)
 {
     int i, j, k;

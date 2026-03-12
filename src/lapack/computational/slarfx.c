@@ -1,6 +1,6 @@
-﻿/* slarfx */
+/* slarfx */
 #include <blas_reference.h>
-LAPACK_KERNEL void slarfx_(const char *side, int *m, int *n, float *v, float *tau, float *c,
+LAPACK_KERNEL FBR_EXPORT void slarfx_(const char *side, int *m, int *n, float *v, float *tau, float *c,
              int *ldc, float *work, int *info) {
   int m_val = *m;
   int n_val = *n;

@@ -10,7 +10,7 @@
 #include <float.h>
 #include <math.h>
 
-LAPACK_AUX void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax,
+LAPACK_AUX FBR_EXPORT void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax,
                         double *snr, double *csr, double *sn, double *cs) {
     double fv = *f, gv = *g, hv = *h;
     double ft = fv, fa = fabs(fv);
@@ -85,7 +85,7 @@ LAPACK_AUX void dlasv2_(double *f, double *g, double *h, double *ssmin, double *
 }
 
 /* dlasv2: no-underscore C alias */
-void dlasv2(double *f, double *g, double *h, double *ssmin, double *ssmax,
+FBR_EXPORT void dlasv2(double *f, double *g, double *h, double *ssmin, double *ssmax,
             double *snr, double *csr, double *sn, double *cs) {
     dlasv2_(f, g, h, ssmin, ssmax, snr, csr, sn, cs);
 }

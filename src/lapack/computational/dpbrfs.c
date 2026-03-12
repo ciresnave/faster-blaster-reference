@@ -1,6 +1,7 @@
-﻿/* DPBRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DPBRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dpbrfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dpbrfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dpbrfs_(int *info)
 }
 
 /* dpbrfs: no-underscore C alias for Fortran-convention dpbrfs_ */
-void dpbrfs(int *info) {
+FBR_EXPORT void dpbrfs(int *info) {
     dpbrfs_(info);
 }

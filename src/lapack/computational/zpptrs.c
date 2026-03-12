@@ -1,6 +1,7 @@
-﻿/* ZPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zpptrs_(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
+#include <fbr_export.h>
+FBR_EXPORT void zpptrs_(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
              const int *ldb, int *info) {
     (void)uplo;
     (void)n;
@@ -14,7 +15,7 @@ void zpptrs_(const char *uplo, const int *n, const int *nrhs, const double _Comp
 }
 
 /* zpptrs: no-underscore C alias for Fortran-convention zpptrs_ */
-void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
+FBR_EXPORT void zpptrs(const char *uplo, const int *n, const int *nrhs, const double _Complex *ap, double _Complex *b,
              const int *ldb, int *info) {
     zpptrs_(uplo, n, nrhs, ap, b, ldb, info);
 }

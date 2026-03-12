@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void claqge_(int *m, int *n, float _Complex *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+LAPACK_AUX FBR_EXPORT void claqge_(int *m, int *n, float _Complex *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
                         float *amax, char *equed) {
     int mm = *m, nn = *n, ldav = *lda;
     float thresh = 0.1f;
@@ -34,7 +34,7 @@ LAPACK_AUX void claqge_(int *m, int *n, float _Complex *a, int *lda, float *r, f
 }
 
 /* claqge: no-underscore C alias for Fortran-convention claqge_ */
-void claqge(int *m, int *n, float _Complex *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+FBR_EXPORT void claqge(int *m, int *n, float _Complex *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
                         float *amax, char *equed) {
     claqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
 }

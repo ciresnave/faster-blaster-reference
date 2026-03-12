@@ -30,3 +30,6 @@ FBR_EXPORT void cblas_zbatch(int n, double _Complex alpha, const double _Complex
     zbatch_ref(n, alpha, x, incx, y, incy, batch_count);
 }
 
+FBR_EXPORT void zbatch_(const int *n, const double _Complex *alpha, const double _Complex *x, const int *incx, double _Complex *y, const int *incy, const int *batch_count) {
+    zbatch_ref(*n, *alpha, x, *incx, y, *incy, *batch_count);
+}

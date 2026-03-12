@@ -1,6 +1,7 @@
-﻿/* STREVC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* STREVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void strevc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void strevc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void strevc_(int *info)
 }
 
 /* strevc: no-underscore C alias for Fortran-convention strevc_ */
-void strevc(int *info) {
+FBR_EXPORT void strevc(int *info) {
     strevc_(info);
 }

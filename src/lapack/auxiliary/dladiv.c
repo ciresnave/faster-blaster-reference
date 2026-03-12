@@ -1,7 +1,7 @@
-﻿/* dladiv - Double precision safe complex division */
+/* dladiv - Double precision safe complex division */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void dladiv_(double *a, double *b, double *c, double *d,
+LAPACK_AUX FBR_EXPORT void dladiv_(double *a, double *b, double *c, double *d,
                            double *p, double *q) {
   double abscd = fabs(*c) + fabs(*d);
   if (abscd < 1.0e-300) {

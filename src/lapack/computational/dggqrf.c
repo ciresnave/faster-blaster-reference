@@ -1,10 +1,10 @@
-﻿/* Generalized QR */
+/* Generalized QR */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
 #include <stdlib.h>
 
-LAPACK_KERNEL void dggqrf_(const int *m, const int *p, const int *n, double *a,
+LAPACK_KERNEL FBR_EXPORT void dggqrf_(const int *m, const int *p, const int *n, double *a,
              const int *lda, double *taua, double *b, const int *ldb,
              double *taub, double *work, const int *lwork, int *info) {
   int m_val = *m;

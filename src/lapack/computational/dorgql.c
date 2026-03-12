@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * DORGQL - Generate m-by-n matrix Q with orthonormal columns from QL
@@ -17,7 +17,7 @@
  *   lwork : Size of workspace
  *   info  : Status (0=success, <0=invalid param)
  */
-LAPACK_KERNEL void dorgql_(const int *m, const int *n, const int *k, double *A,
+LAPACK_KERNEL FBR_EXPORT void dorgql_(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
   int i, j, l, irows;
@@ -85,7 +85,7 @@ LAPACK_KERNEL void dorgql_(const int *m, const int *n, const int *k, double *A,
 }
 
 /* dorgql: no-underscore C alias for Fortran-convention dorgql_ */
-void dorgql(const int *m, const int *n, const int *k, double *A,
+FBR_EXPORT void dorgql(const int *m, const int *n, const int *k, double *A,
              const int *lda, const double *tau, double *work, const int *lwork,
              int *info) {
     dorgql_(m, n, k, A, lda, tau, work, lwork, info);

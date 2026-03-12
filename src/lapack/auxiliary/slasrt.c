@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file slasrt.c
  * @brief SLASRT - Sort numbers
  * id: 'I' = increasing, 'D' = decreasing
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slasrt_(const char *id, const int *n, float *d, int *info) {
+LAPACK_AUX FBR_EXPORT void slasrt_(const char *id, const int *n, float *d, int *info) {
   *info = 0;
   if (*n <= 1)
     return;

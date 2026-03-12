@@ -10,7 +10,7 @@
 
 #include <blas_reference.h>
 
-void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 float alpha, const float *restrict a, int lda,
                 const float *restrict b, int ldb,
                 float beta, float *restrict c, int ldc) {
@@ -49,7 +49,7 @@ void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
 }
 
 /* Plain-C interface (pass-by-value) */
-void sgemmt(char uplo, char transa, char transb, int n, int k,
+FBR_EXPORT void sgemmt(char uplo, char transa, char transb, int n, int k,
             float alpha, const float *a, int lda,
             const float *b, int ldb,
             float beta, float *c, int ldc) {
@@ -57,7 +57,7 @@ void sgemmt(char uplo, char transa, char transb, int n, int k,
 }
 
 /* Fortran interface (pass-by-reference) */
-void sgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
+FBR_EXPORT void sgemmt_(char *uplo, char *transa, char *transb, int *n, int *k,
              float *alpha, const float *a, int *lda,
              const float *b, int *ldb,
              float *beta, float *c, int *ldc) {

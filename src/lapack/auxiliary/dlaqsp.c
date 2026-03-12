@@ -1,9 +1,9 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @brief DLAQSP - Scale a symmetric packed double matrix A by row/column scaling.
  */
-LAPACK_AUX void dlaqsp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void dlaqsp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
     int lda_v = *lda;
@@ -23,6 +23,6 @@ LAPACK_AUX void dlaqsp_(char *uplo, int *n, double *a, int *lda, double *s, doub
 }
 
 /* dlaqsp: no-underscore C alias for Fortran-convention dlaqsp_ */
-void dlaqsp(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+FBR_EXPORT void dlaqsp(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     dlaqsp_(uplo, n, a, lda, s, scond, amax, equed);
 }

@@ -1,6 +1,6 @@
-﻿/* sherfs */
+/* sherfs */
 #include <blas_reference.h>
-LAPACK_KERNEL void sherfs_(const char *uplo, int *n, int *nrhs, float *a, int *lda, float *af,
+LAPACK_KERNEL FBR_EXPORT void sherfs_(const char *uplo, int *n, int *nrhs, float *a, int *lda, float *af,
              int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx,
              float *ferr, float *berr, float *work, int *lwork, int *iwork,
              int *info) {

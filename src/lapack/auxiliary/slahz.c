@@ -1,6 +1,6 @@
-﻿/* slahz - Hessenberg similarity transformation */
+/* slahz - Hessenberg similarity transformation */
 #include <blas_reference.h>
-LAPACK_AUX void slahz_(int *n, float *a, int *lda, float *h, int *ldh,
+LAPACK_AUX FBR_EXPORT void slahz_(int *n, float *a, int *lda, float *h, int *ldh,
                           float *tau, float *c, int *ldc, int *info) {
   if (*n < 0) {
     *info = -1;

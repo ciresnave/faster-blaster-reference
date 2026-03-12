@@ -1,9 +1,9 @@
-﻿/* sprfs */
+/* sprfs */
 #include <blas_reference.h>
 #include <string.h>
 
 /* Symmetric packed refinement */
-LAPACK_KERNEL void sprfs_(const char *uplo, const int *n, const int *nrhs, const float *ap,
+LAPACK_KERNEL FBR_EXPORT void sprfs_(const char *uplo, const int *n, const int *nrhs, const float *ap,
             const float *afp, const int *ipiv, const float *B, const int *ldb,
             float *X, const int *ldx, float *ferr, float *berr, float *work,
             int *iwork, int *info) {

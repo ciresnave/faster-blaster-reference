@@ -1,6 +1,6 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+LAPACK_AUX FBR_EXPORT void slaqge_(int *m, int *n, float *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
                         float *amax, char *equed) {
     int mm = *m, nn = *n, ldav = *lda;
     float thresh = 0.1f;
@@ -34,7 +34,7 @@ LAPACK_AUX void slaqge_(int *m, int *n, float *a, int *lda, float *r, float *c, 
 }
 
 /* slaqge: no-underscore C alias for Fortran-convention slaqge_ */
-void slaqge(int *m, int *n, float *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
+FBR_EXPORT void slaqge(int *m, int *n, float *a, int *lda, float *r, float *c, float *rowcnd, float *colcnd,
                         float *amax, char *equed) {
     slaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
 }

@@ -1,4 +1,4 @@
-﻿/* Estimator for matrix norm via random sampling */
+/* Estimator for matrix norm via random sampling */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
@@ -9,7 +9,7 @@ static float magnitude_f(float_complex c) {
 static double magnitude_d(double_complex c) {
     return sqrt(__real__(c) * __real__(c) + __imag__(c) * __imag__(c));
 }
-LAPACK_AUX void clacon_(int *n, float_complex *v, float_complex *x, float *est, int *kase) {
+LAPACK_AUX FBR_EXPORT void clacon_(int *n, float_complex *v, float_complex *x, float *est, int *kase) {
     // Simplified Lanczos-based norm estimation
     // In full implementation would alternate iterations
 
@@ -37,7 +37,7 @@ LAPACK_AUX void clacon_(int *n, float_complex *v, float_complex *x, float *est, 
         }
     }
 }
-LAPACK_AUX void slacon_(int *n, float *v, float *x, float *est, int *kase) {
+LAPACK_AUX FBR_EXPORT void slacon_(int *n, float *v, float *x, float *est, int *kase) {
     static int itry = 0;
 
     if (*kase == 0) {
@@ -62,7 +62,7 @@ LAPACK_AUX void slacon_(int *n, float *v, float *x, float *est, int *kase) {
         }
     }
 }
-LAPACK_AUX void dlacon_(int *n, double *v, double *x, double *est, int *kase) {
+LAPACK_AUX FBR_EXPORT void dlacon_(int *n, double *v, double *x, double *est, int *kase) {
     static int itry = 0;
 
     if (*kase == 0) {
@@ -89,16 +89,16 @@ LAPACK_AUX void dlacon_(int *n, double *v, double *x, double *est, int *kase) {
 }
 
 /* clacon: no-underscore C alias for Fortran-convention clacon_ */
-void clacon(int *n, float_complex *v, float_complex *x, float *est, int *kase) {
+FBR_EXPORT void clacon(int *n, float_complex *v, float_complex *x, float *est, int *kase) {
     clacon_(n, v, x, est, kase);
 }
 
 /* dlacon: no-underscore C alias for Fortran-convention dlacon_ */
-void dlacon(int *n, double *v, double *x, double *est, int *kase) {
+FBR_EXPORT void dlacon(int *n, double *v, double *x, double *est, int *kase) {
     dlacon_(n, v, x, est, kase);
 }
 
 /* slacon: no-underscore C alias for Fortran-convention slacon_ */
-void slacon(int *n, float *v, float *x, float *est, int *kase) {
+FBR_EXPORT void slacon(int *n, float *v, float *x, float *est, int *kase) {
     slacon_(n, v, x, est, kase);
 }

@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void clartv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
+LAPACK_AUX FBR_EXPORT void clartv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
                         int *incc) {
     int nn = *n, ix = 0, iy = 0, ic = 0;
     int incxv = *incx, incyv = *incy, inccv = *incc;
@@ -18,7 +18,7 @@ LAPACK_AUX void clartv_(int *n, float _Complex *x, int *incx, float _Complex *y,
 }
 
 /* clartv: no-underscore C alias for Fortran-convention clartv_ */
-void clartv(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
+FBR_EXPORT void clartv(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
                         int *incc) {
     clartv_(n, x, incx, y, incy, c, s, incc);
 }

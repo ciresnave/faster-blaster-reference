@@ -1,9 +1,9 @@
-﻿/* dorgbd - Generate orthogonal matrix from bidiagonal reduction
+/* dorgbd - Generate orthogonal matrix from bidiagonal reduction
  * Generates Q matrix from Householder reflections used in bidiagonal
  * factorization */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dorgbd_(const int *m, const int *n, double *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void dorgbd_(const int *m, const int *n, double *A, const int *lda,
              double *work, const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

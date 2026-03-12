@@ -11,6 +11,7 @@
  */
 
 #include "complex_math_builtins.h"
+#include <fbr_export.h>
 #include "lapack_cblas_wrappers.h"
 #include <stdlib.h>
 
@@ -633,10 +634,10 @@ int cpotri_ref(char uplo, int n, float _Complex *a, int lda);
 int zpotri_ref(char uplo, int n, double _Complex *a, int lda);
 
 /* TRTRI Fortran-style — computational/ */
-void strtri_(const char *uplo, const char *diag, const int *n, float *a, const int *lda, int *info);
-void dtrtri_(const char *uplo, const char *diag, const int *n, double *a, const int *lda, int *info);
-void ctrtri_(const char *uplo, const char *diag, int *n, float _Complex *a, int *lda, int *info);
-void ztrtri_(const char *uplo, const char *diag, int *n, double _Complex *a, int *lda, int *info);
+FBR_EXPORT void strtri_(const char *uplo, const char *diag, const int *n, float *a, const int *lda, int *info);
+FBR_EXPORT void dtrtri_(const char *uplo, const char *diag, const int *n, double *a, const int *lda, int *info);
+FBR_EXPORT void ctrtri_(const char *uplo, const char *diag, int *n, float _Complex *a, int *lda, int *info);
+FBR_EXPORT void ztrtri_(const char *uplo, const char *diag, int *n, double _Complex *a, int *lda, int *info);
 /* TRTRI _ref — decomposition/ (full implementations for complex) */
 int ctrtri_ref(const char *uplo, const char *diag, int n, float _Complex *a, int lda);
 int ztrtri_ref(const char *uplo, const char *diag, int n, double _Complex *a, int lda);

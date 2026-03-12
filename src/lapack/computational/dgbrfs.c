@@ -1,7 +1,7 @@
-﻿/* dgbrfs */
+/* dgbrfs */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, double *ab,
+LAPACK_KERNEL FBR_EXPORT void dgbrfs_(const char *trans, int *n, int *kl, int *ku, int *nrhs, double *ab,
              int *ldab, double *afb, int *ldafb, int *ipiv, double *b, int *ldb,
              double *x, int *ldx, double *ferr, double *berr, double *work,
              int *lwork, int *iwork, int *info) {

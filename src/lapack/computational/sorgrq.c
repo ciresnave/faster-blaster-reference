@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * SORGRQ - Generate m-by-n matrix Q with orthonormal rows from RQ factorization
@@ -16,7 +16,7 @@
  *   lwork : Size of workspace
  *   info  : Status (0=success, <0=invalid param)
  */
-LAPACK_KERNEL void sorgrq_(const int *m, const int *n, const int *k, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sorgrq_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int i, j, l;
   float aii;
@@ -82,7 +82,7 @@ LAPACK_KERNEL void sorgrq_(const int *m, const int *n, const int *k, float *A, c
 }
 
 /* sorgrq: no-underscore C alias for Fortran-convention sorgrq_ */
-void sorgrq(const int *m, const int *n, const int *k, float *A, const int *lda,
+FBR_EXPORT void sorgrq(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
     sorgrq_(m, n, k, A, lda, tau, work, lwork, info);
 }

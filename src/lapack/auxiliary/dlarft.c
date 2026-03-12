@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DLARFT - Form triangular factor T of a block reflector (double precision)
  *
@@ -9,7 +10,7 @@
  * This is used in QR factorization to apply multiple Householder reflections
  * efficiently via the block operation: C := H*C = (I - V*T*V^T)*C
  */
-void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv,
+FBR_EXPORT void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv,
                 const double *tau, double *t, int ldt) {
     
     if (n <= 0 || k <= 0) {

@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file scon2.c
  * @brief SCON2 - Estimate reciprocal of 2-norm condition number
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void scon2_(int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX FBR_EXPORT void scon2_(int *n, float *a, int *lda, float *anorm,
                           float *rcond, int *info) {
   if (!a || !anorm || *n <= 0) {
     *info = -1;

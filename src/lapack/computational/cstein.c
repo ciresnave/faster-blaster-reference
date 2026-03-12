@@ -1,6 +1,7 @@
-﻿/* CSTEIN: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSTEIN: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cstein_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cstein_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cstein_(int *info)
 }
 
 /* cstein: no-underscore C alias for Fortran-convention cstein_ */
-void cstein(int *info) {
+FBR_EXPORT void cstein(int *info) {
     cstein_(info);
 }

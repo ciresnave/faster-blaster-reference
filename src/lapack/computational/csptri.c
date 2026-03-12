@@ -1,6 +1,7 @@
-﻿/* CSPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void csptri_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void csptri_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void csptri_(int *info)
 }
 
 /* csptri: no-underscore C alias for Fortran-convention csptri_ */
-void csptri(int *info) {
+FBR_EXPORT void csptri(int *info) {
     csptri_(info);
 }

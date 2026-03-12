@@ -1,7 +1,7 @@
-﻿#include <string.h>
+#include <string.h>
 #include <blas_reference.h>
 
-LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
     *info = 0;
     int nn = *n, ldav = *lda;
 
@@ -37,6 +37,6 @@ LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
 }
 
 /* slauu2: no-underscore C alias for Fortran-convention slauu2_ */
-void slauu2(char *uplo, int *n, float *a, int *lda, int *info) {
+FBR_EXPORT void slauu2(char *uplo, int *n, float *a, int *lda, int *info) {
     slauu2_(uplo, n, a, lda, info);
 }

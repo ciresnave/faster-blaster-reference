@@ -1,15 +1,16 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int dpotrf_ref(char uplo, int n, double *a, int lda, int *info);
-int dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
+FBR_EXPORT int dpotrf_ref(char uplo, int n, double *a, int lda, int *info);
+FBR_EXPORT int dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
               double *b, int ldb);
-int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
-int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
+FBR_EXPORT int dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, double *tau, double *work, int lwork, int *info);
+FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+FBR_EXPORT int dormtr_ref(char side, char uplo, char trans, int m, int n, const double *a, int lda, const double *tau,
                double *c, int ldc, double *work, int lwork, int *info);
 
 /* DSYGVD - Divide-and-conquer generalized symmetric eigenvalue solver (double precision) */
-int dsygvd_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double *b, int ldb, double *w,
+FBR_EXPORT int dsygvd_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double *b, int ldb, double *w,
                double *work, int lwork, int *iwork, int liwork, int *info)
 {
     int i, j, k;

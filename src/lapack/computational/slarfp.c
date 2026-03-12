@@ -1,4 +1,4 @@
-﻿/* Generate Householder F */
+/* Generate Householder F */
 #include <blas_reference.h>
 
 
@@ -9,7 +9,7 @@
    INCX: Increment
    TAU: Scalar factor (output)
 */
-LAPACK_KERNEL void slarfp_(const int *n, float *alpha, float *x, const int *incx,
+LAPACK_KERNEL FBR_EXPORT void slarfp_(const int *n, float *alpha, float *x, const int *incx,
              float *tau) {
   int n_val = *n;
   int incx_val = *incx;

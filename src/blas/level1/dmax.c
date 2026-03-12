@@ -26,7 +26,7 @@ static inline double dmax_ref(int n, const double *x, int incx) {
 }
 
 /* Fortran interface: DMAX_(N, X, INCX) */
-double dmax_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dmax_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dmax_ref(*n_ptr, x, *incx_ptr);
 }
 

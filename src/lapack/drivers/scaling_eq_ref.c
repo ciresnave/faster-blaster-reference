@@ -1,6 +1,7 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* SLASCL - Scale matrix by cfrom/cto ratio */
-int slascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, float *a, int lda)
+FBR_EXPORT int slascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, float *a, int lda)
 {
     if (cfrom == cto || m <= 0 || n <= 0) return 0;
     
@@ -42,7 +43,7 @@ int slascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, 
 }
 
 /* DLASCL - Double-precision matrix scaling */
-int dlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n, double *a, int lda)
+FBR_EXPORT int dlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n, double *a, int lda)
 {
     if (cfrom == cto || m <= 0 || n <= 0) return 0;
     
@@ -84,7 +85,7 @@ int dlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n
 }
 
 /* CLASCL - Complex single-precision matrix scaling */
-int clascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, float _Complex *a, int lda)
+FBR_EXPORT int clascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, float _Complex *a, int lda)
 {
     if (cfrom == cto || m <= 0 || n <= 0) return 0;
     
@@ -114,7 +115,7 @@ int clascl_ref(char type, int kl, int ku, float cfrom, float cto, int m, int n, 
 }
 
 /* ZLASCL - Complex double-precision matrix scaling */
-int zlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n, double _Complex *a, int lda)
+FBR_EXPORT int zlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n, double _Complex *a, int lda)
 {
     if (cfrom == cto || m <= 0 || n <= 0) return 0;
     
@@ -144,7 +145,7 @@ int zlascl_ref(char type, int kl, int ku, double cfrom, double cto, int m, int n
 }
 
 /* SLACPY - Copy matrix (optionally triangular) */
-void slacpy_ref(char uplo, int m, int n, const float *a, int lda, float *b, int ldb)
+FBR_EXPORT void slacpy_ref(char uplo, int m, int n, const float *a, int lda, float *b, int ldb)
 {
     if (uplo == 'A') {  /* Copy all */
         for (int j = 0; j < n; j++) {
@@ -168,7 +169,7 @@ void slacpy_ref(char uplo, int m, int n, const float *a, int lda, float *b, int 
 }
 
 /* DLACPY - Double-precision matrix copy */
-void dlacpy_ref(char uplo, int m, int n, const double *a, int lda, double *b, int ldb)
+FBR_EXPORT void dlacpy_ref(char uplo, int m, int n, const double *a, int lda, double *b, int ldb)
 {
     if (uplo == 'A') {
         for (int j = 0; j < n; j++) {
@@ -192,7 +193,7 @@ void dlacpy_ref(char uplo, int m, int n, const double *a, int lda, double *b, in
 }
 
 /* CLACPY - Complex single-precision matrix copy */
-void clacpy_ref(char uplo, int m, int n, const float _Complex *a, int lda, float _Complex *b, int ldb)
+FBR_EXPORT void clacpy_ref(char uplo, int m, int n, const float _Complex *a, int lda, float _Complex *b, int ldb)
 {
     if (uplo == 'A') {
         for (int j = 0; j < n; j++) {
@@ -216,7 +217,7 @@ void clacpy_ref(char uplo, int m, int n, const float _Complex *a, int lda, float
 }
 
 /* ZLACPY - Complex double-precision matrix copy */
-void zlacpy_ref(char uplo, int m, int n, const double _Complex *a, int lda, double _Complex *b, int ldb)
+FBR_EXPORT void zlacpy_ref(char uplo, int m, int n, const double _Complex *a, int lda, double _Complex *b, int ldb)
 {
     if (uplo == 'A') {
         for (int j = 0; j < n; j++) {
@@ -240,7 +241,7 @@ void zlacpy_ref(char uplo, int m, int n, const double _Complex *a, int lda, doub
 }
 
 /* SLAQGE - Equilibrate general matrix */
-int slaqge_ref(int m, int n, float *a, int lda, float *r, float *c, float rowcnd, float colcnd, float amax)
+FBR_EXPORT int slaqge_ref(int m, int n, float *a, int lda, float *r, float *c, float rowcnd, float colcnd, float amax)
 {
     float cscal, rscal, smlnum = 1e-38f;
     
@@ -285,7 +286,7 @@ int slaqge_ref(int m, int n, float *a, int lda, float *r, float *c, float rowcnd
 }
 
 /* DLAQGE - Double-precision equilibrate general matrix */
-int dlaqge_ref(int m, int n, double *a, int lda, double *r, double *c, double rowcnd, double colcnd, double amax)
+FBR_EXPORT int dlaqge_ref(int m, int n, double *a, int lda, double *r, double *c, double rowcnd, double colcnd, double amax)
 {
     double cscal, rscal, smlnum = 1e-308;
     
@@ -327,7 +328,7 @@ int dlaqge_ref(int m, int n, double *a, int lda, double *r, double *c, double ro
 }
 
 /* CLAQGE - Complex single-precision equilibrate general matrix */
-int claqge_ref(int m, int n, float _Complex *a, int lda, float *r, float *c, float rowcnd, float colcnd, float amax)
+FBR_EXPORT int claqge_ref(int m, int n, float _Complex *a, int lda, float *r, float *c, float rowcnd, float colcnd, float amax)
 {
     for (int i = 0; i < m; i++) r[i] = 1.0f;
     for (int j = 0; j < n; j++) c[j] = 1.0f;
@@ -335,7 +336,7 @@ int claqge_ref(int m, int n, float _Complex *a, int lda, float *r, float *c, flo
 }
 
 /* ZLAQGE - Complex double-precision equilibrate general matrix */
-int zlaqge_ref(int m, int n, double _Complex *a, int lda, double *r, double *c, double rowcnd, double colcnd, double amax)
+FBR_EXPORT int zlaqge_ref(int m, int n, double _Complex *a, int lda, double *r, double *c, double rowcnd, double colcnd, double amax)
 {
     for (int i = 0; i < m; i++) r[i] = 1.0;
     for (int j = 0; j < n; j++) c[j] = 1.0;
@@ -343,28 +344,28 @@ int zlaqge_ref(int m, int n, double _Complex *a, int lda, double *r, double *c, 
 }
 
 /* SLAQSY - Equilibrate symmetric matrix */
-int slaqsy_ref(char uplo, int n, float *a, int lda, float *s, float scond, float amax)
+FBR_EXPORT int slaqsy_ref(char uplo, int n, float *a, int lda, float *s, float scond, float amax)
 {
     for (int i = 0; i < n; i++) s[i] = 1.0f;
     return 0;
 }
 
 /* DLAQSY - Double-precision equilibrate symmetric matrix */
-int dlaqsy_ref(char uplo, int n, double *a, int lda, double *s, double scond, double amax)
+FBR_EXPORT int dlaqsy_ref(char uplo, int n, double *a, int lda, double *s, double scond, double amax)
 {
     for (int i = 0; i < n; i++) s[i] = 1.0;
     return 0;
 }
 
 /* CLAQHE - Complex single-precision equilibrate Hermitian matrix */
-int claqhe_ref(char uplo, int n, float _Complex *a, int lda, float *s, float scond, float amax)
+FBR_EXPORT int claqhe_ref(char uplo, int n, float _Complex *a, int lda, float *s, float scond, float amax)
 {
     for (int i = 0; i < n; i++) s[i] = 1.0f;
     return 0;
 }
 
 /* ZLAQHE - Complex double-precision equilibrate Hermitian matrix */
-int zlaqhe_ref(char uplo, int n, double _Complex *a, int lda, double *s, double scond, double amax)
+FBR_EXPORT int zlaqhe_ref(char uplo, int n, double _Complex *a, int lda, double *s, double scond, double amax)
 {
     for (int i = 0; i < n; i++) s[i] = 1.0;
     return 0;

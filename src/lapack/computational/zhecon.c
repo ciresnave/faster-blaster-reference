@@ -1,6 +1,7 @@
-﻿/* ZHECON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZHECON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zhecon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zhecon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zhecon_(int *info)
 }
 
 /* zhecon: no-underscore C alias for Fortran-convention zhecon_ */
-void zhecon(int *info) {
+FBR_EXPORT void zhecon(int *info) {
     zhecon_(info);
 }

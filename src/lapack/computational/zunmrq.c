@@ -1,6 +1,7 @@
-﻿/* ZUNMRQ: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNMRQ: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zunmrq_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zunmrq_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zunmrq_(int *info)
 }
 
 /* zunmrq: no-underscore C alias for Fortran-convention zunmrq_ */
-void zunmrq(int *info) {
+FBR_EXPORT void zunmrq(int *info) {
     zunmrq_(info);
 }

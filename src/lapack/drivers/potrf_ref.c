@@ -1,4 +1,4 @@
-﻿/* Cholesky Factorization (POTRF family)
+/* Cholesky Factorization (POTRF family)
  *
  * POTRF/DPOTRF: Compute Cholesky factorization of SPD matrix
  *               A = L*L^T (lower) or A = U^T*U (upper)
@@ -14,12 +14,13 @@
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 /* ============================================================================
  * SPOTRF - Single precision Cholesky factorization
  * ============================================================================ */
-void spotrf_(char *uplo, int *n, float *a, int *lda, int *info)
+FBR_EXPORT void spotrf_(char *uplo, int *n, float *a, int *lda, int *info)
 {
     int i, j, k;
     float ajj, aji;
@@ -116,7 +117,7 @@ void spotrf_(char *uplo, int *n, float *a, int *lda, int *info)
 /* ============================================================================
  * DPOTRF - Double precision Cholesky factorization
  * ============================================================================ */
-void dpotrf_(char *uplo, int *n, double *a, int *lda, int *info)
+FBR_EXPORT void dpotrf_(char *uplo, int *n, double *a, int *lda, int *info)
 {
     int i, j, k;
     double ajj, aji;
@@ -211,25 +212,25 @@ void dpotrf_(char *uplo, int *n, double *a, int *lda, int *info)
 /* ============================================================================
  * SPOTF2/DPOTF2 - Unblocked Cholesky (STUBS)
  * ============================================================================ */
-void spotf2_(char *uplo, int *n, float *a, int *lda, int *info)
+FBR_EXPORT void spotf2_(char *uplo, int *n, float *a, int *lda, int *info)
 {
     *info = 0;
     /* Stub: Unblocked Cholesky - Phase 5b */
 }
 
-void dpotf2_(char *uplo, int *n, double *a, int *lda, int *info)
+FBR_EXPORT void dpotf2_(char *uplo, int *n, double *a, int *lda, int *info)
 {
     *info = 0;
     /* Stub: Unblocked Cholesky - Phase 5b */
 }
 
-void cpotf2_(char *uplo, int *n, float _Complex *a, int *lda, int *info)
+FBR_EXPORT void cpotf2_(char *uplo, int *n, float _Complex *a, int *lda, int *info)
 {
     *info = 0;
     /* Stub: Complex unblocked Cholesky - Phase 5b */
 }
 
-void zpotf2_(char *uplo, int *n, double _Complex *a, int *lda, int *info)
+FBR_EXPORT void zpotf2_(char *uplo, int *n, double _Complex *a, int *lda, int *info)
 {
     *info = 0;
     /* Stub: Complex unblocked Cholesky - Phase 5b */
@@ -238,25 +239,25 @@ void zpotf2_(char *uplo, int *n, double _Complex *a, int *lda, int *info)
 /* ============================================================================
  * PPTRF/SPPTRF/DPPTRF - Packed Cholesky (STUBS)
  * ============================================================================ */
-void spptrf_(char *uplo, int *n, float *ap, int *info)
+FBR_EXPORT void spptrf_(char *uplo, int *n, float *ap, int *info)
 {
     *info = 0;
     /* Stub: Packed Cholesky factorization - Phase 5b */
 }
 
-void dpptrf_(char *uplo, int *n, double *ap, int *info)
+FBR_EXPORT void dpptrf_(char *uplo, int *n, double *ap, int *info)
 {
     *info = 0;
     /* Stub: Packed Cholesky factorization - Phase 5b */
 }
 
-void cpptrf_(char *uplo, int *n, float _Complex *ap, int *info)
+FBR_EXPORT void cpptrf_(char *uplo, int *n, float _Complex *ap, int *info)
 {
     *info = 0;
     /* Stub: Packed complex Cholesky - Phase 5b */
 }
 
-void zpptrf_(char *uplo, int *n, double _Complex *ap, int *info)
+FBR_EXPORT void zpptrf_(char *uplo, int *n, double _Complex *ap, int *info)
 {
     *info = 0;
     /* Stub: Packed complex Cholesky - Phase 5b */
@@ -265,25 +266,25 @@ void zpptrf_(char *uplo, int *n, double _Complex *ap, int *info)
 /* ============================================================================
  * PBTRF/SPBTRF/DPBTRF - Banded Cholesky (STUBS)
  * ============================================================================ */
-void spbtrf_(char *uplo, int *n, int *kd, float *ab, int *ldab, int *info)
+FBR_EXPORT void spbtrf_(char *uplo, int *n, int *kd, float *ab, int *ldab, int *info)
 {
     *info = 0;
     /* Stub: Banded Cholesky factorization - Phase 5b */
 }
 
-void dpbtrf_(char *uplo, int *n, int *kd, double *ab, int *ldab, int *info)
+FBR_EXPORT void dpbtrf_(char *uplo, int *n, int *kd, double *ab, int *ldab, int *info)
 {
     *info = 0;
     /* Stub: Banded Cholesky factorization - Phase 5b */
 }
 
-void cpbtrf_(char *uplo, int *n, int *kd, float _Complex *ab, int *ldab, int *info)
+FBR_EXPORT void cpbtrf_(char *uplo, int *n, int *kd, float _Complex *ab, int *ldab, int *info)
 {
     *info = 0;
     /* Stub: Banded complex Cholesky - Phase 5b */
 }
 
-void zpbtrf_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab, int *info)
+FBR_EXPORT void zpbtrf_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab, int *info)
 {
     *info = 0;
     /* Stub: Banded complex Cholesky - Phase 5b */

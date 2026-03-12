@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file drscl2.c
  * @brief DRSCL2 - Rescale with error checking (double)
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void drscl2_(int *n, double *alpha, double *x, int *incx,
+LAPACK_AUX FBR_EXPORT void drscl2_(int *n, double *alpha, double *x, int *incx,
                            int *info) {
   *info = 0;
   if (!alpha || !x) {

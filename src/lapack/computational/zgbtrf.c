@@ -1,9 +1,9 @@
-﻿/* zgbtrf - Banded LU factorization complex double with partial pivoting */
+/* zgbtrf - Banded LU factorization complex double with partial pivoting */
 #include <blas_reference.h>
 #include <stddef.h>
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_KERNEL void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab,
+LAPACK_KERNEL FBR_EXPORT void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab,
                            int *ldab, int *ipiv, int *info) {
     int kl_val = *kl, ku_val = *ku;
     int m_val = *m, n_val = *n, ldab_val = *ldab;

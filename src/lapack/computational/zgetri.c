@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void zgetri_(int *n, double _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zgetri_(int *n, double _Complex *a, int *lda,
     const int *ipiv, double _Complex *work, int *lwork, int *info)
 {
     (void)n;

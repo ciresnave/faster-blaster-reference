@@ -211,7 +211,7 @@ void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, doubl
 
 
 /* Fortran-compatible wrapper for ZTRSM */
-void ztrsm_(char *side, char *uplo, char *transa, char *diag,
+FBR_EXPORT void ztrsm_(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             double _Complex *alpha, const double _Complex *a, int *lda,
             double _Complex *b, int *ldb) {

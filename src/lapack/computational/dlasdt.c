@@ -1,7 +1,7 @@
-﻿/* SVD binary tree */
+/* SVD binary tree */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
+LAPACK_KERNEL FBR_EXPORT void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
              int *msub) {
   int n_val = *n;
   int i;
@@ -31,7 +31,7 @@ LAPACK_KERNEL void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml,
 }
 
 /* dlasdt: no-underscore C alias for Fortran-convention dlasdt_ */
-void dlasdt(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
+FBR_EXPORT void dlasdt(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
              int *msub) {
     dlasdt_(n, lvl, lnode, inode, ndiml, ndimr, msub);
 }

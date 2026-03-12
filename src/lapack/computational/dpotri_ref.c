@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DPOTRI - Compute matrix inverse from Cholesky factorization (double precision)
  *
@@ -15,7 +16,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-int dpotri_ref(char uplo, int n, double *a, int lda) {
+FBR_EXPORT int dpotri_ref(char uplo, int n, double *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

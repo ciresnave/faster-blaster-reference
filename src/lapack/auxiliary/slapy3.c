@@ -8,7 +8,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX float slapy3_(float *x, float *y, float *z) {
+LAPACK_AUX FBR_EXPORT float slapy3_(float *x, float *y, float *z) {
   float xabs = fabsf(*x);
   float yabs = fabsf(*y);
   float zabs = fabsf(*z);

@@ -1,8 +1,8 @@
-﻿/* sorghr - Generate orthogonal matrix from Hessenberg reduction (single
+/* sorghr - Generate orthogonal matrix from Hessenberg reduction (single
  * precision) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void sorghr_(const int *m, const int *n, float *A, const int *lda, float *work,
+LAPACK_KERNEL FBR_EXPORT void sorghr_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

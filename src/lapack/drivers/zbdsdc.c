@@ -1,12 +1,13 @@
 /* zbdsdc: LAPACK stub — auto-repaired, replaces incorrect ztrsm_ body */
 #include <stddef.h>
+#include <fbr_export.h>
 
 /* Fortran-convention entry point (unspecified params — safe stub) */
-void zbdsdc_()
+FBR_EXPORT void zbdsdc_()
 {
 }
 
 /* C-alias entry point */
-void zbdsdc() {
+FBR_EXPORT void zbdsdc() {
     zbdsdc_();
 }

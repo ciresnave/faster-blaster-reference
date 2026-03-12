@@ -1,9 +1,9 @@
-﻿/* sposvx - Symmetric positive definite solve with expert features (single
+/* sposvx - Symmetric positive definite solve with expert features (single
  * precision) Expert driver: equilibrates, factors (Cholesky), solves, refines,
  * estimates condition */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void sposvx_(const int *m, const int *n, float *A, const int *lda, float *work,
+LAPACK_KERNEL FBR_EXPORT void sposvx_(const int *m, const int *n, float *A, const int *lda, float *work,
              const int *lwork, int *info) {
   int mm = *m;
   int nn = *n;

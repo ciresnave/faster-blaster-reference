@@ -1,9 +1,9 @@
-﻿/* dsptri - Symmetric inversion from packed factorization
+/* dsptri - Symmetric inversion from packed factorization
  * Computes A^{-1} from packed symmetric factorization */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void dsptri_(const char *uplo, const int *n, double *ap, const int *ipiv,
+LAPACK_KERNEL FBR_EXPORT void dsptri_(const char *uplo, const int *n, double *ap, const int *ipiv,
              double *work, int *info) {
   int n_val = *n;
   *info = 0;

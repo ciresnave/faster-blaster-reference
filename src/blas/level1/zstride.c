@@ -34,3 +34,6 @@ FBR_EXPORT void cblas_zstride(int n, double _Complex alpha, const double _Comple
     zstride_ref(n, alpha, x, incx, y, incy, stride);
 }
 
+FBR_EXPORT void zstride_(const int *n, const double _Complex *alpha, const double _Complex *x, const int *incx, double _Complex *y, const int *incy, const int *stride) {
+    zstride_ref(*n, *alpha, x, *incx, y, *incy, *stride);
+}

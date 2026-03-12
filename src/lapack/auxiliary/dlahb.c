@@ -1,6 +1,6 @@
-﻿/* dlahb - Double precision block Householder */
+/* dlahb - Double precision block Householder */
 #include <blas_reference.h>
-LAPACK_AUX void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
+LAPACK_AUX FBR_EXPORT void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
                           double *t, int *ldt, double *work, int *info) {
   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
   if (*n < 0) {

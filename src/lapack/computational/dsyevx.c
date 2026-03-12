@@ -1,9 +1,9 @@
-﻿/* Symmetric subset */
+/* Symmetric subset */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void dsyevx_(const char *jobz, const char *range, const char *uplo,
+LAPACK_KERNEL FBR_EXPORT void dsyevx_(const char *jobz, const char *range, const char *uplo,
              const int *n, double *a, const int *lda, const double *vl,
              const double *vu, const int *il, const int *iu,
              const double *abstol, int *m, double *w, double *z, const int *ldz,

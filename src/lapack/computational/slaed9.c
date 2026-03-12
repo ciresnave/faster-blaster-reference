@@ -5,7 +5,7 @@
 extern void slaed4_(int *, int *, float *, float *, float *, float *, float *,
                     int *);
 
-LAPACK_KERNEL void slaed9_(int *k, int *kstart, int *kstop, int *n, float *d, float *z,
+LAPACK_KERNEL FBR_EXPORT void slaed9_(int *k, int *kstart, int *kstop, int *n, float *d, float *z,
              float *rho, float *dlamda, float *w, float *s, int *info) {
   *info = 0;
 

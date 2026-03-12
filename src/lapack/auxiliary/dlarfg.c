@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DLARFG - Generate an elementary reflector (Householder reflection) - double precision
  *
@@ -20,7 +21,7 @@
  *
  * Returns: None
  */
-void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
+FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
     if (n <= 1) {
         *tau = 0.0;
         return;

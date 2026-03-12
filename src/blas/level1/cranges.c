@@ -44,3 +44,6 @@ FBR_EXPORT void cblas_cranges(int n, const float _Complex *x, int incx, float *m
     cranges_ref(n, x, incx, minval, maxval, range);
 }
 
+FBR_EXPORT void cranges_(const int *n, const float _Complex *x, const int *incx, float *minval, float *maxval, float *range_val) {
+    cranges_ref(*n, x, *incx, minval, maxval, range_val);
+}

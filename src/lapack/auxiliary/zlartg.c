@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
+LAPACK_AUX FBR_EXPORT void zlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
     double safmin = 1e-308;
     double safmax = 1e+308;
 
@@ -32,6 +32,6 @@ LAPACK_AUX void zlartg_(double _Complex *f, double _Complex *g, double *cs, doub
 }
 
 /* zlartg: no-underscore C alias for Fortran-convention zlartg_ */
-void zlartg(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
+FBR_EXPORT void zlartg(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r) {
     zlartg_(f, g, cs, sn, r);
 }

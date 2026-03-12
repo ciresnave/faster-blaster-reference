@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * DSYEV - Compute eigendecomposition of symmetric matrix (double precision)
  *
@@ -18,7 +19,7 @@
  * Returns:
  *  0 on success
  */
-int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, double *w, double *z, int ldz) {
+FBR_EXPORT int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, double *w, double *z, int ldz) {
     if (n < 0) {
         return -3;
     }

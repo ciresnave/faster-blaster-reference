@@ -1,6 +1,7 @@
-﻿/* ZTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZTREVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ztrevc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ztrevc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ztrevc_(int *info)
 }
 
 /* ztrevc: no-underscore C alias for Fortran-convention ztrevc_ */
-void ztrevc(int *info) {
+FBR_EXPORT void ztrevc(int *info) {
     ztrevc_(info);
 }

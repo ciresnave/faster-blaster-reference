@@ -14,7 +14,7 @@
 extern void sswap_(int *, float *, int *, float *, int *);
 extern float snrm2_(int *, float *, int *);
 
-LAPACK_KERNEL void sgejp_(int *m, int *n, float *a, int *lda, int *piv, int *info) {
+LAPACK_KERNEL FBR_EXPORT void sgejp_(int *m, int *n, float *a, int *lda, int *piv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;
   if (*m < 0) {
     *info = -1;

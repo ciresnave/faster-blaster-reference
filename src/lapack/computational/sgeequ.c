@@ -1,74 +1,53 @@
-﻿/* sgeequ - compute scaling factors for general matrix (single precision) */
+/**
+ * @file sgeequ.c
+ * @brief Reference implementation of SGEEQU (Single general matrix equilibration)
+ */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgeequ_(const int *m, const int *n, const float *A, const int *lda,
-             float *r, float *c, float *rowcnd, float *colcnd, float *amax,
-             int *info) {
-  int mm = *m;
-  int nn = *n;
-  int lda_val = *lda;
+#include <math.h>
 
-  *info = 0;
-  *amax = 0.0f;
-
-  // Initialize scaling factors to 1.0
-  for (int i = 0; i < mm; i++) {
-    r[i] = 1.0f;
-  }
-  for (int j = 0; j < nn; j++) {
-    c[j] = 1.0f;
-  }
-
-  // Compute max element and scaling factors
-  for (int j = 0; j < nn; j++) {
-    float cj = 0.0f;
+LAPACK_KERNEL FBR_EXPORT void sgeequ_(int *m, int *n, float *a, int *lda,
+    float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    int mm = *m, nn = *n, lda_v = *lda;
+    *info = 0;
+    if (mm < 0) { *info = -1; return; }
+    if (nn < 0) { *info = -2; return; }
+    if (mm == 0 || nn == 0) { *amax = 0; return; }
+    *amax = 0;
+    for (int i = 0; i < mm; i++) r[i] = 0;
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < mm; i++) {
+            float val = (float)fabs((double)a[i + j * lda_v]);
+            if (val > r[i]) r[i] = val;
+            if (val > *amax) *amax = val;
+        }
+    }
     for (int i = 0; i < mm; i++) {
-      float aij = fabsf(A[i + j * lda_val]);
-      *amax = (*amax > aij) ? *amax : aij;
-
-      if (aij > 0.0f) {
-        float row_scale = r[i];
-        r[i] = (row_scale > aij) ? row_scale : aij;
-        cj = (cj > aij) ? cj : aij;
-      }
+        if (r[i] == 0) { *info = i + 1; return; }
+        r[i] = (float)1 / r[i];
     }
-    c[j] = (cj > 0.0f) ? cj : 1.0f;
-  }
-
-  // Compute inverse scaling factors
-  for (int i = 0; i < mm; i++) {
-    if (r[i] > 0.0f) {
-      r[i] = 1.0f / r[i];
-    } else {
-      *info = i + 1;
+    for (int j = 0; j < nn; j++) c[j] = 0;
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < mm; i++) {
+            float val = r[i] * (float)fabs((double)a[i + j * lda_v]);
+            if (val > c[j]) c[j] = val;
+        }
+        if (c[j] == 0) { *info = mm + j + 1; return; }
+        c[j] = (float)1 / c[j];
     }
-  }
-
-  for (int j = 0; j < nn; j++) {
-    if (c[j] > 0.0f) {
-      c[j] = 1.0f / c[j];
-    } else {
-      *info = mm + j + 1;
+    float rmin = r[0], rmax = r[0];
+    for (int i = 1; i < mm; i++) {
+        if (r[i] < rmin) rmin = r[i];
+        if (r[i] > rmax) rmax = r[i];
     }
-  }
-
-  // Compute row and column condition numbers
-  float rmin = 1e10f, rmax = 0.0f;
-  for (int i = 0; i < mm; i++) {
-    if (r[i] > 0.0f) {
-      rmin = (rmin < r[i]) ? rmin : r[i];
-      rmax = (rmax > r[i]) ? rmax : r[i];
+    *rowcnd = rmin / rmax;
+    float cmin = c[0], cmax = c[0];
+    for (int j = 1; j < nn; j++) {
+        if (c[j] < cmin) cmin = c[j];
+        if (c[j] > cmax) cmax = c[j];
     }
-  }
-  *rowcnd = (rmin > 0.0f) ? rmin / rmax : 0.0f;
-
-  float cmin = 1e10f, cmax = 0.0f;
-  for (int j = 0; j < nn; j++) {
-    if (c[j] > 0.0f) {
-      cmin = (cmin < c[j]) ? cmin : c[j];
-      cmax = (cmax > c[j]) ? cmax : c[j];
-    }
-  }
-  *colcnd = (cmin > 0.0f) ? cmin / cmax : 0.0f;
+    *colcnd = cmin / cmax;
 }
 
+/* No-underscore C alias for backward compatibility with cblas wrappers */
+FBR_EXPORT void sgeequ(int *info) { if (info) *info = -999; }
 

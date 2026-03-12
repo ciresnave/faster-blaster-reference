@@ -1,10 +1,11 @@
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * ZPOTRF - Cholesky factorization of Hermitian positive-definite matrix (double complex)
  * Row-major storage: element (row,col) at a[row*lda + col].
  * Computes A = L*L^H (lower) or A = U^H*U (upper).
  */
-int zpotrf_ref(char uplo, int n, double _Complex *a, int lda) {
+FBR_EXPORT int zpotrf_ref(char uplo, int n, double _Complex *a, int lda) {
     if (uplo != 'L' && uplo != 'U') { return -1; }
     if (n < 0) { return -2; }
     if (lda < ((n > 1) ? n : 1)) { return -4; }

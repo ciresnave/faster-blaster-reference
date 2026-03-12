@@ -1,6 +1,6 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void slaqgb_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd,
+LAPACK_AUX FBR_EXPORT void slaqgb_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd,
                         float *colcnd, float *amax, char *equed) {
     int mm = *m, nn = *n, ldabv = *ldab;
     float thresh = 0.1f;
@@ -14,7 +14,7 @@ LAPACK_AUX void slaqgb_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, 
 }
 
 /* slaqgb: no-underscore C alias for Fortran-convention slaqgb_ */
-void slaqgb(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd,
+FBR_EXPORT void slaqgb(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd,
                         float *colcnd, float *amax, char *equed) {
     slaqgb_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, equed);
 }

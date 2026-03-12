@@ -1,6 +1,7 @@
-﻿/* ZSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZSTEGR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zstegr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zstegr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zstegr_(int *info)
 }
 
 /* zstegr: no-underscore C alias for Fortran-convention zstegr_ */
-void zstegr(int *info) {
+FBR_EXPORT void zstegr(int *info) {
     zstegr_(info);
 }

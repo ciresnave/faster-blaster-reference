@@ -1,8 +1,9 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <string.h>
 
 /* SGEBRD: Reduce general matrix to bidiagonal form (single precision) */
-void sgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
+FBR_EXPORT void sgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
              float *tauq, float *taup, float *work, int *lwork, int *info)
 {
     *info = 0;
@@ -214,7 +215,7 @@ void sgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
 }
 
 /* DGEBRD: Reduce general matrix to bidiagonal form (double precision) */
-void dgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
+FBR_EXPORT void dgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
              double *tauq, double *taup, double *work, int *lwork, int *info)
 {
     *info = 0;
@@ -426,14 +427,14 @@ void dgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
 }
 
 /* Phase 5b: Complex variants deferred */
-void cgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
+FBR_EXPORT void cgebrd_(int *m, int *n, float *a, int *lda, float *d, float *e,
              float *tauq, float *taup, float *work, int *lwork, int *info)
 {
     /* Phase 5b: Deferred - requires complex Householder infrastructure */
     *info = -1;
 }
 
-void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
+FBR_EXPORT void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
              double *tauq, double *taup, double *work, int *lwork, int *info)
 {
     /* Phase 5b: Deferred - requires complex Householder infrastructure */
@@ -441,13 +442,13 @@ void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *e,
 }
 
 /* dgebrd: no-underscore C alias for Fortran-convention dgebrd_ */
-void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
+FBR_EXPORT void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
              double *tauq, double *taup, double *work, int *lwork, int *info) {
     dgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
 }
 
 /* sgebrd: no-underscore C alias for Fortran-convention sgebrd_ */
-void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
+FBR_EXPORT void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
              float *tauq, float *taup, float *work, int *lwork, int *info) {
     sgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
 }

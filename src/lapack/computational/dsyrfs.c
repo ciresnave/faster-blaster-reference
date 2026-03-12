@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /* dsyrfs - Refine solution to symmetric linear system A*X = B (double
  * precision) */
-LAPACK_KERNEL void dsyrfs_(const char *uplo, const int *n, const int *nrhs, const double *a,
+LAPACK_KERNEL FBR_EXPORT void dsyrfs_(const char *uplo, const int *n, const int *nrhs, const double *a,
              const int *lda, const double *af, const int *ldaf, const int *ipiv,
              const double *b, const int *ldb, double *x, const int *ldx,
              double *ferr, double *berr, double *work, int *iwork, int *info) {

@@ -1,6 +1,6 @@
-﻿/* slaed3 - Update eigenvectors */
+/* slaed3 - Update eigenvectors */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaed3_(int *k, int *n, int *n1, int *n2, float *d, float *q, int *ldq,
+LAPACK_KERNEL FBR_EXPORT void slaed3_(int *k, int *n, int *n1, int *n2, float *d, float *q, int *ldq,
              float *rho, float *dlamda, float *q2, int *ldq2, int *indx,
              int *ctot, float *w, float *s, int *info) {
   int n_val = *n, k_val = *k, ldq_val = *ldq, ldq2_val = *ldq2;

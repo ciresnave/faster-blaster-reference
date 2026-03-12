@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file dcon3.c
  * @brief DCON3 - Estimate reciprocal of infinity-norm condition number (double)
  */
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dcon3_(int *n, double *a, int *lda, double *anorm,
+LAPACK_AUX FBR_EXPORT void dcon3_(int *n, double *a, int *lda, double *anorm,
                           double *rcond, int *info) {
   if (!a || !anorm || *n <= 0) {
     *info = -1;

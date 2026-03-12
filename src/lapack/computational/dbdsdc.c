@@ -1,6 +1,7 @@
-﻿/* DBDSDC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DBDSDC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dbdsdc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dbdsdc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dbdsdc_(int *info)
 }
 
 /* dbdsdc: no-underscore C alias for Fortran-convention dbdsdc_ */
-void dbdsdc(int *info) {
+FBR_EXPORT void dbdsdc(int *info) {
     dbdsdc_(info);
 }

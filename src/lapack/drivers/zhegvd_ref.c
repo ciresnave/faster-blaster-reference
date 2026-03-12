@@ -1,15 +1,16 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int zpotrf_ref(char uplo, int n, double _Complex *a, int lda, int *info);
-int ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda,
+FBR_EXPORT int zpotrf_ref(char uplo, int n, double _Complex *a, int lda, int *info);
+FBR_EXPORT int ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda,
               double _Complex *b, int ldb);
-int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
-int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
+FBR_EXPORT int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
+FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+FBR_EXPORT int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
 
 /* ZHEGVD - Divide-and-conquer generalized hermitian eigenvalue solver (complex double) */
-int zhegvd_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int lda, double _Complex *b, int ldb, double *w,
+FBR_EXPORT int zhegvd_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int lda, double _Complex *b, int ldb, double *w,
                double _Complex *work, int lwork, double *rwork, int lrwork, int *iwork, int liwork, int *info)
 {
     int i, j, k;

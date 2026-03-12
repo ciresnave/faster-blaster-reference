@@ -1,8 +1,8 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /* Tridiagonal factorization with partial pivoting */
-LAPACK_KERNEL void sgttrf_(const int *n, float *dl, float *d, float *du, float *du2,
+LAPACK_KERNEL FBR_EXPORT void sgttrf_(const int *n, float *dl, float *d, float *du, float *du2,
              int *ipiv, int *info) {
   int n_val = *n;
   *info = 0;
@@ -42,7 +42,7 @@ LAPACK_KERNEL void sgttrf_(const int *n, float *dl, float *d, float *du, float *
 }
 
 /* sgttrf: no-underscore C alias for Fortran-convention sgttrf_ */
-void sgttrf(const int *n, float *dl, float *d, float *du, float *du2,
+FBR_EXPORT void sgttrf(const int *n, float *dl, float *d, float *du, float *du2,
              int *ipiv, int *info) {
     sgttrf_(n, dl, d, du, du2, ipiv, info);
 }

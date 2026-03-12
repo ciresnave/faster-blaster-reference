@@ -1,7 +1,8 @@
-﻿/* Schur form (complex) */
-void sgeesx_() { }
+#include <fbr_export.h>
+/* Schur form (complex) */
+FBR_EXPORT void sgeesx_() { }
 
 /* sgeesx: no-underscore C alias for Fortran-convention sgeesx_ */
-void sgeesx() {
+FBR_EXPORT void sgeesx() {
     sgeesx_();
 }

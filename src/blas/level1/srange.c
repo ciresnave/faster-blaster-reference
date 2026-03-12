@@ -15,3 +15,6 @@ FBR_EXPORT void cblas_srange(int n, float start, float step, float *x) {
     srange_ref(n, start, step, x);
 }
 
+FBR_EXPORT void srange_(const int *n, const float *start, const float *step, float *x) {
+    srange_ref(*n, *start, *step, x);
+}

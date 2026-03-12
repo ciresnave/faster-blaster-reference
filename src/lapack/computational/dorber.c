@@ -9,7 +9,7 @@ extern void dgemv_(char *, int *, int *, double *, double *, int *, double *,
 extern double dnrm2_(int *, double *, int *);
 extern void daxpy_(int *, double *, double *, int *, double *, int *);
 
-LAPACK_KERNEL void dorber_(int *m, int *n, double *a, int *lda, double *b, double *x,
+LAPACK_KERNEL FBR_EXPORT void dorber_(int *m, int *n, double *a, int *lda, double *b, double *x,
              double *itol, int *niter, double *residual, double *info) {
   *info = 0;
 

@@ -1,4 +1,4 @@
-﻿/* dlals0 - Solve SVD problem using divide and conquer (double precision)
+/* dlals0 - Solve SVD problem using divide and conquer (double precision)
  * Applies stored Givens rotations from SVD divide-and-conquer to right-hand
  * sides */
 #include <blas_reference.h>
@@ -9,7 +9,7 @@ extern void dgemm_(char *, char *, int *, int *, int *, double *, double *,
                    int *, double *, int *, double *, double *, int *);
 extern void dcopy_(int *, double *, int *, double *, int *);
 
-LAPACK_KERNEL void dlals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, double *b,
+LAPACK_KERNEL FBR_EXPORT void dlals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, double *b,
              int *ldb, double *bx, int *ldbx, int *perm, int *givptr,
              int *givcol, int *ldgcol, double *givnum, int *ldgnum,
              double *poles, double *difl, double *difr, double *z, int *k,

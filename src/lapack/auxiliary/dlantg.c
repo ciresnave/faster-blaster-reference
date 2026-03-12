@@ -1,6 +1,6 @@
-﻿/* dlantg - Double precision triangular matrix with gap */
+/* dlantg - Double precision triangular matrix with gap */
 #include <blas_reference.h>
-LAPACK_AUX void dlantg_(int *n, double *d, int *offd, double *x, int *lda,
+LAPACK_AUX FBR_EXPORT void dlantg_(int *n, double *d, int *offd, double *x, int *lda,
                            double *g, double *tol, double *work) {
   if (*n < 0 || *lda < *n)
     return;

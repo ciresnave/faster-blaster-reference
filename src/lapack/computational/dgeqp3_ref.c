@@ -1,12 +1,13 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 /**
  * Forward declarations
  */
-int dgeqrf_ref(int m, int n, double *a, int lda, double *tau);
+FBR_EXPORT int dgeqrf_ref(int m, int n, double *a, int lda, double *tau);
 
-void dlarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n,
                const double *v, int incv, double tau,
                double *c, int ldc);
 
@@ -15,7 +16,7 @@ void dlarf_ref(char side, char trans, int m, int n,
  *
  * Same algorithm as SGEQP3 but for double precision matrices.
  */
-int dgeqp3_ref(int m, int n, double *a, int lda,
+FBR_EXPORT int dgeqp3_ref(int m, int n, double *a, int lda,
                 int *jpvt, double *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

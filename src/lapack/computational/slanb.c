@@ -1,6 +1,6 @@
-﻿/* Band norm */
+/* Band norm */
 #include <blas_reference.h>
-LAPACK_KERNEL void slanb_(const char *norm, int *n, int *k, float *ab, int *ldab, float *work,
+LAPACK_KERNEL FBR_EXPORT void slanb_(const char *norm, int *n, int *k, float *ab, int *ldab, float *work,
             float *result) {
   int n_val = *n;
   int k_val = *k;

@@ -87,3 +87,6 @@ FBR_EXPORT void cblas_drotg(double *a, double *b, double *c, double *s) {
     drotg_ref(a, b, c, s);
 }
 
+FBR_EXPORT void drotg_(double *da, double *db, double *c, double *s) {
+    drotg_ref(da, db, c, s);
+}

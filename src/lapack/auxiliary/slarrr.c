@@ -1,7 +1,7 @@
-﻿/* slarrr - Test relative representation accuracy (single precision)
+/* slarrr - Test relative representation accuracy (single precision)
  * Counts eigenvalues in [wl,wu] using Gershgorin circles */
 #include <blas_reference.h>
-LAPACK_AUX void slarrr_(int *n, float *d, float *e, int *m, int *wa, int *wb,
+LAPACK_AUX FBR_EXPORT void slarrr_(int *n, float *d, float *e, int *m, int *wa, int *wb,
                            float *wl, float *wu, int *nab, float *abstol,
                            float *reltol, float *work, int *iwork, int *info) {
   int nn = *n;

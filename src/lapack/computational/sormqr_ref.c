@@ -1,12 +1,13 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * Forward declarations of LARF and LARFT
  */
-void slarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
                const float *v, int incv, float tau,
                float *c, int ldc);
 
-int slarft_ref(char direct, char storev, int n, int k,
+FBR_EXPORT int slarft_ref(char direct, char storev, int n, int k,
                float *v, int ldv, const float *tau,
                float *t, int ldt);
 
@@ -29,7 +30,7 @@ int slarft_ref(char direct, char storev, int n, int k,
  * - For each Householder reflection H(i), apply it to C using LARF
  * - Handle workspace allocation
  */
-int sormqr_ref(char side, char trans, int m, int n, int k,
+FBR_EXPORT int sormqr_ref(char side, char trans, int m, int n, int k,
                const float *a, int lda, const float *tau,
                float *c, int ldc) {
     

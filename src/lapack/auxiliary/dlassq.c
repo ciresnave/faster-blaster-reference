@@ -1,6 +1,6 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
+LAPACK_AUX FBR_EXPORT void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
     int nn = *n, inc = *incx;
     if (nn <= 0 || inc <= 0)
         return;
@@ -24,6 +24,6 @@ LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sum
 }
 
 /* dlassq: no-underscore C alias for Fortran-convention dlassq_ */
-void dlassq(int *n, double *x, int *incx, double *scale, double *sumsq) {
+FBR_EXPORT void dlassq(int *n, double *x, int *incx, double *scale, double *sumsq) {
     dlassq_(n, x, incx, scale, sumsq);
 }

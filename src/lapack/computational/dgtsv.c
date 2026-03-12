@@ -1,3 +1,4 @@
-﻿/* dgtsv */
-void dgtsv_() { }
+#include <fbr_export.h>
+/* dgtsv */
+FBR_EXPORT void dgtsv_() { }
 

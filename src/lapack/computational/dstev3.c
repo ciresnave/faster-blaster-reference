@@ -1,9 +1,9 @@
-﻿/* dstev3 */
+/* dstev3 */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void dstev3_(const int *n, double *d, double *e, double *w, double *z,
+LAPACK_KERNEL FBR_EXPORT void dstev3_(const int *n, double *d, double *e, double *w, double *z,
              const int *ldz, int *info) {
   int n_val = *n;
   int ldz_val = *ldz;

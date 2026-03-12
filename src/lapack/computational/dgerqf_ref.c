@@ -1,10 +1,11 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /**
  * Forward declarations of Householder functions
  */
-void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau);
+FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau);
 
-void dlarf_ref(char side, char trans, int m, int n,
+FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n,
                const double *v, int incv, double tau,
                double *c, int ldc);
 
@@ -19,7 +20,7 @@ void dlarf_ref(char side, char trans, int m, int n,
  *
  * Algorithm works backwards (bottom-right to top-left) through Householder reflections.
  */
-int dgerqf_ref(int m, int n, double *a, int lda, double *tau) {
+FBR_EXPORT int dgerqf_ref(int m, int n, double *a, int lda, double *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) {
         return 1;

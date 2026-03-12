@@ -1,4 +1,4 @@
-﻿/* dgesvd_ - Double-precision SVD using dgebrd_ + dbdsqr_ */
+/* dgesvd_ - Double-precision SVD using dgebrd_ + dbdsqr_ */
 #include <blas_reference.h>
 #include <string.h>
 
@@ -9,7 +9,7 @@ extern void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *
                     double *e, double *vt, const int *ldvt, double *u, const int *ldu, double *c, const int *ldc,
                     double *work, int *info);
 
-LAPACK_KERNEL void dgesvd_(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
+LAPACK_KERNEL FBR_EXPORT void dgesvd_(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
                            double *vt, int *ldvt, double *work, int *lwork, int *info) {
     int mm = *m, nn = *n;
     int minmn = (mm < nn) ? mm : nn;
@@ -70,7 +70,7 @@ LAPACK_KERNEL void dgesvd_(char *jobu, char *jobvt, int *m, int *n, double *a, i
 }
 
 /* dgesvd: no-underscore C alias for Fortran-convention dgesvd_ */
-void dgesvd(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
+FBR_EXPORT void dgesvd(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
                            double *vt, int *ldvt, double *work, int *lwork, int *info) {
     dgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info);
 }

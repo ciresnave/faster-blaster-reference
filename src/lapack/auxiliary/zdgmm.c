@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file zdgmm.c
  * @brief ZDGMM - Complex diagonal matrix multiply
  * B := D * A or B := A * D where D is diagonal
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void zdgmm_(char *side, int *m, int *n, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void zdgmm_(char *side, int *m, int *n, double *a, int *lda,
                           double *x, int *incx, double *b, int *ldb) {
   if (!a || !x || !b)
     return;

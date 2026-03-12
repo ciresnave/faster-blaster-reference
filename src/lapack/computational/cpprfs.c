@@ -1,6 +1,7 @@
-﻿/* CPPRFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CPPRFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cpprfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cpprfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cpprfs_(int *info)
 }
 
 /* cpprfs: no-underscore C alias for Fortran-convention cpprfs_ */
-void cpprfs(int *info) {
+FBR_EXPORT void cpprfs(int *info) {
     cpprfs_(info);
 }

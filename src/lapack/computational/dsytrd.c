@@ -1,9 +1,9 @@
-﻿/* dsytrd - Symmetric tridiagonal reduction */
+/* dsytrd - Symmetric tridiagonal reduction */
 #include <blas_reference.h>
 #include <stddef.h>
 #include <math.h>
 
-LAPACK_KERNEL void dsytrd_(char *uplo, int *n, double *a, int *lda, double *d,
+LAPACK_KERNEL FBR_EXPORT void dsytrd_(char *uplo, int *n, double *a, int *lda, double *d,
                            double *e, double *tau, double *work, int *lwork, int *info) {
     int i, j, k;
     double alpha, taui, beta, inv_beta;

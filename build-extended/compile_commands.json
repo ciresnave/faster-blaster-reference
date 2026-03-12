@@ -13939,6 +13939,12 @@
 },
 {
   "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
+  "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\unified\\gemm_unified.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\unified\\gemm_unified.c",
+  "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/unified/gemm_unified.c",
+  "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/unified/gemm_unified.c.obj"
+},
+{
+  "directory": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended",
   "command": "C:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\bin\\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\\Users\\cires\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.2.3+Asserts\\usr\\lib\\clang\\19/include -o CMakeFiles\\faster_blaster_reference.dir\\src\\unified\\norm_unified.c.obj -c C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\unified\\norm_unified.c",
   "file": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/unified/norm_unified.c",
   "output": "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/faster_blaster_reference.dir/src/unified/norm_unified.c.obj"

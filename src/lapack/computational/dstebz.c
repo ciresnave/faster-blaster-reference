@@ -21,7 +21,7 @@
    IWORK: Integer workspace
    INFO: Error flag
 */
-LAPACK_KERNEL void dstebz_(const char *range, const char *order, const int *n,
+LAPACK_KERNEL FBR_EXPORT void dstebz_(const char *range, const char *order, const int *n,
              const double *vl, const double *vu, const int *il, const int *iu,
              const double *abstol, const double *d, const double *e, int *m,
              int *nsplit, double *w, int *iblock, int *isplit, double *work,
@@ -96,7 +96,7 @@ LAPACK_KERNEL void dstebz_(const char *range, const char *order, const int *n,
 }
 
 /* dstebz: no-underscore C alias for Fortran-convention dstebz_ */
-void dstebz(const char *range, const char *order, const int *n,
+FBR_EXPORT void dstebz(const char *range, const char *order, const int *n,
              const double *vl, const double *vu, const int *il, const int *iu,
              const double *abstol, const double *d, const double *e, int *m,
              int *nsplit, double *w, int *iblock, int *isplit, double *work,

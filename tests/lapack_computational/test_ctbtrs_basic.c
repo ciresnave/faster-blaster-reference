@@ -2,15 +2,15 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void ctbtrs_(int *info);
+extern void ctbtrs_(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
 
 static void test_ctbtrs_basic(void) {
     TEST_SUITE("ctbtrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    int info = 0;
-        ctbtrs_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
+    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, kd = 0, nrhs = 0, ldab = 1, ldb = 1, info = 0;
+    ctbtrs_(&uplo, &trans, &diag, &n, &kd, &nrhs, NULL, &ldab, NULL, &ldb, &info);
+    (void)info; /* info may vary for degenerate input */
     ASSERT_TRUE(1, "ctbtrs_ smoke test (n=0)");
     }
 }

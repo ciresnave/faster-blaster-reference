@@ -1,6 +1,6 @@
-﻿/* zlarrl - RRR eigenvalue cluster helper */
+/* zlarrl - RRR eigenvalue cluster helper */
 #include <blas_reference.h>
-LAPACK_AUX void zlarrl_(int *n, float *d, float *l, float *ld, float *lld,
+LAPACK_AUX FBR_EXPORT void zlarrl_(int *n, float *d, float *l, float *ld, float *lld,
                            int *ifirst, int *ilast, int *w, int *wend,
                            float *sigma, float *dplus, float *lplus,
                            float *work, int *iwork, int *info) {

@@ -14,6 +14,7 @@
  */
 
 #include <stdlib.h>
+#include <fbr_export.h>
 
 /* ------------------------------------------------------------------ */
 /* Macro: minimal stub signature used by smoke tests                  */

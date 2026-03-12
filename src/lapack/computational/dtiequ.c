@@ -1,6 +1,6 @@
-﻿/* Equilibrate tridiagonal matrix */
+/* Equilibrate tridiagonal matrix */
 #include <blas_reference.h>
-LAPACK_KERNEL void dtiequ_(int *n, double *d, double *e, double *s, double *scond,
+LAPACK_KERNEL FBR_EXPORT void dtiequ_(int *n, double *d, double *e, double *s, double *scond,
              double *amax, int *info) {
   int n_val = *n;
   if (*n < 0) {

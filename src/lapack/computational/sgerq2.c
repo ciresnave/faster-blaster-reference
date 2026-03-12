@@ -1,6 +1,7 @@
-﻿/* SGERQ2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SGERQ2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void sgerq2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void sgerq2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void sgerq2_(int *info)
 }
 
 /* sgerq2: no-underscore C alias for Fortran-convention sgerq2_ */
-void sgerq2(int *info) {
+FBR_EXPORT void sgerq2(int *info) {
     sgerq2_(info);
 }

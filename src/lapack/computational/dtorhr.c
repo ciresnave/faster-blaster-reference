@@ -1,6 +1,6 @@
-﻿/* dtorhr - Double precision tall-skinny QR */
+/* dtorhr - Double precision tall-skinny QR */
 #include <blas_reference.h>
-LAPACK_KERNEL void dtorhr_(int *m, int *n, double *a, int *lda, double *tau, double *d,
+LAPACK_KERNEL FBR_EXPORT void dtorhr_(int *m, int *n, double *a, int *lda, double *tau, double *d,
              double *s, double *c, double *work, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;
   if (*m < 0) {

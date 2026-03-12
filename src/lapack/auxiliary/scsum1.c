@@ -1,7 +1,7 @@
-﻿/* scsum1 - Sum absolute values complex (stub) */
+/* scsum1 - Sum absolute values complex (stub) */
 #include <blas_reference.h>
 
-LAPACK_AUX double scsum1_(int *n, float _Complex *cx, int *incx) {
+LAPACK_AUX FBR_EXPORT double scsum1_(int *n, float _Complex *cx, int *incx) {
     int nn = n ? *n : 0;
     int inc = incx ? *incx : 1;
     double sum = 0.0;

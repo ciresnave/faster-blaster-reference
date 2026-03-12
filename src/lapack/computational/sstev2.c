@@ -1,4 +1,4 @@
-﻿/* sstev2 - Direct 2x2 tridiagonal eigenvalue solver */
+/* sstev2 - Direct 2x2 tridiagonal eigenvalue solver */
 #include <blas_reference.h>
 
 
@@ -6,7 +6,7 @@
    For tridiagonal matrix T = [[a, b], [b, c]]
    Returns eigenvalues and eigenvector components
  */
-LAPACK_KERNEL void sstev2_(const float *a, const float *b, const float *c, float *w1,
+LAPACK_KERNEL FBR_EXPORT void sstev2_(const float *a, const float *b, const float *c, float *w1,
              float *w2, float *cs1, float *sn1, int *info) {
   *info = 0;
   float a_val = *a;

@@ -1,6 +1,7 @@
-﻿/* DLABRD: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DLABRD: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dlabrd_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dlabrd_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dlabrd_(int *info)
 }
 
 /* dlabrd: no-underscore C alias for Fortran-convention dlabrd_ */
-void dlabrd(int *info) {
+FBR_EXPORT void dlabrd(int *info) {
     dlabrd_(info);
 }

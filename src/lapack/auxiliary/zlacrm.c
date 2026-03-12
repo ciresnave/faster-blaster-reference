@@ -1,6 +1,6 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlacrm_(int *m, int *n, double _Complex *a, int *lda, double *b, int *ldb, double _Complex *c,
+LAPACK_AUX FBR_EXPORT void zlacrm_(int *m, int *n, double _Complex *a, int *lda, double *b, int *ldb, double _Complex *c,
                         int *ldc) {
     int mm = *m, nn = *n, ldav = *lda, ldbv = *ldb, ldcv = *ldc;
 
@@ -16,7 +16,7 @@ LAPACK_AUX void zlacrm_(int *m, int *n, double _Complex *a, int *lda, double *b,
 }
 
 /* zlacrm: no-underscore C alias for Fortran-convention zlacrm_ */
-void zlacrm(int *m, int *n, double _Complex *a, int *lda, double *b, int *ldb, double _Complex *c,
+FBR_EXPORT void zlacrm(int *m, int *n, double _Complex *a, int *lda, double *b, int *ldb, double _Complex *c,
                         int *ldc) {
     zlacrm_(m, n, a, lda, b, ldb, c, ldc);
 }

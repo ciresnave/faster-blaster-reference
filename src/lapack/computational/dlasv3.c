@@ -6,7 +6,7 @@
 
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dlasv3_(double *f, double *g, double *h, double *sv1, double *sv2,
+LAPACK_KERNEL FBR_EXPORT void dlasv3_(double *f, double *g, double *h, double *sv1, double *sv2,
              double *ssmin, double *ssmax, double *snr, double *thr,
              int *info) {
   *info = 0;

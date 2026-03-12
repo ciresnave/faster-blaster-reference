@@ -1,10 +1,10 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void claein_(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+LAPACK_AUX FBR_EXPORT void claein_(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
     *info = 0;
 }
 
 /* claein: no-underscore C alias for Fortran-convention claein_ */
-void claein(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+FBR_EXPORT void claein(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
     claein_(n, x, y, z, info);
 }

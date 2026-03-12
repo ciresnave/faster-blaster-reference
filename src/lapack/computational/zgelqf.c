@@ -1,6 +1,7 @@
-﻿/* ZGELQF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZGELQF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zgelqf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zgelqf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zgelqf_(int *info)
 }
 
 /* zgelqf: no-underscore C alias for Fortran-convention zgelqf_ */
-void zgelqf(int *info) {
+FBR_EXPORT void zgelqf(int *info) {
     zgelqf_(info);
 }

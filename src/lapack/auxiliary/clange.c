@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 
 
@@ -8,7 +9,7 @@
  * Computes the value of the one norm, Frobenius norm, infinity norm, or
  * the largest absolute value of any matrix element of a general complex matrix A.
  */
-float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
+FBR_EXPORT float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0F;
     }
@@ -110,7 +111,7 @@ float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
 
 
 /* Fortran-compatible wrapper for CLANGE */
-float clange_(char *norm, int *m, int *n, float _Complex *a, int *lda, float *work) {
+FBR_EXPORT float clange_(char *norm, int *m, int *n, float _Complex *a, int *lda, float *work) {
     (void)work; /* work array only needed for inf-norm; reference handles it internally */
     return clange_ref(*norm, *m, *n, a, *lda);
 }

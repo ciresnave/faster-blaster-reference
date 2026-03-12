@@ -1,7 +1,7 @@
-﻿/* dlaqhb */
+/* dlaqhb */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaqhb_(const char *uplo, int *n, int *kd, double *ab, int *ldab,
+LAPACK_KERNEL FBR_EXPORT void dlaqhb_(const char *uplo, int *n, int *kd, double *ab, int *ldab,
              double *s, double *scond, double *amax, char *equed) {
   int n_val = *n;
   int kd_val = *kd;

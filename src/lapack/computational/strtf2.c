@@ -1,4 +1,4 @@
-﻿/* strtf2 - Triangular factorization (level 2 unblocked version) */
+/* strtf2 - Triangular factorization (level 2 unblocked version) */
 #include <blas_reference.h>
 #include "blas_complex.h"
 /* STRTF2 - Compute RFP format representation of triangular matrix
@@ -10,7 +10,7 @@
    LDA: Leading dimension
    INFO: Status
  */
-LAPACK_KERNEL void strtf2_(const char *transr, const char *uplo, const char *diag,
+LAPACK_KERNEL FBR_EXPORT void strtf2_(const char *transr, const char *uplo, const char *diag,
              const int *n, float *a, const int *lda, int *info) {
   *info = 0;
   int n_val = *n;

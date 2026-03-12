@@ -1,4 +1,4 @@
-﻿/* sggrqf - Generalized RQ factorization (float)
+/* sggrqf - Generalized RQ factorization (float)
  * Computes RQ factorization of matrix pair (A, B): A = R*Q, B = Z*T*Q */
 #include <blas_reference.h>
 #include <stdlib.h>
@@ -8,7 +8,7 @@ extern void sgerqf_(int *, int *, float *, int *, float *, float *, int *,
 extern void sormrq_(char *, char *, int *, int *, int *, float *, int *,
                     float *, float *, int *, float *, int *, int *);
 
-LAPACK_KERNEL void sggrqf_(const int *m, const int *p, const int *n, float *a, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void sggrqf_(const int *m, const int *p, const int *n, float *a, const int *lda,
              float *taua, float *b, const int *ldb, float *taub, float *work,
              const int *lwork, int *info) {
   *info = 0;

@@ -1,4 +1,4 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include <string.h>
 
 /**
@@ -10,7 +10,7 @@
  * written as A = U * S * V^T where S is diagonal.
  */
 #include <stddef.h>
-LAPACK_KERNEL void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru,
+LAPACK_KERNEL FBR_EXPORT void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru,
              const int *ncc, float *d, float *e, float *VT, const int *ldvt,
              float *U, const int *ldu, float *C, const int *ldc, float *work,
              int *info) {
@@ -153,7 +153,7 @@ LAPACK_KERNEL void sbdsqr_(const char *uplo, const int *n, const int *ncvt, cons
 }
 
 /* sbdsqr: no-underscore C alias for Fortran-convention sbdsqr_ */
-void sbdsqr(const char *uplo, const int *n, const int *ncvt, const int *nru,
+FBR_EXPORT void sbdsqr(const char *uplo, const int *n, const int *ncvt, const int *nru,
              const int *ncc, float *d, float *e, float *VT, const int *ldvt,
              float *U, const int *ldu, float *C, const int *ldc, float *work,
              int *info) {

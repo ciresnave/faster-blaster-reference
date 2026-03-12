@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DTPRFS - Provide error bounds for triangular packed system solution
  *
  * PURPOSE:
@@ -8,7 +8,7 @@
 #include <blas_reference.h>
 
 
-LAPACK_KERNEL void dtprfs_(const char *uplo, const char *trans, const char *diag, int *n,
+LAPACK_KERNEL FBR_EXPORT void dtprfs_(const char *uplo, const char *trans, const char *diag, int *n,
              int *nrhs, double *ap, double *b, int *ldb, double *x, int *ldx,
              double *ferr, double *berr, double *work, int *lwork, int *iwork,
              int *info) {
@@ -69,7 +69,7 @@ LAPACK_KERNEL void dtprfs_(const char *uplo, const char *trans, const char *diag
 }
 
 /* dtprfs: no-underscore C alias for Fortran-convention dtprfs_ */
-void dtprfs(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void dtprfs(const char *uplo, const char *trans, const char *diag, int *n,
              int *nrhs, double *ap, double *b, int *ldb, double *x, int *ldx,
              double *ferr, double *berr, double *work, int *lwork, int *iwork,
              int *info) {

@@ -1,10 +1,10 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /**
  * @brief SLAQSY - Scale a symmetric matrix A by row/column scaling factors.
  * Sets A(i,j) := s(i)*A(i,j)*s(j) when scond < thresh, else sets equed='N'.
  */
-LAPACK_AUX void slaqsy_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void slaqsy_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
     int lda_v = *lda;
@@ -24,6 +24,6 @@ LAPACK_AUX void slaqsy_(char *uplo, int *n, float *a, int *lda, float *s, float 
 }
 
 /* slaqsy: no-underscore C alias for Fortran-convention slaqsy_ */
-void slaqsy(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+FBR_EXPORT void slaqsy(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     slaqsy_(uplo, n, a, lda, s, scond, amax, equed);
 }

@@ -1,10 +1,10 @@
-﻿/* dgtcon */
+/* dgtcon */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
 #include <stdlib.h>
 
-LAPACK_KERNEL void dgtcon_(const char *norm, const int *n, const double *dl, const double *d,
+LAPACK_KERNEL FBR_EXPORT void dgtcon_(const char *norm, const int *n, const double *dl, const double *d,
              const double *du, const double *du2, const int *ipiv,
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {

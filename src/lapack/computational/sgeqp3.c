@@ -1,4 +1,4 @@
-﻿/* Simplified QR factorization with column pivoting (unblocked) */
+/* Simplified QR factorization with column pivoting (unblocked) */
 #include <blas_reference.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,7 +32,7 @@ static float s_householder(int len, float *x, int inc, float *tau) {
   return beta;
 }
 
-LAPACK_KERNEL void sgeqp3_(const int *m, const int *n, float *A, const int *lda, int *jpvt,
+LAPACK_KERNEL FBR_EXPORT void sgeqp3_(const int *m, const int *n, float *A, const int *lda, int *jpvt,
              float *tau, float *work, const int *lwork, int *info) {
   int m_val = *m;
   int n_val = *n;

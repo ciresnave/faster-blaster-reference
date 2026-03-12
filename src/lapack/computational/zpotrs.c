@@ -1,6 +1,6 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
-LAPACK_KERNEL void zpotrs_(const char *uplo, const int *n, const int *nrhs, const double_complex *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void zpotrs_(const char *uplo, const int *n, const int *nrhs, const double_complex *A, const int *lda,
                            double_complex *B, const int *ldb, int *info) {
     int i, j, k;
     double_complex sum;
@@ -68,7 +68,7 @@ LAPACK_KERNEL void zpotrs_(const char *uplo, const int *n, const int *nrhs, cons
 }
 
 /* zpotrs: no-underscore C alias for Fortran-convention zpotrs_ */
-void zpotrs(const char *uplo, const int *n, const int *nrhs, const double_complex *A, const int *lda,
+FBR_EXPORT void zpotrs(const char *uplo, const int *n, const int *nrhs, const double_complex *A, const int *lda,
                            double_complex *B, const int *ldb, int *info) {
     zpotrs_(uplo, n, nrhs, A, lda, B, ldb, info);
 }

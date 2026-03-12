@@ -152,163 +152,163 @@ static long long fb_gemm_c_size(int ldc, int n) {
 /* BLAS-like matcopy compatibility symbols                                    */
 /* ------------------------------------------------------------------------- */
 
-void simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb) {
+FBR_EXPORT void simatcopy(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb) {
     mkl_simatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb) {
+FBR_EXPORT void dimatcopy(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb) {
     mkl_dimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda,
+FBR_EXPORT void cimatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda,
                int ldb) {
     mkl_cimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda,
+FBR_EXPORT void zimatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda,
                int ldb) {
     mkl_zimatcopy(ordering, trans, rows, cols, alpha, ab, lda, ldb);
 }
 
-void simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
+FBR_EXPORT void simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
                      int batch_size) {
     mkl_simatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
 }
 
-void dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
+FBR_EXPORT void dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
                      int batch_size) {
     mkl_dimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
 }
 
-void cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
+FBR_EXPORT void cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
                      int lda, int ldb, int batch_size) {
     mkl_cimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
 }
 
-void zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
+FBR_EXPORT void zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
                      int lda, int ldb, int batch_size) {
     mkl_zimatcopy_batch(ordering, trans, rows, cols, alpha, ab, lda, ldb, batch_size);
 }
 
-void simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
+FBR_EXPORT void simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
                              int ldb, long long stride_ab, int batch_size) {
     mkl_simatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
 }
 
-void dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
+FBR_EXPORT void dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
                              int ldb, long long stride_ab, int batch_size) {
     mkl_dimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
 }
 
-void cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
                              float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
     mkl_cimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
 }
 
-void zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
                              double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size) {
     mkl_zimatcopy_batch_strided(ordering, trans, rows, cols, alpha, ab, lda, ldb, stride_ab, batch_size);
 }
 
-void somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+FBR_EXPORT void somatcopy(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
                int ldb) {
     mkl_somatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b,
+FBR_EXPORT void domatcopy(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b,
                int ldb) {
     mkl_domatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void comatcopy(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
                int lda, float _Complex *b, int ldb) {
     mkl_comatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+FBR_EXPORT void zomatcopy(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
                int lda, double _Complex *b, int ldb) {
     mkl_zomatcopy(ordering, trans, rows, cols, alpha, a, lda, b, ldb);
 }
 
-void somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, int stridea,
+FBR_EXPORT void somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, int stridea,
                 float *b, int ldb, int strideb) {
     mkl_somatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, int stridea,
+FBR_EXPORT void domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, int stridea,
                 double *b, int ldb, int strideb) {
     mkl_domatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
                 int lda, int stridea, float _Complex *b, int ldb, int strideb) {
     mkl_comatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+FBR_EXPORT void zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
                 int lda, int stridea, double _Complex *b, int ldb, int strideb) {
     mkl_zomatcopy2(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb);
 }
 
-void somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+FBR_EXPORT void somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
                      int ldb, int batch_size) {
     mkl_somatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
 }
 
-void domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+FBR_EXPORT void domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
                      double *b, int ldb, int batch_size) {
     mkl_domatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
 }
 
-void comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
                      int lda, float _Complex *b, int ldb, int batch_size) {
     mkl_comatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
 }
 
-void zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha,
                      const double _Complex *a, int lda, double _Complex *b, int ldb, int batch_size) {
     mkl_zomatcopy_batch(ordering, trans, rows, cols, alpha, a, lda, b, ldb, batch_size);
 }
 
-void somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
                              long long stridea, float *b, int ldb, long long strideb, int batch_size) {
     mkl_somatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
 }
 
-void domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+FBR_EXPORT void domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
                              long long stridea, double *b, int ldb, long long strideb, int batch_size) {
     mkl_domatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
 }
 
-void comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
                              const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb,
                              long long strideb, int batch_size) {
     mkl_comatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
 }
 
-void zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
                              const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb,
                              long long strideb, int batch_size) {
     mkl_zomatcopy_batch_strided(ordering, trans, rows, cols, alpha, a, lda, stridea, b, ldb, strideb, batch_size);
 }
 
-void somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
+FBR_EXPORT void somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
               float beta, const float *b, int ldb, float *c, int ldc) {
     mkl_somatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a, int lda,
+FBR_EXPORT void domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a, int lda,
               double beta, const double *b, int ldb, double *c, int ldc) {
     mkl_domatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
+FBR_EXPORT void comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
               const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb,
               float _Complex *c, int ldc) {
     mkl_comatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
 }
 
-void zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
+FBR_EXPORT void zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
               const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb,
               double _Complex *c, int ldc) {
     mkl_zomatadd(ordering, transa, transb, rows, cols, alpha, a, lda, beta, b, ldb, c, ldc);
@@ -318,7 +318,7 @@ void zomatadd(char ordering, char transa, char transb, int rows, int cols, doubl
 /* BLAS extension symbols: gemm compute/pack/ptr                              */
 /* ------------------------------------------------------------------------- */
 
-int sgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+FBR_EXPORT int sgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
     int m = pm ? *pm : 0;
     int n = pn ? *pn : 0;
     int k = pk ? *pk : 0;
@@ -326,7 +326,7 @@ int sgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, co
     return elems * (int) sizeof(float);
 }
 
-int dgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+FBR_EXPORT int dgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
     int m = pm ? *pm : 0;
     int n = pn ? *pn : 0;
     int k = pk ? *pk : 0;
@@ -334,7 +334,7 @@ int dgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, co
     return elems * (int) sizeof(double);
 }
 
-int cgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+FBR_EXPORT int cgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
     int m = pm ? *pm : 0;
     int n = pn ? *pn : 0;
     int k = pk ? *pk : 0;
@@ -342,7 +342,7 @@ int cgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, co
     return elems * (int) sizeof(float _Complex);
 }
 
-int zgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
+FBR_EXPORT int zgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, const int *pk) {
     int m = pm ? *pm : 0;
     int n = pn ? *pn : 0;
     int k = pk ? *pk : 0;
@@ -350,7 +350,7 @@ int zgemm_pack_get_size(const char *identifier, const int *pm, const int *pn, co
     return elems * (int) sizeof(double _Complex);
 }
 
-void sgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+FBR_EXPORT void sgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
                 const float *alpha, const float *src, const int *pld, float *dest) {
     (void) trans;
     (void) pld;
@@ -364,7 +364,7 @@ void sgemm_pack(const char *identifier, const char *trans, const int *mm, const 
     }
 }
 
-void dgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+FBR_EXPORT void dgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
                 const double *alpha, const double *src, const int *pld, double *dest) {
     (void) trans;
     (void) pld;
@@ -378,7 +378,7 @@ void dgemm_pack(const char *identifier, const char *trans, const int *mm, const 
     }
 }
 
-void cgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+FBR_EXPORT void cgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
                 const float _Complex *alpha, const float _Complex *src, const int *pld, float _Complex *dest) {
     (void) trans;
     (void) pld;
@@ -392,7 +392,7 @@ void cgemm_pack(const char *identifier, const char *trans, const int *mm, const 
     }
 }
 
-void zgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
+FBR_EXPORT void zgemm_pack(const char *identifier, const char *trans, const int *mm, const int *nn, const int *kk,
                 const double _Complex *alpha, const double _Complex *src, const int *pld, double _Complex *dest) {
     (void) trans;
     (void) pld;
@@ -406,7 +406,7 @@ void zgemm_pack(const char *identifier, const char *trans, const int *mm, const 
     }
 }
 
-void sgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+FBR_EXPORT void sgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
                    const float *a, const int *lda, const float *b, const int *ldb, const float *beta,
                    float *c, const int *ldc) {
     char ta = fb_ptr_char(transa, 'N');
@@ -416,7 +416,7 @@ void sgemm_compute(const char *transa, const char *transb, const int *m, const i
               ldc ? *ldc : 0);
 }
 
-void dgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+FBR_EXPORT void dgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
                    const double *a, const int *lda, const double *b, const int *ldb, const double *beta,
                    double *c, const int *ldc) {
     char ta = fb_ptr_char(transa, 'N');
@@ -426,7 +426,7 @@ void dgemm_compute(const char *transa, const char *transb, const int *m, const i
               ldc ? *ldc : 0);
 }
 
-void cgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+FBR_EXPORT void cgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
                    const float _Complex *a, const int *lda, const float _Complex *b, const int *ldb,
                    const float _Complex *beta, float _Complex *c, const int *ldc) {
     char ta = fb_ptr_char(transa, 'N');
@@ -436,7 +436,7 @@ void cgemm_compute(const char *transa, const char *transb, const int *m, const i
               ldc ? *ldc : 0);
 }
 
-void zgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
+FBR_EXPORT void zgemm_compute(const char *transa, const char *transb, const int *m, const int *n, const int *k,
                    const double _Complex *a, const int *lda, const double _Complex *b, const int *ldb,
                    const double _Complex *beta, double _Complex *c, const int *ldc) {
     char ta = fb_ptr_char(transa, 'N');
@@ -446,16 +446,16 @@ void zgemm_compute(const char *transa, const char *transb, const int *m, const i
               ldc ? *ldc : 0);
 }
 
-void *sgemm_ptr(void) { return (void *) sgemm_compute; }
-void *dgemm_ptr(void) { return (void *) dgemm_compute; }
-void *cgemm_ptr(void) { return (void *) cgemm_compute; }
-void *zgemm_ptr(void) { return (void *) zgemm_compute; }
+FBR_EXPORT void *sgemm_ptr(void) { return (void *) sgemm_compute; }
+FBR_EXPORT void *dgemm_ptr(void) { return (void *) dgemm_compute; }
+FBR_EXPORT void *cgemm_ptr(void) { return (void *) cgemm_compute; }
+FBR_EXPORT void *zgemm_ptr(void) { return (void *) zgemm_compute; }
 
 /* ------------------------------------------------------------------------- */
 /* BLAS extension symbols: gemm3m batched                                     */
 /* ------------------------------------------------------------------------- */
 
-void sgemm3m_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+FBR_EXPORT void sgemm3m_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
                    const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
         return;
@@ -473,7 +473,7 @@ void sgemm3m_batch(char transa, char transb, int m, int n, int k, float alpha, c
     }
 }
 
-void dgemm3m_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+FBR_EXPORT void dgemm3m_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
                    const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
         return;
@@ -491,7 +491,7 @@ void dgemm3m_batch(char transa, char transb, int m, int n, int k, double alpha, 
     }
 }
 
-void cgemm3m_batch(char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a,
+FBR_EXPORT void cgemm3m_batch(char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a,
                    int lda, const float _Complex *b, int ldb, float _Complex beta, float _Complex *c, int ldc,
                    int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
@@ -510,7 +510,7 @@ void cgemm3m_batch(char transa, char transb, int m, int n, int k, float _Complex
     }
 }
 
-void zgemm3m_batch(char transa, char transb, int m, int n, int k, double _Complex alpha, const double _Complex *a,
+FBR_EXPORT void zgemm3m_batch(char transa, char transb, int m, int n, int k, double _Complex alpha, const double _Complex *a,
                    int lda, const double _Complex *b, int ldb, double _Complex beta, double _Complex *c, int ldc,
                    int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
@@ -529,7 +529,7 @@ void zgemm3m_batch(char transa, char transb, int m, int n, int k, double _Comple
     }
 }
 
-void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+FBR_EXPORT void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
                            long long stridea, const float *b, int ldb, long long strideb, float beta, float *c,
                            int ldc, long long stridec, int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
@@ -541,7 +541,7 @@ void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float 
     }
 }
 
-void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+FBR_EXPORT void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
                            long long stridea, const double *b, int ldb, long long strideb, double beta, double *c,
                            int ldc, long long stridec, int batch_count) {
     if (!a || !b || !c || batch_count <= 0) {
@@ -553,7 +553,7 @@ void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double
     }
 }
 
-void cgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float _Complex alpha,
+FBR_EXPORT void cgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float _Complex alpha,
                            const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb,
                            long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec,
                            int batch_count) {
@@ -566,7 +566,7 @@ void cgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float 
     }
 }
 
-void zgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double _Complex alpha,
+FBR_EXPORT void zgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double _Complex alpha,
                            const double _Complex *a, int lda, long long stridea, const double _Complex *b, int ldb,
                            long long strideb, double _Complex beta, double _Complex *c, int ldc, long long stridec,
                            int batch_count) {
@@ -823,13 +823,13 @@ FBR_EXPORT void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
 
 /* ---------- single-precision batch ---------------------------------------- */
 
-void sgemv_batch(char trans, int m, int n, float alpha,
+FBR_EXPORT void sgemv_batch(char trans, int m, int n, float alpha,
                  const float **a, int lda, const float **x, int incx,
                  float beta, float **y, int incy, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         sgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
 }
-void sgemv_batch_(char *trans, int *m, int *n, float *alpha,
+FBR_EXPORT void sgemv_batch_(char *trans, int *m, int *n, float *alpha,
                   const float **a, int *lda, const float **x, int *incx,
                   float *beta, float **y, int *incy, int *batch_count) {
     sgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
@@ -840,7 +840,7 @@ FBR_EXPORT void cblas_sgemv_batch(char trans, int m, int n, float alpha,
     sgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
 }
 
-void sgemv_batch_strided(char trans, int m, int n, float alpha,
+FBR_EXPORT void sgemv_batch_strided(char trans, int m, int n, float alpha,
                          const float *a, int lda, long long stridea,
                          const float *x, int incx, long long stridex,
                          float beta, float *y, int incy, long long stridey,
@@ -849,7 +849,7 @@ void sgemv_batch_strided(char trans, int m, int n, float alpha,
         sgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
                   x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
 }
-void sgemv_batch_strided_(char *trans, int *m, int *n, float *alpha,
+FBR_EXPORT void sgemv_batch_strided_(char *trans, int *m, int *n, float *alpha,
                           const float *a, int *lda, long long *stridea,
                           const float *x, int *incx, long long *stridex,
                           float *beta, float *y, int *incy, long long *stridey,
@@ -868,13 +868,13 @@ FBR_EXPORT void cblas_sgemv_batch_strided(char trans, int m, int n, float alpha,
 
 /* ---------- double-precision batch ---------------------------------------- */
 
-void dgemv_batch(char trans, int m, int n, double alpha,
+FBR_EXPORT void dgemv_batch(char trans, int m, int n, double alpha,
                  const double **a, int lda, const double **x, int incx,
                  double beta, double **y, int incy, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
 }
-void dgemv_batch_(char *trans, int *m, int *n, double *alpha,
+FBR_EXPORT void dgemv_batch_(char *trans, int *m, int *n, double *alpha,
                   const double **a, int *lda, const double **x, int *incx,
                   double *beta, double **y, int *incy, int *batch_count) {
     dgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
@@ -885,7 +885,7 @@ FBR_EXPORT void cblas_dgemv_batch(char trans, int m, int n, double alpha,
     dgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
 }
 
-void dgemv_batch_strided(char trans, int m, int n, double alpha,
+FBR_EXPORT void dgemv_batch_strided(char trans, int m, int n, double alpha,
                          const double *a, int lda, long long stridea,
                          const double *x, int incx, long long stridex,
                          double beta, double *y, int incy, long long stridey,
@@ -894,7 +894,7 @@ void dgemv_batch_strided(char trans, int m, int n, double alpha,
         dgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
                   x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
 }
-void dgemv_batch_strided_(char *trans, int *m, int *n, double *alpha,
+FBR_EXPORT void dgemv_batch_strided_(char *trans, int *m, int *n, double *alpha,
                           const double *a, int *lda, long long *stridea,
                           const double *x, int *incx, long long *stridex,
                           double *beta, double *y, int *incy, long long *stridey,
@@ -913,13 +913,13 @@ FBR_EXPORT void cblas_dgemv_batch_strided(char trans, int m, int n, double alpha
 
 /* ---------- complex single-precision batch --------------------------------- */
 
-void cgemv_batch(char trans, int m, int n, float _Complex alpha,
+FBR_EXPORT void cgemv_batch(char trans, int m, int n, float _Complex alpha,
                  const float _Complex **a, int lda, const float _Complex **x, int incx,
                  float _Complex beta, float _Complex **y, int incy, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         cgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
 }
-void cgemv_batch_(char *trans, int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void cgemv_batch_(char *trans, int *m, int *n, float _Complex *alpha,
                   const float _Complex **a, int *lda, const float _Complex **x, int *incx,
                   float _Complex *beta, float _Complex **y, int *incy, int *batch_count) {
     cgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
@@ -930,7 +930,7 @@ FBR_EXPORT void cblas_cgemv_batch(char trans, int m, int n, float _Complex alpha
     cgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
 }
 
-void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
+FBR_EXPORT void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
                          const float _Complex *a, int lda, long long stridea,
                          const float _Complex *x, int incx, long long stridex,
                          float _Complex beta, float _Complex *y, int incy, long long stridey,
@@ -939,7 +939,7 @@ void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha,
         cgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
                   x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
 }
-void cgemv_batch_strided_(char *trans, int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void cgemv_batch_strided_(char *trans, int *m, int *n, float _Complex *alpha,
                           const float _Complex *a, int *lda, long long *stridea,
                           const float _Complex *x, int *incx, long long *stridex,
                           float _Complex *beta, float _Complex *y, int *incy, long long *stridey,
@@ -958,13 +958,13 @@ FBR_EXPORT void cblas_cgemv_batch_strided(char trans, int m, int n, float _Compl
 
 /* ---------- complex double-precision batch --------------------------------- */
 
-void zgemv_batch(char trans, int m, int n, double _Complex alpha,
+FBR_EXPORT void zgemv_batch(char trans, int m, int n, double _Complex alpha,
                  const double _Complex **a, int lda, const double _Complex **x, int incx,
                  double _Complex beta, double _Complex **y, int incy, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         zgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
 }
-void zgemv_batch_(char *trans, int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void zgemv_batch_(char *trans, int *m, int *n, double _Complex *alpha,
                   const double _Complex **a, int *lda, const double _Complex **x, int *incx,
                   double _Complex *beta, double _Complex **y, int *incy, int *batch_count) {
     zgemv_batch(*trans, *m, *n, *alpha, a, *lda, x, *incx, *beta, y, *incy, *batch_count);
@@ -975,7 +975,7 @@ FBR_EXPORT void cblas_zgemv_batch(char trans, int m, int n, double _Complex alph
     zgemv_batch(trans, m, n, alpha, a, lda, x, incx, beta, y, incy, batch_count);
 }
 
-void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
+FBR_EXPORT void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
                          const double _Complex *a, int lda, long long stridea,
                          const double _Complex *x, int incx, long long stridex,
                          double _Complex beta, double _Complex *y, int incy, long long stridey,
@@ -984,7 +984,7 @@ void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha,
         zgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
                   x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
 }
-void zgemv_batch_strided_(char *trans, int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void zgemv_batch_strided_(char *trans, int *m, int *n, double _Complex *alpha,
                           const double _Complex *a, int *lda, long long *stridea,
                           const double _Complex *x, int *incx, long long *stridex,
                           double _Complex *beta, double _Complex *y, int *incy, long long *stridey,
@@ -1005,13 +1005,13 @@ FBR_EXPORT void cblas_zgemv_batch_strided(char trans, int m, int n, double _Comp
  * TRSM batch - batched triangular solve with multiple right-hand sides
  * ========================================================================= */
 
-void strsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void strsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  float alpha, const float **a, int lda, float **b, int ldb,
                  int batch_count) {
     for (int i = 0; i < batch_count; i++)
         strsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
 }
-void strsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void strsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   float *alpha, const float **a, int *lda, float **b, int *ldb, int *batch_count) {
     strsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
 }
@@ -1019,14 +1019,14 @@ FBR_EXPORT void cblas_strsm_batch(char side, char uplo, char trans, char diag, i
                        float alpha, const float **a, int lda, float **b, int ldb, int batch_count) {
     strsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
 }
-void strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          float alpha, const float *a, int lda, long long stridea,
                          float *b, int ldb, long long strideb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         strsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
                   b + (long long)i * strideb, ldb);
 }
-void strsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void strsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           float *alpha, const float *a, int *lda, long long *stridea,
                           float *b, int *ldb, long long *strideb, int *batch_count) {
     strsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
@@ -1038,12 +1038,12 @@ FBR_EXPORT void cblas_strsm_batch_strided(char side, char uplo, char trans, char
     strsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
 }
 
-void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  double alpha, const double **a, int lda, double **b, int ldb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
 }
-void dtrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void dtrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   double *alpha, const double **a, int *lda, double **b, int *ldb, int *batch_count) {
     dtrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
 }
@@ -1051,14 +1051,14 @@ FBR_EXPORT void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, i
                        double alpha, const double **a, int lda, double **b, int ldb, int batch_count) {
     dtrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
 }
-void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          double alpha, const double *a, int lda, long long stridea,
                          double *b, int ldb, long long strideb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
                   b + (long long)i * strideb, ldb);
 }
-void dtrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void dtrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           double *alpha, const double *a, int *lda, long long *stridea,
                           double *b, int *ldb, long long *strideb, int *batch_count) {
     dtrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
@@ -1070,13 +1070,13 @@ FBR_EXPORT void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char
     dtrsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
 }
 
-void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  float _Complex alpha, const float _Complex **a, int lda,
                  float _Complex **b, int ldb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
 }
-void ctrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void ctrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   float _Complex *alpha, const float _Complex **a, int *lda,
                   float _Complex **b, int *ldb, int *batch_count) {
     ctrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
@@ -1086,14 +1086,14 @@ FBR_EXPORT void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, i
                        float _Complex **b, int ldb, int batch_count) {
     ctrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
 }
-void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          float _Complex alpha, const float _Complex *a, int lda, long long stridea,
                          float _Complex *b, int ldb, long long strideb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
                   b + (long long)i * strideb, ldb);
 }
-void ctrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void ctrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           float _Complex *alpha, const float _Complex *a, int *lda, long long *stridea,
                           float _Complex *b, int *ldb, long long *strideb, int *batch_count) {
     ctrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
@@ -1105,13 +1105,13 @@ FBR_EXPORT void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char
     ctrsm_batch_strided(side, uplo, trans, diag, m, n, alpha, a, lda, stridea, b, ldb, strideb, batch_count);
 }
 
-void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  double _Complex alpha, const double _Complex **a, int lda,
                  double _Complex **b, int ldb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
 }
-void ztrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void ztrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   double _Complex *alpha, const double _Complex **a, int *lda,
                   double _Complex **b, int *ldb, int *batch_count) {
     ztrsm_batch(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, b, *ldb, *batch_count);
@@ -1121,14 +1121,14 @@ FBR_EXPORT void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, i
                        double _Complex **b, int ldb, int batch_count) {
     ztrsm_batch(side, uplo, trans, diag, m, n, alpha, a, lda, b, ldb, batch_count);
 }
-void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
+FBR_EXPORT void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          double _Complex alpha, const double _Complex *a, int lda, long long stridea,
                          double _Complex *b, int ldb, long long strideb, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
                   b + (long long)i * strideb, ldb);
 }
-void ztrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
+FBR_EXPORT void ztrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           double _Complex *alpha, const double _Complex *a, int *lda, long long *stridea,
                           double _Complex *b, int *ldb, long long *strideb, int *batch_count) {
     ztrsm_batch_strided(*side, *uplo, *trans, *diag, *m, *n, *alpha, a, *lda, *stridea,
@@ -1144,13 +1144,13 @@ FBR_EXPORT void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char
  * SYMM batch - batched symmetric matrix-matrix multiply
  * ========================================================================= */
 
-void ssymm_batch(char side, char uplo, int m, int n, float alpha,
+FBR_EXPORT void ssymm_batch(char side, char uplo, int m, int n, float alpha,
                  const float **a, int lda, const float **b, int ldb,
                  float beta, float **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ssymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void ssymm_batch_(char *side, char *uplo, int *m, int *n, float *alpha,
+FBR_EXPORT void ssymm_batch_(char *side, char *uplo, int *m, int *n, float *alpha,
                   const float **a, int *lda, const float **b, int *ldb,
                   float *beta, float **c, int *ldc, int *batch_count) {
     ssymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1161,13 +1161,13 @@ FBR_EXPORT void cblas_ssymm_batch(char side, char uplo, int m, int n, float alph
     ssymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void dsymm_batch(char side, char uplo, int m, int n, double alpha,
+FBR_EXPORT void dsymm_batch(char side, char uplo, int m, int n, double alpha,
                  const double **a, int lda, const double **b, int ldb,
                  double beta, double **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void dsymm_batch_(char *side, char *uplo, int *m, int *n, double *alpha,
+FBR_EXPORT void dsymm_batch_(char *side, char *uplo, int *m, int *n, double *alpha,
                   const double **a, int *lda, const double **b, int *ldb,
                   double *beta, double **c, int *ldc, int *batch_count) {
     dsymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1178,13 +1178,13 @@ FBR_EXPORT void cblas_dsymm_batch(char side, char uplo, int m, int n, double alp
     dsymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha,
+FBR_EXPORT void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha,
                  const float _Complex **a, int lda, const float _Complex **b, int ldb,
                  float _Complex beta, float _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         csymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void csymm_batch_(char *side, char *uplo, int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void csymm_batch_(char *side, char *uplo, int *m, int *n, float _Complex *alpha,
                   const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
                   float _Complex *beta, float _Complex **c, int *ldc, int *batch_count) {
     csymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1195,13 +1195,13 @@ FBR_EXPORT void cblas_csymm_batch(char side, char uplo, int m, int n, float _Com
     csymm_batch(side, uplo, m, n, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha,
+FBR_EXPORT void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha,
                  const double _Complex **a, int lda, const double _Complex **b, int ldb,
                  double _Complex beta, double _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         zsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void zsymm_batch_(char *side, char *uplo, int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void zsymm_batch_(char *side, char *uplo, int *m, int *n, double _Complex *alpha,
                   const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
                   double _Complex *beta, double _Complex **c, int *ldc, int *batch_count) {
     zsymm_batch(*side, *uplo, *m, *n, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1216,12 +1216,12 @@ FBR_EXPORT void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Co
  * SYRK batch - batched symmetric rank-k update
  * ========================================================================= */
 
-void ssyrk_batch(char uplo, char trans, int n, int k, float alpha,
+FBR_EXPORT void ssyrk_batch(char uplo, char trans, int n, int k, float alpha,
                  const float **a, int lda, float beta, float **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ssyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
 }
-void ssyrk_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
+FBR_EXPORT void ssyrk_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
                   const float **a, int *lda, float *beta, float **c, int *ldc, int *batch_count) {
     ssyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
 }
@@ -1230,12 +1230,12 @@ FBR_EXPORT void cblas_ssyrk_batch(char uplo, char trans, int n, int k, float alp
     ssyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
 }
 
-void dsyrk_batch(char uplo, char trans, int n, int k, double alpha,
+FBR_EXPORT void dsyrk_batch(char uplo, char trans, int n, int k, double alpha,
                  const double **a, int lda, double beta, double **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
 }
-void dsyrk_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
+FBR_EXPORT void dsyrk_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
                   const double **a, int *lda, double *beta, double **c, int *ldc, int *batch_count) {
     dsyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
 }
@@ -1244,13 +1244,13 @@ FBR_EXPORT void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double al
     dsyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
 }
 
-void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+FBR_EXPORT void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha,
                  const float _Complex **a, int lda, float _Complex beta,
                  float _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         csyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
 }
-void csyrk_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
+FBR_EXPORT void csyrk_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
                   const float _Complex **a, int *lda, float _Complex *beta,
                   float _Complex **c, int *ldc, int *batch_count) {
     csyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
@@ -1261,13 +1261,13 @@ FBR_EXPORT void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Co
     csyrk_batch(uplo, trans, n, k, alpha, a, lda, beta, c, ldc, batch_count);
 }
 
-void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+FBR_EXPORT void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha,
                  const double _Complex **a, int lda, double _Complex beta,
                  double _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         zsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
 }
-void zsyrk_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
+FBR_EXPORT void zsyrk_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
                   const double _Complex **a, int *lda, double _Complex *beta,
                   double _Complex **c, int *ldc, int *batch_count) {
     zsyrk_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, *beta, c, *ldc, *batch_count);
@@ -1282,13 +1282,13 @@ FBR_EXPORT void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _C
  * SYR2K batch - batched symmetric rank-2k update
  * ========================================================================= */
 
-void ssyr2k_batch(char uplo, char trans, int n, int k, float alpha,
+FBR_EXPORT void ssyr2k_batch(char uplo, char trans, int n, int k, float alpha,
                   const float **a, int lda, const float **b, int ldb,
                   float beta, float **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         ssyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void ssyr2k_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
+FBR_EXPORT void ssyr2k_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
                    const float **a, int *lda, const float **b, int *ldb,
                    float *beta, float **c, int *ldc, int *batch_count) {
     ssyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1299,13 +1299,13 @@ FBR_EXPORT void cblas_ssyr2k_batch(char uplo, char trans, int n, int k, float al
     ssyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha,
+FBR_EXPORT void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha,
                   const double **a, int lda, const double **b, int ldb,
                   double beta, double **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         dsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void dsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
+FBR_EXPORT void dsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
                    const double **a, int *lda, const double **b, int *ldb,
                    double *beta, double **c, int *ldc, int *batch_count) {
     dsyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1316,13 +1316,13 @@ FBR_EXPORT void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double a
     dsyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha,
+FBR_EXPORT void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha,
                   const float _Complex **a, int lda, const float _Complex **b, int ldb,
                   float _Complex beta, float _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         csyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void csyr2k_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
+FBR_EXPORT void csyr2k_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
                    const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
                    float _Complex *beta, float _Complex **c, int *ldc, int *batch_count) {
     csyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);
@@ -1333,13 +1333,13 @@ FBR_EXPORT void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _C
     csyr2k_batch(uplo, trans, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
 }
 
-void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha,
+FBR_EXPORT void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha,
                   const double _Complex **a, int lda, const double _Complex **b, int ldb,
                   double _Complex beta, double _Complex **c, int ldc, int batch_count) {
     for (int i = 0; i < batch_count; i++)
         zsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
 }
-void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
+FBR_EXPORT void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
                    const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
                    double _Complex *beta, double _Complex **c, int *ldc, int *batch_count) {
     zsyr2k_batch(*uplo, *trans, *n, *k, *alpha, a, *lda, b, *ldb, *beta, c, *ldc, *batch_count);

@@ -1,7 +1,7 @@
 /* dlangb - double precision general matrix norm (simplified: no band widths, treated as dense) */
 #include <blas_reference.h>
 
-LAPACK_AUX double dlangb_(char *norm, char *uplo, int *n, double *a, int *lda) {
+LAPACK_AUX FBR_EXPORT double dlangb_(char *norm, char *uplo, int *n, double *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     (void)uplo;
@@ -47,6 +47,6 @@ LAPACK_AUX double dlangb_(char *norm, char *uplo, int *n, double *a, int *lda) {
 }
 
 /* dlangb: no-underscore C alias */
-LAPACK_AUX double dlangb(char *norm, char *uplo, int *n, double *a, int *lda) {
+LAPACK_AUX FBR_EXPORT double dlangb(char *norm, char *uplo, int *n, double *a, int *lda) {
     return dlangb_(norm, uplo, n, a, lda);
 }

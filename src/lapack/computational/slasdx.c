@@ -1,6 +1,6 @@
-﻿/* slasdx - Intermediate singular values (D&C merge) */
+/* slasdx - Intermediate singular values (D&C merge) */
 #include <blas_reference.h>
-LAPACK_KERNEL void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *z,
+LAPACK_KERNEL FBR_EXPORT void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *z,
              float *deltak, float *delta, float *rho, int *nk, float *z2,
              float *work, int *info) {
   if (*nl < 0) {

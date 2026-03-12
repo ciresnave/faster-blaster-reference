@@ -1,4 +1,4 @@
-﻿/* Generate random triangular matrix */
+/* Generate random triangular matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
@@ -9,7 +9,7 @@ static float random_f() {
 static double random_d() {
     return ((double)rand()) / (double)RAND_MAX;
 }
-LAPACK_AUX void clarnt_(char *uplo, char *diag, int *n, float_complex *a, int *lda, unsigned int *iseed,
+LAPACK_AUX FBR_EXPORT void clarnt_(char *uplo, char *diag, int *n, float_complex *a, int *lda, unsigned int *iseed,
                         float_complex *work, int *info) {
     *info = 0;
 

@@ -33,12 +33,10 @@ int izamax_ref(int n, const double _Complex *x, int incx) {
 
     return max_idx;
 }
-
-int izamax_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
-    return izamax_ref(*n_ptr, x, *incx_ptr);
-}
-
 FBR_EXPORT int cblas_izamax(int n, const double _Complex *x, int incx) {
     return izamax_ref(n, x, incx) - 1; /* CBLAS returns 0-based index */
 }
 
+FBR_EXPORT int izamax_(const int *n, const double _Complex *zx, const int *incx) {
+    return izamax_ref(*n, zx, *incx);
+}

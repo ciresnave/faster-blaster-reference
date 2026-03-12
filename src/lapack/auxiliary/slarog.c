@@ -1,6 +1,6 @@
-﻿/* slarog - Givens rotation generator */
+/* slarog - Givens rotation generator */
 #include <blas_reference.h>
-LAPACK_AUX void slarog_(float *x, float *y, float *c, float *s) {
+LAPACK_AUX FBR_EXPORT void slarog_(float *x, float *y, float *c, float *s) {
   float r = sqrtf((*x) * (*x) + (*y) * (*y));
   if (r == 0.0f) {
     *c = 1.0f;

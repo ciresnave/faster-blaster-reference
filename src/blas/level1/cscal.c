@@ -25,4 +25,3 @@ void cscal_ref(int n, float _Complex alpha, float _Complex *x, int incx) {
 FBR_EXPORT void cblas_cscal(int n, const float _Complex *alpha, float _Complex *x, int incx) {
     cscal_ref(n, *alpha, x, incx);
 }
-

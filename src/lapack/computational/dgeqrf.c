@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 
 /* dgeqrf - QR factorization using Householder reflections (single precision) */
-LAPACK_KERNEL void dgeqrf_(int *m, int *n, double *a, int *lda, double *tau, double *work, int *lwork, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dgeqrf_(int *m, int *n, double *a, int *lda, double *tau, double *work, int *lwork, int *info) {
     int mm = *m, nn = *n, ldav = *lda, lworkv = *lwork;
     *info = 0;
 

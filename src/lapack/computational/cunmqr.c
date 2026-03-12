@@ -1,6 +1,7 @@
-﻿/* CUNMQR: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNMQR: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cunmqr_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cunmqr_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cunmqr_(int *info)
 }
 
 /* cunmqr: no-underscore C alias for Fortran-convention cunmqr_ */
-void cunmqr(int *info) {
+FBR_EXPORT void cunmqr(int *info) {
     cunmqr_(info);
 }

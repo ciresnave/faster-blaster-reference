@@ -1,7 +1,7 @@
-﻿/* dgbsvx - Banded general system solve with expert error bounds */
+/* dgbsvx - Banded general system solve with expert error bounds */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
+LAPACK_KERNEL FBR_EXPORT void dgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
              double *ab, int *ldab, double *afb, int *ldafb, int *ipiv,
              char *equed, double *r, double *c, double *b, int *ldb, double *x,
              int *ldx, double *rcond, double *ferr, double *berr, double *work,

@@ -1,12 +1,13 @@
 /* csygvd: LAPACK stub — auto-repaired, replaces incorrect ztrsm_ body */
 #include <stddef.h>
+#include <fbr_export.h>
 
 /* Fortran-convention entry point (unspecified params — safe stub) */
-void csygvd_()
+FBR_EXPORT void csygvd_()
 {
 }
 
 /* C-alias entry point */
-void csygvd() {
+FBR_EXPORT void csygvd() {
     csygvd_();
 }

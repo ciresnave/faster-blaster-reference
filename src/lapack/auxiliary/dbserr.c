@@ -1,6 +1,6 @@
-﻿/* dbserr - Double precision band system error */
+/* dbserr - Double precision band system error */
 #include <blas_reference.h>
-LAPACK_AUX void dbserr_(int *n, int *nrhs, double *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void dbserr_(int *n, int *nrhs, double *ab, int *ldab,
                            double *afb, int *ldafb, double *ipiv, double *x,
                            int *ldx, double *xact, int *ldxact, double *ferr,
                            double *berr, int *info) {

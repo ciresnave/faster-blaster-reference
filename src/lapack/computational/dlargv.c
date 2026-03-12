@@ -1,4 +1,4 @@
-﻿/* dlargv */
+/* dlargv */
 #include <blas_reference.h>
 
 #include "../../../include/blas_attributes.h"
@@ -14,7 +14,7 @@
    S: Output sine values
    INCS: Increment for S
 */
-LAPACK_KERNEL void dlargv_(const int *n, double *x, const int *incx, double *y,
+LAPACK_KERNEL FBR_EXPORT void dlargv_(const int *n, double *x, const int *incx, double *y,
              const int *incy, double *c, const int *incc, double *s,
              const int *incs) {
   int n_val = *n;

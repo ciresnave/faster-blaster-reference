@@ -1,6 +1,6 @@
-﻿/* dgycon - Double precision condition number */
+/* dgycon - Double precision condition number */
 #include <blas_reference.h>
-LAPACK_AUX void dgycon_(char *norm, int *n, double *a, int *lda, int *ipiv,
+LAPACK_AUX FBR_EXPORT void dgycon_(char *norm, int *n, double *a, int *lda, int *ipiv,
                            double *anorm, double *rcond, double *work,
                            int *iwork, int *info) {
   if (*n < 0) {

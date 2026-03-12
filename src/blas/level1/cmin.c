@@ -28,7 +28,7 @@ static inline float cmin_ref(int n, const float _Complex *x, int incx) {
 }
 
 /* Fortran interface: CMIN_(N, X, INCX) */
-float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return cmin_ref(*n_ptr, x, *incx_ptr);
 }
 

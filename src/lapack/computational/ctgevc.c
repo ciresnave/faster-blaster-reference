@@ -1,6 +1,7 @@
-﻿/* CTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CTGEVC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ctgevc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ctgevc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ctgevc_(int *info)
 }
 
 /* ctgevc: no-underscore C alias for Fortran-convention ctgevc_ */
-void ctgevc(int *info) {
+FBR_EXPORT void ctgevc(int *info) {
     ctgevc_(info);
 }

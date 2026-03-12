@@ -1,7 +1,7 @@
-﻿/* Apply H with Y */
+/* Apply H with Y */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlarfy_(const char *uplo, int *n, double *v, int *incv, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dlarfy_(const char *uplo, int *n, double *v, int *incv, double *tau,
              double *c, int *ldc, double *work, int *info) {
   int n_val = *n;
   int incv_val = *incv;

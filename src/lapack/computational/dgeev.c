@@ -1,4 +1,4 @@
-﻿/* dgeev - General eigenvalue decomposition */
+/* dgeev - General eigenvalue decomposition */
 #include <stddef.h>
 #include <string.h>
 #include <math.h>
@@ -11,7 +11,7 @@ extern void dhseqr_(const char *job, const char *compz, const int *n, const int 
                     const int *ihi, double *H, const int *ldh, double *wr, double *wi,
                     double *z, const int *ldz, double *work, const int *lwork, int *info);
 
-LAPACK_KERNEL void dgeev_(const char *jobvl, const char *jobvr, const int *n, double *A,
+LAPACK_KERNEL FBR_EXPORT void dgeev_(const char *jobvl, const char *jobvr, const int *n, double *A,
                           const int *lda, double *wr, double *wi, double *VL, const int *ldvl,
                           double *VR, const int *ldvr, double *work, const int *lwork, int *info)
 {

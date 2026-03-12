@@ -1,13 +1,14 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 /* Forward declarations */
-int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup);
-int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, double *c, int ldc,
+FBR_EXPORT int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e, double *tauq, double *taup);
+FBR_EXPORT int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, double *c, int ldc,
                double *work, int *info);
-int dormbr_ref(char vect, char side, char trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc,
+FBR_EXPORT int dormbr_ref(char vect, char side, char trans, int m, int n, int k, const double *a, int lda, const double *tau, double *c, int ldc,
                double *work, int lwork, int *info);
 
 /* DGESVD - Double-precision singular value decomposition */
-int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *s, double *u, int ldu, double *vt, int ldvt,
+FBR_EXPORT int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *s, double *u, int ldu, double *vt, int ldvt,
                double *work, int lwork, int *info)
 {
     int i, j, k, minmn, wantq, wantt;

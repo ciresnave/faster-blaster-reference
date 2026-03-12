@@ -15,3 +15,6 @@ FBR_EXPORT void cblas_drange(int n, double start, double step, double *x) {
     drange_ref(n, start, step, x);
 }
 
+FBR_EXPORT void drange_(const int *n, const double *start, const double *step, double *x) {
+    drange_ref(*n, *start, *step, x);
+}

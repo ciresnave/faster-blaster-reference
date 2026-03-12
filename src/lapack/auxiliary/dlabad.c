@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file dlabad.c
  * @brief DLABAD - Compute safe minimum/maximum bounds (double)
  * Takes small and large doubles and returns safe versions to avoid
@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dlabad_(double *small, double *large) {
+LAPACK_AUX FBR_EXPORT void dlabad_(double *small, double *large) {
   double sfmin = 2.2250738585072014e-308; // Smallest positive normalized
   double sfmax = 1.7976931348623157e+308; // Largest finite number
 

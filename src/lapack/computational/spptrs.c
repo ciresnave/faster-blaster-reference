@@ -1,6 +1,7 @@
-﻿/* SPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SPPTRS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void spptrs_(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
+#include <fbr_export.h>
+FBR_EXPORT void spptrs_(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
     (void)uplo;
     (void)n;
     (void)nrhs;
@@ -13,6 +14,6 @@ void spptrs_(const char *uplo, const int *n, const int *nrhs, const float *ap, f
 }
 
 /* spptrs: no-underscore C alias for Fortran-convention spptrs_ */
-void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
+FBR_EXPORT void spptrs(const char *uplo, const int *n, const int *nrhs, const float *ap, float *b, const int *ldb, int *info) {
     spptrs_(uplo, n, nrhs, ap, b, ldb, info);
 }

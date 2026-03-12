@@ -1,6 +1,6 @@
-﻿/* spoevd */
+/* spoevd */
 #include <blas_reference.h>
-LAPACK_KERNEL void spoevd_(const char *jobz, const char *uplo, int *n, float *ap, float *w,
+LAPACK_KERNEL FBR_EXPORT void spoevd_(const char *jobz, const char *uplo, int *n, float *ap, float *w,
              float *z, int *ldz, float *work, int *lwork, int *iwork,
              int *liwork, int *info) {
   int n_val = *n;

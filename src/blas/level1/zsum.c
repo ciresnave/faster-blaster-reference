@@ -24,7 +24,7 @@ static inline double _Complex zsum_ref(int n, const double _Complex *x, int incx
 }
 
 /* Fortran interface: ZSUM_(N, X, INCX) */
-double _Complex zsum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+FBR_EXPORT double _Complex zsum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
     return zsum_ref(*n_ptr, x, *incx_ptr);
 }
 

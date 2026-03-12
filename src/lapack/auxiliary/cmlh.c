@@ -1,9 +1,9 @@
-﻿/* Generate random matrix via left Householder transformations */
+/* Generate random matrix via left Householder transformations */
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
 
-LAPACK_AUX void cmlh_(int *m, int *n, float_complex *a, int *lda, float_complex *tau, unsigned int *iseed,
+LAPACK_AUX FBR_EXPORT void cmlh_(int *m, int *n, float_complex *a, int *lda, float_complex *tau, unsigned int *iseed,
                       float_complex *work, int *info) {
     *info = 0;
 

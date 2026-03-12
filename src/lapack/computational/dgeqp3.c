@@ -1,4 +1,4 @@
-﻿/* Simplified QR factorization with column pivoting (unblocked, double
+/* Simplified QR factorization with column pivoting (unblocked, double
  * precision) */
 #include "../../../include/blas_attributes.h"
 #include <blas_reference.h>
@@ -33,7 +33,7 @@ static double d_householder(int len, double *x, int inc, double *tau) {
   return beta;
 }
 
-LAPACK_KERNEL void dgeqp3_(const int *m, const int *n, double *A, const int *lda, int *jpvt,
+LAPACK_KERNEL FBR_EXPORT void dgeqp3_(const int *m, const int *n, double *A, const int *lda, int *jpvt,
              double *tau, double *work, const int *lwork, int *info) {
   int m_val = *m;
   int n_val = *n;

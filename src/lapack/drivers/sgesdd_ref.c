@@ -1,4 +1,5 @@
 #include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -183,7 +184,7 @@ static int jacobi_svd_f(int m, int n, const float *a_in, int lda, float *s, floa
 /* SGESDD - Singular value decomposition.
  * Reference self-contained implementation using one-sided Jacobi SVD.
  * Supports row-major storage. Always produces economy (minmn) U and VT. */
-int sgesdd_ref(char jobz, int m, int n, float *a, int lda, float *s, float *u, int ldu, float *vt, int ldvt,
+FBR_EXPORT int sgesdd_ref(char jobz, int m, int n, float *a, int lda, float *s, float *u, int ldu, float *vt, int ldvt,
                float *work, int lwork, int *iwork, int *info) {
     (void)work;
     (void)lwork;

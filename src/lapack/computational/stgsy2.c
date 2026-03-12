@@ -1,6 +1,7 @@
-﻿/* STGSY2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* STGSY2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void stgsy2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void stgsy2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void stgsy2_(int *info)
 }
 
 /* stgsy2: no-underscore C alias for Fortran-convention stgsy2_ */
-void stgsy2(int *info) {
+FBR_EXPORT void stgsy2(int *info) {
     stgsy2_(info);
 }

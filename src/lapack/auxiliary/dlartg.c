@@ -1,7 +1,7 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX void dlartg_(double *f, double *g, double *cs, double *sn, double *r) {
+LAPACK_AUX FBR_EXPORT void dlartg_(double *f, double *g, double *cs, double *sn, double *r) {
     double safmin = 1e-308;
     double safmax = 1e+308;
 
@@ -33,6 +33,6 @@ LAPACK_AUX void dlartg_(double *f, double *g, double *cs, double *sn, double *r)
 }
 
 /* dlartg: no-underscore C alias for Fortran-convention dlartg_ */
-void dlartg(double *f, double *g, double *cs, double *sn, double *r) {
+FBR_EXPORT void dlartg(double *f, double *g, double *cs, double *sn, double *r) {
     dlartg_(f, g, cs, sn, r);
 }

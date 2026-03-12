@@ -9,7 +9,7 @@ extern void sgemv_(char *, int *, int *, float *, float *, int *, float *,
 extern float snrm2_(int *, float *, int *);
 extern void saxpy_(int *, float *, float *, int *, float *, int *);
 
-LAPACK_KERNEL void sorber_(int *m, int *n, float *a, int *lda, float *b, float *x,
+LAPACK_KERNEL FBR_EXPORT void sorber_(int *m, int *n, float *a, int *lda, float *b, float *x,
              float *itol, int *niter, float *residual, float *info) {
   *info = 0;
 

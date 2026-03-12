@@ -1,7 +1,7 @@
-﻿/* dgeqpx */
+/* dgeqpx */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dgeqpx_(int *m, int *n, double *a, int *lda, int *jpvt, double *tau,
              double *work, int *lwork, int *info) {
   int m_val = *m;
   int n_val = *n;

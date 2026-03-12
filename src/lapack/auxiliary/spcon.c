@@ -1,6 +1,6 @@
-﻿/* spcon - Permuted matrix condition number */
+/* spcon - Permuted matrix condition number */
 #include <blas_reference.h>
-LAPACK_AUX void spcon_(char *uplo, int *n, float *ap, int *ipiv,
+LAPACK_AUX FBR_EXPORT void spcon_(char *uplo, int *n, float *ap, int *ipiv,
                           float *anorm, float *rcond, float *work, int *iwork,
                           int *info) {
   int nn = *n;

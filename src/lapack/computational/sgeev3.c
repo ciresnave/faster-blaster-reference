@@ -1,7 +1,7 @@
-﻿/* sgeev3 - Eigenvalues and eigenvectors via QR with aggressive early deflation
+/* sgeev3 - Eigenvalues and eigenvectors via QR with aggressive early deflation
  */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgeev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *wr,
+LAPACK_KERNEL FBR_EXPORT void sgeev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *wr,
              float *wi, float *vl, int *ldvl, float *vr, int *ldvr, float *work,
              int *lwork, int *info) {
   int n_val = *n, lda_val = *lda, ldvl_val = *ldvl, ldvr_val = *ldvr;

@@ -1,7 +1,7 @@
-﻿/* dlaed1 - Merge eigenvalue problem */
+/* dlaed1 - Merge eigenvalue problem */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dlaed1_(int *n, double *d, double *q, int *ldq, int *indxq, double *rho,
+LAPACK_KERNEL FBR_EXPORT void dlaed1_(int *n, double *d, double *q, int *ldq, int *indxq, double *rho,
              int *cutpnt, double *work, int *iwork, int *info) {
   int n_val = *n, ldq_val = *ldq;
   if (*n < 0) {

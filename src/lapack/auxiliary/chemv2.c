@@ -3,7 +3,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
-LAPACK_AUX void chemv2_(char *uplo, int *n, float *alpha, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void chemv2_(char *uplo, int *n, float *alpha, float *a, int *lda,
                            float *x, int *incx, float *beta, float *y,
                            int *incy) {
   int nn = *n, lda_val = *lda, incx_val = *incx, incy_val = *incy;

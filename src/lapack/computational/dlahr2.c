@@ -1,3 +1,4 @@
-﻿/* dlahr2 */
-void dlahr2_() { }
+#include <fbr_export.h>
+/* dlahr2 */
+FBR_EXPORT void dlahr2_() { }
 

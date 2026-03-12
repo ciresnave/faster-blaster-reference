@@ -1,8 +1,9 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 
 /* SLANTR - Single-precision triangular matrix norm */
-float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, int lda, float *work)
+FBR_EXPORT float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, int lda, float *work)
 {
     if (m <= 0 || n <= 0) return 0.0F;
     
@@ -32,7 +33,7 @@ float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, 
 }
 
 /* DLANTR - Double-precision triangular matrix norm */
-double dlantr_ref(char norm, char uplo, char diag, int m, int n, const double *a, int lda, double *work)
+FBR_EXPORT double dlantr_ref(char norm, char uplo, char diag, int m, int n, const double *a, int lda, double *work)
 {
     if (m <= 0 || n <= 0) return 0.0;
     
@@ -62,7 +63,7 @@ double dlantr_ref(char norm, char uplo, char diag, int m, int n, const double *a
 }
 
 /* CLANTR - Complex single-precision triangular matrix norm */
-float clantr_ref(char norm, char uplo, char diag, int m, int n, const float _Complex *a, int lda, float *work)
+FBR_EXPORT float clantr_ref(char norm, char uplo, char diag, int m, int n, const float _Complex *a, int lda, float *work)
 {
     if (m <= 0 || n <= 0) return 0.0F;
     
@@ -92,7 +93,7 @@ float clantr_ref(char norm, char uplo, char diag, int m, int n, const float _Com
 }
 
 /* ZLANTR - Complex double-precision triangular matrix norm */
-double zlantr_ref(char norm, char uplo, char diag, int m, int n, const double _Complex *a, int lda, double *work)
+FBR_EXPORT double zlantr_ref(char norm, char uplo, char diag, int m, int n, const double _Complex *a, int lda, double *work)
 {
     if (m <= 0 || n <= 0) return 0.0;
     

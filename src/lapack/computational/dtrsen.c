@@ -1,9 +1,9 @@
-﻿/* dtrsen */
+/* dtrsen */
 #include <blas_reference.h>
 
 #include <stdlib.h>
 
-LAPACK_KERNEL void dtrsen_(const char *compq, const char *select, const int *n, double *t,
+LAPACK_KERNEL FBR_EXPORT void dtrsen_(const char *compq, const char *select, const int *n, double *t,
              const int *ldt, double *q, const int *ldq, double *w, int *m,
              double *s, double *sep, double *work, const int *lwork, int *iwork,
              const int *liwork, int *info) {

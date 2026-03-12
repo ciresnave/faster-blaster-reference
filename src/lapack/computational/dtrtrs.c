@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file dtrtrs.c
  * @brief Reference implementation of DTRTRS (Double precision triangular solve)
  */
 
 #include <blas_reference.h>
 
-LAPACK_KERNEL void dtrtrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs, double *A, int *lda, double *B,
+LAPACK_KERNEL FBR_EXPORT void dtrtrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs, double *A, int *lda, double *B,
                            int *ldb, int *info) {
 
     int nn = *n;

@@ -1,8 +1,9 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 
 /* SLANSY - Single-precision symmetric matrix norm */
-float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work)
+FBR_EXPORT float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work)
 {
     if (n <= 0)
         return 0.0f;
@@ -112,7 +113,7 @@ float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *wo
 }
 
 /* DLANSY - Double-precision symmetric matrix norm */
-double dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work)
+FBR_EXPORT double dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work)
 {
     if (n <= 0)
         return 0.0;
@@ -222,7 +223,7 @@ double dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double 
 }
 
 /* CLANHE - Complex single-precision Hermitian matrix norm */
-float clanhe_ref(char norm, char uplo, int n, const float _Complex *a, int lda, float *work)
+FBR_EXPORT float clanhe_ref(char norm, char uplo, int n, const float _Complex *a, int lda, float *work)
 {
     if (n <= 0)
         return 0.0f;
@@ -332,7 +333,7 @@ float clanhe_ref(char norm, char uplo, int n, const float _Complex *a, int lda, 
 }
 
 /* ZLANHE - Complex double-precision Hermitian matrix norm */
-double zlanhe_ref(char norm, char uplo, int n, const double _Complex *a, int lda, double *work)
+FBR_EXPORT double zlanhe_ref(char norm, char uplo, int n, const double _Complex *a, int lda, double *work)
 {
     if (n <= 0)
         return 0.0;

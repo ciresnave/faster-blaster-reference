@@ -28,7 +28,7 @@ static inline float cmax_ref(int n, const float _Complex *x, int incx) {
 }
 
 /* Fortran interface: CMAX_(N, X, INCX) */
-float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+FBR_EXPORT float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
     return cmax_ref(*n_ptr, x, *incx_ptr);
 }
 

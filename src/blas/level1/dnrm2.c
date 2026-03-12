@@ -42,7 +42,7 @@ double dnrm2_ref(int n, const double *x, int incx) {
 
     return scale * sqrt(ssq);
 }
-double dnrm2_(const int *n_ptr, const double *x, const int *incx_ptr) {
+FBR_EXPORT double dnrm2_(const int *n_ptr, const double *x, const int *incx_ptr) {
     return dnrm2_ref(*n_ptr, x, *incx_ptr);
 }
 

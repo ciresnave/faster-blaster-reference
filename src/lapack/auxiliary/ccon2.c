@@ -2,7 +2,7 @@
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_AUX void ccon2_(int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX FBR_EXPORT void ccon2_(int *n, float *a, int *lda, float *anorm,
                        float *rcond, int *info) {
     (void)n; (void)a; (void)lda; (void)anorm; (void)rcond;
     if (info != NULL) *info = -999;

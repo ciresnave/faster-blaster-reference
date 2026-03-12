@@ -1,6 +1,7 @@
-﻿/* CPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CPOCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cpocon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cpocon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cpocon_(int *info)
 }
 
 /* cpocon: no-underscore C alias for Fortran-convention cpocon_ */
-void cpocon(int *info) {
+FBR_EXPORT void cpocon(int *info) {
     cpocon_(info);
 }

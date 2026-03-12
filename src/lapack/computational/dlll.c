@@ -1,6 +1,6 @@
-﻿/* dlll - Double precision low-rank approximation */
+/* dlll - Double precision low-rank approximation */
 #include <blas_reference.h>
-LAPACK_KERNEL void dlll_(int *m, int *n, double *a, int *lda, int *r, double *s, double *u,
+LAPACK_KERNEL FBR_EXPORT void dlll_(int *m, int *n, double *a, int *lda, int *r, double *s, double *u,
            int *ldu, double *v, int *ldv, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldu_val = *ldu, ldv_val = *ldv;
   if (*m < 0) {

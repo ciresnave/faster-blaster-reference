@@ -153,7 +153,7 @@ static fb_fft_plan_t *plan_alloc(fb_fft_kind_t kind, fb_fft_direction_t dir, fb_
 /* =========================================================================
  * Plan creation — double
  * ========================================================================= */
-fb_fft_plan_t *fb_fft_plan_c2c_1d(int n, double _Complex *in, double _Complex *out, fb_fft_direction_t dir,
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_1d(int n, double _Complex *in, double _Complex *out, fb_fft_direction_t dir,
                                   fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_D, dir, mode, 1, sz);
@@ -163,7 +163,7 @@ fb_fft_plan_t *fb_fft_plan_c2c_1d(int n, double _Complex *in, double _Complex *o
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_r2c_1d(int n, double *in, double _Complex *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_r2c_1d(int n, double *in, double _Complex *out, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_R2C_D, FB_FFT_FORWARD, mode, 1, sz);
     if (!p)
@@ -172,7 +172,7 @@ fb_fft_plan_t *fb_fft_plan_r2c_1d(int n, double *in, double _Complex *out, fb_ff
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_c2r_1d(int n, double _Complex *in, double *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2r_1d(int n, double _Complex *in, double *out, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_C2R_D, FB_FFT_BACKWARD, mode, 1, sz);
     if (!p)
@@ -181,7 +181,7 @@ fb_fft_plan_t *fb_fft_plan_c2r_1d(int n, double _Complex *in, double *out, fb_ff
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_c2c_2d(int ny, int nx, double _Complex *in, double _Complex *out, fb_fft_direction_t dir,
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_2d(int ny, int nx, double _Complex *in, double _Complex *out, fb_fft_direction_t dir,
                                   fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_D, dir, mode, 2, sz);
@@ -191,7 +191,7 @@ fb_fft_plan_t *fb_fft_plan_c2c_2d(int ny, int nx, double _Complex *in, double _C
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_r2c_2d(int ny, int nx, double *in, double _Complex *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_r2c_2d(int ny, int nx, double *in, double _Complex *out, fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_R2C_D, FB_FFT_FORWARD, mode, 2, sz);
     if (!p)
@@ -200,7 +200,7 @@ fb_fft_plan_t *fb_fft_plan_r2c_2d(int ny, int nx, double *in, double _Complex *o
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_c2r_2d(int ny, int nx, double _Complex *in, double *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2r_2d(int ny, int nx, double _Complex *in, double *out, fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2R_D, FB_FFT_BACKWARD, mode, 2, sz);
     if (!p)
@@ -209,7 +209,7 @@ fb_fft_plan_t *fb_fft_plan_c2r_2d(int ny, int nx, double _Complex *in, double *o
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_c2c_3d(int nz, int ny, int nx, double _Complex *in, double _Complex *out,
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_3d(int nz, int ny, int nx, double _Complex *in, double _Complex *out,
                                   fb_fft_direction_t dir, fb_fft_plan_mode_t mode) {
     int sz[3] = {nz, ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_D, dir, mode, 3, sz);
@@ -219,7 +219,7 @@ fb_fft_plan_t *fb_fft_plan_c2c_3d(int nz, int ny, int nx, double _Complex *in, d
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_fft_plan_c2c_1d_batch(int n, int batch_count, double _Complex *in, int in_stride,
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_1d_batch(int n, int batch_count, double _Complex *in, int in_stride,
                                         double _Complex *out, int out_stride, fb_fft_direction_t dir,
                                         fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
@@ -237,7 +237,7 @@ fb_fft_plan_t *fb_fft_plan_c2c_1d_batch(int n, int batch_count, double _Complex 
 /* =========================================================================
  * Plan creation — single precision
  * ========================================================================= */
-fb_fft_plan_t *fb_ffts_plan_c2c_1d(int n, float _Complex *in, float _Complex *out, fb_fft_direction_t dir,
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_1d(int n, float _Complex *in, float _Complex *out, fb_fft_direction_t dir,
                                    fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_S, dir, mode, 1, sz);
@@ -247,7 +247,7 @@ fb_fft_plan_t *fb_ffts_plan_c2c_1d(int n, float _Complex *in, float _Complex *ou
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_r2c_1d(int n, float *in, float _Complex *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_r2c_1d(int n, float *in, float _Complex *out, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_R2C_S, FB_FFT_FORWARD, mode, 1, sz);
     if (!p)
@@ -256,7 +256,7 @@ fb_fft_plan_t *fb_ffts_plan_r2c_1d(int n, float *in, float _Complex *out, fb_fft
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_c2r_1d(int n, float _Complex *in, float *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2r_1d(int n, float _Complex *in, float *out, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_C2R_S, FB_FFT_BACKWARD, mode, 1, sz);
     if (!p)
@@ -265,7 +265,7 @@ fb_fft_plan_t *fb_ffts_plan_c2r_1d(int n, float _Complex *in, float *out, fb_fft
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_c2c_2d(int ny, int nx, float _Complex *in, float _Complex *out, fb_fft_direction_t dir,
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_2d(int ny, int nx, float _Complex *in, float _Complex *out, fb_fft_direction_t dir,
                                    fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_S, dir, mode, 2, sz);
@@ -275,7 +275,7 @@ fb_fft_plan_t *fb_ffts_plan_c2c_2d(int ny, int nx, float _Complex *in, float _Co
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_r2c_2d(int ny, int nx, float *in, float _Complex *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_r2c_2d(int ny, int nx, float *in, float _Complex *out, fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_R2C_S, FB_FFT_FORWARD, mode, 2, sz);
     if (!p)
@@ -284,7 +284,7 @@ fb_fft_plan_t *fb_ffts_plan_r2c_2d(int ny, int nx, float *in, float _Complex *ou
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_c2r_2d(int ny, int nx, float _Complex *in, float *out, fb_fft_plan_mode_t mode) {
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2r_2d(int ny, int nx, float _Complex *in, float *out, fb_fft_plan_mode_t mode) {
     int sz[2] = {ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2R_S, FB_FFT_BACKWARD, mode, 2, sz);
     if (!p)
@@ -293,7 +293,7 @@ fb_fft_plan_t *fb_ffts_plan_c2r_2d(int ny, int nx, float _Complex *in, float *ou
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_c2c_3d(int nz, int ny, int nx, float _Complex *in, float _Complex *out,
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_3d(int nz, int ny, int nx, float _Complex *in, float _Complex *out,
                                    fb_fft_direction_t dir, fb_fft_plan_mode_t mode) {
     int sz[3] = {nz, ny, nx};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_S, dir, mode, 3, sz);
@@ -303,7 +303,7 @@ fb_fft_plan_t *fb_ffts_plan_c2c_3d(int nz, int ny, int nx, float _Complex *in, f
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_c2c_1d_batch(int n, int batch_count, float _Complex *in, int in_stride, float _Complex *out,
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_1d_batch(int n, int batch_count, float _Complex *in, int in_stride, float _Complex *out,
                                          int out_stride, fb_fft_direction_t dir, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_C2C_S, dir, mode, 1, sz);
@@ -316,7 +316,7 @@ fb_fft_plan_t *fb_ffts_plan_c2c_1d_batch(int n, int batch_count, float _Complex 
     p->out_ptr = out;
     return p;
 }
-fb_fft_plan_t *fb_ffts_plan_r2c_1d_batch(int n, int batch_count, float *in, int in_stride, float _Complex *out,
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_r2c_1d_batch(int n, int batch_count, float *in, int in_stride, float _Complex *out,
                                          int out_stride, fb_fft_plan_mode_t mode) {
     int sz[1] = {n};
     fb_fft_plan_t *p = plan_alloc(FFT_R2C_S, FB_FFT_FORWARD, mode, 1, sz);

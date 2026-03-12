@@ -1,6 +1,6 @@
-﻿/* dsytri2 - Inverse of symmetric matrix using LDL^T factorization */
+/* dsytri2 - Inverse of symmetric matrix using LDL^T factorization */
 #include <blas_reference.h>
-LAPACK_KERNEL void dsytri2_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work,
+LAPACK_KERNEL FBR_EXPORT void dsytri2_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work,
               int *lwork, int *info) {
   int n_val = *n, lda_val = *lda;
   if (*uplo != 'U' && *uplo != 'L') {

@@ -1,6 +1,7 @@
-﻿/* CGGHRD: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CGGHRD: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cgghrd_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cgghrd_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cgghrd_(int *info)
 }
 
 /* cgghrd: no-underscore C alias for Fortran-convention cgghrd_ */
-void cgghrd(int *info) {
+FBR_EXPORT void cgghrd(int *info) {
     cgghrd_(info);
 }

@@ -1,6 +1,7 @@
-﻿/* SORMR3: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SORMR3: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void sormr3_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void sormr3_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void sormr3_(int *info)
 }
 
 /* sormr3: no-underscore C alias for Fortran-convention sormr3_ */
-void sormr3(int *info) {
+FBR_EXPORT void sormr3(int *info) {
     sormr3_(info);
 }

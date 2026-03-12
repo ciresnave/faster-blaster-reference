@@ -1,6 +1,7 @@
-﻿/* ZGEQP3: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZGEQP3: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void zgeqp3_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void zgeqp3_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void zgeqp3_(int *info)
 }
 
 /* zgeqp3: no-underscore C alias for Fortran-convention zgeqp3_ */
-void zgeqp3(int *info) {
+FBR_EXPORT void zgeqp3(int *info) {
     zgeqp3_(info);
 }

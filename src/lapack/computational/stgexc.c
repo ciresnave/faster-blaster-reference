@@ -1,6 +1,7 @@
-﻿/* STGEXC: LAPACK Computational Routine - LAPACK Computational Routine */
+/* STGEXC: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void stgexc_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void stgexc_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void stgexc_(int *info)
 }
 
 /* stgexc: no-underscore C alias for Fortran-convention stgexc_ */
-void stgexc(int *info) {
+FBR_EXPORT void stgexc(int *info) {
     stgexc_(info);
 }

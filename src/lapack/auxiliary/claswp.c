@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file claswp.c
  * @brief CLASWP - Perform a series of row interchanges on a complex matrix
  *
@@ -10,7 +10,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX void claswp_(int *n, float _Complex *a, int *lda, int *k1, int *k2,
+LAPACK_AUX FBR_EXPORT void claswp_(int *n, float _Complex *a, int *lda, int *k1, int *k2,
                         int *ipiv, int *incx) {
     int nn = *n, ldav = *lda, k1v = *k1 - 1, k2v = *k2 - 1, inc = *incx;
 

@@ -1,4 +1,4 @@
-﻿/* slals0 - Solve SVD problem single precision */
+/* slals0 - Solve SVD problem single precision */
 #include <blas_reference.h>
 
 /**
@@ -17,7 +17,7 @@ extern void sgemv_(char *, int *, int *, float *, float *, int *, float *,
                    int *, float *, float *, int *);
 extern void scopy_(int *, float *, int *, float *, int *);
 
-LAPACK_KERNEL void slals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, float *b,
+LAPACK_KERNEL FBR_EXPORT void slals0_(int *icompq, int *nl, int *nr, int *sqre, int *nrhs, float *b,
              int *ldb, float *bx, int *ldbx, int *perm, int *givptr,
              int *givcol, int *ldgcol, float *givnum, int *ldgnum, float *poles,
              float *difl, float *difr, float *z, int *k, float *c, float *s,

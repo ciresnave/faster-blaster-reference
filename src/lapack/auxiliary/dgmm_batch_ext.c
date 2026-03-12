@@ -142,7 +142,7 @@ static void fb_zdgmm_apply(char side, int m, int n, const double _Complex *a, in
 }
 
 LAPACK_AUX
-void sdgmm_batch(char side, int m, int n, const float *a, int lda, const float *x, int incx, float *b, int ldb,
+FBR_EXPORT void sdgmm_batch(char side, int m, int n, const float *a, int lda, const float *x, int incx, float *b, int ldb,
                  int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -160,7 +160,7 @@ void sdgmm_batch(char side, int m, int n, const float *a, int lda, const float *
 }
 
 LAPACK_AUX
-void ddgmm_batch(char side, int m, int n, const double *a, int lda, const double *x, int incx, double *b, int ldb,
+FBR_EXPORT void ddgmm_batch(char side, int m, int n, const double *a, int lda, const double *x, int incx, double *b, int ldb,
                  int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -178,7 +178,7 @@ void ddgmm_batch(char side, int m, int n, const double *a, int lda, const double
 }
 
 LAPACK_AUX
-void cdgmm_batch(char side, int m, int n, const float _Complex *a, int lda, const float _Complex *x, int incx,
+FBR_EXPORT void cdgmm_batch(char side, int m, int n, const float _Complex *a, int lda, const float _Complex *x, int incx,
                  float _Complex *b, int ldb, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -196,7 +196,7 @@ void cdgmm_batch(char side, int m, int n, const float _Complex *a, int lda, cons
 }
 
 LAPACK_AUX
-void zdgmm_batch(char side, int m, int n, const double _Complex *a, int lda, const double _Complex *x, int incx,
+FBR_EXPORT void zdgmm_batch(char side, int m, int n, const double _Complex *a, int lda, const double _Complex *x, int incx,
                  double _Complex *b, int ldb, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -234,7 +234,7 @@ FBR_EXPORT void cblas_zdgmm_batch(char side, int m, int n, const double _Complex
 }
 
 LAPACK_AUX
-void sdgmm_batch_strided(char side, int m, int n, const float *a, int lda, long long stride_a, const float *x,
+FBR_EXPORT void sdgmm_batch_strided(char side, int m, int n, const float *a, int lda, long long stride_a, const float *x,
                          int incx, long long stride_x, float *b, int ldb, long long stride_b, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -247,7 +247,7 @@ void sdgmm_batch_strided(char side, int m, int n, const float *a, int lda, long 
 }
 
 LAPACK_AUX
-void ddgmm_batch_strided(char side, int m, int n, const double *a, int lda, long long stride_a, const double *x,
+FBR_EXPORT void ddgmm_batch_strided(char side, int m, int n, const double *a, int lda, long long stride_a, const double *x,
                          int incx, long long stride_x, double *b, int ldb, long long stride_b, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
         return;
@@ -260,7 +260,7 @@ void ddgmm_batch_strided(char side, int m, int n, const double *a, int lda, long
 }
 
 LAPACK_AUX
-void cdgmm_batch_strided(char side, int m, int n, const float _Complex *a, int lda, long long stride_a,
+FBR_EXPORT void cdgmm_batch_strided(char side, int m, int n, const float _Complex *a, int lda, long long stride_a,
                          const float _Complex *x, int incx, long long stride_x, float _Complex *b, int ldb,
                          long long stride_b, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {
@@ -274,7 +274,7 @@ void cdgmm_batch_strided(char side, int m, int n, const float _Complex *a, int l
 }
 
 LAPACK_AUX
-void zdgmm_batch_strided(char side, int m, int n, const double _Complex *a, int lda, long long stride_a,
+FBR_EXPORT void zdgmm_batch_strided(char side, int m, int n, const double _Complex *a, int lda, long long stride_a,
                          const double _Complex *x, int incx, long long stride_x, double _Complex *b, int ldb,
                          long long stride_b, int batch_count) {
     if (batch_count <= 0 || m <= 0 || n <= 0 || !fb_is_valid_side(side)) {

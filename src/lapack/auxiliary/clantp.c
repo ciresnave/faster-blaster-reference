@@ -1,7 +1,7 @@
 /* clantp - complex single triangular matrix norm (simplified: treated as dense triangular) */
 #include <blas_reference.h>
 
-LAPACK_AUX double clantp_(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
+LAPACK_AUX FBR_EXPORT double clantp_(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     int upper = (*uplo == 'U' || *uplo == 'u');
@@ -57,6 +57,6 @@ LAPACK_AUX double clantp_(char *norm, char *uplo, int *n, float _Complex *a, int
 }
 
 /* clantp: no-underscore C alias */
-LAPACK_AUX double clantp(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
+LAPACK_AUX FBR_EXPORT double clantp(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
     return clantp_(norm, uplo, n, a, lda);
 }

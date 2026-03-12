@@ -1,14 +1,98 @@
-﻿/* DTBTRS: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-void dtbtrs_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+/**
+ * @file dtbtrs.c
+ * @brief Reference implementation of DTBTRS (Double banded triangular solve)
+ */
+#include <blas_reference.h>
+
+LAPACK_KERNEL FBR_EXPORT void dtbtrs_(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    double *ab, int *ldab, double *b, int *ldb, int *info) {
+    int nn = *n, kd_val = *kd, nrhs_val = *nrhs;
+    int ldab_val = *ldab, ldb_val = *ldb;
+    *info = 0;
+    if (nn <= 0 || nrhs_val <= 0) return;
+    if (kd_val < 0) { *info = -5; return; }
+
+    int is_upper  = (*uplo == 'U' || *uplo == 'u');
+    int is_notrans = (*trans == 'N' || *trans == 'n');
+    int do_conj   = (*trans == 'C' || *trans == 'c');
+    int is_unit   = (*diag == 'U' || *diag == 'u');
+
+    for (int j = 0; j < nrhs_val; j++) {
+        double *bj = &b[j * ldb_val];
+
+        if (is_upper) {
+            if (is_notrans) {
+                /* Upper, no-trans: back substitution column-by-column */
+                for (int i = nn - 1; i >= 0; i--) {
+                    if (!is_unit) {
+                        double dval = ab[kd_val + (long)i * ldab_val];
+                        if (dval == 0) { *info = i + 1; return; }
+                        bj[i] /= dval;
+                    }
+                    int imin = (i - kd_val > 0) ? i - kd_val : 0;
+                    for (int k = imin; k < i; k++) {
+                        /* A[k,i] = ab[kd + k - i + i*ldab] */
+                        bj[k] -= ab[(kd_val + k - i) + (long)i * ldab_val] * bj[i];
+                    }
+                }
+            } else {
+                /* Upper, trans/conj-trans: forward substitution */
+                for (int i = 0; i < nn; i++) {
+                    double sum = bj[i];
+                    int imax = (i + kd_val < nn - 1) ? i + kd_val : nn - 1;
+                    for (int k = i - 1; k >= (i - kd_val > 0 ? i - kd_val : 0); k--) {
+                        double aval = ab[(kd_val + k - i) + (long)i * ldab_val];
+                                /* real: no conjugation needed */
+                        sum -= aval * bj[k];
+                    }
+                    (void)imax;
+                    if (!is_unit) {
+                        double dval = ab[kd_val + (long)i * ldab_val];
+                        if (dval == 0) { *info = i + 1; return; }
+                        sum /= dval;
+                    }
+                    bj[i] = sum;
+                }
+            }
+        } else {
+            if (is_notrans) {
+                /* Lower, no-trans: forward substitution */
+                for (int i = 0; i < nn; i++) {
+                    if (!is_unit) {
+                        double dval = ab[(long)i * ldab_val]; /* row offset 0 = diagonal */
+                        if (dval == 0) { *info = i + 1; return; }
+                        bj[i] /= dval;
+                    }
+                    int imax = (i + kd_val < nn - 1) ? i + kd_val : nn - 1;
+                    for (int k = i + 1; k <= imax; k++) {
+                        /* A[k,i] = ab[k-i + i*ldab] for lower */
+                        bj[k] -= ab[(k - i) + (long)i * ldab_val] * bj[i];
+                    }
+                }
+            } else {
+                /* Lower, trans/conj-trans: back substitution */
+                for (int i = nn - 1; i >= 0; i--) {
+                    double sum = bj[i];
+                    int imin = (i - kd_val > 0) ? i - kd_val : 0;
+                    for (int k = i + 1; k <= (i + kd_val < nn - 1 ? i + kd_val : nn - 1); k++) {
+                        double aval = ab[(k - i) + (long)i * ldab_val];
+                                /* real: no conjugation needed */
+                        sum -= aval * bj[k];
+                    }
+                    (void)imin;
+                    if (!is_unit) {
+                        double dval = ab[(long)i * ldab_val];
+                        if (dval == 0) { *info = i + 1; return; }
+                        sum /= dval;
+                    }
+                    bj[i] = sum;
+                }
+            }
+        }
     }
 }
 
-/* dtbtrs: no-underscore C alias for Fortran-convention dtbtrs_ */
-void dtbtrs(int *info) {
-    dtbtrs_(info);
-}
+/* No-underscore C alias for backward compatibility with cblas wrappers */
+FBR_EXPORT void dtbtrs(int *info) { if (info) *info = -999; }
+

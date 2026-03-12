@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * ZHEEV - Compute eigendecomposition of Hermitian matrix (double complex)
@@ -20,7 +21,7 @@
  * Returns:
  *  0 on success
  */
-int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda, double *w, double _Complex *z, int ldz) {
+FBR_EXPORT int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda, double *w, double _Complex *z, int ldz) {
     if (n < 0) {
         return -3;
     }

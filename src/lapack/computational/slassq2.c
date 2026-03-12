@@ -1,7 +1,7 @@
-﻿/* slassq2 - Compute sum of squares for Euclidean norm (single precision) */
+/* slassq2 - Compute sum of squares for Euclidean norm (single precision) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void slassq2_(int *n, float *x, int *incx, float *scale, float *sumsq) {
+LAPACK_KERNEL FBR_EXPORT void slassq2_(int *n, float *x, int *incx, float *scale, float *sumsq) {
   if (!x || *n <= 0)
     return;
 

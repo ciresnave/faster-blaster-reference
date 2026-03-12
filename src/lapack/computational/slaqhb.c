@@ -1,6 +1,6 @@
-﻿/* slaqhb */
+/* slaqhb */
 #include <blas_reference.h>
-LAPACK_KERNEL void slaqhb_(const char *uplo, int *n, int *kd, float *ab, int *ldab, float *s,
+LAPACK_KERNEL FBR_EXPORT void slaqhb_(const char *uplo, int *n, int *kd, float *ab, int *ldab, float *s,
              float *scond, float *amax, char *equed) {
   int n_val = *n;
   int kd_val = *kd;

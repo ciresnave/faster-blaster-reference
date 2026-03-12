@@ -1,6 +1,6 @@
-﻿/* spoevx */
+/* spoevx */
 #include <blas_reference.h>
-LAPACK_KERNEL void spoevx_(const char *jobz, const char *range, const char *uplo, int *n,
+LAPACK_KERNEL FBR_EXPORT void spoevx_(const char *jobz, const char *range, const char *uplo, int *n,
              float *ap, float *vl, float *vu, int *il, int *iu, float *abstol,
              int *m, float *w, float *z, int *ldz, float *work, int *lwork,
              int *iwork, int *ifail, int *info) {

@@ -1,6 +1,6 @@
-﻿/* dlarrj - RRR eigenvalue refinement via bisection */
+/* dlarrj - RRR eigenvalue refinement via bisection */
 #include <blas_reference.h>
-LAPACK_AUX void dlarrj_(int *n, double *d, double *e2, int *ifirst,
+LAPACK_AUX FBR_EXPORT void dlarrj_(int *n, double *d, double *e2, int *ifirst,
                            int *ilast, double *rtol, int *offset, double *w,
                            double *werr, double *work, int *iwork, int *info) {
   int nn = *n, first = *ifirst - 1, last = *ilast - 1;

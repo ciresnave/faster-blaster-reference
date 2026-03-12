@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file spertb.c
  * @brief SPERTB - Perturbation bound computation
  * Computes perturbation bounds for eigenvalue problems
@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void spertb_(int *n, float *d, float *e, float *sep,
+LAPACK_AUX FBR_EXPORT void spertb_(int *n, float *d, float *e, float *sep,
                            float *bound) {
   if (*n <= 0)
     return;

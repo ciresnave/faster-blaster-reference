@@ -1,8 +1,8 @@
-﻿/* dgesex - Double precision general system solve with extra precision
+/* dgesex - Double precision general system solve with extra precision
  * refinement */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL void dgesex_(char *trans, int *n, int *nrhs, double *a, int *lda, double *af,
+LAPACK_KERNEL FBR_EXPORT void dgesex_(char *trans, int *n, int *nrhs, double *a, int *lda, double *af,
              int *ldaf, int *ipiv, double *b, int *ldb, double *x, int *ldx,
              double *berr, int *n_err_bnds, double *err_bnds_norm,
              double *err_bnds_comp, int *nparams, double *params, double *work,

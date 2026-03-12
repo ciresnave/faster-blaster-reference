@@ -1,7 +1,8 @@
-﻿/* Tridiagonal subset */
-void sstevx_() { }
+#include <fbr_export.h>
+/* Tridiagonal subset */
+FBR_EXPORT void sstevx_() { }
 
 /* sstevx: no-underscore C alias for Fortran-convention sstevx_ */
-void sstevx() {
+FBR_EXPORT void sstevx() {
     sstevx_();
 }

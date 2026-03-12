@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void dlagtf_(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
                         int *info) {
     *info = 0;
     int nn = *n;
@@ -15,7 +15,7 @@ LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c,
 }
 
 /* dlagtf: no-underscore C alias for Fortran-convention dlagtf_ */
-void dlagtf(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
+FBR_EXPORT void dlagtf(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
                         int *info) {
     dlagtf_(n, a, lambda, b, c, tol, d, in, info);
 }

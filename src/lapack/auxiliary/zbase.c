@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @file zbase.c
  * @brief ZBASE - Complex matrix base initialization
  * Sets matrix to identity or base values
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void zbase_(int *n, double *a, int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void zbase_(int *n, double *a, int *lda, int *info) {
   *info = 0;
   if (!a) {
     *info = -1;

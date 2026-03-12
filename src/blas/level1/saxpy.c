@@ -50,4 +50,3 @@ void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy)
 FBR_EXPORT void cblas_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy) {
     saxpy_ref(n, alpha, x, incx, y, incy);
 }
-

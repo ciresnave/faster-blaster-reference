@@ -1,6 +1,6 @@
-﻿/* sgefsx - General linear system with expert error bounds */
+/* sgefsx - General linear system with expert error bounds */
 #include <blas_reference.h>
-LAPACK_KERNEL void sgefsx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void sgefsx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda,
              float *af, int *ldaf, int *ipiv, char *equed, float *r, float *c,
              float *b, int *ldb, float *x, int *ldx, float *rcond, float *ferr,
              float *berr, float *work, int *lwork, int *iwork, int *info) {

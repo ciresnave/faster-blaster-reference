@@ -1,10 +1,11 @@
-﻿/**
+/**
  * slanst - Return norm of symmetric tridiagonal matrix (single precision)
  */
 
 #include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
-float slanst_(char *norm, int *n, float *d, float *e) {
+FBR_EXPORT float slanst_(char *norm, int *n, float *d, float *e) {
     int nn = *n;
     float value = 0.0f;
     char norm_type = *norm;

@@ -1,4 +1,4 @@
-﻿/* dgeqfb - Blocked QR factorization (double)
+/* dgeqfb - Blocked QR factorization (double)
  * Computes QR using blocked algorithm with explicit T factor storage */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
@@ -11,7 +11,7 @@ extern void dlarfb_(char *, char *, char *, char *, int *, int *, int *,
                     double *, int *, double *, int *, double *, int *, double *,
                     int *);
 
-LAPACK_KERNEL void dgeqfb_(int *m, int *n, double *a, int *lda, double *t, int *ldt,
+LAPACK_KERNEL FBR_EXPORT void dgeqfb_(int *m, int *n, double *a, int *lda, double *t, int *ldt,
              double *work, int *lwork, int *info) {
   *info = 0;
 

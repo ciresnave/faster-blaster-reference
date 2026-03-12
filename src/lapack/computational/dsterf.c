@@ -1,4 +1,4 @@
-﻿/* QR no eigenvectors */
+/* QR no eigenvectors */
 #include <blas_reference.h>
 
 
@@ -7,7 +7,7 @@
    eigenvalues E: Subdiagonal elements INFO: Status (0=success, >0=number of
    non-converged values)
 */
-LAPACK_KERNEL void dsterf_(const int *n, double *d, double *e, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dsterf_(const int *n, double *d, double *e, int *info) {
   *info = 0;
   int n_val = *n;
 
@@ -124,6 +124,6 @@ LAPACK_KERNEL void dsterf_(const int *n, double *d, double *e, int *info) {
 }
 
 /* dsterf: no-underscore C alias for Fortran-convention dsterf_ */
-void dsterf(const int *n, double *d, double *e, int *info) {
+FBR_EXPORT void dsterf(const int *n, double *d, double *e, int *info) {
     dsterf_(n, d, e, info);
 }

@@ -1,8 +1,8 @@
-﻿/* dlanhs — Compute the norm of an upper Hessenberg matrix (double precision) */
+/* dlanhs — Compute the norm of an upper Hessenberg matrix (double precision) */
 #include <blas_reference.h>
 #include <math.h>
 
-void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
+FBR_EXPORT void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
     int nn = *n;
     int ldav = *lda;
     double value = 0.0;
@@ -75,6 +75,6 @@ void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work, double
     *result = value;
 }
 
-void dlanhs(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
+FBR_EXPORT void dlanhs(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
     dlanhs_(norm, n, a, lda, work, result);
 }

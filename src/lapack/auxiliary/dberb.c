@@ -1,6 +1,6 @@
-﻿/* dberb - Double precision banded error bound */
+/* dberb - Double precision banded error bound */
 #include <blas_reference.h>
-LAPACK_AUX void dberb_(int *n, int *kl, int *ku, double *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void dberb_(int *n, int *kl, int *ku, double *ab, int *ldab,
                           int *ipiv, double *b, int *ldb, double *x, int *ldx,
                           double *ferr, double *berr, int *info) {
   if (*n < 0) {

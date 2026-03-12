@@ -1,6 +1,7 @@
-﻿/* CPORFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CPORFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cporfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cporfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cporfs_(int *info)
 }
 
 /* cporfs: no-underscore C alias for Fortran-convention cporfs_ */
-void cporfs(int *info) {
+FBR_EXPORT void cporfs(int *info) {
     cporfs_(info);
 }

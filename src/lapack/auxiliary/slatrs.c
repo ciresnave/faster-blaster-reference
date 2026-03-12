@@ -1,5 +1,5 @@
-﻿#include <blas_reference.h>
-LAPACK_AUX void slatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
+#include <blas_reference.h>
+LAPACK_AUX FBR_EXPORT void slatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
                         float *scale, float *cnorm, int *info) {
     *info = 0;
     *scale = 1.0f;
@@ -14,7 +14,7 @@ LAPACK_AUX void slatrs_(char *uplo, char *trans, char *diag, char *normin, int *
 }
 
 /* slatrs: no-underscore C alias for Fortran-convention slatrs_ */
-void slatrs(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
+FBR_EXPORT void slatrs(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
                         float *scale, float *cnorm, int *info) {
     slatrs_(uplo, trans, diag, normin, n, a, lda, x, scale, cnorm, info);
 }

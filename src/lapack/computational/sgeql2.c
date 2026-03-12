@@ -1,6 +1,7 @@
-﻿/* SGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* SGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void sgeql2_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void sgeql2_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void sgeql2_(int *info)
 }
 
 /* sgeql2: no-underscore C alias for Fortran-convention sgeql2_ */
-void sgeql2(int *info) {
+FBR_EXPORT void sgeql2(int *info) {
     sgeql2_(info);
 }

@@ -1,6 +1,7 @@
-﻿/* CSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CSYCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void csycon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void csycon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void csycon_(int *info)
 }
 
 /* csycon: no-underscore C alias for Fortran-convention csycon_ */
-void csycon(int *info) {
+FBR_EXPORT void csycon(int *info) {
     csycon_(info);
 }

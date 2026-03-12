@@ -1,6 +1,6 @@
-﻿/* slahrd */
+/* slahrd */
 #include <blas_reference.h>
-LAPACK_KERNEL void slahrd_(int *n, int *k, int *nb, float *a, int *lda, float *tau, float *t,
+LAPACK_KERNEL FBR_EXPORT void slahrd_(int *n, int *k, int *nb, float *a, int *lda, float *tau, float *t,
              int *ldt, float *y, int *ldy, int *info) {
   int n_val = *n;
   int k_val = *k;

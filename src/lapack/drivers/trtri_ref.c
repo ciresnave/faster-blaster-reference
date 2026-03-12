@@ -1,4 +1,4 @@
-﻿/*
+/*
  * trtri_ref.c - Triangular Matrix Inversion - Reference Implementation
  * 
  * Computes the inverse of a triangular matrix
@@ -6,6 +6,7 @@
  */
 
 #include "../../../include/lapack_reference.h"
+#include <fbr_export.h>
 #include <string.h>
 
 #define SAFE_MIN 1e-15f
@@ -15,7 +16,7 @@
 /* STRTRI - LAPACK: Triangular Matrix Inversion (Single Precision)          */
 /* ========================================================================= */
 
-void strtri_(char *uplo, char *diag, int *n, float *a, int *lda, int *info)
+FBR_EXPORT void strtri_(char *uplo, char *diag, int *n, float *a, int *lda, int *info)
 {
     int i, j, k;
     float ajj, aik, aij;
@@ -116,7 +117,7 @@ void strtri_(char *uplo, char *diag, int *n, float *a, int *lda, int *info)
     *info = 0;
 }
 
-void cblas_strtri(char uplo, char diag, int n, float *a, int lda, int *info)
+FBR_EXPORT void cblas_strtri(char uplo, char diag, int n, float *a, int lda, int *info)
 {
     strtri_(&uplo, &diag, &n, a, &lda, info);
 }
@@ -125,7 +126,7 @@ void cblas_strtri(char uplo, char diag, int n, float *a, int lda, int *info)
 /* DTRTRI - LAPACK: Triangular Matrix Inversion (Double Precision)          */
 /* ========================================================================= */
 
-void dtrtri_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
+FBR_EXPORT void dtrtri_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
 {
     int i, j, k;
     double ajj, aik, aij;
@@ -226,7 +227,7 @@ void dtrtri_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
     *info = 0;
 }
 
-void cblas_dtrtri(char uplo, char diag, int n, double *a, int lda, int *info)
+FBR_EXPORT void cblas_dtrtri(char uplo, char diag, int n, double *a, int lda, int *info)
 {
     dtrtri_(&uplo, &diag, &n, a, &lda, info);
 }
@@ -235,7 +236,7 @@ void cblas_dtrtri(char uplo, char diag, int n, double *a, int lda, int *info)
 /* CTRTRI - LAPACK: Triangular Matrix Inversion (Complex Single) - Phase 5b */
 /* ========================================================================= */
 
-void ctrtri_(char *uplo, char *diag, int *n, _Complex float *a, int *lda, int *info)
+FBR_EXPORT void ctrtri_(char *uplo, char *diag, int *n, _Complex float *a, int *lda, int *info)
 {
     /* Phase 5b: Complex triangular inversion
      * Requires: Complex arithmetic, unit/non-unit diagonal handling
@@ -243,7 +244,7 @@ void ctrtri_(char *uplo, char *diag, int *n, _Complex float *a, int *lda, int *i
      */
 }
 
-void cblas_ctrtri(char uplo, char diag, int n, _Complex float *a, int lda, int *info)
+FBR_EXPORT void cblas_ctrtri(char uplo, char diag, int n, _Complex float *a, int lda, int *info)
 {
     /* Phase 5b stub */
 }
@@ -252,7 +253,7 @@ void cblas_ctrtri(char uplo, char diag, int n, _Complex float *a, int lda, int *
 /* ZTRTRI - LAPACK: Triangular Matrix Inversion (Complex Double) - Phase 5b */
 /* ========================================================================= */
 
-void ztrtri_(char *uplo, char *diag, int *n, _Complex double *a, int *lda, int *info)
+FBR_EXPORT void ztrtri_(char *uplo, char *diag, int *n, _Complex double *a, int *lda, int *info)
 {
     /* Phase 5b: Complex triangular inversion
      * Requires: Complex arithmetic, unit/non-unit diagonal handling
@@ -260,7 +261,7 @@ void ztrtri_(char *uplo, char *diag, int *n, _Complex double *a, int *lda, int *
      */
 }
 
-void cblas_ztrtri(char uplo, char diag, int n, _Complex double *a, int lda, int *info)
+FBR_EXPORT void cblas_ztrtri(char uplo, char diag, int n, _Complex double *a, int lda, int *info)
 {
     /* Phase 5b stub */
 }
@@ -269,28 +270,28 @@ void cblas_ztrtri(char uplo, char diag, int n, _Complex double *a, int lda, int 
 /* Packed/Banded Variants - Phase 5b                                        */
 /* ========================================================================= */
 
-void stptri_(char *uplo, char *diag, int *n, float *ap, int *info)
+FBR_EXPORT void stptri_(char *uplo, char *diag, int *n, float *ap, int *info)
 {
     /* Phase 5b: Packed triangular inversion
      * Deferred to Phase 5b
      */
 }
 
-void dtptri_(char *uplo, char *diag, int *n, double *ap, int *info)
+FBR_EXPORT void dtptri_(char *uplo, char *diag, int *n, double *ap, int *info)
 {
     /* Phase 5b: Packed triangular inversion
      * Deferred to Phase 5b
      */
 }
 
-void strtri2_(char *uplo, char *diag, int *n, float *a, int *lda, int *info)
+FBR_EXPORT void strtri2_(char *uplo, char *diag, int *n, float *a, int *lda, int *info)
 {
     /* Phase 5b: Recursive triangular inversion
      * Deferred to Phase 5b
      */
 }
 
-void dtrtri2_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
+FBR_EXPORT void dtrtri2_(char *uplo, char *diag, int *n, double *a, int *lda, int *info)
 {
     /* Phase 5b: Recursive triangular inversion
      * Deferred to Phase 5b

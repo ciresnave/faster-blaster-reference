@@ -1,6 +1,6 @@
-﻿/* SVD 2x2 */
+/* SVD 2x2 */
 #include <blas_reference.h>
-LAPACK_KERNEL void slasv_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
+LAPACK_KERNEL FBR_EXPORT void slasv_(int *n, float *d, float *e, float *u, int *ldu, float *v, int *ldv,
             float *cs, float *sn, int *info) {
   int n_val = *n;
   int ldu_val = *ldu;

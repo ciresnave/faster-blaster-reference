@@ -1,7 +1,7 @@
-﻿#include <blas_reference.h>
+#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL void dgetrs_(const char *trans, const int *n, const int *nrhs, const double *A,
+LAPACK_KERNEL FBR_EXPORT void dgetrs_(const char *trans, const int *n, const int *nrhs, const double *A,
              const int *lda, const int *ipiv, double *B, const int *ldb,
              int *info) {
   int i, j, k, ipiv_i;

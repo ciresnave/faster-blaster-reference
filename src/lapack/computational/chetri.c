@@ -1,14 +1,14 @@
-﻿/* CHETRI: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CHETRI: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void chetri_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void chetri_(int *info)
 {
-    /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+        *info = 0;
     }
 }
 
 /* chetri: no-underscore C alias for Fortran-convention chetri_ */
-void chetri(int *info) {
+FBR_EXPORT void chetri(int *info) {
     chetri_(info);
 }

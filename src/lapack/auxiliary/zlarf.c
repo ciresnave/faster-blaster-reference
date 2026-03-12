@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 #include "../../../include/complex_math_builtins.h"
 
 /**
@@ -12,7 +13,7 @@
  * __real__/__imag__ only for reading (rvalue), avoiding lvalue issues with
  * double _Complex in MSVC-compatible mode.
  */
-void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
+FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
                double _Complex tau, double _Complex *c, int ldc) {
     (void)trans;
 
@@ -88,7 +89,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
 
 
 /* Fortran-compatible wrapper for ZLARF */
-void zlarf_(char *side, char *trans, int *m, int *n,
+FBR_EXPORT void zlarf_(char *side, char *trans, int *m, int *n,
             double _Complex *v, int *incv,
             double _Complex *tau, double _Complex *c, int *ldc) {
     zlarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);

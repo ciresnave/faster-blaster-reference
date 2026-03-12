@@ -1,6 +1,6 @@
-﻿/* slagy */
+/* slagy */
 #include <blas_reference.h>
-LAPACK_KERNEL void slagy_(const char *uplo, int *n, float *a, int *lda, int *kd, float *af,
+LAPACK_KERNEL FBR_EXPORT void slagy_(const char *uplo, int *n, float *a, int *lda, int *kd, float *af,
             int *ldaf, int *ipiv, float *w, float *b, int *ldb, int *info) {
   int n_val = *n;
   int kd_val = *kd;

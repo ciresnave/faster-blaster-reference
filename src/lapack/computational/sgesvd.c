@@ -9,7 +9,7 @@ extern void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *
                     float *vt, const int *ldvt, float *u, const int *ldu, float *c, const int *ldc, float *work,
                     int *info);
 
-LAPACK_KERNEL void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
                            float *s, float *u, int *ldu, float *vt, int *ldvt,
                            float *work, int *lwork, int *info) {
     int mm = *m, nn = *n;
@@ -71,7 +71,7 @@ LAPACK_KERNEL void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, in
 }
 
 /* sgesvd: no-underscore C alias for Fortran-convention sgesvd_ */
-void sgesvd(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
+FBR_EXPORT void sgesvd(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
                            float *s, float *u, int *ldu, float *vt, int *ldvt,
                            float *work, int *lwork, int *info) {
     sgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info);

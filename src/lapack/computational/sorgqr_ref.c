@@ -1,4 +1,5 @@
-﻿#include "../include/complex_math_builtins.h"
+#include "../include/complex_math_builtins.h"
+#include <fbr_export.h>
 #include <stdlib.h>
 /**
  * Forward declare LARF reference implementation
@@ -21,7 +22,7 @@ extern void slarf_ref(char side, char trans, int m, int n, const float *v, int i
  *  1. Initialize Q as identity matrix (or first n columns of identity)
  *  2. Apply Householder reflections in reverse order (backward): H(k), H(k-1), ..., H(1)
  */
-int sorgqr_ref(int m, int n, int k, float *a, int lda, const float *tau) {
+FBR_EXPORT int sorgqr_ref(int m, int n, int k, float *a, int lda, const float *tau) {
 
     if (m < 0 || n < 0 || k < 0) {
         return 1;

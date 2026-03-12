@@ -1,6 +1,7 @@
-﻿/* DPORFS: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DPORFS: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dporfs_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dporfs_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {

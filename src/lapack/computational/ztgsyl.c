@@ -1,6 +1,7 @@
-﻿/* ZTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZTGSYL: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void ztgsyl_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void ztgsyl_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void ztgsyl_(int *info)
 }
 
 /* ztgsyl: no-underscore C alias for Fortran-convention ztgsyl_ */
-void ztgsyl(int *info) {
+FBR_EXPORT void ztgsyl(int *info) {
     ztgsyl_(info);
 }

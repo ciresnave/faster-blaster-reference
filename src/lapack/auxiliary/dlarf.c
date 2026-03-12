@@ -1,4 +1,5 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
+#include <fbr_export.h>
 
 /**
  * DLARF - Apply an elementary reflector H to a general matrix C (double precision)
@@ -7,7 +8,7 @@
  * from either the left or the right. H is represented in the form:
  *   H = I - tau * v * v^T
  */
-void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv,
+FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv,
                double tau, double *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
     

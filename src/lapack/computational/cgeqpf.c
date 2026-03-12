@@ -1,6 +1,7 @@
-﻿/* CGEQPF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CGEQPF: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void cgeqpf_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void cgeqpf_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void cgeqpf_(int *info)
 }
 
 /* cgeqpf: no-underscore C alias for Fortran-convention cgeqpf_ */
-void cgeqpf(int *info) {
+FBR_EXPORT void cgeqpf(int *info) {
     cgeqpf_(info);
 }

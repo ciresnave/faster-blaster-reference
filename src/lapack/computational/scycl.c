@@ -1,10 +1,10 @@
-﻿/* scycl - Cyclic reduction for tridiagonal systems (float)
+/* scycl - Cyclic reduction for tridiagonal systems (float)
  * Solves tridiagonal system using cyclic reduction algorithm */
 #include <blas_reference.h>
 #include <stdlib.h>
 #include <string.h>
 
-LAPACK_KERNEL void scycl_(int *m, int *n, float *a, int *lda, int *shift, int *info) {
+LAPACK_KERNEL FBR_EXPORT void scycl_(int *m, int *n, float *a, int *lda, int *shift, int *info) {
   *info = 0;
 
   /* Validate parameters */

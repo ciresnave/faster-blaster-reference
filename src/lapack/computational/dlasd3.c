@@ -7,7 +7,7 @@
 #include "../../../include/blas_attributes.h"
 #include <string.h>
 
-LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
+LAPACK_KERNEL FBR_EXPORT void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
              int *ldq, double *dsigma, double *u, int *ldu, double *u2,
              int *ldu2, double *vt, int *ldvt, double *vt2, int *ldvt2,
              int *idxc, int *ctot, double *z, int *info) {
@@ -76,7 +76,7 @@ LAPACK_KERNEL void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, doubl
 }
 
 /* dlasd3: no-underscore C alias for Fortran-convention dlasd3_ */
-void dlasd3(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
+FBR_EXPORT void dlasd3(int *nl, int *nr, int *sqre, int *k, double *d, double *q,
              int *ldq, double *dsigma, double *u, int *ldu, double *u2,
              int *ldu2, double *vt, int *ldvt, double *vt2, int *ldvt2,
              int *idxc, int *ctot, double *z, int *info) {

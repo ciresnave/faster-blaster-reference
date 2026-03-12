@@ -1,6 +1,7 @@
-﻿/* DPPEQU: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DPPEQU: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void dppequ_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void dppequ_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void dppequ_(int *info)
 }
 
 /* dppequ: no-underscore C alias for Fortran-convention dppequ_ */
-void dppequ(int *info) {
+FBR_EXPORT void dppequ(int *info) {
     dppequ_(info);
 }

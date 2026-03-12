@@ -1,6 +1,7 @@
-﻿/* CHPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CHPCON: LAPACK Computational Routine - LAPACK Computational Routine */
 #include <stddef.h>
-void chpcon_(int *info)
+#include <fbr_export.h>
+FBR_EXPORT void chpcon_(int *info)
 {
     /* Stub implementation. Algorithm not yet available. */
     if (info != NULL) {
@@ -9,6 +10,6 @@ void chpcon_(int *info)
 }
 
 /* chpcon: no-underscore C alias for Fortran-convention chpcon_ */
-void chpcon(int *info) {
+FBR_EXPORT void chpcon(int *info) {
     chpcon_(info);
 }

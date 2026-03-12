@@ -1,4 +1,4 @@
-﻿/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
+/* dormtr - Multiply by orthogonal matrix from tridiagonal reduction
 /**
  * DORMTR - Apply orthogonal matrix from DSYTRD (tridiagonal reduction)
  *
@@ -16,7 +16,7 @@ extern void dormql_(char *, char *, int *, int *, int *, double *, int *, double
 extern void dormqr_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
                     int *);
 
-LAPACK_KERNEL void dormtr_(char *side, char *uplo, char *trans, int *m, int *n, double *a, int *lda, double *tau,
+LAPACK_KERNEL FBR_EXPORT void dormtr_(char *side, char *uplo, char *trans, int *m, int *n, double *a, int *lda, double *tau,
                            double *c, int *ldc, double *work, int *lwork, int *info) {
     *info = 0;
     int mm = *m;

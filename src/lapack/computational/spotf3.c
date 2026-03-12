@@ -1,10 +1,10 @@
-﻿/* spotf3 - Cholesky factorization level-3 BLAS (float, recursive variant)
+/* spotf3 - Cholesky factorization level-3 BLAS (float, recursive variant)
  * Wrapper to spotrf for compatibility
  * Uses blocked algorithm for better cache performance on large matrices */
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_KERNEL void spotf3_(const char *uplo, const int *n, float *A, const int *lda,
+LAPACK_KERNEL FBR_EXPORT void spotf3_(const char *uplo, const int *n, float *A, const int *lda,
              int *info) {
   *info = 0;
 

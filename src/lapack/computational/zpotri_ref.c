@@ -1,4 +1,5 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
+#include <fbr_export.h>
 
 /**
  * ZPOTRI - Compute matrix inverse from Cholesky factorization (double complex)
@@ -16,7 +17,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-int zpotri_ref(char uplo, int n, double _Complex *a, int lda) {
+FBR_EXPORT int zpotri_ref(char uplo, int n, double _Complex *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

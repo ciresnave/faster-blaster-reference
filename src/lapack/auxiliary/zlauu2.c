@@ -1,7 +1,7 @@
-﻿#include "../../../include/complex_math_builtins.h"
+#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-LAPACK_AUX void zlauu2_(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void zlauu2_(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
     *info = 0;
     int nn = *n, ldav = *lda;
 
@@ -37,6 +37,6 @@ LAPACK_AUX void zlauu2_(char *uplo, int *n, double _Complex *a, int *lda, int *i
 }
 
 /* zlauu2: no-underscore C alias for Fortran-convention zlauu2_ */
-void zlauu2(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
+FBR_EXPORT void zlauu2(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
     zlauu2_(uplo, n, a, lda, info);
 }

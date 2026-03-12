@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL void chetrd_(const char *uplo, int *n, float _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void chetrd_(const char *uplo, int *n, float _Complex *a, int *lda,
     float *d, float *e, float _Complex *tau, float _Complex *work, int *lwork, int *info)
 {
     (void)uplo;

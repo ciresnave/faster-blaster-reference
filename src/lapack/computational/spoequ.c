@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Positive definite matrix equilibration */
-LAPACK_KERNEL void spoequ_(const int *n, const float *A, const int *lda, float *s,
+LAPACK_KERNEL FBR_EXPORT void spoequ_(const int *n, const float *A, const int *lda, float *s,
              float *scond, float *amax, int *info) {
   int n_val = *n;
   int lda_val = *lda;
@@ -42,7 +42,7 @@ LAPACK_KERNEL void spoequ_(const int *n, const float *A, const int *lda, float *
 }
 
 /* spoequ: no-underscore C alias for Fortran-convention spoequ_ */
-void spoequ(const int *n, const float *A, const int *lda, float *s,
+FBR_EXPORT void spoequ(const int *n, const float *A, const int *lda, float *s,
              float *scond, float *amax, int *info) {
     spoequ_(n, A, lda, s, scond, amax, info);
 }
