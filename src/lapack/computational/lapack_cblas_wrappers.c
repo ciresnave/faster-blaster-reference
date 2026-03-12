@@ -952,3 +952,22 @@ FBR_EXPORT int cblas_zhptrs(int layout, int uplo, int n, int nrhs, double _Compl
     zhptrs_(&uplo_c, &n, &nrhs, ap, ipiv, b, &ldb, &info);
     return info;
 }
+
+/* hptri: Hermitian packed matrix inversion (c/z) */
+extern void chptri_(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
+extern void zhptri_(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
+
+FBR_EXPORT int cblas_chptri(int layout, int uplo, int n, float _Complex *ap, int *ipiv, float _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    chptri_(&uplo_c, &n, ap, ipiv, work, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zhptri(int layout, int uplo, int n, double _Complex *ap, int *ipiv, double _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zhptri_(&uplo_c, &n, ap, ipiv, work, &info);
+    return info;
+}
