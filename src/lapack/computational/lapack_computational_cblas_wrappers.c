@@ -465,11 +465,7 @@ FBR_EXPORT void cblas_csptri(int *info) {
 }
 
 /* csptrs */
-/* Forward declaration */
-extern void csptrs(int *info);
-FBR_EXPORT void cblas_csptrs(int *info) {
-    csptrs(info);
-}
+/* cblas_csptrs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* cstedc */
 /* Forward declaration */
@@ -2545,11 +2541,7 @@ FBR_EXPORT void cblas_zsptri(int *info) {
 }
 
 /* zsptrs */
-/* Forward declaration */
-extern void zsptrs(int *info);
-FBR_EXPORT void cblas_zsptrs(int *info) {
-    zsptrs(info);
-}
+/* cblas_zsptrs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* zstedc */
 /* Forward declaration */
