@@ -895,3 +895,22 @@ FBR_EXPORT int cblas_zsptrf(int layout, int uplo, int n, double _Complex *ap, in
     zsptrf_(&uplo_c, &n, ap, ipiv, &info);
     return info;
 }
+
+/* sptri: symmetric packed matrix inversion (c/z) */
+extern void csptri_(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
+extern void zsptri_(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
+
+FBR_EXPORT int cblas_csptri(int layout, int uplo, int n, float _Complex *ap, int *ipiv, float _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    csptri_(&uplo_c, &n, ap, ipiv, work, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zsptri(int layout, int uplo, int n, double _Complex *ap, int *ipiv, double _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zsptri_(&uplo_c, &n, ap, ipiv, work, &info);
+    return info;
+}

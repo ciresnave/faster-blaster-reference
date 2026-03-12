@@ -243,7 +243,7 @@ void cpttrs(const char *uplo, const int *n, const int *nrhs, const float *d, con
 void cspcon(int *info);
 void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void csptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
-void csptri(int *info);
+void csptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
 void csptrs(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void cstedc(int *info);
 void cstegr(int *info);
@@ -695,7 +695,7 @@ void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Co
 void zspcon(int *info);
 void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zsptrf(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
-void zsptri(int *info);
+void zsptri(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
 void zsptrs(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zstedc(int *info);
 void zstegr(int *info);
@@ -887,7 +887,7 @@ void cpttrs(const char *uplo, const int *n, const int *nrhs, const float *d, con
 void cspcon(int *info);
 void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void csptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
-void csptri(int *info);
+void csptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
 void csptrs(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void cstedc(int *info);
 void cstegr(int *info);
@@ -1339,7 +1339,7 @@ void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Co
 void zspcon(int *info);
 void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zsptrf(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
-void zsptri(int *info);
+void zsptri(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
 void zsptrs(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zstedc(int *info);
 void zstegr(int *info);
