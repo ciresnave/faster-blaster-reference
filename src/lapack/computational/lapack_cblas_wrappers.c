@@ -971,3 +971,26 @@ FBR_EXPORT int cblas_zhptri(int layout, int uplo, int n, double _Complex *ap, in
     zhptri_(&uplo_c, &n, ap, ipiv, work, &info);
     return info;
 }
+
+/* hpcon: Hermitian packed condition number estimate (c/z) */
+extern void chpcon_(char *uplo, int *n, float _Complex *ap, int *ipiv,
+    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
+extern void zhpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv,
+    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_chpcon(int layout, int uplo, int n, float _Complex *ap, int *ipiv,
+    float anorm, float *rcond, float _Complex *work, float *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    chpcon_(&uplo_c, &n, ap, ipiv, &anorm, rcond, work, rwork, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zhpcon(int layout, int uplo, int n, double _Complex *ap, int *ipiv,
+    double anorm, double *rcond, double _Complex *work, double *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zhpcon_(&uplo_c, &n, ap, ipiv, &anorm, rcond, work, rwork, &info);
+    return info;
+}

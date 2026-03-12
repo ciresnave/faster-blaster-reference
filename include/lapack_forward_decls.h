@@ -193,7 +193,7 @@ void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
 void chetrf(int *info);
 void chetri(int *info);
 void chetrs(int *info);
-void chpcon(int *info);
+void chpcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void chpev(int *n, float _Complex *a, int *lda, int *info);
 void chpevd(int *n, float _Complex *a, int *lda, int *info);
 void chpevx(int *n, float _Complex *a, int *lda, int *info);
@@ -644,7 +644,7 @@ void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
 void zhetrf(int *info);
 void zhetri(int *info);
 void zhetrs(int *info);
-void zhpcon(int *info);
+void zhpcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
 void zhpev(int *n, double _Complex *a, int *lda, int *info);
 void zhpevd(int *n, double _Complex *a, int *lda, int *info);
 void zhpevx(int *n, double _Complex *a, int *lda, int *info);
@@ -837,7 +837,7 @@ void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
 void chetrf(int *info);
 void chetri(int *info);
 void chetrs(int *info);
-void chpcon(int *info);
+void chpcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void chpev(int *n, float _Complex *a, int *lda, int *info);
 void chpevd(int *n, float _Complex *a, int *lda, int *info);
 void chpevx(int *n, float _Complex *a, int *lda, int *info);
@@ -1288,7 +1288,7 @@ void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
 void zhetrf(int *info);
 void zhetri(int *info);
 void zhetrs(int *info);
-void zhpcon(int *info);
+void zhpcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
 void zhpev(int *n, double _Complex *a, int *lda, int *info);
 void zhpevd(int *n, double _Complex *a, int *lda, int *info);
 void zhpevx(int *n, double _Complex *a, int *lda, int *info);
@@ -1484,5 +1484,6 @@ void zgeequ_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c,
 void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info);
 
 #endif
+
 
 
