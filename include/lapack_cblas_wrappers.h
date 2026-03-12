@@ -511,6 +511,21 @@ int cblas_ztbrfs(int layout, int uplo, int trans, int diag, int n, int kd, int n
     double _Complex *ab, int ldab, double _Complex *b, int ldb,
     double _Complex *x, int ldx,
     double *ferr, double *berr, double _Complex *work, double *rwork);
+/* ---- TRRFS: real triangular iterative refinement (s/d) */
+int cblas_strrfs(int layout, int uplo, int trans, int diag, int n, int nrhs,
+    float *a, int lda, float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork);
+int cblas_dtrrfs(int layout, int uplo, int trans, int diag, int n, int nrhs,
+    double *a, int lda, double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork);
+
+/* ---- TBRFS: real banded triangular iterative refinement (s/d) */
+int cblas_stbrfs(int layout, int uplo, int trans, int diag, int n, int kd, int nrhs,
+    float *ab, int ldab, float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork);
+int cblas_dtbrfs(int layout, int uplo, int trans, int diag, int n, int kd, int nrhs,
+    double *ab, int ldab, double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork);
 #ifdef __cplusplus
 }
 #endif

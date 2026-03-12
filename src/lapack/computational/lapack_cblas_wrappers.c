@@ -1353,3 +1353,79 @@ FBR_EXPORT int cblas_ztbrfs(int layout, int uplo, int trans, int diag,
             ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* Forward declarations for real TRRFS/TBRFS Fortran-convention implementations */
+extern void strrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    float *a, int *lda, float *b, int *ldb, float *x, int *ldx,
+    float *ferr, float *berr, float *work, int *iwork, int *info);
+extern void dtrrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    double *a, int *lda, double *b, int *ldb, double *x, int *ldx,
+    double *ferr, double *berr, double *work, int *iwork, int *info);
+extern void stbrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    float *ab, int *ldab, float *b, int *ldb, float *x, int *ldx,
+    float *ferr, float *berr, float *work, int *iwork, int *info);
+extern void dtbrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    double *ab, int *ldab, double *b, int *ldb, double *x, int *ldx,
+    double *ferr, double *berr, double *work, int *iwork, int *info);
+
+/* ---- TRRFS: real triangular iterative refinement (s/d) */
+FBR_EXPORT int cblas_strrfs(int layout, int uplo, int trans, int diag,
+    int n, int nrhs,
+    float *a, int lda, float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    strrfs_(&ul, &t, &dg, &n, &nrhs, a, &lda, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_dtrrfs(int layout, int uplo, int trans, int diag,
+    int n, int nrhs,
+    double *a, int lda, double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    dtrrfs_(&ul, &t, &dg, &n, &nrhs, a, &lda, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* ---- TBRFS: real banded triangular iterative refinement (s/d) */
+FBR_EXPORT int cblas_stbrfs(int layout, int uplo, int trans, int diag,
+    int n, int kd, int nrhs,
+    float *ab, int ldab, float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    stbrfs_(&ul, &t, &dg, &n, &kd, &nrhs, ab, &ldab, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_dtbrfs(int layout, int uplo, int trans, int diag,
+    int n, int kd, int nrhs,
+    double *ab, int ldab, double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    dtbrfs_(&ul, &t, &dg, &n, &kd, &nrhs, ab, &ldab, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}

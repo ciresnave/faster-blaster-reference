@@ -397,7 +397,7 @@ void dsysvx(char *fact, char *uplo, int *n, int *nrhs,
              double *rcond, double *ferr, double *berr,
              double *work, int *lwork, int *iwork, int *info);
 void dtbcon(int *info);
-void dtbrfs(int *info);
+void dtbrfs(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dtbsv(const char *uplo, const char *trans, const char *diag,
             const int *n, const int *k, const double *a, const int *lda,
             double *x, const int *incx);
@@ -414,7 +414,7 @@ void dtptri(const char *uplo, const char *diag, const int *n, double *ap, int *i
 void dtptrs(int *info);
 void dtrcon(int *info);
 void dtrevc(int *info);
-void dtrrfs(int *info);
+void dtrrfs(char *uplo, char *trans, char *diag, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dtrsm(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             double *alpha, const double *a, int *lda,
@@ -533,7 +533,7 @@ void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
              float *rcond, float *ferr, float *berr,
              float *work, int *lwork, int *iwork, int *info);
 void stbcon(int *info);
-void stbrfs(int *info);
+void stbrfs(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void stbsv(const char *uplo, const char *trans, const char *diag,
             const int *n, const int *k, const float *a, const int *lda,
             float *x, const int *incx);
@@ -550,7 +550,7 @@ void stptri(const char *uplo, const char *diag, const int *n, float *ap, int *in
 void stptrs(int *info);
 void strcon(int *info);
 void strevc(int *info);
-void strrfs(int *info);
+void strrfs(char *uplo, char *trans, char *diag, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void strsm(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             float *alpha, const float *a, int *lda,
@@ -1042,7 +1042,7 @@ void dsysvx(char *fact, char *uplo, int *n, int *nrhs,
              double *rcond, double *ferr, double *berr,
              double *work, int *lwork, int *iwork, int *info);
 void dtbcon(int *info);
-void dtbrfs(int *info);
+void dtbrfs(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dtbsv(const char *uplo, const char *trans, const char *diag,
             const int *n, const int *k, const double *a, const int *lda,
             double *x, const int *incx);
@@ -1059,7 +1059,7 @@ void dtptri(const char *uplo, const char *diag, const int *n, double *ap, int *i
 void dtptrs(int *info);
 void dtrcon(int *info);
 void dtrevc(int *info);
-void dtrrfs(int *info);
+void dtrrfs(char *uplo, char *trans, char *diag, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dtrsm(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             double *alpha, const double *a, int *lda,
@@ -1178,7 +1178,7 @@ void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
              float *rcond, float *ferr, float *berr,
              float *work, int *lwork, int *iwork, int *info);
 void stbcon(int *info);
-void stbrfs(int *info);
+void stbrfs(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void stbsv(const char *uplo, const char *trans, const char *diag,
             const int *n, const int *k, const float *a, const int *lda,
             float *x, const int *incx);
@@ -1195,7 +1195,7 @@ void stptri(const char *uplo, const char *diag, const int *n, float *ap, int *in
 void stptrs(int *info);
 void strcon(int *info);
 void strevc(int *info);
-void strrfs(int *info);
+void strrfs(char *uplo, char *trans, char *diag, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void strsm(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             float *alpha, const float *a, int *lda,
