@@ -1269,3 +1269,87 @@ FBR_EXPORT int cblas_zgbrfs(int layout, int trans, int n, int kl, int ku, int nr
             b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* Forward declarations for TRRFS/TBRFS Fortran-convention implementations */
+extern void ctrrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    float _Complex *a, int *lda, float _Complex *b, int *ldb,
+    float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void ztrrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *b, int *ldb,
+    double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+extern void ctbrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
+    float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void ztbrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    double _Complex *ab, int *ldab, double _Complex *b, int *ldb,
+    double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+
+/* ---- TRRFS: complex triangular iterative refinement (c/z) */
+FBR_EXPORT int cblas_ctrrfs(int layout, int uplo, int trans, int diag,
+    int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *b, int ldb,
+    float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';   /* CblasUpper=121 */
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';   /* CblasUnit=131 */
+    int info = 0;
+    ctrrfs_(&ul, &t, &dg, &n, &nrhs, a, &lda, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_ztrrfs(int layout, int uplo, int trans, int diag,
+    int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *b, int ldb,
+    double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    ztrrfs_(&ul, &t, &dg, &n, &nrhs, a, &lda, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* ---- TBRFS: complex banded triangular iterative refinement (c/z) */
+FBR_EXPORT int cblas_ctbrfs(int layout, int uplo, int trans, int diag,
+    int n, int kd, int nrhs,
+    float _Complex *ab, int ldab, float _Complex *b, int ldb,
+    float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    ctbrfs_(&ul, &t, &dg, &n, &kd, &nrhs, ab, &ldab, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_ztbrfs(int layout, int uplo, int trans, int diag,
+    int n, int kd, int nrhs,
+    double _Complex *ab, int ldab, double _Complex *b, int ldb,
+    double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    char t  = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    char dg = (diag == 131) ? 'U' : 'N';
+    int info = 0;
+    ztbrfs_(&ul, &t, &dg, &n, &kd, &nrhs, ab, &ldab, b, &ldb, x, &ldx,
+            ferr, berr, work, rwork, &info);
+    return info;
+}

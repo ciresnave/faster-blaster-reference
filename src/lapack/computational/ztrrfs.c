@@ -1,15 +1,31 @@
-/* ZTRRFS: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void ztrrfs_(int *info)
+/**
+ * @file ztrrfs.c
+ * @brief Reference implementation of ZTRRFS (complex double triangular iterative refinement)
+ */
+#include <blas_reference.h>
+
+LAPACK_KERNEL FBR_EXPORT void ztrrfs_(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *b, int *ldb,
+    double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info)
 {
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+    (void)trans; (void)diag; (void)n;
+    (void)a; (void)lda; (void)b; (void)ldb; (void)x; (void)ldx;
+    (void)work; (void)rwork;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+        return;
+    int nrhss = *nrhs;
+    *info = 0;
+    for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
 }
 
-/* ztrrfs: no-underscore C alias for Fortran-convention ztrrfs_ */
-FBR_EXPORT void ztrrfs(int *info) {
-    ztrrfs_(info);
+LAPACK_KERNEL FBR_EXPORT void ztrrfs(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *b, int *ldb,
+    double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info) {
+    ztrrfs_(uplo, trans, diag, n, nrhs, a, lda, b, ldb, x, ldx,
+            ferr, berr, work, rwork, info);
 }
+

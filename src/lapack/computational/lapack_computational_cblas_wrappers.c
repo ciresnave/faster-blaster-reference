@@ -481,11 +481,7 @@ FBR_EXPORT void cblas_csytri2(int *info) {
 /* cblas_ctbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ctbrfs */
-/* Forward declaration */
-extern void ctbrfs(int *info);
-FBR_EXPORT void cblas_ctbrfs(int *info) {
-    ctbrfs(info);
-}
+/* cblas_ctbrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* ctbtrs */
 /* Forward declaration */
@@ -559,11 +555,7 @@ FBR_EXPORT void cblas_ctptrs(int *info) {
 /* cblas_ctrcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ctrrfs */
-/* Forward declaration */
-extern void ctrrfs(int *info);
-FBR_EXPORT void cblas_ctrrfs(int *info) {
-    ctrrfs(info);
-}
+/* cblas_ctrrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* ctzrzf */
 /* Forward declaration */
@@ -2498,11 +2490,7 @@ FBR_EXPORT void cblas_zsytrd(int *info) {
 /* cblas_ztbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ztbrfs */
-/* Forward declaration */
-extern void ztbrfs(int *info);
-FBR_EXPORT void cblas_ztbrfs(int *info) {
-    ztbrfs(info);
-}
+/* cblas_ztbrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* ztbtrs */
 /* Forward declaration */
@@ -2576,11 +2564,7 @@ FBR_EXPORT void cblas_ztptrs(int *info) {
 /* cblas_ztrcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ztrrfs */
-/* Forward declaration */
-extern void ztrrfs(int *info);
-FBR_EXPORT void cblas_ztrrfs(int *info) {
-    ztrrfs(info);
-}
+/* cblas_ztrrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* ztzrzf */
 /* Forward declaration */
