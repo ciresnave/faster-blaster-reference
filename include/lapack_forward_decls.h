@@ -187,7 +187,7 @@ void cheevr(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int 
              float _Complex *work, int *lwork, float *rwork, int *lrwork,
              int *iwork, int *liwork, int *info);
 void chegst(int *info);
-void cherfs(int *info);
+void cherfs(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
             int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
 void chetrf(int *info);
@@ -202,7 +202,7 @@ void chpgvd(int *n, float _Complex *a, int *lda, int *info);
 void chpgvx(int *n, float _Complex *a, int *lda, int *info);
 void chpr2(const char *uplo, const int *n, const float _Complex *alpha, const float _Complex *x, const int *incx,
             const float _Complex *y, const int *incy, float _Complex *ap);
-void chprfs(int *info);
+void chprfs(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *afp, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void chptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
 void chptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
@@ -638,13 +638,14 @@ void zheevr(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int
              double _Complex *work, int *lwork, double *rwork, int *lrwork,
              int *iwork, int *liwork, int *info);
 void zhegst(int *info);
-void zherfs(int *info);
+void zherfs(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
             int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info);
 void zhetrf(int *info);
 void zhetri(int *info);
 void zhetrs(int *info);
 void zhpcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+void zhprfs(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *afp, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zhpev(int *n, double _Complex *a, int *lda, int *info);
 void zhpevd(int *n, double _Complex *a, int *lda, int *info);
 void zhpevx(int *n, double _Complex *a, int *lda, int *info);
@@ -831,7 +832,7 @@ void cheevr(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int 
              float _Complex *work, int *lwork, float *rwork, int *lrwork,
              int *iwork, int *liwork, int *info);
 void chegst(int *info);
-void cherfs(int *info);
+void cherfs(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
             int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
 void chetrf(int *info);
@@ -846,7 +847,7 @@ void chpgvd(int *n, float _Complex *a, int *lda, int *info);
 void chpgvx(int *n, float _Complex *a, int *lda, int *info);
 void chpr2(const char *uplo, const int *n, const float _Complex *alpha, const float _Complex *x, const int *incx,
             const float _Complex *y, const int *incy, float _Complex *ap);
-void chprfs(int *info);
+void chprfs(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *afp, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void chptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
 void chptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
@@ -1282,13 +1283,14 @@ void zheevr(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int
              double _Complex *work, int *lwork, double *rwork, int *lrwork,
              int *iwork, int *liwork, int *info);
 void zhegst(int *info);
-void zherfs(int *info);
+void zherfs(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zhesv(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
             int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info);
 void zhetrf(int *info);
 void zhetri(int *info);
 void zhetrs(int *info);
 void zhpcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+void zhprfs(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *afp, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zhpev(int *n, double _Complex *a, int *lda, int *info);
 void zhpevd(int *n, double _Complex *a, int *lda, int *info);
 void zhpevx(int *n, double _Complex *a, int *lda, int *info);
@@ -1484,6 +1486,7 @@ void zgeequ_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c,
 void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info);
 
 #endif
+
 
 
 

@@ -338,11 +338,7 @@ FBR_EXPORT void cblas_chegst(int *info) {
 }
 
 /* cherfs */
-/* Forward declaration */
-extern void cherfs(int *info);
-FBR_EXPORT void cblas_cherfs(int *info) {
-    cherfs(info);
-}
+/* cblas_cherfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* chetrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -350,11 +346,7 @@ FBR_EXPORT void cblas_cherfs(int *info) {
 /* cblas_chpcon is now in lapack_cblas_wrappers.c with correct signature */
 
 /* chprfs */
-/* Forward declaration */
-extern void chprfs(int *info);
-FBR_EXPORT void cblas_chprfs(int *info) {
-    chprfs(info);
-}
+/* cblas_chprfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* chptrf */
 /* cblas_chptrf is now in lapack_cblas_wrappers.c with correct signature */
@@ -2393,11 +2385,7 @@ FBR_EXPORT void cblas_zhegst(int *info) {
 }
 
 /* zherfs */
-/* Forward declaration */
-extern void zherfs(int *info);
-FBR_EXPORT void cblas_zherfs(int *info) {
-    zherfs(info);
-}
+/* cblas_zherfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* zhetrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 

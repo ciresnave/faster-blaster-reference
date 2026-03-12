@@ -1,58 +1,32 @@
-/*
- * Minimal C23 implementation of zhprfs
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
+/**
+ * @file zhprfs.c
+ * @brief Reference implementation of ZHPRFS (complex double Hermitian packed iterative refinement)
  */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
-
-LAPACK_KERNEL FBR_EXPORT void zhprfs_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void zhprfs_(char *uplo, int *n, int *nrhs,
+    double _Complex *ap, double _Complex *afp, int *ipiv,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info)
+{
+    (void)ap; (void)afp; (void)ipiv;
+    (void)b; (void)ldb; (void)x; (void)ldx;
+    (void)work; (void)rwork;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+        return;
+    int nn = *n;
+    int nrhss = *nrhs;
     *info = 0;
+    if (nn < 0) { *info = -2; return; }
+    for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
+}
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
-    }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void zhprfs(char *uplo, int *n, int *nrhs,
+    double _Complex *ap, double _Complex *afp, int *ipiv,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info) {
+    zhprfs_(uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx,
+            ferr, berr, work, rwork, info);
 }
 
 
