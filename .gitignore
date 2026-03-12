@@ -1,0 +1,61 @@
+# Build directories
+build/
+build-extended/
+build-debug/
+build-release/
+CMakeFiles/
+*.cmake
+Makefile
+
+# Compiled objects
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+*.ilk
+
+# CMake generated
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+
+# Ninja
+.ninja_log
+.ninja_deps
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Temporary/analysis files
+*.tmp
+*.bak
+*.orig
+audit_*.txt
+build_errors_*.txt
+configure_out*.txt
+
+# Python scripts (analysis, not source)
+analyze_*.py
+audit_*.py
+add_*.py
+apply_*.py
+append_*.py
+annotate_*.py
+batch_fix_*.py
+backup_*.py
