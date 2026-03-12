@@ -337,7 +337,7 @@ void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *l
 void dpotri(char *uplo, int *n, double *a, int *lda, int *info);
 void dppcon(int *info);
 void dppequ(int *info);
-void dpprfs(int *info);
+void dpprfs(char *uplo, int *n, int *nrhs, double *ap, double *afp, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
 void dppsvx(char* fact, char* uplo, int* n, int* nrhs, double* ap, double* afp, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
 void dpptrf(const char *uplo, const int *n, double *ap, int *info);
@@ -465,12 +465,12 @@ void spbtrf(const char *uplo, const int *n, const int *kd, float *ab, const int 
 void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab, float *b,
              const int *ldb, int *info);
 void spocon(int *info);
-void sporfs(int *info);
+void sporfs(char *uplo, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
 void spotri(char *uplo, int *n, float *a, int *lda, int *info);
 void sppcon(int *info);
 void sppequ(int *info);
-void spprfs(int *info);
+void spprfs(char *uplo, int *n, int *nrhs, float *ap, float *afp, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
 void sppsvx(char* fact, char* uplo, int* n, int* nrhs, float* ap, float* afp, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
 void spptrf(const char *uplo, const int *n, float *ap, int *info);
@@ -501,7 +501,7 @@ void sspevx(char *jobz, char *range, char *uplo, int *n, float *ap, float *vl, f
 void sspgv(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *info);
 void sspgvd(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
 void sspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, float *ap, float *bp, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
-void ssprfs(int *info);
+void ssprfs(char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
 void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
              int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
@@ -524,7 +524,7 @@ void ssygst(int *info);
 void ssygv(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* info);
 void ssygvd(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* iwork, int* liwork, int* info);
 void ssygvx(int* itype, char* jobz, char* range, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* ifail, int* info);
-void ssyrfs(int *info);
+void ssyrfs(char *uplo, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void ssysv(char *uplo, int *n, int *nrhs, float *a, int *lda,
             int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info);
 void ssysvx(char *fact, char *uplo, int *n, int *nrhs,
@@ -982,7 +982,7 @@ void dposv(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *l
 void dpotri(char *uplo, int *n, double *a, int *lda, int *info);
 void dppcon(int *info);
 void dppequ(int *info);
-void dpprfs(int *info);
+void dpprfs(char *uplo, int *n, int *nrhs, double *ap, double *afp, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
 void dppsv(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
 void dppsvx(char* fact, char* uplo, int* n, int* nrhs, double* ap, double* afp, char* equed, double* s, double* b, int* ldb, double* x, int* ldx, double* rcond, double* ferr, double* berr, double* work, int* iwork, int* info);
 void dpptrf(const char *uplo, const int *n, double *ap, int *info);
@@ -1110,12 +1110,12 @@ void spbtrf(const char *uplo, const int *n, const int *kd, float *ab, const int 
 void spbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs, const float *ab, const int *ldab, float *b,
              const int *ldb, int *info);
 void spocon(int *info);
-void sporfs(int *info);
+void sporfs(char *uplo, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
 void spotri(char *uplo, int *n, float *a, int *lda, int *info);
 void sppcon(int *info);
 void sppequ(int *info);
-void spprfs(int *info);
+void spprfs(char *uplo, int *n, int *nrhs, float *ap, float *afp, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sppsv(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
 void sppsvx(char* fact, char* uplo, int* n, int* nrhs, float* ap, float* afp, char* equed, float* s, float* b, int* ldb, float* x, int* ldx, float* rcond, float* ferr, float* berr, float* work, int* iwork, int* info);
 void spptrf(const char *uplo, const int *n, float *ap, int *info);
@@ -1146,7 +1146,7 @@ void sspevx(char *jobz, char *range, char *uplo, int *n, float *ap, float *vl, f
 void sspgv(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *info);
 void sspgvd(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz, float *work, int *lwork, int *iwork, int *liwork, int *info);
 void sspgvx(int *itype, char *jobz, char *range, char *uplo, int *n, float *ap, float *bp, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
-void ssprfs(int *info);
+void ssprfs(char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
 void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
              int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
@@ -1169,7 +1169,7 @@ void ssygst(int *info);
 void ssygv(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* info);
 void ssygvd(int* itype, char* jobz, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* w, float* work, int* lwork, int* iwork, int* liwork, int* info);
 void ssygvx(int* itype, char* jobz, char* range, char* uplo, int* n, float* a, int* lda, float* b, int* ldb, float* vl, float* vu, int* il, int* iu, float* abstol, int* m, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* ifail, int* info);
-void ssyrfs(int *info);
+void ssyrfs(char *uplo, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
 void ssysv(char *uplo, int *n, int *nrhs, float *a, int *lda,
             int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info);
 void ssysvx(char *fact, char *uplo, int *n, int *nrhs,

@@ -1191,11 +1191,7 @@ FBR_EXPORT void cblas_dpbrfs(int *info) {
 /* cblas_dpocon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dporfs */
-/* Forward declaration */
-extern void dporfs_(int *info);
-FBR_EXPORT void cblas_dporfs(int *info) {
-    dporfs_(info);
-}
+/* cblas_dporfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* dppcon */
 /* Forward declaration */
@@ -1207,11 +1203,7 @@ FBR_EXPORT void cblas_dppcon(int *info) {
 /* cblas_dppequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dpprfs */
-/* Forward declaration */
-extern void dpprfs(int *info);
-FBR_EXPORT void cblas_dpprfs(int *info) {
-    dpprfs(info);
-}
+/* cblas_dpprfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* cblas_dpptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1950,11 +1942,7 @@ FBR_EXPORT void cblas_spbrfs(int *info) {
 /* cblas_spoequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sporfs */
-/* Forward declaration */
-extern void sporfs(int *info);
-FBR_EXPORT void cblas_sporfs(int *info) {
-    sporfs(info);
-}
+/* cblas_sporfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* sppcon */
 /* Forward declaration */
@@ -1966,11 +1954,7 @@ FBR_EXPORT void cblas_sppcon(int *info) {
 /* cblas_sppequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* spprfs */
-/* Forward declaration */
-extern void spprfs(int *info);
-FBR_EXPORT void cblas_spprfs(int *info) {
-    spprfs(info);
-}
+/* cblas_spprfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* cblas_spptrf -- now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2002,11 +1986,7 @@ FBR_EXPORT void cblas_sspcon(int *info) {
 }
 
 /* ssprfs */
-/* Forward declaration */
-extern void ssprfs(int *info);
-FBR_EXPORT void cblas_ssprfs(int *info) {
-    ssprfs(info);
-}
+/* cblas_ssprfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* sstedc */
 /* Forward declaration */
@@ -2076,11 +2056,7 @@ FBR_EXPORT void cblas_ssygst(int *info) {
 }
 
 /* ssyrfs */
-/* Forward declaration */
-extern void ssyrfs(int *info);
-FBR_EXPORT void cblas_ssyrfs(int *info) {
-    ssyrfs(info);
-}
+/* cblas_ssyrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* ssytrf_aa */
 /* Forward declaration */

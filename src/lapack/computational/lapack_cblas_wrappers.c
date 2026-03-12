@@ -1429,3 +1429,89 @@ FBR_EXPORT int cblas_dtbrfs(int layout, int uplo, int trans, int diag,
             ferr, berr, work, iwork, &info);
     return info;
 }
+
+/* ===== BATCH 21: PORFS/PPRFS/SYRFS/SPRFS (real float/double positive-definite/symmetric RFS) ===== */
+extern void sporfs_(char*, int*, int*, float*, int*, float*, int*, float*, int*, float*, int*, float*, float*, float*, int*, int*);
+extern void dporfs_(char*, int*, int*, double*, int*, double*, int*, double*, int*, double*, int*, double*, double*, double*, int*, int*);
+extern void spprfs_(char*, int*, int*, float*, float*, float*, int*, float*, int*, float*, float*, float*, int*, int*);
+extern void dpprfs_(char*, int*, int*, double*, double*, double*, int*, double*, int*, double*, double*, double*, int*, int*);
+extern void ssyrfs_(char*, int*, int*, float*, int*, float*, int*, int*, float*, int*, float*, int*, float*, float*, float*, int*, int*);
+extern void ssprfs_(char*, int*, int*, float*, float*, int*, float*, int*, float*, int*, float*, float*, float*, int*, int*);
+
+/* sporfs */
+FBR_EXPORT int cblas_sporfs(int layout, int uplo, int n, int nrhs,
+    float *a, int lda, float *af, int ldaf,
+    float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    sporfs_(&ul, &n, &nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* dporfs */
+FBR_EXPORT int cblas_dporfs(int layout, int uplo, int n, int nrhs,
+    double *a, int lda, double *af, int ldaf,
+    double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    dporfs_(&ul, &n, &nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* spprfs */
+FBR_EXPORT int cblas_spprfs(int layout, int uplo, int n, int nrhs,
+    float *ap, float *afp,
+    float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    spprfs_(&ul, &n, &nrhs, ap, afp, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* dpprfs */
+FBR_EXPORT int cblas_dpprfs(int layout, int uplo, int n, int nrhs,
+    double *ap, double *afp,
+    double *b, int ldb, double *x, int ldx,
+    double *ferr, double *berr, double *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    dpprfs_(&ul, &n, &nrhs, ap, afp, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* ssyrfs */
+FBR_EXPORT int cblas_ssyrfs(int layout, int uplo, int n, int nrhs,
+    float *a, int lda, float *af, int ldaf, int *ipiv,
+    float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    ssyrfs_(&ul, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
+
+/* ssprfs */
+FBR_EXPORT int cblas_ssprfs(int layout, int uplo, int n, int nrhs,
+    float *ap, float *afp, int *ipiv,
+    float *b, int ldb, float *x, int ldx,
+    float *ferr, float *berr, float *work, int *iwork) {
+    (void)layout;
+    char ul = (uplo == 121) ? 'U' : 'L';
+    int info = 0;
+    ssprfs_(&ul, &n, &nrhs, ap, afp, ipiv, b, &ldb, x, &ldx,
+            ferr, berr, work, iwork, &info);
+    return info;
+}
