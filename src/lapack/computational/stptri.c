@@ -1,15 +1,79 @@
-/* STPTRI: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void stptri_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+#include <blas_reference.h>
+
+/* STPTRI_ - In-place inversion of float-precision triangular packed matrix */
+/* Upper packed: AP[j*(j+1)/2+i] = T[i,j] for i<=j */
+/* Lower packed: AP[j*(2n-j-1)/2+(i-j)] = T[i,j] for i>=j */
+LAPACK_KERNEL FBR_EXPORT void stptri_(const char *uplo, const char *diag,
+    const int *n, float *ap, int *info) {
+    int n_val = *n;
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    int is_unit  = (diag[0] == 'U' || diag[0] == 'u');
+    *info = 0;
+    if (n_val < 0) { *info = -3; return; }
+    if (n_val == 0) return;
+
+    if (!is_lower) {
+        /* Upper: process columns right to left, rows top-down within each column */
+        for (int j = n_val-1; j >= 0; j--) {
+            int jj = j*(j+1)/2 + j;  /* diagonal index */
+            float ajj_inv;
+            if (!is_unit) {
+                if (ap[jj] == (float)0) { *info = j+1; return; }
+                ap[jj] = (float)1 / ap[jj];
+                ajj_inv = ap[jj];
+            } else {
+                ajj_inv = (float)1;
+            }
+            for (int i = j-1; i >= 0; i--) {
+                int ii = i*(i+1)/2 + i;
+                /* T^-1[i,j] = -(1/T[i,i]) * (T[i,j]*T^-1[j,j] + sum_k T[i,k]*T^-1[k,j]) */
+                float s = ap[j*(j+1)/2+i] * ajj_inv;  /* k=j term */
+                for (int k = i+1; k < j; k++) {
+                    /* AP[k*(k+1)/2+i] = T[i,k] (col k<j, not yet inverted) */
+                    /* AP[j*(j+1)/2+k] = T^-1[k,j] (computed, row k>i, bottom-up in col j) */
+                    s += ap[k*(k+1)/2+i] * ap[j*(j+1)/2+k];
+                }
+                if (!is_unit) {
+                    /* ap[ii] = T^-1[i,i] (col i < j already processed) */
+                    ap[j*(j+1)/2+i] = -s * ap[ii];
+                } else {
+                    ap[j*(j+1)/2+i] = -s;
+                }
+            }
+        }
+    } else {
+        /* Lower: process columns left to right, rows bottom-up within each column */
+        for (int j = 0; j < n_val; j++) {
+            int jstart = j*(2*n_val-j-1)/2;  /* start of column j */
+            float ljj_inv;
+            if (!is_unit) {
+                if (ap[jstart] == (float)0) { *info = j+1; return; }
+                ap[jstart] = (float)1 / ap[jstart];
+                ljj_inv = ap[jstart];
+            } else {
+                ljj_inv = (float)1;
+            }
+            for (int i = n_val-1; i > j; i--) {
+                int istart = i*(2*n_val-i-1)/2;
+                /* T^-1[i,j] = -(1/T[i,i]) * (T[i,j]*T^-1[j,j] + sum_k T[i,k]*T^-1[k,j]) */
+                float s = ap[jstart+(i-j)] * ljj_inv;  /* k=j term */
+                for (int k = j+1; k < i; k++) {
+                    int kstart = k*(2*n_val-k-1)/2;
+                    /* AP[kstart+(i-k)] = T[i,k] (col k>j, not yet processed) */
+                    /* AP[jstart+(k-j)] = T^-1[k,j] (computed, row k<i, bottom-up in col j) */
+                    s += ap[kstart+(i-k)] * ap[jstart+(k-j)];
+                }
+                if (!is_unit) {
+                    /* AP[istart] = T[i,i] (col i>j, not yet processed -> original) */
+                    ap[jstart+(i-j)] = -s / ap[istart];
+                } else {
+                    ap[jstart+(i-j)] = -s;
+                }
+            }
+        }
     }
 }
 
-/* stptri: no-underscore C alias for Fortran-convention stptri_ */
-FBR_EXPORT void stptri(int *info) {
-    stptri_(info);
+FBR_EXPORT void stptri(const char *uplo, const char *diag, const int *n, float *ap, int *info) {
+    stptri_(uplo, diag, n, ap, info);
 }

@@ -610,12 +610,7 @@ FBR_EXPORT void cblas_ctgsyl(int *info) {
 /* ctpcon */
 /* cblas_ctpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* ctptri */
-/* Forward declaration */
-extern void ctptri(int *info);
-FBR_EXPORT void cblas_ctptri(int *info) {
-    ctptri(info);
-}
+/* ctptri — now implemented in lapack_cblas_wrappers.c */
 
 /* ctptrs */
 /* Forward declaration */
@@ -1494,12 +1489,7 @@ FBR_EXPORT void cblas_dtprfs(char uplo, char trans, char diag, int n, int nrhs, 
     dtprfs(&_uplo, &_trans, &_diag, &_n, &_nrhs, ap, b, &_ldb, x, ldx, ferr, berr, work, &_lwork, iwork, info);
 }
 
-/* dtptri */
-/* Forward declaration */
-extern void dtptri(int *info);
-FBR_EXPORT void cblas_dtptri(int *info) {
-    dtptri(info);
-}
+/* dtptri — now implemented in lapack_cblas_wrappers.c */
 
 /* dtptrs */
 /* Forward declaration */
@@ -2282,12 +2272,7 @@ FBR_EXPORT void cblas_stprfs(char uplo, char trans, char diag, int n, int nrhs, 
     stprfs(&_uplo, &_trans, &_diag, &_n, &_nrhs, ap, b, &_ldb, x, ldx, ferr, berr, work, &_lwork, iwork, info);
 }
 
-/* stptri */
-/* Forward declaration */
-extern void stptri(int *info);
-FBR_EXPORT void cblas_stptri(int *info) {
-    stptri(info);
-}
+/* stptri — now implemented in lapack_cblas_wrappers.c */
 
 /* stptrs */
 /* Forward declaration */
@@ -2702,12 +2687,7 @@ FBR_EXPORT void cblas_ztgsyl(int *info) {
 /* ztpcon */
 /* cblas_ztpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
-/* ztptri */
-/* Forward declaration */
-extern void ztptri(int *info);
-FBR_EXPORT void cblas_ztptri(int *info) {
-    ztptri(info);
-}
+/* ztptri — now implemented in lapack_cblas_wrappers.c */
 
 /* ztptrs */
 /* Forward declaration */

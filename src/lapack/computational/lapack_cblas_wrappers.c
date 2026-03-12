@@ -837,3 +837,42 @@ FBR_EXPORT int cblas_zpptri(int layout, int uplo, int n, double _Complex *ap) {
     zpptri_(&uplo_c, &n, ap, &info);
     return info;
 }
+
+/* tptri: triangular packed inversion (d/s/c/z) */
+extern void stptri_(const char *uplo, const char *diag, const int *n, float *ap, int *info);
+extern void dtptri_(const char *uplo, const char *diag, const int *n, double *ap, int *info);
+extern void ctptri_(const char *uplo, const char *diag, const int *n, float _Complex *ap, int *info);
+extern void ztptri_(const char *uplo, const char *diag, const int *n, double _Complex *ap, int *info);
+
+FBR_EXPORT int cblas_stptri(int layout, int uplo, int diag, int n, float *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    char diag_c = (diag == 132) ? 'U' : 'N';
+    int info = 0;
+    stptri_(&uplo_c, &diag_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_dtptri(int layout, int uplo, int diag, int n, double *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    char diag_c = (diag == 132) ? 'U' : 'N';
+    int info = 0;
+    dtptri_(&uplo_c, &diag_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_ctptri(int layout, int uplo, int diag, int n, float _Complex *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    char diag_c = (diag == 132) ? 'U' : 'N';
+    int info = 0;
+    ctptri_(&uplo_c, &diag_c, &n, ap, &info);
+    return info;
+}
+FBR_EXPORT int cblas_ztptri(int layout, int uplo, int diag, int n, double _Complex *ap) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    char diag_c = (diag == 132) ? 'U' : 'N';
+    int info = 0;
+    ztptri_(&uplo_c, &diag_c, &n, ap, &info);
+    return info;
+}
