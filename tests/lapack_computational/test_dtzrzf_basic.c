@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void dtzrzf_(int *info);
+extern void dtzrzf_(int * m, int * n, double * a, int * lda, double * tau, double * work, int * lwork, int * info);
 
 static void test_dtzrzf_basic(void) {
     TEST_SUITE("dtzrzf_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        dtzrzf_(&info);
+        dtzrzf_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "dtzrzf_ smoke test (n=0)");
     }

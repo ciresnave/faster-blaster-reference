@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void dsygst_(int *info);
+extern void dsygst_(int * itype, char * uplo, int * n, double * a, int * lda, const double * b, int * ldb, int * info);
 
 static void test_dsygst_basic(void) {
     TEST_SUITE("dsygst_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        dsygst_(&info);
+        dsygst_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "dsygst_ smoke test (n=0)");
     }

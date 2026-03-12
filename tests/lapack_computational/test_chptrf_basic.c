@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void chptrf_(int *info);
+extern void chptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
 
 static void test_chptrf_basic(void) {
     TEST_SUITE("chptrf_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        chptrf_(&info);
+        chptrf_(NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "chptrf_ smoke test (n=0)");
     }

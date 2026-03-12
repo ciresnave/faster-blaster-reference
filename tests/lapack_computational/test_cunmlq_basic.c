@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cunmlq_(int *info);
+extern void cunmlq_(char * side, char * trans, int * m, int * n, int * k, const float _Complex * a, int * lda, const float _Complex * tau, float _Complex * c, int * ldc, float _Complex * work, int * lwork, int * info);
 
 static void test_cunmlq_basic(void) {
     TEST_SUITE("cunmlq_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        cunmlq_(&info);
+        cunmlq_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "cunmlq_ smoke test (n=0)");
     }

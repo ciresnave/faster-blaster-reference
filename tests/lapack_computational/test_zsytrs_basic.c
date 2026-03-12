@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zsytrs_(int *info);
+extern void zsytrs_(char * uplo, int * n, int * nrhs, double _Complex * a, int * lda, int * ipiv, double _Complex * b, int * ldb, int * info);
 
 static void test_zsytrs_basic(void) {
     TEST_SUITE("zsytrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zsytrs_(&info);
+        zsytrs_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zsytrs_ smoke test (n=0)");
     }

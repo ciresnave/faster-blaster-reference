@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cpbequ_(int *info);
+extern void cpbequ_(char * uplo, int * n, int * kd, float _Complex * ab, int * ldab, float * s, float * scond, float * amax, int * info);
 
 static void test_cpbequ_basic(void) {
     TEST_SUITE("cpbequ_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        cpbequ_(&info);
+        cpbequ_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "cpbequ_ smoke test (n=0)");
     }

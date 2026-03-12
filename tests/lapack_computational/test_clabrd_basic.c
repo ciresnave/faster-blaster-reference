@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void clabrd_(int *info);
+extern void clabrd_(int * m, int * n, int * nb, float _Complex * a, int * lda, float * d, float * e, float _Complex * tauq, float _Complex * taup, float _Complex * x, int * ldx, float _Complex * y, int * ldy);
 
 static void test_clabrd_basic(void) {
     TEST_SUITE("clabrd_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        clabrd_(&info);
+        clabrd_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "clabrd_ smoke test (n=0)");
     }

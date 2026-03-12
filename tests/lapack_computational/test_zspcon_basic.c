@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zspcon_(int *info);
+extern void zspcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, int *info);
 
 static void test_zspcon_basic(void) {
     TEST_SUITE("zspcon_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zspcon_(&info);
+        zspcon_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zspcon_ smoke test (n=0)");
     }

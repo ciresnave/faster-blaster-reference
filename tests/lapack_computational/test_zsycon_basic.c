@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zsycon_(int *info);
+extern void zsycon_(char * uplo, int * n, double _Complex * a, int * lda, int * ipiv, double * anorm, double * rcond, double _Complex * work, int * info);
 
 static void test_zsycon_basic(void) {
     TEST_SUITE("zsycon_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zsycon_(&info);
+        zsycon_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zsycon_ smoke test (n=0)");
     }

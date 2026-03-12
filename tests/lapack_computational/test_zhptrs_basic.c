@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zhptrs_(int *info);
+extern void zhptrs_(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 
 static void test_zhptrs_basic(void) {
     TEST_SUITE("zhptrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zhptrs_(&info);
+        zhptrs_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zhptrs_ smoke test (n=0)");
     }

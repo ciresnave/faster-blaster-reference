@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void dorgl2_(int *info);
+extern void dorgl2_(int * m, int * n, int * k, double * a, int * lda, const double * tau, double * work, int * info);
 
 static void test_dorgl2_basic(void) {
     TEST_SUITE("dorgl2_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        dorgl2_(&info);
+        dorgl2_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "dorgl2_ smoke test (n=0)");
     }

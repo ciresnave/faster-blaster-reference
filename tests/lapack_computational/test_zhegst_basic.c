@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zhegst_(int *info);
+extern void zhegst_(int * itype, char * uplo, int * n, double _Complex * a, int * lda, const double _Complex * b, int * ldb, int * info);
 
 static void test_zhegst_basic(void) {
     TEST_SUITE("zhegst_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zhegst_(&info);
+        zhegst_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zhegst_ smoke test (n=0)");
     }

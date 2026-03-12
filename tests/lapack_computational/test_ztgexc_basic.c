@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void ztgexc_(int *info);
+extern void ztgexc_(int * wantq, int * wantz, int * n, double _Complex * a, int * lda, double _Complex * b, int * ldb, double _Complex * q, int * ldq, double _Complex * z, int * ldz, int * ifst, int * ilst, int * info);
 
 static void test_ztgexc_basic(void) {
     TEST_SUITE("ztgexc_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        ztgexc_(&info);
+        ztgexc_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "ztgexc_ smoke test (n=0)");
     }

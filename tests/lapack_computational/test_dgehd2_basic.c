@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void dgehd2_(int *info);
+extern void dgehd2_(int * n, int * ilo, int * ihi, double * a, int * lda, double * tau, double * work, int * info);
 
 static void test_dgehd2_basic(void) {
     TEST_SUITE("dgehd2_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        dgehd2_(&info);
+        dgehd2_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "dgehd2_ smoke test (n=0)");
     }

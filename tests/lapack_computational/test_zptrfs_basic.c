@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zptrfs_(int *info);
+extern void zptrfs_(char *uplo, int *n, int *nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 
 static void test_zptrfs_basic(void) {
     TEST_SUITE("zptrfs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zptrfs_(&info);
+        zptrfs_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zptrfs_ smoke test (n=0)");
     }

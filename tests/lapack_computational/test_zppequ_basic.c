@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zppequ_(int *info);
+extern void zppequ_(char * uplo, int * n, double _Complex * ap, double * s, double * scond, double * amax, int * info);
 
 static void test_zppequ_basic(void) {
     TEST_SUITE("zppequ_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        zppequ_(&info);
+        zppequ_(NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "zppequ_ smoke test (n=0)");
     }

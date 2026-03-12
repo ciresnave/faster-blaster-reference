@@ -2,7 +2,7 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void ctrevc_(char *side, char *howmny, int *select, int *n, float _Complex *t, int *ldt, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, int *mm, int *m, float _Complex *work, int *info);
+extern void ctrevc_(char *side, char *howmny, int *select, int *n, const float _Complex *t, int *ldt, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, int *mm, int *m, float _Complex *work, float *rwork, int *info);
 
 static void test_ctrevc_basic(void) {
     TEST_SUITE("ctrevc_ basic");
@@ -18,7 +18,7 @@ static void test_ctrevc_basic(void) {
     int _iv5 = 0;
     int _iv6 = 0;
     int _iv7 = 0;
-    ctrevc_(&_cv0, &_cv1, &_iv0, &_iv1, NULL, &_iv2, NULL, &_iv3, NULL, &_iv4, &_iv5, &_iv6, NULL, &_iv7);
+    ctrevc_(&_cv0, &_cv1, &_iv0, &_iv1, NULL, &_iv2, NULL, &_iv3, NULL, &_iv4, &_iv5, &_iv6, NULL, NULL, &_iv7);
     ASSERT_TRUE(1, "ctrevc_ smoke test (n=0)");
     }
 }

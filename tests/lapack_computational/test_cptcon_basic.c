@@ -2,14 +2,14 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cptcon_(int *info);
+extern void cptcon_(int * n, float * d, float _Complex * e, float * anorm, float * rcond, float * rwork, int * info);
 
 static void test_cptcon_basic(void) {
     TEST_SUITE("cptcon_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
     int info = 0;
-        cptcon_(&info);
+        cptcon_(NULL, NULL, NULL, NULL, NULL, NULL, &info);
     (void)info; /* info may be non-zero for degenerate n=0 input */
     ASSERT_TRUE(1, "cptcon_ smoke test (n=0)");
     }
