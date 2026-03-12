@@ -2,23 +2,15 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zgetri_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void zgetri_(int *n, double _Complex *a, int *lda, const int *ipiv, double _Complex *work, int *lwork, int *info);
 
 static void test_zgetri_basic(void) {
     TEST_SUITE("zgetri_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 0;
-    int lda = 1;
-    int ldvl = 1;
-    int ldvr = 1;
-    int lwork = 1;
-    double rwork[1] = {0.0};
-    int info = 0;
-        zgetri_(&jobvl, &jobvr, &n, NULL, &lda, NULL, NULL, &ldvl, NULL, &ldvr, NULL, &lwork, rwork, &info);
-    ASSERT_TRUE(info == 0, "zgetri_ smoke test (n=0)");
+    int n0=0,lda0=1,lwork0=1; int ipiv0[1]={0}; int info0=0;
+    zgetri_(&n0,NULL,&lda0,ipiv0,NULL,&lwork0,&info0);;
+    ASSERT_TRUE(info0 == 0, "zgetri_ smoke test (n=0)");
     }
 }
 

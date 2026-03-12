@@ -2,24 +2,15 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void zgetrs_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void zgetrs_(const char *trans, int *n, int *nrhs, const double _Complex *a, int *lda, const int *ipiv, double _Complex *b, int *ldb, int *info);
 
 static void test_zgetrs_basic(void) {
     TEST_SUITE("zgetrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 0;
-    int lda = 1;
-    int ldvl = 1;
-    int ldvr = 1;
-    int lwork = 1;
-    double rwork[1] = {0.0};
-    int info = 0;
-        zgetrs_(&jobvl, &jobvr, &n, NULL, &lda, NULL, NULL, &ldvl, NULL, &ldvr, NULL, &lwork, rwork, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "zgetrs_ smoke test (n=0)");
+    char tr='N'; int n0=0,nrhs0=0,lda0=1,ldb0=1; int ipiv0[1]={0}; int info0=0;
+    zgetrs_(&tr,&n0,&nrhs0,NULL,&lda0,ipiv0,NULL,&ldb0,&info0);;
+    ASSERT_TRUE(info0 == 0, "zgetrs_ smoke test (n=0)");
     }
 }
 

@@ -2,23 +2,15 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cgetri_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void cgetri_(int *n, float _Complex *a, int *lda, const int *ipiv, float _Complex *work, int *lwork, int *info);
 
 static void test_cgetri_basic(void) {
     TEST_SUITE("cgetri_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 0;
-    int lda = 1;
-    int ldvl = 1;
-    int ldvr = 1;
-    int lwork = 1;
-    float rwork[1] = {0.0f};
-    int info = 0;
-        cgetri_(&jobvl, &jobvr, &n, NULL, &lda, NULL, NULL, &ldvl, NULL, &ldvr, NULL, &lwork, rwork, &info);
-    ASSERT_TRUE(info == 0, "cgetri_ smoke test (n=0)");
+    int n0=0,lda0=1,lwork0=1; int ipiv0[1]={0}; int info0=0;
+    cgetri_(&n0,NULL,&lda0,ipiv0,NULL,&lwork0,&info0);;
+    ASSERT_TRUE(info0 == 0, "cgetri_ smoke test (n=0)");
     }
 }
 
