@@ -1104,3 +1104,99 @@ FBR_EXPORT int cblas_zhprfs(int layout, int uplo, int n, int nrhs,
             b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* syrfs: complex symmetric iterative refinement (c/z) */
+extern void csyrfs_(char *uplo, int *n, int *nrhs,
+    float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv,
+    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zsyrfs_(char *uplo, int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+FBR_EXPORT int cblas_csyrfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    csyrfs_(&uplo_c, &n, &nrhs, a, &lda, af, &ldaf, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zsyrfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zsyrfs_(&uplo_c, &n, &nrhs, a, &lda, af, &ldaf, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* porfs: complex positive definite iterative refinement (c/z) */
+extern void cporfs_(char *uplo, int *n, int *nrhs,
+    float _Complex *a, int *lda, float _Complex *af, int *ldaf,
+    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zporfs_(char *uplo, int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *af, int *ldaf,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+FBR_EXPORT int cblas_cporfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    cporfs_(&uplo_c, &n, &nrhs, a, &lda, af, &ldaf,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zporfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zporfs_(&uplo_c, &n, &nrhs, a, &lda, af, &ldaf,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* pprfs: complex PD packed iterative refinement (c/z) */
+extern void cpprfs_(char *uplo, int *n, int *nrhs,
+    float _Complex *ap, float _Complex *afp,
+    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zpprfs_(char *uplo, int *n, int *nrhs,
+    double _Complex *ap, double _Complex *afp,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+FBR_EXPORT int cblas_cpprfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *ap, float _Complex *afp,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    cpprfs_(&uplo_c, &n, &nrhs, ap, afp,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zpprfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *ap, double _Complex *afp,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zpprfs_(&uplo_c, &n, &nrhs, ap, afp,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}

@@ -422,6 +422,37 @@ FBR_EXPORT int cblas_cptcon(int n, const float *d, const float_complex *e, float
 FBR_EXPORT int cblas_zptcon(int n, const double *d, const double_complex *e, double anorm, double *rcond, double *rwork,
                             int *info);
 
+/* ---- SYRFS: complex symmetric iterative refinement (c/z) ---- */
+FBR_EXPORT int cblas_csyrfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zsyrfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork);
+
+/* ---- PORFS: complex PD iterative refinement (c/z) ---- */
+FBR_EXPORT int cblas_cporfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zporfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork);
+
+/* ---- PPRFS: complex PD packed iterative refinement (c/z) ---- */
+FBR_EXPORT int cblas_cpprfs(int layout, int uplo, int n, int nrhs,
+    float _Complex *ap, float _Complex *afp,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork);
+FBR_EXPORT int cblas_zpprfs(int layout, int uplo, int n, int nrhs,
+    double _Complex *ap, double _Complex *afp,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork);
+
+
 /* ---- HERFS: Hermitian full matrix iterative refinement (c/z) ---- */
 FBR_EXPORT int cblas_cherfs(int layout, int uplo, int n, int nrhs,
     float _Complex *a, int lda, float _Complex *af, int ldaf, int *ipiv,
