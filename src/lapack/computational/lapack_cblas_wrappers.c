@@ -1200,3 +1200,72 @@ FBR_EXPORT int cblas_zpprfs(int layout, int uplo, int n, int nrhs,
             b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* Forward declarations for GERFS/GBRFS Fortran-convention implementations */
+extern void cgerfs_(char *trans, int *n, int *nrhs,
+    float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv,
+    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zgerfs_(char *trans, int *n, int *nrhs,
+    double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+extern void cgbrfs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
+    float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv,
+    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
+extern void zgbrfs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
+    double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv,
+    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+
+/* ---- GERFS: complex general iterative refinement (c/z) */
+FBR_EXPORT int cblas_cgerfs(int layout, int trans, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    /* CblasNoTrans=111->'N', CblasTrans=113->'T', CblasConjTrans=112->'C' */
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    cgerfs_(&t, &n, &nrhs, a, &lda, af, &ldaf, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_zgerfs(int layout, int trans, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    zgerfs_(&t, &n, &nrhs, a, &lda, af, &ldaf, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+/* ---- GBRFS: complex banded general iterative refinement (c/z) */
+FBR_EXPORT int cblas_cgbrfs(int layout, int trans, int n, int kl, int ku, int nrhs,
+    float _Complex *ab, int ldab, float _Complex *afb, int ldafb, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork) {
+    (void)layout;
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    cgbrfs_(&t, &n, &kl, &ku, &nrhs, ab, &ldab, afb, &ldafb, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}
+
+FBR_EXPORT int cblas_zgbrfs(int layout, int trans, int n, int kl, int ku, int nrhs,
+    double _Complex *ab, int ldab, double _Complex *afb, int ldafb, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork) {
+    (void)layout;
+    char t = (trans == 112) ? 'C' : (trans == 113) ? 'T' : 'N';
+    int info = 0;
+    zgbrfs_(&t, &n, &kl, &ku, &nrhs, ab, &ldab, afb, &ldafb, ipiv,
+            b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+    return info;
+}

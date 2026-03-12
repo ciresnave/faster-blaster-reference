@@ -473,6 +473,25 @@ FBR_EXPORT int cblas_zhprfs(int layout, int uplo, int n, int nrhs,
     double _Complex *b, int ldb, double _Complex *x, int ldx,
     double *ferr, double *berr, double _Complex *work, double *rwork);
 
+/* ---- GERFS: complex general iterative refinement (c/z) */
+int cblas_cgerfs(int layout, int trans, int n, int nrhs,
+    float _Complex *a, int lda, float _Complex *af, int ldaf, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork);
+int cblas_zgerfs(int layout, int trans, int n, int nrhs,
+    double _Complex *a, int lda, double _Complex *af, int ldaf, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork);
+
+/* ---- GBRFS: complex banded general iterative refinement (c/z) */
+int cblas_cgbrfs(int layout, int trans, int n, int kl, int ku, int nrhs,
+    float _Complex *ab, int ldab, float _Complex *afb, int ldafb, int *ipiv,
+    float _Complex *b, int ldb, float _Complex *x, int ldx,
+    float *ferr, float *berr, float _Complex *work, float *rwork);
+int cblas_zgbrfs(int layout, int trans, int n, int kl, int ku, int nrhs,
+    double _Complex *ab, int ldab, double _Complex *afb, int ldafb, int *ipiv,
+    double _Complex *b, int ldb, double _Complex *x, int ldx,
+    double *ferr, double *berr, double _Complex *work, double *rwork);
 #ifdef __cplusplus
 }
 #endif

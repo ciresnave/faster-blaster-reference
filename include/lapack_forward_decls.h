@@ -106,7 +106,7 @@ void cbdsqr(int *info);
 void cgbcon(int *info);
 void cgbequ(int *info);
 void cgbmvx();
-void cgbrfs(int *info);
+void cgbrfs(char *trans, int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgbsv(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb,
             int *info);
 void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
@@ -139,7 +139,7 @@ void cgeql2(int *info);
 void cgeqlf(int *info);
 void cgeqp3(int *info);
 void cgeqpf(int *info);
-void cgerfs(int *info);
+void cgerfs(char *trans, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgerq2(int *info);
 void cgerqf(int *info);
 void cgesvx(char* fact, char* trans, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, int* ipiv, char* equed, float* r, float* c, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
@@ -559,7 +559,7 @@ void stzrzf(int *info);
 void zbdsqr(int *info);
 void zgbcon(int *info);
 void zgbequ(int *info);
-void zgbrfs(int *info);
+void zgbrfs(char *trans, int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgbsv(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, int *ipiv, double _Complex *b,
             int *ldb, int *info);
 void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
@@ -590,7 +590,7 @@ void zgeql2(int *info);
 void zgeqlf(int *info);
 void zgeqp3(int *info);
 void zgeqpf(int *info);
-void zgerfs(int *info);
+void zgerfs(char *trans, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgerq2(int *info);
 void zgerqf(int *info);
 void zgesvx(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
@@ -751,7 +751,7 @@ void cbdsqr(int *info);
 void cgbcon(int *info);
 void cgbequ(int *info);
 void cgbmvx();
-void cgbrfs(int *info);
+void cgbrfs(char *trans, int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgbsv(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb,
             int *info);
 void cgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
@@ -784,7 +784,7 @@ void cgeql2(int *info);
 void cgeqlf(int *info);
 void cgeqp3(int *info);
 void cgeqpf(int *info);
-void cgerfs(int *info);
+void cgerfs(char *trans, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *af, int *ldaf, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *ferr, float *berr, float _Complex *work, float *rwork, int *info);
 void cgerq2(int *info);
 void cgerqf(int *info);
 void cgesvx(char* fact, char* trans, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, int* ipiv, char* equed, float* r, float* c, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
@@ -1204,7 +1204,7 @@ void stzrzf(int *info);
 void zbdsqr(int *info);
 void zgbcon(int *info);
 void zgbequ(int *info);
-void zgbrfs(int *info);
+void zgbrfs(char *trans, int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgbsv(int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, int *ipiv, double _Complex *b,
             int *ldb, int *info);
 void zgbsvx(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs,
@@ -1235,7 +1235,7 @@ void zgeql2(int *info);
 void zgeqlf(int *info);
 void zgeqp3(int *info);
 void zgeqpf(int *info);
-void zgerfs(int *info);
+void zgerfs(char *trans, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
 void zgerq2(int *info);
 void zgerqf(int *info);
 void zgesvx(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
