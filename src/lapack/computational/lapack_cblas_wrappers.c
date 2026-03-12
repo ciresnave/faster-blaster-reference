@@ -914,3 +914,22 @@ FBR_EXPORT int cblas_zsptri(int layout, int uplo, int n, double _Complex *ap, in
     zsptri_(&uplo_c, &n, ap, ipiv, work, &info);
     return info;
 }
+
+/* hptrf: Hermitian packed LDL^H factorization (c/z) */
+extern void chptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
+extern void zhptrf_(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
+
+FBR_EXPORT int cblas_chptrf(int layout, int uplo, int n, float _Complex *ap, int *ipiv) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    chptrf_(&uplo_c, &n, ap, ipiv, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zhptrf(int layout, int uplo, int n, double _Complex *ap, int *ipiv) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zhptrf_(&uplo_c, &n, ap, ipiv, &info);
+    return info;
+}
