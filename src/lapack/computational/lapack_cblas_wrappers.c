@@ -876,3 +876,22 @@ FBR_EXPORT int cblas_ztptri(int layout, int uplo, int diag, int n, double _Compl
     ztptri_(&uplo_c, &diag_c, &n, ap, &info);
     return info;
 }
+
+/* sptrf: symmetric packed LDL^T factorization (c/z) */
+extern void csptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
+extern void zsptrf_(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
+
+FBR_EXPORT int cblas_csptrf(int layout, int uplo, int n, float _Complex *ap, int *ipiv) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    csptrf_(&uplo_c, &n, ap, ipiv, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zsptrf(int layout, int uplo, int n, double _Complex *ap, int *ipiv) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zsptrf_(&uplo_c, &n, ap, ipiv, &info);
+    return info;
+}
