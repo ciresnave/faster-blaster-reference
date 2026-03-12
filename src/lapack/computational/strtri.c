@@ -35,14 +35,14 @@ LAPACK_KERNEL FBR_EXPORT void strtri_(const char *uplo, const char *diag, const 
         }
         A[j + j * lda_val] = 1.0f / A[j + j * lda_val];
       }
-      float ajj = A[j + j * lda_val];
-
+      /* A[j,j] == 1/T[j,j] now (non-unit) or original 1.0 (unit) */
       for (int i = j + 1; i < nn; i++) {
         float sum = 0.0f;
         for (int k = j; k < i; k++) {
           sum -= A[i + k * lda_val] * A[k + j * lda_val];
         }
-        A[i + j * lda_val] = sum / ajj;
+        /* Divide by original T[i,i] (not yet processed) */
+        A[i + j * lda_val] = is_unit ? sum : sum / A[i + i * lda_val];
       }
     }
   } else {
@@ -55,14 +55,14 @@ LAPACK_KERNEL FBR_EXPORT void strtri_(const char *uplo, const char *diag, const 
         }
         A[j + j * lda_val] = 1.0f / A[j + j * lda_val];
       }
-      float ajj = A[j + j * lda_val];
-
+      /* A[j,j] == 1/T[j,j] now (non-unit) or original 1.0 (unit) */
       for (int i = j - 1; i >= 0; i--) {
         float sum = 0.0f;
         for (int k = i + 1; k <= j; k++) {
           sum -= A[i + k * lda_val] * A[k + j * lda_val];
         }
-        A[i + j * lda_val] = sum / ajj;
+        /* Divide by original T[i,i] (not yet processed in this direction) */
+        A[i + j * lda_val] = is_unit ? sum : sum / A[i + i * lda_val];
       }
     }
   }
