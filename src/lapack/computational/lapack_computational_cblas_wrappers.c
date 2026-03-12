@@ -800,16 +800,18 @@ FBR_EXPORT void cblas_dgehd2(int *info) {
 
 /* dgelq2 */
 /* Forward declaration */
-extern void dgelq2(int *info);
-FBR_EXPORT void cblas_dgelq2(int *info) {
-    dgelq2(info);
+extern void dgelq2(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info);
+FBR_EXPORT void cblas_dgelq2(int m, int n, double *A, int lda, double *tau, double *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    dgelq2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* dgeql2 */
 /* Forward declaration */
-extern void dgeql2(int *info);
-FBR_EXPORT void cblas_dgeql2(int *info) {
-    dgeql2(info);
+extern void dgeql2(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info);
+FBR_EXPORT void cblas_dgeql2(int m, int n, double *A, int lda, double *tau, double *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    dgeql2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* dgeqlf */
@@ -825,9 +827,10 @@ FBR_EXPORT void cblas_dgeqlf(int m, int n, double *A, int lda, double *tau, doub
 
 /* dgerq2 */
 /* Forward declaration */
-extern void dgerq2(int *info);
-FBR_EXPORT void cblas_dgerq2(int *info) {
-    dgerq2(info);
+extern void dgerq2(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info);
+FBR_EXPORT void cblas_dgerq2(int m, int n, double *A, int lda, double *tau, double *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    dgerq2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* dggesx */
@@ -1588,16 +1591,18 @@ FBR_EXPORT void cblas_sgehd2(int *info) {
 
 /* sgelq2 */
 /* Forward declaration */
-extern void sgelq2(int *info);
-FBR_EXPORT void cblas_sgelq2(int *info) {
-    sgelq2(info);
+extern void sgelq2(int *m, int *n, float *A, int *lda, float *tau, float *work, int *info);
+FBR_EXPORT void cblas_sgelq2(int m, int n, float *A, int lda, float *tau, float *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    sgelq2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* sgeql2 */
 /* Forward declaration */
-extern void sgeql2(int *info);
-FBR_EXPORT void cblas_sgeql2(int *info) {
-    sgeql2(info);
+extern void sgeql2(int *m, int *n, float *A, int *lda, float *tau, float *work, int *info);
+FBR_EXPORT void cblas_sgeql2(int m, int n, float *A, int lda, float *tau, float *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    sgeql2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* sgeqlf */
@@ -1613,9 +1618,10 @@ FBR_EXPORT void cblas_sgeqlf(int m, int n, float *A, int lda, float *tau, float 
 
 /* sgerq2 */
 /* Forward declaration */
-extern void sgerq2(int *info);
-FBR_EXPORT void cblas_sgerq2(int *info) {
-    sgerq2(info);
+extern void sgerq2(int *m, int *n, float *A, int *lda, float *tau, float *work, int *info);
+FBR_EXPORT void cblas_sgerq2(int m, int n, float *A, int lda, float *tau, float *work, int *info) {
+    int _m = m, _n = n, _lda = lda;
+    sgerq2(&_m, &_n, A, &_lda, tau, work, info);
 }
 
 /* sggesx */

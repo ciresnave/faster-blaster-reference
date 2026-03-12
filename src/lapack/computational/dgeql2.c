@@ -1,15 +1,41 @@
-/* DGEQL2: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void dgeql2_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
+#include <blas_reference.h>
+
+/* DGEQL2 - Unblocked QL factorization (double precision). */
+LAPACK_KERNEL FBR_EXPORT void dgeql2_(int *m, int *n, double *A, int *lda, double *tau,
+    double *work, int *info) {
+    int m_val = *m, n_val = *n, lda_val = *lda;
+    int minmn = (m_val < n_val) ? m_val : n_val;
+    *info = 0;
+    if (m_val <= 0 || n_val <= 0) return;
+
+    for (int k = minmn - 1; k >= 0; k--) {
+        int row = m_val - minmn + k;
+        int col = n_val - minmn + k;
+        double alpha = A[row + col*lda_val];
+        double norm = 0.0;
+        for (int i = 0; i < row; i++) norm += A[i + col*lda_val] * A[i + col*lda_val];
+        norm = sqrt(norm);
+
+        if (norm == 0.0 && alpha >= 0.0) { tau[k] = 0.0; continue; }
+
+        double sigma = (alpha < 0.0) ? sqrt(alpha*alpha + norm*norm)
+                                     : -sqrt(alpha*alpha + norm*norm);
+        tau[k] = (sigma - alpha) / sigma;
+        double inv = 1.0 / (alpha - sigma);
+        for (int i = 0; i < row; i++) A[i + col*lda_val] *= inv;
+        A[row + col*lda_val] = sigma;
+
+        for (int j = 0; j < col; j++) {
+            double beta = A[row + j*lda_val];
+            for (int i = 0; i < row; i++) beta += A[i + col*lda_val] * A[i + j*lda_val];
+            beta *= tau[k];
+            A[row + j*lda_val] -= beta;
+            for (int i = 0; i < row; i++) A[i + j*lda_val] -= beta * A[i + col*lda_val];
+        }
     }
+    (void)work;
 }
 
-/* dgeql2: no-underscore C alias for Fortran-convention dgeql2_ */
-FBR_EXPORT void dgeql2(int *info) {
-    dgeql2_(info);
+FBR_EXPORT void dgeql2(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info) {
+    dgeql2_(m, n, A, lda, tau, work, info);
 }

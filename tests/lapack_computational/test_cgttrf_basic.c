@@ -2,16 +2,16 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cgttrf_(int *info);
+extern void cgttrf_(int *n, float _Complex *dl, float _Complex *d,
+    float _Complex *du, float _Complex *du2, int *ipiv, int *info);
 
 static void test_cgttrf_basic(void) {
     TEST_SUITE("cgttrf_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    int info = 0;
-        cgttrf_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cgttrf_ smoke test (n=0)");
+        int n = 0, info = 0;
+        cgttrf_(&n, NULL, NULL, NULL, NULL, NULL, &info);
+        ASSERT_TRUE(1, "cgttrf_ smoke test (n=0)");
     }
 }
 

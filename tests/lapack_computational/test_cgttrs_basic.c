@@ -2,16 +2,18 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cgttrs_(int *info);
+extern void cgttrs_(const char *trans, const int *n, const int *nrhs,
+    float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *du2,
+    const int *ipiv, float _Complex *B, const int *ldb, int *info);
 
 static void test_cgttrs_basic(void) {
     TEST_SUITE("cgttrs_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    int info = 0;
-        cgttrs_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cgttrs_ smoke test (n=0)");
+        char trans = 'N';
+        int n = 0, nrhs = 0, ldb = 1, info = 0;
+        cgttrs_(&trans, &n, &nrhs, NULL, NULL, NULL, NULL, NULL, NULL, &ldb, &info);
+        ASSERT_TRUE(1, "cgttrs_ smoke test (n=0)");
     }
 }
 

@@ -1,17 +1,16 @@
-/* Test for sgelq2_ - smoke test (n=0 quick-return) */
+/* Test for sgelq2_ - smoke test (m=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void sgelq2_(int *info);
+extern void sgelq2_(int *m, int *n, float *A, int *lda, float *tau, float *work, int *info);
 
 static void test_sgelq2_basic(void) {
     TEST_SUITE("sgelq2_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("Smoke test m=0 quick-return");
     {
-    int info = 0;
-        sgelq2_(&info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "sgelq2_ smoke test (n=0)");
+        int m = 0, n = 0, lda = 1, info = 0;
+        sgelq2_(&m, &n, NULL, &lda, NULL, NULL, &info);
+        ASSERT_TRUE(1, "sgelq2_ smoke test (m=0)");
     }
 }
 
