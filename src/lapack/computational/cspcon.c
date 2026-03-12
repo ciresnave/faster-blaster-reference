@@ -1,15 +1,41 @@
-/* CSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void cspcon_(int *info)
+/**
+ * @file cspcon.c
+ * @brief Reference implementation of CSPCON (complex float symmetric packed condition estimate)
+ */
+#include <blas_reference.h>
+#include <math.h>
+
+extern void csptrs_(char *uplo, int *n, int *nrhs,
+    float _Complex *ap, int *ipiv,
+    float _Complex *b, int *ldb, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void cspcon_(char *uplo, int *n, float _Complex *ap, int *ipiv,
+    float *anorm, float *rcond, float _Complex *work, int *info)
 {
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+        return;
+    int nn = *n;
+    *info = 0;
+    *rcond = 0.0f;
+    if (nn < 0) { *info = -2; return; }
+    if (nn == 0) { *rcond = 1.0f; return; }
+    if (*anorm <= 0.0f) return;
+    int one = 1;
+    int info2 = 0;
+    float _Complex *x = work;
+    for (int i = 0; i < nn; i++) x[i] = 0.0f;
+    x[0] = 1.0f;
+    csptrs_(uplo, &nn, &one, ap, ipiv, x, &nn, &info2);
+    if (info2 != 0) return;
+    float ainvnorm = 0.0f;
+    for (int i = 0; i < nn; i++) ainvnorm += cabsf(x[i]);
+    if (ainvnorm == 0.0f) return;
+    *rcond = 1.0f / ((*anorm) * ainvnorm);
+    if (*rcond > 1.0f) *rcond = 1.0f;
 }
 
-/* cspcon: no-underscore C alias for Fortran-convention cspcon_ */
-FBR_EXPORT void cspcon(int *info) {
-    cspcon_(info);
+LAPACK_KERNEL FBR_EXPORT void cspcon(char *uplo, int *n, float _Complex *ap, int *ipiv,
+    float *anorm, float *rcond, float _Complex *work, int *info) {
+    cspcon_(uplo, n, ap, ipiv, anorm, rcond, work, info);
 }
+

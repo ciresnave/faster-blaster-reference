@@ -1,15 +1,41 @@
-/* ZSPCON: LAPACK Computational Routine - LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-FBR_EXPORT void zspcon_(int *info)
+/**
+ * @file zspcon.c
+ * @brief Reference implementation of ZSPCON (complex double symmetric packed condition estimate)
+ */
+#include <blas_reference.h>
+#include <math.h>
+
+extern void zsptrs_(char *uplo, int *n, int *nrhs,
+    double _Complex *ap, int *ipiv,
+    double _Complex *b, int *ldb, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void zspcon_(char *uplo, int *n, double _Complex *ap, int *ipiv,
+    double *anorm, double *rcond, double _Complex *work, int *info)
 {
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+        return;
+    int nn = *n;
+    *info = 0;
+    *rcond = 0.0;
+    if (nn < 0) { *info = -2; return; }
+    if (nn == 0) { *rcond = 1.0; return; }
+    if (*anorm <= 0.0) return;
+    int one = 1;
+    int info2 = 0;
+    double _Complex *x = work;
+    for (int i = 0; i < nn; i++) x[i] = 0.0;
+    x[0] = 1.0;
+    zsptrs_(uplo, &nn, &one, ap, ipiv, x, &nn, &info2);
+    if (info2 != 0) return;
+    double ainvnorm = 0.0;
+    for (int i = 0; i < nn; i++) ainvnorm += cabs(x[i]);
+    if (ainvnorm == 0.0) return;
+    *rcond = 1.0 / ((*anorm) * ainvnorm);
+    if (*rcond > 1.0) *rcond = 1.0;
 }
 
-/* zspcon: no-underscore C alias for Fortran-convention zspcon_ */
-FBR_EXPORT void zspcon(int *info) {
-    zspcon_(info);
+LAPACK_KERNEL FBR_EXPORT void zspcon(char *uplo, int *n, double _Complex *ap, int *ipiv,
+    double *anorm, double *rcond, double _Complex *work, int *info) {
+    zspcon_(uplo, n, ap, ipiv, anorm, rcond, work, info);
 }
+

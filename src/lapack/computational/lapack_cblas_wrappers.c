@@ -994,3 +994,49 @@ FBR_EXPORT int cblas_zhpcon(int layout, int uplo, int n, double _Complex *ap, in
     zhpcon_(&uplo_c, &n, ap, ipiv, &anorm, rcond, work, rwork, &info);
     return info;
 }
+
+/* spcon: symmetric packed condition number estimate (c/z) */
+extern void cspcon_(char *uplo, int *n, float _Complex *ap, int *ipiv,
+    float *anorm, float *rcond, float _Complex *work, int *info);
+extern void zspcon_(char *uplo, int *n, double _Complex *ap, int *ipiv,
+    double *anorm, double *rcond, double _Complex *work, int *info);
+
+FBR_EXPORT int cblas_cspcon(int layout, int uplo, int n, float _Complex *ap, int *ipiv,
+    float anorm, float *rcond, float _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    cspcon_(&uplo_c, &n, ap, ipiv, &anorm, rcond, work, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zspcon(int layout, int uplo, int n, double _Complex *ap, int *ipiv,
+    double anorm, double *rcond, double _Complex *work) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zspcon_(&uplo_c, &n, ap, ipiv, &anorm, rcond, work, &info);
+    return info;
+}
+
+/* ppcon: positive definite packed condition number estimate (c/z) */
+extern void cppcon_(char *uplo, int *n, float _Complex *ap,
+    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
+extern void zppcon_(char *uplo, int *n, double _Complex *ap,
+    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
+
+FBR_EXPORT int cblas_cppcon(int layout, int uplo, int n, float _Complex *ap,
+    float anorm, float *rcond, float _Complex *work, float *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    cppcon_(&uplo_c, &n, ap, &anorm, rcond, work, rwork, &info);
+    return info;
+}
+FBR_EXPORT int cblas_zppcon(int layout, int uplo, int n, double _Complex *ap,
+    double anorm, double *rcond, double _Complex *work, double *rwork) {
+    (void)layout;
+    char uplo_c = (uplo == 122) ? 'L' : 'U';
+    int info = 0;
+    zppcon_(&uplo_c, &n, ap, &anorm, rcond, work, rwork, &info);
+    return info;
+}

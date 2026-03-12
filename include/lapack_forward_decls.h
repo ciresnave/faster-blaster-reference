@@ -222,7 +222,7 @@ void cpoequ(int *info);
 void cporfs(int *info);
 void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info);
 void cposvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
-void cppcon(int *info);
+void cppcon(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void cppequ(int *info);
 void cpprfs(int *info);
 void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
@@ -240,7 +240,7 @@ void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *berr, float _Complex *work, int *info);
 void cpttrf(int *n, float *d, float _Complex *e, int *info);
 void cpttrs(const char *uplo, const int *n, const int *nrhs, const float *d, const float _Complex *e, float _Complex *B, const int *ldb, int *info);
-void cspcon(int *info);
+void cspcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, int *info);
 void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void csptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
 void csptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
@@ -673,7 +673,7 @@ void zpoequ(int *info);
 void zporfs(int *info);
 void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
 void zposvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
-void zppcon(int *info);
+void zppcon(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
 void zppequ(int *info);
 void zpprfs(int *info);
 void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
@@ -692,7 +692,7 @@ void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
 void zpttrf(int *n, double *d, double _Complex *e, int *info);
 void zpttrs(const char *uplo, const int *n, const int *nrhs, const double *d, const double _Complex *e, double _Complex *B, const int *ldb, int *info);
 void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr);
-void zspcon(int *info);
+void zspcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, int *info);
 void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zsptrf(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
 void zsptri(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
@@ -866,7 +866,7 @@ void cpoequ(int *info);
 void cporfs(int *info);
 void cposv(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info);
 void cposvx(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
-void cppcon(int *info);
+void cppcon(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void cppequ(int *info);
 void cpprfs(int *info);
 void cppsv(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
@@ -884,7 +884,7 @@ void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
              float *berr, float _Complex *work, int *info);
 void cpttrf(int *n, float *d, float _Complex *e, int *info);
 void cpttrs(const char *uplo, const int *n, const int *nrhs, const float *d, const float _Complex *e, float _Complex *B, const int *ldb, int *info);
-void cspcon(int *info);
+void cspcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, int *info);
 void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
 void csptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
 void csptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info);
@@ -1317,7 +1317,7 @@ void zpoequ(int *info);
 void zporfs(int *info);
 void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
 void zposvx(char* fact, char* uplo, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
-void zppcon(int *info);
+void zppcon(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond, double _Complex *work, double *rwork, int *info);
 void zppequ(int *info);
 void zpprfs(int *info);
 void zppsv(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
@@ -1336,7 +1336,7 @@ void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
 void zpttrf(int *n, double *d, double _Complex *e, int *info);
 void zpttrs(const char *uplo, const int *n, const int *nrhs, const double *d, const double _Complex *e, double _Complex *B, const int *ldb, int *info);
 void zrot(const int *n_ptr, double _Complex *zx, const int *incx_ptr, double _Complex *zy, const int *incy_ptr, const double *c_ptr, const double _Complex *s_ptr);
-void zspcon(int *info);
+void zspcon(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work, int *info);
 void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
 void zsptrf(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
 void zsptri(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
@@ -1484,6 +1484,7 @@ void zgeequ_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c,
 void sgetrf_(int *m, int *n, float *a, int *lda, int *ipiv, int *info);
 
 #endif
+
 
 
 
