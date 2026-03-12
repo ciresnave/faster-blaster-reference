@@ -1,15 +1,23 @@
-/* CTPCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CTPCON: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void ctpcon_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* ctpcon_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void ctpcon_(char * norm, char * uplo, char * diag, int * n, float _Complex * ap, float * rcond, float _Complex * work, float * rwork, int * info) {
+    (void)norm;
+    (void)uplo;
+    (void)diag;
+    (void)n;
+    (void)ap;
+    (void)rcond;
+    (void)work;
+    (void)rwork;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* ctpcon: no-underscore C alias for Fortran-convention ctpcon_ */
-FBR_EXPORT void ctpcon(int *info) {
-    ctpcon_(info);
+/* ctpcon: C alias for Fortran-convention ctpcon_ */
+FBR_EXPORT void ctpcon(char * norm, char * uplo, char * diag, int * n, float _Complex * ap, float * rcond, float _Complex * work, float * rwork, int * info) {
+    ctpcon_(norm, uplo, diag, n, ap, rcond, work, rwork, info);
 }

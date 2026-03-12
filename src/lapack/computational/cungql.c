@@ -1,15 +1,23 @@
-/* CUNGQL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNGQL: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void cungql_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* cungql_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void cungql_(int * m, int * n, int * k, float _Complex * a, int * lda, const float _Complex * tau, float _Complex * work, int * lwork, int * info) {
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)a;
+    (void)lda;
+    (void)tau;
+    (void)work;
+    (void)lwork;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* cungql: no-underscore C alias for Fortran-convention cungql_ */
-FBR_EXPORT void cungql(int *info) {
-    cungql_(info);
+/* cungql: C alias for Fortran-convention cungql_ */
+FBR_EXPORT void cungql(int * m, int * n, int * k, float _Complex * a, int * lda, const float _Complex * tau, float _Complex * work, int * lwork, int * info) {
+    cungql_(m, n, k, a, lda, tau, work, lwork, info);
 }

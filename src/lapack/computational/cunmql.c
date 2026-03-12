@@ -1,15 +1,27 @@
-/* CUNMQL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* CUNMQL: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void cunmql_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* cunmql_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void cunmql_(char * side, char * trans, int * m, int * n, int * k, const float _Complex * a, int * lda, const float _Complex * tau, float _Complex * c, int * ldc, float _Complex * work, int * lwork, int * info) {
+    (void)side;
+    (void)trans;
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)a;
+    (void)lda;
+    (void)tau;
+    (void)c;
+    (void)ldc;
+    (void)work;
+    (void)lwork;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* cunmql: no-underscore C alias for Fortran-convention cunmql_ */
-FBR_EXPORT void cunmql(int *info) {
-    cunmql_(info);
+/* cunmql: C alias for Fortran-convention cunmql_ */
+FBR_EXPORT void cunmql(char * side, char * trans, int * m, int * n, int * k, const float _Complex * a, int * lda, const float _Complex * tau, float _Complex * c, int * ldc, float _Complex * work, int * lwork, int * info) {
+    cunmql_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
 }

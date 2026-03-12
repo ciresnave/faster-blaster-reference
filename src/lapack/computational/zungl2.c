@@ -1,15 +1,22 @@
-/* ZUNGL2: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNGL2: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void zungl2_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* zungl2_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void zungl2_(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * info) {
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)a;
+    (void)lda;
+    (void)tau;
+    (void)work;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* zungl2: no-underscore C alias for Fortran-convention zungl2_ */
-FBR_EXPORT void zungl2(int *info) {
-    zungl2_(info);
+/* zungl2: C alias for Fortran-convention zungl2_ */
+FBR_EXPORT void zungl2(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * info) {
+    zungl2_(m, n, k, a, lda, tau, work, info);
 }

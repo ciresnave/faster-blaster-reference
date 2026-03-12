@@ -543,6 +543,16 @@ FBR_EXPORT int cblas_cgtrfs(int layout, int trans, int n, int nrhs, float _Compl
 FBR_EXPORT int cblas_zgtrfs(int layout, int trans, int n, int nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
 FBR_EXPORT int cblas_cptrfs(int layout, int uplo, int n, int nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int ldb, float _Complex *x, int ldx, float *ferr, float *berr, float _Complex *work, float *rwork);
 FBR_EXPORT int cblas_zptrfs(int layout, int uplo, int n, int nrhs, double *d, double _Complex *e, double *df, double _Complex *ef, double _Complex *b, int ldb, double _Complex *x, int ldx, double *ferr, double *berr, double _Complex *work, double *rwork);
+
+/* Generated null stub declarations */
+FBR_EXPORT void cblas_dlarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, double * v, int ldv, double * t, int ldt, double * c, int ldc, double * work, int ldwork);
+FBR_EXPORT void cblas_slaqps(int layout, int m, int n, int offset, int nb, int * kb, float * a, int lda, int * jpvt, float * tau, float * vn1, float * vn2, float * auxv, float * f, int ldf);
+FBR_EXPORT void cblas_slarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, float * v, int ldv, float * t, int ldt, float * c, int ldc, float * work, int ldwork);
+FBR_EXPORT int cblas_ssyequb(int layout, int uplo, int n, float * a, int lda, float * s, float * scond, float * amax, float * work);
+FBR_EXPORT int cblas_dsyequb(int layout, int uplo, int n, double * a, int lda, double * s, double * scond, double * amax, double * work);
+FBR_EXPORT int cblas_cheequb(int layout, int uplo, int n, const float_complex * a, int lda, float * s, float * scond, float * amax, float_complex * work);
+FBR_EXPORT int cblas_zheequb(int layout, int uplo, int n, double_complex * a, int lda, double * s, double * scond, double * amax, double_complex * work);
+
 #ifdef __cplusplus
 }
 #endif

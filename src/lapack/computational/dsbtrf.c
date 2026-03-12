@@ -1,15 +1,19 @@
-/* DSBTRF: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DSBTRF: LAPACK Computational Routine */
 #include <stddef.h>
 #include <fbr_export.h>
-FBR_EXPORT void dsbtrf_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* dsbtrf_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void dsbtrf_(char * uplo, int * n, int * kd, double * ab, int * ldab, int * info) {
+    (void)uplo;
+    (void)n;
+    (void)kd;
+    (void)ab;
+    (void)ldab;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* dsbtrf: no-underscore C alias for Fortran-convention dsbtrf_ */
-FBR_EXPORT void dsbtrf(int *info) {
-    dsbtrf_(info);
+/* dsbtrf: C alias for Fortran-convention dsbtrf_ */
+FBR_EXPORT void dsbtrf(char * uplo, int * n, int * kd, double * ab, int * ldab, int * info) {
+    dsbtrf_(uplo, n, kd, ab, ldab, info);
 }

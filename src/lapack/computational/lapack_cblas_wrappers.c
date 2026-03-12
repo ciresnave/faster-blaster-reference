@@ -1635,3 +1635,114 @@ FBR_EXPORT int cblas_zptrfs(int layout, int uplo, int n, int nrhs,
             ferr, berr, work, rwork, &info);
     return info;
 }
+
+/* ===== BATCH GENERATED: 7 null stubs (not-yet-implemented) ===== */
+
+FBR_EXPORT void cblas_dlarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, double * v, int ldv, double * t, int ldt, double * c, int ldc, double * work, int ldwork) {
+    (void)layout;
+    (void)side;
+    (void)trans;
+    (void)direct;
+    (void)storev;
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)v;
+    (void)ldv;
+    (void)t;
+    (void)ldt;
+    (void)c;
+    (void)ldc;
+    (void)work;
+    (void)ldwork;
+}
+
+FBR_EXPORT void cblas_slaqps(int layout, int m, int n, int offset, int nb, int * kb, float * a, int lda, int * jpvt, float * tau, float * vn1, float * vn2, float * auxv, float * f, int ldf) {
+    (void)layout;
+    (void)m;
+    (void)n;
+    (void)offset;
+    (void)nb;
+    (void)kb;
+    (void)a;
+    (void)lda;
+    (void)jpvt;
+    (void)tau;
+    (void)vn1;
+    (void)vn2;
+    (void)auxv;
+    (void)f;
+    (void)ldf;
+}
+
+FBR_EXPORT void cblas_slarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, float * v, int ldv, float * t, int ldt, float * c, int ldc, float * work, int ldwork) {
+    (void)layout;
+    (void)side;
+    (void)trans;
+    (void)direct;
+    (void)storev;
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)v;
+    (void)ldv;
+    (void)t;
+    (void)ldt;
+    (void)c;
+    (void)ldc;
+    (void)work;
+    (void)ldwork;
+}
+
+FBR_EXPORT int cblas_ssyequb(int layout, int uplo, int n, float * a, int lda, float * s, float * scond, float * amax, float * work) {
+    (void)layout;
+    (void)uplo;
+    (void)n;
+    (void)a;
+    (void)lda;
+    (void)s;
+    (void)scond;
+    (void)amax;
+    (void)work;
+    return -999; /* Not yet implemented */
+}
+
+FBR_EXPORT int cblas_dsyequb(int layout, int uplo, int n, double * a, int lda, double * s, double * scond, double * amax, double * work) {
+    (void)layout;
+    (void)uplo;
+    (void)n;
+    (void)a;
+    (void)lda;
+    (void)s;
+    (void)scond;
+    (void)amax;
+    (void)work;
+    return -999; /* Not yet implemented */
+}
+
+FBR_EXPORT int cblas_cheequb(int layout, int uplo, int n, const float_complex * a, int lda, float * s, float * scond, float * amax, float_complex * work) {
+    (void)layout;
+    (void)uplo;
+    (void)n;
+    (void)a;
+    (void)lda;
+    (void)s;
+    (void)scond;
+    (void)amax;
+    (void)work;
+    return -999; /* Not yet implemented */
+}
+
+FBR_EXPORT int cblas_zheequb(int layout, int uplo, int n, double_complex * a, int lda, double * s, double * scond, double * amax, double_complex * work) {
+    (void)layout;
+    (void)uplo;
+    (void)n;
+    (void)a;
+    (void)lda;
+    (void)s;
+    (void)scond;
+    (void)amax;
+    (void)work;
+    return -999; /* Not yet implemented */
+}
+

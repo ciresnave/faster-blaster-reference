@@ -1,15 +1,20 @@
-/* DPTCON: LAPACK Computational Routine - LAPACK Computational Routine */
+/* DPTCON: LAPACK Computational Routine */
 #include <stddef.h>
 #include <fbr_export.h>
-FBR_EXPORT void dptcon_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* dptcon_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void dptcon_(int * n, double * d, double * e, double * anorm, double * rcond, double * work, int * info) {
+    (void)n;
+    (void)d;
+    (void)e;
+    (void)anorm;
+    (void)rcond;
+    (void)work;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* dptcon: no-underscore C alias for Fortran-convention dptcon_ */
-FBR_EXPORT void dptcon(int *info) {
-    dptcon_(info);
+/* dptcon: C alias for Fortran-convention dptcon_ */
+FBR_EXPORT void dptcon(int * n, double * d, double * e, double * anorm, double * rcond, double * work, int * info) {
+    dptcon_(n, d, e, anorm, rcond, work, info);
 }

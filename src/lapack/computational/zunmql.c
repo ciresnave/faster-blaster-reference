@@ -1,15 +1,27 @@
-/* ZUNMQL: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNMQL: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void zunmql_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* zunmql_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void zunmql_(char * side, char * trans, int * m, int * n, int * k, const double _Complex * a, int * lda, const double _Complex * tau, double _Complex * c, int * ldc, double _Complex * work, int * lwork, int * info) {
+    (void)side;
+    (void)trans;
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)a;
+    (void)lda;
+    (void)tau;
+    (void)c;
+    (void)ldc;
+    (void)work;
+    (void)lwork;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* zunmql: no-underscore C alias for Fortran-convention zunmql_ */
-FBR_EXPORT void zunmql(int *info) {
-    zunmql_(info);
+/* zunmql: C alias for Fortran-convention zunmql_ */
+FBR_EXPORT void zunmql(char * side, char * trans, int * m, int * n, int * k, const double _Complex * a, int * lda, const double _Complex * tau, double _Complex * c, int * ldc, double _Complex * work, int * lwork, int * info) {
+    zunmql_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
 }

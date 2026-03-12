@@ -1,15 +1,23 @@
-/* ZUNGRQ: LAPACK Computational Routine - LAPACK Computational Routine */
+/* ZUNGRQ: LAPACK Computational Routine */
 #include <stddef.h>
+#include <complex.h>
 #include <fbr_export.h>
-FBR_EXPORT void zungrq_(int *info)
-{
-    /* Stub implementation. Algorithm not yet available. */
-    if (info != NULL) {
-        *info = -999;  /* Not yet implemented */
-    }
+
+/* zungrq_: Fortran-convention LAPACK stub (not yet implemented) */
+FBR_EXPORT void zungrq_(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * lwork, int * info) {
+    (void)m;
+    (void)n;
+    (void)k;
+    (void)a;
+    (void)lda;
+    (void)tau;
+    (void)work;
+    (void)lwork;
+    (void)info;
+    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* zungrq: no-underscore C alias for Fortran-convention zungrq_ */
-FBR_EXPORT void zungrq(int *info) {
-    zungrq_(info);
+/* zungrq: C alias for Fortran-convention zungrq_ */
+FBR_EXPORT void zungrq(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * lwork, int * info) {
+    zungrq_(m, n, k, a, lda, tau, work, lwork, info);
 }
