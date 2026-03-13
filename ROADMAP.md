@@ -1,6 +1,6 @@
 ﻿# faster-blaster-reference — Implementation Roadmap
 
-**Last Updated**: 2025-07-09
+**Last Updated**: 2025-07-10
 **Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (3,442 operations + ~27 pending additions)
 
 ---
@@ -20,18 +20,18 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 | **Sparse BLAS + Preconditioners + 2:4** (Sec 3-5) | 236        | ~164                       | ~72                     | ~70%           |
 | **Unified Linear Algebra** (Sec 6)                | 3          | 3 (BF16/FP16 via FP32)     | 0                       | **100%**       |
 | **BLAS-Like Extensions** (Sec 7a)                 | 180        | ~210 (178+32 cblas)        | ~0 major               | **~100%+**     |
-| **Tensor Fusion** (Sec 7b)                        | 52         | ~37                        | ~15                     | ~71%           |
+| **Tensor Fusion** (Sec 7b)                        | 52         | ~48                        | ~4                      | ~92%           |
 | **WMMA Primitives** (Sec 7c)                      | 32         | **32**                     | **0**                   | **100%**       |
 | **Extended Math** (Sec 8)                         | 120        | ~128 typed + 33 aliases    | 0                       | **100%+**      |
 | **Random Number Generation** (Sec 8b)             | 48         | ~48 typed + 14 aliases     | 0                       | **100%+**      |
-| **FFT** (Sec 9)                                   | 68         | ~47                        | ~21                     | ~69%           |
-| **Tensor Operations** (Sec 10)                    | 40         | ~37 (incl. CP/Tucker)      | ~3                      | ~92%           |
-| **Parallel Primitives** (Sec 11)                  | 70         | 109 (incl. typed variants) | 0 major gaps            | **~100%+**     |
+| **FFT** (Sec 9)                                   | 68         | ~54                        | ~14                     | ~79%           |
+| **Tensor Operations** (Sec 10)                    | 40         | ~35 (incl. CP/Tucker)      | ~5                      | ~87%           |
+| **Parallel Primitives** (Sec 11)                  | 70         | 109 (incl. typed variants) | 16 (Thrust-style)       | **~100%+**     |
 | **Collective Communications** (Sec 12)            | 15         | **15**                     | **0**                   | **100%**       |
 | **Deep Learning Primitives** (Sec 13)             | 100        | **~115 unique (100%+)**    | **0**                   | **100%+**      |
 | **Data Fitting & Statistics** (Sec 14)            | 48         | 48                         | 0                       | **100%**       |
 | **Data Analytics & ML** (Sec 15)                  | 50         | 50                         | 0                       | **100%**       |
-| **Low-Precision GEMM & Quantization** (Sec 16)    | 30         | 37 (incl. FP8/INT4)        | 0                       | **100%+**      |
+| **Low-Precision GEMM & Quantization** (Sec 16)    | 30         | 45 (incl. FP8/INT4)        | 0                       | **100%+**      |
 | **Geometric Deep Learning** (Sec 17)              | 20         | 20                         | 0                       | **100%**       |
 | **Computational Chemistry** (Sec 18)              | 15         | 15                         | 0                       | **100%**       |
 | **ScaLAPACK**                                     | 588        | **~423**                   | **~165**                | **~72%**       |
@@ -152,12 +152,12 @@ Every section of FASTER-BLASTER-OPERATIONS-SUPERSET.md mapped to implementation 
 | **5**        | Structured Sparse (2:4)                     | 24       | ~20         | ~4         | `src/sparse/`                | Core ops present; some variants missing                                                                                                                                                    |
 | **6**        | Unified Linear Algebra                      | 3        | ✅ 3         | 0          | `src/unified/`               | `fb_gemm_unified`, `fb_norm_unified`, `fb_reduction_unified`                                                                                                                               |
 | **7a**       | BLAS-Like Extensions                        | 180      | ~100        | ~80        | `src/blas/level3/blas_ext_*` | Batched GEMM, GEMMT, matcopy present; many batch/strided variants missing                                                                                                                  |
-| **7b**       | Tensor Fusion Operations                    | 52       | ~37         | ~15        | `src/lpgemm/`                | Fused GEMM+bias+activation present; some fusion combos missing                                                                                                                             |
+| **7b**       | Tensor Fusion Operations                    | 52       | ~48         | ~4         | `src/lpgemm/`                | Fused GEMM+bias+activation present; +8 fp8/int4/bf16 aliases added 2025-07-10. Remaining: leaky_relu fusion, miscellaneous combos. |
 | **7c**       | WMMA Primitives                             | 32       | ✅ **32**    | 0          | `src/dnn/fb_wmma.c`          | ✅ **All 32 complete**: NVIDIA WMMA + AMD rocWMMA — load/store/fill/mma_sync for F16/BF16/F32/F64 (commit `a6dcffed7`).                                                              |
 | **8**        | Extended Math Functions                     | 120      | ✅ ~128      | 0          | `src/math/`                  | Trig, exp/log, power, hyperbolic, special (Bessel, erf, gamma). +33 convenience aliases (`fb_vsin` → `fb_vssin`).                                                                          |
 | **8b**       | Random Number Generation                    | 48       | ✅ ~48       | 0          | `src/rng/`                   | Philox, MT19937, PCG engines; 10+ distributions × S/D/C/Z. +14 convenience aliases.                                                                                                        |
-| **9**        | FFT Operations                              | 68       | 44          | ~24        | `src/fft/`                   | 1D/2D/3D Cooley-Tukey present; missing: Bluestein, multi-GPU plans, real-to-complex specialized.                                                                                           |
-| **10**       | Tensor Operations                           | 40       | 32          | ~8         | `src/tensor/`                | Contract, TTM, TTV, permute, reduce present; missing: einsum advanced, decomposition (CP, Tucker).                                                                                         |
+| **9**        | FFT Operations                              | 68       | 54          | ~14        | `src/fft/`                   | 1D/2D/3D C2C/R2C/C2R double+single present (+7 added 2025-07-10); missing: Bluestein, multi-GPU plans, some ND variants.                                                                  |
+| **10**       | Tensor Operations                           | 40       | 35          | ~5         | `src/tensor/`                | Contract, TTM, TTV, permute, reduce, batched+double aliases present (+3 added 2025-07-10); missing: advanced einsum multi-operand, some decomp variants.                                   |
 | **11**       | Parallel Primitives                         | 70       | 109         | 16 missing | `src/parallel/`              | Reduce/scan/sort/gather/scatter present with typed variants (s/d/i32/u32). +20 new ops (argmin/max, topk, norms). **Missing**: 16 Thrust-style (fill, find, set_union, etc.).              |
 | **12**       | Collective Communications (NCCL/RCCL)       | 15       | ✅ **15**    | **0**      | `src/parallel/fb_nccl.c`     | ✅ **All 15 complete**: AllReduce, Reduce, ReduceScatter, Broadcast, AllGather, Gather, Scatter, AllToAll, Send, Recv, SendRecv, ReduceScatter segmented, group start/end, comm_split.  |
 | **13**       | Deep Learning Primitives                    | 100      | ✅ **~115 unique** | **0** | `src/dnn/`                   | ✅ **All complete**: Conv 2D/3D, pool, activation, norm, attention, RNN + **all backward passes** (lstm, gru, flash_attention, conv2d_backward_data/weight/bias, conv3d_forward, all activation grads). |
