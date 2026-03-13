@@ -414,6 +414,65 @@ static fb_status_t exec_c2r_d_1d(fb_fft_plan_t *plan, double _Complex *in, doubl
     return FB_STATUS_SUCCESS;
 }
 
+/* 1D R2C single: real input → half-spectrum complex */
+static fb_status_t exec_r2c_s_1d(fb_fft_plan_t *plan, float *in, float _Complex *out) {
+    int n = plan->sizes[0];
+    int pn = plan->padded[0];
+    float _Complex *buf = (float _Complex *)plan->work;
+    for (int i = 0; i < n;  ++i) buf[i] = __builtin_complex(in[i], 0.0f);
+    for (int i = n; i < pn; ++i) buf[i] = __builtin_complex(0.0f, 0.0f);
+    fft_inplace_s(buf, pn, -1);
+    int out_n = n / 2 + 1;
+    memcpy(out, buf, (size_t)out_n * sizeof(float _Complex));
+    return FB_STATUS_SUCCESS;
+}
+
+/* 1D C2R single */
+static fb_status_t exec_c2r_s_1d(fb_fft_plan_t *plan, float _Complex *in, float *out) {
+    int n = plan->sizes[0];
+    int pn = plan->padded[0];
+    int in_n = n / 2 + 1;
+    float _Complex *buf = (float _Complex *)plan->work;
+    memcpy(buf, in, (size_t)in_n * sizeof(float _Complex));
+    for (int i = in_n; i < pn; ++i) buf[i] = conjf(buf[pn - i]);
+    fft_inplace_s(buf, pn, 1);
+    float inv = 1.0f / (float)pn;
+    for (int i = 0; i < n; ++i) out[i] = crealf(buf[i]) * inv;
+    return FB_STATUS_SUCCESS;
+}
+
+/* 2D C2C single: row FFTs then column FFTs */
+static fb_status_t exec_c2c_s_2d(fb_fft_plan_t *plan, float _Complex *in, float _Complex *out) {
+    int ny = plan->sizes[0], nx = plan->sizes[1];
+    int pny = plan->padded[0], pnx = plan->padded[1];
+    size_t total = (size_t)pny * pnx;
+    float _Complex *buf = (float _Complex *)malloc(total * sizeof(float _Complex));
+    if (!buf) return FB_STATUS_ALLOC_FAILED;
+    for (size_t i = 0; i < total; ++i) buf[i] = __builtin_complex(0.0f, 0.0f);
+    for (int r = 0; r < ny; ++r)
+        memcpy(buf + r * pnx, in + r * nx, (size_t)nx * sizeof(float _Complex));
+    for (int r = 0; r < pny; ++r) fft_inplace_s(buf + r * pnx, pnx, (int)plan->dir);
+    float _Complex *tmp = (float _Complex *)malloc((size_t)pny * sizeof(float _Complex));
+    if (!tmp) { free(buf); return FB_STATUS_ALLOC_FAILED; }
+    for (int c = 0; c < pnx; ++c) {
+        for (int r = 0; r < pny; ++r) tmp[r] = buf[r * pnx + c];
+        fft_inplace_s(tmp, pny, (int)plan->dir);
+        for (int r = 0; r < pny; ++r) buf[r * pnx + c] = tmp[r];
+    }
+    free(tmp);
+    if (plan->norm == FB_FFT_NORMALISE_FULL) {
+        float inv = 1.0f / (float)(pny * pnx);
+        for (size_t i = 0; i < total; ++i) buf[i] *= inv;
+    } else if (plan->norm == FB_FFT_NORMALISE_ORTHO) {
+        float inv = 1.0f / sqrtf((float)(pny * pnx));
+        for (size_t i = 0; i < total; ++i) buf[i] *= inv;
+    }
+    for (int r = 0; r < ny; ++r)
+        memcpy(out + r * nx, buf + r * pnx, (size_t)nx * sizeof(float _Complex));
+    free(buf);
+    return FB_STATUS_SUCCESS;
+}
+
 /* 2D C2C double: row FFTs then column FFTs */
 static fb_status_t exec_c2c_d_2d(fb_fft_plan_t *plan, double _Complex *in, double _Complex *out) {
     int ny = plan->sizes[0], nx = plan->sizes[1];
@@ -491,8 +550,29 @@ FBR_EXPORT fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
         }
         if (plan->ndim == 2)
             return exec_c2c_d_2d(plan, in, out);
-        /* 3D: iterate z-slices as 2D then 1D along z */
-        return FB_STATUS_NOT_SUPPORTED;
+        /* 3D C2C double: apply 2D to each z-slice, then 1D column-wise along z */
+        {
+            int nz = plan->sizes[0], ny = plan->sizes[1], nx = plan->sizes[2];
+            for (int z = 0; z < nz; z++) {
+                /* Build a fake 2D plan for each slice */
+                fb_fft_plan_t slice = *plan;
+                slice.ndim = 2;
+                slice.sizes[0] = ny; slice.sizes[1] = nx;
+                slice.padded[0] = plan->padded[1]; slice.padded[1] = plan->padded[2];
+                fb_status_t st = exec_c2c_d_2d(&slice, in + z * ny * nx, out + z * ny * nx);
+                if (st != FB_STATUS_SUCCESS) return st;
+            }
+            /* 1D transforms along z for each (y,x) position */
+            double _Complex *tmp = (double _Complex *)malloc((size_t)nz * sizeof(double _Complex));
+            if (!tmp) return FB_STATUS_ALLOC_FAILED;
+            for (int yx = 0; yx < plan->sizes[1] * plan->sizes[2]; yx++) {
+                for (int z = 0; z < nz; z++) tmp[z] = out[z * plan->sizes[1]*plan->sizes[2] + yx];
+                fft_inplace_d(tmp, nz, (int)plan->dir);
+                for (int z = 0; z < nz; z++) out[z * plan->sizes[1]*plan->sizes[2] + yx] = tmp[z];
+            }
+            free(tmp);
+            return FB_STATUS_SUCCESS;
+        }
     }
     case FFT_C2C_S: {
         float _Complex *in = (float _Complex *)plan->in_ptr;
@@ -512,15 +592,18 @@ FBR_EXPORT fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
             }
             return exec_c2c_s_1d(plan, in, out);
         }
-        return FB_STATUS_NOT_SUPPORTED;
+        if (plan->ndim == 2)
+            return exec_c2c_s_2d(plan, in, out);
+        return FB_STATUS_NOT_SUPPORTED; /* 3D single-precision C2C: reserved */
     }
     case FFT_R2C_D:
         return exec_r2c_d_1d(plan, (double *)plan->in_ptr, (double _Complex *)plan->out_ptr);
     case FFT_C2R_D:
         return exec_c2r_d_1d(plan, (double _Complex *)plan->in_ptr, (double *)plan->out_ptr);
     case FFT_R2C_S:
+        return exec_r2c_s_1d(plan, (float *)plan->in_ptr, (float _Complex *)plan->out_ptr);
     case FFT_C2R_S:
-        return FB_STATUS_NOT_SUPPORTED;
+        return exec_c2r_s_1d(plan, (float _Complex *)plan->in_ptr, (float *)plan->out_ptr);
     }
     return FB_STATUS_NOT_SUPPORTED;
 }

@@ -240,6 +240,16 @@ FBR_EXPORT fb_status_t fb_sparse_d_create_csc(fb_sparse_mat_t **mat, int rows, i
     return csc_to_csr(mat, rows, cols, nnz, col_ptr, row_ind, values, (int)FB_DTYPE_D_E);
 }
 
+FBR_EXPORT fb_status_t fb_sparse_c_create_csc(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *col_ptr, int *row_ind,
+                                   float _Complex *values) {
+    return csc_to_csr(mat, rows, cols, nnz, col_ptr, row_ind, values, (int)FB_DTYPE_C_E);
+}
+
+FBR_EXPORT fb_status_t fb_sparse_z_create_csc(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *col_ptr, int *row_ind,
+                                   double _Complex *values) {
+    return csc_to_csr(mat, rows, cols, nnz, col_ptr, row_ind, values, (int)FB_DTYPE_Z_E);
+}
+
 /* =========================================================================
  * Generic precision-dispatch: fb_sparse_spmv / fb_sparse_spmm
  * Dispatches to precison-specific variant based on matrix dtype field.

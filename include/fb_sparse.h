@@ -71,6 +71,10 @@ FBR_EXPORT fb_status_t fb_sparse_s_create_bsr(fb_sparse_mat_t **mat, int block_r
                                    int *row_ptr, int *col_ind, float *values);
 FBR_EXPORT fb_status_t fb_sparse_d_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
                                    int *row_ptr, int *col_ind, double *values);
+FBR_EXPORT fb_status_t fb_sparse_c_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
+                                   int *row_ptr, int *col_ind, float _Complex *values);
+FBR_EXPORT fb_status_t fb_sparse_z_create_bsr(fb_sparse_mat_t **mat, int block_rows, int block_cols, int nnzb, int block_size,
+                                   int *row_ptr, int *col_ind, double _Complex *values);
 
 /* Set analysis hints (for backend optimizations) */
 FBR_EXPORT fb_status_t fb_sparse_set_mv_hint(fb_sparse_mat_t *mat, fb_sparse_operation_t op, int expected_calls);
@@ -157,41 +161,73 @@ FBR_EXPORT fb_status_t fb_sparse_cg_s(fb_sparse_mat_t *A, int n, float *x, const
                            float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_cg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                            int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_cg_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                           float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_cg_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                           double tol, int *iters_out, double *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_bicgstab_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                                  int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_bicgstab_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                                  int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_bicgstab_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                                 float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_bicgstab_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                                 double tol, int *iters_out, double *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_gmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter, float tol,
                               int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_gmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
                               double tol, int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_gmres_c(fb_sparse_mat_t *A, int n, int restart, float _Complex *x, const float _Complex *b,
+                              int max_iter, float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_gmres_z(fb_sparse_mat_t *A, int n, int restart, double _Complex *x, const double _Complex *b,
+                              int max_iter, double tol, int *iters_out, double *resid_out);
 
 /* Additional iterative solvers */
 FBR_EXPORT fb_status_t fb_sparse_bicg_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                              int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_bicg_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                              int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_bicg_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                             float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_bicg_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                             double tol, int *iters_out, double *resid_out);
 
 FBR_EXPORT fb_status_t fb_sparse_minres_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                                int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_minres_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                                int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_minres_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                               float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_minres_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                               double tol, int *iters_out, double *resid_out);
 
 FBR_EXPORT fb_status_t fb_sparse_qmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                             int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_qmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                             int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_qmr_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                            float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_qmr_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                            double tol, int *iters_out, double *resid_out);
 
 FBR_EXPORT fb_status_t fb_sparse_tfqmr_s(fb_sparse_mat_t *A, int n, float *x, const float *b, int max_iter, float tol,
                               int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_tfqmr_d(fb_sparse_mat_t *A, int n, double *x, const double *b, int max_iter, double tol,
                               int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_tfqmr_c(fb_sparse_mat_t *A, int n, float _Complex *x, const float _Complex *b, int max_iter,
+                              float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_tfqmr_z(fb_sparse_mat_t *A, int n, double _Complex *x, const double _Complex *b, int max_iter,
+                              double tol, int *iters_out, double *resid_out);
 
 /* Flexible GMRES (allows variable preconditioner) */
 FBR_EXPORT fb_status_t fb_sparse_fgmres_s(fb_sparse_mat_t *A, int n, int restart, float *x, const float *b, int max_iter,
                                float tol, int *iters_out, float *resid_out);
 FBR_EXPORT fb_status_t fb_sparse_fgmres_d(fb_sparse_mat_t *A, int n, int restart, double *x, const double *b, int max_iter,
                                double tol, int *iters_out, double *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_fgmres_c(fb_sparse_mat_t *A, int n, int restart, float _Complex *x, const float _Complex *b,
+                               int max_iter, float tol, int *iters_out, float *resid_out);
+FBR_EXPORT fb_status_t fb_sparse_fgmres_z(fb_sparse_mat_t *A, int n, int restart, double _Complex *x, const double _Complex *b,
+                               int max_iter, double tol, int *iters_out, double *resid_out);
 
 /* -------------------------------------------------------------------------
  * HERMITIAN SPARSE OPERATIONS (complex only)
@@ -213,6 +249,8 @@ FBR_EXPORT fb_status_t fb_sparse_z_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mo
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_sparse_add_s(fb_sparse_mat_t **C_out, float alpha, fb_sparse_mat_t *A, float beta, fb_sparse_mat_t *B);
 FBR_EXPORT fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb_sparse_mat_t *A, double beta, fb_sparse_mat_t *B);
+FBR_EXPORT fb_status_t fb_sparse_add_c(fb_sparse_mat_t **C_out, float _Complex alpha, fb_sparse_mat_t *A, float _Complex beta, fb_sparse_mat_t *B);
+FBR_EXPORT fb_status_t fb_sparse_add_z(fb_sparse_mat_t **C_out, double _Complex alpha, fb_sparse_mat_t *A, double _Complex beta, fb_sparse_mat_t *B);
 
 /* -------------------------------------------------------------------------
  * TRIANGULAR SOLVE aliases (spec names: fb_sparse_trsv / fb_sparse_trsm)
@@ -236,6 +274,12 @@ FBR_EXPORT fb_status_t fb_sparse_s_trsm(fb_sparse_mat_t *mat, fb_sparse_operatio
 FBR_EXPORT fb_status_t fb_sparse_d_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                              fb_sparse_diag_type_t diag, int n_cols, double alpha, const double *B, int ldB, double *X,
                              int ldX);
+FBR_EXPORT fb_status_t fb_sparse_c_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+                             fb_sparse_diag_type_t diag, int n_cols, float _Complex alpha, const float _Complex *B,
+                             int ldB, float _Complex *X, int ldX);
+FBR_EXPORT fb_status_t fb_sparse_z_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
+                             fb_sparse_diag_type_t diag, int n_cols, double _Complex alpha, const double _Complex *B,
+                             int ldB, double _Complex *X, int ldX);
 
 /* -------------------------------------------------------------------------
  * PRECONDITIONER APPLY: y := P^{-1} * x
@@ -243,6 +287,8 @@ FBR_EXPORT fb_status_t fb_sparse_d_trsm(fb_sparse_mat_t *mat, fb_sparse_operatio
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, float *y);
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_d(fb_sparse_mat_t *mat, const double *x, double *y);
+FBR_EXPORT fb_status_t fb_sparse_precond_apply_c(fb_sparse_mat_t *mat, const float _Complex *x, float _Complex *y);
+FBR_EXPORT fb_status_t fb_sparse_precond_apply_z(fb_sparse_mat_t *mat, const double _Complex *x, double _Complex *y);
 
 /* -------------------------------------------------------------------------
  * 2:4 STRUCTURED SPARSITY PRUNING
@@ -279,6 +325,10 @@ FBR_EXPORT fb_status_t fb_sparse_s_create_csc(fb_sparse_mat_t **mat, int rows, i
                                    float *values);
 FBR_EXPORT fb_status_t fb_sparse_d_create_csc(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *col_ptr, int *row_ind,
                                    double *values);
+FBR_EXPORT fb_status_t fb_sparse_c_create_csc(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *col_ptr, int *row_ind,
+                                   float _Complex *values);
+FBR_EXPORT fb_status_t fb_sparse_z_create_csc(fb_sparse_mat_t **mat, int rows, int cols, int nnz, int *col_ptr, int *row_ind,
+                                   double _Complex *values);
 
 /* -------------------------------------------------------------------------
  * GENERIC PRECISION DISPATCH WRAPPERS (spec names without precision prefix)
@@ -363,23 +413,39 @@ FBR_EXPORT fb_status_t fb_sparse_s_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mod
                              float *y);
 FBR_EXPORT fb_status_t fb_sparse_d_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, double alpha, const double *x,
                              double beta, double *y);
+FBR_EXPORT fb_status_t fb_sparse_c_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, float _Complex alpha,
+                             const float _Complex *x, float _Complex beta, float _Complex *y);
+FBR_EXPORT fb_status_t fb_sparse_z_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, double _Complex alpha,
+                             const double _Complex *x, double _Complex beta, double _Complex *y);
 
 FBR_EXPORT fb_status_t fb_sparse_s_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, float alpha, const float *B,
                              int ldB, float beta, float *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_d_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double alpha,
                              const double *B, int ldB, double beta, double *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_c_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, float _Complex alpha,
+                              const float _Complex *B, int ldB, float _Complex beta, float _Complex *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_z_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double _Complex alpha,
+                              const double _Complex *B, int ldB, double _Complex beta, double _Complex *C, int ldC);
 
 /* Dense output C := alpha * A * A^T + beta * C  where A is n×k sparse, C is n×n dense */
 FBR_EXPORT fb_status_t fb_sparse_s_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, float alpha,
                              float beta, float *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_d_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, double alpha,
                              double beta, double *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_c_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                             float _Complex alpha, float _Complex beta, float _Complex *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_z_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                             double _Complex alpha, double _Complex beta, double _Complex *C, int ldC);
 
 /* C := alpha * A * B^T + alpha * B * A^T + beta * C  (symmetric rank-2k update) */
 FBR_EXPORT fb_status_t fb_sparse_s_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, float alpha,
                               float beta, float *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_d_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, double alpha,
                               double beta, double *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_c_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                              float _Complex alpha, float _Complex beta, float _Complex *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_z_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                              double _Complex alpha, double _Complex beta, double _Complex *C, int ldC);
 
 /* -------------------------------------------------------------------------
  * STRUCTURED 2:4 SPARSITY (NVIDIA Ampere / AMD CDNA2 acceleration)
