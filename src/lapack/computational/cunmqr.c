@@ -1,6 +1,5 @@
 /* CUNMQR: LAPACK Computational Routine */
 #include <stddef.h>
-#include <complex.h>
 #include <fbr_export.h>
 
 /* cunmqr_: Fortran-convention LAPACK stub (not yet implemented) */

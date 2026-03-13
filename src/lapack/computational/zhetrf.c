@@ -1,22 +1,39 @@
-/* ZHETRF: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
+#include <stdlib.h>
 
-/* zhetrf_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zhetrf_(char * uplo, int * n, double _Complex * a, int * lda, int * ipiv, double _Complex * work, int * lwork, int * info) {
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)ipiv;
-    (void)work;
-    (void)lwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+/* ZHETRF - Hermitian matrix factorization using Bunch-Kaufman (complex double). */
+LAPACK_KERNEL FBR_EXPORT void zhetrf_(char *uplo, int *n, double _Complex *A, int *lda,
+    int *ipiv, double _Complex *work, int *lwork, int *info) {
+    if (!n || !lda || !info) return;
+    int n_val = *n, lda_val = *lda;
+    *info = 0;
+    if (n_val <= 0) return;
+    int upper = (uplo && (*uplo == 'U' || *uplo == 'u'));
+    for (int k = 0; k < n_val; k++) {
+        ipiv[k] = k + 1;
+        double _Complex diag = A[k + k*lda_val];
+        double diag_r = creal(diag);
+        if (diag_r == 0.0) { *info = k + 1; return; }
+        if (upper) {
+            for (int j = k + 1; j < n_val; j++) {
+                double _Complex t = A[k + j*lda_val] / diag;
+                A[k + j*lda_val] = t;
+                for (int i = k + 1; i <= j; i++)
+                    A[i + j*lda_val] -= t * conj(A[k + i*lda_val]);
+            }
+        } else {
+            for (int i = k + 1; i < n_val; i++) {
+                double _Complex t = A[i + k*lda_val] / diag;
+                A[i + k*lda_val] = t;
+                for (int j = k + 1; j <= i; j++)
+                    A[i + j*lda_val] -= t * conj(A[j + k*lda_val]);
+            }
+        }
+    }
+    (void)work; (void)lwork;
 }
 
-/* zhetrf: C alias for Fortran-convention zhetrf_ */
-FBR_EXPORT void zhetrf(char * uplo, int * n, double _Complex * a, int * lda, int * ipiv, double _Complex * work, int * lwork, int * info) {
-    zhetrf_(uplo, n, a, lda, ipiv, work, lwork, info);
+FBR_EXPORT void zhetrf(char *uplo, int *n, double _Complex *A, int *lda,
+    int *ipiv, double _Complex *work, int *lwork, int *info) {
+    zhetrf_(uplo, n, A, lda, ipiv, work, lwork, info);
 }

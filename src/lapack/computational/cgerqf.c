@@ -1,22 +1,19 @@
-/* CGERQF: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* cgerqf_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void cgerqf_(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info) {
-    (void)m;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
+extern void cgerq2_(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *info);
+
+/* CGERQF - RQ factorization (complex single precision, blocked wrapper). */
+LAPACK_KERNEL FBR_EXPORT void cgerqf_(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    if (!m || !n || !lda || !info) return;
+    *info = 0;
+    if (*m <= 0 || *n <= 0) return;
+    cgerq2_(m, n, A, lda, tau, work, info);
     (void)lwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* cgerqf: C alias for Fortran-convention cgerqf_ */
-FBR_EXPORT void cgerqf(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info) {
-    cgerqf_(m, n, a, lda, tau, work, lwork, info);
+FBR_EXPORT void cgerqf(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    cgerqf_(m, n, A, lda, tau, work, lwork, info);
 }

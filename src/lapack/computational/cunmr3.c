@@ -1,6 +1,5 @@
 /* CUNMR3: LAPACK Computational Routine */
 #include <stddef.h>
-#include <complex.h>
 #include <fbr_export.h>
 
 /* cunmr3_: Fortran-convention LAPACK stub (not yet implemented) */

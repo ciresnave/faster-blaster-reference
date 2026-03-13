@@ -1,6 +1,5 @@
 /* ZUNGHR: LAPACK Computational Routine */
 #include <stddef.h>
-#include <complex.h>
 #include <fbr_export.h>
 
 /* zunghr_: Fortran-convention LAPACK stub (not yet implemented) */

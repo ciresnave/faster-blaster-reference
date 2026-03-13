@@ -1,6 +1,5 @@
 /* CUNGQL: LAPACK Computational Routine */
 #include <stddef.h>
-#include <complex.h>
 #include <fbr_export.h>
 
 /* cungql_: Fortran-convention LAPACK stub (not yet implemented) */

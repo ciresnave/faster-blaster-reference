@@ -1,22 +1,18 @@
-/* CGEQLF: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* cgeqlf_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void cgeqlf_(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info) {
-    (void)m;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
+extern void cgeql2_(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void cgeqlf_(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    if (!m || !n || !lda || !info) return;
+    *info = 0;
+    if (*m <= 0 || *n <= 0) return;
+    cgeql2_(m, n, A, lda, tau, work, info);
     (void)lwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* cgeqlf: C alias for Fortran-convention cgeqlf_ */
-FBR_EXPORT void cgeqlf(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info) {
-    cgeqlf_(m, n, a, lda, tau, work, lwork, info);
+FBR_EXPORT void cgeqlf(int *m, int *n, float _Complex *A, int *lda,
+    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+    cgeqlf_(m, n, A, lda, tau, work, lwork, info);
 }

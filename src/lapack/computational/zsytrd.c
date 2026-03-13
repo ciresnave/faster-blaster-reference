@@ -1,6 +1,5 @@
 /* ZSYTRD: LAPACK Computational Routine */
 #include <stddef.h>
-#include <complex.h>
 #include <fbr_export.h>
 
 /* zsytrd_: Fortran-convention LAPACK stub (not yet implemented) */

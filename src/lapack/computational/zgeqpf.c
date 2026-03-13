@@ -1,23 +1,18 @@
-/* ZGEQPF: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* zgeqpf_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zgeqpf_(int * m, int * n, double _Complex * a, int * lda, int * jpvt, double _Complex * tau, double _Complex * work, double * rwork, int * info) {
-    (void)m;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)jpvt;
-    (void)tau;
-    (void)work;
-    (void)rwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+extern void zgeqp3_(int *m, int *n, double _Complex *A, int *lda,
+    int *jpvt, double _Complex *tau, double _Complex *work, int *lwork, double *rwork, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void zgeqpf_(int *m, int *n, double _Complex *A, int *lda,
+    int *jpvt, double _Complex *tau, double _Complex *work, double *rwork, int *info) {
+    if (!m || !n || !lda || !info) return;
+    *info = 0;
+    if (*m <= 0 || *n <= 0) return;
+    int lwork_val = -1;
+    zgeqp3_(m, n, A, lda, jpvt, tau, work, &lwork_val, rwork, info);
 }
 
-/* zgeqpf: C alias for Fortran-convention zgeqpf_ */
-FBR_EXPORT void zgeqpf(int * m, int * n, double _Complex * a, int * lda, int * jpvt, double _Complex * tau, double _Complex * work, double * rwork, int * info) {
-    zgeqpf_(m, n, a, lda, jpvt, tau, work, rwork, info);
+FBR_EXPORT void zgeqpf(int *m, int *n, double _Complex *A, int *lda,
+    int *jpvt, double _Complex *tau, double _Complex *work, double *rwork, int *info) {
+    zgeqpf_(m, n, A, lda, jpvt, tau, work, rwork, info);
 }

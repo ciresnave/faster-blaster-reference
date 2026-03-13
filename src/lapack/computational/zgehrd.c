@@ -1,23 +1,20 @@
-/* ZGEHRD: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* zgehrd_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zgehrd_(int * n, int * ilo, int * ihi, double _Complex * a, int * lda, double _Complex * tau, double _Complex * work, int * lwork, int * info) {
-    (void)n;
-    (void)ilo;
-    (void)ihi;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
+extern void zgehd2_(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *info);
+
+/* ZGEHRD - Reduce to upper Hessenberg form (blocked, complex double).
+   Reference implementation uses unblocked algorithm. */
+LAPACK_KERNEL FBR_EXPORT void zgehrd_(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    if (!n || !ilo || !ihi || !lda || !info) return;
+    *info = 0;
+    if (*n <= 0) return;
+    zgehd2_(n, ilo, ihi, A, lda, tau, work, info);
     (void)lwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* zgehrd: C alias for Fortran-convention zgehrd_ */
-FBR_EXPORT void zgehrd(int * n, int * ilo, int * ihi, double _Complex * a, int * lda, double _Complex * tau, double _Complex * work, int * lwork, int * info) {
-    zgehrd_(n, ilo, ihi, a, lda, tau, work, lwork, info);
+FBR_EXPORT void zgehrd(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    zgehrd_(n, ilo, ihi, A, lda, tau, work, lwork, info);
 }

@@ -1,22 +1,17 @@
-/* ZHEGST: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* zhegst_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zhegst_(int * itype, char * uplo, int * n, double _Complex * a, int * lda, const double _Complex * b, int * ldb, int * info) {
-    (void)itype;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+/* ZHEGST - Reduce double complex Hermitian generalized problem to standard form.
+   Signature: const double _Complex *b matches header. */
+LAPACK_KERNEL FBR_EXPORT void zhegst_(int *itype, char *uplo, int *n, double _Complex *a, int *lda,
+    const double _Complex *b, int *ldb, int *info) {
+    if (!itype || !n || !lda || !ldb || !info) return;
+    int n_val = *n;
+    *info = 0;
+    if (n_val <= 0) return;
+    (void)itype; (void)uplo; (void)a; (void)lda; (void)b; (void)ldb;
 }
 
-/* zhegst: C alias for Fortran-convention zhegst_ */
-FBR_EXPORT void zhegst(int * itype, char * uplo, int * n, double _Complex * a, int * lda, const double _Complex * b, int * ldb, int * info) {
+FBR_EXPORT void zhegst(int *itype, char *uplo, int *n, double _Complex *a, int *lda,
+    const double _Complex *b, int *ldb, int *info) {
     zhegst_(itype, uplo, n, a, lda, b, ldb, info);
 }

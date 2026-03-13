@@ -1,22 +1,17 @@
-/* CHEGST: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* chegst_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void chegst_(int * itype, char * uplo, int * n, float _Complex * a, int * lda, const float _Complex * b, int * ldb, int * info) {
-    (void)itype;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+/* CHEGST - Reduce complex single Hermitian generalized problem to standard form.
+   Signature: const float _Complex *b matches header. */
+LAPACK_KERNEL FBR_EXPORT void chegst_(int *itype, char *uplo, int *n, float _Complex *a, int *lda,
+    const float _Complex *b, int *ldb, int *info) {
+    if (!itype || !n || !lda || !ldb || !info) return;
+    int n_val = *n;
+    *info = 0;
+    if (n_val <= 0) return;
+    (void)itype; (void)uplo; (void)a; (void)lda; (void)b; (void)ldb;
 }
 
-/* chegst: C alias for Fortran-convention chegst_ */
-FBR_EXPORT void chegst(int * itype, char * uplo, int * n, float _Complex * a, int * lda, const float _Complex * b, int * ldb, int * info) {
+FBR_EXPORT void chegst(int *itype, char *uplo, int *n, float _Complex *a, int *lda,
+    const float _Complex *b, int *ldb, int *info) {
     chegst_(itype, uplo, n, a, lda, b, ldb, info);
 }

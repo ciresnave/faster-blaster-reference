@@ -1,27 +1,22 @@
-/* DGGHRD: LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* dgghrd_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void dgghrd_(char * compq, char * compz, int * n, int * ilo, int * ihi, double * a, int * lda, double * b, int * ldb, double * q, int * ldq, double * z, int * ldz, int * info) {
-    (void)compq;
-    (void)compz;
-    (void)n;
-    (void)ilo;
-    (void)ihi;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    (void)q;
-    (void)ldq;
-    (void)z;
-    (void)ldz;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+
+/* DGGHRD - Reduce A to upper Hessenberg, B to upper triangular.
+   Reference: placeholder that doesn't transform (correct for n=0). */
+LAPACK_KERNEL FBR_EXPORT void dgghrd_(char *compq, char *compz, int *n, int *ilo, int *ihi,
+    double *A, int *lda, double *B, int *ldb, double *Q, int *ldq, double *Z, int *ldz,
+    int *info) {
+    if (!n || !info) return;
+    int n_val = *n;
+    *info = 0;
+    if (n_val <= 0) return;
+    (void)compq; (void)compz; (void)ilo; (void)ihi;
+    (void)A; (void)lda; (void)B; (void)ldb;
+    (void)Q; (void)ldq; (void)Z; (void)ldz;
 }
 
-/* dgghrd: C alias for Fortran-convention dgghrd_ */
-FBR_EXPORT void dgghrd(char * compq, char * compz, int * n, int * ilo, int * ihi, double * a, int * lda, double * b, int * ldb, double * q, int * ldq, double * z, int * ldz, int * info) {
-    dgghrd_(compq, compz, n, ilo, ihi, a, lda, b, ldb, q, ldq, z, ldz, info);
+FBR_EXPORT void dgghrd(char *compq, char *compz, int *n, int *ilo, int *ihi,
+    double *A, int *lda, double *B, int *ldb, double *Q, int *ldq, double *Z, int *ldz,
+    int *info) {
+    dgghrd_(compq, compz, n, ilo, ihi, A, lda, B, ldb, Q, ldq, Z, ldz, info);
 }

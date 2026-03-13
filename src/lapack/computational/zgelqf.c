@@ -1,22 +1,20 @@
-/* ZGELQF: LAPACK Computational Routine */
-#include <stddef.h>
-#include <complex.h>
-#include <fbr_export.h>
+#include <blas_reference.h>
 
-/* zgelqf_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zgelqf_(int * m, int * n, double _Complex * a, int * lda, double _Complex * tau, double _Complex * work, int * lwork, int * info) {
-    (void)m;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
+/* ZGELQF - Blocked LQ factorization (complex double precision).
+   Calls zgelq2_ for the actual computation. */
+extern void zgelq2_(int *m, int *n, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void zgelqf_(int *m, int *n, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    if (!m || !n || !lda || !info) return;
+    *info = 0;
+    if (*m <= 0 || *n <= 0) return;
+    zgelq2_(m, n, A, lda, tau, work, info);
     (void)lwork;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
 }
 
-/* zgelqf: C alias for Fortran-convention zgelqf_ */
-FBR_EXPORT void zgelqf(int * m, int * n, double _Complex * a, int * lda, double _Complex * tau, double _Complex * work, int * lwork, int * info) {
-    zgelqf_(m, n, a, lda, tau, work, lwork, info);
+FBR_EXPORT void zgelqf(int *m, int *n, double _Complex *A, int *lda,
+    double _Complex *tau, double _Complex *work, int *lwork, int *info) {
+    zgelqf_(m, n, A, lda, tau, work, lwork, info);
 }

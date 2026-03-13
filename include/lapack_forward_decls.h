@@ -195,7 +195,7 @@ void cherfs(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _C
 void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
             int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
 void chetrf(char * uplo, int * n, float _Complex * a, int * lda, int * ipiv, float _Complex * work, int * lwork, int * info);
-void chetri(int *info);
+void chetri(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *info);
 void chetrs(char * uplo, int * n, int * nrhs, float _Complex * a, int * lda, int * ipiv, float _Complex * b, int * ldb, int * info);
 void chpcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void chpev(int *n, float _Complex *a, int *lda, int *info);
@@ -872,7 +872,7 @@ void cherfs(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _C
 void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
             int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info);
 void chetrf(char * uplo, int * n, float _Complex * a, int * lda, int * ipiv, float _Complex * work, int * lwork, int * info);
-void chetri(int *info);
+void chetri(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *info);
 void chetrs(char * uplo, int * n, int * nrhs, float _Complex * a, int * lda, int * ipiv, float _Complex * b, int * ldb, int * info);
 void chpcon(char *uplo, int *n, float _Complex *ap, int *ipiv, float *anorm, float *rcond, float _Complex *work, float *rwork, int *info);
 void chpev(int *n, float _Complex *a, int *lda, int *info);
