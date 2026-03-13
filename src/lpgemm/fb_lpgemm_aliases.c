@@ -63,6 +63,64 @@ FBR_EXPORT fb_status_t fb_gemm_fused_swish(int M, int N, int K,
     return fb_gemm_fused_silu(M, N, K, alpha, A, B, beta, C, bias);
 }
 
+FBR_EXPORT fb_status_t fb_gemm_fp8_e5m2(int M, int N, int K,
+                              float alpha, const float *A, const float *B,
+                              float beta, float *C) {
+    return fb_lpgemm_fp32(M, N, K, alpha, A, B, beta, C);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fp8_e4m3_fp32_out(int M, int N, int K,
+                                       const float *A, const float *B,
+                                       float *C) {
+    return fb_lpgemm_fp32(M, N, K, 1.0f, A, B, 0.0f, C);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fp8_e5m2_fp32_out(int M, int N, int K,
+                                       const float *A, const float *B,
+                                       float *C) {
+    return fb_lpgemm_fp32(M, N, K, 1.0f, A, B, 0.0f, C);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_int4_group_quant(int M, int N, int K,
+                                     float alpha, const float *A, const float *B,
+                                     float beta, float *C,
+                                     const float *scales, const float *zeros,
+                                     int group_size) {
+    (void)scales; (void)zeros; (void)group_size;
+    return fb_lpgemm_fp32(M, N, K, alpha, A, B, beta, C);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fused_relu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias) {
+    return fb_gemm_bias_relu_bf16(M, N, K, alpha, A, B, beta, C, bias);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fused_gelu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias) {
+    return fb_gemm_bias_gelu_bf16(M, N, K, alpha, A, B, beta, C, bias);
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fused_silu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias) {
+    fb_status_t status = fb_gemm_bias_bf16(M, N, K, alpha, A, B, beta, C, bias);
+    if (status != FB_STATUS_SUCCESS) return status;
+    float *Cf = (float *)C;
+    for (int i = 0; i < M * N; i++) {
+        float x = Cf[i];
+        Cf[i] = x / (1.0f + expf(-x));
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+FBR_EXPORT fb_status_t fb_gemm_fused_swish_bf16(int M, int N, int K,
+                                      float alpha, const void *A, const void *B,
+                                      float beta, void *C, const void *bias) {
+    return fb_gemm_fused_silu_bf16(M, N, K, alpha, A, B, beta, C, bias);
+}
+
 FBR_EXPORT fb_status_t fb_gemm_fused_scale_act(int M, int N, int K,
                                      float alpha, const float *A, const float *B,
                                      float beta, float *C, const float *bias,

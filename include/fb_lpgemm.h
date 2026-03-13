@@ -155,9 +155,21 @@ FBR_EXPORT fb_status_t fb_gemm_bias_layernorm_bf16(int M, int N, int K,
 FBR_EXPORT fb_status_t fb_gemm_fp8_e4m3(int M, int N, int K,
                               float alpha, const float *A, const float *B,
                               float beta, float *C);
+FBR_EXPORT fb_status_t fb_gemm_fp8_e5m2(int M, int N, int K,
+                              float alpha, const float *A, const float *B,
+                              float beta, float *C);
+FBR_EXPORT fb_status_t fb_gemm_fp8_e4m3_fp32_out(int M, int N, int K,
+                                       const float *A, const float *B, float *C);
+FBR_EXPORT fb_status_t fb_gemm_fp8_e5m2_fp32_out(int M, int N, int K,
+                                       const float *A, const float *B, float *C);
 FBR_EXPORT fb_status_t fb_gemm_int4(int M, int N, int K,
                           float alpha, const float *A, const float *B,
                           float beta, float *C);
+FBR_EXPORT fb_status_t fb_gemm_int4_group_quant(int M, int N, int K,
+                                     float alpha, const float *A, const float *B,
+                                     float beta, float *C,
+                                     const float *scales, const float *zeros,
+                                     int group_size);
 
 FBR_EXPORT fb_status_t fb_gemm_fused_bias_add(int M, int N, int K,
                                     float alpha, const float *A, const float *B,
@@ -178,6 +190,18 @@ FBR_EXPORT fb_status_t fb_gemm_fused_scale_act(int M, int N, int K,
                                      float alpha, const float *A, const float *B,
                                      float beta, float *C, const float *bias,
                                      float scale, int activation_type);
+FBR_EXPORT fb_status_t fb_gemm_fused_relu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias);
+FBR_EXPORT fb_status_t fb_gemm_fused_gelu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias);
+FBR_EXPORT fb_status_t fb_gemm_fused_silu_bf16(int M, int N, int K,
+                                     float alpha, const void *A, const void *B,
+                                     float beta, void *C, const void *bias);
+FBR_EXPORT fb_status_t fb_gemm_fused_swish_bf16(int M, int N, int K,
+                                      float alpha, const void *A, const void *B,
+                                      float beta, void *C, const void *bias);
 
 #ifdef __cplusplus
 }

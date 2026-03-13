@@ -62,6 +62,8 @@ fb_fft_plan_t *fb_ffts_plan_c2r_2d(int ny, int nx, float _Complex *in, float *ou
 /* 3D plans */
 fb_fft_plan_t *fb_ffts_plan_c2c_3d(int nz, int ny, int nx, float _Complex *in, float _Complex *out,
                                    fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
+fb_fft_plan_t *fb_ffts_plan_r2c_3d(int nz, int ny, int nx, float *in, float _Complex *out, fb_fft_plan_mode_t mode);
+fb_fft_plan_t *fb_ffts_plan_c2r_3d(int nz, int ny, int nx, float _Complex *in, float *out, fb_fft_plan_mode_t mode);
 
 /* Batched 1D plan: batch_count transforms of size n, stride between each */
 fb_fft_plan_t *fb_ffts_plan_c2c_1d_batch(int n, int batch_count, float _Complex *in, int in_stride, float _Complex *out,
@@ -88,6 +90,8 @@ fb_fft_plan_t *fb_fft_plan_c2r_2d(int ny, int nx, double _Complex *in, double *o
 /* 3D plans */
 fb_fft_plan_t *fb_fft_plan_c2c_3d(int nz, int ny, int nx, double _Complex *in, double _Complex *out,
                                   fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
+fb_fft_plan_t *fb_fft_plan_r2c_3d(int nz, int ny, int nx, double *in, double _Complex *out, fb_fft_plan_mode_t mode);
+fb_fft_plan_t *fb_fft_plan_c2r_3d(int nz, int ny, int nx, double _Complex *in, double *out, fb_fft_plan_mode_t mode);
 
 /* Batched 1D plans (double) */
 fb_fft_plan_t *fb_fft_plan_c2c_1d_batch(int n, int batch_count, double _Complex *in, int in_stride,
@@ -221,6 +225,9 @@ FBR_EXPORT fb_status_t fb_ffts_chirpz(int n, int m, float _Complex w, const floa
 FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2c_nd(int ndim, const int *sizes, double _Complex *in, double _Complex *out, fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
 FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2c_nd(int ndim, const int *sizes, float _Complex *in, float _Complex *out, fb_fft_direction_t dir, fb_fft_plan_mode_t mode);
 FBR_EXPORT fb_fft_plan_t *fb_fft_plan_r2c_nd(int ndim, const int *sizes, double *in, double _Complex *out, fb_fft_plan_mode_t mode);
+FBR_EXPORT fb_fft_plan_t *fb_fft_plan_c2r_nd(int ndim, const int *sizes, double _Complex *in, double *out, fb_fft_plan_mode_t mode);
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_r2c_nd(int ndim, const int *sizes, float *in, float _Complex *out, fb_fft_plan_mode_t mode);
+FBR_EXPORT fb_fft_plan_t *fb_ffts_plan_c2r_nd(int ndim, const int *sizes, float _Complex *in, float *out, fb_fft_plan_mode_t mode);
 
 /* FFT-based signal processing utilities */
 FBR_EXPORT fb_status_t fb_fft_convolve(int nx, const double *x, int nh, const double *h, double *y);

@@ -274,6 +274,24 @@ FBR_EXPORT fb_status_t fb_tensor_transpose_scale(int ndim, const int *shape,
                                        const float *input, int dim1, int dim2,
                                        float scale, float *output);
 
+FBR_EXPORT fb_status_t fb_einsum_d(
+    int ndim_A, const int *shape_A, const double *A,
+    int ndim_B, const int *shape_B, const double *B,
+    int ndim_C, const int *shape_C, double *C,
+    const int *modes_A, const int *modes_B, const int *modes_C);
+
+FBR_EXPORT fb_status_t fb_tensor_contract_batched_d(
+    int batch,
+    int ndim_A, const int *shape_A, const double *A, size_t stride_A,
+    int ndim_B, const int *shape_B, const double *B, size_t stride_B,
+    int ndim_C, const int *shape_C, double *C, size_t stride_C,
+    const int *modes_A, const int *modes_B, const int *modes_C,
+    double alpha, double beta);
+
+FBR_EXPORT fb_status_t fb_tensor_transpose_scale_d(int ndim, const int *shape,
+                                         const double *input, int dim1, int dim2,
+                                         double scale, double *output);
+
 /* =========================================================================
  * Unified reduce alias (used by tensor reduce wrappers and prim aliases)
  * ========================================================================= */
