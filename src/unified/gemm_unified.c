@@ -3,9 +3,12 @@
  *
  * Dispatches to existing BLAS sgemm_/dgemm_/cgemm_/zgemm_ for FP32/FP64/C64/C128.
  * Applies activation fusion as a post-op element-wise loop.
- * BF16/FP16/FP8/INT8/INT4 return FB_STATUS_NOT_SUPPORTED.
+ * BF16/FP16 are promoted to FP32 for computation, then demoted back.
+ * FP8/INT8/INT4 return FB_STATUS_NOT_SUPPORTED.
  */
 #include "fb_unified.h"
+#include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* =========================================================================
@@ -138,6 +141,98 @@ static void apply_fusion_d(int mn, double *C, fb_fusion_t fusion, const fb_fusio
 }
 
 /* =========================================================================
+ * BF16 / FP16 conversion helpers (type-punning via uint for C standard compliance)
+ * ========================================================================= */
+
+/* BF16 → float32: shift 16-bit value into upper bits of a uint32 */
+static inline float bf16_to_f32(uint16_t v) {
+    uint32_t u = (uint32_t)v << 16;
+    float f; memcpy(&f, &u, sizeof(f)); return f;
+}
+
+/* float32 → BF16: round-to-nearest-even of lower 16 bits */
+static inline uint16_t f32_to_bf16(float f) {
+    uint32_t u; memcpy(&u, &f, sizeof(u));
+    /* Handle NaN: preserve payload */
+    if (((u >> 23) & 0xFF) == 0xFF && (u & 0x7FFFFF)) return (uint16_t)(u >> 16) | 0x40u;
+    /* Round to nearest even */
+    uint32_t rounding = 0x7FFFu + ((u >> 16) & 1u);
+    return (uint16_t)((u + rounding) >> 16);
+}
+
+/* FP16 → float32 */
+static inline float fp16_to_f32(uint16_t h) {
+    uint32_t sign  = (uint32_t)(h >> 15) << 31;
+    uint32_t exp16 = (h >> 10) & 0x1F;
+    uint32_t mant  = h & 0x3FF;
+    uint32_t u;
+    if (exp16 == 0x1F) { /* Inf / NaN */
+        u = sign | 0x7F800000u | (mant << 13);
+    } else if (exp16 == 0) { /* subnormal / zero */
+        if (mant == 0) { u = sign; }
+        else {
+            /* Normalize */
+            exp16 = 1;
+            while (!(mant & 0x400)) { mant <<= 1; exp16--; }
+            mant &= 0x3FF;
+            u = sign | ((exp16 + 112u) << 23) | (mant << 13);
+        }
+    } else {
+        u = sign | ((exp16 + 112u) << 23) | (mant << 13);
+    }
+    float f; memcpy(&f, &u, sizeof(f)); return f;
+}
+
+/* float32 → FP16 (round to nearest, ties to even) */
+static inline uint16_t f32_to_fp16(float f) {
+    uint32_t u; memcpy(&u, &f, sizeof(u));
+    uint32_t sign  = (u >> 31) & 1u;
+    int      exp32 = (int)((u >> 23) & 0xFF) - 127;
+    uint32_t mant  = u & 0x7FFFFFu;
+    if (exp32 >= 16)  return (uint16_t)((sign << 15) | 0x7C00u); /* overflow → Inf */
+    if (exp32 < -24) return (uint16_t)(sign << 15);               /* underflow → zero */
+    if (exp32 < -14) {
+        /* subnormal: shift mantissa right */
+        int shift = -14 - exp32;
+        uint32_t m = (mant | 0x800000u) >> (shift + 13);
+        return (uint16_t)((sign << 15) | m);
+    }
+    uint16_t e = (uint16_t)(exp32 + 15);
+    uint16_t m = (uint16_t)(mant >> 13);
+    return (uint16_t)((sign << 15) | (e << 10) | m);
+}
+
+/* Expand BF16 array (n elements) to a new float32 buffer (caller must free). */
+static float *expand_bf16(const void *src, int n) {
+    const uint16_t *h = (const uint16_t *)src;
+    float *out = (float *)malloc((size_t)n * sizeof(float));
+    if (!out) return NULL;
+    for (int i = 0; i < n; i++) out[i] = bf16_to_f32(h[i]);
+    return out;
+}
+
+/* Expand FP16 array (n elements) to a new float32 buffer (caller must free). */
+static float *expand_fp16(const void *src, int n) {
+    const uint16_t *h = (const uint16_t *)src;
+    float *out = (float *)malloc((size_t)n * sizeof(float));
+    if (!out) return NULL;
+    for (int i = 0; i < n; i++) out[i] = fp16_to_f32(h[i]);
+    return out;
+}
+
+/* Compress float32 buffer back to BF16 in-place in the output array. */
+static void compress_bf16(const float *src, void *dst, int n) {
+    uint16_t *h = (uint16_t *)dst;
+    for (int i = 0; i < n; i++) h[i] = f32_to_bf16(src[i]);
+}
+
+/* Compress float32 buffer back to FP16 in-place in the output array. */
+static void compress_fp16(const float *src, void *dst, int n) {
+    uint16_t *h = (uint16_t *)dst;
+    for (int i = 0; i < n; i++) h[i] = f32_to_fp16(src[i]);
+}
+
+/* =========================================================================
  * Public API
  * ========================================================================= */
 FBR_EXPORT fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t batch_mode, size_t batch_count,
@@ -216,6 +311,23 @@ FBR_EXPORT fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t
         double _Complex bz = beta_ptr ? *(const double _Complex *)beta_ptr : 0.0;
         zgemm_(&ta, &tb, &im, &in_, &ik, &az, (const double _Complex *)A, &ilda, (const double _Complex *)B, &ildb, &bz,
                (double _Complex *)C, &ildc);
+        return FB_STATUS_SUCCESS;
+    }
+    case FB_PREC_BF16:
+    case FB_PREC_FP16: {
+        /* Promote to FP32, compute, demote back */
+        int total_A = im * ik, total_B = ik * in_, total_C = im * in_;
+        float *Af = (precision == FB_PREC_BF16) ? expand_bf16(A, total_A) : expand_fp16(A, total_A);
+        float *Bf = (precision == FB_PREC_BF16) ? expand_bf16(B, total_B) : expand_fp16(B, total_B);
+        float *Cf = (precision == FB_PREC_BF16) ? expand_bf16(C, total_C) : expand_fp16(C, total_C);
+        if (!Af || !Bf || !Cf) { free(Af); free(Bf); free(Cf); return FB_STATUS_ALLOC_FAILED; }
+        float a32 = alpha_ptr ? *(const float *)alpha_ptr : 1.0f;
+        float b32 = beta_ptr  ? *(const float *)beta_ptr  : 0.0f;
+        sgemm_(&ta, &tb, &im, &in_, &ik, &a32, Af, &ilda, Bf, &ildb, &b32, Cf, &ildc);
+        apply_fusion_s(im * in_, Cf, fusion, fparams);
+        if (precision == FB_PREC_BF16) compress_bf16(Cf, C, total_C);
+        else                            compress_fp16(Cf, C, total_C);
+        free(Af); free(Bf); free(Cf);
         return FB_STATUS_SUCCESS;
     }
     default:
