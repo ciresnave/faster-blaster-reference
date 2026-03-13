@@ -82,10 +82,6 @@ FBR_EXPORT fb_status_t fb_fused_linear_gelu(const float *input, const float *wei
 FBR_EXPORT fb_status_t fb_fused_residual_block(const float *input, const float *weight1, const float *weight2, float *output,
                                     const fb_dnn_conv_desc_t *d);
 
-static fb_status_t fb_dnn_not_supported(void) {
-    return FB_STATUS_NOT_SUPPORTED;
-}
-
 FBR_EXPORT fb_status_t fb_dnn_conv2d_forward(const float *input, const float *weights, float *output,
                                   const fb_dnn_conv_desc_t *desc) {
     return fb_conv2d_forward(input, weights, NULL, output, desc);
@@ -135,10 +131,35 @@ FBR_EXPORT fb_status_t fb_dnn_conv_backward_filter(const float *input, const flo
 }
 
 FBR_EXPORT fb_status_t fb_dnn_conv_backward_bias(const float *grad_out, float *grad_bias, const fb_dnn_conv_desc_t *desc) {
-    if (!desc) {
+    if (!desc || !grad_out || !grad_bias) {
         return FB_STATUS_INVALID_ARG;
     }
-    return fb_conv2d_backward_bias(grad_out, grad_bias, desc->out_channels);
+    int N  = desc->batch         ? desc->batch         : 1;
+    int K  = desc->out_channels  ? desc->out_channels  : 1;
+    int H  = desc->height        ? desc->height        : 1;
+    int W  = desc->width         ? desc->width         : 1;
+    int R  = desc->kernel_h      ? desc->kernel_h      : 1;
+    int S  = desc->kernel_w      ? desc->kernel_w      : 1;
+    int PH = desc->pad_h;
+    int PW = desc->pad_w;
+    int SH = desc->stride_h      ? desc->stride_h      : 1;
+    int SW = desc->stride_w      ? desc->stride_w      : 1;
+    int DH = desc->dilation_h    ? desc->dilation_h    : 1;
+    int DW = desc->dilation_w    ? desc->dilation_w    : 1;
+    int OH = (H + 2*PH - DH*(R-1) - 1) / SH + 1;
+    int OW = (W + 2*PW - DW*(S-1) - 1) / SW + 1;
+    /* grad_out: [N, K, OH, OW]; grad_bias[k] = sum_{n,oh,ow} grad_out[n,k,oh,ow] */
+    for (int k = 0; k < K; k++) { grad_bias[k] = 0.0f; }
+    for (int n = 0; n < N; n++) {
+        for (int k = 0; k < K; k++) {
+            for (int oh = 0; oh < OH; oh++) {
+                for (int ow = 0; ow < OW; ow++) {
+                    grad_bias[k] += grad_out[((n*K + k)*OH + oh)*OW + ow];
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
 }
 
 FBR_EXPORT fb_status_t fb_dnn_conv_find_algorithm(const fb_dnn_conv_desc_t *desc, int *algorithm_id) {

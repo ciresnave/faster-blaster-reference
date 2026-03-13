@@ -119,31 +119,86 @@ FBR_EXPORT fb_status_t fb_sparse_c_trsm(fb_sparse_mat_t *mat, fb_sparse_operatio
                                          fb_sparse_diag_type_t diag, int n_cols, float _Complex alpha,
                                          const float _Complex *B, int ldB, float _Complex *X, int ldX) {
     if (!mat || !B || !X) return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE) return FB_STATUS_NOT_SUPPORTED;
     int n = mat->rows;
     for (int j = 0; j < n_cols; j++) {
-        /* copy alpha*B[:,j] into X[:,j] */
         for (int i = 0; i < n; i++) X[i + j * ldX] = alpha * B[i + j * ldB];
         float _Complex *xj = X + j * ldX;
-        if (fill == FB_SPARSE_FILL_LOWER) {
-            for (int r = 0; r < n; r++) {
-                float _Complex dv = 1.0f;
-                for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
-                    int c = mat->col_ind[p];
-                    if (c < r) xj[r] -= mat->val.vc[p] * xj[c];
-                    else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vc[p];
+        if (op == FB_SPARSE_NON_TRANSPOSE) {
+            if (fill == FB_SPARSE_FILL_LOWER) {
+                for (int r = 0; r < n; r++) {
+                    float _Complex dv = 1.0f;
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                        int c = mat->col_ind[p];
+                        if (c < r) xj[r] -= mat->val.vc[p] * xj[c];
+                        else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vc[p];
+                    }
+                    xj[r] /= dv;
                 }
-                xj[r] /= dv;
+            } else {
+                for (int r = n-1; r >= 0; r--) {
+                    float _Complex dv = 1.0f;
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                        int c = mat->col_ind[p];
+                        if (c > r) xj[r] -= mat->val.vc[p] * xj[c];
+                        else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vc[p];
+                    }
+                    xj[r] /= dv;
+                }
             }
         } else {
-            for (int r = n-1; r >= 0; r--) {
-                float _Complex dv = 1.0f;
-                for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
-                    int c = mat->col_ind[p];
-                    if (c > r) xj[r] -= mat->val.vc[p] * xj[c];
-                    else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vc[p];
+            /* op(A)^T or op(A)^H: solve A^T*x=b (LOWER→upper tri) or A^T*x=b (UPPER→lower tri) */
+            int do_conj = (op == FB_SPARSE_CONJUGATE_TRANSPOSE);
+            if (fill == FB_SPARSE_FILL_LOWER) {
+                /* L^T (or L^H) is upper triangular — back substitution r=n-1..0
+                 * x[r] = (xj[r] - sum_{j>r} L[j,r]^{*} * x[j]) / L[r,r]^{*}
+                 * We scan rows j>r in CSR looking for column r */
+                for (int r = n-1; r >= 0; r--) {
+                    float _Complex acc = xj[r];
+                    for (int ii = r+1; ii < n; ii++) {
+                        for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                float _Complex v = mat->val.vc[p];
+                                acc -= (do_conj ? conjf(v) : v) * xj[ii];
+                                break;
+                            }
+                        }
+                    }
+                    if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                        for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                float _Complex d = mat->val.vc[p];
+                                acc /= (do_conj ? conjf(d) : d);
+                                break;
+                            }
+                        }
+                    }
+                    xj[r] = acc;
                 }
-                xj[r] /= dv;
+            } else {
+                /* U^T (or U^H) is lower triangular — forward substitution r=0..n-1
+                 * x[r] = (xj[r] - sum_{j<r} U[j,r]^{*} * x[j]) / U[r,r]^{*} */
+                for (int r = 0; r < n; r++) {
+                    float _Complex acc = xj[r];
+                    for (int ii = 0; ii < r; ii++) {
+                        for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                float _Complex v = mat->val.vc[p];
+                                acc -= (do_conj ? conjf(v) : v) * xj[ii];
+                                break;
+                            }
+                        }
+                    }
+                    if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                        for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                float _Complex d = mat->val.vc[p];
+                                acc /= (do_conj ? conjf(d) : d);
+                                break;
+                            }
+                        }
+                    }
+                    xj[r] = acc;
+                }
             }
         }
     }
@@ -154,30 +209,83 @@ FBR_EXPORT fb_status_t fb_sparse_z_trsm(fb_sparse_mat_t *mat, fb_sparse_operatio
                                          fb_sparse_diag_type_t diag, int n_cols, double _Complex alpha,
                                          const double _Complex *B, int ldB, double _Complex *X, int ldX) {
     if (!mat || !B || !X) return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE) return FB_STATUS_NOT_SUPPORTED;
     int n = mat->rows;
     for (int j = 0; j < n_cols; j++) {
         for (int i = 0; i < n; i++) X[i + j * ldX] = alpha * B[i + j * ldB];
         double _Complex *xj = X + j * ldX;
-        if (fill == FB_SPARSE_FILL_LOWER) {
-            for (int r = 0; r < n; r++) {
-                double _Complex dv = 1.0;
-                for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
-                    int c = mat->col_ind[p];
-                    if (c < r) xj[r] -= mat->val.vz[p] * xj[c];
-                    else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vz[p];
+        if (op == FB_SPARSE_NON_TRANSPOSE) {
+            if (fill == FB_SPARSE_FILL_LOWER) {
+                for (int r = 0; r < n; r++) {
+                    double _Complex dv = 1.0;
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                        int c = mat->col_ind[p];
+                        if (c < r) xj[r] -= mat->val.vz[p] * xj[c];
+                        else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vz[p];
+                    }
+                    xj[r] /= dv;
                 }
-                xj[r] /= dv;
+            } else {
+                for (int r = n-1; r >= 0; r--) {
+                    double _Complex dv = 1.0;
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                        int c = mat->col_ind[p];
+                        if (c > r) xj[r] -= mat->val.vz[p] * xj[c];
+                        else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vz[p];
+                    }
+                    xj[r] /= dv;
+                }
             }
         } else {
-            for (int r = n-1; r >= 0; r--) {
-                double _Complex dv = 1.0;
-                for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
-                    int c = mat->col_ind[p];
-                    if (c > r) xj[r] -= mat->val.vz[p] * xj[c];
-                    else if (c == r && diag == FB_SPARSE_DIAG_NON_UNIT) dv = mat->val.vz[p];
+            /* TRANSPOSE or CONJUGATE_TRANSPOSE */
+            int do_conj = (op == FB_SPARSE_CONJUGATE_TRANSPOSE);
+            if (fill == FB_SPARSE_FILL_LOWER) {
+                /* L^T/L^H is upper triangular — back substitution */
+                for (int r = n-1; r >= 0; r--) {
+                    double _Complex acc = xj[r];
+                    for (int ii = r+1; ii < n; ii++) {
+                        for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                double _Complex v = mat->val.vz[p];
+                                acc -= (do_conj ? conj(v) : v) * xj[ii];
+                                break;
+                            }
+                        }
+                    }
+                    if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                        for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                double _Complex d = mat->val.vz[p];
+                                acc /= (do_conj ? conj(d) : d);
+                                break;
+                            }
+                        }
+                    }
+                    xj[r] = acc;
                 }
-                xj[r] /= dv;
+            } else {
+                /* U^T/U^H is lower triangular — forward substitution */
+                for (int r = 0; r < n; r++) {
+                    double _Complex acc = xj[r];
+                    for (int ii = 0; ii < r; ii++) {
+                        for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                double _Complex v = mat->val.vz[p];
+                                acc -= (do_conj ? conj(v) : v) * xj[ii];
+                                break;
+                            }
+                        }
+                    }
+                    if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                        for (int p = mat->row_ptr[r]; p < mat->row_ptr[r+1]; p++) {
+                            if (mat->col_ind[p] == r) {
+                                double _Complex d = mat->val.vz[p];
+                                acc /= (do_conj ? conj(d) : d);
+                                break;
+                            }
+                        }
+                    }
+                    xj[r] = acc;
+                }
             }
         }
     }
