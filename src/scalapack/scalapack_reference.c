@@ -2649,7 +2649,7 @@ FBR_EXPORT void psgebrd_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     int lda = *m;
     sgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
 }
-void psgebrd(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgebrd(int *m, int *n, float *a, int *ia, int *ja, int *desca,
              float *d, float *e, float *tauq, float *taup,
              float *work, int *lwork, int *info) {
     psgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
@@ -2662,7 +2662,7 @@ FBR_EXPORT void pdgebrd_(int *m, int *n, double *a, int *ia, int *ja, int *desca
     int lda = *m;
     dgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
 }
-void pdgebrd(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgebrd(int *m, int *n, double *a, int *ia, int *ja, int *desca,
              double *d, double *e, double *tauq, double *taup,
              double *work, int *lwork, int *info) {
     pdgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
@@ -2675,7 +2675,7 @@ FBR_EXPORT void pcgebrd_(int *m, int *n, float _Complex *a, int *ia, int *ja, in
     int lda = *m;
     cgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
 }
-void pcgebrd(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgebrd(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
              float *d, float *e, float _Complex *tauq, float _Complex *taup,
              float _Complex *work, int *lwork, int *info) {
     pcgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
@@ -2688,7 +2688,7 @@ FBR_EXPORT void pzgebrd_(int *m, int *n, double _Complex *a, int *ia, int *ja, i
     int lda = *m;
     zgebrd_(m, n, a, &lda, d, e, tauq, taup, work, lwork, info);
 }
-void pzgebrd(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgebrd(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
              double *d, double *e, double _Complex *tauq, double _Complex *taup,
              double _Complex *work, int *lwork, int *info) {
     pzgebrd_(m, n, a, ia, ja, desca, d, e, tauq, taup, work, lwork, info);
@@ -2706,7 +2706,7 @@ FBR_EXPORT void psgeevx_(const char *balanc, const char *jobvl, const char *jobv
             vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
             work, lwork, iwork, info);
 }
-void psgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void psgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
              int *n, float *a, int *ia, int *ja, int *desca,
              float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
              int *ilo, int *ihi, float *scale, float *abnrm,
@@ -2727,7 +2727,7 @@ FBR_EXPORT void pdgeevx_(const char *balanc, const char *jobvl, const char *jobv
             vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
             work, lwork, iwork, info);
 }
-void pdgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pdgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
              int *n, double *a, int *ia, int *ja, int *desca,
              double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
              int *ilo, int *ihi, double *scale, double *abnrm,
@@ -2748,7 +2748,7 @@ FBR_EXPORT void pcgeevx_(const char *balanc, const char *jobvl, const char *jobv
             vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
             work, lwork, rwork, info);
 }
-void pcgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pcgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
              int *n, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
              int *ilo, int *ihi, float *scale, float *abnrm,
@@ -2769,7 +2769,7 @@ FBR_EXPORT void pzgeevx_(const char *balanc, const char *jobvl, const char *jobv
             vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv,
             work, lwork, rwork, info);
 }
-void pzgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
+FBR_EXPORT void pzgeevx(const char *balanc, const char *jobvl, const char *jobvr, const char *sense,
              int *n, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
              int *ilo, int *ihi, double *scale, double *abnrm,
@@ -2787,7 +2787,7 @@ FBR_EXPORT void psgehrd_(int *n, int *ilo, int *ihi,
     int lda = *n;
     sgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
 }
-void psgehrd(int *n, int *ilo, int *ihi,
+FBR_EXPORT void psgehrd(int *n, int *ilo, int *ihi,
              float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
     psgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
@@ -2800,7 +2800,7 @@ FBR_EXPORT void pdgehrd_(int *n, int *ilo, int *ihi,
     int lda = *n;
     dgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
 }
-void pdgehrd(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pdgehrd(int *n, int *ilo, int *ihi,
              double *a, int *ia, int *ja, int *desca,
              double *tau, double *work, int *lwork, int *info) {
     pdgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
@@ -2813,7 +2813,7 @@ FBR_EXPORT void pcgehrd_(int *n, int *ilo, int *ihi,
     int lda = *n;
     cgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
 }
-void pcgehrd(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pcgehrd(int *n, int *ilo, int *ihi,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pcgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
@@ -2826,7 +2826,7 @@ FBR_EXPORT void pzgehrd_(int *n, int *ilo, int *ihi,
     int lda = *n;
     zgehrd_(n, ilo, ihi, a, &lda, tau, work, lwork, info);
 }
-void pzgehrd(int *n, int *ilo, int *ihi,
+FBR_EXPORT void pzgehrd(int *n, int *ilo, int *ihi,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pzgehrd_(n, ilo, ihi, a, ia, ja, desca, tau, work, lwork, info);
@@ -2839,7 +2839,7 @@ FBR_EXPORT void psgelqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     int lda = *m;
     sgelqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void psgelqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgelqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
     psgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -2850,7 +2850,7 @@ FBR_EXPORT void pdgelqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca
     int lda = *m;
     dgelqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pdgelqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgelqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
              double *tau, double *work, int *lwork, int *info) {
     pdgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -2861,7 +2861,7 @@ FBR_EXPORT void pcgelqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, in
     int lda = *m;
     cgelqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pcgelqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgelqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pcgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -2872,7 +2872,7 @@ FBR_EXPORT void pzgelqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, i
     int lda = *m;
     zgelqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pzgelqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgelqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pzgelqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -2889,7 +2889,7 @@ FBR_EXPORT void psgelss_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     sgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, info);
 }
-void psgelss(int *m, int *n, int *nrhs,
+FBR_EXPORT void psgelss(int *m, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *s, float *rcond, int *rank,
@@ -2908,7 +2908,7 @@ FBR_EXPORT void pdgelss_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     dgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, info);
 }
-void pdgelss(int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgelss(int *m, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *s, double *rcond, int *rank,
@@ -2927,7 +2927,7 @@ FBR_EXPORT void pcgelss_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     cgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, rwork, info);
 }
-void pcgelss(int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgelss(int *m, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float *s, float *rcond, int *rank,
@@ -2946,7 +2946,7 @@ FBR_EXPORT void pzgelss_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     zgelss_(m, n, nrhs, a, &lda, b, &ldb, s, rcond, rank, work, lwork, rwork, info);
 }
-void pzgelss(int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgelss(int *m, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double *s, double *rcond, int *rank,
@@ -2966,7 +2966,7 @@ FBR_EXPORT void psgelsy_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     sgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
 }
-void psgelsy(int *m, int *n, int *nrhs,
+FBR_EXPORT void psgelsy(int *m, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              int *jpvt, float *rcond, int *rank,
@@ -2985,7 +2985,7 @@ FBR_EXPORT void pdgelsy_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     dgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
 }
-void pdgelsy(int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgelsy(int *m, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              int *jpvt, double *rcond, int *rank,
@@ -3004,7 +3004,7 @@ FBR_EXPORT void pcgelsy_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     cgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
 }
-void pcgelsy(int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgelsy(int *m, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              int *jpvt, float *rcond, int *rank,
@@ -3023,7 +3023,7 @@ FBR_EXPORT void pzgelsy_(int *m, int *n, int *nrhs,
     int ldb = (*m > *n) ? *m : *n;
     zgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
 }
-void pzgelsy(int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgelsy(int *m, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              int *jpvt, double *rcond, int *rank,
@@ -3038,7 +3038,7 @@ FBR_EXPORT void psgeqlf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     int lda = *m;
     sgeqlf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void psgeqlf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgeqlf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
     psgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3049,7 +3049,7 @@ FBR_EXPORT void pdgeqlf_(int *m, int *n, double *a, int *ia, int *ja, int *desca
     int lda = *m;
     dgeqlf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pdgeqlf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgeqlf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
              double *tau, double *work, int *lwork, int *info) {
     pdgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3060,7 +3060,7 @@ FBR_EXPORT void pcgeqlf_(int *m, int *n, float _Complex *a, int *ia, int *ja, in
     int lda = *m;
     cgeqlf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pcgeqlf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgeqlf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pcgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3071,7 +3071,7 @@ FBR_EXPORT void pzgeqlf_(int *m, int *n, double _Complex *a, int *ia, int *ja, i
     int lda = *m;
     zgeqlf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pzgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3083,7 +3083,7 @@ FBR_EXPORT void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
     int lda = *m;
     sgerqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
     psgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3094,7 +3094,7 @@ FBR_EXPORT void pdgerqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca
     int lda = *m;
     dgerqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pdgerqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgerqf(int *m, int *n, double *a, int *ia, int *ja, int *desca,
              double *tau, double *work, int *lwork, int *info) {
     pdgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3105,7 +3105,7 @@ FBR_EXPORT void pcgerqf_(int *m, int *n, float _Complex *a, int *ia, int *ja, in
     int lda = *m;
     cgerqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pcgerqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgerqf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pcgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3116,7 +3116,7 @@ FBR_EXPORT void pzgerqf_(int *m, int *n, double _Complex *a, int *ia, int *ja, i
     int lda = *m;
     zgerqf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pzgerqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgerqf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pzgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
@@ -3136,7 +3136,7 @@ FBR_EXPORT void psgesdd_(const char *jobz, int *m, int *n,
     int ldvt = mn;
     sgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, iwork, info);
 }
-void psgesdd(const char *jobz, int *m, int *n,
+FBR_EXPORT void psgesdd(const char *jobz, int *m, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *s, float *u, int *iu, int *ju, int *descu,
              float *vt, int *ivt, int *jvt, int *descvt,
@@ -3159,7 +3159,7 @@ FBR_EXPORT void pdgesdd_(const char *jobz, int *m, int *n,
     int ldvt = mn;
     dgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, iwork, info);
 }
-void pdgesdd(const char *jobz, int *m, int *n,
+FBR_EXPORT void pdgesdd(const char *jobz, int *m, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *s, double *u, int *iu, int *ju, int *descu,
              double *vt, int *ivt, int *jvt, int *descvt,
@@ -3182,7 +3182,7 @@ FBR_EXPORT void pcgesdd_(const char *jobz, int *m, int *n,
     int ldvt = mn;
     cgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, rwork, iwork, info);
 }
-void pcgesdd(const char *jobz, int *m, int *n,
+FBR_EXPORT void pcgesdd(const char *jobz, int *m, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *s, float _Complex *u, int *iu, int *ju, int *descu,
              float _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -3205,7 +3205,7 @@ FBR_EXPORT void pzgesdd_(const char *jobz, int *m, int *n,
     int ldvt = mn;
     zgesdd_(jobz, m, n, a, &lda, s, u, &ldu, vt, &ldvt, work, lwork, rwork, iwork, info);
 }
-void pzgesdd(const char *jobz, int *m, int *n,
+FBR_EXPORT void pzgesdd(const char *jobz, int *m, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *s, double _Complex *u, int *iu, int *ju, int *descu,
              double _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -3231,7 +3231,7 @@ FBR_EXPORT void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
     sgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
             equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
-void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *af, int *iaf, int *jaf, int *descaf,
              int *ipiv, char *equed, float *r, float *c,
@@ -3260,7 +3260,7 @@ FBR_EXPORT void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
     dgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
             equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
-void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *af, int *iaf, int *jaf, int *descaf,
              int *ipiv, char *equed, double *r, double *c,
@@ -3289,7 +3289,7 @@ FBR_EXPORT void pcgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
     cgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
             equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
 }
-void pcgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *af, int *iaf, int *jaf, int *descaf,
              int *ipiv, char *equed, float *r, float *c,
@@ -3318,7 +3318,7 @@ FBR_EXPORT void pzgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
     zgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
             equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
 }
-void pzgesvx(const char *fact, const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *af, int *iaf, int *jaf, int *descaf,
              int *ipiv, char *equed, double *r, double *c,
@@ -3344,7 +3344,7 @@ FBR_EXPORT void psgghrd_(const char *compq, const char *compz, int *n, int *ilo,
     int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
     sgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
 }
-void psgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void psgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *q, int *iq, int *jq, int *descq,
@@ -3365,7 +3365,7 @@ FBR_EXPORT void pdgghrd_(const char *compq, const char *compz, int *n, int *ilo,
     int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
     dgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
 }
-void pdgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pdgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *q, int *iq, int *jq, int *descq,
@@ -3386,7 +3386,7 @@ FBR_EXPORT void pcgghrd_(const char *compq, const char *compz, int *n, int *ilo,
     int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
     cgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
 }
-void pcgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pcgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *q, int *iq, int *jq, int *descq,
@@ -3407,7 +3407,7 @@ FBR_EXPORT void pzgghrd_(const char *compq, const char *compz, int *n, int *ilo,
     int lda = *n; int ldb = *n; int ldq = *n; int ldz = *n;
     zgghrd_(compq, compz, n, ilo, ihi, a, &lda, b, &ldb, q, &ldq, z, &ldz, info);
 }
-void pzgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
+FBR_EXPORT void pzgghrd(const char *compq, const char *compz, int *n, int *ilo, int *ihi,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *q, int *iq, int *jq, int *descq,
@@ -3432,7 +3432,7 @@ FBR_EXPORT void psgbsv_(int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     sgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void psgbsv(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void psgbsv(int *n, int *kl, int *ku, int *nrhs,
             float *ab, int *iab, int *jab, int *descab,
             int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     psgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3447,7 +3447,7 @@ FBR_EXPORT void pdgbsv_(int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     dgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pdgbsv(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pdgbsv(int *n, int *kl, int *ku, int *nrhs,
             double *ab, int *iab, int *jab, int *descab,
             int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     pdgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3462,7 +3462,7 @@ FBR_EXPORT void pcgbsv_(int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     cgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pcgbsv(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pcgbsv(int *n, int *kl, int *ku, int *nrhs,
             float _Complex *ab, int *iab, int *jab, int *descab,
             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3477,7 +3477,7 @@ FBR_EXPORT void pzgbsv_(int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     zgbsv_(n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pzgbsv(int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pzgbsv(int *n, int *kl, int *ku, int *nrhs,
             double _Complex *ab, int *iab, int *jab, int *descab,
             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzgbsv_(n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3492,7 +3492,7 @@ FBR_EXPORT void psgbtrf_(int *n, int *kl, int *ku,
     int ldab = 2 * (*kl) + (*ku) + 1;
     sgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
 }
-void psgbtrf(int *n, int *kl, int *ku,
+FBR_EXPORT void psgbtrf(int *n, int *kl, int *ku,
              float *ab, int *iab, int *jab, int *descab,
              int *ipiv, int *info) {
     psgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
@@ -3506,7 +3506,7 @@ FBR_EXPORT void pdgbtrf_(int *n, int *kl, int *ku,
     int ldab = 2 * (*kl) + (*ku) + 1;
     dgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
 }
-void pdgbtrf(int *n, int *kl, int *ku,
+FBR_EXPORT void pdgbtrf(int *n, int *kl, int *ku,
              double *ab, int *iab, int *jab, int *descab,
              int *ipiv, int *info) {
     pdgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
@@ -3520,7 +3520,7 @@ FBR_EXPORT void pcgbtrf_(int *n, int *kl, int *ku,
     int ldab = 2 * (*kl) + (*ku) + 1;
     cgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
 }
-void pcgbtrf(int *n, int *kl, int *ku,
+FBR_EXPORT void pcgbtrf(int *n, int *kl, int *ku,
              float _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, int *info) {
     pcgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
@@ -3534,7 +3534,7 @@ FBR_EXPORT void pzgbtrf_(int *n, int *kl, int *ku,
     int ldab = 2 * (*kl) + (*ku) + 1;
     zgbtrf_(&m, n, kl, ku, ab, &ldab, ipiv, info);
 }
-void pzgbtrf(int *n, int *kl, int *ku,
+FBR_EXPORT void pzgbtrf(int *n, int *kl, int *ku,
              double _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, int *info) {
     pzgbtrf_(n, kl, ku, ab, iab, jab, descab, ipiv, info);
@@ -3550,7 +3550,7 @@ FBR_EXPORT void psgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     sgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void psgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void psgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
              float *ab, int *iab, int *jab, int *descab,
              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     psgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3565,7 +3565,7 @@ FBR_EXPORT void pdgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     dgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pdgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pdgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
              double *ab, int *iab, int *jab, int *descab,
              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     pdgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3580,7 +3580,7 @@ FBR_EXPORT void pcgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     cgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pcgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pcgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
              float _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3595,7 +3595,7 @@ FBR_EXPORT void pzgbtrs_(const char *trans, int *n, int *kl, int *ku, int *nrhs,
     int ldb  = *n;
     zgbtrs_(trans, n, kl, ku, nrhs, ab, &ldab, ipiv, b, &ldb, info);
 }
-void pzgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
+FBR_EXPORT void pzgbtrs(const char *trans, int *n, int *kl, int *ku, int *nrhs,
              double _Complex *ab, int *iab, int *jab, int *descab,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzgbtrs_(trans, n, kl, ku, nrhs, ab, iab, jab, descab, ipiv, b, ib, jb, descb, info);
@@ -3612,7 +3612,7 @@ FBR_EXPORT void psormqr_(const char *side, const char *trans, int *m, int *n, in
     int ldc = *m;
     sormqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
 }
-void psormqr(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void psormqr(const char *side, const char *trans, int *m, int *n, int *k,
              const float *a, int *ia, int *ja, int *desca, const float *tau,
              float *c, int *ic, int *jc, int *descc,
              float *work, int *lwork, int *info) {
@@ -3629,7 +3629,7 @@ FBR_EXPORT void pdormqr_(const char *side, const char *trans, int *m, int *n, in
     int ldc = *m;
     dormqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
 }
-void pdormqr(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pdormqr(const char *side, const char *trans, int *m, int *n, int *k,
              const double *a, int *ia, int *ja, int *desca, const double *tau,
              double *c, int *ic, int *jc, int *descc,
              double *work, int *lwork, int *info) {
@@ -3647,7 +3647,7 @@ FBR_EXPORT void pcunmqr_(const char *side, const char *trans, int *m, int *n, in
     int ldc = *m;
     cunmqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
 }
-void pcunmqr(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pcunmqr(const char *side, const char *trans, int *m, int *n, int *k,
              const float _Complex *a, int *ia, int *ja, int *desca, const float _Complex *tau,
              float _Complex *c, int *ic, int *jc, int *descc,
              float _Complex *work, int *lwork, int *info) {
@@ -3664,7 +3664,7 @@ FBR_EXPORT void pzunmqr_(const char *side, const char *trans, int *m, int *n, in
     int ldc = *m;
     zunmqr_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
 }
-void pzunmqr(const char *side, const char *trans, int *m, int *n, int *k,
+FBR_EXPORT void pzunmqr(const char *side, const char *trans, int *m, int *n, int *k,
              const double _Complex *a, int *ia, int *ja, int *desca, const double _Complex *tau,
              double _Complex *c, int *ic, int *jc, int *descc,
              double _Complex *work, int *lwork, int *info) {
@@ -3680,7 +3680,7 @@ FBR_EXPORT void pstrcon_(const char *norm, const char *uplo, const char *diag,
     int lda = *n;
     strcon_(norm, uplo, diag, n, a, &lda, rcond, work, iwork, info);
 }
-void pstrcon(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pstrcon(const char *norm, const char *uplo, const char *diag,
              int *n, const float *a, int *ia, int *ja, int *desca,
              float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
     pstrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
@@ -3694,7 +3694,7 @@ FBR_EXPORT void pdtrcon_(const char *norm, const char *uplo, const char *diag,
     int lda = *n;
     dtrcon_(norm, uplo, diag, n, a, &lda, rcond, work, iwork, info);
 }
-void pdtrcon(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pdtrcon(const char *norm, const char *uplo, const char *diag,
              int *n, const double *a, int *ia, int *ja, int *desca,
              double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
     pdtrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, iwork, liwork, info);
@@ -3708,7 +3708,7 @@ FBR_EXPORT void pctrcon_(const char *norm, const char *uplo, const char *diag,
     int lda = *n;
     ctrcon_(norm, uplo, diag, n, a, &lda, rcond, work, rwork, info);
 }
-void pctrcon(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pctrcon(const char *norm, const char *uplo, const char *diag,
              int *n, const float _Complex *a, int *ia, int *ja, int *desca,
              float *rcond, float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
     pctrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, rwork, lrwork, info);
@@ -3722,7 +3722,7 @@ FBR_EXPORT void pztrcon_(const char *norm, const char *uplo, const char *diag,
     int lda = *n;
     ztrcon_(norm, uplo, diag, n, a, &lda, rcond, work, rwork, info);
 }
-void pztrcon(const char *norm, const char *uplo, const char *diag,
+FBR_EXPORT void pztrcon(const char *norm, const char *uplo, const char *diag,
              int *n, const double _Complex *a, int *ia, int *ja, int *desca,
              double *rcond, double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
     pztrcon_(norm, uplo, diag, n, a, ia, ja, desca, rcond, work, lwork, rwork, lrwork, info);
@@ -3743,7 +3743,7 @@ FBR_EXPORT void pstrrfs_(const char *uplo, const char *trans, const char *diag,
     int lda = *n; int ldb = *n; int ldx = *n;
     strrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
-void pstrrfs(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrrfs(const char *uplo, const char *trans, const char *diag,
              int *n, int *nrhs,
              const float *a, int *ia, int *ja, int *desca,
              const float *b, int *ib, int *jb, int *descb,
@@ -3768,7 +3768,7 @@ FBR_EXPORT void pdtrrfs_(const char *uplo, const char *trans, const char *diag,
     int lda = *n; int ldb = *n; int ldx = *n;
     dtrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
-void pdtrrfs(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrrfs(const char *uplo, const char *trans, const char *diag,
              int *n, int *nrhs,
              const double *a, int *ia, int *ja, int *desca,
              const double *b, int *ib, int *jb, int *descb,
@@ -3793,7 +3793,7 @@ FBR_EXPORT void pctrrfs_(const char *uplo, const char *trans, const char *diag,
     int lda = *n; int ldb = *n; int ldx = *n;
     ctrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
 }
-void pctrrfs(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrrfs(const char *uplo, const char *trans, const char *diag,
              int *n, int *nrhs,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *b, int *ib, int *jb, int *descb,
@@ -3818,7 +3818,7 @@ FBR_EXPORT void pztrrfs_(const char *uplo, const char *trans, const char *diag,
     int lda = *n; int ldb = *n; int ldx = *n;
     ztrrfs_(uplo, trans, diag, n, nrhs, a, &lda, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
 }
-void pztrrfs(const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrrfs(const char *uplo, const char *trans, const char *diag,
              int *n, int *nrhs,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *b, int *ib, int *jb, int *descb,
@@ -3836,7 +3836,7 @@ FBR_EXPORT void pstrtri_(const char *uplo, const char *diag,
     int lda = *n;
     strtri_(uplo, diag, n, a, &lda, info);
 }
-void pstrtri(const char *uplo, const char *diag,
+FBR_EXPORT void pstrtri(const char *uplo, const char *diag,
              int *n, float *a, int *ia, int *ja, int *desca, int *info) {
     pstrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
@@ -3847,7 +3847,7 @@ FBR_EXPORT void pdtrtri_(const char *uplo, const char *diag,
     int lda = *n;
     dtrtri_(uplo, diag, n, a, &lda, info);
 }
-void pdtrtri(const char *uplo, const char *diag,
+FBR_EXPORT void pdtrtri(const char *uplo, const char *diag,
              int *n, double *a, int *ia, int *ja, int *desca, int *info) {
     pdtrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
@@ -3858,7 +3858,7 @@ FBR_EXPORT void pctrtri_(const char *uplo, const char *diag,
     int lda = *n;
     ctrtri_(uplo, diag, n, a, &lda, info);
 }
-void pctrtri(const char *uplo, const char *diag,
+FBR_EXPORT void pctrtri(const char *uplo, const char *diag,
              int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pctrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
@@ -3869,7 +3869,7 @@ FBR_EXPORT void pztrtri_(const char *uplo, const char *diag,
     int lda = *n;
     ztrtri_(uplo, diag, n, a, &lda, info);
 }
-void pztrtri(const char *uplo, const char *diag,
+FBR_EXPORT void pztrtri(const char *uplo, const char *diag,
              int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pztrtri_(uplo, diag, n, a, ia, ja, desca, info);
 }
@@ -3882,7 +3882,7 @@ FBR_EXPORT void pstzrzf_(int *m, int *n,
     int lda = *m;
     stzrzf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pstzrzf(int *m, int *n,
+FBR_EXPORT void pstzrzf(int *m, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
     pstzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
@@ -3895,7 +3895,7 @@ FBR_EXPORT void pdtzrzf_(int *m, int *n,
     int lda = *m;
     dtzrzf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pdtzrzf(int *m, int *n,
+FBR_EXPORT void pdtzrzf(int *m, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *tau, double *work, int *lwork, int *info) {
     pdtzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
@@ -3908,7 +3908,7 @@ FBR_EXPORT void pctzrzf_(int *m, int *n,
     int lda = *m;
     ctzrzf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pctzrzf(int *m, int *n,
+FBR_EXPORT void pctzrzf(int *m, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pctzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
@@ -3921,7 +3921,7 @@ FBR_EXPORT void pztzrzf_(int *m, int *n,
     int lda = *m;
     ztzrzf_(m, n, a, &lda, tau, work, lwork, info);
 }
-void pztzrzf(int *m, int *n,
+FBR_EXPORT void pztzrzf(int *m, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pztzrzf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
@@ -3939,7 +3939,7 @@ FBR_EXPORT void pssyequb_(const char *uplo, int *n,
     int lda = *n;
     ssyequb_(uplo, n, a, &lda, s, scond, amax, work, info);
 }
-void pssyequb(const char *uplo, int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pssyequb(const char *uplo, int *n, const float *a, int *ia, int *ja, int *desca,
               float *s, float *scond, float *amax, float *work, int *info) {
     pssyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
@@ -3951,7 +3951,7 @@ FBR_EXPORT void pdsyequb_(const char *uplo, int *n,
     int lda = *n;
     dsyequb_(uplo, n, a, &lda, s, scond, amax, work, info);
 }
-void pdsyequb(const char *uplo, int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdsyequb(const char *uplo, int *n, const double *a, int *ia, int *ja, int *desca,
               double *s, double *scond, double *amax, double *work, int *info) {
     pdsyequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
@@ -3963,7 +3963,7 @@ FBR_EXPORT void pcheequb_(const char *uplo, int *n,
     int lda = *n;
     cheequb_(uplo, n, a, &lda, s, scond, amax, work, info);
 }
-void pcheequb(const char *uplo, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcheequb(const char *uplo, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *s, float *scond, float *amax, float _Complex *work, int *info) {
     pcheequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
@@ -3975,7 +3975,7 @@ FBR_EXPORT void pzheequb_(const char *uplo, int *n,
     int lda = *n;
     zheequb_(uplo, n, a, &lda, s, scond, amax, work, info);
 }
-void pzheequb(const char *uplo, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzheequb(const char *uplo, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *s, double *scond, double *amax, double _Complex *work, int *info) {
     pzheequb_(uplo, n, a, ia, ja, desca, s, scond, amax, work, info);
 }
@@ -3990,7 +3990,7 @@ FBR_EXPORT void pssyevd_(const char *jobz, const char *uplo, int *n,
     int lda = *n;
     ssyevd_(jobz, uplo, n, a, &lda, w, work, lwork, iwork, liwork, info);
 }
-void pssyevd(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssyevd(const char *jobz, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *w, float *z, int *iz, int *jz, int *descz,
              float *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4006,7 +4006,7 @@ FBR_EXPORT void pdsyevd_(const char *jobz, const char *uplo, int *n,
     int lda = *n;
     dsyevd_(jobz, uplo, n, a, &lda, w, work, lwork, iwork, liwork, info);
 }
-void pdsyevd(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsyevd(const char *jobz, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *w, double *z, int *iz, int *jz, int *descz,
              double *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4023,7 +4023,7 @@ FBR_EXPORT void pcheevd_(const char *jobz, const char *uplo, int *n,
     int lda = *n;
     cheevd_(jobz, uplo, n, a, &lda, w, work, lwork, rwork, lrwork, iwork, liwork, info);
 }
-void pcheevd(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcheevd(const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *w, float _Complex *z, int *iz, int *jz, int *descz,
              float _Complex *work, int *lwork, float *rwork, int *lrwork,
@@ -4041,7 +4041,7 @@ FBR_EXPORT void pzheevd_(const char *jobz, const char *uplo, int *n,
     int lda = *n;
     zheevd_(jobz, uplo, n, a, &lda, w, work, lwork, rwork, lrwork, iwork, liwork, info);
 }
-void pzheevd(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzheevd(const char *jobz, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *w, double _Complex *z, int *iz, int *jz, int *descz,
              double _Complex *work, int *lwork, double *rwork, int *lrwork,
@@ -4064,7 +4064,7 @@ FBR_EXPORT void pssyevx_(const char *jobz, const char *range, const char *uplo, 
     ssyevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
             z, &ldz, work, lwork, iwork, ifail, info);
 }
-void pssyevx(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pssyevx(const char *jobz, const char *range, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *vl, float *vu, int *il, int *iu, float *abstol,
              int *m, int *nz, float *w, float *orfac,
@@ -4089,7 +4089,7 @@ FBR_EXPORT void pdsyevx_(const char *jobz, const char *range, const char *uplo, 
     dsyevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
             z, &ldz, work, lwork, iwork, ifail, info);
 }
-void pdsyevx(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pdsyevx(const char *jobz, const char *range, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *vl, double *vu, int *il, int *iu, double *abstol,
              int *m, int *nz, double *w, double *orfac,
@@ -4114,7 +4114,7 @@ FBR_EXPORT void pcheevx_(const char *jobz, const char *range, const char *uplo, 
     cheevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
             z, &ldz, work, lwork, rwork, iwork, ifail, info);
 }
-void pcheevx(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pcheevx(const char *jobz, const char *range, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *vl, float *vu, int *il, int *iu, float *abstol,
              int *m, int *nz, float *w, float *orfac,
@@ -4139,7 +4139,7 @@ FBR_EXPORT void pzheevx_(const char *jobz, const char *range, const char *uplo, 
     zheevx_(jobz, range, uplo, n, a, &lda, vl, vu, il, iu, abstol, m, w,
             z, &ldz, work, lwork, rwork, iwork, ifail, info);
 }
-void pzheevx(const char *jobz, const char *range, const char *uplo, int *n,
+FBR_EXPORT void pzheevx(const char *jobz, const char *range, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *vl, double *vu, int *il, int *iu, double *abstol,
              int *m, int *nz, double *w, double *orfac,
@@ -4161,7 +4161,7 @@ FBR_EXPORT void pssygst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     ssygst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pssygst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pssygst(int *itype, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *scale, int *info) {
@@ -4178,7 +4178,7 @@ FBR_EXPORT void pdsygst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     dsygst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pdsygst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pdsygst(int *itype, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *scale, int *info) {
@@ -4195,7 +4195,7 @@ FBR_EXPORT void pchegst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     chegst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pchegst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pchegst(int *itype, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float *scale, int *info) {
@@ -4212,7 +4212,7 @@ FBR_EXPORT void pzhegst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     zhegst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pzhegst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pzhegst(int *itype, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double *scale, int *info) {
@@ -4229,7 +4229,7 @@ FBR_EXPORT void pssygv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     ssygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, info);
 }
-void pssygv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssygv(int *itype, const char *jobz, const char *uplo, int *n,
             float *a, int *ia, int *ja, int *desca,
             float *b, int *ib, int *jb, int *descb,
             float *w, float *work, int *lwork, int *info) {
@@ -4245,7 +4245,7 @@ FBR_EXPORT void pdsygv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     dsygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, info);
 }
-void pdsygv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsygv(int *itype, const char *jobz, const char *uplo, int *n,
             double *a, int *ia, int *ja, int *desca,
             double *b, int *ib, int *jb, int *descb,
             double *w, double *work, int *lwork, int *info) {
@@ -4261,7 +4261,7 @@ FBR_EXPORT void pchegv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     chegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
-void pchegv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pchegv(int *itype, const char *jobz, const char *uplo, int *n,
             float _Complex *a, int *ia, int *ja, int *desca,
             float _Complex *b, int *ib, int *jb, int *descb,
             float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
@@ -4277,7 +4277,7 @@ FBR_EXPORT void pzhegv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     zhegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
-void pzhegv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzhegv(int *itype, const char *jobz, const char *uplo, int *n,
             double _Complex *a, int *ia, int *ja, int *desca,
             double _Complex *b, int *ib, int *jb, int *descb,
             double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
@@ -4298,7 +4298,7 @@ FBR_EXPORT void pssysv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     ssysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pssysv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pssysv(const char *uplo, int *n, int *nrhs,
             float *a, int *ia, int *ja, int *desca,
             int *ipiv, float *b, int *ib, int *jb, int *descb,
             float *work, int *lwork, int *info) {
@@ -4314,7 +4314,7 @@ FBR_EXPORT void pdsysv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     dsysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pdsysv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdsysv(const char *uplo, int *n, int *nrhs,
             double *a, int *ia, int *ja, int *desca,
             int *ipiv, double *b, int *ib, int *jb, int *descb,
             double *work, int *lwork, int *info) {
@@ -4330,7 +4330,7 @@ FBR_EXPORT void pchesv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     chesv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pchesv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pchesv(const char *uplo, int *n, int *nrhs,
             float _Complex *a, int *ia, int *ja, int *desca,
             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
             float _Complex *work, int *lwork, int *info) {
@@ -4346,7 +4346,7 @@ FBR_EXPORT void pzhesv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     zhesv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pzhesv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzhesv(const char *uplo, int *n, int *nrhs,
             double _Complex *a, int *ia, int *ja, int *desca,
             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
             double _Complex *work, int *lwork, int *info) {
@@ -4363,7 +4363,7 @@ FBR_EXPORT void pcsysv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     csysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pcsysv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcsysv(const char *uplo, int *n, int *nrhs,
             float _Complex *a, int *ia, int *ja, int *desca,
             int *ipiv, float _Complex *b, int *ib, int *jb, int *descb,
             float _Complex *work, int *lwork, int *info) {
@@ -4379,7 +4379,7 @@ FBR_EXPORT void pzsysv_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     zsysv_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
 }
-void pzsysv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzsysv(const char *uplo, int *n, int *nrhs,
             double _Complex *a, int *ia, int *ja, int *desca,
             int *ipiv, double _Complex *b, int *ib, int *jb, int *descb,
             double _Complex *work, int *lwork, int *info) {
@@ -4394,7 +4394,7 @@ FBR_EXPORT void pssytrf_(const char *uplo, int *n,
     int lda = *n;
     ssytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pssytrf(const char *uplo, int *n,
+FBR_EXPORT void pssytrf(const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              int *ipiv, float *work, int *lwork, int *info) {
     pssytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4407,7 +4407,7 @@ FBR_EXPORT void pdsytrf_(const char *uplo, int *n,
     int lda = *n;
     dsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pdsytrf(const char *uplo, int *n,
+FBR_EXPORT void pdsytrf(const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              int *ipiv, double *work, int *lwork, int *info) {
     pdsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4420,7 +4420,7 @@ FBR_EXPORT void pchetrf_(const char *uplo, int *n,
     int lda = *n;
     chetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pchetrf(const char *uplo, int *n,
+FBR_EXPORT void pchetrf(const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *work, int *lwork, int *info) {
     pchetrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4433,7 +4433,7 @@ FBR_EXPORT void pzhetrf_(const char *uplo, int *n,
     int lda = *n;
     zhetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pzhetrf(const char *uplo, int *n,
+FBR_EXPORT void pzhetrf(const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *work, int *lwork, int *info) {
     pzhetrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4447,7 +4447,7 @@ FBR_EXPORT void pcsytrf_(const char *uplo, int *n,
     int lda = *n;
     csytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pcsytrf(const char *uplo, int *n,
+FBR_EXPORT void pcsytrf(const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *work, int *lwork, int *info) {
     pcsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4460,7 +4460,7 @@ FBR_EXPORT void pzsytrf_(const char *uplo, int *n,
     int lda = *n;
     zsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
-void pzsytrf(const char *uplo, int *n,
+FBR_EXPORT void pzsytrf(const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *work, int *lwork, int *info) {
     pzsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
@@ -4475,7 +4475,7 @@ FBR_EXPORT void pssytrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     ssytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pssytrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pssytrs(const char *uplo, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     pssytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4489,7 +4489,7 @@ FBR_EXPORT void pdsytrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     dsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pdsytrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdsytrs(const char *uplo, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
     pdsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4503,7 +4503,7 @@ FBR_EXPORT void pchetrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     chetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pchetrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pchetrs(const char *uplo, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pchetrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4517,7 +4517,7 @@ FBR_EXPORT void pzhetrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     zhetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pzhetrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzhetrs(const char *uplo, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzhetrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4532,7 +4532,7 @@ FBR_EXPORT void pcsytrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     csytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pcsytrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcsytrs(const char *uplo, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4546,7 +4546,7 @@ FBR_EXPORT void pzsytrs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldb = *n;
     zsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-void pzsytrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzsytrs(const char *uplo, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              int *ipiv, double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
@@ -4561,7 +4561,7 @@ FBR_EXPORT void pcsytrd_(const char *uplo, int *n,
     int lda = *n;
     chetrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
-void pcsytrd(const char *uplo, int *n,
+FBR_EXPORT void pcsytrd(const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *d, float *e, float _Complex *tau,
              float _Complex *work, int *lwork, int *info) {
@@ -4576,7 +4576,7 @@ FBR_EXPORT void pzsytrd_(const char *uplo, int *n,
     int lda = *n;
     zhetrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
-void pzsytrd(const char *uplo, int *n,
+FBR_EXPORT void pzsytrd(const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *d, double *e, double _Complex *tau,
              double _Complex *work, int *lwork, int *info) {
@@ -4594,7 +4594,7 @@ FBR_EXPORT void pcsygst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     chegst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pcsygst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pcsygst(int *itype, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float *scale, int *info) {
@@ -4611,7 +4611,7 @@ FBR_EXPORT void pzsygst_(int *itype, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     zhegst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
-void pzsygst(int *itype, const char *uplo, int *n,
+FBR_EXPORT void pzsygst(int *itype, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double *scale, int *info) {
@@ -4628,7 +4628,7 @@ FBR_EXPORT void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     chegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
-void pcsygv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcsygv(int *itype, const char *jobz, const char *uplo, int *n,
             float _Complex *a, int *ia, int *ja, int *desca,
             float _Complex *b, int *ib, int *jb, int *descb,
             float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
@@ -4644,7 +4644,7 @@ FBR_EXPORT void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n,
     int lda = *n; int ldb = *n;
     zhegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
-void pzsygv(int *itype, const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzsygv(int *itype, const char *jobz, const char *uplo, int *n,
             double _Complex *a, int *ia, int *ja, int *desca,
             double _Complex *b, int *ib, int *jb, int *descb,
             double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
@@ -4664,7 +4664,7 @@ FBR_EXPORT void pspbsv_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     spbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pspbsv(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pspbsv(const char *uplo, int *n, int *kd, int *nrhs,
             float *ab, int *iab, int *jab, int *descab,
             float *b, int *ib, int *jb, int *descb, int *info) {
     pspbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4678,7 +4678,7 @@ FBR_EXPORT void pdpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     dpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pdpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pdpbsv(const char *uplo, int *n, int *kd, int *nrhs,
             double *ab, int *iab, int *jab, int *descab,
             double *b, int *ib, int *jb, int *descb, int *info) {
     pdpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4692,7 +4692,7 @@ FBR_EXPORT void pcpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     cpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pcpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pcpbsv(const char *uplo, int *n, int *kd, int *nrhs,
             float _Complex *ab, int *iab, int *jab, int *descab,
             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4706,7 +4706,7 @@ FBR_EXPORT void pzpbsv_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     zpbsv_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pzpbsv(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pzpbsv(const char *uplo, int *n, int *kd, int *nrhs,
             double _Complex *ab, int *iab, int *jab, int *descab,
             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzpbsv_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4719,7 +4719,7 @@ FBR_EXPORT void pspbtrf_(const char *uplo, int *n, int *kd,
     int ldab = *kd + 1;
     spbtrf_(uplo, n, kd, ab, &ldab, info);
 }
-void pspbtrf(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pspbtrf(const char *uplo, int *n, int *kd,
              float *ab, int *iab, int *jab, int *descab, int *info) {
     pspbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
@@ -4730,7 +4730,7 @@ FBR_EXPORT void pdpbtrf_(const char *uplo, int *n, int *kd,
     int ldab = *kd + 1;
     dpbtrf_(uplo, n, kd, ab, &ldab, info);
 }
-void pdpbtrf(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pdpbtrf(const char *uplo, int *n, int *kd,
              double *ab, int *iab, int *jab, int *descab, int *info) {
     pdpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
@@ -4741,7 +4741,7 @@ FBR_EXPORT void pcpbtrf_(const char *uplo, int *n, int *kd,
     int ldab = *kd + 1;
     cpbtrf_(uplo, n, kd, ab, &ldab, info);
 }
-void pcpbtrf(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pcpbtrf(const char *uplo, int *n, int *kd,
              float _Complex *ab, int *iab, int *jab, int *descab, int *info) {
     pcpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
@@ -4752,7 +4752,7 @@ FBR_EXPORT void pzpbtrf_(const char *uplo, int *n, int *kd,
     int ldab = *kd + 1;
     zpbtrf_(uplo, n, kd, ab, &ldab, info);
 }
-void pzpbtrf(const char *uplo, int *n, int *kd,
+FBR_EXPORT void pzpbtrf(const char *uplo, int *n, int *kd,
              double _Complex *ab, int *iab, int *jab, int *descab, int *info) {
     pzpbtrf_(uplo, n, kd, ab, iab, jab, descab, info);
 }
@@ -4766,7 +4766,7 @@ FBR_EXPORT void pspbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     spbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pspbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pspbtrs(const char *uplo, int *n, int *kd, int *nrhs,
              float *ab, int *iab, int *jab, int *descab,
              float *b, int *ib, int *jb, int *descb, int *info) {
     pspbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4780,7 +4780,7 @@ FBR_EXPORT void pdpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     dpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pdpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pdpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
              double *ab, int *iab, int *jab, int *descab,
              double *b, int *ib, int *jb, int *descb, int *info) {
     pdpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4794,7 +4794,7 @@ FBR_EXPORT void pcpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     cpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pcpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pcpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
              float _Complex *ab, int *iab, int *jab, int *descab,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4808,7 +4808,7 @@ FBR_EXPORT void pzpbtrs_(const char *uplo, int *n, int *kd, int *nrhs,
     int ldab = *kd + 1; int ldb = *n;
     zpbtrs_(uplo, n, kd, nrhs, ab, &ldab, b, &ldb, info);
 }
-void pzpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
+FBR_EXPORT void pzpbtrs(const char *uplo, int *n, int *kd, int *nrhs,
              double _Complex *ab, int *iab, int *jab, int *descab,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzpbtrs_(uplo, n, kd, nrhs, ab, iab, jab, descab, b, ib, jb, descb, info);
@@ -4824,7 +4824,7 @@ FBR_EXPORT void pspocon_(const char *uplo, int *n,
     int lda = *n;
     spocon_(uplo, n, a, &lda, anorm, rcond, work, iwork, info);
 }
-void pspocon(const char *uplo, int *n,
+FBR_EXPORT void pspocon(const char *uplo, int *n,
              const float *a, int *ia, int *ja, int *desca,
              float *anorm, float *rcond,
              float *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4840,7 +4840,7 @@ FBR_EXPORT void pdpocon_(const char *uplo, int *n,
     int lda = *n;
     dpocon_(uplo, n, a, &lda, anorm, rcond, work, iwork, info);
 }
-void pdpocon(const char *uplo, int *n,
+FBR_EXPORT void pdpocon(const char *uplo, int *n,
              const double *a, int *ia, int *ja, int *desca,
              double *anorm, double *rcond,
              double *work, int *lwork, int *iwork, int *liwork, int *info) {
@@ -4856,7 +4856,7 @@ FBR_EXPORT void pcpocon_(const char *uplo, int *n,
     int lda = *n;
     cpocon_(uplo, n, a, &lda, anorm, rcond, work, rwork, info);
 }
-void pcpocon(const char *uplo, int *n,
+FBR_EXPORT void pcpocon(const char *uplo, int *n,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float *anorm, float *rcond,
              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
@@ -4872,7 +4872,7 @@ FBR_EXPORT void pzpocon_(const char *uplo, int *n,
     int lda = *n;
     zpocon_(uplo, n, a, &lda, anorm, rcond, work, rwork, info);
 }
-void pzpocon(const char *uplo, int *n,
+FBR_EXPORT void pzpocon(const char *uplo, int *n,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double *anorm, double *rcond,
              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
@@ -4886,7 +4886,7 @@ FBR_EXPORT void pspoequ_(int *n, const float *a, int *ia, int *ja, int *desca,
     int lda = *n;
     spoequ_(n, a, &lda, s, scond, amax, info);
 }
-void pspoequ(int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pspoequ(int *n, const float *a, int *ia, int *ja, int *desca,
              float *s, float *scond, float *amax, int *info) {
     pspoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
@@ -4897,7 +4897,7 @@ FBR_EXPORT void pdpoequ_(int *n, const double *a, int *ia, int *ja, int *desca,
     int lda = *n;
     dpoequ_(n, a, &lda, s, scond, amax, info);
 }
-void pdpoequ(int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdpoequ(int *n, const double *a, int *ia, int *ja, int *desca,
              double *s, double *scond, double *amax, int *info) {
     pdpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
@@ -4908,7 +4908,7 @@ FBR_EXPORT void pcpoequ_(int *n, const float _Complex *a, int *ia, int *ja, int 
     int lda = *n;
     cpoequ_(n, a, &lda, s, scond, amax, info);
 }
-void pcpoequ(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcpoequ(int *n, const float _Complex *a, int *ia, int *ja, int *desca,
              float *s, float *scond, float *amax, int *info) {
     pcpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
@@ -4919,7 +4919,7 @@ FBR_EXPORT void pzpoequ_(int *n, const double _Complex *a, int *ia, int *ja, int
     int lda = *n;
     zpoequ_(n, a, &lda, s, scond, amax, info);
 }
-void pzpoequ(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzpoequ(int *n, const double _Complex *a, int *ia, int *ja, int *desca,
              double *s, double *scond, double *amax, int *info) {
     pzpoequ_(n, a, ia, ja, desca, s, scond, amax, info);
 }
@@ -4940,7 +4940,7 @@ FBR_EXPORT void psporfs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
     sporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
-void psporfs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psporfs(const char *uplo, int *n, int *nrhs,
              const float *a, int *ia, int *ja, int *desca,
              const float *af, int *iaf, int *jaf, int *descaf,
              const float *b, int *ib, int *jb, int *descb,
@@ -4966,7 +4966,7 @@ FBR_EXPORT void pdporfs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
     dporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, iwork, info);
 }
-void pdporfs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdporfs(const char *uplo, int *n, int *nrhs,
              const double *a, int *ia, int *ja, int *desca,
              const double *af, int *iaf, int *jaf, int *descaf,
              const double *b, int *ib, int *jb, int *descb,
@@ -4992,7 +4992,7 @@ FBR_EXPORT void pcporfs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
     cporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
 }
-void pcporfs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcporfs(const char *uplo, int *n, int *nrhs,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *af, int *iaf, int *jaf, int *descaf,
              const float _Complex *b, int *ib, int *jb, int *descb,
@@ -5018,7 +5018,7 @@ FBR_EXPORT void pzporfs_(const char *uplo, int *n, int *nrhs,
     int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
     zporfs_(uplo, n, nrhs, a, &lda, af, &ldaf, b, &ldb, x, &ldx, ferr, berr, work, rwork, info);
 }
-void pzporfs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzporfs(const char *uplo, int *n, int *nrhs,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *af, int *iaf, int *jaf, int *descaf,
              const double _Complex *b, int *ib, int *jb, int *descb,
@@ -5047,7 +5047,7 @@ FBR_EXPORT void psposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
     sposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
             b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
-void psposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *af, int *iaf, int *jaf, int *descaf,
              char *equed, float *s,
@@ -5076,7 +5076,7 @@ FBR_EXPORT void pdposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
     dposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
             b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
-void pdposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *af, int *iaf, int *jaf, int *descaf,
              char *equed, double *s,
@@ -5105,7 +5105,7 @@ FBR_EXPORT void pcposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
     cposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
             b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
 }
-void pcposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *af, int *iaf, int *jaf, int *descaf,
              char *equed, float *s,
@@ -5134,7 +5134,7 @@ FBR_EXPORT void pzposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
     zposvx_(fact, uplo, n, nrhs, a, &lda, af, &ldaf, equed, s,
             b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, info);
 }
-void pzposvx(const char *fact, const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzposvx(const char *fact, const char *uplo, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *af, int *iaf, int *jaf, int *descaf,
              char *equed, double *s,
@@ -5153,7 +5153,7 @@ FBR_EXPORT void pspotri_(const char *uplo, int *n,
     int lda = *n;
     spotri_(uplo, n, a, &lda, info);
 }
-void pspotri(const char *uplo, int *n,
+FBR_EXPORT void pspotri(const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca, int *info) {
     pspotri_(uplo, n, a, ia, ja, desca, info);
 }
@@ -5164,7 +5164,7 @@ FBR_EXPORT void pdpotri_(const char *uplo, int *n,
     int lda = *n;
     dpotri_(uplo, n, a, &lda, info);
 }
-void pdpotri(const char *uplo, int *n,
+FBR_EXPORT void pdpotri(const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca, int *info) {
     pdpotri_(uplo, n, a, ia, ja, desca, info);
 }
@@ -5175,7 +5175,7 @@ FBR_EXPORT void pcpotri_(const char *uplo, int *n,
     int lda = *n;
     cpotri_(uplo, n, a, &lda, info);
 }
-void pcpotri(const char *uplo, int *n,
+FBR_EXPORT void pcpotri(const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pcpotri_(uplo, n, a, ia, ja, desca, info);
 }
@@ -5186,7 +5186,7 @@ FBR_EXPORT void pzpotri_(const char *uplo, int *n,
     int lda = *n;
     zpotri_(uplo, n, a, &lda, info);
 }
-void pzpotri(const char *uplo, int *n,
+FBR_EXPORT void pzpotri(const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pzpotri_(uplo, n, a, ia, ja, desca, info);
 }
@@ -5204,7 +5204,7 @@ FBR_EXPORT void psppsv_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     sppsv_(uplo, n, nrhs, ap, b, &ldb, info);
 }
-void psppsv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void psppsv(const char *uplo, int *n, int *nrhs,
             float *ap, int *iap, int *jap, int *descap,
             float *b, int *ib, int *jb, int *descb, int *info) {
     psppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
@@ -5218,7 +5218,7 @@ FBR_EXPORT void pdppsv_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     dppsv_(uplo, n, nrhs, ap, b, &ldb, info);
 }
-void pdppsv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdppsv(const char *uplo, int *n, int *nrhs,
             double *ap, int *iap, int *jap, int *descap,
             double *b, int *ib, int *jb, int *descb, int *info) {
     pdppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
@@ -5232,7 +5232,7 @@ FBR_EXPORT void pcppsv_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     cppsv_(uplo, n, nrhs, ap, b, &ldb, info);
 }
-void pcppsv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcppsv(const char *uplo, int *n, int *nrhs,
             float _Complex *ap, int *iap, int *jap, int *descap,
             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
@@ -5246,7 +5246,7 @@ FBR_EXPORT void pzppsv_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     zppsv_(uplo, n, nrhs, ap, b, &ldb, info);
 }
-void pzppsv(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzppsv(const char *uplo, int *n, int *nrhs,
             double _Complex *ap, int *iap, int *jap, int *descap,
             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzppsv_(uplo, n, nrhs, ap, iap, jap, descap, b, ib, jb, descb, info);
@@ -5262,7 +5262,7 @@ FBR_EXPORT void psptsv_(int *n, int *nrhs,
     int ldb = *n;
     sptsv_(n, nrhs, d, e, b, &ldb, info);
 }
-void psptsv(int *n, int *nrhs,
+FBR_EXPORT void psptsv(int *n, int *nrhs,
             float *d, float *e, int *je,
             float *b, int *ib, int *jb, int *descb,
             float *work, int *lwork, int *info) {
@@ -5278,7 +5278,7 @@ FBR_EXPORT void pdptsv_(int *n, int *nrhs,
     int ldb = *n;
     dptsv_(n, nrhs, d, e, b, &ldb, info);
 }
-void pdptsv(int *n, int *nrhs,
+FBR_EXPORT void pdptsv(int *n, int *nrhs,
             double *d, double *e, int *je,
             double *b, int *ib, int *jb, int *descb,
             double *work, int *lwork, int *info) {
@@ -5294,7 +5294,7 @@ FBR_EXPORT void pcptsv_(int *n, int *nrhs,
     int ldb = *n;
     cptsv_(n, nrhs, d, e, b, &ldb, info);
 }
-void pcptsv(int *n, int *nrhs,
+FBR_EXPORT void pcptsv(int *n, int *nrhs,
             float *d, float _Complex *e, int *je,
             float _Complex *b, int *ib, int *jb, int *descb,
             float _Complex *work, int *lwork, int *info) {
@@ -5310,7 +5310,7 @@ FBR_EXPORT void pzptsv_(int *n, int *nrhs,
     int ldb = *n;
     zptsv_(n, nrhs, d, e, b, &ldb, info);
 }
-void pzptsv(int *n, int *nrhs,
+FBR_EXPORT void pzptsv(int *n, int *nrhs,
             double *d, double _Complex *e, int *je,
             double _Complex *b, int *ib, int *jb, int *descb,
             double _Complex *work, int *lwork, int *info) {
@@ -5321,28 +5321,28 @@ void pzptsv(int *n, int *nrhs,
 FBR_EXPORT void pspttrf_(int *n, float *d, float *e, int *info) {
     spttrf_(n, d, e, info);
 }
-void pspttrf(int *n, float *d, float *e, int *info) {
+FBR_EXPORT void pspttrf(int *n, float *d, float *e, int *info) {
     pspttrf_(n, d, e, info);
 }
 
 FBR_EXPORT void pdpttrf_(int *n, double *d, double *e, int *info) {
     dpttrf_(n, d, e, info);
 }
-void pdpttrf(int *n, double *d, double *e, int *info) {
+FBR_EXPORT void pdpttrf(int *n, double *d, double *e, int *info) {
     pdpttrf_(n, d, e, info);
 }
 
 FBR_EXPORT void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
     cpttrf_(n, d, e, info);
 }
-void pcpttrf(int *n, float *d, float _Complex *e, int *info) {
+FBR_EXPORT void pcpttrf(int *n, float *d, float _Complex *e, int *info) {
     pcpttrf_(n, d, e, info);
 }
 
 FBR_EXPORT void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
     zpttrf_(n, d, e, info);
 }
-void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
+FBR_EXPORT void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
     pzpttrf_(n, d, e, info);
 }
 
@@ -5356,7 +5356,7 @@ FBR_EXPORT void pspttrs_(int *n, int *nrhs,
     int ldb = *n;
     spttrs_(n, nrhs, d, e, b, &ldb, info);
 }
-void pspttrs(int *n, int *nrhs,
+FBR_EXPORT void pspttrs(int *n, int *nrhs,
              const float *d, const float *e, int *je,
              float *b, int *ib, int *jb, int *descb,
              float *work, int *lwork, int *info) {
@@ -5372,7 +5372,7 @@ FBR_EXPORT void pdpttrs_(int *n, int *nrhs,
     int ldb = *n;
     dpttrs_(n, nrhs, d, e, b, &ldb, info);
 }
-void pdpttrs(int *n, int *nrhs,
+FBR_EXPORT void pdpttrs(int *n, int *nrhs,
              const double *d, const double *e, int *je,
              double *b, int *ib, int *jb, int *descb,
              double *work, int *lwork, int *info) {
@@ -5388,7 +5388,7 @@ FBR_EXPORT void pcpttrs_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     cpttrs_(uplo, n, nrhs, d, e, b, &ldb, info);
 }
-void pcpttrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcpttrs(const char *uplo, int *n, int *nrhs,
              const float *d, const float _Complex *e, int *je,
              float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -5404,7 +5404,7 @@ FBR_EXPORT void pzpttrs_(const char *uplo, int *n, int *nrhs,
     int ldb = *n;
     zpttrs_(uplo, n, nrhs, d, e, b, &ldb, info);
 }
-void pzpttrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzpttrs(const char *uplo, int *n, int *nrhs,
              const double *d, const double _Complex *e, int *je,
              double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -5412,41 +5412,41 @@ void pzpttrs(const char *uplo, int *n, int *nrhs,
 }
 
 /* pcamax: no-underscore C alias for Fortran-convention pcamax_ */
-void pcamax(int *n, float *amax, int *indx, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcamax(int *n, float *amax, int *indx, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pcamax_(n, amax, indx, x, ix, jx, descx, incx);
 }
 
 /* pcasum: no-underscore C alias for Fortran-convention pcasum_ */
-void pcasum(int *n, float *asum, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcasum(int *n, float *asum, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pcasum_(n, asum, x, ix, jx, descx, incx);
 }
 
 /* pcaxpy: no-underscore C alias for Fortran-convention pcaxpy_ */
-void pcaxpy(int *n, float _Complex *alpha, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcaxpy(int *n, float _Complex *alpha, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pcaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pccopy: no-underscore C alias for Fortran-convention pccopy_ */
-void pccopy(int *n, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pccopy(int *n, const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pccopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pcgecon: no-underscore C alias for Fortran-convention pcgecon_ */
-void pcgecon(const char *norm, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgecon(const char *norm, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond, float _Complex *work, int *lwork, float *rwork, int *info) {
     pcgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, info);
 }
 
 /* pcgeequ: no-underscore C alias for Fortran-convention pcgeequ_ */
-void pcgeequ(int *m, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcgeequ(int *m, int *n, const float _Complex *a, int *ia, int *ja, int *desca,
               float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
     pcgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
 }
 
 /* pcgels: no-underscore C alias for Fortran-convention pcgels_ */
-void pcgels(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pcgels(const char *trans, int *m, int *n, int *nrhs,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *work, int *lwork, int *info) {
@@ -5454,7 +5454,7 @@ void pcgels(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* pcgemm: no-underscore C alias for Fortran-convention pcgemm_ */
-void pcgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pcgemm(const char *transa, const char *transb, int *m, int *n, int *k,
              float _Complex *alpha, const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *b, int *ib, int *jb, int *descb,
              float _Complex *beta, float _Complex *c, int *ic, int *jc, int *descc) {
@@ -5462,7 +5462,7 @@ void pcgemm(const char *transa, const char *transb, int *m, int *n, int *k,
 }
 
 /* pcgemv: no-underscore C alias for Fortran-convention pcgemv_ */
-void pcgemv(const char *trans, int *m, int *n, float _Complex *alpha,
+FBR_EXPORT void pcgemv(const char *trans, int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              const float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *beta, float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -5470,7 +5470,7 @@ void pcgemv(const char *trans, int *m, int *n, float _Complex *alpha,
 }
 
 /* pcgerfs: no-underscore C alias for Fortran-convention pcgerfs_ */
-void pcgerfs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgerfs(const char *trans, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const float _Complex *b, int *ib, int *jb, int *descb,
@@ -5481,13 +5481,13 @@ void pcgerfs(const char *trans, int *n, int *nrhs,
 }
 
 /* pcgesv: no-underscore C alias for Fortran-convention pcgesv_ */
-void pcgesv(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pcgesv(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pcgesvd: no-underscore C alias for Fortran-convention pcgesvd_ */
-void pcgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pcgesvd(const char *jobu, const char *jobvt, int *m, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
               float *s, float _Complex *u, int *iu, int *ju, int *descu,
               float _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -5496,25 +5496,25 @@ void pcgesvd(const char *jobu, const char *jobvt, int *m, int *n,
 }
 
 /* pcgetrf: no-underscore C alias for Fortran-convention pcgetrf_ */
-void pcgetrf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pcgetrf(int *m, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     pcgetrf_(m, n, a, ia, ja, desca, ipiv, info);
 }
 
 /* pcgetri: no-underscore C alias for Fortran-convention pcgetri_ */
-void pcgetri(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pcgetri(int *n, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               float _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
     pcgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
 }
 
 /* pcgetrs: no-underscore C alias for Fortran-convention pcgetrs_ */
-void pcgetrs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pcgetrs(const char *trans, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pcheev: no-underscore C alias for Fortran-convention pcheev_ */
-void pcheev(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pcheev(const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float *w, float _Complex *z, int *iz, int *jz, int *descz,
              float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info) {
@@ -5522,48 +5522,48 @@ void pcheev(const char *jobz, const char *uplo, int *n,
 }
 
 /* pchetrd: no-underscore C alias for Fortran-convention pchetrd_ */
-void pchetrd(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pchetrd(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca,
               float *d, float *e, float _Complex *tau,
               float _Complex *work, int *lwork, int *info) {
     pchetrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
 }
 
 /* pcnrm2: no-underscore C alias for Fortran-convention pcnrm2_ */
-void pcnrm2(int *n, float *norm, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcnrm2(int *n, float *norm, const float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pcnrm2_(n, norm, x, ix, jx, descx, incx);
 }
 
 /* pcposv: no-underscore C alias for Fortran-convention pcposv_ */
-void pcposv(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcposv(const char *uplo, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pcpotrf: no-underscore C alias for Fortran-convention pcpotrf_ */
-void pcpotrf(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pcpotrf(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pcpotrf_(uplo, n, a, ia, ja, desca, info);
 }
 
 /* pcpotrs: no-underscore C alias for Fortran-convention pcpotrs_ */
-void pcpotrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pcpotrs(const char *uplo, int *n, int *nrhs,
               const float _Complex *a, int *ia, int *ja, int *desca,
               float _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pcpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pcscal: no-underscore C alias for Fortran-convention pcscal_ */
-void pcscal(int *n, float _Complex *alpha, float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pcscal(int *n, float _Complex *alpha, float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pcscal_(n, alpha, x, ix, jx, descx, incx);
 }
 
 /* pcswap: no-underscore C alias for Fortran-convention pcswap_ */
-void pcswap(int *n, float _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pcswap(int *n, float _Complex *x, int *ix, int *jx, int *descx, int *incx,
              float _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pcswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pctrmm: no-underscore C alias for Fortran-convention pctrmm_ */
-void pctrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrmm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb) {
@@ -5571,14 +5571,14 @@ void pctrmm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pctrmv: no-underscore C alias for Fortran-convention pctrmv_ */
-void pctrmv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pctrmv(const char *uplo, const char *trans, const char *diag, int *n,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pctrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pctrsm: no-underscore C alias for Fortran-convention pctrsm_ */
-void pctrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pctrsm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float _Complex *alpha,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb) {
@@ -5586,60 +5586,60 @@ void pctrsm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pctrsv: no-underscore C alias for Fortran-convention pctrsv_ */
-void pctrsv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pctrsv(const char *uplo, const char *trans, const char *diag, int *n,
              const float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pctrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pcungqr: no-underscore C alias for Fortran-convention pcungqr_ */
-void pcungqr(int *m, int *n, int *k, float _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pcungqr(int *m, int *n, int *k, float _Complex *a, int *ia, int *ja, int *desca,
               const float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     pcungqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
 }
 
 /* pdamax: no-underscore C alias for Fortran-convention pdamax_ */
-void pdamax(int *n, double *amax, int *indx, const double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdamax(int *n, double *amax, int *indx, const double *x, int *ix, int *jx, int *descx, int *incx) {
     pdamax_(n, amax, indx, x, ix, jx, descx, incx);
 }
 
 /* pdasum: no-underscore C alias for Fortran-convention pdasum_ */
-void pdasum(int *n, double *asum, const double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdasum(int *n, double *asum, const double *x, int *ix, int *jx, int *descx, int *incx) {
     pdasum_(n, asum, x, ix, jx, descx, incx);
 }
 
 /* pdaxpy: no-underscore C alias for Fortran-convention pdaxpy_ */
-void pdaxpy(int *n, double *alpha, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdaxpy(int *n, double *alpha, const double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     pdaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pdcopy: no-underscore C alias for Fortran-convention pdcopy_ */
-void pdcopy(int *n, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdcopy(int *n, const double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     pdcopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pddot: no-underscore C alias for Fortran-convention pddot_ */
-void pddot(int *n, double *dot, const double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pddot(int *n, double *dot, const double *x, int *ix, int *jx, int *descx, int *incx,
             const double *y, int *iy, int *jy, int *descy, int *incy) {
     pddot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pdgecon: no-underscore C alias for Fortran-convention pdgecon_ */
-void pdgecon(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgecon(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond, double *work, int *lwork, int *iwork, int *liwork, int *info) {
     pdgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
 }
 
 /* pdgeequ: no-underscore C alias for Fortran-convention pdgeequ_ */
-void pdgeequ(int *m, int *n, const double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdgeequ(int *m, int *n, const double *a, int *ia, int *ja, int *desca,
               double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
     pdgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
 }
 
 /* pdgels: no-underscore C alias for Fortran-convention pdgels_ */
-void pdgels(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pdgels(const char *trans, int *m, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb,
              double *work, int *lwork, int *info) {
@@ -5647,7 +5647,7 @@ void pdgels(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* pdgemm: no-underscore C alias for Fortran-convention pdgemm_ */
-void pdgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pdgemm(const char *transa, const char *transb, int *m, int *n, int *k,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              const double *b, int *ib, int *jb, int *descb,
              double *beta, double *c, int *ic, int *jc, int *descc) {
@@ -5655,7 +5655,7 @@ void pdgemm(const char *transa, const char *transb, int *m, int *n, int *k,
 }
 
 /* pdgemv: no-underscore C alias for Fortran-convention pdgemv_ */
-void pdgemv(const char *trans, int *m, int *n, double *alpha,
+FBR_EXPORT void pdgemv(const char *trans, int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
@@ -5663,7 +5663,7 @@ void pdgemv(const char *trans, int *m, int *n, double *alpha,
 }
 
 /* pdger: no-underscore C alias for Fortran-convention pdger_ */
-void pdger(int *m, int *n, double *alpha,
+FBR_EXPORT void pdger(int *m, int *n, double *alpha,
             const double *x, int *ix, int *jx, int *descx, int *incx,
             const double *y, int *iy, int *jy, int *descy, int *incy,
             double *a, int *ia, int *ja, int *desca) {
@@ -5671,7 +5671,7 @@ void pdger(int *m, int *n, double *alpha,
 }
 
 /* pdgerfs: no-underscore C alias for Fortran-convention pdgerfs_ */
-void pdgerfs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgerfs(const char *trans, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               const double *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const double *b, int *ib, int *jb, int *descb,
@@ -5682,13 +5682,13 @@ void pdgerfs(const char *trans, int *n, int *nrhs,
 }
 
 /* pdgesv: no-underscore C alias for Fortran-convention pdgesv_ */
-void pdgesv(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pdgesv(int *n, int *nrhs, double *a, int *ia, int *ja, int *desca, int *ipiv,
              double *b, int *ib, int *jb, int *descb, int *info) {
     pdgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pdgesvd: no-underscore C alias for Fortran-convention pdgesvd_ */
-void pdgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pdgesvd(const char *jobu, const char *jobvt, int *m, int *n,
               double *a, int *ia, int *ja, int *desca,
               double *s, double *u, int *iu, int *ju, int *descu,
               double *vt, int *ivt, int *jvt, int *descvt,
@@ -5697,65 +5697,65 @@ void pdgesvd(const char *jobu, const char *jobvt, int *m, int *n,
 }
 
 /* pdgetrf: no-underscore C alias for Fortran-convention pdgetrf_ */
-void pdgetrf(int *m, int *n, double *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pdgetrf(int *m, int *n, double *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     pdgetrf_(m, n, a, ia, ja, desca, ipiv, info);
 }
 
 /* pdgetri: no-underscore C alias for Fortran-convention pdgetri_ */
-void pdgetri(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pdgetri(int *n, double *a, int *ia, int *ja, int *desca, int *ipiv,
               double *work, int *lwork, int *iwork, int *liwork, int *info) {
     pdgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
 }
 
 /* pdgetrs: no-underscore C alias for Fortran-convention pdgetrs_ */
-void pdgetrs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pdgetrs(const char *trans, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca, int *ipiv,
               double *b, int *ib, int *jb, int *descb, int *info) {
     pdgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pdnrm2: no-underscore C alias for Fortran-convention pdnrm2_ */
-void pdnrm2(int *n, double *norm, const double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdnrm2(int *n, double *norm, const double *x, int *ix, int *jx, int *descx, int *incx) {
     pdnrm2_(n, norm, x, ix, jx, descx, incx);
 }
 
 /* pdorgqr: no-underscore C alias for Fortran-convention pdorgqr_ */
-void pdorgqr(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdorgqr(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
               const double *tau, double *work, int *lwork, int *info) {
     pdorgqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
 }
 
 /* pdposv: no-underscore C alias for Fortran-convention pdposv_ */
-void pdposv(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdposv(const char *uplo, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb, int *info) {
     pdposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pdpotrf: no-underscore C alias for Fortran-convention pdpotrf_ */
-void pdpotrf(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pdpotrf(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
     pdpotrf_(uplo, n, a, ia, ja, desca, info);
 }
 
 /* pdpotrs: no-underscore C alias for Fortran-convention pdpotrs_ */
-void pdpotrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pdpotrs(const char *uplo, int *n, int *nrhs,
               const double *a, int *ia, int *ja, int *desca,
               double *b, int *ib, int *jb, int *descb, int *info) {
     pdpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pdscal: no-underscore C alias for Fortran-convention pdscal_ */
-void pdscal(int *n, double *alpha, double *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pdscal(int *n, double *alpha, double *x, int *ix, int *jx, int *descx, int *incx) {
     pdscal_(n, alpha, x, ix, jx, descx, incx);
 }
 
 /* pdswap: no-underscore C alias for Fortran-convention pdswap_ */
-void pdswap(int *n, double *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pdswap(int *n, double *x, int *ix, int *jx, int *descx, int *incx,
              double *y, int *iy, int *jy, int *descy, int *incy) {
     pdswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pdsyev: no-underscore C alias for Fortran-convention pdsyev_ */
-void pdsyev(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pdsyev(const char *jobz, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *w, double *z, int *iz, int *jz, int *descz,
              double *work, int *lwork, int *info) {
@@ -5763,7 +5763,7 @@ void pdsyev(const char *jobz, const char *uplo, int *n,
 }
 
 /* pdsymm: no-underscore C alias for Fortran-convention pdsymm_ */
-void pdsymm(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pdsymm(const char *side, const char *uplo, int *m, int *n,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              const double *b, int *ib, int *jb, int *descb,
              double *beta, double *c, int *ic, int *jc, int *descc) {
@@ -5771,7 +5771,7 @@ void pdsymm(const char *side, const char *uplo, int *m, int *n,
 }
 
 /* pdsymv: no-underscore C alias for Fortran-convention pdsymv_ */
-void pdsymv(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pdsymv(const char *uplo, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              double *beta, double *y, int *iy, int *jy, int *descy, int *incy) {
@@ -5779,14 +5779,14 @@ void pdsymv(const char *uplo, int *n, double *alpha,
 }
 
 /* pdsyr: no-underscore C alias for Fortran-convention pdsyr_ */
-void pdsyr(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pdsyr(const char *uplo, int *n, double *alpha,
             const double *x, int *ix, int *jx, int *descx, int *incx,
             double *a, int *ia, int *ja, int *desca) {
     pdsyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
 }
 
 /* pdsyr2: no-underscore C alias for Fortran-convention pdsyr2_ */
-void pdsyr2(const char *uplo, int *n, double *alpha,
+FBR_EXPORT void pdsyr2(const char *uplo, int *n, double *alpha,
              const double *x, int *ix, int *jx, int *descx, int *incx,
              const double *y, int *iy, int *jy, int *descy, int *incy,
              double *a, int *ia, int *ja, int *desca) {
@@ -5802,21 +5802,21 @@ FBR_EXPORT void pdsyr2k(const char *uplo, const char *trans, int *n, int *k,
 }
 
 /* pdsyrk: no-underscore C alias for Fortran-convention pdsyrk_ */
-void pdsyrk(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pdsyrk(const char *uplo, const char *trans, int *n, int *k,
              double *alpha, const double *a, int *ia, int *ja, int *desca,
              double *beta, double *c, int *ic, int *jc, int *descc) {
     pdsyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
 }
 
 /* pdsytrd: no-underscore C alias for Fortran-convention pdsytrd_ */
-void pdsytrd(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pdsytrd(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
               double *d, double *e, double *tau,
               double *work, int *lwork, int *info) {
     pdsytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
 }
 
 /* pdtrmm: no-underscore C alias for Fortran-convention pdtrmm_ */
-void pdtrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrmm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb) {
@@ -5824,14 +5824,14 @@ void pdtrmm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pdtrmv: no-underscore C alias for Fortran-convention pdtrmv_ */
-void pdtrmv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pdtrmv(const char *uplo, const char *trans, const char *diag, int *n,
              const double *a, int *ia, int *ja, int *desca,
              double *x, int *ix, int *jx, int *descx, int *incx) {
     pdtrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pdtrsm: no-underscore C alias for Fortran-convention pdtrsm_ */
-void pdtrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pdtrsm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double *alpha,
              const double *a, int *ia, int *ja, int *desca,
              double *b, int *ib, int *jb, int *descb) {
@@ -5839,54 +5839,54 @@ void pdtrsm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pdtrsv: no-underscore C alias for Fortran-convention pdtrsv_ */
-void pdtrsv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pdtrsv(const char *uplo, const char *trans, const char *diag, int *n,
              const double *a, int *ia, int *ja, int *desca,
              double *x, int *ix, int *jx, int *descx, int *incx) {
     pdtrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* psamax: no-underscore C alias for Fortran-convention psamax_ */
-void psamax(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psamax(int *n, float *amax, int *indx, const float *x, int *ix, int *jx, int *descx, int *incx) {
     psamax_(n, amax, indx, x, ix, jx, descx, incx);
 }
 
 /* psasum: no-underscore C alias for Fortran-convention psasum_ */
-void psasum(int *n, float *asum, const float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psasum(int *n, float *asum, const float *x, int *ix, int *jx, int *descx, int *incx) {
     psasum_(n, asum, x, ix, jx, descx, incx);
 }
 
 /* psaxpy: no-underscore C alias for Fortran-convention psaxpy_ */
-void psaxpy(int *n, float *alpha, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psaxpy(int *n, float *alpha, const float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     psaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pscopy: no-underscore C alias for Fortran-convention pscopy_ */
-void pscopy(int *n, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pscopy(int *n, const float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     pscopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* psdot: no-underscore C alias for Fortran-convention psdot_ */
-void psdot(int *n, float *dot, const float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psdot(int *n, float *dot, const float *x, int *ix, int *jx, int *descx, int *incx,
             const float *y, int *iy, int *jy, int *descy, int *incy) {
     psdot_(n, dot, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* psgecon: no-underscore C alias for Fortran-convention psgecon_ */
-void psgecon(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgecon(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca,
               float *anorm, float *rcond, float *work, int *lwork, int *iwork, int *liwork, int *info) {
     psgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, iwork, liwork, info);
 }
 
 /* psgeequ: no-underscore C alias for Fortran-convention psgeequ_ */
-void psgeequ(int *m, int *n, const float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psgeequ(int *m, int *n, const float *a, int *ia, int *ja, int *desca,
               float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
     psgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
 }
 
 /* psgels: no-underscore C alias for Fortran-convention psgels_ */
-void psgels(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void psgels(const char *trans, int *m, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb,
              float *work, int *lwork, int *info) {
@@ -5894,7 +5894,7 @@ void psgels(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* psgemm: no-underscore C alias for Fortran-convention psgemm_ */
-void psgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void psgemm(const char *transa, const char *transb, int *m, int *n, int *k,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              const float *b, int *ib, int *jb, int *descb,
              float *beta, float *c, int *ic, int *jc, int *descc) {
@@ -5902,7 +5902,7 @@ void psgemm(const char *transa, const char *transb, int *m, int *n, int *k,
 }
 
 /* psgemv: no-underscore C alias for Fortran-convention psgemv_ */
-void psgemv(const char *trans, int *m, int *n, float *alpha,
+FBR_EXPORT void psgemv(const char *trans, int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              const float *x, int *ix, int *jx, int *descx, int *incx,
              float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
@@ -5910,7 +5910,7 @@ void psgemv(const char *trans, int *m, int *n, float *alpha,
 }
 
 /* psger: no-underscore C alias for Fortran-convention psger_ */
-void psger(int *m, int *n, float *alpha,
+FBR_EXPORT void psger(int *m, int *n, float *alpha,
             const float *x, int *ix, int *jx, int *descx, int *incx,
             const float *y, int *iy, int *jy, int *descy, int *incy,
             float *a, int *ia, int *ja, int *desca) {
@@ -5918,7 +5918,7 @@ void psger(int *m, int *n, float *alpha,
 }
 
 /* psgerfs: no-underscore C alias for Fortran-convention psgerfs_ */
-void psgerfs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgerfs(const char *trans, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               const float *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const float *b, int *ib, int *jb, int *descb,
@@ -5929,13 +5929,13 @@ void psgerfs(const char *trans, int *n, int *nrhs,
 }
 
 /* psgesv: no-underscore C alias for Fortran-convention psgesv_ */
-void psgesv(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void psgesv(int *n, int *nrhs, float *a, int *ia, int *ja, int *desca, int *ipiv,
              float *b, int *ib, int *jb, int *descb, int *info) {
     psgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* psgesvd: no-underscore C alias for Fortran-convention psgesvd_ */
-void psgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void psgesvd(const char *jobu, const char *jobvt, int *m, int *n,
               float *a, int *ia, int *ja, int *desca,
               float *s, float *u, int *iu, int *ju, int *descu,
               float *vt, int *ivt, int *jvt, int *descvt,
@@ -5944,65 +5944,65 @@ void psgesvd(const char *jobu, const char *jobvt, int *m, int *n,
 }
 
 /* psgetrf: no-underscore C alias for Fortran-convention psgetrf_ */
-void psgetrf(int *m, int *n, float *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void psgetrf(int *m, int *n, float *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     psgetrf_(m, n, a, ia, ja, desca, ipiv, info);
 }
 
 /* psgetri: no-underscore C alias for Fortran-convention psgetri_ */
-void psgetri(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void psgetri(int *n, float *a, int *ia, int *ja, int *desca, int *ipiv,
               float *work, int *lwork, int *iwork, int *liwork, int *info) {
     psgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
 }
 
 /* psgetrs: no-underscore C alias for Fortran-convention psgetrs_ */
-void psgetrs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void psgetrs(const char *trans, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca, int *ipiv,
               float *b, int *ib, int *jb, int *descb, int *info) {
     psgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* psnrm2: no-underscore C alias for Fortran-convention psnrm2_ */
-void psnrm2(int *n, float *norm, const float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psnrm2(int *n, float *norm, const float *x, int *ix, int *jx, int *descx, int *incx) {
     psnrm2_(n, norm, x, ix, jx, descx, incx);
 }
 
 /* psorgqr: no-underscore C alias for Fortran-convention psorgqr_ */
-void psorgqr(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psorgqr(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
               const float *tau, float *work, int *lwork, int *info) {
     psorgqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
 }
 
 /* psposv: no-underscore C alias for Fortran-convention psposv_ */
-void psposv(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void psposv(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb, int *info) {
     psposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pspotrf: no-underscore C alias for Fortran-convention pspotrf_ */
-void pspotrf(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pspotrf(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
     pspotrf_(uplo, n, a, ia, ja, desca, info);
 }
 
 /* pspotrs: no-underscore C alias for Fortran-convention pspotrs_ */
-void pspotrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pspotrs(const char *uplo, int *n, int *nrhs,
               const float *a, int *ia, int *ja, int *desca,
               float *b, int *ib, int *jb, int *descb, int *info) {
     pspotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* psscal: no-underscore C alias for Fortran-convention psscal_ */
-void psscal(int *n, float *alpha, float *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void psscal(int *n, float *alpha, float *x, int *ix, int *jx, int *descx, int *incx) {
     psscal_(n, alpha, x, ix, jx, descx, incx);
 }
 
 /* psswap: no-underscore C alias for Fortran-convention psswap_ */
-void psswap(int *n, float *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void psswap(int *n, float *x, int *ix, int *jx, int *descx, int *incx,
              float *y, int *iy, int *jy, int *descy, int *incy) {
     psswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pssyev: no-underscore C alias for Fortran-convention pssyev_ */
-void pssyev(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pssyev(const char *jobz, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *w, float *z, int *iz, int *jz, int *descz,
              float *work, int *lwork, int *info) {
@@ -6010,7 +6010,7 @@ void pssyev(const char *jobz, const char *uplo, int *n,
 }
 
 /* pssymm: no-underscore C alias for Fortran-convention pssymm_ */
-void pssymm(const char *side, const char *uplo, int *m, int *n,
+FBR_EXPORT void pssymm(const char *side, const char *uplo, int *m, int *n,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              const float *b, int *ib, int *jb, int *descb,
              float *beta, float *c, int *ic, int *jc, int *descc) {
@@ -6018,7 +6018,7 @@ void pssymm(const char *side, const char *uplo, int *m, int *n,
 }
 
 /* pssymv: no-underscore C alias for Fortran-convention pssymv_ */
-void pssymv(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pssymv(const char *uplo, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              const float *x, int *ix, int *jx, int *descx, int *incx,
              float *beta, float *y, int *iy, int *jy, int *descy, int *incy) {
@@ -6026,14 +6026,14 @@ void pssymv(const char *uplo, int *n, float *alpha,
 }
 
 /* pssyr: no-underscore C alias for Fortran-convention pssyr_ */
-void pssyr(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pssyr(const char *uplo, int *n, float *alpha,
             const float *x, int *ix, int *jx, int *descx, int *incx,
             float *a, int *ia, int *ja, int *desca) {
     pssyr_(uplo, n, alpha, x, ix, jx, descx, incx, a, ia, ja, desca);
 }
 
 /* pssyr2: no-underscore C alias for Fortran-convention pssyr2_ */
-void pssyr2(const char *uplo, int *n, float *alpha,
+FBR_EXPORT void pssyr2(const char *uplo, int *n, float *alpha,
              const float *x, int *ix, int *jx, int *descx, int *incx,
              const float *y, int *iy, int *jy, int *descy, int *incy,
              float *a, int *ia, int *ja, int *desca) {
@@ -6049,21 +6049,21 @@ FBR_EXPORT void pssyr2k(const char *uplo, const char *trans, int *n, int *k,
 }
 
 /* pssyrk: no-underscore C alias for Fortran-convention pssyrk_ */
-void pssyrk(const char *uplo, const char *trans, int *n, int *k,
+FBR_EXPORT void pssyrk(const char *uplo, const char *trans, int *n, int *k,
              float *alpha, const float *a, int *ia, int *ja, int *desca,
              float *beta, float *c, int *ic, int *jc, int *descc) {
     pssyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
 }
 
 /* pssytrd: no-underscore C alias for Fortran-convention pssytrd_ */
-void pssytrd(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pssytrd(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
               float *d, float *e, float *tau,
               float *work, int *lwork, int *info) {
     pssytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
 }
 
 /* pstrmm: no-underscore C alias for Fortran-convention pstrmm_ */
-void pstrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrmm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb) {
@@ -6071,14 +6071,14 @@ void pstrmm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pstrmv: no-underscore C alias for Fortran-convention pstrmv_ */
-void pstrmv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pstrmv(const char *uplo, const char *trans, const char *diag, int *n,
              const float *a, int *ia, int *ja, int *desca,
              float *x, int *ix, int *jx, int *descx, int *incx) {
     pstrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pstrsm: no-underscore C alias for Fortran-convention pstrsm_ */
-void pstrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pstrsm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, float *alpha,
              const float *a, int *ia, int *ja, int *desca,
              float *b, int *ib, int *jb, int *descb) {
@@ -6086,48 +6086,48 @@ void pstrsm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pstrsv: no-underscore C alias for Fortran-convention pstrsv_ */
-void pstrsv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pstrsv(const char *uplo, const char *trans, const char *diag, int *n,
              const float *a, int *ia, int *ja, int *desca,
              float *x, int *ix, int *jx, int *descx, int *incx) {
     pstrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pzamax: no-underscore C alias for Fortran-convention pzamax_ */
-void pzamax(int *n, double *amax, int *indx, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzamax(int *n, double *amax, int *indx, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pzamax_(n, amax, indx, x, ix, jx, descx, incx);
 }
 
 /* pzasum: no-underscore C alias for Fortran-convention pzasum_ */
-void pzasum(int *n, double *asum, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzasum(int *n, double *asum, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pzasum_(n, asum, x, ix, jx, descx, incx);
 }
 
 /* pzaxpy: no-underscore C alias for Fortran-convention pzaxpy_ */
-void pzaxpy(int *n, double _Complex *alpha, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzaxpy(int *n, double _Complex *alpha, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pzaxpy_(n, alpha, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pzcopy: no-underscore C alias for Fortran-convention pzcopy_ */
-void pzcopy(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzcopy(int *n, const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pzcopy_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pzgecon: no-underscore C alias for Fortran-convention pzgecon_ */
-void pzgecon(const char *norm, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgecon(const char *norm, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *anorm, double *rcond, double _Complex *work, int *lwork, double *rwork, int *info) {
     pzgecon_(norm, n, a, ia, ja, desca, anorm, rcond, work, lwork, rwork, info);
 }
 
 /* pzgeequ: no-underscore C alias for Fortran-convention pzgeequ_ */
-void pzgeequ(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzgeequ(int *m, int *n, const double _Complex *a, int *ia, int *ja, int *desca,
               double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
     pzgeequ_(m, n, a, ia, ja, desca, r, c, rowcnd, colcnd, amax, info);
 }
 
 /* pzgels: no-underscore C alias for Fortran-convention pzgels_ */
-void pzgels(const char *trans, int *m, int *n, int *nrhs,
+FBR_EXPORT void pzgels(const char *trans, int *m, int *n, int *nrhs,
              double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *work, int *lwork, int *info) {
@@ -6135,7 +6135,7 @@ void pzgels(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* pzgemm: no-underscore C alias for Fortran-convention pzgemm_ */
-void pzgemm(const char *transa, const char *transb, int *m, int *n, int *k,
+FBR_EXPORT void pzgemm(const char *transa, const char *transb, int *m, int *n, int *k,
              double _Complex *alpha, const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *b, int *ib, int *jb, int *descb,
              double _Complex *beta, double _Complex *c, int *ic, int *jc, int *descc) {
@@ -6143,7 +6143,7 @@ void pzgemm(const char *transa, const char *transb, int *m, int *n, int *k,
 }
 
 /* pzgemv: no-underscore C alias for Fortran-convention pzgemv_ */
-void pzgemv(const char *trans, int *m, int *n, double _Complex *alpha,
+FBR_EXPORT void pzgemv(const char *trans, int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              const double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *beta, double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
@@ -6151,7 +6151,7 @@ void pzgemv(const char *trans, int *m, int *n, double _Complex *alpha,
 }
 
 /* pzgerfs: no-underscore C alias for Fortran-convention pzgerfs_ */
-void pzgerfs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgerfs(const char *trans, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *af, int *iaf, int *jaf, int *descaf, int *ipiv,
               const double _Complex *b, int *ib, int *jb, int *descb,
@@ -6162,13 +6162,13 @@ void pzgerfs(const char *trans, int *n, int *nrhs,
 }
 
 /* pzgesv: no-underscore C alias for Fortran-convention pzgesv_ */
-void pzgesv(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pzgesv(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pzgesvd: no-underscore C alias for Fortran-convention pzgesvd_ */
-void pzgesvd(const char *jobu, const char *jobvt, int *m, int *n,
+FBR_EXPORT void pzgesvd(const char *jobu, const char *jobvt, int *m, int *n,
               double _Complex *a, int *ia, int *ja, int *desca,
               double *s, double _Complex *u, int *iu, int *ju, int *descu,
               double _Complex *vt, int *ivt, int *jvt, int *descvt,
@@ -6177,25 +6177,25 @@ void pzgesvd(const char *jobu, const char *jobvt, int *m, int *n,
 }
 
 /* pzgetrf: no-underscore C alias for Fortran-convention pzgetrf_ */
-void pzgetrf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
+FBR_EXPORT void pzgetrf(int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv, int *info) {
     pzgetrf_(m, n, a, ia, ja, desca, ipiv, info);
 }
 
 /* pzgetri: no-underscore C alias for Fortran-convention pzgetri_ */
-void pzgetri(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
+FBR_EXPORT void pzgetri(int *n, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               double _Complex *work, int *lwork, int *iwork, int *liwork, int *info) {
     pzgetri_(n, a, ia, ja, desca, ipiv, work, lwork, iwork, liwork, info);
 }
 
 /* pzgetrs: no-underscore C alias for Fortran-convention pzgetrs_ */
-void pzgetrs(const char *trans, int *n, int *nrhs,
+FBR_EXPORT void pzgetrs(const char *trans, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
               double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzgetrs_(trans, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
 
 /* pzheev: no-underscore C alias for Fortran-convention pzheev_ */
-void pzheev(const char *jobz, const char *uplo, int *n,
+FBR_EXPORT void pzheev(const char *jobz, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
              double *w, double _Complex *z, int *iz, int *jz, int *descz,
              double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info) {
@@ -6203,48 +6203,48 @@ void pzheev(const char *jobz, const char *uplo, int *n,
 }
 
 /* pzhetrd: no-underscore C alias for Fortran-convention pzhetrd_ */
-void pzhetrd(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzhetrd(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca,
               double *d, double *e, double _Complex *tau,
               double _Complex *work, int *lwork, int *info) {
     pzhetrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
 }
 
 /* pznrm2: no-underscore C alias for Fortran-convention pznrm2_ */
-void pznrm2(int *n, double *norm, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pznrm2(int *n, double *norm, const double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pznrm2_(n, norm, x, ix, jx, descx, incx);
 }
 
 /* pzposv: no-underscore C alias for Fortran-convention pzposv_ */
-void pzposv(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzposv(const char *uplo, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzposv_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pzpotrf: no-underscore C alias for Fortran-convention pzpotrf_ */
-void pzpotrf(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+FBR_EXPORT void pzpotrf(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     pzpotrf_(uplo, n, a, ia, ja, desca, info);
 }
 
 /* pzpotrs: no-underscore C alias for Fortran-convention pzpotrs_ */
-void pzpotrs(const char *uplo, int *n, int *nrhs,
+FBR_EXPORT void pzpotrs(const char *uplo, int *n, int *nrhs,
               const double _Complex *a, int *ia, int *ja, int *desca,
               double _Complex *b, int *ib, int *jb, int *descb, int *info) {
     pzpotrs_(uplo, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, info);
 }
 
 /* pzscal: no-underscore C alias for Fortran-convention pzscal_ */
-void pzscal(int *n, double _Complex *alpha, double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
+FBR_EXPORT void pzscal(int *n, double _Complex *alpha, double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pzscal_(n, alpha, x, ix, jx, descx, incx);
 }
 
 /* pzswap: no-underscore C alias for Fortran-convention pzswap_ */
-void pzswap(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx,
+FBR_EXPORT void pzswap(int *n, double _Complex *x, int *ix, int *jx, int *descx, int *incx,
              double _Complex *y, int *iy, int *jy, int *descy, int *incy) {
     pzswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
 /* pztrmm: no-underscore C alias for Fortran-convention pztrmm_ */
-void pztrmm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrmm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb) {
@@ -6252,14 +6252,14 @@ void pztrmm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pztrmv: no-underscore C alias for Fortran-convention pztrmv_ */
-void pztrmv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pztrmv(const char *uplo, const char *trans, const char *diag, int *n,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pztrmv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pztrsm: no-underscore C alias for Fortran-convention pztrsm_ */
-void pztrsm(const char *side, const char *uplo, const char *trans, const char *diag,
+FBR_EXPORT void pztrsm(const char *side, const char *uplo, const char *trans, const char *diag,
              int *m, int *n, double _Complex *alpha,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *b, int *ib, int *jb, int *descb) {
@@ -6267,14 +6267,14 @@ void pztrsm(const char *side, const char *uplo, const char *trans, const char *d
 }
 
 /* pztrsv: no-underscore C alias for Fortran-convention pztrsv_ */
-void pztrsv(const char *uplo, const char *trans, const char *diag, int *n,
+FBR_EXPORT void pztrsv(const char *uplo, const char *trans, const char *diag, int *n,
              const double _Complex *a, int *ia, int *ja, int *desca,
              double _Complex *x, int *ix, int *jx, int *descx, int *incx) {
     pztrsv_(uplo, trans, diag, n, a, ia, ja, desca, x, ix, jx, descx, incx);
 }
 
 /* pzungqr: no-underscore C alias for Fortran-convention pzungqr_ */
-void pzungqr(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int *desca,
+FBR_EXPORT void pzungqr(int *m, int *n, int *k, double _Complex *a, int *ia, int *ja, int *desca,
               const double _Complex *tau, double _Complex *work, int *lwork, int *info) {
     pzungqr_(m, n, k, a, ia, ja, desca, tau, work, lwork, info);
 }
