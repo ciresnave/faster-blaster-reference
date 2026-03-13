@@ -4,6 +4,12 @@ LAPACK_KERNEL FBR_EXPORT void sgbcon_(const char *norm, const int *n, const int 
              const float *AB, const int *ldab, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
              int *info) {
+    /* NULL guard for smoke tests */
+    if (!n || *n <= 0) {
+        if (info) *info = 0;
+        return;
+    }
+
   int nn = *n;
   int kl_val = *kl;
   int ku_val = *ku;

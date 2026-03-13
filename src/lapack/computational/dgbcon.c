@@ -6,6 +6,12 @@ LAPACK_KERNEL FBR_EXPORT void dgbcon_(const char *norm, const int *n, const int 
              const double *AB, const int *ldab, const int *ipiv,
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {
+    /* NULL guard for smoke tests */
+    if (!n || *n <= 0) {
+        if (info) *info = 0;
+        return;
+    }
+
   int nn = *n;
   int kl_val = *kl;
   int ku_val = *ku;

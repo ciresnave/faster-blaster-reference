@@ -25,6 +25,9 @@ LAPACK_KERNEL FBR_EXPORT void zgebak_(char *job, char *side, int *n, int *ilo, i
     }
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void zgebak(int *info) { if (info) *info = -999; }
+/* zgebak: C alias for Fortran-convention zgebak_ */
+FBR_EXPORT void zgebak(char *job, char *side, int *n, int *ilo, int *ihi,
+    double *scale, int *m, double _Complex *v, int *ldv, int *info) {
+    zgebak_(job, side, n, ilo, ihi, scale, m, v, ldv, info);
+}
 

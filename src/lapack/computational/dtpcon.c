@@ -65,6 +65,9 @@ LAPACK_KERNEL FBR_EXPORT void dtpcon_(char *norm_ch, char *uplo, char *diag,
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)anorm * (double)ainv_norm)) : (double)0;
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void dtpcon(int *info) { if (info) *info = -999; }
+/* dtpcon: C alias for Fortran-convention dtpcon_ */
+FBR_EXPORT void dtpcon(char *norm_ch, char *uplo, char *diag,
+    int *n, double *ap, double *rcond, double *work, int *iwork, int *info) {
+    dtpcon_(norm_ch, uplo, diag, n, ap, rcond, work, iwork, info);
+}
 

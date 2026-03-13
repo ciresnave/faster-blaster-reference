@@ -62,6 +62,9 @@ LAPACK_KERNEL FBR_EXPORT void ctrcon_(char *norm_ch, char *uplo, char *diag,
 }
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void ctrcon(int *info) { if (info) *info = -999; }
+/* ctrcon: C alias for Fortran-convention ctrcon_ */
+FBR_EXPORT void ctrcon(char *norm_ch, char *uplo, char *diag,
+    int *n, float _Complex *a, int *lda, float *rcond, float _Complex *work, int *info) {
+    ctrcon_(norm_ch, uplo, diag, n, a, lda, rcond, work, info);
+}
 

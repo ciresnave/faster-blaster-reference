@@ -196,10 +196,6 @@ FBR_EXPORT int cblas_sormbr(int layout, char vect, int side, int trans, int m, i
 
 /* cbdsqr */
 /* Forward declaration */
-extern void cbdsqr(int *info);
-FBR_EXPORT void cblas_cbdsqr(int *info) {
-    cbdsqr(info);
-}
 
 /* cblas_cgbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -225,24 +221,12 @@ FBR_EXPORT void cblas_cgbtrf(int m, int n, int kl, int ku, float _Complex *ab, i
 
 /* cgebak */
 /* Forward declaration */
-extern void cgebak(int *info);
-FBR_EXPORT void cblas_cgebak(int *info) {
-    cgebak(info);
-}
 
 /* cgebal */
 /* Forward declaration */
-extern void cgebal(int *info);
-FBR_EXPORT void cblas_cgebal(int *info) {
-    cgebal(info);
-}
 
 /* cgebd2 */
 /* Forward declaration */
-extern void cgebd2(int *info);
-FBR_EXPORT void cblas_cgebd2(int *info) {
-    cgebd2(info);
-}
 
 /* cgecon */
 /* cblas_cgecon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -251,55 +235,27 @@ FBR_EXPORT void cblas_cgebd2(int *info) {
 
 /* cgehd2 */
 /* Forward declaration */
-extern void cgehd2(int *info);
-FBR_EXPORT void cblas_cgehd2(int *info) {
-    cgehd2(info);
-}
 
 /* cgelq2 */
 /* Forward declaration */
-extern void cgelq2(int *info);
-FBR_EXPORT void cblas_cgelq2(int *info) {
-    cgelq2(info);
-}
 
 /* cgeql2 */
 /* Forward declaration */
-extern void cgeql2(int *info);
-FBR_EXPORT void cblas_cgeql2(int *info) {
-    cgeql2(info);
-}
 
 /* cgeqlf */
 /* Forward declaration */
-extern void cgeqlf(int *info);
-FBR_EXPORT void cblas_cgeqlf(int *info) {
-    cgeqlf(info);
-}
 
 /* cgeqpf */
 /* Forward declaration */
-extern void cgeqpf(int *info);
-FBR_EXPORT void cblas_cgeqpf(int *info) {
-    cgeqpf(info);
-}
 
 /* cgerfs */
 /* cblas_cgerfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* cgerq2 */
 /* Forward declaration */
-extern void cgerq2(int *info);
-FBR_EXPORT void cblas_cgerq2(int *info) {
-    cgerq2(info);
-}
 
 /* cgghrd */
 /* Forward declaration */
-extern void cgghrd(int *info);
-FBR_EXPORT void cblas_cgghrd(int *info) {
-    cgghrd(info);
-}
 
 /* cblas_cgtcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -310,20 +266,12 @@ FBR_EXPORT void cblas_cgghrd(int *info) {
 
 /* chbtrf */
 /* Forward declaration */
-extern void chbtrf(int *info);
-FBR_EXPORT void cblas_chbtrf(int *info) {
-    chbtrf(info);
-}
 
 /* checon */
 /* cblas_checon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* chegst */
 /* Forward declaration */
-extern void chegst(int *info);
-FBR_EXPORT void cblas_chegst(int *info) {
-    chegst(info);
-}
 
 /* cherfs */
 /* cblas_cherfs is now in lapack_cblas_wrappers.c with correct signature */
@@ -347,10 +295,6 @@ FBR_EXPORT void cblas_chegst(int *info) {
 
 /* clabrd */
 /* Forward declaration */
-extern void clabrd(int *info);
-FBR_EXPORT void cblas_clabrd(int *info) {
-    clabrd(info);
-}
 
 /* cblas_cpbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -405,51 +349,27 @@ FBR_EXPORT void cblas_clabrd(int *info) {
 
 /* cstedc */
 /* Forward declaration */
-extern void cstedc(int *info);
-FBR_EXPORT void cblas_cstedc(int *info) {
-    cstedc(info);
-}
 
 /* cstegr */
 /* Forward declaration */
-extern void cstegr(int *info);
-FBR_EXPORT void cblas_cstegr(int *info) {
-    cstegr(info);
-}
 
 /* cstein */
 /* Forward declaration */
-extern void cstein(int *info);
-FBR_EXPORT void cblas_cstein(int *info) {
-    cstein(info);
-}
 
 /* csteqr */
 /* Forward declaration */
-extern void csteqr(int *info);
-FBR_EXPORT void cblas_csteqr(int *info) {
-    csteqr(info);
-}
 
 /* csycon */
 /* cblas_csycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* csygst */
 /* Forward declaration */
-extern void csygst(int *info);
-FBR_EXPORT void cblas_csygst(int *info) {
-    csygst(info);
-}
 
 /* csyrfs */
 /* cblas_csyrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* csytrd */
 /* Forward declaration */
-extern void csytrd(int *info);
-FBR_EXPORT void cblas_csytrd(int *info) {
-    csytrd(info);
-}
 
 /* csytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -458,10 +378,6 @@ FBR_EXPORT void cblas_csytrd(int *info) {
 
 /* csytri2 */
 /* Forward declaration */
-extern void csytri2(int *info);
-FBR_EXPORT void cblas_csytri2(int *info) {
-    csytri2(info);
-}
 
 /* csytrs — implemented in lapack_cblas_wrappers.c (proper signature) */
 
@@ -473,59 +389,27 @@ FBR_EXPORT void cblas_csytri2(int *info) {
 
 /* ctbtrs */
 /* Forward declaration */
-extern void ctbtrs(int *info);
-FBR_EXPORT void cblas_ctbtrs(int *info) {
-    ctbtrs(info);
-}
 
 /* ctgevc */
 /* Forward declaration */
-extern void ctgevc(int *info);
-FBR_EXPORT void cblas_ctgevc(int *info) {
-    ctgevc(info);
-}
 
 /* ctgexc */
 /* Forward declaration */
-extern void ctgexc(int *info);
-FBR_EXPORT void cblas_ctgexc(int *info) {
-    ctgexc(info);
-}
 
 /* ctgsen */
 /* Forward declaration */
-extern void ctgsen(int *info);
-FBR_EXPORT void cblas_ctgsen(int *info) {
-    ctgsen(info);
-}
 
 /* ctgsja */
 /* Forward declaration */
-extern void ctgsja(int *info);
-FBR_EXPORT void cblas_ctgsja(int *info) {
-    ctgsja(info);
-}
 
 /* ctgsna */
 /* Forward declaration */
-extern void ctgsna(int *info);
-FBR_EXPORT void cblas_ctgsna(int *info) {
-    ctgsna(info);
-}
 
 /* ctgsy2 */
 /* Forward declaration */
-extern void ctgsy2(int *info);
-FBR_EXPORT void cblas_ctgsy2(int *info) {
-    ctgsy2(info);
-}
 
 /* ctgsyl */
 /* Forward declaration */
-extern void ctgsyl(int *info);
-FBR_EXPORT void cblas_ctgsyl(int *info) {
-    ctgsyl(info);
-}
 
 /* ctpcon */
 /* cblas_ctpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -534,10 +418,6 @@ FBR_EXPORT void cblas_ctgsyl(int *info) {
 
 /* ctptrs */
 /* Forward declaration */
-extern void ctptrs(int *info);
-FBR_EXPORT void cblas_ctptrs(int *info) {
-    ctptrs(info);
-}
 
 /* ctrcon */
 /* cblas_ctrcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -547,162 +427,76 @@ FBR_EXPORT void cblas_ctptrs(int *info) {
 
 /* ctzrzf */
 /* Forward declaration */
-extern void ctzrzf(int *info);
-FBR_EXPORT void cblas_ctzrzf(int *info) {
-    ctzrzf(info);
-}
 
 /* cung2l */
 /* Forward declaration */
-extern void cung2l(int *info);
-FBR_EXPORT void cblas_cung2l(int *info) {
-    cung2l(info);
-}
 
 /* cungbr */
 /* Forward declaration */
-extern void cungbr(int *info);
-FBR_EXPORT void cblas_cungbr(int *info) {
-    cungbr(info);
-}
 
 /* cunghr */
 /* Forward declaration */
-extern void cunghr(int *info);
-FBR_EXPORT void cblas_cunghr(int *info) {
-    cunghr(info);
-}
 
 /* cungl2 */
 /* Forward declaration */
-extern void cungl2(int *info);
-FBR_EXPORT void cblas_cungl2(int *info) {
-    cungl2(info);
-}
 
 /* cunglq */
 /* Forward declaration */
-extern void cunglq(int *info);
-FBR_EXPORT void cblas_cunglq(int *info) {
-    cunglq(info);
-}
 
 /* cungql */
 /* Forward declaration */
-extern void cungql(int *info);
-FBR_EXPORT void cblas_cungql(int *info) {
-    cungql(info);
-}
 
 /* cungr2 */
 /* Forward declaration */
-extern void cungr2(int *info);
-FBR_EXPORT void cblas_cungr2(int *info) {
-    cungr2(info);
-}
 
 /* cungrq */
 /* Forward declaration */
-extern void cungrq(int *info);
-FBR_EXPORT void cblas_cungrq(int *info) {
-    cungrq(info);
-}
 
 /* cungtr */
 /* Forward declaration */
-extern void cungtr(int *info);
-FBR_EXPORT void cblas_cungtr(int *info) {
-    cungtr(info);
-}
 
 /* cunmlq */
 /* Forward declaration */
-extern void cunmlq(int *info);
-FBR_EXPORT void cblas_cunmlq(int *info) {
-    cunmlq(info);
-}
 
 /* cunmql */
 /* Forward declaration */
-extern void cunmql(int *info);
-FBR_EXPORT void cblas_cunmql(int *info) {
-    cunmql(info);
-}
 
 /* cunmr3 */
 /* Forward declaration */
-extern void cunmr3(int *info);
-FBR_EXPORT void cblas_cunmr3(int *info) {
-    cunmr3(info);
-}
 
 /* cunmrq */
 /* Forward declaration */
-extern void cunmrq(int *info);
-FBR_EXPORT void cblas_cunmrq(int *info) {
-    cunmrq(info);
-}
 
 /* cunmrz */
 /* Forward declaration */
-extern void cunmrz(int *info);
-FBR_EXPORT void cblas_cunmrz(int *info) {
-    cunmrz(info);
-}
 
 /* dbdsdc */
 /* Forward declaration */
-extern void dbdsdc(int *info);
-FBR_EXPORT void cblas_dbdsdc(int *info) {
-    dbdsdc(info);
-}
 
 /* cblas_dgbequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dgebak */
 /* Forward declaration */
-extern void dgebak(int *info);
-FBR_EXPORT void cblas_dgebak(int *info) {
-    dgebak(info);
-}
 
 /* dgebal */
 /* Forward declaration */
-extern void dgebal(int *info);
-FBR_EXPORT void cblas_dgebal(int *info) {
-    dgebal(info);
-}
 
 /* dgebd2 */
 /* Forward declaration */
-extern void dgebd2(int *info);
-FBR_EXPORT void cblas_dgebd2(int *info) {
-    dgebd2(info);
-}
 
 /* dgecon */
 /* cblas_dgecon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dgeesx */
 /* Forward declaration */
-extern void dgeesx(void);
-FBR_EXPORT void cblas_dgeesx(void) {
-    dgeesx();
-}
+
 
 /* dgeevx */
 /* Forward declaration */
-extern void dgeevx(void);
-FBR_EXPORT void cblas_dgeevx(void) {
-    dgeevx();
-}
+
 
 /* dgehd2 */
 /* Forward declaration */
-extern void dgehd2(int *info);
-FBR_EXPORT void cblas_dgehd2(int *info) {
-    dgehd2(info);
-}
 
 /* dgelq2 */
 /* Forward declaration */
@@ -779,10 +573,6 @@ FBR_EXPORT void cblas_dggevx(void) {
 
 /* dgghrd */
 /* Forward declaration */
-extern void dgghrd(int *info);
-FBR_EXPORT void cblas_dgghrd(int *info) {
-    dgghrd(info);
-}
 
 /* dgtsv */
 extern void dgtsv_(int *n, int *nrhs, double *dl, double *d, double *du, double *b, int *ldb, int *info);
@@ -795,10 +585,6 @@ FBR_EXPORT void cblas_dgtsv(int n, int nrhs, double *dl, double *d, double *du, 
 
 /* dlabrd */
 /* Forward declaration */
-extern void dlabrd(int *info);
-FBR_EXPORT void cblas_dlabrd(int *info) {
-    dlabrd(info);
-}
 
 /* dlaed5 */
 /* Forward declaration */
@@ -858,10 +644,7 @@ FBR_EXPORT void cblas_dlaqps(int m, int n, int *offset, int nb, int kb, double *
 
 /* dlarrf */
 /* Forward declaration */
-extern void dlarrf(void);
-FBR_EXPORT void cblas_dlarrf(void) {
-    dlarrf();
-}
+
 
 /* dlartv */
 /* Forward declaration */
@@ -987,24 +770,15 @@ FBR_EXPORT void cblas_dlasdt(int n, int *lvl, int *lnode, int *inode, int *ndiml
 
 /* dlasq1 */
 /* Forward declaration */
-extern void dlasq1(void);
-FBR_EXPORT void cblas_dlasq1(void) {
-    dlasq1();
-}
+
 
 /* dlasq2 */
 /* Forward declaration */
-extern void dlasq2(void);
-FBR_EXPORT void cblas_dlasq2(void) {
-    dlasq2();
-}
+
 
 /* dlasq3 */
 /* Forward declaration */
-extern void dlasq3(void);
-FBR_EXPORT void cblas_dlasq3(void) {
-    dlasq3();
-}
+
 
 /* dlasr */
 /* Forward declaration */
@@ -1031,10 +805,6 @@ FBR_EXPORT void cblas_dlasv2(double f, double g, double h, double *ssmin, double
 
 /* dorg2l */
 /* Forward declaration */
-extern void dorg2l(int *info);
-FBR_EXPORT void cblas_dorg2l(int *info) {
-    dorg2l(info);
-}
 
 /* dorgbr */
 /* Forward declaration */
@@ -1053,10 +823,6 @@ FBR_EXPORT void cblas_dorgbr(char vect, int m, int n, int k, double *a, int lda,
 
 /* dorgl2 */
 /* Forward declaration */
-extern void dorgl2(int *info);
-FBR_EXPORT void cblas_dorgl2(int *info) {
-    dorgl2(info);
-}
 
 /* dorgql */
 /* Forward declaration */
@@ -1074,10 +840,6 @@ FBR_EXPORT void cblas_dorgql(int m, int n, int k, double *A, int lda, const doub
 
 /* dorgr2 */
 /* Forward declaration */
-extern void dorgr2(int *info);
-FBR_EXPORT void cblas_dorgr2(int *info) {
-    dorgr2(info);
-}
 
 /* dorgrq */
 /* Forward declaration */
@@ -1131,10 +893,6 @@ FBR_EXPORT void cblas_dormql(char side, char trans, int m, int n, int k, const d
 
 /* dormr3 */
 /* Forward declaration */
-extern void dormr3(int *info);
-FBR_EXPORT void cblas_dormr3(int *info) {
-    dormr3(info);
-}
 
 /* dormrq */
 /* Forward declaration */
@@ -1156,10 +914,6 @@ FBR_EXPORT void cblas_dormrq(char side, char trans, int m, int n, int k, const d
 
 /* dormrz */
 /* Forward declaration */
-extern void dormrz(int *info);
-FBR_EXPORT void cblas_dormrz(int *info) {
-    dormrz(info);
-}
 
 /* cblas_dpbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1179,10 +933,6 @@ FBR_EXPORT void cblas_dormrz(int *info) {
 
 /* dppcon */
 /* Forward declaration */
-extern void dppcon(int *info);
-FBR_EXPORT void cblas_dppcon(int *info) {
-    dppcon(info);
-}
 
 /* cblas_dppequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1215,17 +965,9 @@ FBR_EXPORT void cblas_dptrfs(char uplo, char trans, char diag, int n, int nrhs, 
 
 /* dsbtrf */
 /* Forward declaration */
-extern void dsbtrf(int *info);
-FBR_EXPORT void cblas_dsbtrf(int *info) {
-    dsbtrf(info);
-}
 
 /* dspcon */
 /* Forward declaration */
-extern void dspcon(int *info);
-FBR_EXPORT void cblas_dspcon(int *info) {
-    dspcon(info);
-}
 
 /* dstedc */
 /* Forward declaration */
@@ -1243,17 +985,10 @@ FBR_EXPORT void cblas_dstedc(char compz, int n, double *d, double *e, double *z,
 
 /* dstegr */
 /* Forward declaration */
-extern void dstegr(int *info);
-FBR_EXPORT void cblas_dstegr(int *info) {
-    dstegr(info);
-}
 
 /* dsteqr */
 /* Forward declaration */
-extern void dsteqr(void);
-FBR_EXPORT void cblas_dsteqr(void) {
-    dsteqr();
-}
+
 
 /* dsterf */
 /* Forward declaration */
@@ -1265,34 +1000,20 @@ FBR_EXPORT void cblas_dsterf(int n, double *d, double *e, int *info) {
 
 /* dstevd */
 /* Forward declaration */
-extern void dstevd(void);
-FBR_EXPORT void cblas_dstevd(void) {
-    dstevd();
-}
+
 
 /* dstevr */
 /* Forward declaration */
-extern void dstevr(int *info);
-FBR_EXPORT void cblas_dstevr(int *info) {
-    dstevr(info);
-}
 
 /* dstevx */
 /* Forward declaration */
-extern void dstevx(void);
-FBR_EXPORT void cblas_dstevx(void) {
-    dstevx();
-}
+
 
 /* dsycon */
 /* cblas_dsycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* dsygst */
 /* Forward declaration */
-extern void dsygst(int *info);
-FBR_EXPORT void cblas_dsygst(int *info) {
-    dsygst(info);
-}
 
 /* dsytrf_rook */
 /* Forward declaration */
@@ -1314,59 +1035,27 @@ FBR_EXPORT void cblas_dsytrf_rook(char uplo, int n, double *a, int lda, int *ipi
 
 /* dtbtrs */
 /* Forward declaration */
-extern void dtbtrs(int *info);
-FBR_EXPORT void cblas_dtbtrs(int *info) {
-    dtbtrs(info);
-}
 
 /* dtgevc */
 /* Forward declaration */
-extern void dtgevc(int *info);
-FBR_EXPORT void cblas_dtgevc(int *info) {
-    dtgevc(info);
-}
 
 /* dtgexc */
 /* Forward declaration */
-extern void dtgexc(int *info);
-FBR_EXPORT void cblas_dtgexc(int *info) {
-    dtgexc(info);
-}
 
 /* dtgsen */
 /* Forward declaration */
-extern void dtgsen(int *info);
-FBR_EXPORT void cblas_dtgsen(int *info) {
-    dtgsen(info);
-}
 
 /* dtgsja */
 /* Forward declaration */
-extern void dtgsja(int *info);
-FBR_EXPORT void cblas_dtgsja(int *info) {
-    dtgsja(info);
-}
 
 /* dtgsna */
 /* Forward declaration */
-extern void dtgsna(int *info);
-FBR_EXPORT void cblas_dtgsna(int *info) {
-    dtgsna(info);
-}
 
 /* dtgsy2 */
 /* Forward declaration */
-extern void dtgsy2(int *info);
-FBR_EXPORT void cblas_dtgsy2(int *info) {
-    dtgsy2(info);
-}
 
 /* dtgsyl */
 /* Forward declaration */
-extern void dtgsyl(int *info);
-FBR_EXPORT void cblas_dtgsyl(int *info) {
-    dtgsyl(info);
-}
 
 /* dtpcon */
 /* cblas_dtpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -1393,10 +1082,6 @@ FBR_EXPORT void cblas_dtprfs(char uplo, char trans, char diag, int n, int nrhs, 
 
 /* dtptrs */
 /* Forward declaration */
-extern void dtptrs(int *info);
-FBR_EXPORT void cblas_dtptrs(int *info) {
-    dtptrs(info);
-}
 
 /* dtrcon */
 /* cblas_dtrcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -1406,64 +1091,34 @@ FBR_EXPORT void cblas_dtptrs(int *info) {
 
 /* dtzrzf */
 /* Forward declaration */
-extern void dtzrzf(int *info);
-FBR_EXPORT void cblas_dtzrzf(int *info) {
-    dtzrzf(info);
-}
 
 /* sbdsdc */
 /* Forward declaration */
-extern void sbdsdc(int *info);
-FBR_EXPORT void cblas_sbdsdc(int *info) {
-    sbdsdc(info);
-}
 
 /* cblas_sgbequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sgebak */
 /* Forward declaration */
-extern void sgebak(int *info);
-FBR_EXPORT void cblas_sgebak(int *info) {
-    sgebak(info);
-}
 
 /* sgebal */
 /* Forward declaration */
-extern void sgebal(int *info);
-FBR_EXPORT void cblas_sgebal(int *info) {
-    sgebal(info);
-}
 
 /* sgebd2 */
 /* Forward declaration */
-extern void sgebd2(int *info);
-FBR_EXPORT void cblas_sgebd2(int *info) {
-    sgebd2(info);
-}
 
 /* sgecon */
 /* cblas_sgecon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* sgeesx */
 /* Forward declaration */
-extern void sgeesx(void);
-FBR_EXPORT void cblas_sgeesx(void) {
-    sgeesx();
-}
+
 
 /* sgeevx */
 /* Forward declaration */
-extern void sgeevx(void);
-FBR_EXPORT void cblas_sgeevx(void) {
-    sgeevx();
-}
+
 
 /* sgehd2 */
 /* Forward declaration */
-extern void sgehd2(int *info);
-FBR_EXPORT void cblas_sgehd2(int *info) {
-    sgehd2(info);
-}
 
 /* sgelq2 */
 /* Forward declaration */
@@ -1540,10 +1195,6 @@ FBR_EXPORT void cblas_sggevx(void) {
 
 /* sgghrd */
 /* Forward declaration */
-extern void sgghrd(int *info);
-FBR_EXPORT void cblas_sgghrd(int *info) {
-    sgghrd(info);
-}
 
 /* sgtsv */
 extern void sgtsv_(int *n, int *nrhs, float *dl, float *d, float *du, float *b, int *ldb, int *info);
@@ -1556,10 +1207,6 @@ FBR_EXPORT void cblas_sgtsv(int n, int nrhs, float *dl, float *d, float *du, flo
 
 /* slabrd */
 /* Forward declaration */
-extern void slabrd(int *info);
-FBR_EXPORT void cblas_slabrd(int *info) {
-    slabrd(info);
-}
 
 /* slaed5 */
 /* Forward declaration */
@@ -1605,10 +1252,7 @@ FBR_EXPORT void cblas_slanhs(char norm, int n, float *a, int lda, float *work, f
 
 /* slarrf */
 /* Forward declaration */
-extern void slarrf(void);
-FBR_EXPORT void cblas_slarrf(void) {
-    slarrf();
-}
+
 
 /* slartv */
 /* Forward declaration */
@@ -1732,24 +1376,15 @@ FBR_EXPORT void cblas_slasdt(int n, int *lvl, int *lnode, int *inode, int *ndiml
 
 /* slasq1 */
 /* Forward declaration */
-extern void slasq1(void);
-FBR_EXPORT void cblas_slasq1(void) {
-    slasq1();
-}
+
 
 /* slasq2 */
 /* Forward declaration */
-extern void slasq2(void);
-FBR_EXPORT void cblas_slasq2(void) {
-    slasq2();
-}
+
 
 /* slasq3 */
 /* Forward declaration */
-extern void slasq3(void);
-FBR_EXPORT void cblas_slasq3(void) {
-    slasq3();
-}
+
 
 /* slasr */
 /* Forward declaration */
@@ -1776,10 +1411,6 @@ FBR_EXPORT void cblas_slasv2(float f, float g, float h, float *ssmin, float *ssm
 
 /* sorg2l */
 /* Forward declaration */
-extern void sorg2l(int *info);
-FBR_EXPORT void cblas_sorg2l(int *info) {
-    sorg2l(info);
-}
 
 /* sorgbr */
 /* Forward declaration */
@@ -1798,10 +1429,6 @@ FBR_EXPORT void cblas_sorgbr(char vect, int m, int n, int k, float *a, int lda, 
 
 /* sorgl2 */
 /* Forward declaration */
-extern void sorgl2(int *info);
-FBR_EXPORT void cblas_sorgl2(int *info) {
-    sorgl2(info);
-}
 
 /* sorgql */
 /* Forward declaration */
@@ -1819,10 +1446,6 @@ FBR_EXPORT void cblas_sorgql(int m, int n, int k, float *A, int lda, const float
 
 /* sorgr2 */
 /* Forward declaration */
-extern void sorgr2(int *info);
-FBR_EXPORT void cblas_sorgr2(int *info) {
-    sorgr2(info);
-}
 
 /* sorgrq */
 /* Forward declaration */
@@ -1876,10 +1499,6 @@ FBR_EXPORT void cblas_sormql(char side, char trans, int m, int n, int k, const f
 
 /* sormr3 */
 /* Forward declaration */
-extern void sormr3(int *info);
-FBR_EXPORT void cblas_sormr3(int *info) {
-    sormr3(info);
-}
 
 /* sormrq */
 /* Forward declaration */
@@ -1901,10 +1520,6 @@ FBR_EXPORT void cblas_sormrq(char side, char trans, int m, int n, int k, const f
 
 /* sormrz */
 /* Forward declaration */
-extern void sormrz(int *info);
-FBR_EXPORT void cblas_sormrz(int *info) {
-    sormrz(info);
-}
 
 /* cblas_spbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1926,10 +1541,6 @@ FBR_EXPORT void cblas_sormrz(int *info) {
 
 /* sppcon */
 /* Forward declaration */
-extern void sppcon(int *info);
-FBR_EXPORT void cblas_sppcon(int *info) {
-    sppcon(info);
-}
 
 /* cblas_sppequ — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1946,24 +1557,12 @@ FBR_EXPORT void cblas_sppcon(int *info) {
 
 /* spteqr */
 /* Forward declaration */
-extern void spteqr(int *info);
-FBR_EXPORT void cblas_spteqr(int *info) {
-    spteqr(info);
-}
 
 /* ssbtrf */
 /* Forward declaration */
-extern void ssbtrf(int *info);
-FBR_EXPORT void cblas_ssbtrf(int *info) {
-    ssbtrf(info);
-}
 
 /* sspcon */
 /* Forward declaration */
-extern void sspcon(int *info);
-FBR_EXPORT void cblas_sspcon(int *info) {
-    sspcon(info);
-}
 
 /* ssprfs */
 /* cblas_ssprfs is now in lapack_cblas_wrappers.c with correct signature */
@@ -1984,17 +1583,10 @@ FBR_EXPORT void cblas_sstedc(char compz, int n, float *d, float *e, float *z, in
 
 /* sstegr */
 /* Forward declaration */
-extern void sstegr(int *info);
-FBR_EXPORT void cblas_sstegr(int *info) {
-    sstegr(info);
-}
 
 /* ssteqr */
 /* Forward declaration */
-extern void ssteqr(void);
-FBR_EXPORT void cblas_ssteqr(void) {
-    ssteqr();
-}
+
 
 /* ssterf */
 /* Forward declaration */
@@ -2006,34 +1598,20 @@ FBR_EXPORT void cblas_ssterf(int n, float *d, float *e, int *info) {
 
 /* sstevd */
 /* Forward declaration */
-extern void sstevd(void);
-FBR_EXPORT void cblas_sstevd(void) {
-    sstevd();
-}
+
 
 /* sstevr */
 /* Forward declaration */
-extern void sstevr(int *info);
-FBR_EXPORT void cblas_sstevr(int *info) {
-    sstevr(info);
-}
 
 /* sstevx */
 /* Forward declaration */
-extern void sstevx(void);
-FBR_EXPORT void cblas_sstevx(void) {
-    sstevx();
-}
+
 
 /* ssycon */
 /* cblas_ssycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* ssygst */
 /* Forward declaration */
-extern void ssygst(int *info);
-FBR_EXPORT void cblas_ssygst(int *info) {
-    ssygst(info);
-}
 
 /* ssyrfs */
 /* cblas_ssyrfs is now in lapack_cblas_wrappers.c with correct signature */
@@ -2070,59 +1648,27 @@ FBR_EXPORT void cblas_ssytrf_rook(char uplo, int n, float *a, int lda, int *ipiv
 
 /* stbtrs */
 /* Forward declaration */
-extern void stbtrs(int *info);
-FBR_EXPORT void cblas_stbtrs(int *info) {
-    stbtrs(info);
-}
 
 /* stgevc */
 /* Forward declaration */
-extern void stgevc(int *info);
-FBR_EXPORT void cblas_stgevc(int *info) {
-    stgevc(info);
-}
 
 /* stgexc */
 /* Forward declaration */
-extern void stgexc(int *info);
-FBR_EXPORT void cblas_stgexc(int *info) {
-    stgexc(info);
-}
 
 /* stgsen */
 /* Forward declaration */
-extern void stgsen(int *info);
-FBR_EXPORT void cblas_stgsen(int *info) {
-    stgsen(info);
-}
 
 /* stgsja */
 /* Forward declaration */
-extern void stgsja(int *info);
-FBR_EXPORT void cblas_stgsja(int *info) {
-    stgsja(info);
-}
 
 /* stgsna */
 /* Forward declaration */
-extern void stgsna(int *info);
-FBR_EXPORT void cblas_stgsna(int *info) {
-    stgsna(info);
-}
 
 /* stgsy2 */
 /* Forward declaration */
-extern void stgsy2(int *info);
-FBR_EXPORT void cblas_stgsy2(int *info) {
-    stgsy2(info);
-}
 
 /* stgsyl */
 /* Forward declaration */
-extern void stgsyl(int *info);
-FBR_EXPORT void cblas_stgsyl(int *info) {
-    stgsyl(info);
-}
 
 /* stpcon */
 /* cblas_stpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -2148,10 +1694,6 @@ FBR_EXPORT void cblas_stprfs(char uplo, char trans, char diag, int n, int nrhs, 
 
 /* stptrs */
 /* Forward declaration */
-extern void stptrs(int *info);
-FBR_EXPORT void cblas_stptrs(int *info) {
-    stptrs(info);
-}
 
 /* strcon */
 /* cblas_strcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -2161,17 +1703,9 @@ FBR_EXPORT void cblas_stptrs(int *info) {
 
 /* stzrzf */
 /* Forward declaration */
-extern void stzrzf(int *info);
-FBR_EXPORT void cblas_stzrzf(int *info) {
-    stzrzf(info);
-}
 
 /* zbdsqr */
 /* Forward declaration */
-extern void zbdsqr(int *info);
-FBR_EXPORT void cblas_zbdsqr(int *info) {
-    zbdsqr(info);
-}
 
 /* cblas_zgbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2184,24 +1718,12 @@ FBR_EXPORT void cblas_zbdsqr(int *info) {
 
 /* zgebak */
 /* Forward declaration */
-extern void zgebak(int *info);
-FBR_EXPORT void cblas_zgebak(int *info) {
-    zgebak(info);
-}
 
 /* zgebal */
 /* Forward declaration */
-extern void zgebal(int *info);
-FBR_EXPORT void cblas_zgebal(int *info) {
-    zgebal(info);
-}
 
 /* zgebd2 */
 /* Forward declaration */
-extern void zgebd2(int *info);
-FBR_EXPORT void cblas_zgebd2(int *info) {
-    zgebd2(info);
-}
 
 /* zgecon */
 /* cblas_zgecon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -2210,55 +1732,27 @@ FBR_EXPORT void cblas_zgebd2(int *info) {
 
 /* zgehd2 */
 /* Forward declaration */
-extern void zgehd2(int *info);
-FBR_EXPORT void cblas_zgehd2(int *info) {
-    zgehd2(info);
-}
 
 /* zgelq2 */
 /* Forward declaration */
-extern void zgelq2(int *info);
-FBR_EXPORT void cblas_zgelq2(int *info) {
-    zgelq2(info);
-}
 
 /* zgeql2 */
 /* Forward declaration */
-extern void zgeql2(int *info);
-FBR_EXPORT void cblas_zgeql2(int *info) {
-    zgeql2(info);
-}
 
 /* zgeqlf */
 /* Forward declaration */
-extern void zgeqlf(int *info);
-FBR_EXPORT void cblas_zgeqlf(int *info) {
-    zgeqlf(info);
-}
 
 /* zgeqpf */
 /* Forward declaration */
-extern void zgeqpf(int *info);
-FBR_EXPORT void cblas_zgeqpf(int *info) {
-    zgeqpf(info);
-}
 
 /* zgerfs */
 /* cblas_zgerfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* zgerq2 */
 /* Forward declaration */
-extern void zgerq2(int *info);
-FBR_EXPORT void cblas_zgerq2(int *info) {
-    zgerq2(info);
-}
 
 /* zgghrd */
 /* Forward declaration */
-extern void zgghrd(int *info);
-FBR_EXPORT void cblas_zgghrd(int *info) {
-    zgghrd(info);
-}
 
 /* cblas_zgtcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2269,20 +1763,12 @@ FBR_EXPORT void cblas_zgghrd(int *info) {
 
 /* zhbtrf */
 /* Forward declaration */
-extern void zhbtrf(int *info);
-FBR_EXPORT void cblas_zhbtrf(int *info) {
-    zhbtrf(info);
-}
 
 /* zhecon */
 /* cblas_zhecon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zhegst */
 /* Forward declaration */
-extern void zhegst(int *info);
-FBR_EXPORT void cblas_zhegst(int *info) {
-    zhegst(info);
-}
 
 /* zherfs */
 /* cblas_zherfs is now in lapack_cblas_wrappers.c with correct signature */
@@ -2303,10 +1789,6 @@ FBR_EXPORT void cblas_zhegst(int *info) {
 
 /* zlabrd */
 /* Forward declaration */
-extern void zlabrd(int *info);
-FBR_EXPORT void cblas_zlabrd(int *info) {
-    zlabrd(info);
-}
 
 /* cblas_zpbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2361,51 +1843,27 @@ FBR_EXPORT void cblas_zlabrd(int *info) {
 
 /* zstedc */
 /* Forward declaration */
-extern void zstedc(int *info);
-FBR_EXPORT void cblas_zstedc(int *info) {
-    zstedc(info);
-}
 
 /* zstegr */
 /* Forward declaration */
-extern void zstegr(int *info);
-FBR_EXPORT void cblas_zstegr(int *info) {
-    zstegr(info);
-}
 
 /* zstein */
 /* Forward declaration */
-extern void zstein(int *info);
-FBR_EXPORT void cblas_zstein(int *info) {
-    zstein(info);
-}
 
 /* zsteqr */
 /* Forward declaration */
-extern void zsteqr(int *info);
-FBR_EXPORT void cblas_zsteqr(int *info) {
-    zsteqr(info);
-}
 
 /* zsycon */
 /* cblas_zsycon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* zsygst */
 /* Forward declaration */
-extern void zsygst(int *info);
-FBR_EXPORT void cblas_zsygst(int *info) {
-    zsygst(info);
-}
 
 /* zsyrfs */
 /* cblas_zsyrfs is now in lapack_cblas_wrappers.c with correct signature */
 
 /* zsytrd */
 /* Forward declaration */
-extern void zsytrd(int *info);
-FBR_EXPORT void cblas_zsytrd(int *info) {
-    zsytrd(info);
-}
 
 /* zsytrf — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -2422,59 +1880,27 @@ FBR_EXPORT void cblas_zsytrd(int *info) {
 
 /* ztbtrs */
 /* Forward declaration */
-extern void ztbtrs(int *info);
-FBR_EXPORT void cblas_ztbtrs(int *info) {
-    ztbtrs(info);
-}
 
 /* ztgevc */
 /* Forward declaration */
-extern void ztgevc(int *info);
-FBR_EXPORT void cblas_ztgevc(int *info) {
-    ztgevc(info);
-}
 
 /* ztgexc */
 /* Forward declaration */
-extern void ztgexc(int *info);
-FBR_EXPORT void cblas_ztgexc(int *info) {
-    ztgexc(info);
-}
 
 /* ztgsen */
 /* Forward declaration */
-extern void ztgsen(int *info);
-FBR_EXPORT void cblas_ztgsen(int *info) {
-    ztgsen(info);
-}
 
 /* ztgsja */
 /* Forward declaration */
-extern void ztgsja(int *info);
-FBR_EXPORT void cblas_ztgsja(int *info) {
-    ztgsja(info);
-}
 
 /* ztgsna */
 /* Forward declaration */
-extern void ztgsna(int *info);
-FBR_EXPORT void cblas_ztgsna(int *info) {
-    ztgsna(info);
-}
 
 /* ztgsy2 */
 /* Forward declaration */
-extern void ztgsy2(int *info);
-FBR_EXPORT void cblas_ztgsy2(int *info) {
-    ztgsy2(info);
-}
 
 /* ztgsyl */
 /* Forward declaration */
-extern void ztgsyl(int *info);
-FBR_EXPORT void cblas_ztgsyl(int *info) {
-    ztgsyl(info);
-}
 
 /* ztpcon */
 /* cblas_ztpcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -2483,10 +1909,6 @@ FBR_EXPORT void cblas_ztgsyl(int *info) {
 
 /* ztptrs */
 /* Forward declaration */
-extern void ztptrs(int *info);
-FBR_EXPORT void cblas_ztptrs(int *info) {
-    ztptrs(info);
-}
 
 /* ztrcon */
 /* cblas_ztrcon — now implemented in lapack_decomposition_cblas_wrappers.c */
@@ -2496,108 +1918,48 @@ FBR_EXPORT void cblas_ztptrs(int *info) {
 
 /* ztzrzf */
 /* Forward declaration */
-extern void ztzrzf(int *info);
-FBR_EXPORT void cblas_ztzrzf(int *info) {
-    ztzrzf(info);
-}
 
 /* zung2l */
 /* Forward declaration */
-extern void zung2l(int *info);
-FBR_EXPORT void cblas_zung2l(int *info) {
-    zung2l(info);
-}
 
 /* zungbr */
 /* Forward declaration */
-extern void zungbr(int *info);
-FBR_EXPORT void cblas_zungbr(int *info) {
-    zungbr(info);
-}
 
 /* zunghr */
 /* Forward declaration */
-extern void zunghr(int *info);
-FBR_EXPORT void cblas_zunghr(int *info) {
-    zunghr(info);
-}
 
 /* zungl2 */
 /* Forward declaration */
-extern void zungl2(int *info);
-FBR_EXPORT void cblas_zungl2(int *info) {
-    zungl2(info);
-}
 
 /* zunglq */
 /* Forward declaration */
-extern void zunglq(int *info);
-FBR_EXPORT void cblas_zunglq(int *info) {
-    zunglq(info);
-}
 
 /* zungql */
 /* Forward declaration */
-extern void zungql(int *info);
-FBR_EXPORT void cblas_zungql(int *info) {
-    zungql(info);
-}
 
 /* zungr2 */
 /* Forward declaration */
-extern void zungr2(int *info);
-FBR_EXPORT void cblas_zungr2(int *info) {
-    zungr2(info);
-}
 
 /* zungrq */
 /* Forward declaration */
-extern void zungrq(int *info);
-FBR_EXPORT void cblas_zungrq(int *info) {
-    zungrq(info);
-}
 
 /* zungtr */
 /* Forward declaration */
-extern void zungtr(int *info);
-FBR_EXPORT void cblas_zungtr(int *info) {
-    zungtr(info);
-}
 
 /* zunmlq */
 /* Forward declaration */
-extern void zunmlq(int *info);
-FBR_EXPORT void cblas_zunmlq(int *info) {
-    zunmlq(info);
-}
 
 /* zunmql */
 /* Forward declaration */
-extern void zunmql(int *info);
-FBR_EXPORT void cblas_zunmql(int *info) {
-    zunmql(info);
-}
 
 /* zunmr3 */
 /* Forward declaration */
-extern void zunmr3(int *info);
-FBR_EXPORT void cblas_zunmr3(int *info) {
-    zunmr3(info);
-}
 
 /* zunmrq */
 /* Forward declaration */
-extern void zunmrq(int *info);
-FBR_EXPORT void cblas_zunmrq(int *info) {
-    zunmrq(info);
-}
 
 /* zunmrz */
 /* Forward declaration */
-extern void zunmrz(int *info);
-FBR_EXPORT void cblas_zunmrz(int *info) {
-    zunmrz(info);
-}
 
 /* ===== Phase 6 additions: missing factorization and solver wrappers ===== */
 

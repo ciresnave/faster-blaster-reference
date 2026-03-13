@@ -55,6 +55,9 @@ LAPACK_KERNEL FBR_EXPORT void dgbequ_(int *m, int *n, int *kl, int *ku,
     *colcnd = cmin / cmax;
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void dgbequ(int *info) { if (info) *info = -999; }
+/* dgbequ: C alias for Fortran-convention dgbequ_ */
+FBR_EXPORT void dgbequ(int *m, int *n, int *kl, int *ku,
+    double *ab, int *ldab, double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
+    dgbequ_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
 

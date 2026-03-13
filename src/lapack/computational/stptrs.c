@@ -94,6 +94,9 @@ LAPACK_KERNEL FBR_EXPORT void stptrs_(char *uplo, char *trans, char *diag,
     }
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void stptrs(int *info) { if (info) *info = -999; }
+/* stptrs: C alias for Fortran-convention stptrs_ */
+FBR_EXPORT void stptrs(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs, float *ap, float *b, int *ldb, int *info) {
+    stptrs_(uplo, trans, diag, n, nrhs, ap, b, ldb, info);
+}
 

@@ -33,6 +33,9 @@ LAPACK_KERNEL FBR_EXPORT void zgecon_(char *norm_ch, int *n, double _Complex *a,
 }
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void zgecon(int *info) { if (info) *info = -999; }
+/* zgecon: C alias for Fortran-convention zgecon_ */
+FBR_EXPORT void zgecon(char *norm_ch, int *n, double _Complex *a, int *lda,
+    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info) {
+    zgecon_(norm_ch, n, a, lda, anorm, rcond, work, rwork, info);
+}
 

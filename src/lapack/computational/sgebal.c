@@ -31,6 +31,9 @@ LAPACK_KERNEL FBR_EXPORT void sgebal_(char *job, int *n, float *a, int *lda,
     }
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void sgebal(int *info) { if (info) *info = -999; }
+/* sgebal: C alias for Fortran-convention sgebal_ */
+FBR_EXPORT void sgebal(char *job, int *n, float *a, int *lda,
+    int *ilo, int *ihi, float *scale, int *info) {
+    sgebal_(job, n, a, lda, ilo, ihi, scale, info);
+}
 

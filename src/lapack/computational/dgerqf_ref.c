@@ -1,65 +1,70 @@
-#include "../include/complex_math_builtins.h"
+#include <stdlib.h>
+#include <math.h>
 #include <fbr_export.h>
-/**
- * Forward declarations of Householder functions
- */
-FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau);
-
-FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n,
-               const double *v, int incv, double tau,
-               double *c, int ldc);
 
 /**
  * DGERQF - Compute RQ factorization (double precision)
  *
  * Computes an RQ decomposition of an m-by-n matrix A:
  *   A = R * Q
- * where:
- *   R is min(m,n)-by-n upper trapezoidal
- *   Q is an m-by-m orthogonal matrix
- *
- * Algorithm works backwards (bottom-right to top-left) through Householder reflections.
+ * where Q is an n-by-n orthogonal matrix and R is m-by-n upper trapezoidal.
+ * Uses sequential Householder reflectors applied from the right.
  */
 FBR_EXPORT int dgerqf_ref(int m, int n, double *a, int lda, double *tau) {
-    
-    if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) {
-        return 1;
-    }
-    
-    if (m == 0 || n == 0) {
-        return 0;
-    }
-    
+    if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) return 1;
+    if (m == 0 || n == 0) return 0;
+
     int k = (m < n) ? m : n;
-    
-    /* Work backwards from the bottom-right corner */
+    double *work = (double *)malloc(m * sizeof(double));
+    if (!work) return -1;
+
     for (int i = k - 1; i >= 0; i--) {
-        /* Row index in matrix A is m - k + i */
-        int row_idx = m - k + i;
-        
-        /* Column index where reflection starts: i */
-        int col_start = i;
-        
-        /* Generate Householder reflection for row row_idx, columns col_start:n-1 */
-        if (col_start < n) {
-            int nv = n - col_start;
-            
-            if (nv > 0) {
-                long idx_start = ((long)row_idx) + (((long)col_start) * ((long)lda));
-                long idx_next = ((long)row_idx) + ((((long)col_start + 1)) * ((long)lda));
-                
-                dlarfg_ref(nv, &a[idx_start], &a[idx_next], lda, &tau[i]);
-                
-                /* Apply H(i) to remaining rows on the right */
-                if (row_idx > 0) {
-                    int m_above = row_idx;
-                    dlarf_ref('R', 'T', m_above, nv, &a[idx_start], lda, tau[i],
-                             &a[0 + (((long)col_start) * ((long)lda))], lda);
-                }
-            }
+        int row = m - k + i;      /* current row (0-indexed) */
+        int col_end = n - k + i;  /* last column of reflector segment */
+
+        /* Compute squared norm of a[row, 0..col_end] */
+        double norm_sq = 0.0;
+        for (int j = 0; j <= col_end; j++) {
+            double v = a[row + (long)j * lda];
+            norm_sq += v * v;
         }
+        double norm = sqrt(norm_sq);
+
+        if (norm == 0.0) {
+            tau[i] = 0.0;
+            continue;
+        }
+
+        double alpha = a[row + (long)col_end * lda];
+        /* beta = -sign(alpha) * norm */
+        double beta = (alpha >= 0.0) ? -norm : norm;
+
+        tau[i] = (beta - alpha) / beta;
+
+        /* Scale v[0..col_end-1] by 1/(alpha - beta); set v[col_end] = 1 */
+        double inv = 1.0 / (alpha - beta);
+        for (int j = 0; j < col_end; j++)
+            a[row + (long)j * lda] *= inv;
+        a[row + (long)col_end * lda] = 1.0;
+
+        /* Apply H = I - tau*v*v^T from right to rows 0..row:
+         * A[r, j] -= tau * (sum_l A[r,l]*v[l]) * v[j] */
+        for (int r = 0; r <= row; r++) {
+            double dot = 0.0;
+            for (int j = 0; j <= col_end; j++)
+                dot += a[r + (long)j * lda] * a[row + (long)j * lda];
+            work[r] = tau[i] * dot;
+        }
+        for (int r = 0; r <= row; r++) {
+            for (int j = 0; j <= col_end; j++)
+                a[r + (long)j * lda] -= work[r] * a[row + (long)j * lda];
+        }
+
+        /* Restore R diagonal */
+        a[row + (long)col_end * lda] = beta;
     }
-    
+
+    free(work);
     return 0;
 }
 

@@ -96,6 +96,9 @@ LAPACK_KERNEL FBR_EXPORT void ctptrs_(char *uplo, char *trans, char *diag,
 
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void ctptrs(int *info) { if (info) *info = -999; }
+/* ctptrs: C alias for Fortran-convention ctptrs_ */
+FBR_EXPORT void ctptrs(char *uplo, char *trans, char *diag,
+    int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info) {
+    ctptrs_(uplo, trans, diag, n, nrhs, ap, b, ldb, info);
+}
 

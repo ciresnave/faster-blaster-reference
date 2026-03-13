@@ -55,6 +55,9 @@ LAPACK_KERNEL FBR_EXPORT void sgbequ_(int *m, int *n, int *kl, int *ku,
     *colcnd = cmin / cmax;
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void sgbequ(int *info) { if (info) *info = -999; }
+/* sgbequ: C alias for Fortran-convention sgbequ_ */
+FBR_EXPORT void sgbequ(int *m, int *n, int *kl, int *ku,
+    float *ab, int *ldab, float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    sgbequ_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
 

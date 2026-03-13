@@ -51,6 +51,9 @@ LAPACK_KERNEL FBR_EXPORT void cgbequ_(int *m, int *n, int *kl, int *ku,
 }
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void cgbequ(int *info) { if (info) *info = -999; }
+/* cgbequ: C alias for Fortran-convention cgbequ_ */
+FBR_EXPORT void cgbequ(int *m, int *n, int *kl, int *ku,
+    float _Complex *ab, int *ldab, float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+    cgbequ_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info);
+}
 

@@ -72,6 +72,9 @@ LAPACK_KERNEL FBR_EXPORT void strtrs_(char *uplo, char *trans, char *diag, int *
 }
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void strtrs(int *info) { if (info) *info = -999; }
+/* strtrs: C alias for Fortran-convention strtrs_ */
+FBR_EXPORT void strtrs(char *uplo, char *trans, char *diag, int *n, int *nrhs,
+                           float *A, int *lda, float *B, int *ldb, int *info) {
+    strtrs_(uplo, trans, diag, n, nrhs, A, lda, B, ldb, info);
+}
 

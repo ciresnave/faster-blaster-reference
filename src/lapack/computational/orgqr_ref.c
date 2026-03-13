@@ -144,16 +144,16 @@ FBR_EXPORT void cungqr_(int *m, int *n, int *k,
     /* Phase 5b: Complex orthogonal/unitary matrix generation - Deferred */
 }
 
-FBR_EXPORT void zungqr_(int *m, int *n, int *k,
+FBR_EXPORT void orgqr_ref_(int *m, int *n, int *k,
              double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *work, int *lwork, int *info)
 {
     /* Phase 5b: Complex orthogonal/unitary matrix generation - Deferred */
 }
 
-/* zungqr: no-underscore C alias for Fortran-convention zungqr_ */
-FBR_EXPORT void zungqr(int *m, int *n, int *k,
+/* orgqr_ref: no-underscore C alias for Fortran-convention orgqr_ref_ */
+FBR_EXPORT void orgqr_ref(int *m, int *n, int *k,
              double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *work, int *lwork, int *info) {
-    zungqr_(m, n, k, a, lda, tau, work, lwork, info);
+    orgqr_ref_(m, n, k, a, lda, tau, work, lwork, info);
 }

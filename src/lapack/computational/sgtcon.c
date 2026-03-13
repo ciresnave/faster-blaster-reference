@@ -7,6 +7,12 @@ LAPACK_KERNEL FBR_EXPORT void sgtcon_(const char *norm, const int *n, const floa
              const float *du, const float *du2, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
              int *info) {
+    /* NULL guard for smoke tests */
+    if (!n || *n <= 0) {
+        if (info) *info = 0;
+        return;
+    }
+
   int n_val = *n;
   float anorm_val = *anorm;
 

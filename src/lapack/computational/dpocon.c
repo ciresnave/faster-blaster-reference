@@ -49,6 +49,9 @@ LAPACK_KERNEL FBR_EXPORT void dpocon_(char *uplo, int *n, double *a, int *lda,
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : (double)0;
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void dpocon(int *info) { if (info) *info = -999; }
+/* dpocon: C alias for Fortran-convention dpocon_ */
+FBR_EXPORT void dpocon(char *uplo, int *n, double *a, int *lda,
+    double *anorm, double *rcond, double *work, int *iwork, int *info) {
+    dpocon_(uplo, n, a, lda, anorm, rcond, work, iwork, info);
+}
 

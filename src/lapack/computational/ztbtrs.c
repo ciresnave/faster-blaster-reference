@@ -95,6 +95,10 @@ LAPACK_KERNEL FBR_EXPORT void ztbtrs_(char *uplo, char *trans, char *diag,
 
 
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void ztbtrs(int *info) { if (info) *info = -999; }
+/* ztbtrs: C alias for Fortran-convention ztbtrs_ */
+FBR_EXPORT void ztbtrs(char *uplo, char *trans, char *diag,
+    int *n, int *kd, int *nrhs,
+    double _Complex *ab, int *ldab, double _Complex *b, int *ldb, int *info) {
+    ztbtrs_(uplo, trans, diag, n, kd, nrhs, ab, ldab, b, ldb, info);
+}
 

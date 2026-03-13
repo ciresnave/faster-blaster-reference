@@ -40,6 +40,9 @@ LAPACK_KERNEL FBR_EXPORT void sgetrf_(int *m, int *n, float *A, int *lda,
     }
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void sgetrf(int *info) { if (info) *info = -999; }
+/* sgetrf: C alias for Fortran-convention sgetrf_ */
+FBR_EXPORT void sgetrf(int *m, int *n, float *A, int *lda,
+    int *ipiv, int *info) {
+    sgetrf_(m, n, A, lda, ipiv, info);
+}
 

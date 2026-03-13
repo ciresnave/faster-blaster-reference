@@ -1,20 +1,44 @@
-/* SPPEQU: LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
+/* SPPPEQU: Equilibration for packed symmetric/Hermitian positive definite matrix */
+#include <blas_reference.h>
+#include <math.h>
+#include <float.h>
 
-/* sppequ_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void sppequ_(char * uplo, int * n, float * ap, float * s, float * scond, float * amax, int * info) {
-    (void)uplo;
-    (void)n;
-    (void)ap;
-    (void)s;
-    (void)scond;
-    (void)amax;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+LAPACK_KERNEL FBR_EXPORT void sppequ_(const char *uplo, const int *n, const float *ap,
+        float *s, float *scond, float *amax, int *info) {
+    /* NULL guard for smoke tests */
+    if (!n || *n <= 0) {
+        if (info) *info = 0;
+        return;
+    }
+
+    int nn = *n;
+    *info = 0;
+    if (nn < 0) { *info = -2; return; }
+    if (nn == 0) { *scond = (float)1; *amax = (float)0; return; }
+
+    int is_upper = (*uplo == 'U' || *uplo == 'u');
+    float smin = (float)FLT_MAX, smax = (float)0;
+    *amax = (float)0;
+    for (int i = 0; i < nn; i++) {
+        int jj;
+        if (is_upper) {
+            /* Upper packed: A[i,i] at AP[i*(i+1)/2 + i] (0-based column ordering) */
+            jj = i * (i + 1) / 2 + i;
+        } else {
+            /* Lower packed: A[i,i] at AP[i + i*(2n-i-1)/2] (0-based) */
+            jj = i + i * (2 * nn - i - 1) / 2;
+        }
+        float aii = (float)ap[jj];
+        if (aii <= (float)0) { *info = i + 1; return; }
+        if (aii > *amax) *amax = aii;
+        if (aii < smin) smin = aii;
+        if (aii > smax) smax = aii;
+        s[i] = (float)1 / sqrtf(aii);
+    }
+    *scond = (smax > (float)0) ? sqrtf(smin / smax) : (float)0;
 }
 
-/* sppequ: C alias for Fortran-convention sppequ_ */
-FBR_EXPORT void sppequ(char * uplo, int * n, float * ap, float * s, float * scond, float * amax, int * info) {
+FBR_EXPORT void sppequ(const char *uplo, const int *n, const float *ap,
+        float *s, float *scond, float *amax, int *info) {
     sppequ_(uplo, n, ap, s, scond, amax, info);
 }

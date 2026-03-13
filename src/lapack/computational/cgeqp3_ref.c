@@ -4,12 +4,10 @@
 #include <stdint.h>
 #include "../../../include/complex_math_builtins.h"
 
-/**
- * Forward declarations
- */
-FBR_EXPORT void clarf_ref(char side, char trans, int m, int n,
-               const float _Complex *v, int incv, float _Complex tau,
-               float _Complex *c, int ldc);
+/* clarf_ref is implemented in src/lapack/auxiliary/clarf.c */
+extern void clarf_ref(char side, char trans, int m, int n,
+                      const float _Complex *v, int incv,
+                      float _Complex tau, float _Complex *c, int ldc);
 
 /**
  * CGEQP3 - Compute QR factorization with column pivoting (complex single precision)

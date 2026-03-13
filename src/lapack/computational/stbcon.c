@@ -65,6 +65,9 @@ LAPACK_KERNEL FBR_EXPORT void stbcon_(char *norm_ch, char *uplo, char *diag,
     *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)anorm * (double)ainv_norm)) : (float)0;
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void stbcon(int *info) { if (info) *info = -999; }
+/* stbcon: C alias for Fortran-convention stbcon_ */
+FBR_EXPORT void stbcon(char *norm_ch, char *uplo, char *diag,
+    int *n, int *kd, float *ab, int *ldab, float *rcond, float *work, int *iwork, int *info) {
+    stbcon_(norm_ch, uplo, diag, n, kd, ab, ldab, rcond, work, iwork, info);
+}
 

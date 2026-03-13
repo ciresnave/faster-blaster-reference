@@ -2,14 +2,10 @@
 #include <fbr_export.h>
 #include <stdlib.h>
 
-/**
- * Forward declarations
- */
-FBR_EXPORT int dgeqrf_ref(int m, int n, double *a, int lda, double *tau);
-
-FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n,
-               const double *v, int incv, double tau,
-               double *c, int ldc);
+/* dlarf_ref is implemented in src/lapack/auxiliary/dlarf.c */
+extern void dlarf_ref(char side, char trans, int m, int n,
+                      const double *v, int incv,
+                      double tau, double *c, int ldc);
 
 /**
  * DGEQP3 - Compute QR factorization with column pivoting (double precision)

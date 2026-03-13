@@ -25,6 +25,9 @@ LAPACK_KERNEL FBR_EXPORT void dgebak_(char *job, char *side, int *n, int *ilo, i
     }
 }
 
-/* No-underscore C alias for backward compatibility with cblas wrappers */
-FBR_EXPORT void dgebak(int *info) { if (info) *info = -999; }
+/* dgebak: C alias for Fortran-convention dgebak_ */
+FBR_EXPORT void dgebak(char *job, char *side, int *n, int *ilo, int *ihi,
+    double *scale, int *m, double *v, int *ldv, int *info) {
+    dgebak_(job, side, n, ilo, ihi, scale, m, v, ldv, info);
+}
 
