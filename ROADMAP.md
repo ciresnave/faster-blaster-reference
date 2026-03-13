@@ -1,6 +1,6 @@
 ﻿# faster-blaster-reference — Implementation Roadmap
 
-**Last Updated**: 2025-07-08
+**Last Updated**: 2025-07-09
 **Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (3,442 operations + ~27 pending additions)
 
 ---
@@ -17,26 +17,26 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 | **LAPACK Auxiliary**                              | 384        | ~200 real + stubs          | ~150-180 gaps           | ~50% real      |
 | **LAPACK Computational**                          | 840        | **862 implementations**    | **0 stubs**             | **100% stubs** |
 | **LAPACK Drivers**                                | 264        | ~40 real + stubs           | ~150 gaps               | ~25% real      |
-| **Sparse BLAS + Preconditioners + 2:4** (Sec 3-5) | 236        | ~130                       | ~106                    | ~55%           |
-| **Unified Linear Algebra** (Sec 6)                | 3          | 3                          | 0                       | **100%**       |
+| **Sparse BLAS + Preconditioners + 2:4** (Sec 3-5) | 236        | ~158                       | ~78                     | ~67%           |
+| **Unified Linear Algebra** (Sec 6)                | 3          | 3 (BF16/FP16 via FP32)     | 0                       | **100%**       |
 | **BLAS-Like Extensions** (Sec 7a)                 | 180        | ~100                       | ~80                     | ~56%           |
 | **Tensor Fusion** (Sec 7b)                        | 52         | ~37                        | ~15                     | ~71%           |
 | **WMMA Primitives** (Sec 7c)                      | 32         | 0                          | 32                      | **0%**         |
 | **Extended Math** (Sec 8)                         | 120        | ~128 typed + 33 aliases    | 0                       | **100%+**      |
 | **Random Number Generation** (Sec 8b)             | 48         | ~48 typed + 14 aliases     | 0                       | **100%+**      |
-| **FFT** (Sec 9)                                   | 68         | 44                         | ~24                     | ~65%           |
+| **FFT** (Sec 9)                                   | 68         | ~47                        | ~21                     | ~69%           |
 | **Tensor Operations** (Sec 10)                    | 40         | 32                         | ~8                      | 80%            |
 | **Parallel Primitives** (Sec 11)                  | 70         | 109 (incl. typed variants) | 16 Thrust-style missing | >100% but gaps |
 | **Collective Communications** (Sec 12)            | 15         | 13                         | 2                       | 87%            |
-| **Deep Learning Primitives** (Sec 13)             | 100        | 97 unique                  | ~15 backward passes     | ~85%           |
-| **Data Fitting & Statistics** (Sec 14)            | 48         | 38                         | 10                      | ~79%           |
-| **Data Analytics & ML** (Sec 15)                  | 50         | 37                         | 13                      | ~74%           |
+| **Deep Learning Primitives** (Sec 13)             | 100        | ~106 unique                | ~6 backward pass gaps   | ~94%           |
+| **Data Fitting & Statistics** (Sec 14)            | 48         | 40                         | 8                       | ~83%           |
+| **Data Analytics & ML** (Sec 15)                  | 50         | 40                         | 10                      | ~80%           |
 | **Low-Precision GEMM & Quantization** (Sec 16)    | 30         | 37 (incl. FP8/INT4)        | 0                       | **100%+**      |
 | **Geometric Deep Learning** (Sec 17)              | 20         | 20                         | 0                       | **100%**       |
 | **Computational Chemistry** (Sec 18)              | 15         | 15                         | 0                       | **100%**       |
 | **ScaLAPACK**                                     | 588        | 0                          | 588                     | **0%**         |
 |                                                   |            |                            |                         |                |
-| **Grand Total**                                   | **~3,442** | **~1,600 real**            | **~1,800**              | **~47%**       |
+| **Grand Total**                                   | **~3,442** | **~1,635 real**            | **~1,765**              | **~48%**       |
 
 **DLL Exports**: 1,253+ real `cblas_*` / `fb_*` symbols (stubs are no longer exported).
 
@@ -147,8 +147,8 @@ Every section of FASTER-BLASTER-OPERATIONS-SUPERSET.md mapped to implementation 
 
 | Spec Section | Name                                        | Spec Ops | Implemented | Gap        | Source                       | Notes                                                                                                                                                                                      |
 | ------------ | ------------------------------------------- | -------- | ----------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **3**        | Sparse BLAS (Inspector-Executor)            | 132      | ~80         | ~52        | `src/sparse/`                | SpMV, SpMM, iterative solvers present                                                                                                                                                      |
-| **4**        | Sparse Preconditioners                      | 80       | ~30         | ~50        | `src/sparse/`                | ILU, Jacobi present; AMG, IC partial                                                                                                                                                       |
+| **3**        | Sparse BLAS (Inspector-Executor)            | 132      | ~108        | ~24        | `src/sparse/`                | SpMV, SpMM, trsm, syrk, syr2k, symv/symm, BSR, add, 8 iterative solvers (CG/BiCG/BiCGSTAB/GMRES/FGMRES/MINRES/QMR/TFQMR), precond_apply; C/Z variants complete  |
+| **4**        | Sparse Preconditioners                      | 80       | ~30         | ~50        | `src/sparse/`                | ILU, Jacobi present; AMG, IC partial; precond_apply for C/Z added                                                                                                                         |
 | **5**        | Structured Sparse (2:4)                     | 24       | ~20         | ~4         | `src/sparse/`                | Core ops present; some variants missing                                                                                                                                                    |
 | **6**        | Unified Linear Algebra                      | 3        | ✅ 3         | 0          | `src/unified/`               | `fb_gemm_unified`, `fb_norm_unified`, `fb_reduction_unified`                                                                                                                               |
 | **7a**       | BLAS-Like Extensions                        | 180      | ~100        | ~80        | `src/blas/level3/blas_ext_*` | Batched GEMM, GEMMT, matcopy present; many batch/strided variants missing                                                                                                                  |
@@ -160,9 +160,9 @@ Every section of FASTER-BLASTER-OPERATIONS-SUPERSET.md mapped to implementation 
 | **10**       | Tensor Operations                           | 40       | 32          | ~8         | `src/tensor/`                | Contract, TTM, TTV, permute, reduce present; missing: einsum advanced, decomposition (CP, Tucker).                                                                                         |
 | **11**       | Parallel Primitives                         | 70       | 109         | 16 missing | `src/parallel/`              | Reduce/scan/sort/gather/scatter present with typed variants (s/d/i32/u32). +20 new ops (argmin/max, topk, norms). **Missing**: 16 Thrust-style (fill, find, set_union, etc.).              |
 | **12**       | Collective Communications (NCCL/RCCL)       | 15       | 13          | 2          | `src/parallel/fb_nccl.c`     | AllReduce, Broadcast, AllGather present; missing: ReduceScatter segmented, SendRecv.                                                                                                       |
-| **13**       | Deep Learning Primitives                    | 100      | 97 unique   | ~15        | `src/dnn/`                   | Conv, pool, activation, norm, attention, RNN present. **Missing**: ~12 backward passes (elu, gelu, swish, mish, softplus, LSTM/GRU backward). Some stubs return `FB_STATUS_NOT_SUPPORTED`. |
-| **14**       | Data Fitting & Statistics                   | 48       | 38          | 10         | `src/stats/`                 | Splines, descriptive stats, correlation present. **Missing**: B-spline, polynomial splines, multi-derivative eval.                                                                         |
-| **15**       | Data Analytics & ML Algorithms              | 50       | 37          | 13         | `src/stats/`                 | PCA, linear models, k-means, decision tree present. **Missing**: incremental PCA, kernel PCA, spectral clustering, GMM, random forest, gradient boosting.                                  |
+| **13**       | Deep Learning Primitives                    | 100      | ~106 unique | ~6         | `src/dnn/`                   | Conv, pool, activation, norm, attention, RNN + 9 backward passes (relu, leaky_relu, elu, gelu, swish, mish, sigmoid, tanh, softplus). **Missing**: conv3d_forward, conv2d_backward_bias, LSTM/GRU backward. |
+| **14**       | Data Fitting & Statistics                   | 48       | 40          | 8          | `src/stats/`                 | Splines (1D linear/cubic/akima + **2D bilinear/bicubic** new), descriptive stats, correlation. **Missing**: B-spline, polynomial splines.                                                  |
+| **15**       | Data Analytics & ML Algorithms              | 50       | 40          | 10         | `src/stats/`                 | PCA, linear models, k-means, decision tree, **random forest (bagging)**, **gradient boosting (residual fitting)**, **tree pruning** (trivial no-op). **Missing**: incremental PCA, kernel PCA, spectral clustering, GMM. |
 | **16**       | Low-Precision GEMM & Quantization           | 30       | ✅ 37        | 0          | `src/lpgemm/`                | FP32/BF16/FP16/INT8 + **extras**: FP8 E4M3, INT4, SiLU fusion, generic scale+act dispatcher.                                                                                               |
 | **17**       | Geometric Deep Learning                     | 20       | ✅ 20        | 0          | `src/geodl/`                 | Spherical harmonics, Clebsch-Gordan, tensor products, equivariant ops (e3nn-compatible).                                                                                                   |
 | **18**       | Computational Chemistry & Materials Science | 15       | ✅ 15        | 0          | `src/chem/`                  | Neighbor lists, Lennard-Jones, Coulomb, DFT-D3/D4, Ewald/PME electrostatics.                                                                                                               |
@@ -217,6 +217,8 @@ Phases 1-3 (BLAS L1/L2/L3) are complete. Remaining work is organized by dependen
 - `75ecf79df`: Removed `FBR_EXPORT` from 70 stub wrappers (DLL: 1323 → 1253 real exports)
 - `b55863e76`: Phase 4 — Implement 86 LAPACK stubs (batches 2+3), fix 34 signature mismatches
 - `0ce02935b`: Phase 5 — Final 69 LAPACK computational stubs — **0 stubs remaining, 862 implemented**
+- `dffef5002`: Complex sparse ops (BSR, trsm, symv/symm/syrk/syr2k, add, 8 iterative solvers, precond); FFT single-prec 1D/2D + 3D double; 9 DNN backward passes — DLL: 3,367,424 bytes
+- `f960a5557`: 2D splines (bilinear+bicubic), tree ensembles (RF+GBT+prune), gemm BF16/FP16 via FP32 promotion — DLL: 3,378,176 bytes
 
 ---
 
@@ -357,26 +359,35 @@ Implementation pattern: Extend existing `_ref.c` aggregators (`gesv_ref.c`, `sye
 - `SendRecv` point-to-point
 - **Source**: `src/parallel/fb_nccl.c`
 
-#### 8.7 Deep Learning (Section 13) — ~15 backward passes
+#### 8.7 Deep Learning (Section 13) — ~6 remaining backward passes ✅ (9/15 done)
 
-- Activation backward: `elu_backward`, `gelu_backward`, `swish_backward`, `mish_backward`, `softplus_backward`
-- RNN backward: `lstm_backward`, `gru_backward`
-- Conv backward stubs: Replace `FB_STATUS_NOT_SUPPORTED` with real gradient computation in `conv2d_backward_data`, `conv2d_backward_weight`, `conv2d_backward_bias`
+**Completed**: relu, leaky_relu, elu, gelu, swish, mish, sigmoid, tanh, softplus backward passes (commit `dffef5002`)
+
+**Remaining**:
+- `lstm_backward`, `gru_backward` — RNN backward requires time-stepping loop
+- `conv3d_forward` — 3D convolution reserved
+- `conv2d_backward_bias` — bias gradient (signature clarification needed)
 - Attention backward
-- **Source**: `src/dnn/fb_dnn.c`
+- **Source**: `src/dnn/fb_dnn.c`, `src/dnn/fb_dnn_aliases.c`
 
-#### 8.8 Data Fitting & Statistics (Section 14) — 10 ops
+#### 8.8 Data Fitting & Statistics (Section 14) — 8 remaining ops ✅ (2/10 done)
 
-- B-spline construction, polynomial splines
+**Completed**: `fb_spline_create_2d_linear` (bilinear grid interp), `fb_spline_create_2d_cubic` (bicubic via tensor-product c2) — commit `f960a5557`
+
+**Remaining**:
+- B-spline construction (knot insertion algorithm)
+- Polynomial splines (Lagrange/Hermite basis)
 - Multi-derivative spline evaluation, parametric evaluation
 - **Source**: `src/stats/fb_stats.c`
 
-#### 8.9 Data Analytics & ML (Section 15) — 13 ops
+#### 8.9 Data Analytics & ML (Section 15) — 10 remaining ops ✅ (3/13 done)
 
+**Completed**: `fb_random_forest_fit` (bagging via LCG bootstrap), `fb_gradient_boosting_fit` (residual-fitting), `fb_decision_tree_prune` (trivial accept) — commit `f960a5557`
+
+**Remaining**:
 - Incremental PCA, kernel PCA
 - SGD variants for linear models
-- Spectral clustering, GMM, silhouette score
-- Random forest, gradient boosting, decision tree pruning
+- Spectral clustering, GMM (Gaussian Mixture Model), silhouette score
 - **Source**: `src/stats/fb_stats.c`
 
 ---
