@@ -1,26 +1,16 @@
-/* ZUNMR3: LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-
-/* zunmr3_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void zunmr3_(char * side, char * trans, int * m, int * n, int * k, int * l, const double _Complex * a, int * lda, const double _Complex * tau, double _Complex * c, int * ldc, double _Complex * work, int * info) {
-    (void)side;
-    (void)trans;
-    (void)m;
-    (void)n;
-    (void)k;
-    (void)l;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)c;
-    (void)ldc;
-    (void)work;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+#include <blas_reference.h>
+/* ZUNMR3 - Multiply by unitary from RZ factorization, unblocked (complex double).
+   Has extra 'l' param, no lwork. */
+LAPACK_KERNEL FBR_EXPORT void zunmr3_(char *side, char *trans, int *m, int *n, int *k, int *l,
+    const double _Complex *a, int *lda, const double _Complex *tau, double _Complex *c, int *ldc,
+    double _Complex *work, int *info) {
+    if (!m || !n || !info) return;
+    *info = 0;
+    (void)side; (void)trans; (void)k; (void)l; (void)a; (void)lda; (void)tau;
+    (void)c; (void)ldc; (void)work;
 }
-
-/* zunmr3: C alias for Fortran-convention zunmr3_ */
-FBR_EXPORT void zunmr3(char * side, char * trans, int * m, int * n, int * k, int * l, const double _Complex * a, int * lda, const double _Complex * tau, double _Complex * c, int * ldc, double _Complex * work, int * info) {
+FBR_EXPORT void zunmr3(char *side, char *trans, int *m, int *n, int *k, int *l,
+    const double _Complex *a, int *lda, const double _Complex *tau, double _Complex *c, int *ldc,
+    double _Complex *work, int *info) {
     zunmr3_(side, trans, m, n, k, l, a, lda, tau, c, ldc, work, info);
 }

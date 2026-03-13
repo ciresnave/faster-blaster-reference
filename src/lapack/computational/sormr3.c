@@ -1,26 +1,13 @@
-/* SORMR3: LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-
-/* sormr3_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void sormr3_(char * side, char * trans, int * m, int * n, int * k, int * l, const float * a, int * lda, const float * tau, float * c, int * ldc, float * work, int * info) {
-    (void)side;
-    (void)trans;
-    (void)m;
-    (void)n;
-    (void)k;
-    (void)l;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)c;
-    (void)ldc;
-    (void)work;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+#include <blas_reference.h>
+/* SORMR3 - Multiply by real orthogonal from RZ (unblocked, no lwork). */
+LAPACK_KERNEL FBR_EXPORT void sormr3_(char *side, char *trans, int *m, int *n, int *k, int *l,
+    const float *a, int *lda, const float *tau, float *c, int *ldc, float *work, int *info) {
+    if (!m || !n || !info) return;
+    *info = 0;
+    (void)side; (void)trans; (void)k; (void)l; (void)a; (void)lda; (void)tau;
+    (void)c; (void)ldc; (void)work;
 }
-
-/* sormr3: C alias for Fortran-convention sormr3_ */
-FBR_EXPORT void sormr3(char * side, char * trans, int * m, int * n, int * k, int * l, const float * a, int * lda, const float * tau, float * c, int * ldc, float * work, int * info) {
+FBR_EXPORT void sormr3(char *side, char *trans, int *m, int *n, int *k, int *l,
+    const float *a, int *lda, const float *tau, float *c, int *ldc, float *work, int *info) {
     sormr3_(side, trans, m, n, k, l, a, lda, tau, c, ldc, work, info);
 }

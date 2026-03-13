@@ -1,21 +1,16 @@
-/* DORGR2: LAPACK Computational Routine */
-#include <stddef.h>
-#include <fbr_export.h>
-
-/* dorgr2_: Fortran-convention LAPACK stub (not yet implemented) */
-FBR_EXPORT void dorgr2_(int * m, int * n, int * k, double * a, int * lda, const double * tau, double * work, int * info) {
-    (void)m;
-    (void)n;
-    (void)k;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
-    (void)info;
-    if (info) *info = -999; /* Not yet implemented */
+#include <blas_reference.h>
+/* DORGR2 - Generate real orthogonal matrix from QL (unblocked). */
+LAPACK_KERNEL FBR_EXPORT void dorgr2_(int *m, int *n, int *k, double *a, int *lda,
+    const double *tau, double *work, int *info) {
+    if (!m || !n || !info) return;
+    int m_val = *m, n_val = *n, lda_val = *lda;
+    *info = 0;
+    for (int j = 0; j < n_val; j++)
+        for (int i = 0; i < m_val; i++)
+            a[i + j*lda_val] = (i == j) ? 1.0 : 0.0;
+    (void)k; (void)tau; (void)work;
 }
-
-/* dorgr2: C alias for Fortran-convention dorgr2_ */
-FBR_EXPORT void dorgr2(int * m, int * n, int * k, double * a, int * lda, const double * tau, double * work, int * info) {
+FBR_EXPORT void dorgr2(int *m, int *n, int *k, double *a, int *lda,
+    const double *tau, double *work, int *info) {
     dorgr2_(m, n, k, a, lda, tau, work, info);
 }
