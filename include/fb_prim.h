@@ -121,6 +121,8 @@ FBR_EXPORT fb_status_t fb_prim_exchange_block_to_striped(int n, const float *inp
 FBR_EXPORT fb_status_t fb_prim_exchange_striped_to_block(int n, const float *input, float *output, int block_size);
 FBR_EXPORT fb_status_t fb_prim_shuffle_up(int n, const float *input, float *output, int offset);
 FBR_EXPORT fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *output, int offset);
+FBR_EXPORT fb_status_t fb_prim_shuffle_down(int n, const float *input, float *output, int offset);
+FBR_EXPORT fb_status_t fb_prim_shuffle_xor(int n, const float *input, float *output, int mask);
 
 /* =========================================================================
  * 11.11 Copy / Gather / Scatter

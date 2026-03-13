@@ -441,6 +441,26 @@ FBR_EXPORT fb_status_t fb_prim_shuffle_rotate(int n, const float *input, float *
     return FB_STATUS_SUCCESS;
 }
 
+FBR_EXPORT fb_status_t fb_prim_shuffle_down(int n, const float *input, float *output,
+                                  int offset) {
+    if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) {
+        int src = i + offset;
+        output[i] = (src < n) ? input[src] : 0.0f;
+    }
+    return FB_STATUS_SUCCESS;
+}
+
+FBR_EXPORT fb_status_t fb_prim_shuffle_xor(int n, const float *input, float *output,
+                                 int mask) {
+    if (!input || !output || n <= 0) { return FB_STATUS_INVALID_ARG; }
+    for (int i = 0; i < n; i++) {
+        int src = i ^ mask;
+        output[i] = (src >= 0 && src < n) ? input[src] : 0.0f;
+    }
+    return FB_STATUS_SUCCESS;
+}
+
 /* =========================================================================
  * 11.11 Copy / Gather / Scatter
  * ========================================================================= */
