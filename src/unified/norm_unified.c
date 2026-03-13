@@ -5,6 +5,7 @@
  * All operations are on row-major matrices.
  */
 #include "fb_unified.h"
+#include "prec_convert.h"  /* BF16/FP16 ↔ FP32 helpers */
 #include <stdlib.h>
 #include <string.h>
 
@@ -50,6 +51,25 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
         return FB_STATUS_INVALID_ARG;
     if (eps <= 0.0f)
         eps = 1e-5f;
+
+    /* BF16/FP16: expand to FP32, run FP32 path, compress output back */
+    if (precision == FB_PREC_BF16 || precision == FB_PREC_FP16) {
+        int total = batch_size * channels * spatial;
+        int is_bf16 = (precision == FB_PREC_BF16);
+        float *in_f  = is_bf16 ? expand_bf16(x, total) : expand_fp16(x, total);
+        float *out_f = (float *)malloc((size_t)total * sizeof(float));
+        float *gam_f = gamma_ptr ? (is_bf16 ? expand_bf16(gamma_ptr, channels) : expand_fp16(gamma_ptr, channels)) : NULL;
+        float *bet_f = beta_ptr  ? (is_bf16 ? expand_bf16(beta_ptr,  channels) : expand_fp16(beta_ptr,  channels)) : NULL;
+        if (!in_f || !out_f) { free(in_f); free(out_f); free(gam_f); free(bet_f); return FB_STATUS_ALLOC_FAILED; }
+        fb_status_t st = fb_norm_unified(norm_type, FB_PREC_FP32, in_f, out_f,
+                                         rows, cols, num_groups, eps, gam_f, bet_f, mean_out, var_out);
+        if (st == FB_STATUS_SUCCESS) {
+            if (is_bf16) compress_bf16(out_f, y, total);
+            else         compress_fp16(out_f, y, total);
+        }
+        free(in_f); free(out_f); free(gam_f); free(bet_f);
+        return st;
+    }
 
     /* Only FP32 and FP64 implemented in reference */
     if (precision != FB_PREC_FP32 && precision != FB_PREC_FP64)

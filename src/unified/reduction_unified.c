@@ -6,6 +6,7 @@
  * axis=-1: full reduction.  axis=0: per-column.  axis=1: per-row.
  */
 #include "fb_unified.h"
+#include "prec_convert.h"  /* BF16/FP16 ↔ FP32 helpers */
 #include <float.h>
 
 FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t precision, const void *input, size_t n, void *result,
@@ -17,6 +18,24 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
 
     if (!x || !y)
         return FB_STATUS_INVALID_ARG;
+
+    /* BF16/FP16: expand to FP32, run FP32 path, compress scalar/vector output back */
+    if (precision == FB_PREC_BF16 || precision == FB_PREC_FP16) {
+        int ntotal = (int)n;
+        int is_bf16 = (precision == FB_PREC_BF16);
+        float *in_f = is_bf16 ? expand_bf16(x, ntotal) : expand_fp16(x, ntotal);
+        int out_n = (axis == -1) ? 1 : (axis == 0) ? icols : irows;
+        float *out_f = (float *)malloc((size_t)out_n * sizeof(float));
+        if (!in_f || !out_f) { free(in_f); free(out_f); return FB_STATUS_ALLOC_FAILED; }
+        fb_status_t st = fb_reduction_unified(op, FB_PREC_FP32, in_f, n, out_f, axis, rows, cols);
+        if (st == FB_STATUS_SUCCESS) {
+            if (is_bf16) compress_bf16(out_f, y, out_n);
+            else         compress_fp16(out_f, y, out_n);
+        }
+        free(in_f); free(out_f);
+        return st;
+    }
+
     if (precision != FB_PREC_FP32 && precision != FB_PREC_FP64)
         return FB_STATUS_NOT_SUPPORTED;
 

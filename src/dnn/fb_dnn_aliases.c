@@ -93,22 +93,13 @@ FBR_EXPORT fb_status_t fb_dnn_conv2d_forward(const float *input, const float *we
 
 FBR_EXPORT fb_status_t fb_dnn_conv3d_forward(const float *input, const float *weights, float *output, int N, int C, int D, int H,
                                   int W, int K, int kD, int kH, int kW, int pad, int stride) {
-    (void)D;
-    (void)kD;
     fb_dnn_conv_desc_t desc = {0};
     desc.batch = N;
     desc.channels = C;
-    desc.height = H;
-    desc.width = W;
+    desc.depth = D;   desc.kernel_d  = kD;  desc.pad_d  = pad; desc.stride_d  = stride; desc.dilation_d = 1;
+    desc.height = H;  desc.kernel_h  = kH;  desc.pad_h  = pad; desc.stride_h  = stride; desc.dilation_h = 1;
+    desc.width  = W;  desc.kernel_w  = kW;  desc.pad_w  = pad; desc.stride_w  = stride; desc.dilation_w = 1;
     desc.out_channels = K;
-    desc.kernel_h = kH;
-    desc.kernel_w = kW;
-    desc.pad_h = pad;
-    desc.pad_w = pad;
-    desc.stride_h = stride;
-    desc.stride_w = stride;
-    desc.dilation_h = 1;
-    desc.dilation_w = 1;
     desc.groups = 1;
     return fb_conv3d_forward(input, weights, NULL, output, &desc);
 }

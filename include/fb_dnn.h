@@ -27,6 +27,8 @@ typedef struct {
     int pad_h, pad_w, stride_h, stride_w;
     int dilation_h, dilation_w;
     int groups;
+    /* 3-D extension (zero = 2-D mode) */
+    int depth, kernel_d, pad_d, stride_d, dilation_d;
 } fb_dnn_conv_desc_t;
 
 typedef struct {

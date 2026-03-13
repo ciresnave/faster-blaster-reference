@@ -78,7 +78,55 @@ FBR_EXPORT fb_status_t fb_conv3d_forward(const float *input, const float *weight
                                const float *bias, float *output,
                                const fb_dnn_conv_desc_t *d) {
     if (!input || !weight || !output || !d) { return FB_STATUS_INVALID_ARG; }
-    return FB_STATUS_NOT_SUPPORTED; /* reserved for 3-D overload */
+    int N = d->batch, C = d->channels;
+    int D = d->depth  ? d->depth   : 1;
+    int H = d->height ? d->height  : 1;
+    int W = d->width  ? d->width   : 1;
+    int K   = d->out_channels;
+    int kD  = d->kernel_d  ? d->kernel_d  : 1;
+    int kH  = d->kernel_h  ? d->kernel_h  : 1;
+    int kW  = d->kernel_w  ? d->kernel_w  : 1;
+    int pD  = d->pad_d,    pH  = d->pad_h,    pW  = d->pad_w;
+    int sD  = d->stride_d  ? d->stride_d  : 1;
+    int sH  = d->stride_h  ? d->stride_h  : 1;
+    int sW  = d->stride_w  ? d->stride_w  : 1;
+    int dlD = d->dilation_d ? d->dilation_d : 1;
+    int dlH = d->dilation_h ? d->dilation_h : 1;
+    int dlW = d->dilation_w ? d->dilation_w : 1;
+    int OD = (D + 2*pD - dlD*(kD-1) - 1) / sD + 1;
+    int OH = (H + 2*pH - dlH*(kH-1) - 1) / sH + 1;
+    int OW = (W + 2*pW - dlW*(kW-1) - 1) / sW + 1;
+    for (int n = 0; n < N; n++) {
+        for (int k = 0; k < K; k++) {
+            for (int od = 0; od < OD; od++) {
+                for (int oh = 0; oh < OH; oh++) {
+                    for (int ow = 0; ow < OW; ow++) {
+                        double acc = bias ? (double)bias[k] : 0.0;
+                        double kc  = 0.0;
+                        for (int c = 0; c < C; c++) {
+                            for (int fd = 0; fd < kD; fd++) {
+                                int id = od*sD - pD + fd*dlD;
+                                if (id < 0 || id >= D) continue;
+                                for (int fh = 0; fh < kH; fh++) {
+                                    int ih = oh*sH - pH + fh*dlH;
+                                    if (ih < 0 || ih >= H) continue;
+                                    for (int fw = 0; fw < kW; fw++) {
+                                        int iw = ow*sW - pW + fw*dlW;
+                                        if (iw < 0 || iw >= W) continue;
+                                        float in_v = input[(((n*C+c)*D+id)*H+ih)*W+iw];
+                                        float w_v  = weight[(((k*C+c)*kD+fd)*kH+fh)*kW+fw];
+                                        KAHAN_STEP(acc, kc, (double)in_v * (double)w_v);
+                                    }
+                                }
+                            }
+                        }
+                        output[(((n*K+k)*OD+od)*OH+oh)*OW+ow] = (float)acc;
+                    }
+                }
+            }
+        }
+    }
+    return FB_STATUS_SUCCESS;
 }
 
 FBR_EXPORT fb_status_t fb_conv2d_grouped_forward(const float *input, const float *weight,

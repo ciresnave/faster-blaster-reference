@@ -594,7 +594,27 @@ FBR_EXPORT fb_status_t fb_fft_execute(fb_fft_plan_t *plan) {
         }
         if (plan->ndim == 2)
             return exec_c2c_s_2d(plan, in, out);
-        return FB_STATUS_NOT_SUPPORTED; /* 3D single-precision C2C: reserved */
+        /* 3D C2C single: apply 2D to each z-slice, then 1D column-wise along z */
+        {
+            int nz = plan->sizes[0], ny = plan->sizes[1], nx = plan->sizes[2];
+            for (int z = 0; z < nz; z++) {
+                fb_fft_plan_t slice = *plan;
+                slice.ndim = 2;
+                slice.sizes[0] = ny; slice.sizes[1] = nx;
+                slice.padded[0] = plan->padded[1]; slice.padded[1] = plan->padded[2];
+                fb_status_t st = exec_c2c_s_2d(&slice, in + z * ny * nx, out + z * ny * nx);
+                if (st != FB_STATUS_SUCCESS) return st;
+            }
+            float _Complex *tmp = (float _Complex *)malloc((size_t)nz * sizeof(float _Complex));
+            if (!tmp) return FB_STATUS_ALLOC_FAILED;
+            for (int yx = 0; yx < plan->sizes[1] * plan->sizes[2]; yx++) {
+                for (int z = 0; z < nz; z++) tmp[z] = out[z * plan->sizes[1]*plan->sizes[2] + yx];
+                fft_inplace_s(tmp, nz, (int)plan->dir);
+                for (int z = 0; z < nz; z++) out[z * plan->sizes[1]*plan->sizes[2] + yx] = tmp[z];
+            }
+            free(tmp);
+            return FB_STATUS_SUCCESS;
+        }
     }
     case FFT_R2C_D:
         return exec_r2c_d_1d(plan, (double *)plan->in_ptr, (double _Complex *)plan->out_ptr);
