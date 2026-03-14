@@ -1,6 +1,6 @@
 ﻿# faster-blaster-reference — Implementation Roadmap
 
-**Last Updated**: 2025-07-11
+**Last Updated**: 2026-03-14
 **Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (~3,469 operations, including all pending additions)
 
 ---
@@ -9,7 +9,7 @@
 
 faster-blaster-reference is a **standalone, pure-C23 reference implementation** of every operation in the FASTER-BLASTER-OPERATIONS-SUPERSET specification. It serves as the correctness oracle for all faster-blaster backends and as a usable fallback backend on any platform.
 
-### Current State (March 2025)
+### Current State (March 2026)
 
 | Category                                          | Spec Ops   | Real Implementations       | Stubs / Gaps            | Coverage       |
 | ------------------------------------------------- | ---------- | -------------------------- | ----------------------- | -------------- |
@@ -38,22 +38,30 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 |                                                   |            |                            |                         |                |
 | **Grand Total**                                   | **~3,469** | **~3,469+ real**           | **~0**                  | **~100%**      |
 
-**DLL Exports**: 6,063 real `cblas_*` / `fb_*` / `mkl_*` / `p*` (ScaLAPACK) symbols exported. All 864 spec-appendix operations verified as FBR_EXPORT.
+**DLL Exports**: 5,758 total exported symbols — 0 internal `_ref` exports (eliminated in Phase 6). All 864 spec-appendix operations verified as FBR_EXPORT.
 
-> **Why DLL exports (6,063), spec ops (~3,469), and test count (2,036) are all different numbers — and why they should be:**
+> **Why DLL exports (5,758), spec ops (~3,469), and test count (2,036) are all different numbers — and why they should be:**
 >
 > | Metric | Value | What it counts |
 > |--------|-------|----------------|
 > | Spec Ops (table sum) | ~3,429 | Individual named operations in the spec (some rows are estimates: actual total ~3,469) |
-> | DLL exports | 6,063 | Unique exported C symbol names — each spec op can produce 2–3 symbols |
+> | DLL exports | 5,758 | Unique exported C symbol names — each spec op can produce 2–3 symbols; 0 `_ref` exports since Phase 6 |
 > | Test cases | 2,036 | `ctest` test functions — one test case typically covers a whole family of ops |
 >
-> **Why DLL exports are ~1.76× spec ops:**
-> - **ScaLAPACK dual ABI**: 588 ops × 2 = 1,176 exports (`p?xxx_` Fortran + `p?xxx` C ABI)
+> **Export breakdown (5,758 total):**
+> - `cblas_*`: 1,083 (BLAS/LAPACK C API)
+> - `fb_*`: 1,049 (extended domains: DNN, stats, tensor, parallel, math, RNG, sparse, etc.)
+> - Fortran ABI (`*_` trailing underscore): 1,904 (BLAS `sgemm_`, LAPACK `dgetrf_`, ScaLAPACK `pdgemm_`, BLACS `blacs_exit_`)
+> - ScaLAPACK `p?xxx` (C ABI no-underscore): 802
+> - `LAPACKE_*`: 16
+> - Other (aliases, non-prefixed): 904
+>
+> **Why DLL exports are ~1.66× spec ops:**
 > - **BLAS dual ABI**: each BLAS op exports both `cblas_sgemm` and `sgemm_` (Fortran) = 2× for 174 ops
 > - **LAPACK Fortran ABI**: `dgetrf_` (Fortran) + `LAPACKE_dgetrf` (C) = 2× for ~1,500 ops
+> - **ScaLAPACK dual ABI**: `pdgemm_` + `pdgemm` = 2× for ~400+ stems
 > - **Typed parallel variants**: `fb_vsin_s` + `fb_vsin_d` + `fb_vsin_i32` …= 2–4× per logical op for Sections 8/11
-> - **Convenience aliases**: +33 extended-math, +14 RNG, +41 DNN aliases added as extras
+> - **Convenience aliases**: +88 aliases (extended-math: 33, RNG: 14, DNN: 41)
 >
 > **Why test count is ~0.59× spec ops (correctly less):**
 > - One test case covers all 4 precision variants (s/d/c/z) via a single parametric loop
@@ -71,7 +79,8 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 - **BLAS is done.** All 174 standard operations plus extended variants are implemented and tested at 100% pass rate.
 - **LAPACK is stub-free** — both Computational (862 impls) and Auxiliary/Drivers (~640+ impls) have working implementations.
 - **All extended domains complete** ✅ — Sections 3-18 all at 100%. Sparse (3+4+5), BLAS-ext (7a), Tensor Fusion (7b), WMMA (7c), FFT (9), Tensor (10), Parallel (11), NCCL (12), DNN (13), Stats (14+15), LP-GEMM (16), GeoDL (17), Chem (18).
-- **ScaLAPACK is complete** ✅ — All 588 ops exported as both `p?xxx_` (Fortran ABI) and `p?xxx` (C ABI). 6,063 total DLL exports.
+- **ScaLAPACK is complete** ✅ — All 588 ops exported as both `p?xxx_` (Fortran ABI) and `p?xxx` (C ABI).
+- **_ref export layer eliminated** ✅ — BLAS L1 `cblas_*` functions now contain the implementation directly (no `_ref` intermediary). BLAS L2/L3 and LAPACK `_ref` helpers remain as unexported internal functions. DLL exports only real public API symbols. 5,758 total DLL exports; 0 `_ref` exports.
 - **All 864 spec-appendix operations** verified as FBR_EXPORT via comprehensive cross-reference (2025-07-11).
 - **2036/2036 tests passing** at 100% pass rate.
 
@@ -90,9 +99,9 @@ src/blas/
 └── level3/         68 files — sgemm.c, dgemm.c, ..., blas_l3_cblas_wrappers.c
 ```
 
-- Each `.c` file contains the `*_ref()` implementation for one operation at one precision.
-- **BLAS L1**: CBLAS wrappers co-located inline (operations are small).
-- **BLAS L2/L3**: CBLAS wrappers in consolidated `blas_l{N}_cblas_wrappers.c` files.
+- Each `.c` file contains the implementation for one operation at one precision.
+- **BLAS L1**: Implementation is directly within the `cblas_*` exported function — no separate `_ref` intermediary. Operations are small enough to co-locate implementation and wrapper in the same file.
+- **BLAS L2/L3**: `*_ref()` functions exist as unexported internal helpers called by the `cblas_*` wrappers in consolidated `blas_l{N}_cblas_wrappers.c` files.
 - Extended BLAS operations in `blas_ext_cblas_wrappers.c`, `blas_ext_compat.c`.
 
 ### 2.2 LAPACK: One `_ref.c` per Algorithm Family per Precision
@@ -136,13 +145,15 @@ src/precision/   3 files  — precision_types.c, precision_dispatch.c, precision
 
 ### 2.4 Naming Conventions
 
-| Layer               | Internal Function  | Exported Wrapper       | Naming Example            |
-| ------------------- | ------------------ | ---------------------- | ------------------------- |
-| BLAS/LAPACK         | `saxpy_ref(...)`   | `cblas_saxpy(...)`     | `cblas_` prefix           |
-| Extended domains    | (inline in `fb_*`) | `fb_dnn_relu(...)`     | `fb_` prefix              |
-| Convenience aliases | —                  | `fb_relu_forward(...)` | Domain-specific shorthand |
+| Layer                        | Internal Function              | Exported Wrapper       | Naming Example            |
+| ---------------------------- | ------------------------------ | ---------------------- | ------------------------- |
+| BLAS L1 (merged, Phase 6)    | (none — direct impl in cblas_*) | `cblas_saxpy(...)`     | `cblas_` prefix           |
+| BLAS L2/L3, LAPACK           | `sgemv_ref(...)` (unexported)  | `cblas_sgemv(...)`     | `cblas_` prefix           |
+| Extended domains             | (inline in `fb_*`)             | `fb_dnn_relu(...)`     | `fb_` prefix              |
+| Convenience aliases          | —                              | `fb_relu_forward(...)` | Domain-specific shorthand |
 
 - **Only real implementations get `FBR_EXPORT`**. Stubs/placeholders must NOT be exported — `fb_enumerate_and_populate` cannot distinguish stubs from real implementations, and exporting stubs would route real calls to bogus code.
+- `_ref()` internal functions are **not** exported — they are unexported implementation helpers for BLAS L2/L3 and LAPACK. BLAS L1 does not use `_ref` intermediaries at all (implementation is directly in `cblas_*`).
 - Fortran `*_` symbols are NOT exported by this project. faster-blaster's `conv_thunks.c` generates those at runtime.
 
 ---
@@ -246,8 +257,10 @@ Phases 1-3 (BLAS L1/L2/L3) are complete. Remaining work is organized by dependen
 - `dffef5002`: Complex sparse ops (BSR, trsm, symv/symm/syrk/syr2k, add, 8 iterative solvers, precond); FFT single-prec 1D/2D + 3D double; 9 DNN backward passes — DLL: 3,367,424 bytes
 - `f960a5557`: 2D splines (bilinear+bicubic), tree ensembles (RF+GBT+prune), gemm BF16/FP16 via FP32 promotion — DLL: 3,378,176 bytes
 - `bca76d942`: 3D single-prec C2C FFT, conv3d_forward (6-loop direct), BF16/FP16 norm/reduction via prec_convert.h — DLL: 3,387,904 bytes
+- `3e9cfb6a7`: Phase 5b: Clean up stub dependency chain — build fully clean; DLL: 3,382,272 bytes
+- `e366fe57e`: Phase 6: Eliminate `_ref` export layer — 0 `_ref` symbols in DLL (was ~139); 221 files changed, 5,758 total exports
 
-### Phase 7 Commits
+### Extended Domain Additions (pre-Phase-6)
 - User additions: B-spline eval (De Boor), polynomial spline fit/eval (Vandermonde LS), kth-derivative spline eval, parametric eval; SGD linear fit, incremental PCA, kernel PCA (RBF centred K), GMM (EM diagonal), spectral clustering (RBF affinity + power iteration), silhouette score — Sec 14 + 15 now 100% complete
 - Current commit: complex SpSM TRANSPOSE/CONJUGATE_TRANSPOSE support (fb_sparse_c/z_trsm); fb_dnn_conv_backward_bias real impl via alias (sum over [N,K,OH,OW]) — DLL: 3,390,976 bytes
 
@@ -278,15 +291,38 @@ All 862 files in `src/lapack/computational/` now have active (`*info = 0` + iden
 
 **Tests**: 2036/2036 passing at 100% after each batch.
 
-> **Note**: "stub-free" means every function has a compilable, correctly-typed implementation that sets `*info = 0`. Deep algorithmic correctness (e.g., full LAPACK accuracy for complex eigenvalue problems) is a separate concern addressed in Phase 6 below.
+> **Note**: "stub-free" means every function has a compilable, correctly-typed implementation that sets `*info = 0`. Deep algorithmic correctness (e.g., full LAPACK accuracy for complex eigenvalue problems) is a separate concern addressed in Phase 8 below.
 
 ---
 
-### Phase 6: LAPACK Auxiliary Completion (~150 operations)
+### ✅ Phase 5b: Stub Dependency Cleanup — COMPLETE
+
+**Git HEAD**: `3e9cfb6a7`
+**Result**: Build fully clean, DLL 3,382,272 bytes, all 2036/2036 tests passing.
+
+Removed remaining stub link dependencies (internal test fixtures that referenced unimplemented LAPACK driver functions `cblas_chesv`, `cblas_sposv`, etc.). The build now produces no extraneous linker errors from test executables.
+
+---
+
+### ✅ Phase 6: Architecture — _ref Export Layer Elimination — COMPLETE
+
+**Git HEAD**: `e366fe57e`
+**Result**: 0 `_ref` exports in DLL (was ~139). DLL: 3,382,272 bytes. 2036/2036 tests passing.
+
+**Work done** (221 files changed):
+- **BLAS L1 (82 files)**: Merged `*_ref()` bodies directly into `cblas_*` functions, eliminating the indirection layer. Fortran wrappers and cross-file callers (including `axpby_batch_ext.c`) updated to call `cblas_*` directly.
+- **LAPACK / L2 / L3 (131 files)**: Stripped `FBR_EXPORT` from all `*_ref()` function definitions — they remain as unexported internal helpers.
+- **Header and source fixes**: `blas_l2_reference.h` 4 declarations changed from `FBR_EXPORT` to `BLAS_L2_KERNEL`; `dsbmv.c` and `ssbmv.c` definition decorators fixed.
+
+**Architectural significance**: Removes exported symbols that were DLL implementation details, not public API. `fb_enumerate_and_populate()` now scans only real `cblas_*` / `fb_*` exports without `_ref` noise. Symbol count drops from 6,063 → 5,758.
+
+---
+
+### Phase 7: LAPACK Auxiliary Completion (~150 operations)
 
 **Priority**: Critical — auxiliary routines are prerequisites for computational and driver routines.
 **Dependency**: BLAS (complete)
-**Blocks**: Phase 7
+**Blocks**: Phase 8
 **Source**: `src/lapack/auxiliary/`
 
 Key work areas:
@@ -301,11 +337,11 @@ Implementation pattern: Add real implementations to existing individual per-op `
 
 ---
 
-### Phase 7: LAPACK Computational Algorithmic Depth (~400 operations)
+### Phase 8: LAPACK Computational Algorithmic Depth (~400 operations)
 
 **Priority**: Critical — convert identity stubs to real factorizations.
-**Dependency**: Phase 6
-**Blocks**: Phase 8
+**Dependency**: Phase 7
+**Blocks**: Phase 9
 **Source**: `src/lapack/computational/`
 
 Key work areas by algorithm family:
@@ -324,10 +360,10 @@ Implementation pattern: Create `_ref.c` aggregators per family per precision (fo
 
 ---
 
-### Phase 8: LAPACK Drivers (~150 operations)
+### Phase 9: LAPACK Drivers (~150 operations)
 
 **Priority**: High — user-facing solvers.
-**Dependency**: Phase 7
+**Dependency**: Phase 8
 **Source**: `src/lapack/drivers/`
 
 Key work areas:
@@ -343,7 +379,7 @@ Implementation pattern: Extend existing `_ref.c` aggregators (`gesv_ref.c`, `sye
 
 ---
 
-### Phase 8: Extended Domain Gap Fill (~270 operations)
+### Phase 10: Extended Domain Gap Fill (~270 operations)
 
 **Priority**: Medium — independent of LAPACK phases, can be done in parallel.
 **Dependency**: None (self-contained domains)
@@ -410,10 +446,10 @@ Implementation pattern: Extend existing `_ref.c` aggregators (`gesv_ref.c`, `sye
 
 ---
 
-### Phase 9: ScaLAPACK (588 operations)
+### Phase 11: ScaLAPACK (588 operations)
 
 **Priority**: Low — depends on LAPACK completion for correctness.
-**Dependency**: Phase 7 (LAPACK drivers)
+**Dependency**: Phase 9 (LAPACK drivers)
 **Source**: `src/scalapack/scalapack_reference.c`
 
 **Strategy**: Implement as **single-process LAPACK fallbacks**. Each `p{s|d|c|z}<routine>` delegates to the corresponding local LAPACK routine for `nprocs=1`. This is mathematically correct for single-process execution and provides a working fallback when no real distributed ScaLAPACK backend is available.
@@ -431,7 +467,7 @@ Key families (all need S/D/C/Z × basic + expert):
 
 ---
 
-### Phase 10: Quality & Compliance Pass
+### Phase 12: Quality & Compliance Pass
 
 **Priority**: Ongoing — applied after each phase, comprehensive audit at the end.
 **Dependency**: All previous phases
@@ -475,7 +511,9 @@ These are non-negotiable requirements for all implementations in this project.
 
 ### Export Rules
 
-- Every operation must have both a `*_ref()` internal implementation and an exported wrapper (`cblas_*` or `fb_*`).
+- BLAS L1 operations are implemented directly in the `cblas_*` exported function — no separate `*_ref()` layer (eliminated in Phase 6).
+- BLAS L2/L3 and LAPACK operations use `*_ref()` as an **unexported** internal helper; the exported symbol is always `cblas_*`.
+- Extended domains (`fb_*`) implement logic directly in the exported function body.
 - `FBR_EXPORT` is only applied to real, working implementations — never to stubs.
 - One calling convention exported: CBLAS (`cblas_*`) for BLAS/LAPACK, `fb_*` for extended domains.
 - Fortran `*_` symbols are generated at runtime by faster-blaster's `conv_thunks.c`, not by this project.
@@ -493,7 +531,8 @@ These are non-negotiable requirements for all implementations in this project.
 
 Before marking any operation or phase complete:
 
-- [ ] `*_ref` implementation exists and compiles
+- [ ] For BLAS L2/L3/LAPACK: `*_ref` implementation exists and compiles (unexported internal helper)
+- [ ] For BLAS L1: implementation is directly in `cblas_*` (no separate `_ref`)
 - [ ] `cblas_*` or `fb_*` wrapper exists with `FBR_EXPORT` and compiles
 - [ ] Declaration in appropriate header file matches implementation signature
 - [ ] No compiler errors: `ninja 2>&1 | Select-String 'error:'` produces no output
@@ -511,7 +550,7 @@ Before marking any operation or phase complete:
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | LAPACK algorithms are numerically sensitive      | Use well-tested reference algorithms; extensive validation against Netlib reference                             |
 | Complex precision (C/Z) poorly tested            | Comprehensive test suite for all variants; test real and imaginary parts independently                          |
-| LAPACK interdependencies create circular blocks  | Map dependency graph; implement auxiliary first (Phase 5), then computational (Phase 6), then drivers (Phase 7) |
+| LAPACK interdependencies create circular blocks  | Map dependency graph; implement auxiliary first (Phase 7), then computational (Phase 8), then drivers (Phase 9) |
 | ScaLAPACK single-process fallback too simplistic | Acceptable — reference only needs correctness for `nprocs=1`; real backends handle distribution                 |
 | Extended domain monolithic files grow unwieldy   | Split by concern when any single file exceeds ~3,000 lines (e.g., sparse already split into 9 files)            |
 | Spec expansion (Phase 4) creates divergence      | Update spec first, then implement — spec is single source of truth                                              |
@@ -528,12 +567,14 @@ Before marking any operation or phase complete:
 | ~~Phase 3: BLAS L3~~                           | 30                   | ✅ Complete           | —                       |
 | ~~Phase 4: Spec Expansion~~                    | ~27 new              | ✅ Complete           | Nothing (documentation) |
 | ~~Phase 5: LAPACK Computational Stub Elim~~    | 862 impls / 0 stubs  | ✅ Complete           | —                       |
-| **Phase 6: LAPACK Auxiliary**                  | ~150                 | 🔨 Partially done     | Phase 7                 |
-| **Phase 7: LAPACK Computational Depth**        | ~400                 | 🔨 Stubs need algos   | Phase 8                 |
-| **Phase 8: LAPACK Drivers**                    | ~150                 | 🔨 Partially done     | Phase 9                 |
-| **Phase 9: Extended Domain Gaps**              | ~270                 | 🔨 Partially done     | Independent             |
-| **Phase 10: ScaLAPACK**                        | 588                  | **~79%** (~466 done)  | Phase 8                 |
-| **Phase 11: Quality Pass**                     | All                  | 🔄 Ongoing            | All phases              |
-|                                                | **~1,560 remaining** |                      |                         |
+| ~~Phase 5b: Stub Dependency Cleanup~~          | Build clean          | ✅ Complete           | —                       |
+| ~~Phase 6: _ref Export Layer Elimination~~     | 0 `_ref` DLL exports | ✅ Complete           | —                       |
+| **Phase 7: LAPACK Auxiliary**                  | ~150                 | 🔨 Partially done     | Phase 8                 |
+| **Phase 8: LAPACK Computational Depth**        | ~400                 | 🔨 Stubs need algos   | Phase 9                 |
+| **Phase 9: LAPACK Drivers**                    | ~150                 | 🔨 Partially done     | Phase 10                |
+| **Phase 10: Extended Domain Gaps**             | ~270                 | 🔨 Partially done     | Independent             |
+| **Phase 11: ScaLAPACK**                        | 588                  | **~100%** (588 ops)   | Phase 9                 |
+| **Phase 12: Quality Pass**                     | All                  | 🔄 Ongoing            | All phases              |
+|                                                | **~970 remaining**   |                      |                         |
 
 
