@@ -21,7 +21,7 @@
  * Returns:
  *  0 on success
  */
-FBR_EXPORT int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda, double *w, double _Complex *z, int ldz) {
+int zheev_ref(const char *jobz, const char *uplo, int n, double _Complex *a, int lda, double *w, double _Complex *z, int ldz) {
     if (n < 0) {
         return -3;
     }

@@ -11,7 +11,7 @@
  * where Q is an n-by-n unitary matrix and R is m-by-n upper trapezoidal.
  * Uses sequential Householder reflectors applied from the right.
  */
-FBR_EXPORT int cgerqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
+int cgerqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau) {
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) return 1;
     if (m == 0 || n == 0) return 0;
 

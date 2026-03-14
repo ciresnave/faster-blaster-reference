@@ -21,7 +21,7 @@
  *
  * Returns: None
  */
-FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
+void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
     if (n <= 1) {
         *tau = 0.0;
         return;

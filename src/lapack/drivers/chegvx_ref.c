@@ -1,19 +1,19 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
-FBR_EXPORT int ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda,
+int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
+int ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda,
               float _Complex *b, int ldb);
-FBR_EXPORT int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
-FBR_EXPORT int sstebz_ref(char range, char order, int n, float vl, float vu, int il, int iu, float abstol, const float *d, const float *e, int *m, 
+int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
+int sstebz_ref(char range, char order, int n, float vl, float vu, int il, int iu, float abstol, const float *d, const float *e, int *m, 
                int *nsplit, float *w, int *iblock, int *isplit, float *work, int *iwork, int *info);
-FBR_EXPORT int sstein_ref(int n, const float *d, const float *e, int m, const float *w, const int *iblock, const int *isplit,
+int sstein_ref(int n, const float *d, const float *e, int m, const float *w, const int *iblock, const int *isplit,
                float *z, int ldz, float *work, int *iwork, int *ifail, int *info);
-FBR_EXPORT int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
+int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
 
 /* CHEGVX - Generalized Hermitian eigenvalue solver with range selection (complex single) */
-FBR_EXPORT int chegvx_ref(int itype, char jobz, char range, char uplo, int n, float _Complex *a, int lda, float _Complex *b, int ldb, float vl, float vu,
+int chegvx_ref(int itype, char jobz, char range, char uplo, int n, float _Complex *a, int lda, float _Complex *b, int ldb, float vl, float vu,
                int il, int iu, float abstol, int *m, float *w, float _Complex *z, int ldz, float _Complex *work, int lwork, float *rwork,
                int *iwork, int *ifail, int *info)
 {

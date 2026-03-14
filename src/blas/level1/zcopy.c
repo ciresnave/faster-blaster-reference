@@ -10,8 +10,8 @@
 /**
  * Complex double precision copy vector
  */
-BLAS_L1_KERNEL
-void zcopy_ref(int n, const double _Complex *x, int incx, double _Complex *y, int incy) {
+
+FBR_EXPORT void cblas_zcopy(int n, const double _Complex *x, int incx, double _Complex *y, int incy) {
     if (n <= 0)
         return;
 
@@ -27,8 +27,4 @@ void zcopy_ref(int n, const double _Complex *x, int incx, double _Complex *y, in
             iy += incy;
         }
     }
-}
-
-FBR_EXPORT void cblas_zcopy(int n, const double _Complex *x, int incx, double _Complex *y, int incy) {
-    zcopy_ref(n, x, incx, y, incy);
 }

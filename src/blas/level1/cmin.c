@@ -1,10 +1,18 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_cmin(N, X, INCX) */
+FBR_EXPORT float cblas_cmin(int n, const float _Complex *x, int incx);
+
 /* CMIN - Minimum magnitude element (complex single) */
 
-BLAS_L1_KERNEL
-static inline float cmin_ref(int n, const float _Complex *x, int incx) {
+/* Fortran interface: CMIN_(N, X, INCX) */
+FBR_EXPORT float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_cmin(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_cmin(N, X, INCX) */
+FBR_EXPORT float cblas_cmin(int n, const float _Complex *x, int incx) {
     if (n <= 0)
         return 0.0F;
     
@@ -25,15 +33,5 @@ static inline float cmin_ref(int n, const float _Complex *x, int incx) {
         }
     }
     return min_mag;
-}
-
-/* Fortran interface: CMIN_(N, X, INCX) */
-FBR_EXPORT float cmin_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return cmin_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_cmin(N, X, INCX) */
-FBR_EXPORT float cblas_cmin(int n, const float _Complex *x, int incx) {
-    return cmin_ref(n, x, incx);
 }
 

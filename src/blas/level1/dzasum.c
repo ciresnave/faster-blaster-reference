@@ -6,11 +6,17 @@
  */
 #include <blas_reference.h>
 
+FBR_EXPORT double cblas_dzasum(int n, const double _Complex *x, int incx);
+
 /**
  * Complex double precision sum of absolute values
  */
-BLAS_L1_KERNEL
-double dzasum_ref(int n, const double _Complex *x, int incx) {
+
+FBR_EXPORT double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+    return cblas_dzasum(*n_ptr, x, *incx_ptr);
+}
+
+FBR_EXPORT double cblas_dzasum(int n, const double _Complex *x, int incx) {
     if (n <= 0)
         return 0.0;
     if (incx <= 0)
@@ -25,13 +31,5 @@ double dzasum_ref(int n, const double _Complex *x, int incx) {
     }
 
     return sum;
-}
-
-FBR_EXPORT double dzasum_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
-    return dzasum_ref(*n_ptr, x, *incx_ptr);
-}
-
-FBR_EXPORT double cblas_dzasum(int n, const double _Complex *x, int incx) {
-    return dzasum_ref(n, x, incx);
 }
 

@@ -28,8 +28,24 @@
  * @note Can be negative for reverse traversal
  * @note Stride can be negative for backward processing
  */
-BLAS_L1_KERNEL
-void sscal_ref(int n, float alpha, float *x, int incx) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * @param n_ptr    Pointer to number of elements
+ * @param alpha_ptr Pointer to scaling factor
+ * @param x        Vector to scale
+ * @param incx_ptr  Pointer to stride
+ */
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param alpha Scaling factor
+ * @param x     Vector to scale
+ * @param incx  Stride
+ */
+FBR_EXPORT void cblas_sscal(int n, float alpha, float *x, int incx) {
     if (n <= 0) {
         return;
     }
@@ -70,24 +86,4 @@ void sscal_ref(int n, float alpha, float *x, int incx) {
             }
         }
     }
-}
-
-/**
- * Fortran77 calling convention wrapper
- *
- * @param n_ptr    Pointer to number of elements
- * @param alpha_ptr Pointer to scaling factor
- * @param x        Vector to scale
- * @param incx_ptr  Pointer to stride
- */
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param alpha Scaling factor
- * @param x     Vector to scale
- * @param incx  Stride
- */
-FBR_EXPORT void cblas_sscal(int n, float alpha, float *x, int incx) {
-    sscal_ref(n, alpha, x, incx);
 }

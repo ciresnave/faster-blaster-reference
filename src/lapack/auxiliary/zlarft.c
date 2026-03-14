@@ -11,7 +11,7 @@
  * This is used in QR factorization to apply multiple Householder reflections
  * efficiently via the block operation: C := H*C = (I - V*T*V^H)*C
  */
-FBR_EXPORT void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v, int ldv,
+void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v, int ldv,
                 const double _Complex *tau, double _Complex *t, int ldt) {
     
     if (n <= 0 || k <= 0) {

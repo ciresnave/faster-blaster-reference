@@ -1,19 +1,19 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int zpotrf_ref(char uplo, int n, double _Complex *a, int lda, int *info);
-FBR_EXPORT int ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda,
+int zpotrf_ref(char uplo, int n, double _Complex *a, int lda, int *info);
+int ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda,
               double _Complex *b, int ldb);
-FBR_EXPORT int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
-FBR_EXPORT int dstebz_ref(char range, char order, int n, double vl, double vu, int il, int iu, double abstol, const double *d, const double *e, int *m, 
+int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
+int dstebz_ref(char range, char order, int n, double vl, double vu, int il, int iu, double abstol, const double *d, const double *e, int *m, 
                int *nsplit, double *w, int *iblock, int *isplit, double *work, int *iwork, int *info);
-FBR_EXPORT int dstein_ref(int n, const double *d, const double *e, int m, const double *w, const int *iblock, const int *isplit,
+int dstein_ref(int n, const double *d, const double *e, int m, const double *w, const int *iblock, const int *isplit,
                double *z, int ldz, double *work, int *iwork, int *ifail, int *info);
-FBR_EXPORT int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
+int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
 
 /* ZHEGVX - Generalized Hermitian eigenvalue solver with range selection (complex double) */
-FBR_EXPORT int zhegvx_ref(int itype, char jobz, char range, char uplo, int n, double _Complex *a, int lda, double _Complex *b, int ldb, double vl, double vu,
+int zhegvx_ref(int itype, char jobz, char range, char uplo, int n, double _Complex *a, int lda, double _Complex *b, int ldb, double vl, double vu,
                int il, int iu, double abstol, int *m, double *w, double _Complex *z, int ldz, double _Complex *work, int lwork, double *rwork,
                int *iwork, int *ifail, int *info)
 {

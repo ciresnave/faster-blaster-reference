@@ -26,28 +26,28 @@ static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
 
 
 /* === Forward declarations === */
-LAPACK_AUX FBR_EXPORT void cbcon_ref(int n, const float *scale, int m, float *cond);
+LAPACK_AUX void cbcon_ref(int n, const float *scale, int m, float *cond);
 LAPACK_AUX float_complex cconst_ref(char name);
 float clange_ref(char norm, int m, int n, const float _Complex *A, int lda);
 float clanhe_ref(const char *norm, const char *uplo, int n, const float _Complex *a, int lda);
-FBR_EXPORT void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv, float _Complex tau, float _Complex *c, int ldc);
-FBR_EXPORT void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau);
-FBR_EXPORT void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v, int ldv, const float _Complex *tau, float _Complex *t, int ldt);
+void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv, float _Complex tau, float _Complex *c, int ldc);
+void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau);
+void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v, int ldv, const float _Complex *tau, float _Complex *t, int ldt);
 double dlange_ref(char norm, int m, int n, const double *A, int lda);
 double dlansy_ref(const char *norm, const char *uplo, int n, const double *a, int lda);
-FBR_EXPORT void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv, double tau, double *c, int ldc);
-FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau);
-FBR_EXPORT void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv, const double *tau, double *t, int ldt);
+void dlarf_ref(char side, char trans, int m, int n, const double *v, int incv, double tau, double *c, int ldc);
+void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau);
+void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv, const double *tau, double *t, int ldt);
 float slange_ref(char norm, int m, int n, const float *A, int lda);
 float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int lda);
-FBR_EXPORT void slarf_ref(char side, char trans, int m, int n, const float *v, int incv, float tau, float *c, int ldc);
-FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau);
-FBR_EXPORT void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv, const float *tau, float *t, int ldt);
+void slarf_ref(char side, char trans, int m, int n, const float *v, int incv, float tau, float *c, int ldc);
+void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau);
+void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv, const float *tau, float *t, int ldt);
 double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda);
 double zlanhe_ref(const char *norm, const char *uplo, int n, const double _Complex *a, int lda);
-FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv, double _Complex tau, double _Complex *c, int ldc);
-FBR_EXPORT void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau);
-FBR_EXPORT void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v, int ldv, const double _Complex *tau, double _Complex *t, int ldt);
+void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv, double _Complex tau, double _Complex *c, int ldc);
+void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau);
+void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v, int ldv, const double _Complex *tau, double _Complex *t, int ldt);
 
 /* === Wrappers === */
 

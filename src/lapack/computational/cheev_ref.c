@@ -21,7 +21,7 @@
  * Returns:
  *  0 on success
  */
-FBR_EXPORT int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda, float *w, float _Complex *z, int ldz) {
+int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda, float *w, float _Complex *z, int ldz) {
     if (n < 0) {
         return -3;
     }

@@ -7,7 +7,7 @@
 /**
  * Forward declarations
  */
-FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n,
+void zlarf_ref(char side, char trans, int m, int n,
                const double _Complex *v, int incv, double _Complex tau,
                double _Complex *c, int ldc);
 
@@ -16,7 +16,7 @@ FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n,
  *
  * Same algorithm as SGEQP3 but for complex double precision matrices.
  */
-FBR_EXPORT int zgeqp3_ref(int m, int n, double _Complex *a, int lda,
+int zgeqp3_ref(int m, int n, double _Complex *a, int lda,
                 int *jpvt, double _Complex *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

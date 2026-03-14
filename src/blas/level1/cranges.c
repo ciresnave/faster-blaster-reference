@@ -9,7 +9,7 @@
  * ensuring C23 compliance across all platforms without SDK interference.
  */
 
-static inline void cranges_ref(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
+FBR_EXPORT void cblas_cranges(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
     if (n <= 0) {
         *minval = FLT_MAX;
         *maxval = -FLT_MAX;
@@ -40,10 +40,6 @@ static inline void cranges_ref(int n, const float _Complex *x, int incx, float *
     *range = *maxval - *minval;
 }
 
-FBR_EXPORT void cblas_cranges(int n, const float _Complex *x, int incx, float *minval, float *maxval, float *range) {
-    cranges_ref(n, x, incx, minval, maxval, range);
-}
-
 FBR_EXPORT void cranges_(const int *n, const float _Complex *x, const int *incx, float *minval, float *maxval, float *range_val) {
-    cranges_ref(*n, x, *incx, minval, maxval, range_val);
+    cblas_cranges(*n, x, *incx, minval, maxval, range_val);
 }

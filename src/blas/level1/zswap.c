@@ -9,8 +9,8 @@
 /**
  * Complex double precision swap vectors
  */
-BLAS_L1_KERNEL
-void zswap_ref(int n, double _Complex *x, int incx, double _Complex *y, int incy) {
+
+FBR_EXPORT void cblas_zswap(int n, double _Complex *x, int incx, double _Complex *y, int incy) {
     if (n <= 0)
         return;
 
@@ -24,8 +24,4 @@ void zswap_ref(int n, double _Complex *x, int incx, double _Complex *y, int incy
         ix += incx;
         iy += incy;
     }
-}
-
-FBR_EXPORT void cblas_zswap(int n, double _Complex *x, int incx, double _Complex *y, int incy) {
-    zswap_ref(n, x, incx, y, incy);
 }

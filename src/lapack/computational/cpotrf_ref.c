@@ -5,7 +5,7 @@
  * Row-major storage: element (row,col) at a[row*lda + col].
  * Computes A = L*L^H (lower) or A = U^H*U (upper).
  */
-FBR_EXPORT int cpotrf_ref(char uplo, int n, float _Complex *a, int lda) {
+int cpotrf_ref(char uplo, int n, float _Complex *a, int lda) {
     if (uplo != 'L' && uplo != 'U') { return -1; }
     if (n < 0) { return -2; }
     if (lda < ((n > 1) ? n : 1)) { return -4; }

@@ -7,11 +7,17 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT double cblas_dasum(int n, const double *x, int incx);
+
 /**
  * Double precision sum of absolute values
  */
-BLAS_L1_KERNEL
-double dasum_ref(int n, const double *x, int incx) {
+
+FBR_EXPORT double dasum_(const int *n_ptr, const double *x, const int *incx_ptr) {
+    return cblas_dasum(*n_ptr, x, *incx_ptr);
+}
+
+FBR_EXPORT double cblas_dasum(int n, const double *x, int incx) {
     if (n <= 0)
         return 0.0;
     if (incx <= 0)
@@ -26,13 +32,5 @@ double dasum_ref(int n, const double *x, int incx) {
     }
 
     return sum;
-}
-
-FBR_EXPORT double dasum_(const int *n_ptr, const double *x, const int *incx_ptr) {
-    return dasum_ref(*n_ptr, x, *incx_ptr);
-}
-
-FBR_EXPORT double cblas_dasum(int n, const double *x, int incx) {
-    return dasum_ref(n, x, incx);
 }
 

@@ -19,7 +19,7 @@
  * Returns:
  *  The norm value
  */
-FBR_EXPORT double dlansy_ref(const char *norm, const char *uplo, int n, const double *a, int lda) {
+double dlansy_ref(const char *norm, const char *uplo, int n, const double *a, int lda) {
     if (n < 0 || lda < ((n > 1) ? n : 1)) {
         return -1.0;
     }

@@ -9,7 +9,7 @@
  * Solves A*X = B or A^H*X = B using LU factorization from CGETRF.
  * Row-major storage: element (row, col) at a[row*lda + col].
  */
-FBR_EXPORT int cgetrs_ref(char trans, int n, int nrhs, const float _Complex *a, int lda,
+int cgetrs_ref(char trans, int n, int nrhs, const float _Complex *a, int lda,
                const int *ipiv, float _Complex *b, int ldb) {
 
     if (n < 0 || nrhs < 0 || lda < (n > 1 ? n : 1) || ldb < (n > 1 ? n : 1)) {

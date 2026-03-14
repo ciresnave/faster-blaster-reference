@@ -21,7 +21,7 @@
  *   incx:   The increment between elements of x
  *   tau:    [out] Complex scalar tau used in H = I - tau*v*v^H/2
  */
-FBR_EXPORT void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
+void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
     if (n <= 1) {
         *tau = 0.0F;
         return;

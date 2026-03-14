@@ -9,8 +9,9 @@
 static inline float cabsf_c(float_complex z) {
     return sqrtf(__real__(z) * __real__(z) + __imag__(z) * __imag__(z));
 }
-BLAS_L1_KERNEL
-void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s) {
+
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s) {
     float a_abs = cabsf_c(*a);
     float b_abs = cabsf_c(*b);
     
@@ -27,11 +28,6 @@ void crotg_ref(float_complex *a, float_complex *b, float *c, float_complex *s) {
     }
 }
 
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_crotg(float_complex *a, float_complex *b, float *c, float_complex *s) {
-    crotg_ref(a, b, c, s);
-}
-
 FBR_EXPORT void crotg_(float _Complex *a, float _Complex *b, float *c, float _Complex *s) {
-    crotg_ref(a, b, c, s);
+    cblas_crotg(a, b, c, s);
 }

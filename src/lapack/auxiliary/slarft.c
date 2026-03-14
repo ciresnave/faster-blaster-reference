@@ -10,7 +10,7 @@
  * This is used in QR factorization to apply multiple Householder reflections
  * efficiently via the block operation: C := H*C = (I - V*T*V^T)*C
  */
-FBR_EXPORT void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv,
+void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv,
                 const float *tau, float *t, int ldt) {
     
     if (n <= 0 || k <= 0) {

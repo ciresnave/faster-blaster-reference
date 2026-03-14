@@ -3,8 +3,8 @@
 
 /* csrot - Apply real plane rotation to complex vectors (single) */
 
-BLAS_L1_KERNEL
-static inline void csrot_ref(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_csrot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
     int i, ix, iy;
     float_complex temp;
     if (n <= 0)
@@ -28,11 +28,6 @@ static inline void csrot_ref(int n, float_complex *cx, int incx, float_complex *
     }
 }
 
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_csrot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float s) {
-    csrot_ref(n, cx, incx, cy, incy, c, s);
-}
-
 FBR_EXPORT void csrot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float *s) {
-    csrot_ref(*n, cx, *incx, cy, *incy, *c, *s);
+    cblas_csrot(*n, cx, *incx, cy, *incy, *c, *s);
 }

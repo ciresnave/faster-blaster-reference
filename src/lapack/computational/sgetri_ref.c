@@ -3,10 +3,10 @@
 /**
  * Forward declarations of BLAS/LAPACK operations
  */
-FBR_EXPORT void strsm_ref(char side, char uplo, char transa, char diag, int m, int n,
+void strsm_ref(char side, char uplo, char transa, char diag, int m, int n,
                float alpha, const float *a, int lda, float *b, int ldb);
 
-FBR_EXPORT void sgemm_ref(char transa, char transb, int m, int n, int k,
+void sgemm_ref(char transa, char transb, int m, int n, int k,
                float alpha, const float *a, int lda,
                const float *b, int ldb, float beta,
                float *c, int ldc);
@@ -26,7 +26,7 @@ FBR_EXPORT void sgemm_ref(char transa, char transb, int m, int n, int k,
  * For each column j of the identity matrix:
  *   - Solve P*L*U*x_j = e_j for x_j (column j of A^-1)
  */
-FBR_EXPORT int sgetri_ref(int n, float *a, int lda, const int *ipiv) {
+int sgetri_ref(int n, float *a, int lda, const int *ipiv) {
     
     if (n < 0 || lda < (n > 1 ? n : 1)) { return 1; }
     if (n == 0) { return 0; }

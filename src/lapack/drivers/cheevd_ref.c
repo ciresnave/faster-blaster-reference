@@ -1,13 +1,13 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
-FBR_EXPORT int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
-FBR_EXPORT int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
+int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
+int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
+int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
 
 /* CHEEVD - Divide and conquer Hermitian eigenvalue solver (complex single precision) */
-FBR_EXPORT int cheevd_ref(char jobz, char uplo, int n, float _Complex *a, int lda, float *w, float _Complex *work, int lwork, int *info)
+int cheevd_ref(char jobz, char uplo, int n, float _Complex *a, int lda, float *w, float _Complex *work, int lwork, int *info)
 {
     int i, j, k;
     float *e = NULL;

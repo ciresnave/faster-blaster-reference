@@ -9,7 +9,7 @@
  * from either the left or the right. H is represented in the form:
  *   H = I - tau * v * v^H (for Hermitian reflector)
  */
-FBR_EXPORT void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv,
+void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv,
                float _Complex tau, float _Complex *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
     

@@ -3,8 +3,8 @@
 
 /* SBATCH - AXPY operation repeated for batch_count vector pairs (single precision) */
 
-BLAS_L1_KERNEL
-static inline void sbatch_ref(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
+/* CBLAS interface: cblas_sbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
+FBR_EXPORT void cblas_sbatch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
     for (int b = 0; b < batch_count; b++) {
         float *y_ptr = y + b * (incy == 1 ? n : n * incy);
         const float *x_ptr = x + b * (incx == 1 ? n : n * incx);
@@ -25,11 +25,6 @@ static inline void sbatch_ref(int n, float alpha, const float *x, int incx, floa
     }
 }
 
-/* CBLAS interface: cblas_sbatch(N, ALPHA, X, INCX, Y, INCY, BATCH_COUNT) */
-FBR_EXPORT void cblas_sbatch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count) {
-    sbatch_ref(n, alpha, x, incx, y, incy, batch_count);
-}
-
 FBR_EXPORT void sbatch_(const int *n, const float *alpha, const float *x, const int *incx, float *y, const int *incy, const int *batch_count) {
-    sbatch_ref(*n, *alpha, x, *incx, y, *incy, *batch_count);
+    cblas_sbatch(*n, *alpha, x, *incx, y, *incy, *batch_count);
 }

@@ -14,6 +14,8 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT float cblas_sasum(int n, const float *x, int incx);
+
 /**
  * Single precision sum of absolute values
  *
@@ -28,8 +30,28 @@
  * @note Returns 0.0f if n <= 0 or incx <= 0
  * @note Stride can be negative for backward traversal
  */
-BLAS_L1_KERNEL
-float sasum_ref(int n, const float *x, int incx) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * @param n_ptr    Pointer to number of elements
+ * @param x        Input vector
+ * @param incx_ptr  Pointer to stride
+ * @return         Sum of absolute values
+ */
+FBR_EXPORT float sasum_(const int *n_ptr, const float *x, const int *incx_ptr) {
+    return cblas_sasum(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param x     Input vector
+ * @param incx  Stride
+ * @return      Sum of absolute values
+ */
+FBR_EXPORT float cblas_sasum(int n, const float *x, int incx) {
     if (n <= 0 || incx <= 0) {
         return 0.0F;
     }
@@ -43,29 +65,5 @@ float sasum_ref(int n, const float *x, int incx) {
     }
 
     return sum;
-}
-
-/**
- * Fortran77 calling convention wrapper
- *
- * @param n_ptr    Pointer to number of elements
- * @param x        Input vector
- * @param incx_ptr  Pointer to stride
- * @return         Sum of absolute values
- */
-FBR_EXPORT float sasum_(const int *n_ptr, const float *x, const int *incx_ptr) {
-    return sasum_ref(*n_ptr, x, *incx_ptr);
-}
-
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param x     Input vector
- * @param incx  Stride
- * @return      Sum of absolute values
- */
-FBR_EXPORT float cblas_sasum(int n, const float *x, int incx) {
-    return sasum_ref(n, x, incx);
 }
 

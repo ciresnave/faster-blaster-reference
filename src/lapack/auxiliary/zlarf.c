@@ -13,7 +13,7 @@
  * __real__/__imag__ only for reading (rvalue), avoiding lvalue issues with
  * double _Complex in MSVC-compatible mode.
  */
-FBR_EXPORT void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
+void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
                double _Complex tau, double _Complex *c, int ldc) {
     (void)trans;
 

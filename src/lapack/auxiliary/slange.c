@@ -20,7 +20,7 @@
  *
  * Returns: computed norm value
  */
-FBR_EXPORT float slange_ref(char norm, int m, int n, const float *A, int lda) {
+float slange_ref(char norm, int m, int n, const float *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0F;
     }

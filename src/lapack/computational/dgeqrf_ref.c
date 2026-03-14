@@ -27,7 +27,7 @@ extern void dlarf_ref(char side, char trans, int m, int n, const double *v, int 
  *    1. Generate Householder reflection for column k
  *    2. Apply reflection to remaining columns
  */
-FBR_EXPORT int dgeqrf_ref(int m, int n, double *a, int lda, double *tau) {
+int dgeqrf_ref(int m, int n, double *a, int lda, double *tau) {
     
     if (m < 0 || n < 0) {
         return 1;  /* Invalid dimensions */

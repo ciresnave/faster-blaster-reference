@@ -20,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-FBR_EXPORT double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int lda) {
+double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0;
     }

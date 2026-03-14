@@ -12,8 +12,17 @@
 /**
  * Double precision apply plane rotation (reference implementation)
  */
-BLAS_L1_KERNEL
-void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double s) {
+
+/**
+ * Fortran-style wrapper for DROT
+ * Parameters: all by reference
+ */
+/**
+ * CBLAS-style wrapper for DROT
+ * Parameters: by value
+ */
+FBR_EXPORT void cblas_drot(const int n, double *x, const int incx, double *y, const int incy,
+               const double c, const double s) {
     if (n <= 0) return;
     
     if (incx == 1 && incy == 1) {
@@ -34,17 +43,4 @@ void drot_ref(int n, double *x, int incx, double *y, int incy, double c, double 
             iy += incy;
         }
     }
-}
-
-/**
- * Fortran-style wrapper for DROT
- * Parameters: all by reference
- */
-/**
- * CBLAS-style wrapper for DROT
- * Parameters: by value
- */
-FBR_EXPORT void cblas_drot(const int n, double *x, const int incx, double *y, const int incy,
-               const double c, const double s) {
-    drot_ref(n, x, incx, y, incy, c, s);
 }

@@ -1,7 +1,7 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* DLANGE - Double-precision general matrix norm */
-FBR_EXPORT double dlange_ref(char norm, int m, int n, const double *a, int lda, double *work) {
+double dlange_ref(char norm, int m, int n, const double *a, int lda, double *work) {
     int i, j;
     double scale, sum, max_val = 0.0;
 

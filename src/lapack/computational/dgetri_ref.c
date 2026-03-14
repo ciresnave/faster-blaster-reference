@@ -11,7 +11,7 @@
  * 2. Apply row operations to invert L implicitly
  * 3. Apply pivot permutations in reverse
  */
-FBR_EXPORT int dgetri_ref(int n, double *a, int lda, const int *ipiv) {
+int dgetri_ref(int n, double *a, int lda, const int *ipiv) {
     
     if (n < 0 || lda < (n > 1 ? n : 1)) { return 1; }
     if (n == 0) { return 0; }

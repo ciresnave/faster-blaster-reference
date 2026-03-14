@@ -3,8 +3,8 @@
 
 /* ZSTRIDE - AXPY operation with stride offset (complex double) */
 
-BLAS_L1_KERNEL
-static inline void zstride_ref(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
+/* CBLAS interface: cblas_zstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
+FBR_EXPORT void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
     int y_offset = 0;
     int x_offset = 0;
     for (int s = 0; s < stride; s++) {
@@ -29,11 +29,6 @@ static inline void zstride_ref(int n, double _Complex alpha, const double _Compl
     }
 }
 
-/* CBLAS interface: cblas_zstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-FBR_EXPORT void cblas_zstride(int n, double _Complex alpha, const double _Complex *x, int incx, double _Complex *y, int incy, int stride) {
-    zstride_ref(n, alpha, x, incx, y, incy, stride);
-}
-
 FBR_EXPORT void zstride_(const int *n, const double _Complex *alpha, const double _Complex *x, const int *incx, double _Complex *y, const int *incy, const int *stride) {
-    zstride_ref(*n, *alpha, x, *incx, y, *incy, *stride);
+    cblas_zstride(*n, *alpha, x, *incx, y, *incy, *stride);
 }

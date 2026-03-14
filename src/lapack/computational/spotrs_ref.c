@@ -4,7 +4,7 @@
  * SPOTRS - Solve linear system using Cholesky factorization (single precision)
  * Row-major storage: element (row,col) at a[row*lda + col], b[row*ldb + col].
  */
-FBR_EXPORT int spotrs_ref(char uplo, int n, const float *a, int lda, float *b, int ldb, int nrhs) {
+int spotrs_ref(char uplo, int n, const float *a, int lda, float *b, int ldb, int nrhs) {
     if (uplo != 'L' && uplo != 'U') { return -1; }
     if (n < 0 || nrhs < 0) { return -2; }
     if (lda < ((n > 1) ? n : 1)) { return -4; }

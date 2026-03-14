@@ -1,13 +1,13 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
-FBR_EXPORT int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
-FBR_EXPORT int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
+int zhetrd_ref(char uplo, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tau, double _Complex *work, int lwork, int *info);
+int dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, double *work, int *info);
+int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *a, int lda, const double _Complex *tau,
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
 
 /* ZHEEVD - Divide and conquer Hermitian eigenvalue solver (complex double precision) */
-FBR_EXPORT int zheevd_ref(char jobz, char uplo, int n, double _Complex *a, int lda, double *w, double _Complex *work, int lwork, int *info)
+int zheevd_ref(char jobz, char uplo, int n, double _Complex *a, int lda, double *w, double _Complex *work, int lwork, int *info)
 {
     int i, j, k;
     double *e = NULL;

@@ -3,8 +3,8 @@
 
 /* DSTRIDE - AXPY operation with stride offset (double precision) */
 
-BLAS_L1_KERNEL
-static inline void dstride_ref(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
+/* CBLAS interface: cblas_dstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
+FBR_EXPORT void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
     int y_offset = 0;
     int x_offset = 0;
     for (int s = 0; s < stride; s++) {
@@ -29,11 +29,6 @@ static inline void dstride_ref(int n, double alpha, const double *x, int incx, d
     }
 }
 
-/* CBLAS interface: cblas_dstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-FBR_EXPORT void cblas_dstride(int n, double alpha, const double *x, int incx, double *y, int incy, int stride) {
-    dstride_ref(n, alpha, x, incx, y, incy, stride);
-}
-
 FBR_EXPORT void dstride_(const int *n, const double *alpha, const double *x, const int *incx, double *y, const int *incy, const int *stride) {
-    dstride_ref(*n, *alpha, x, *incx, y, *incy, *stride);
+    cblas_dstride(*n, *alpha, x, *incx, y, *incy, *stride);
 }

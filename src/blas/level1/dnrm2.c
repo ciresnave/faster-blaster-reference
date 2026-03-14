@@ -9,11 +9,16 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT double cblas_dnrm2(int n, const double *x, int incx);
+
 /**
  * Double precision Euclidean norm
  */
-BLAS_L1_KERNEL
-double dnrm2_ref(int n, const double *x, int incx) {
+FBR_EXPORT double dnrm2_(const int *n_ptr, const double *x, const int *incx_ptr) {
+    return cblas_dnrm2(*n_ptr, x, *incx_ptr);
+}
+
+FBR_EXPORT double cblas_dnrm2(int n, const double *x, int incx) {
     if (n <= 0)
         return 0.0;
     if (incx <= 0)
@@ -41,11 +46,4 @@ double dnrm2_ref(int n, const double *x, int incx) {
     }
 
     return scale * sqrt(ssq);
-}
-FBR_EXPORT double dnrm2_(const int *n_ptr, const double *x, const int *incx_ptr) {
-    return dnrm2_ref(*n_ptr, x, *incx_ptr);
-}
-
-FBR_EXPORT double cblas_dnrm2(int n, const double *x, int incx) {
-    return dnrm2_ref(n, x, incx);
 }

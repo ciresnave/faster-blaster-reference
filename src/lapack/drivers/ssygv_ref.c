@@ -5,9 +5,9 @@
 
 /* Forward declarations — must match actual function signatures exactly */
 /* spotrf_ref: row-major Cholesky, 4 params, returns int (0=success, positive=singular pivot) */
-FBR_EXPORT int spotrf_ref(char uplo, int n, float *a, int lda);
+int spotrf_ref(char uplo, int n, float *a, int lda);
 /* strsm_ref: col-major triangular solve, 11 params, returns void */
-FBR_EXPORT void strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
+void strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
                float *b, int ldb);
 
 /* -----------------------------------------------------------------------
@@ -116,7 +116,7 @@ static int jacobi_sym_eig(int n, float *A, int lda, float *d, float *v, int ldv)
  * Row-major upper triangle stored as col-major lower triangle.
  * Hence strsm_uplo = opposite of uplo.
  */
-FBR_EXPORT int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *b, int ldb, float *w, float *work,
+int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *b, int ldb, float *w, float *work,
               int lwork, int *info) {
     float alpha = 1.0F;
     (void)lwork;

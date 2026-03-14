@@ -27,7 +27,7 @@ extern void slarf_ref(char side, char trans, int m, int n, const float *v, int i
  *    1. Generate Householder reflection for column k
  *    2. Apply reflection to remaining columns
  */
-FBR_EXPORT int sgeqrf_ref(int m, int n, float *a, int lda, float *tau) {
+int sgeqrf_ref(int m, int n, float *a, int lda, float *tau) {
     
     if (m < 0 || n < 0) {
         return 1;  /* Invalid dimensions */

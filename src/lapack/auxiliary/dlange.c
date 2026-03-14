@@ -8,7 +8,7 @@
  * Computes the value of the one norm, Frobenius norm, infinity norm, or
  * the largest absolute value of any matrix element of a general matrix A.
  */
-FBR_EXPORT double dlange_ref(char norm, int m, int n, const double *A, int lda) {
+double dlange_ref(char norm, int m, int n, const double *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0;
     }

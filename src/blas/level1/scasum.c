@@ -6,11 +6,17 @@
  */
 #include <blas_reference.h>
 
+FBR_EXPORT float cblas_scasum(int n, const float _Complex *x, int incx);
+
 /**
  * Complex single precision sum of absolute values
  */
-BLAS_L1_KERNEL
-float scasum_ref(int n, const float _Complex *x, int incx) {
+
+FBR_EXPORT float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_scasum(*n_ptr, x, *incx_ptr);
+}
+
+FBR_EXPORT float cblas_scasum(int n, const float _Complex *x, int incx) {
     if (n <= 0)
         return 0.0f;
     if (incx <= 0)
@@ -25,13 +31,5 @@ float scasum_ref(int n, const float _Complex *x, int incx) {
     }
 
     return sum;
-}
-
-FBR_EXPORT float scasum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return scasum_ref(*n_ptr, x, *incx_ptr);
-}
-
-FBR_EXPORT float cblas_scasum(int n, const float _Complex *x, int incx) {
-    return scasum_ref(n, x, incx);
 }
 

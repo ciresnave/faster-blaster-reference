@@ -11,8 +11,10 @@
 /**
  * Double precision modified Givens rotation generator
  */
-BLAS_L1_KERNEL
-void drotmg_ref(double *d1, double *d2, double *x1, double y1, double *param) {
+/**
+ * CBLAS-style wrapper for DROTMG
+ */
+FBR_EXPORT void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param) {
     if (d1 == NULL || d2 == NULL || x1 == NULL || param == NULL) return;
     
     const double SAFMIN = 1e-15;
@@ -52,12 +54,6 @@ void drotmg_ref(double *d1, double *d2, double *x1, double y1, double *param) {
     param[3] = h12;
     param[4] = h22;
 }
-/**
- * CBLAS-style wrapper for DROTMG
- */
-FBR_EXPORT void cblas_drotmg(double *d1, double *d2, double *x1, double y1, double *param) {
-    drotmg_ref(d1, d2, x1, y1, param);
-}
 FBR_EXPORT void drotmg_(double *d1, double *d2, double *x1, const double *y1, double *param) {
-    drotmg_ref(d1, d2, x1, *y1, param);
+    cblas_drotmg(d1, d2, x1, *y1, param);
 }

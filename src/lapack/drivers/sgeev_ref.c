@@ -1,14 +1,14 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int sgehrd_ref(int n, int ilo, int ihi, float *a, int lda, float *tau, float *work, int lwork, int *info);
-FBR_EXPORT int shseqr_ref(char job, char compz, int n, int ilo, int ihi, float *h, int ldh, float *wr, float *wi,
+int sgehrd_ref(int n, int ilo, int ihi, float *a, int lda, float *tau, float *work, int lwork, int *info);
+int shseqr_ref(char job, char compz, int n, int ilo, int ihi, float *h, int ldh, float *wr, float *wi,
                float *z, int ldz, float *work, int lwork, int *info);
-FBR_EXPORT int strevc_ref(char side, char howmny, int *select, int n, float *t, int ldt, float *vl, int ldvl,
+int strevc_ref(char side, char howmny, int *select, int n, float *t, int ldt, float *vl, int ldvl,
                float *vr, int ldvr, int mm, int *m, float *work, int *info);
 
 /* SGEEV - General eigenvalue decomposition (single precision) */
-FBR_EXPORT int sgeev_ref(char jobvl, char jobvr, int n, float *a, int lda, float *wr, float *wi, float *vl, int ldvl,
+int sgeev_ref(char jobvl, char jobvr, int n, float *a, int lda, float *wr, float *wi, float *vl, int ldvl,
               float *vr, int ldvr, float *work, int lwork, int *info)
 {
     int i, j, k;

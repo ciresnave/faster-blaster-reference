@@ -1,0 +1,81 @@
+=== Processing BLAS Level 1 files ===
+caxpy.c:
+  MADE STATIC: caxpy_ref (deref wrapper)
+cbatch.c:
+  MERGED: cbatch_ref -> cblas_cbatch
+ccopy.c:
+  MERGED: ccopy_ref -> cblas_ccopy
+cdotc.c:
+  MADE STATIC: cdotc_ref (deref wrapper)
+cdotu.c:
+  MADE STATIC: cdotu_ref (deref wrapper)
+cmask.c:
+  MERGED: cmask_ref -> cblas_cmask
+cmax.c:
+  MERGED: cmax_ref -> cblas_cmax
+cmin.c:
+  MERGED: cmin_ref -> cblas_cmin
+cnrm2.c:
+  MERGED: cnrm2_ref -> cblas_cnrm2
+cprod.c:
+  MERGED: cprod_ref -> cblas_cprod
+crange.c:
+  MERGED: crange_ref -> cblas_crange
+cranges.c:
+  MERGED: cranges_ref -> cblas_cranges
+crot.c:
+  MERGED: crot_ref -> cblas_crot
+crotg.c:
+  MERGED: crotg_ref -> cblas_crotg
+cscal.c:
+  MADE STATIC: cscal_ref (deref wrapper)
+csrot.c:
+  MERGED: csrot_ref -> cblas_csrot
+csscal.c:
+  MERGED: csscal_ref -> cblas_csscal
+cstride.c:
+  MERGED: cstride_ref -> cblas_cstride
+csum.c:
+  MERGED: csum_ref -> cblas_csum
+cswap.c:
+  MERGED: cswap_ref -> cblas_cswap
+cvec_op.c:
+  MERGED: cvec_op_ref -> cblas_cvec_op
+dasum.c:
+  MERGED: dasum_ref -> cblas_dasum
+daxpy.c:
+  MERGED: daxpy_ref -> cblas_daxpy
+dbatch.c:
+  MERGED: dbatch_ref -> cblas_dbatch
+dcopy.c:
+  MERGED: dcopy_ref -> cblas_dcopy
+ddot.c:
+  MERGED: ddot_ref -> cblas_ddot
+dmask.c:
+  MERGED: dmask_ref -> cblas_dmask
+dmax.c:
+  MERGED: dmax_ref -> cblas_dmax
+dmin.c:
+  MERGED: dmin_ref -> cblas_dmin
+dnrm2.c:
+  MERGED: dnrm2_ref -> cblas_dnrm2
+dprod.c:
+  MERGED: dprod_ref -> cblas_dprod
+drange.c:
+  MERGED: drange_ref -> cblas_drange
+dranges.c:
+  MERGED: dranges_ref -> cblas_dranges
+drot.c:
+  MERGED: drot_ref -> cblas_drot
+drotg.c:
+  MERGED: drotg_ref -> cblas_drotg
+drotm.c:
+  MERGED: drotm_ref -> cblas_drotm
+drotmg.c:
+  MERGED: drotmg_ref -> cblas_drotmg
+dscal.c:
+  MERGED: dscal_ref -> cblas_dscal
+dsdot.c:
+  MERGED: dsdot_ref -> cblas_dsdot
+dstride.c:
+  MERGED: dstride_ref -> cblas_dstride

@@ -1,14 +1,14 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda, float _Complex *tau, float _Complex *work, int lwork, int *info);
-FBR_EXPORT int chseqr_ref(char job, char compz, int n, int ilo, int ihi, float _Complex *h, int ldh, float _Complex *w,
+int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda, float _Complex *tau, float _Complex *work, int lwork, int *info);
+int chseqr_ref(char job, char compz, int n, int ilo, int ihi, float _Complex *h, int ldh, float _Complex *w,
                float _Complex *z, int ldz, float _Complex *work, int lwork, int *info);
-FBR_EXPORT int ctrevc_ref(char side, char howmny, int *select, int n, float _Complex *t, int ldt, float _Complex *vl, int ldvl,
+int ctrevc_ref(char side, char howmny, int *select, int n, float _Complex *t, int ldt, float _Complex *vl, int ldvl,
                float _Complex *vr, int ldvr, int mm, int *m, float _Complex *work, float *rwork, int *info);
 
 /* CGEEV - General eigenvalue decomposition (complex single precision) */
-FBR_EXPORT int cgeev_ref(char jobvl, char jobvr, int n, float _Complex *a, int lda, float _Complex *w, float _Complex *vl, int ldvl,
+int cgeev_ref(char jobvl, char jobvr, int n, float _Complex *a, int lda, float _Complex *w, float _Complex *vl, int ldvl,
               float _Complex *vr, int ldvr, float _Complex *work, int lwork, float *rwork, int *info)
 {
     int i, j, k;

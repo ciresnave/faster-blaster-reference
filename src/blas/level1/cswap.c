@@ -9,8 +9,8 @@
 /**
  * Complex single precision swap vectors
  */
-BLAS_L1_KERNEL
-void cswap_ref(int n, float _Complex *x, int incx, float _Complex *y, int incy) {
+
+FBR_EXPORT void cblas_cswap(int n, float _Complex *x, int incx, float _Complex *y, int incy) {
     if (n <= 0)
         return;
 
@@ -24,8 +24,4 @@ void cswap_ref(int n, float _Complex *x, int incx, float _Complex *y, int incy) 
         ix += incx;
         iy += incy;
     }
-}
-
-FBR_EXPORT void cblas_cswap(int n, float _Complex *x, int incx, float _Complex *y, int incy) {
-    cswap_ref(n, x, incx, y, incy);
 }

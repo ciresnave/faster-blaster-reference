@@ -3,7 +3,7 @@
 
 
 /* SLANSY - Single-precision symmetric matrix norm */
-FBR_EXPORT float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work)
+float slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work)
 {
     if (n <= 0)
         return 0.0f;
@@ -113,7 +113,7 @@ FBR_EXPORT float slansy_ref(char norm, char uplo, int n, const float *a, int lda
 }
 
 /* DLANSY - Double-precision symmetric matrix norm */
-FBR_EXPORT double dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work)
+double dlansy_ref(char norm, char uplo, int n, const double *a, int lda, double *work)
 {
     if (n <= 0)
         return 0.0;
@@ -223,7 +223,7 @@ FBR_EXPORT double dlansy_ref(char norm, char uplo, int n, const double *a, int l
 }
 
 /* CLANHE - Complex single-precision Hermitian matrix norm */
-FBR_EXPORT float clanhe_ref(char norm, char uplo, int n, const float _Complex *a, int lda, float *work)
+float clanhe_ref(char norm, char uplo, int n, const float _Complex *a, int lda, float *work)
 {
     if (n <= 0)
         return 0.0f;
@@ -333,7 +333,7 @@ FBR_EXPORT float clanhe_ref(char norm, char uplo, int n, const float _Complex *a
 }
 
 /* ZLANHE - Complex double-precision Hermitian matrix norm */
-FBR_EXPORT double zlanhe_ref(char norm, char uplo, int n, const double _Complex *a, int lda, double *work)
+double zlanhe_ref(char norm, char uplo, int n, const double _Complex *a, int lda, double *work)
 {
     if (n <= 0)
         return 0.0;

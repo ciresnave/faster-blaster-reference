@@ -16,7 +16,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-FBR_EXPORT int dpotri_ref(char uplo, int n, double *a, int lda) {
+int dpotri_ref(char uplo, int n, double *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

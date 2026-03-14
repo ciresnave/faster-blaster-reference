@@ -29,27 +29,6 @@
  * @note Handles negative strides for reverse/overlapping copy safely
  * @note Stride can be negative for backward traversal
  */
-BLAS_L1_KERNEL
-void scopy_ref(int n, const float *x, int incx, float *y, int incy) {
-    if (n <= 0) {
-        return;
-    }
-
-    if (incx == 1 && incy == 1) {
-        /* Optimized contiguous case: bulk copy */
-        memcpy(y, x, (size_t)n * sizeof(float));
-    } else {
-        /* General case with arbitrary strides */
-        int ix = (incx > 0) ? 0 : (n - 1) * (-incx);
-        int iy = (incy > 0) ? 0 : (n - 1) * (-incy);
-
-        for (int i = 0; i < n; i++) {
-            y[iy] = x[ix];
-            ix += incx;
-            iy += incy;
-        }
-    }
-}
 
 /**
  * Fortran77 calling convention wrapper
@@ -70,5 +49,22 @@ void scopy_ref(int n, const float *x, int incx, float *y, int incy) {
  * @param incy  Destination stride
  */
 FBR_EXPORT void cblas_scopy(int n, const float *x, int incx, float *y, int incy) {
-    scopy_ref(n, x, incx, y, incy);
+    if (n <= 0) {
+        return;
+    }
+
+    if (incx == 1 && incy == 1) {
+        /* Optimized contiguous case: bulk copy */
+        memcpy(y, x, (size_t)n * sizeof(float));
+    } else {
+        /* General case with arbitrary strides */
+        int ix = (incx > 0) ? 0 : (n - 1) * (-incx);
+        int iy = (incy > 0) ? 0 : (n - 1) * (-incy);
+
+        for (int i = 0; i < n; i++) {
+            y[iy] = x[ix];
+            ix += incx;
+            iy += incy;
+        }
+    }
 }

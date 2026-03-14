@@ -10,8 +10,8 @@
 /**
  * Double precision scale vector
  */
-BLAS_L1_KERNEL
-void dscal_ref(int n, double alpha, double *x, int incx) {
+
+FBR_EXPORT void cblas_dscal(int n, double alpha, double *x, int incx) {
     if (n <= 0)
         return;
 
@@ -26,8 +26,4 @@ void dscal_ref(int n, double alpha, double *x, int incx) {
             ix += incx;
         }
     }
-}
-
-FBR_EXPORT void cblas_dscal(int n, double alpha, double *x, int incx) {
-    dscal_ref(n, alpha, x, incx);
 }

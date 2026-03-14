@@ -1,10 +1,17 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+FBR_EXPORT double cblas_dznrm2(int n, const double_complex *x, int incx);
+
 /* dznrm2 - Euclidean norm of complex double vector */
 
-BLAS_L1_KERNEL
-static inline double dznrm2_ref(int n, const double_complex *x, int incx) {
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+FBR_EXPORT double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr) {
+    return cblas_dznrm2(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT double cblas_dznrm2(int n, const double_complex *x, int incx) {
     int i, ix;
     double scale = 0.0, ssq = 1.0, temp, absxi;
     if (n <= 0 || incx <= 0)
@@ -36,15 +43,5 @@ static inline double dznrm2_ref(int n, const double_complex *x, int incx) {
         ix += incx;
     }
     return scale * sqrt(ssq);
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-FBR_EXPORT double dznrm2_(const int *n_ptr, const double_complex *x, const int *incx_ptr) {
-    return dznrm2_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT double cblas_dznrm2(int n, const double_complex *x, int incx) {
-    return dznrm2_ref(n, x, incx);
 }
 

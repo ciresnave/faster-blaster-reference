@@ -34,8 +34,13 @@
  * @param c [out] Cosine parameter of rotation
  * @param s [out] Sine parameter of rotation
  */
-BLAS_L1_KERNEL
-void srotg_ref(float *a, float *b, float *c, float *s) {
+
+/**
+ * Single precision Givens rotation generator - CBLAS wrapper
+ *
+ * CBLAS calling convention: scalar parameters by value
+ */
+FBR_EXPORT void cblas_srotg(float *a, float *b, float *c, float *s) {
     if (a == NULL || b == NULL || c == NULL || s == NULL)
         return;
 
@@ -82,15 +87,6 @@ void srotg_ref(float *a, float *b, float *c, float *s) {
     *b = z;
 }
 
-/**
- * Single precision Givens rotation generator - CBLAS wrapper
- *
- * CBLAS calling convention: scalar parameters by value
- */
-FBR_EXPORT void cblas_srotg(float *a, float *b, float *c, float *s) {
-    srotg_ref(a, b, c, s);
-}
-
 FBR_EXPORT void srotg_(float *sa, float *sb, float *c, float *s) {
-    srotg_ref(sa, sb, c, s);
+    cblas_srotg(sa, sb, c, s);
 }

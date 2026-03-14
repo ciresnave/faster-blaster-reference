@@ -6,7 +6,7 @@
 /**
  * Forward declarations of LARF
  */
-FBR_EXPORT void clarf_ref(char side, char trans, int m, int n,
+void clarf_ref(char side, char trans, int m, int n,
                const float _Complex *v, int incv, float _Complex tau,
                float _Complex *c, int ldc);
 
@@ -29,7 +29,7 @@ FBR_EXPORT void clarf_ref(char side, char trans, int m, int n,
  * - For each Householder reflection H(i), apply it to C using LARF
  * - Handle workspace allocation
  */
-FBR_EXPORT int cunmqr_ref(char side, char trans, int m, int n, int k,
+int cunmqr_ref(char side, char trans, int m, int n, int k,
                const float _Complex *a, int lda, const float _Complex *tau,
                float _Complex *c, int ldc) {
     

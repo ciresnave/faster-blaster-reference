@@ -3,10 +3,10 @@
 #include <stdlib.h>
 
 /* Forward declarations — must match actual function signatures exactly */
-FBR_EXPORT int cpotrf_ref(char uplo, int n, float _Complex *a, int lda);
-FBR_EXPORT void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha,
+int cpotrf_ref(char uplo, int n, float _Complex *a, int lda);
+void ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha,
                const float _Complex *a, int lda, float _Complex *b, int ldb);
-FBR_EXPORT int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda,
+int cheev_ref(const char *jobz, const char *uplo, int n, float _Complex *a, int lda,
               float *w, float _Complex *z, int ldz);
 
 /*
@@ -21,7 +21,7 @@ FBR_EXPORT int cheev_ref(const char *jobz, const char *uplo, int n, float _Compl
  *   3. Solve standard eigenproblem via cheev_ref (Jacobi)
  *   4. Back-transform eigenvectors Z = L^{-1} Z (itype 1)
  */
-FBR_EXPORT int chegv_ref(int itype, char jobz, char uplo, int n,
+int chegv_ref(int itype, char jobz, char uplo, int n,
               float _Complex *a, int lda,
               float _Complex *b, int ldb,
               float *w,

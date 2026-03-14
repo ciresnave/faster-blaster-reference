@@ -16,7 +16,7 @@
  *  0 on success
  *  k > 0 if A is singular
  */
-FBR_EXPORT int spotri_ref(char uplo, int n, float *a, int lda) {
+int spotri_ref(char uplo, int n, float *a, int lda) {
     if (uplo != 'L' && uplo != 'U') {
         return -1;
     }

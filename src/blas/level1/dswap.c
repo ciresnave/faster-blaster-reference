@@ -10,8 +10,8 @@
 /**
  * Double precision swap vectors
  */
-BLAS_L1_KERNEL
-void dswap_ref(int n, double *x, int incx, double *y, int incy) {
+
+FBR_EXPORT void cblas_dswap(int n, double *x, int incx, double *y, int incy) {
     if (n <= 0)
         return;
 
@@ -33,8 +33,4 @@ void dswap_ref(int n, double *x, int incx, double *y, int incy) {
             iy += incy;
         }
     }
-}
-
-FBR_EXPORT void cblas_dswap(int n, double *x, int incx, double *y, int incy) {
-    dswap_ref(n, x, incx, y, incy);
 }

@@ -14,7 +14,7 @@ extern void clarf_ref(char side, char trans, int m, int n,
  *
  * Same algorithm as SGEQP3 but for complex single precision matrices.
  */
-FBR_EXPORT int cgeqp3_ref(int m, int n, float _Complex *a, int lda,
+int cgeqp3_ref(int m, int n, float _Complex *a, int lda,
                 int *jpvt, float _Complex *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

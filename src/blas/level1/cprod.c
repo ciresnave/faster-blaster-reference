@@ -1,10 +1,18 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_cprod(N, X, INCX) */
+float _Complex cblas_cprod(int n, const float _Complex *x, int incx);
+
 /* CPROD - Product of vector elements (complex single) */
 
-BLAS_L1_KERNEL
-static inline float _Complex cprod_ref(int n, const float _Complex *x, int incx) {
+/* Fortran interface: CPROD_(N, X, INCX) */
+FBR_EXPORT float _Complex cprod_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_cprod(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_cprod(N, X, INCX) */
+float _Complex cblas_cprod(int n, const float _Complex *x, int incx) {
     if (n <= 0)
         return 1.0F;
     
@@ -21,15 +29,5 @@ static inline float _Complex cprod_ref(int n, const float _Complex *x, int incx)
         }
     }
     return prod;
-}
-
-/* Fortran interface: CPROD_(N, X, INCX) */
-FBR_EXPORT float _Complex cprod_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return cprod_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_cprod(N, X, INCX) */
-float _Complex cblas_cprod(int n, const float _Complex *x, int incx) {
-    return cprod_ref(n, x, incx);
 }
 

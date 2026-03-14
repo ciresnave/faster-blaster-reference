@@ -3,8 +3,8 @@
 
 /* SSTRIDE - AXPY operation with stride offset (single precision) */
 
-BLAS_L1_KERNEL
-static inline void sstride_ref(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
+/* CBLAS interface: cblas_sstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
+FBR_EXPORT void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
     int y_offset = 0;
     int x_offset = 0;
     for (int s = 0; s < stride; s++) {
@@ -29,11 +29,6 @@ static inline void sstride_ref(int n, float alpha, const float *x, int incx, flo
     }
 }
 
-/* CBLAS interface: cblas_sstride(N, ALPHA, X, INCX, Y, INCY, STRIDE) */
-FBR_EXPORT void cblas_sstride(int n, float alpha, const float *x, int incx, float *y, int incy, int stride) {
-    sstride_ref(n, alpha, x, incx, y, incy, stride);
-}
-
 FBR_EXPORT void sstride_(const int *n, const float *alpha, const float *x, const int *incx, float *y, const int *incy, const int *stride) {
-    sstride_ref(*n, *alpha, x, *incx, y, *incy, *stride);
+    cblas_sstride(*n, *alpha, x, *incx, y, *incy, *stride);
 }

@@ -14,8 +14,10 @@
 /**
  * Double precision modified Givens rotation - reference implementation
  */
-BLAS_L1_KERNEL
-void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *param) {
+/**
+ * CBLAS-style wrapper for DROTM
+ */
+FBR_EXPORT void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param) {
     if (n <= 0 || param == NULL) return;
     
     int flag = (int)param[0];
@@ -55,12 +57,6 @@ void drotm_ref(int n, double *x, int incx, double *y, int incy, const double *pa
         }
     }
 }
-/**
- * CBLAS-style wrapper for DROTM
- */
-FBR_EXPORT void cblas_drotm(int n, double *x, int incx, double *y, int incy, const double *param) {
-    drotm_ref(n, x, incx, y, incy, param);
-}
 FBR_EXPORT void drotm_(int *n, double *dx, int *incx, double *dy, int *incy, const double *param) {
-    drotm_ref(*n, dx, *incx, dy, *incy, param);
+    cblas_drotm(*n, dx, *incx, dy, *incy, param);
 }

@@ -28,8 +28,26 @@
  * @note Strides can be negative for backward traversal
  * @note Safe for overlapping arrays when strides are handled correctly
  */
-BLAS_L1_KERNEL
-void sswap_ref(int n, float *x, int incx, float *y, int incy) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * @param n_ptr    Pointer to number of elements
+ * @param x        First vector
+ * @param incx_ptr  Pointer to first stride
+ * @param y        Second vector
+ * @param incy_ptr  Pointer to second stride
+ */
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param x     First vector
+ * @param incx  First stride
+ * @param y     Second vector
+ * @param incy  Second stride
+ */
+FBR_EXPORT void cblas_sswap(int n, float *x, int incx, float *y, int incy) {
     if (n <= 0) {
         return;
     }
@@ -54,26 +72,4 @@ void sswap_ref(int n, float *x, int incx, float *y, int incy) {
             iy += incy;
         }
     }
-}
-
-/**
- * Fortran77 calling convention wrapper
- *
- * @param n_ptr    Pointer to number of elements
- * @param x        First vector
- * @param incx_ptr  Pointer to first stride
- * @param y        Second vector
- * @param incy_ptr  Pointer to second stride
- */
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param x     First vector
- * @param incx  First stride
- * @param y     Second vector
- * @param incy  Second stride
- */
-FBR_EXPORT void cblas_sswap(int n, float *x, int incx, float *y, int incy) {
-    sswap_ref(n, x, incx, y, incy);
 }

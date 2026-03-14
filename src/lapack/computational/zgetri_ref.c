@@ -9,7 +9,7 @@
  * Computes the inverse of a matrix A using the LU factorization computed by ZGETRF.
  * Given PA = LU, computes A^-1 = U^-1 L^-1 P^T where P is permutation matrix.
  */
-FBR_EXPORT int zgetri_ref(int n, double _Complex *a, int lda, const int *ipiv) {
+int zgetri_ref(int n, double _Complex *a, int lda, const int *ipiv) {
     
     if (n < 0 || lda < (n > 1 ? n : 1)) { return 1; }
     if (n == 0) { return 0; }

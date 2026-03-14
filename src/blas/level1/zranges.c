@@ -9,7 +9,7 @@
  * ensuring C23 compliance across all platforms without SDK interference.
  */
 
-static inline void zranges_ref(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
+FBR_EXPORT void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
     if (n <= 0) {
         *minval = DBL_MAX;
         *maxval = -DBL_MAX;
@@ -40,10 +40,6 @@ static inline void zranges_ref(int n, const double _Complex *x, int incx, double
     *range = *maxval - *minval;
 }
 
-FBR_EXPORT void cblas_zranges(int n, const double _Complex *x, int incx, double *minval, double *maxval, double *range) {
-    zranges_ref(n, x, incx, minval, maxval, range);
-}
-
 FBR_EXPORT void zranges_(const int *n, const double _Complex *x, const int *incx, double *minval, double *maxval, double *range_val) {
-    zranges_ref(*n, x, *incx, minval, maxval, range_val);
+    cblas_zranges(*n, x, *incx, minval, maxval, range_val);
 }

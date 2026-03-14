@@ -20,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-FBR_EXPORT float clange_ref(const char *norm, int m, int n, const float _Complex *a, int lda) {
+float clange_ref(const char *norm, int m, int n, const float _Complex *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0F;
     }

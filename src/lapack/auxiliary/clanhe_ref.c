@@ -20,7 +20,7 @@
  * Returns:
  *  The norm value (always real)
  */
-FBR_EXPORT float clanhe_ref(const char *norm, const char *uplo, int n, const float _Complex *a, int lda) {
+float clanhe_ref(const char *norm, const char *uplo, int n, const float _Complex *a, int lda) {
     if (n < 0 || lda < ((n > 1) ? n : 1)) {
         return -1.0f;
     }

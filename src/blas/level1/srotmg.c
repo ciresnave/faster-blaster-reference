@@ -14,8 +14,10 @@
 /**
  * Single precision modified Givens rotation generator
  */
-BLAS_L1_KERNEL
-void srotmg_ref(float *d1, float *d2, float *x1, float y1, float *param) {
+/**
+ * CBLAS-style wrapper for SROTMG
+ */
+FBR_EXPORT void cblas_srotmg(float *d1, float *d2, float *x1, float y1, float *param) {
     if (d1 == NULL || d2 == NULL || x1 == NULL || param == NULL) return;
     
     const float SAFMIN = 1e-10f;
@@ -59,12 +61,6 @@ void srotmg_ref(float *d1, float *d2, float *x1, float y1, float *param) {
     param[3] = h12;
     param[4] = h22;
 }
-/**
- * CBLAS-style wrapper for SROTMG
- */
-FBR_EXPORT void cblas_srotmg(float *d1, float *d2, float *x1, float y1, float *param) {
-    srotmg_ref(d1, d2, x1, y1, param);
-}
 FBR_EXPORT void srotmg_(float *d1, float *d2, float *x1, const float *y1, float *param) {
-    srotmg_ref(d1, d2, x1, *y1, param);
+    cblas_srotmg(d1, d2, x1, *y1, param);
 }

@@ -3,7 +3,7 @@
 /* Householder/Givens transformation functions */
 
 /* SLARFG - Generate Householder reflection (single precision) */
-FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
+void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
     if (n <= 1) {
         *tau = 0.0f;
         return;
@@ -38,7 +38,7 @@ FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) 
 }
 
 /* DLARFG - Generate Householder reflection (double precision) */
-FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
+void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
     if (n <= 1) {
         *tau = 0.0;
         return;
@@ -73,17 +73,17 @@ FBR_EXPORT void dlarfg_ref(int n, double *alpha, double *x, int incx, double *ta
 }
 
 /* CLARFG - Generate Householder reflection complex single (Phase 5b) */
-FBR_EXPORT void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
+void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float _Complex *tau) {
     /* Phase 5b: Complex Householder reflection generation - Deferred */
 }
 
 /* ZLARFG - Generate Householder reflection complex double (Phase 5b) */
-FBR_EXPORT void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau) {
+void zlarfg_ref(int n, double _Complex *alpha, double _Complex *x, int incx, double _Complex *tau) {
     /* Phase 5b: Complex Householder reflection generation - Deferred */
 }
 
 /* SLARF - Apply Householder reflection (single precision) */
-FBR_EXPORT void slarf_ref(char side, int m, int n, const float *v, int incv, float tau, float *c, int ldc, float *work) {
+void slarf_ref(char side, int m, int n, const float *v, int incv, float tau, float *c, int ldc, float *work) {
     if (m <= 0 || n <= 0 || tau == 0.0f) {
         return;
     }
@@ -131,7 +131,7 @@ FBR_EXPORT void slarf_ref(char side, int m, int n, const float *v, int incv, flo
 }
 
 /* DLARF - Apply Householder reflection (double precision) */
-FBR_EXPORT void dlarf_ref(char side, int m, int n, const double *v, int incv, double tau, double *c, int ldc, double *work) {
+void dlarf_ref(char side, int m, int n, const double *v, int incv, double tau, double *c, int ldc, double *work) {
     if (m <= 0 || n <= 0 || tau == 0.0) {
         return;
     }
@@ -179,19 +179,19 @@ FBR_EXPORT void dlarf_ref(char side, int m, int n, const double *v, int incv, do
 }
 
 /* CLARF - Apply Householder reflection complex single (Phase 5b) */
-FBR_EXPORT void clarf_ref(char side, int m, int n, const float _Complex *v, int incv, float _Complex tau, float _Complex *c,
+void clarf_ref(char side, int m, int n, const float _Complex *v, int incv, float _Complex tau, float _Complex *c,
                int ldc, float _Complex *work) {
     /* Phase 5b: Complex Householder application - Deferred */
 }
 
 /* ZLARF - Apply Householder reflection complex double (Phase 5b) */
-FBR_EXPORT void zlarf_ref(char side, int m, int n, const double _Complex *v, int incv, double _Complex tau, double _Complex *c,
+void zlarf_ref(char side, int m, int n, const double _Complex *v, int incv, double _Complex tau, double _Complex *c,
                int ldc, double _Complex *work) {
     /* Phase 5b: Complex Householder application - Deferred */
 }
 
 /* SLARFT - Form triangular factor (single precision) */
-FBR_EXPORT void slarft_ref(char direct, char storev, int n, int k, float *v, int ldv, const float *tau, float *t, int ldt) {
+void slarft_ref(char direct, char storev, int n, int k, float *v, int ldv, const float *tau, float *t, int ldt) {
     if (k <= 0) {
         return;
     }
@@ -254,7 +254,7 @@ FBR_EXPORT void slarft_ref(char direct, char storev, int n, int k, float *v, int
 }
 
 /* DLARFT - Form triangular factor (double precision) */
-FBR_EXPORT void dlarft_ref(char direct, char storev, int n, int k, double *v, int ldv, const double *tau, double *t, int ldt) {
+void dlarft_ref(char direct, char storev, int n, int k, double *v, int ldv, const double *tau, double *t, int ldt) {
     if (k <= 0) {
         return;
     }
@@ -317,19 +317,19 @@ FBR_EXPORT void dlarft_ref(char direct, char storev, int n, int k, double *v, in
 }
 
 /* CLARFT - Form triangular factor complex single (Phase 5b) */
-FBR_EXPORT void clarft_ref(char direct, char storev, int n, int k, float _Complex *v, int ldv, const float _Complex *tau,
+void clarft_ref(char direct, char storev, int n, int k, float _Complex *v, int ldv, const float _Complex *tau,
                 float _Complex *t, int ldt) {
     /* Phase 5b: Complex block Householder triangular factor - Deferred */
 }
 
 /* ZLARFT - Form triangular factor complex double (Phase 5b) */
-FBR_EXPORT void zlarft_ref(char direct, char storev, int n, int k, double _Complex *v, int ldv, const double _Complex *tau,
+void zlarft_ref(char direct, char storev, int n, int k, double _Complex *v, int ldv, const double _Complex *tau,
                 double _Complex *t, int ldt) {
     /* Phase 5b: Complex block Householder triangular factor - Deferred */
 }
 
 /* SLATG1 - Generate Givens rotation (single precision) */
-FBR_EXPORT void slatg1_ref(float f, float g, float *cs, float *sn) {
+void slatg1_ref(float f, float g, float *cs, float *sn) {
     /* Simple Givens rotation without scaling (single precision) */
     float r = sqrtf(f*f + g*g);
     if (r == 0.0f) {
@@ -342,7 +342,7 @@ FBR_EXPORT void slatg1_ref(float f, float g, float *cs, float *sn) {
 }
 
 /* DLATG1 - Generate Givens rotation (double precision) */
-FBR_EXPORT void dlatg1_ref(double f, double g, double *cs, double *sn) {
+void dlatg1_ref(double f, double g, double *cs, double *sn) {
     /* Simple Givens rotation without scaling (double precision) */
     double r = sqrt(f*f + g*g);
     if (r == 0.0) {
@@ -355,17 +355,17 @@ FBR_EXPORT void dlatg1_ref(double f, double g, double *cs, double *sn) {
 }
 
 /* CLATG1 - Generate Givens rotation complex single (Phase 5b) */
-FBR_EXPORT void clatg1_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn) {
+void clatg1_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* ZLATG1 - Generate Givens rotation complex double (Phase 5b) */
-FBR_EXPORT void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn) {
+void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* SLARTG - Generate Givens rotation (single precision) */
-FBR_EXPORT void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
+void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
     /* Generate Givens rotation such that [cs sn] [f]   [r]
      *                                     [-sn cs] [g] = [0]
      */
@@ -400,7 +400,7 @@ FBR_EXPORT void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
 }
 
 /* DLARTG - Generate Givens rotation (double precision) */
-FBR_EXPORT void dlartg_ref(double f, double g, double *cs, double *sn, double *r) {
+void dlartg_ref(double f, double g, double *cs, double *sn, double *r) {
     /* Generate Givens rotation such that [cs sn] [f]   [r]
      *                                     [-sn cs] [g] = [0]
      */
@@ -435,12 +435,12 @@ FBR_EXPORT void dlartg_ref(double f, double g, double *cs, double *sn, double *r
 }
 
 /* CLARTG - Generate Givens rotation complex single (Phase 5b) */
-FBR_EXPORT void clartg_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn, float _Complex *r) {
+void clartg_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn, float _Complex *r) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* ZLARTG - Generate Givens rotation complex double (Phase 5b) */
-FBR_EXPORT void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn, double _Complex *r) {
+void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn, double _Complex *r) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 

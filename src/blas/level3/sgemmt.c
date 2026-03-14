@@ -10,7 +10,7 @@
 
 #include <blas_reference.h>
 
-FBR_EXPORT void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
+void sgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 float alpha, const float *restrict a, int lda,
                 const float *restrict b, int ldb,
                 float beta, float *restrict c, int ldc) {

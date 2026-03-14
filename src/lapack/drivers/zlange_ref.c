@@ -3,7 +3,7 @@
 
 
 /* ZLANGE - Complex double-precision general matrix norm */
-FBR_EXPORT double zlange_ref(char norm, int m, int n, const double _Complex *a, int lda, double *work) {
+double zlange_ref(char norm, int m, int n, const double _Complex *a, int lda, double *work) {
     int i, j;
     double scale, sum, max_val = 0.0;
 

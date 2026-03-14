@@ -2,8 +2,9 @@
 #include "../../../include/blas_complex.h"
 
 /* crot - Apply plane rotation (complex single) */
-BLAS_L1_KERNEL
-static inline void crot_ref(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
+
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
     int i, ix, iy;
     float_complex temp;
     if (n <= 0)
@@ -27,11 +28,6 @@ static inline void crot_ref(int n, float_complex *cx, int incx, float_complex *c
     }
 }
 
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
-    crot_ref(n, cx, incx, cy, incy, c, s);
-}
-
 FBR_EXPORT void crot_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, const float *c, const float _Complex *s) {
-    crot_ref(*n, cx, *incx, cy, *incy, *c, *s);
+    cblas_crot(*n, cx, *incx, cy, *incy, *c, *s);
 }

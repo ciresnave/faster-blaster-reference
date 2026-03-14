@@ -1,15 +1,15 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tauq, double _Complex *taup, 
+int zgebrd_ref(int m, int n, double _Complex *a, int lda, double *d, double *e, double _Complex *tauq, double _Complex *taup, 
                double _Complex *work, int lwork, int *info);
-FBR_EXPORT int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, 
+int dbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, double *d, double *e, double *vt, int ldvt, double *u, int ldu, 
                double *c, int ldc, double *work, int *info);
-FBR_EXPORT int zunmbr_ref(char vect, char side, char trans, int m, int n, int k, const double _Complex *a, int lda, const double _Complex *tau, 
+int zunmbr_ref(char vect, char side, char trans, int m, int n, int k, const double _Complex *a, int lda, const double _Complex *tau, 
                double _Complex *c, int ldc, double _Complex *work, int lwork, int *info);
 
 /* ZGESDD - Complex double-precision divide-and-conquer singular value decomposition */
-FBR_EXPORT int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, double _Complex *u, int ldu, 
+int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, double _Complex *u, int ldu, 
                double _Complex *vt, int ldvt, double _Complex *work, int lwork, int *iwork, int *info)
 {
     int i, j, k, minmn, wantq, wantt;

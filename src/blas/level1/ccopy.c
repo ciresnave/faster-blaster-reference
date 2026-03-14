@@ -10,8 +10,8 @@
 /**
  * Complex single precision copy vector
  */
-BLAS_L1_KERNEL
-void ccopy_ref(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {
+
+FBR_EXPORT void cblas_ccopy(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {
     if (n <= 0)
         return;
 
@@ -27,8 +27,4 @@ void ccopy_ref(int n, const float _Complex *x, int incx, float _Complex *y, int 
             iy += incy;
         }
     }
-}
-
-FBR_EXPORT void cblas_ccopy(int n, const float _Complex *x, int incx, float _Complex *y, int incy) {
-    ccopy_ref(n, x, incx, y, incy);
 }

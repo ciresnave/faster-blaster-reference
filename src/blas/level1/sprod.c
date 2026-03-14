@@ -1,10 +1,18 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_sprod(N, X, INCX) */
+FBR_EXPORT float cblas_sprod(int n, const float *x, int incx);
+
 /* SPROD - Product of vector elements (single precision) */
 
-BLAS_L1_KERNEL
-static inline float sprod_ref(int n, const float *x, int incx) {
+/* Fortran interface: SPROD_(N, X, INCX) */
+FBR_EXPORT float sprod_(const int *n_ptr, const float *x, const int *incx_ptr) {
+    return cblas_sprod(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_sprod(N, X, INCX) */
+FBR_EXPORT float cblas_sprod(int n, const float *x, int incx) {
     if (n <= 0)
         return 1.0F;
     
@@ -21,15 +29,5 @@ static inline float sprod_ref(int n, const float *x, int incx) {
         }
     }
     return prod;
-}
-
-/* Fortran interface: SPROD_(N, X, INCX) */
-FBR_EXPORT float sprod_(const int *n_ptr, const float *x, const int *incx_ptr) {
-    return sprod_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_sprod(N, X, INCX) */
-FBR_EXPORT float cblas_sprod(int n, const float *x, int incx) {
-    return sprod_ref(n, x, incx);
 }
 

@@ -3,9 +3,9 @@
 /**
  * Forward declarations of Householder functions
  */
-FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau);
+void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau);
 
-FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
+void slarf_ref(char side, char trans, int m, int n,
                const float *v, int incv, float tau,
                float *c, int ldc);
 
@@ -27,7 +27,7 @@ FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
  *   2. Apply H(k) to rows above (from upper rows backward)
  * - Tau values are stored in tau array
  */
-FBR_EXPORT int sgerqf_ref(int m, int n, float *a, int lda, float *tau) {
+int sgerqf_ref(int m, int n, float *a, int lda, float *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) {
         return 1;

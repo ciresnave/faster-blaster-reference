@@ -1,10 +1,18 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_cmax(N, X, INCX) */
+FBR_EXPORT float cblas_cmax(int n, const float _Complex *x, int incx);
+
 /* CMAX - Maximum magnitude element (complex single) */
 
-BLAS_L1_KERNEL
-static inline float cmax_ref(int n, const float _Complex *x, int incx) {
+/* Fortran interface: CMAX_(N, X, INCX) */
+FBR_EXPORT float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_cmax(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_cmax(N, X, INCX) */
+FBR_EXPORT float cblas_cmax(int n, const float _Complex *x, int incx) {
     if (n <= 0)
         return 0.0F;
     
@@ -25,15 +33,5 @@ static inline float cmax_ref(int n, const float _Complex *x, int incx) {
         }
     }
     return max_mag;
-}
-
-/* Fortran interface: CMAX_(N, X, INCX) */
-FBR_EXPORT float cmax_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return cmax_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_cmax(N, X, INCX) */
-FBR_EXPORT float cblas_cmax(int n, const float _Complex *x, int incx) {
-    return cmax_ref(n, x, incx);
 }
 

@@ -135,7 +135,7 @@ void zhpr_ref(char uplo, int n, double alpha,
  * Modifies x in-place; incx can be negative.
  */
 
-FBR_EXPORT void stbsv_ref(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x, int incx) {
+void stbsv_ref(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x, int incx) {
     if (n <= 0) return;
     int nounit = (diag == 'N' || diag == 'n');
     int kx = (incx > 0) ? 0 : -(n - 1) * incx;
@@ -206,7 +206,7 @@ FBR_EXPORT void stbsv_ref(char uplo, char trans, char diag, int n, int k, const 
     }
 }
 
-FBR_EXPORT void dtbsv_ref(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
+void dtbsv_ref(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x,
                           int incx) {
     if (n <= 0) return;
     int nounit = (diag == 'N' || diag == 'n');

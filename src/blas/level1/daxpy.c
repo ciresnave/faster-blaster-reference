@@ -11,8 +11,8 @@
 /**
  * Double precision vector y := alpha*x + y
  */
-BLAS_L1_KERNEL
-void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int incy) {
+
+FBR_EXPORT void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy) {
     if (n <= 0)
         return;
     if (alpha == 0.0)
@@ -32,8 +32,4 @@ void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int in
             iy += incy;
         }
     }
-}
-
-FBR_EXPORT void cblas_daxpy(int n, double alpha, const double *x, int incx, double *y, int incy) {
-    daxpy_ref(n, alpha, x, incx, y, incy);
 }

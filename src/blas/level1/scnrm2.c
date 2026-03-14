@@ -18,6 +18,8 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT float cblas_scnrm2(int n, const float _Complex *x, int incx);
+
 /**
  * Single precision complex Euclidean norm
  *
@@ -41,8 +43,30 @@
  * @note Final computation: scale * sqrt(ssq) is numerically stable
  * @note Stride can be negative for backward traversal
  */
-BLAS_L1_KERNEL
-float scnrm2_ref(int n, const float _Complex *x, int incx) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * Fortran passes all arguments by reference.
+ *
+ * @param n_ptr     Pointer to number of elements
+ * @param x         Input complex vector
+ * @param incx_ptr  Pointer to stride for vector
+ * @return          Euclidean norm ||x||_2
+ */
+float scnrm2(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_scnrm2(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param x     Input complex vector
+ * @param incx  Stride for vector
+ * @return      Euclidean norm ||x||_2
+ */
+FBR_EXPORT float cblas_scnrm2(int n, const float _Complex *x, int incx) {
     if (n <= 0 || incx <= 0) {
         return 0.0F;
     }
@@ -90,35 +114,9 @@ float scnrm2_ref(int n, const float _Complex *x, int incx) {
 
     return scale * sqrtf(ssq);
 }
-
-/**
- * Fortran77 calling convention wrapper
- *
- * Fortran passes all arguments by reference.
- *
- * @param n_ptr     Pointer to number of elements
- * @param x         Input complex vector
- * @param incx_ptr  Pointer to stride for vector
- * @return          Euclidean norm ||x||_2
- */
-float scnrm2(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return scnrm2_ref(*n_ptr, x, *incx_ptr);
-}
-
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param x     Input complex vector
- * @param incx  Stride for vector
- * @return      Euclidean norm ||x||_2
- */
-FBR_EXPORT float cblas_scnrm2(int n, const float _Complex *x, int incx) {
-    return scnrm2_ref(n, x, incx);
-}
 /**
  * Fortran-style wrapper for SCNRM2
  */
 FBR_EXPORT float scnrm2_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return scnrm2_ref(*n_ptr, x, *incx_ptr);
+    return cblas_scnrm2(*n_ptr, x, *incx_ptr);
 }

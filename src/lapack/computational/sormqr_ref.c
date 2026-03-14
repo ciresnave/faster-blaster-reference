@@ -3,11 +3,11 @@
 /**
  * Forward declarations of LARF and LARFT
  */
-FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
+void slarf_ref(char side, char trans, int m, int n,
                const float *v, int incv, float tau,
                float *c, int ldc);
 
-FBR_EXPORT int slarft_ref(char direct, char storev, int n, int k,
+int slarft_ref(char direct, char storev, int n, int k,
                float *v, int ldv, const float *tau,
                float *t, int ldt);
 
@@ -30,7 +30,7 @@ FBR_EXPORT int slarft_ref(char direct, char storev, int n, int k,
  * - For each Householder reflection H(i), apply it to C using LARF
  * - Handle workspace allocation
  */
-FBR_EXPORT int sormqr_ref(char side, char trans, int m, int n, int k,
+int sormqr_ref(char side, char trans, int m, int n, int k,
                const float *a, int lda, const float *tau,
                float *c, int ldc) {
     

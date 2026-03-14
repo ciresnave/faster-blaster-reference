@@ -3,7 +3,7 @@
 
 
 /* SLANTR - Single-precision triangular matrix norm */
-FBR_EXPORT float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, int lda, float *work)
+float slantr_ref(char norm, char uplo, char diag, int m, int n, const float *a, int lda, float *work)
 {
     if (m <= 0 || n <= 0) return 0.0F;
     
@@ -33,7 +33,7 @@ FBR_EXPORT float slantr_ref(char norm, char uplo, char diag, int m, int n, const
 }
 
 /* DLANTR - Double-precision triangular matrix norm */
-FBR_EXPORT double dlantr_ref(char norm, char uplo, char diag, int m, int n, const double *a, int lda, double *work)
+double dlantr_ref(char norm, char uplo, char diag, int m, int n, const double *a, int lda, double *work)
 {
     if (m <= 0 || n <= 0) return 0.0;
     
@@ -63,7 +63,7 @@ FBR_EXPORT double dlantr_ref(char norm, char uplo, char diag, int m, int n, cons
 }
 
 /* CLANTR - Complex single-precision triangular matrix norm */
-FBR_EXPORT float clantr_ref(char norm, char uplo, char diag, int m, int n, const float _Complex *a, int lda, float *work)
+float clantr_ref(char norm, char uplo, char diag, int m, int n, const float _Complex *a, int lda, float *work)
 {
     if (m <= 0 || n <= 0) return 0.0F;
     
@@ -93,7 +93,7 @@ FBR_EXPORT float clantr_ref(char norm, char uplo, char diag, int m, int n, const
 }
 
 /* ZLANTR - Complex double-precision triangular matrix norm */
-FBR_EXPORT double zlantr_ref(char norm, char uplo, char diag, int m, int n, const double _Complex *a, int lda, double *work)
+double zlantr_ref(char norm, char uplo, char diag, int m, int n, const double _Complex *a, int lda, double *work)
 {
     if (m <= 0 || n <= 0) return 0.0;
     

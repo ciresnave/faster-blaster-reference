@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void cbcon_ref(int n, const float *scale, int m, float *cond) {
+LAPACK_AUX void cbcon_ref(int n, const float *scale, int m, float *cond) {
   /* Compute condition number estimate based on scaling factors */
   if (n <= 0 || m <= 0)
     return;

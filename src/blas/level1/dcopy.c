@@ -11,8 +11,8 @@
 /**
  * Double precision copy vector
  */
-BLAS_L1_KERNEL
-void dcopy_ref(int n, const double *x, int incx, double *y, int incy) {
+
+FBR_EXPORT void cblas_dcopy(int n, const double *x, int incx, double *y, int incy) {
     if (n <= 0)
         return;
 
@@ -36,8 +36,4 @@ void dcopy_ref(int n, const double *x, int incx, double *y, int incy) {
             iy += incy;
         }
     }
-}
-
-FBR_EXPORT void cblas_dcopy(int n, const double *x, int incx, double *y, int incy) {
-    dcopy_ref(n, x, incx, y, incy);
 }

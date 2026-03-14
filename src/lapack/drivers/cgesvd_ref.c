@@ -1,15 +1,15 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tauq, float _Complex *taup, 
+int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tauq, float _Complex *taup, 
                float _Complex *work, int lwork, int *info);
-FBR_EXPORT int sbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, float *d, float *e, float *vt, int ldvt, float *u, int ldu, 
+int sbdsqr_ref(char uplo, int n, int ncvt, int nru, int ncc, float *d, float *e, float *vt, int ldvt, float *u, int ldu, 
                float *c, int ldc, float *work, int *info);
-FBR_EXPORT int cunmbr_ref(char vect, char side, char trans, int m, int n, int k, const float _Complex *a, int lda, const float _Complex *tau, 
+int cunmbr_ref(char vect, char side, char trans, int m, int n, int k, const float _Complex *a, int lda, const float _Complex *tau, 
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
 
 /* CGESVD - Complex single-precision singular value decomposition */
-FBR_EXPORT int cgesvd_ref(char jobu, char jobvt, int m, int n, float _Complex *a, int lda, float *s, float _Complex *u, int ldu, 
+int cgesvd_ref(char jobu, char jobvt, int m, int n, float _Complex *a, int lda, float *s, float _Complex *u, int ldu, 
                float _Complex *vt, int ldvt, float _Complex *work, int lwork, int *info)
 {
     int i, j, k, minmn, wantq, wantt;

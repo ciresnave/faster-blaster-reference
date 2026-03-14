@@ -22,7 +22,7 @@ extern void dlarf_ref(char side, char trans, int m, int n, const double *v, int 
  *  1. Initialize Q as identity matrix (or first n columns of identity)
  *  2. Apply Householder reflections in reverse order (backward): H(k), H(k-1), ..., H(1)
  */
-FBR_EXPORT int dorgqr_ref(int m, int n, int k, double *a, int lda, const double *tau) {
+int dorgqr_ref(int m, int n, int k, double *a, int lda, const double *tau) {
 
     if (m < 0 || n < 0 || k < 0)
         return 1;

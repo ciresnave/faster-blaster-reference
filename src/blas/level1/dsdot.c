@@ -1,7 +1,15 @@
 #include <fbr_export.h>
+
+FBR_EXPORT double cblas_dsdot(int n, const float *sx, int incx, const float *sy, int incy);
 /* dsdot - Double precision dot with single inputs */
 
-static inline double dsdot_ref(int n, const float *sx, int incx, const float *sy, int incy) {
+/* Fortran wrapper: trailing underscore, pass-by-reference */
+FBR_EXPORT double dsdot_(const int *n_ptr, const float *sx, const int *incx_ptr, const float *sy, const int *incy_ptr) {
+    return cblas_dsdot(*n_ptr, sx, *incx_ptr, sy, *incy_ptr);
+}
+
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT double cblas_dsdot(int n, const float *sx, int incx, const float *sy, int incy) {
     int i, ix, iy;
     double sum = 0.0;
     
@@ -21,15 +29,5 @@ static inline double dsdot_ref(int n, const float *sx, int incx, const float *sy
         }
     }
     return sum;
-}
-
-/* Fortran wrapper: trailing underscore, pass-by-reference */
-FBR_EXPORT double dsdot_(const int *n_ptr, const float *sx, const int *incx_ptr, const float *sy, const int *incy_ptr) {
-    return dsdot_ref(*n_ptr, sx, *incx_ptr, sy, *incy_ptr);
-}
-
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT double cblas_dsdot(int n, const float *sx, int incx, const float *sy, int incy) {
-    return dsdot_ref(n, sx, incx, sy, incy);
 }
 

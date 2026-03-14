@@ -9,7 +9,7 @@
  * Solves A*X = B or A^H*X = B using LU factorization from ZGETRF.
  * Row-major storage: element (row, col) at a[row*lda + col].
  */
-FBR_EXPORT int zgetrs_ref(char trans, int n, int nrhs, const double _Complex *a, int lda,
+int zgetrs_ref(char trans, int n, int nrhs, const double _Complex *a, int lda,
                const int *ipiv, double _Complex *b, int ldb) {
 
     if (n < 0 || nrhs < 0 || lda < (n > 1 ? n : 1) || ldb < (n > 1 ? n : 1)) {

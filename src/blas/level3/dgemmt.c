@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-FBR_EXPORT void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
+void dgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 double alpha, const double *restrict a, int lda,
                 const double *restrict b, int ldb,
                 double beta, double *restrict c, int ldc) {

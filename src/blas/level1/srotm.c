@@ -19,8 +19,10 @@
 /**
  * Single precision apply modified Givens rotation
  */
-BLAS_L1_KERNEL
-void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param) {
+/**
+ * CBLAS-style wrapper for SROTM
+ */
+FBR_EXPORT void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param) {
     if (n <= 0 || param == NULL) return;
     
     int flag = (int)param[0];
@@ -64,12 +66,6 @@ void srotm_ref(int n, float *x, int incx, float *y, int incy, const float *param
         }
     }
 }
-/**
- * CBLAS-style wrapper for SROTM
- */
-FBR_EXPORT void cblas_srotm(int n, float *x, int incx, float *y, int incy, const float *param) {
-    srotm_ref(n, x, incx, y, incy, param);
-}
 FBR_EXPORT void srotm_(int *n, float *sx, int *incx, float *sy, int *incy, const float *param) {
-    srotm_ref(*n, sx, *incx, sy, *incy, param);
+    cblas_srotm(*n, sx, *incx, sy, *incy, param);
 }

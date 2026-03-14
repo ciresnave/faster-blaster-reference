@@ -17,6 +17,8 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT float cblas_sdot(int n, const float *x, int incx, const float *y, int incy);
+
 /**
  * Single precision dot product using Kahan summation
  *
@@ -33,8 +35,38 @@
  * @note Handles early exit for n <= 0 (returns 0.0f)
  * @note Bidirectional strides for non-contiguous access patterns
  */
-BLAS_L1_KERNEL
-float sdot_ref(int n, const float *x, int incx, const float *y, int incy) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * Fortran passes all arguments by reference.
+ * This wrapper accepts pointer arguments and dereferences them.
+ *
+ * @param n_ptr     Pointer to number of elements
+ * @param x         Input vector X
+ * @param incx_ptr  Pointer to stride for X
+ * @param y         Input vector Y
+ * @param incy_ptr  Pointer to stride for Y
+ * @return          Dot product result
+ */
+FBR_EXPORT float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr) {
+    return cblas_sdot(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+}
+
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * CBLAS uses standard C calling convention (pass-by-value for scalars).
+ * This wrapper simply delegates to the reference implementation.
+ *
+ * @param n     Number of elements
+ * @param x     Input vector X
+ * @param incx  Stride for X
+ * @param y     Input vector Y
+ * @param incy  Stride for Y
+ * @return      Dot product result
+ */
+FBR_EXPORT float cblas_sdot(int n, const float *x, int incx, const float *y, int incy) {
     if (n <= 0) {
         return 0.0f;
     }
@@ -74,39 +106,5 @@ float sdot_ref(int n, const float *x, int incx, const float *y, int incy) {
     }
 
     return sum;
-}
-
-/**
- * Fortran77 calling convention wrapper
- *
- * Fortran passes all arguments by reference.
- * This wrapper accepts pointer arguments and dereferences them.
- *
- * @param n_ptr     Pointer to number of elements
- * @param x         Input vector X
- * @param incx_ptr  Pointer to stride for X
- * @param y         Input vector Y
- * @param incy_ptr  Pointer to stride for Y
- * @return          Dot product result
- */
-FBR_EXPORT float sdot_(const int *n_ptr, const float *x, const int *incx_ptr, const float *y, const int *incy_ptr) {
-    return sdot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
-}
-
-/**
- * C99 CBLAS calling convention wrapper
- *
- * CBLAS uses standard C calling convention (pass-by-value for scalars).
- * This wrapper simply delegates to the reference implementation.
- *
- * @param n     Number of elements
- * @param x     Input vector X
- * @param incx  Stride for X
- * @param y     Input vector Y
- * @param incy  Stride for Y
- * @return      Dot product result
- */
-FBR_EXPORT float cblas_sdot(int n, const float *x, int incx, const float *y, int incy) {
-    return sdot_ref(n, x, incx, y, incy);
 }
 

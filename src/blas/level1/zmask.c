@@ -3,8 +3,8 @@
 
 /* ZMASK - Filter vector elements by mask (complex double) */
 
-BLAS_L1_KERNEL
-static inline void zmask_ref(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
+/* CBLAS interface: cblas_zmask(N, X, INCX, MASK, Y, INCY) */
+FBR_EXPORT void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
     if (incx == 1 && incy == 1) {
         for (int i = 0; i < n; i++) {
             if (mask[i])
@@ -22,11 +22,6 @@ static inline void zmask_ref(int n, const double _Complex *x, int incx, const in
     }
 }
 
-/* CBLAS interface: cblas_zmask(N, X, INCX, MASK, Y, INCY) */
-FBR_EXPORT void cblas_zmask(int n, const double _Complex *x, int incx, const int *mask, double _Complex *y, int incy) {
-    zmask_ref(n, x, incx, mask, y, incy);
-}
-
 FBR_EXPORT void zmask_(const int *n, const double _Complex *x, const int *incx, const int *mask, double _Complex *y, const int *incy) {
-    zmask_ref(*n, x, *incx, mask, y, *incy);
+    cblas_zmask(*n, x, *incx, mask, y, *incy);
 }

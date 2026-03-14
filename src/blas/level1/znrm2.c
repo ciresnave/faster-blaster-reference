@@ -18,6 +18,8 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT double cblas_znrm2(int n, const double _Complex *x, int incx);
+
 /**
  * Double precision complex Euclidean norm
  *
@@ -41,8 +43,37 @@
  * @note Final computation: scale * sqrt(ssq) is numerically stable
  * @note Stride can be negative for backward traversal
  */
-BLAS_L1_KERNEL
-double znrm2_ref(int n, const double _Complex *x, int incx) {
+
+/**
+ * Fortran77 calling convention wrapper (with underscore)
+ *
+ * Fortran passes all arguments by reference.
+ *
+ * @param n_ptr     Pointer to number of elements
+ * @param x         Input complex vector
+ * @param incx_ptr  Pointer to stride for vector
+ * @return          Euclidean norm ||x||_2
+ */
+FBR_EXPORT double znrm2_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+    return cblas_znrm2(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * Backward compatibility alias
+ */
+double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+    return znrm2_(n_ptr, x, incx_ptr);
+}
+
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param x     Input complex vector
+ * @param incx  Stride for vector
+ * @return      Euclidean norm ||x||_2
+ */
+FBR_EXPORT double cblas_znrm2(int n, const double _Complex *x, int incx) {
     if (n <= 0 || incx <= 0) {
         return 0.0;
     }
@@ -89,38 +120,5 @@ double znrm2_ref(int n, const double _Complex *x, int incx) {
     }
 
     return scale * sqrt(ssq);
-}
-
-/**
- * Fortran77 calling convention wrapper (with underscore)
- *
- * Fortran passes all arguments by reference.
- *
- * @param n_ptr     Pointer to number of elements
- * @param x         Input complex vector
- * @param incx_ptr  Pointer to stride for vector
- * @return          Euclidean norm ||x||_2
- */
-FBR_EXPORT double znrm2_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
-    return znrm2_ref(*n_ptr, x, *incx_ptr);
-}
-
-/**
- * Backward compatibility alias
- */
-double znrm2(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
-    return znrm2_(n_ptr, x, incx_ptr);
-}
-
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param x     Input complex vector
- * @param incx  Stride for vector
- * @return      Euclidean norm ||x||_2
- */
-FBR_EXPORT double cblas_znrm2(int n, const double _Complex *x, int incx) {
-    return znrm2_ref(n, x, incx);
 }
 

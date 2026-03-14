@@ -23,7 +23,7 @@
  *
  * Returns: None
  */
-FBR_EXPORT void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
+void slarfg_ref(int n, float *alpha, float *x, int incx, float *tau) {
     if (n <= 1) {
         *tau = 0.0F;
         return;

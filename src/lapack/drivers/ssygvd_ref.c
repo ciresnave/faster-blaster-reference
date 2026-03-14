@@ -1,16 +1,16 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int spotrf_ref(char uplo, int n, float *a, int lda, int *info);
-FBR_EXPORT int strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
+int spotrf_ref(char uplo, int n, float *a, int lda, int *info);
+int strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
               float *b, int ldb);
-FBR_EXPORT int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
-FBR_EXPORT int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
-FBR_EXPORT int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, int lda, const float *tau,
+int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
+int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
+int sormtr_ref(char side, char uplo, char trans, int m, int n, const float *a, int lda, const float *tau,
                float *c, int ldc, float *work, int lwork, int *info);
 
 /* SSYGVD - Divide-and-conquer generalized symmetric eigenvalue solver (single precision) */
-FBR_EXPORT int ssygvd_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *b, int ldb, float *w,
+int ssygvd_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *b, int ldb, float *w,
                float *work, int lwork, int *iwork, int liwork, int *info)
 {
     int i, j, k;

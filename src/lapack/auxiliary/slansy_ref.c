@@ -19,7 +19,7 @@
  * Returns:
  *  The norm value
  */
-FBR_EXPORT float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int lda) {
+float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int lda) {
     if (n < 0 || lda < ((n > 1) ? n : 1)) {
         return -1.0f;
     }

@@ -9,11 +9,16 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT double cblas_ddot(int n, const double *x, int incx, const double *y, int incy);
+
 /**
  * Double precision dot product using Kahan summation
  */
-BLAS_L1_KERNEL
-double ddot_ref(int n, const double *x, int incx, const double *y, int incy) {
+FBR_EXPORT double ddot_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr) {
+    return cblas_ddot(*n_ptr, x, *incx_ptr, y, *incy_ptr);
+}
+
+FBR_EXPORT double cblas_ddot(int n, const double *x, int incx, const double *y, int incy) {
     if (n <= 0)
         return 0.0;
 
@@ -44,11 +49,4 @@ double ddot_ref(int n, const double *x, int incx, const double *y, int incy) {
     }
 
     return sum;
-}
-FBR_EXPORT double ddot_(const int *n_ptr, const double *x, const int *incx_ptr, const double *y, const int *incy_ptr) {
-    return ddot_ref(*n_ptr, x, *incx_ptr, y, *incy_ptr);
-}
-
-FBR_EXPORT double cblas_ddot(int n, const double *x, int incx, const double *y, int incy) {
-    return ddot_ref(n, x, incx, y, incy);
 }

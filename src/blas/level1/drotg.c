@@ -29,8 +29,13 @@
  * @param c [out] Cosine parameter of rotation
  * @param s [out] Sine parameter of rotation
  */
-BLAS_L1_KERNEL
-void drotg_ref(double *a, double *b, double *c, double *s) {
+
+/**
+ * Double precision Givens rotation generator - CBLAS wrapper
+ *
+ * CBLAS calling convention: scalar parameters by value
+ */
+FBR_EXPORT void cblas_drotg(double *a, double *b, double *c, double *s) {
     if (a == NULL || b == NULL || c == NULL || s == NULL)
         return;
 
@@ -78,15 +83,6 @@ void drotg_ref(double *a, double *b, double *c, double *s) {
     *b = z;
 }
 
-/**
- * Double precision Givens rotation generator - CBLAS wrapper
- *
- * CBLAS calling convention: scalar parameters by value
- */
-FBR_EXPORT void cblas_drotg(double *a, double *b, double *c, double *s) {
-    drotg_ref(a, b, c, s);
-}
-
 FBR_EXPORT void drotg_(double *da, double *db, double *c, double *s) {
-    drotg_ref(da, db, c, s);
+    cblas_drotg(da, db, c, s);
 }

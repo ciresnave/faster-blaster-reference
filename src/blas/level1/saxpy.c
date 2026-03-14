@@ -19,8 +19,11 @@
  * @param y Input/output vector Y (stride incy)
  * @param incy Stride for Y (typically 1)
  */
-BLAS_L1_KERNEL
-void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy) {
+
+/* ============================================================================
+   C99 Compatibility: cblas_saxpy
+   ============================================================================ */
+FBR_EXPORT void cblas_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy) {
     if (n <= 0)
         return;
     if (alpha == 0.0f)
@@ -42,11 +45,4 @@ void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy)
             iy += incy;
         }
     }
-}
-
-/* ============================================================================
-   C99 Compatibility: cblas_saxpy
-   ============================================================================ */
-FBR_EXPORT void cblas_saxpy(int n, float alpha, const float *x, int incx, float *y, int incy) {
-    saxpy_ref(n, alpha, x, incx, y, incy);
 }

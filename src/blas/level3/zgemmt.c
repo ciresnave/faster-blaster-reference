@@ -22,7 +22,7 @@ static inline int zmt_is_one(double_complex a) {
     return (__real__(a) == 1.0 && __imag__(a) == 0.0);
 }
 
-FBR_EXPORT void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
+void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 double_complex alpha, const double_complex *restrict a, int lda,
                 const double_complex *restrict b, int ldb,
                 double_complex beta, double_complex *restrict c, int ldc) {

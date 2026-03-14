@@ -21,7 +21,7 @@
  *   c:      The m-by-n matrix C to which H is applied
  *   ldc:    The leading dimension of C
  */
-FBR_EXPORT void slarf_ref(char side, char trans, int m, int n, const float *v, int incv,
+void slarf_ref(char side, char trans, int m, int n, const float *v, int incv,
                float tau, float *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
     

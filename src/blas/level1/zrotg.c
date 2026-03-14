@@ -9,8 +9,9 @@
 static inline double cabs_z(double_complex z) {
     return sqrt(__real__(z) * __real__(z) + __imag__(z) * __imag__(z));
 }
-BLAS_L1_KERNEL
-void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *s) {
+
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
     double a_abs = cabs_z(*a);
     double b_abs = cabs_z(*b);
     
@@ -27,11 +28,6 @@ void zrotg_ref(double_complex *a, double_complex *b, double *c, double_complex *
     }
 }
 
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_zrotg(double_complex *a, double_complex *b, double *c, double_complex *s) {
-    zrotg_ref(a, b, c, s);
-}
-
 FBR_EXPORT void zrotg_(double _Complex *a, double _Complex *b, double *c, double _Complex *s) {
-    zrotg_ref(a, b, c, s);
+    cblas_zrotg(a, b, c, s);
 }

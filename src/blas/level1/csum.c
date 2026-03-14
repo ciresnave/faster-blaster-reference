@@ -1,10 +1,18 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_csum(N, X, INCX) */
+float _Complex cblas_csum(int n, const float _Complex *x, int incx);
+
 /* CSUM - Sum of vector elements (complex single) */
 
-BLAS_L1_KERNEL
-static inline float _Complex csum_ref(int n, const float _Complex *x, int incx) {
+/* Fortran interface: CSUM_(N, X, INCX) */
+FBR_EXPORT float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
+    return cblas_csum(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_csum(N, X, INCX) */
+float _Complex cblas_csum(int n, const float _Complex *x, int incx) {
     if (n <= 0)
         return 0.0F;
     
@@ -21,15 +29,5 @@ static inline float _Complex csum_ref(int n, const float _Complex *x, int incx) 
         }
     }
     return sum;
-}
-
-/* Fortran interface: CSUM_(N, X, INCX) */
-FBR_EXPORT float _Complex csum_(const int *n_ptr, const float _Complex *x, const int *incx_ptr) {
-    return csum_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_csum(N, X, INCX) */
-float _Complex cblas_csum(int n, const float _Complex *x, int incx) {
-    return csum_ref(n, x, incx);
 }
 

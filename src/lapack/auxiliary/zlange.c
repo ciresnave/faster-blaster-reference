@@ -9,7 +9,7 @@
  * Computes the value of the one norm, Frobenius norm, infinity norm, or
  * the largest absolute value of any matrix element of a general complex matrix A.
  */
-FBR_EXPORT double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda) {
+double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda) {
     if (m <= 0 || n <= 0) {
         return 0.0;
     }

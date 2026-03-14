@@ -5,7 +5,8 @@
  */
 #include <blas_reference.h>
 
-void csscal_ref(int n, float alpha, float_complex *x, int incx) {
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_csscal(int n, float alpha, float_complex *x, int incx) {
     if (n <= 0 || alpha == 1.0f) return;
     
     if (incx == 1) {
@@ -21,9 +22,4 @@ void csscal_ref(int n, float alpha, float_complex *x, int incx) {
             ix += incx;
         }
     }
-}
-
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_csscal(int n, float alpha, float_complex *x, int incx) {
-    csscal_ref(n, alpha, x, incx);
 }

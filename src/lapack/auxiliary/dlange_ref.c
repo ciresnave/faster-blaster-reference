@@ -19,7 +19,7 @@
  * Returns:
  *  The norm value
  */
-FBR_EXPORT double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
+double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
     if (m < 0 || n < 0) {
         return -1.0;
     }

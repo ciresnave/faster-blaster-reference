@@ -3,8 +3,8 @@
 
 /* zdrot - Apply real plane rotation to complex vectors (double) */
 
-BLAS_L1_KERNEL
-static inline void zdrot_ref(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
+/* CBLAS wrapper: modern pass-by-value convention */
+FBR_EXPORT void cblas_zdrot(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
     int i, ix, iy;
     double_complex temp;
     if (n <= 0)
@@ -28,11 +28,6 @@ static inline void zdrot_ref(int n, double_complex *zx, int incx, double_complex
     }
 }
 
-/* CBLAS wrapper: modern pass-by-value convention */
-FBR_EXPORT void cblas_zdrot(int n, double_complex *zx, int incx, double_complex *zy, int incy, double c, double s) {
-    zdrot_ref(n, zx, incx, zy, incy, c, s);
-}
-
 FBR_EXPORT void zdrot_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy, const double *c, const double *s) {
-    zdrot_ref(*n, zx, *incx, zy, *incy, *c, *s);
+    cblas_zdrot(*n, zx, *incx, zy, *incy, *c, *s);
 }

@@ -21,7 +21,7 @@
  * @param y Output vector (n elements, modified in-place)
  * @param incy Stride for y
  */
-FBR_EXPORT __attribute__((noinline)) void ssbmv_ref(char uplo, int n, int k, float alpha, const float *a, int lda,
+BLAS_L2_KERNEL void ssbmv_ref(char uplo, int n, int k, float alpha, const float *a, int lda,
                                                     const float *x, int incx, float beta, float *y, int incy) {
     if (n <= 0)
         return;

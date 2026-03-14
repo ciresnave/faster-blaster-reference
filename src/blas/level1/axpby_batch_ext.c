@@ -98,7 +98,7 @@ FBR_EXPORT void saxpy_batch(int n, float alpha, const float *x, int incx, float 
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        saxpy_ref(n, alpha, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_saxpy(n, alpha, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -112,7 +112,7 @@ FBR_EXPORT void daxpy_batch(int n, double alpha, const double *x, int incx, doub
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        daxpy_ref(n, alpha, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_daxpy(n, alpha, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -172,7 +172,7 @@ FBR_EXPORT void saxpy_batch_strided(int n, float alpha, const float *x, int incx
     }
 
     for (int b = 0; b < batch_count; b++) {
-        saxpy_ref(n, alpha, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_saxpy(n, alpha, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 
@@ -184,7 +184,7 @@ FBR_EXPORT void daxpy_batch_strided(int n, double alpha, const double *x, int in
     }
 
     for (int b = 0; b < batch_count; b++) {
-        daxpy_ref(n, alpha, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_daxpy(n, alpha, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 
@@ -244,7 +244,7 @@ FBR_EXPORT void scopy_batch(int n, const float *x, int incx, float *y, int incy,
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        scopy_ref(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_scopy(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -258,7 +258,7 @@ FBR_EXPORT void dcopy_batch(int n, const double *x, int incx, double *y, int inc
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        dcopy_ref(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_dcopy(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -272,7 +272,7 @@ FBR_EXPORT void ccopy_batch(int n, const float _Complex *x, int incx, float _Com
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        ccopy_ref(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_ccopy(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -286,7 +286,7 @@ FBR_EXPORT void zcopy_batch(int n, const double _Complex *x, int incx, double _C
     long long step_y = (long long) n * (long long) fb_abs_int(incy);
 
     for (int b = 0; b < batch_count; b++) {
-        zcopy_ref(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
+        cblas_zcopy(n, x + ((long long)b * step_x), incx, y + ((long long)b * step_y), incy);
     }
 }
 
@@ -314,7 +314,7 @@ FBR_EXPORT void scopy_batch_strided(int n, const float *x, int incx, long long s
     }
 
     for (int b = 0; b < batch_count; b++) {
-        scopy_ref(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_scopy(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 
@@ -326,7 +326,7 @@ FBR_EXPORT void dcopy_batch_strided(int n, const double *x, int incx, long long 
     }
 
     for (int b = 0; b < batch_count; b++) {
-        dcopy_ref(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_dcopy(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 
@@ -338,7 +338,7 @@ FBR_EXPORT void ccopy_batch_strided(int n, const float _Complex *x, int incx, lo
     }
 
     for (int b = 0; b < batch_count; b++) {
-        ccopy_ref(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_ccopy(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 
@@ -350,7 +350,7 @@ FBR_EXPORT void zcopy_batch_strided(int n, const double _Complex *x, int incx, l
     }
 
     for (int b = 0; b < batch_count; b++) {
-        zcopy_ref(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
+        cblas_zcopy(n, x + ((long long)b * stride_x), incx, y + ((long long)b * stride_y), incy);
     }
 }
 

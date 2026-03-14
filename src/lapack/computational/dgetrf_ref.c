@@ -20,7 +20,7 @@
  *    3. Compute multipliers L[i,k] = A[i,k] / A[k,k]
  *    4. Update trailing submatrix using rank-1 update
  */
-FBR_EXPORT int dgetrf_ref(int m, int n, double *a, int lda, int *ipiv) {
+int dgetrf_ref(int m, int n, double *a, int lda, int *ipiv) {
     
     if (m < 0 || n < 0 || lda < (n > 1 ? n : 1)) {
         return 1;  /* Invalid dimensions */

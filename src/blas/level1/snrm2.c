@@ -17,6 +17,8 @@
 
 #include <blas_reference.h>
 
+FBR_EXPORT float cblas_snrm2(int n, const float *x, int incx);
+
 /**
  * Single precision Euclidean norm
  *
@@ -37,8 +39,28 @@
  * @note Final computation: scale * sqrt(ssq) is numerically stable
  * @note Stride can be negative for backward traversal
  */
-BLAS_L1_KERNEL
-float snrm2_ref(int n, const float *x, int incx) {
+
+/**
+ * Fortran77 calling convention wrapper
+ *
+ * @param n_ptr    Pointer to number of elements
+ * @param x        Input vector
+ * @param incx_ptr  Pointer to stride
+ * @return         Euclidean norm
+ */
+FBR_EXPORT float snrm2_(const int *n_ptr, const float *x, const int *incx_ptr) {
+    return cblas_snrm2(*n_ptr, x, *incx_ptr);
+}
+
+/**
+ * C99 CBLAS calling convention wrapper
+ *
+ * @param n     Number of elements
+ * @param x     Input vector
+ * @param incx  Stride
+ * @return      Euclidean norm
+ */
+FBR_EXPORT float cblas_snrm2(int n, const float *x, int incx) {
     if (n <= 0 || incx <= 0) {
         return 0.0F;
     }
@@ -67,29 +89,5 @@ float snrm2_ref(int n, const float *x, int incx) {
     }
 
     return scale * sqrtf(ssq);
-}
-
-/**
- * Fortran77 calling convention wrapper
- *
- * @param n_ptr    Pointer to number of elements
- * @param x        Input vector
- * @param incx_ptr  Pointer to stride
- * @return         Euclidean norm
- */
-FBR_EXPORT float snrm2_(const int *n_ptr, const float *x, const int *incx_ptr) {
-    return snrm2_ref(*n_ptr, x, *incx_ptr);
-}
-
-/**
- * C99 CBLAS calling convention wrapper
- *
- * @param n     Number of elements
- * @param x     Input vector
- * @param incx  Stride
- * @return      Euclidean norm
- */
-FBR_EXPORT float cblas_snrm2(int n, const float *x, int incx) {
-    return snrm2_ref(n, x, incx);
 }
 

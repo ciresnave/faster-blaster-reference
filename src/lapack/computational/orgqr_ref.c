@@ -152,7 +152,7 @@ FBR_EXPORT void orgqr_ref_(int *m, int *n, int *k,
 }
 
 /* orgqr_ref: no-underscore C alias for Fortran-convention orgqr_ref_ */
-FBR_EXPORT void orgqr_ref(int *m, int *n, int *k,
+void orgqr_ref(int *m, int *n, int *k,
              double _Complex *a, int *lda, const double _Complex *tau,
              double _Complex *work, int *lwork, int *info) {
     orgqr_ref_(m, n, k, a, lda, tau, work, lwork, info);

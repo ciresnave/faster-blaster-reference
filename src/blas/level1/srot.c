@@ -12,8 +12,11 @@
 /**
  * Single precision apply plane rotation (reference implementation)
  */
-BLAS_L1_KERNEL
-void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
+
+/**
+ * CBLAS-style wrapper for SROT
+ */
+FBR_EXPORT void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s) {
     if (n <= 0) return;
     
     if (incx == 1 && incy == 1) {
@@ -34,11 +37,4 @@ void srot_ref(int n, float *x, int incx, float *y, int incy, float c, float s) {
             iy += incy;
         }
     }
-}
-
-/**
- * CBLAS-style wrapper for SROT
- */
-FBR_EXPORT void cblas_srot(int n, float *x, int incx, float *y, int incy, float c, float s) {
-    srot_ref(n, x, incx, y, incy, c, s);
 }

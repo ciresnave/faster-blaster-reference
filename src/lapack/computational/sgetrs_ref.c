@@ -3,7 +3,7 @@
 /**
  * Forward declarations of BLAS operations
  */
-FBR_EXPORT void strsm_ref(char side, char uplo, char transa, char diag, int m, int n,
+void strsm_ref(char side, char uplo, char transa, char diag, int m, int n,
                float alpha, const float *a, int lda, float *b, int ldb);
 
 /**
@@ -26,7 +26,7 @@ FBR_EXPORT void strsm_ref(char side, char uplo, char transa, char diag, int m, i
  *   ipiv: pivot indices from SGETRF (1-indexed)
  *   b, ldb: RHS matrix B (input), solution X (output)
  */
-FBR_EXPORT int sgetrs_ref(char trans, int n, int nrhs, const float *a, int lda,
+int sgetrs_ref(char trans, int n, int nrhs, const float *a, int lda,
                const int *ipiv, float *b, int ldb) {
     
     if (n < 0 || nrhs < 0 || lda < (n > 1 ? n : 1) || ldb < (n > 1 ? n : 1)) {

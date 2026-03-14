@@ -3,7 +3,7 @@
 
 
 /* CLANGE - Complex single-precision general matrix norm */
-FBR_EXPORT float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, float *work) {
+float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, float *work) {
     int i, j;
     float scale, sum, max_val = 0.0F;
 

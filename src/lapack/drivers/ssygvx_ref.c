@@ -1,21 +1,21 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int slanhe_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
-FBR_EXPORT int slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
-FBR_EXPORT int spotrf_ref(char uplo, int n, float *a, int lda, int *info);
-FBR_EXPORT int strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
+int slanhe_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
+int slansy_ref(char norm, char uplo, int n, const float *a, int lda, float *work);
+int spotrf_ref(char uplo, int n, float *a, int lda, int *info);
+int strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
               float *b, int ldb);
-FBR_EXPORT int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
-FBR_EXPORT int sstebz_ref(char range, char order, int n, float vl, float vu, int il, int iu, float abstol, const float *d, const float *e, int *m, 
+int ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *tau, float *work, int lwork, int *info);
+int sstebz_ref(char range, char order, int n, float vl, float vu, int il, int iu, float abstol, const float *d, const float *e, int *m, 
                int *nsplit, float *w, int *iblock, int *isplit, float *work, int *iwork, int *info);
-FBR_EXPORT int sstein_ref(int n, const float *d, const float *e, int m, const float *w, const int *iblock, const int *isplit,
+int sstein_ref(int n, const float *d, const float *e, int m, const float *w, const int *iblock, const int *isplit,
                float *z, int ldz, float *work, int *iwork, int *ifail, int *info);
-FBR_EXPORT int sormtr_ref(char side, char uplo, char trans, int m, int n, float *a, int lda, const float *tau, float *c, int ldc,
+int sormtr_ref(char side, char uplo, char trans, int m, int n, float *a, int lda, const float *tau, float *c, int ldc,
                float *work, int lwork, int *info);
 
 /* SSYGVX - Generalized symmetric eigenvalue solver with range selection (single) */
-FBR_EXPORT int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int lda, float *b, int ldb, float vl, float vu,
+int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int lda, float *b, int ldb, float vl, float vu,
                int il, int iu, float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork, int *iwork, int *ifail, int *info)
 {
     int i, j, k;

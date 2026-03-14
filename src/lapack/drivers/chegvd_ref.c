@@ -1,16 +1,16 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
 /* Forward declarations */
-FBR_EXPORT int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
-FBR_EXPORT int ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda,
+int cpotrf_ref(char uplo, int n, float _Complex *a, int lda, int *info);
+int ctrsm_ref(char side, char uplo, char transa, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda,
               float _Complex *b, int ldb);
-FBR_EXPORT int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
-FBR_EXPORT int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
-FBR_EXPORT int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
+int chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e, float _Complex *tau, float _Complex *work, int lwork, int *info);
+int steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *work, int *info);
+int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a, int lda, const float _Complex *tau,
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info);
 
 /* CHEGVD - Divide-and-conquer generalized hermitian eigenvalue solver (complex single) */
-FBR_EXPORT int chegvd_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int lda, float _Complex *b, int ldb, float *w,
+int chegvd_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int lda, float _Complex *b, int ldb, float *w,
                float _Complex *work, int lwork, float *rwork, int lrwork, int *iwork, int liwork, int *info)
 {
     int i, j, k;

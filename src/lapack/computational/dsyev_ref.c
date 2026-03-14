@@ -19,7 +19,7 @@
  * Returns:
  *  0 on success
  */
-FBR_EXPORT int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, double *w, double *z, int ldz) {
+int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, double *w, double *z, int ldz) {
     if (n < 0) {
         return -3;
     }

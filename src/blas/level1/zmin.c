@@ -1,10 +1,18 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_zmin(N, X, INCX) */
+FBR_EXPORT double cblas_zmin(int n, const double _Complex *x, int incx);
+
 /* ZMIN - Minimum magnitude element (complex double) */
 
-BLAS_L1_KERNEL
-static inline double zmin_ref(int n, const double _Complex *x, int incx) {
+/* Fortran interface: ZMIN_(N, X, INCX) */
+FBR_EXPORT double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
+    return cblas_zmin(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_zmin(N, X, INCX) */
+FBR_EXPORT double cblas_zmin(int n, const double _Complex *x, int incx) {
     if (n <= 0)
         return 0.0;
     
@@ -25,15 +33,5 @@ static inline double zmin_ref(int n, const double _Complex *x, int incx) {
         }
     }
     return min_mag;
-}
-
-/* Fortran interface: ZMIN_(N, X, INCX) */
-FBR_EXPORT double zmin_(const int *n_ptr, const double _Complex *x, const int *incx_ptr) {
-    return zmin_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_zmin(N, X, INCX) */
-FBR_EXPORT double cblas_zmin(int n, const double _Complex *x, int incx) {
-    return zmin_ref(n, x, incx);
 }
 

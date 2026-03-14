@@ -4,7 +4,7 @@
 /* Givens rotations: lartg_ref and latg1_ref — extracted from householder_givens_ref.c */
 
 /* SLARTG - Generate Givens rotation (single precision) */
-FBR_EXPORT void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
+void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
     /* Generate Givens rotation such that [cs sn] [f]   [r]
      *                                     [-sn cs] [g] = [0]
      */
@@ -39,7 +39,7 @@ FBR_EXPORT void slartg_ref(float f, float g, float *cs, float *sn, float *r) {
 }
 
 /* DLARTG - Generate Givens rotation (double precision) */
-FBR_EXPORT void dlartg_ref(double f, double g, double *cs, double *sn, double *r) {
+void dlartg_ref(double f, double g, double *cs, double *sn, double *r) {
     /* Generate Givens rotation such that [cs sn] [f]   [r]
      *                                     [-sn cs] [g] = [0]
      */
@@ -74,17 +74,17 @@ FBR_EXPORT void dlartg_ref(double f, double g, double *cs, double *sn, double *r
 }
 
 /* CLARTG - Generate Givens rotation complex single (Phase 5b) */
-FBR_EXPORT void clartg_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn, float _Complex *r) {
+void clartg_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn, float _Complex *r) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* ZLARTG - Generate Givens rotation complex double (Phase 5b) */
-FBR_EXPORT void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn, double _Complex *r) {
+void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn, double _Complex *r) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* SLATG1 - Generate Givens rotation (single precision) */
-FBR_EXPORT void slatg1_ref(float f, float g, float *cs, float *sn) {
+void slatg1_ref(float f, float g, float *cs, float *sn) {
     /* Simple Givens rotation without scaling (single precision) */
     float r = sqrtf(f*f + g*g);
     if (r == 0.0f) {
@@ -97,7 +97,7 @@ FBR_EXPORT void slatg1_ref(float f, float g, float *cs, float *sn) {
 }
 
 /* DLATG1 - Generate Givens rotation (double precision) */
-FBR_EXPORT void dlatg1_ref(double f, double g, double *cs, double *sn) {
+void dlatg1_ref(double f, double g, double *cs, double *sn) {
     /* Simple Givens rotation without scaling (double precision) */
     double r = sqrt(f*f + g*g);
     if (r == 0.0) {
@@ -110,12 +110,12 @@ FBR_EXPORT void dlatg1_ref(double f, double g, double *cs, double *sn) {
 }
 
 /* CLATG1 - Generate Givens rotation complex single (Phase 5b) */
-FBR_EXPORT void clatg1_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn) {
+void clatg1_ref(float _Complex f, float _Complex g, float *cs, float _Complex *sn) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 
 /* ZLATG1 - Generate Givens rotation complex double (Phase 5b) */
-FBR_EXPORT void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn) {
+void zlatg1_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
 

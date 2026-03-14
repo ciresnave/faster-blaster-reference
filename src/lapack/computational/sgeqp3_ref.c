@@ -6,9 +6,9 @@
 /**
  * Forward declarations of GEQRF and LARF
  */
-FBR_EXPORT int sgeqrf_ref(int m, int n, float *a, int lda, float *tau);
+int sgeqrf_ref(int m, int n, float *a, int lda, float *tau);
 
-FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
+void slarf_ref(char side, char trans, int m, int n,
                const float *v, int incv, float tau,
                float *c, int ldc);
 
@@ -34,7 +34,7 @@ FBR_EXPORT void slarf_ref(char side, char trans, int m, int n,
  *    - Apply to remaining columns
  *    - Update norms
  */
-FBR_EXPORT int sgeqp3_ref(int m, int n, float *a, int lda,
+int sgeqp3_ref(int m, int n, float *a, int lda,
                 int *jpvt, float *tau) {
     
     if (m < 0 || n < 0 || lda < (m > 1 ? m : 1)) { return 1; }

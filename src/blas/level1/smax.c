@@ -1,10 +1,18 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+/* CBLAS interface: cblas_smax(N, X, INCX) */
+FBR_EXPORT float cblas_smax(int n, const float *x, int incx);
+
 /* SMAX - Maximum element (single precision) */
 
-BLAS_L1_KERNEL
-static inline float smax_ref(int n, const float *x, int incx) {
+/* Fortran interface: SMAX_(N, X, INCX) */
+FBR_EXPORT float smax_(const int *n_ptr, const float *x, const int *incx_ptr) {
+    return cblas_smax(*n_ptr, x, *incx_ptr);
+}
+
+/* CBLAS interface: cblas_smax(N, X, INCX) */
+FBR_EXPORT float cblas_smax(int n, const float *x, int incx) {
     if (n <= 0)
         return 0.0F;
     
@@ -23,15 +31,5 @@ static inline float smax_ref(int n, const float *x, int incx) {
         }
     }
     return max_val;
-}
-
-/* Fortran interface: SMAX_(N, X, INCX) */
-FBR_EXPORT float smax_(const int *n_ptr, const float *x, const int *incx_ptr) {
-    return smax_ref(*n_ptr, x, *incx_ptr);
-}
-
-/* CBLAS interface: cblas_smax(N, X, INCX) */
-FBR_EXPORT float cblas_smax(int n, const float *x, int incx) {
-    return smax_ref(n, x, incx);
 }
 

@@ -1,6 +1,7 @@
 #include <blas_reference.h>
 /* dranges - Double precision range statistics (min, max, range) */
-static inline void dranges_ref(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
+
+FBR_EXPORT void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
     if (n <= 0) {
         *minval = DBL_MAX;
         *maxval = -DBL_MAX;
@@ -30,10 +31,6 @@ static inline void dranges_ref(int n, const double *x, int incx, double *minval,
     *range = *maxval - *minval;
 }
 
-FBR_EXPORT void cblas_dranges(int n, const double *x, int incx, double *minval, double *maxval, double *range) {
-    dranges_ref(n, x, incx, minval, maxval, range);
-}
-
 FBR_EXPORT void dranges_(const int *n, const double *x, const int *incx, double *minval, double *maxval, double *range_val) {
-    dranges_ref(*n, x, *incx, minval, maxval, range_val);
+    cblas_dranges(*n, x, *incx, minval, maxval, range_val);
 }
