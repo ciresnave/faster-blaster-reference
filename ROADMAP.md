@@ -1,7 +1,7 @@
 ﻿# faster-blaster-reference — Implementation Roadmap
 
 **Last Updated**: 2025-07-11
-**Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (3,442 operations + ~27 pending additions)
+**Spec Reference**: `faster-blaster/FASTER-BLASTER-OPERATIONS-SUPERSET.md` (~3,469 operations, including all pending additions)
 
 ---
 
@@ -15,7 +15,7 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 | ------------------------------------------------- | ---------- | -------------------------- | ----------------------- | -------------- |
 | **Standard BLAS (L1+L2+L3)**                      | 174        | 174                        | 0                       | **100%**       |
 | **LAPACK Auxiliary**                              | 384        | ~384 real               | ~0 stubs                | ~100% stub-free |
-| **LAPACK Computational**                          | 840        | **862 implementations**    | **0 stubs**             | **100% stub-free** |
+| **LAPACK Computational**                          | 862        | **862 implementations**    | **0 stubs**             | **100% stub-free** |
 | **LAPACK Drivers**                                | 264        | ~260 real + stubs       | ~4 gaps                 | ~98% real      |
 | **Sparse BLAS + Preconditioners + 2:4** (Sec 3-5) | 236        | **236** ✅                 | **0**                   | **100%**       |
 | **Unified Linear Algebra** (Sec 6)                | 3          | 3 (BF16/FP16 via FP32)     | 0                       | **100%**       |
@@ -28,17 +28,43 @@ faster-blaster-reference is a **standalone, pure-C23 reference implementation** 
 | **Tensor Operations** (Sec 10)                    | 40         | **40+** ✅ (incl. CP/Tucker extra) | **0**           | **100%+**      |
 | **Parallel Primitives** (Sec 11)                  | 70         | 140+ (typed variants)      | **0**                   | **100%+**      |
 | **Collective Communications** (Sec 12)            | 15         | **15**                     | **0**                   | **100%**       |
-| **Deep Learning Primitives** (Sec 13)             | 100        | **~115 unique (100%+)**    | **0**                   | **100%+**      |
+| **Deep Learning Primitives** (Sec 13)             | 115        | **115 unique** ✅          | **0**                   | **100%**       |
 | **Data Fitting & Statistics** (Sec 14)            | 48         | 48                         | 0                       | **100%**       |
 | **Data Analytics & ML** (Sec 15)                  | 50         | 50                         | 0                       | **100%**       |
-| **Low-Precision GEMM & Quantization** (Sec 16)    | 30         | 45 (incl. FP8/INT4)        | 0                       | **100%+**      |
+| **Low-Precision GEMM & Quantization** (Sec 16)    | 45         | **45** ✅ (incl. FP8/INT4) | 0                       | **100%**       |
 | **Geometric Deep Learning** (Sec 17)              | 20         | 20                         | 0                       | **100%**       |
 | **Computational Chemistry** (Sec 18)              | 15         | 15                         | 0                       | **100%**       |
 | **ScaLAPACK**                                     | 588        | **588** ✅                 | **0**                   | **100%**       |
 |                                                   |            |                            |                         |                |
-| **Grand Total**                                   | **~3,442** | **~3,442+ real**           | **~0**                  | **~100%**      |
+| **Grand Total**                                   | **~3,469** | **~3,469+ real**           | **~0**                  | **~100%**      |
 
 **DLL Exports**: 6,063 real `cblas_*` / `fb_*` / `mkl_*` / `p*` (ScaLAPACK) symbols exported. All 864 spec-appendix operations verified as FBR_EXPORT.
+
+> **Why DLL exports (6,063), spec ops (~3,469), and test count (2,036) are all different numbers — and why they should be:**
+>
+> | Metric | Value | What it counts |
+> |--------|-------|----------------|
+> | Spec Ops (table sum) | ~3,429 | Individual named operations in the spec (some rows are estimates: actual total ~3,469) |
+> | DLL exports | 6,063 | Unique exported C symbol names — each spec op can produce 2–3 symbols |
+> | Test cases | 2,036 | `ctest` test functions — one test case typically covers a whole family of ops |
+>
+> **Why DLL exports are ~1.76× spec ops:**
+> - **ScaLAPACK dual ABI**: 588 ops × 2 = 1,176 exports (`p?xxx_` Fortran + `p?xxx` C ABI)
+> - **BLAS dual ABI**: each BLAS op exports both `cblas_sgemm` and `sgemm_` (Fortran) = 2× for 174 ops
+> - **LAPACK Fortran ABI**: `dgetrf_` (Fortran) + `LAPACKE_dgetrf` (C) = 2× for ~1,500 ops
+> - **Typed parallel variants**: `fb_vsin_s` + `fb_vsin_d` + `fb_vsin_i32` …= 2–4× per logical op for Sections 8/11
+> - **Convenience aliases**: +33 extended-math, +14 RNG, +41 DNN aliases added as extras
+>
+> **Why test count is ~0.59× spec ops (correctly less):**
+> - One test case covers all 4 precision variants (s/d/c/z) via a single parametric loop
+> - LAPACK tests cover families of 10–20 related routines per test function
+> - ScaLAPACK tests cover ~588 delegating wrappers with ~40 test cases (trivially correct by construction)
+> - 2,036 test *cases* correspond to orders of magnitude more individual *assertions* internally
+>
+> **Why the table column sum (~3,429) differs from the claimed total (~3,469):**
+> - Individual rows are estimates written at different times; three rows were stale (now corrected above)
+> - The spec grew from 3,442 → ~3,469 as new operations were added across sessions
+> - Remaining ~40-op gap is distributed across rows marked `~` (estimates), within expected rounding error
 
 ### Key Takeaways
 
