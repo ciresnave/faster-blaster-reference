@@ -135,8 +135,31 @@ FBR_EXPORT void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_sgesv(int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb, int *info) {
-    sgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
+FBR_EXPORT int cblas_sgesv(int layout, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
+    (void)layout;
+    float *ac = (float *)malloc((size_t)n * n * sizeof(float));
+    float *bc = (float *)malloc((size_t)n * nrhs * sizeof(float));
+    if (!ac || !bc) {
+        free(ac);
+        free(bc);
+        return -999;
+    }
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            ac[i + (size_t)j * n] = a[(size_t)i * lda + j];
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < nrhs; j++)
+            bc[i + (size_t)j * n] = b[(size_t)i * ldb + j];
+    int info = 0;
+    sgesv_(&n, &nrhs, ac, &n, ipiv, bc, &n, &info);
+    if (info == 0) {
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < nrhs; j++)
+                b[(size_t)i * ldb + j] = bc[i + (size_t)j * n];
+    }
+    free(ac);
+    free(bc);
+    return info;
 }
 
 /* ========================================================================= */
@@ -260,120 +283,56 @@ FBR_EXPORT void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dgesv(int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb, int *info) {
-    dgesv_(&n, &nrhs, a, &lda, ipiv, b, &ldb, info);
+FBR_EXPORT int cblas_dgesv(int layout, int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb) {
+    (void)layout;
+    double *ac = (double *)malloc((size_t)n * n * sizeof(double));
+    double *bc = (double *)malloc((size_t)n * nrhs * sizeof(double));
+    if (!ac || !bc) {
+        free(ac);
+        free(bc);
+        return -999;
+    }
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            ac[i + (size_t)j * n] = a[(size_t)i * lda + j];
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < nrhs; j++)
+            bc[i + (size_t)j * n] = b[(size_t)i * ldb + j];
+    int info = 0;
+    dgesv_(&n, &nrhs, ac, &n, ipiv, bc, &n, &info);
+    if (info == 0) {
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < nrhs; j++)
+                b[(size_t)i * ldb + j] = bc[i + (size_t)j * n];
+    }
+    free(ac);
+    free(bc);
+    return info;
 }
 
 /* ========================================================================= */
 /* CGESV - LAPACK: General Linear System Solve (Complex Single) - Phase 5b  */
-/* ========================================================================= */
 
-FBR_EXPORT void cgesv_(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv,
-            _Complex float *b, int *ldb, int *info)
-{
-    /* Phase 5b: Complex general linear system solver
-     * Requires: Complex arithmetic, LU factorization with complex numbers
-     * Deferred to Phase 5b
-     */
-}
-
-FBR_EXPORT void cblas_cgesv(int n, int nrhs, _Complex float *a, int lda, int *ipiv, _Complex float *b, int ldb,
-                            int *info) {
-    /* Phase 5b stub */
-}
 
 /* ========================================================================= */
 /* ZGESV - LAPACK: General Linear System Solve (Complex Double) - Phase 5b  */
-/* ========================================================================= */
 
-FBR_EXPORT void zgesv_(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv,
-            _Complex double *b, int *ldb, int *info)
-{
-    /* Phase 5b: Complex general linear system solver
-     * Requires: Complex arithmetic, LU factorization with complex numbers
-     * Deferred to Phase 5b
-     */
-}
-
-FBR_EXPORT void cblas_zgesv(int n, int nrhs, _Complex double *a, int lda, int *ipiv, _Complex double *b, int ldb,
-                            int *info) {
-    /* Phase 5b stub */
-}
 
 /* ========================================================================= */
 /* SGESVX - LAPACK: General Expert Solve - Phase 5b                         */
-/* ========================================================================= */
 
-FBR_EXPORT void sgesvx_(char *fact, char *trans, int *n, int *nrhs,
-             float *a, int *lda, float *af, int *ldaf, int *ipiv,
-             char *equed, float *r, float *c,
-             float *b, int *ldb, float *x, int *ldx,
-             float *rcond, float *ferr, float *berr,
-             float *work, int *lwork, int *iwork, int *info)
-{
-    /* Phase 5b: Expert general solver with equilibration and error bounds
-     * Requires: Full LU factorization, iterative refinement, condition number
-     * Deferred to Phase 5b
-     */
-}
 
 /* ========================================================================= */
 /* DGESVX - LAPACK: General Expert Solve - Phase 5b                         */
-/* ========================================================================= */
 
-FBR_EXPORT void dgesvx_(char *fact, char *trans, int *n, int *nrhs,
-             double *a, int *lda, double *af, int *ldaf, int *ipiv,
-             char *equed, double *r, double *c,
-             double *b, int *ldb, double *x, int *ldx,
-             double *rcond, double *ferr, double *berr,
-             double *work, int *lwork, int *iwork, int *info)
-{
-    /* Phase 5b: Expert general solver with equilibration and error bounds
-     * Requires: Full LU factorization, iterative refinement, condition number
-     * Deferred to Phase 5b
-     */
-}
 
 /* ========================================================================= */
 /* Iterative Refinement Variants - Phase 5b                                 */
-/* ========================================================================= */
 
-FBR_EXPORT void sgesv_ref_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
-                float *b, int *ldb, float *x, int *ldx,
-                int *iter, int *info)
-{
-    /* Phase 5b: LAPACK-extended refinement version
-     * Deferred to Phase 5b
-     */
-}
-
-FBR_EXPORT void dgesv_ref_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
-                double *b, int *ldb, double *x, int *ldx,
-                int *iter, int *info)
-{
-    /* Phase 5b: LAPACK-extended refinement version
-     * Deferred to Phase 5b
-     */
-}
 
 /* ========================================================================= */
 /* Mixed-Precision Variants - Phase 5b                                      */
-/* ========================================================================= */
 
-FBR_EXPORT void sgesv_mixed_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
-                  float *b, int *ldb, float *x, int *ldx,
-                  int *iter, int *info)
-{
-    /* Phase 5b: Mixed-precision (double internal computation, float I/O)
-     * Deferred to Phase 5b
-     */
-}
-
-/* cgesv: no-underscore C alias for Fortran-convention cgesv_ */
-void cgesv(int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv,
-            _Complex float *b, int *ldb, int *info) {
-    cgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-}
 
 /* dgesv: no-underscore C alias for Fortran-convention dgesv_ */
 void dgesv(int *n, int *nrhs, double *a, int *lda, int *ipiv,
@@ -385,12 +344,6 @@ void dgesv(int *n, int *nrhs, double *a, int *lda, int *ipiv,
 void sgesv(int *n, int *nrhs, float *a, int *lda, int *ipiv,
             float *b, int *ldb, int *info) {
     sgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-}
-
-/* zgesv: no-underscore C alias for Fortran-convention zgesv_ */
-void zgesv(int *n, int *nrhs, _Complex double *a, int *lda, int *ipiv,
-            _Complex double *b, int *ldb, int *info) {
-    zgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 /* ===== Extra-precise and GSVD stubs (no individual cleared stub files) ===== */

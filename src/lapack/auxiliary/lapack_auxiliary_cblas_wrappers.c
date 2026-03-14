@@ -171,19 +171,6 @@ FBR_EXPORT void cblas_cgbmvx(void) {
     cgbmvx();
 }
 
-/* cgelsy */
-/* Forward declaration */
-extern void cgelsy(int *m, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *jpvt, float _Complex *rcond, int *rank, float _Complex *work, int *lwork, int *info);
-FBR_EXPORT void cblas_cgelsy(int m, int n, int nrhs, float _Complex *a, int lda, float _Complex *b, int ldb, int *jpvt, float _Complex *rcond, int *rank, float _Complex *work, int lwork, int *info) {
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    int _lwork = lwork;
-    cgelsy(&_m, &_n, &_nrhs, a, &_lda, b, &_ldb, jpvt, rcond, rank, work, &_lwork, info);
-}
-
 /* cla_gbamv */
 /* Forward declaration */
 extern void cla_gbamv(int *trans, int *m, int *n, int *kl, int *ku, float *alpha, float _Complex *ab, int *ldab, float _Complex *x, int *incx, float *beta, float *y, int *incy);
@@ -671,34 +658,6 @@ extern void dgbmvx(int *n, int *info);
 FBR_EXPORT void cblas_dgbmvx(int n, int *info) {
     int _n = n;
     dgbmvx(&_n, info);
-}
-
-/* dgels */
-/* Forward declaration */
-extern void dgels(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work, int *lwork, int *info);
-FBR_EXPORT void cblas_dgels(char trans, int m, int n, int nrhs, double *a, int lda, double *b, int ldb, double *work, int lwork, int *info) {
-    char _trans = trans;
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    int _lwork = lwork;
-    dgels(&_trans, &_m, &_n, &_nrhs, a, &_lda, b, &_ldb, work, &_lwork, info);
-}
-
-/* dgelsy */
-/* Forward declaration */
-extern void dgelsy(int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *jpvt, double *rcond, int *rank, double *work, int *lwork, int *info);
-FBR_EXPORT void cblas_dgelsy(int m, int n, int nrhs, double *a, int lda, double *b, int ldb, int *jpvt, double rcond, int *rank, double *work, int lwork, int *info) {
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    double _rcond = rcond;
-    int _lwork = lwork;
-    dgelsy(&_m, &_n, &_nrhs, a, &_lda, b, &_ldb, jpvt, &_rcond, rank, work, &_lwork, info);
 }
 
 /* dla_gbamv */
@@ -1304,34 +1263,6 @@ FBR_EXPORT void cblas_sgbmvx(int n, int *info) {
     sgbmvx(&_n, info);
 }
 
-/* sgels */
-/* Forward declaration */
-extern void sgels(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work, int *lwork, int *info);
-FBR_EXPORT void cblas_sgels(char trans, int m, int n, int nrhs, float *a, int lda, float *b, int ldb, float *work, int lwork, int *info) {
-    char _trans = trans;
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    int _lwork = lwork;
-    sgels(&_trans, &_m, &_n, &_nrhs, a, &_lda, b, &_ldb, work, &_lwork, info);
-}
-
-/* sgelsy */
-/* Forward declaration */
-extern void sgelsy(int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *jpvt, float *rcond, int *rank, float *work, int *lwork, int *info);
-FBR_EXPORT void cblas_sgelsy(int m, int n, int nrhs, float *a, int lda, float *b, int ldb, int *jpvt, float rcond, int *rank, float *work, int lwork, int *info) {
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    float _rcond = rcond;
-    int _lwork = lwork;
-    sgelsy(&_m, &_n, &_nrhs, a, &_lda, b, &_ldb, jpvt, &_rcond, rank, work, &_lwork, info);
-}
-
 /* sla_gbamv */
 /* Forward declaration */
 extern void sla_gbamv(int *trans, int *m, int *n, int *kl, int *ku, float *alpha, float *ab, int *ldab, float *x, int *incx, float *beta, float *y, int *incy);
@@ -1935,19 +1866,6 @@ FBR_EXPORT void cblas_zdrscl(int n, double *x, int incx, double *y, int incy, do
     int _incx = incx;
     int _incy = incy;
     zdrscl(&_n, x, &_incx, y, &_incy, c, s, incc);
-}
-
-/* zgelsy */
-/* Forward declaration */
-extern void zgelsy(int *m, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *jpvt, double _Complex *rcond, int *rank, double _Complex *work, int *lwork, int *info);
-FBR_EXPORT void cblas_zgelsy(int m, int n, int nrhs, double _Complex *a, int lda, double _Complex *b, int ldb, int *jpvt, double _Complex *rcond, int *rank, double _Complex *work, int lwork, int *info) {
-    int _m = m;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldb = ldb;
-    int _lwork = lwork;
-    zgelsy(&_m, &_n, &_nrhs, a, &_lda, b, &_ldb, jpvt, rcond, rank, work, &_lwork, info);
 }
 
 /* zla_gbamv */

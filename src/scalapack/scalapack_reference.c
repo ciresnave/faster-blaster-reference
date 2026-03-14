@@ -1722,23 +1722,7 @@ FBR_EXPORT void pdgesv_(int *n, int *nrhs, double *a, int *ia, int *ja, int *des
     dgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-FBR_EXPORT void pcgesv_(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
-             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *n;
-    int ldb = *n;
-    cgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
-}
-
-FBR_EXPORT void pzgesv_(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
-             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *n;
-    int ldb = *n;
-    zgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
-}
+/* pcgesv_ / pzgesv_ — removed (cgesv_/zgesv_ implementations deleted) */
 
 /* Positive Definite - POSV */
 FBR_EXPORT void psposv_(const char *uplo, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
@@ -1823,31 +1807,7 @@ FBR_EXPORT void pzgels_(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* Symmetric Eigenvalue - SYEV / HEEV */
-FBR_EXPORT void pssyev_(const char *jobz, const char *uplo, int *n,
-             float *a, int *ia, int *ja, int *desca,
-             float *w, float *z, int *iz, int *jz, int *descz,
-             float *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)iz; (void)jz; (void)descz;
-    int lda = *n;
-    ssyev_(jobz, uplo, n, a, &lda, w, work, lwork, info);
-    if (*jobz == 'V' || *jobz == 'v') {
-        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(float));
-    }
-}
-
-FBR_EXPORT void pdsyev_(const char *jobz, const char *uplo, int *n,
-             double *a, int *ia, int *ja, int *desca,
-             double *w, double *z, int *iz, int *jz, int *descz,
-             double *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)iz; (void)jz; (void)descz;
-    int lda = *n;
-    dsyev_(jobz, uplo, n, a, &lda, w, work, lwork, info);
-    if (*jobz == 'V' || *jobz == 'v') {
-        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(double));
-    }
-}
+/* pssyev_ / pdsyev_ — removed (ssyev_/dsyev_ implementations deleted) */
 
 FBR_EXPORT void pcheev_(const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
@@ -2162,13 +2122,7 @@ FBR_EXPORT void pzungqr_(int *m, int *n, int *k, double _Complex *a, int *ia, in
 }
 
 /* Reduction to Tridiagonal - SYTRD / HETRD */
-FBR_EXPORT void pssytrd_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
-              float *d, float *e, float *tau,
-              float *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    ssytrd_(uplo, n, a, &lda, d, e, tau, work, lwork, info);
-}
+/* pssytrd_ — removed (ssytrd_ implementation deleted) */
 
 FBR_EXPORT void pdsytrd_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
               double *d, double *e, double *tau,
@@ -3076,17 +3030,7 @@ FBR_EXPORT void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, in
     pzgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-/* psgerqf — RQ factorization */
-FBR_EXPORT void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
-              float *tau, float *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *m;
-    sgerqf_(m, n, a, &lda, tau, work, lwork, info);
-}
-FBR_EXPORT void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
-             float *tau, float *work, int *lwork, int *info) {
-    psgerqf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
-}
+/* psgerqf — removed (sgerqf_ implementation deleted) */
 
 FBR_EXPORT void pdgerqf_(int *m, int *n, double *a, int *ia, int *ja, int *desca,
               double *tau, double *work, int *lwork, int *info) {
@@ -3214,64 +3158,7 @@ FBR_EXPORT void pzgesdd(const char *jobz, int *m, int *n,
              vt, ivt, jvt, descvt, work, lwork, rwork, iwork, info);
 }
 
-/* psgesvx — expert LU solve with equilibration */
-FBR_EXPORT void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
-              float *a, int *ia, int *ja, int *desca,
-              float *af, int *iaf, int *jaf, int *descaf,
-              int *ipiv, char *equed, float *r, float *c,
-              float *b, int *ib, int *jb, int *descb,
-              float *x, int *ix, int *jx, int *descx,
-              float *rcond, float *ferr, float *berr,
-              float *work, int *iwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)iaf; (void)jaf; (void)descaf;
-    (void)ib; (void)jb; (void)descb;
-    (void)ix; (void)jx; (void)descx;
-    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
-    sgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
-            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
-}
-FBR_EXPORT void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
-             float *a, int *ia, int *ja, int *desca,
-             float *af, int *iaf, int *jaf, int *descaf,
-             int *ipiv, char *equed, float *r, float *c,
-             float *b, int *ib, int *jb, int *descb,
-             float *x, int *ix, int *jx, int *descx,
-             float *rcond, float *ferr, float *berr,
-             float *work, int *iwork, int *info) {
-    psgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
-             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
-             rcond, ferr, berr, work, iwork, info);
-}
-
-FBR_EXPORT void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
-              double *a, int *ia, int *ja, int *desca,
-              double *af, int *iaf, int *jaf, int *descaf,
-              int *ipiv, char *equed, double *r, double *c,
-              double *b, int *ib, int *jb, int *descb,
-              double *x, int *ix, int *jx, int *descx,
-              double *rcond, double *ferr, double *berr,
-              double *work, int *iwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)iaf; (void)jaf; (void)descaf;
-    (void)ib; (void)jb; (void)descb;
-    (void)ix; (void)jx; (void)descx;
-    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
-    dgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
-            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
-}
-FBR_EXPORT void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
-             double *a, int *ia, int *ja, int *desca,
-             double *af, int *iaf, int *jaf, int *descaf,
-             int *ipiv, char *equed, double *r, double *c,
-             double *b, int *ib, int *jb, int *descb,
-             double *x, int *ix, int *jx, int *descx,
-             double *rcond, double *ferr, double *berr,
-             double *work, int *iwork, int *info) {
-    pdgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf,
-             ipiv, equed, r, c, b, ib, jb, descb, x, ix, jx, descx,
-             rcond, ferr, berr, work, iwork, info);
-}
+/* psgesvx_ / psgesvx / pdgesvx_ / pdgesvx — removed (sgesvx_/dgesvx_ implementations deleted) */
 
 FBR_EXPORT void pcgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
@@ -4386,32 +4273,7 @@ FBR_EXPORT void pzsysv(const char *uplo, int *n, int *nrhs,
     pzsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-/* pssytrf — symmetric indefinite factorization */
-FBR_EXPORT void pssytrf_(const char *uplo, int *n,
-              float *a, int *ia, int *ja, int *desca,
-              int *ipiv, float *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    ssytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
-}
-FBR_EXPORT void pssytrf(const char *uplo, int *n,
-             float *a, int *ia, int *ja, int *desca,
-             int *ipiv, float *work, int *lwork, int *info) {
-    pssytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
-}
-
-FBR_EXPORT void pdsytrf_(const char *uplo, int *n,
-              double *a, int *ia, int *ja, int *desca,
-              int *ipiv, double *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    dsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
-}
-FBR_EXPORT void pdsytrf(const char *uplo, int *n,
-             double *a, int *ia, int *ja, int *desca,
-             int *ipiv, double *work, int *lwork, int *info) {
-    pdsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
-}
+/* pssytrf_ / pssytrf / pdsytrf_ / pdsytrf — removed (ssytrf_/dsytrf_ implementations deleted) */
 
 FBR_EXPORT void pchetrf_(const char *uplo, int *n,
               float _Complex *a, int *ia, int *ja, int *desca,
@@ -4466,34 +4328,7 @@ FBR_EXPORT void pzsytrf(const char *uplo, int *n,
     pzsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-/* pssytrs — symmetric indefinite triangular solve */
-FBR_EXPORT void pssytrs_(const char *uplo, int *n, int *nrhs,
-              float *a, int *ia, int *ja, int *desca,
-              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *n; int ldb = *n;
-    ssytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
-}
-FBR_EXPORT void pssytrs(const char *uplo, int *n, int *nrhs,
-             float *a, int *ia, int *ja, int *desca,
-             int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
-    pssytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
-}
-
-FBR_EXPORT void pdsytrs_(const char *uplo, int *n, int *nrhs,
-              double *a, int *ia, int *ja, int *desca,
-              int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *n; int ldb = *n;
-    dsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
-}
-FBR_EXPORT void pdsytrs(const char *uplo, int *n, int *nrhs,
-             double *a, int *ia, int *ja, int *desca,
-             int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
-    pdsytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
-}
+/* pssytrs / pdsytrs — removed (ssytrs_/dsytrs_ implementations deleted) */
 
 FBR_EXPORT void pchetrs_(const char *uplo, int *n, int *nrhs,
               float _Complex *a, int *ia, int *ja, int *desca,
@@ -5480,11 +5315,7 @@ FBR_EXPORT void pcgerfs(const char *trans, int *n, int *nrhs,
     pcgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, iwork, liwork, info);
 }
 
-/* pcgesv: no-underscore C alias for Fortran-convention pcgesv_ */
-FBR_EXPORT void pcgesv(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
-             float _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    pcgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
-}
+/* pcgesv — removed (pcgesv_ implementation deleted) */
 
 /* pcgesvd: no-underscore C alias for Fortran-convention pcgesvd_ */
 FBR_EXPORT void pcgesvd(const char *jobu, const char *jobvt, int *m, int *n,
@@ -5754,13 +5585,7 @@ FBR_EXPORT void pdswap(int *n, double *x, int *ix, int *jx, int *descx, int *inc
     pdswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
-/* pdsyev: no-underscore C alias for Fortran-convention pdsyev_ */
-FBR_EXPORT void pdsyev(const char *jobz, const char *uplo, int *n,
-             double *a, int *ia, int *ja, int *desca,
-             double *w, double *z, int *iz, int *jz, int *descz,
-             double *work, int *lwork, int *info) {
-    pdsyev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, info);
-}
+/* pdsyev — removed (pdsyev_ implementation deleted) */
 
 /* pdsymm: no-underscore C alias for Fortran-convention pdsymm_ */
 FBR_EXPORT void pdsymm(const char *side, const char *uplo, int *m, int *n,
@@ -6001,13 +5826,7 @@ FBR_EXPORT void psswap(int *n, float *x, int *ix, int *jx, int *descx, int *incx
     psswap_(n, x, ix, jx, descx, incx, y, iy, jy, descy, incy);
 }
 
-/* pssyev: no-underscore C alias for Fortran-convention pssyev_ */
-FBR_EXPORT void pssyev(const char *jobz, const char *uplo, int *n,
-             float *a, int *ia, int *ja, int *desca,
-             float *w, float *z, int *iz, int *jz, int *descz,
-             float *work, int *lwork, int *info) {
-    pssyev_(jobz, uplo, n, a, ia, ja, desca, w, z, iz, jz, descz, work, lwork, info);
-}
+/* pssyev — removed (pssyev_ implementation deleted) */
 
 /* pssymm: no-underscore C alias for Fortran-convention pssymm_ */
 FBR_EXPORT void pssymm(const char *side, const char *uplo, int *m, int *n,
@@ -6055,12 +5874,7 @@ FBR_EXPORT void pssyrk(const char *uplo, const char *trans, int *n, int *k,
     pssyrk_(uplo, trans, n, k, alpha, a, ia, ja, desca, beta, c, ic, jc, descc);
 }
 
-/* pssytrd: no-underscore C alias for Fortran-convention pssytrd_ */
-FBR_EXPORT void pssytrd(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
-              float *d, float *e, float *tau,
-              float *work, int *lwork, int *info) {
-    pssytrd_(uplo, n, a, ia, ja, desca, d, e, tau, work, lwork, info);
-}
+/* pssytrd — removed (pssytrd_ implementation deleted) */
 
 /* pstrmm: no-underscore C alias for Fortran-convention pstrmm_ */
 FBR_EXPORT void pstrmm(const char *side, const char *uplo, const char *trans, const char *diag,
@@ -6161,11 +5975,7 @@ FBR_EXPORT void pzgerfs(const char *trans, int *n, int *nrhs,
     pzgerfs_(trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv, b, ib, jb, descb, x, ix, jx, descx, ferr, berr, work, lwork, rwork, iwork, liwork, info);
 }
 
-/* pzgesv: no-underscore C alias for Fortran-convention pzgesv_ */
-FBR_EXPORT void pzgesv(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
-             double _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    pzgesv_(n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
-}
+/* pzgesv — removed (pzgesv_ implementation deleted) */
 
 /* pzgesvd: no-underscore C alias for Fortran-convention pzgesvd_ */
 FBR_EXPORT void pzgesvd(const char *jobu, const char *jobvt, int *m, int *n,

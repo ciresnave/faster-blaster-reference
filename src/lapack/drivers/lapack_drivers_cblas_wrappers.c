@@ -120,13 +120,6 @@ int dpptrs_ref(char uplo, int n, int nrhs, const double *ap, double *b, int ldb)
 int cpptrs_ref(char uplo, int n, int nrhs, const float _Complex *ap, float _Complex *b, int ldb);
 int zpptrs_ref(char uplo, int n, int nrhs, const double _Complex *ap, double _Complex *b, int ldb);
 
-/* === Wrappers === */
-
-FBR_EXPORT int cblas_cggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float_complex *a, int lda, float_complex *b, int ldb, float *alpha, float *beta, float_complex *u, int ldu, float_complex *v, int ldv, float_complex *q, int ldq, float_complex *work, int lwork, float *rwork, int *iwork, int *info) {
-    (void)layout;
-    if (info) *info = -999;  /* CGGSVD: not yet implemented */
-    return -1;
-}
 
 FBR_EXPORT int cblas_clacn2(int layout, int n, float_complex *v, float_complex *x, int *isgn, float *est, int *kase, int *iseed) {
     (void)layout;
@@ -166,12 +159,6 @@ FBR_EXPORT int cblas_clascl(int layout, char type, int kl, int ku, float cfrom, 
 FBR_EXPORT void cblas_clatg1(int layout, float_complex f, float_complex g, float *cs, float_complex *sn) {
     (void)layout;
     clatg1_ref(f, g, cs, sn);
-}
-
-FBR_EXPORT int cblas_dggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double *a, int lda, double *b, int ldb, double *alpha, double *beta, double *u, int ldu, double *v, int ldv, double *q, int ldq, double *work, int lwork, double *rwork, int *iwork, int *info) {
-    (void)layout;
-    if (info) *info = -999;  /* DGGSVD: not yet implemented */
-    return -1;
 }
 
 FBR_EXPORT int cblas_dlacn2(int layout, int n, double *v, double *x, int *isgn, double *est, int *kase, int *iseed) {
@@ -240,12 +227,6 @@ FBR_EXPORT int cblas_lsame(int layout, char ca, char cb) {
     return lsame_ref(ca, cb);
 }
 
-FBR_EXPORT int cblas_sggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, float *a, int lda, float *b, int ldb, float *alpha, float *beta, float *u, int ldu, float *v, int ldv, float *q, int ldq, float *work, int lwork, float *rwork, int *iwork, int *info) {
-    (void)layout;
-    if (info) *info = -999;  /* SGGSVD: not yet implemented */
-    return -1;
-}
-
 FBR_EXPORT int cblas_slacn2(int layout, int n, float *v, float *x, int *isgn, float *est, int *kase, int *iseed) {
     (void)layout;
     return slacn2_ref(n, v, x, isgn, est, kase, iseed);
@@ -300,12 +281,6 @@ FBR_EXPORT void cblas_slasrt(int layout, char id, int n, float *d) {
 FBR_EXPORT void cblas_slatg1(int layout, float f, float g, float *cs, float *sn) {
     (void)layout;
     slatg1_ref(f, g, cs, sn);
-}
-
-FBR_EXPORT int cblas_zggsvd(int layout, char jobu, char jobv, char jobq, int m, int n, int p, int *k, int *l, double_complex *a, int lda, double_complex *b, int ldb, double *alpha, double *beta, double_complex *u, int ldu, double_complex *v, int ldv, double_complex *q, int ldq, double_complex *work, int lwork, double *rwork, int *iwork, int *info) {
-    (void)layout;
-    if (info) *info = -999;  /* ZGGSVD: not yet implemented */
-    return -1;
 }
 
 FBR_EXPORT int cblas_zlacn2(int layout, int n, double_complex *v, double_complex *x, int *isgn, double *est, int *kase, int *iseed) {
@@ -431,6 +406,58 @@ FBR_EXPORT int cblas_zheevd(int layout, char jobz, int uplo, int n, double _Comp
     return zheevd_ref(jobz, fb_uplo_c(uplo), n, a, lda, w, work, lwork, info);
 }
 
+/* ===== LAPACKE_-style SYEVD/HEEVD wrappers ===================================
+ * LAPACKE standard: int layout, char jobz, char uplo ('U'/'L'), no workspace.
+ * Workspace allocated internally; only eigenvalues/vectors and return code.
+ * ============================================================================ */
+FBR_EXPORT int LAPACKE_ssyevd(int layout, char jobz, char uplo, int n, float *a, int lda, float *w) {
+    (void)layout;
+    int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
+    float *work = (float *)malloc((size_t)lwork * sizeof(float));
+    if (!work)
+        return -1;
+    int info = 0;
+    ssyevd_ref(jobz, uplo, n, a, lda, w, work, lwork, &info);
+    free(work);
+    return info;
+}
+
+FBR_EXPORT int LAPACKE_dsyevd(int layout, char jobz, char uplo, int n, double *a, int lda, double *w) {
+    (void)layout;
+    int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
+    double *work = (double *)malloc((size_t)lwork * sizeof(double));
+    if (!work)
+        return -1;
+    int info = 0;
+    dsyevd_ref(jobz, uplo, n, a, lda, w, work, lwork, &info);
+    free(work);
+    return info;
+}
+
+FBR_EXPORT int LAPACKE_cheevd(int layout, char jobz, char uplo, int n, float _Complex *a, int lda, float *w) {
+    (void)layout;
+    int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
+    float _Complex *work = (float _Complex *)malloc((size_t)lwork * sizeof(float _Complex));
+    if (!work)
+        return -1;
+    int info = 0;
+    cheevd_ref(jobz, uplo, n, a, lda, w, work, lwork, &info);
+    free(work);
+    return info;
+}
+
+FBR_EXPORT int LAPACKE_zheevd(int layout, char jobz, char uplo, int n, double _Complex *a, int lda, double *w) {
+    (void)layout;
+    int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
+    double _Complex *work = (double _Complex *)malloc((size_t)lwork * sizeof(double _Complex));
+    if (!work)
+        return -1;
+    int info = 0;
+    zheevd_ref(jobz, uplo, n, a, lda, w, work, lwork, &info);
+    free(work);
+    return info;
+}
+
 /* -- SYEVX / HEEVX family -- */
 FBR_EXPORT int cblas_ssyevx(int layout, char jobz, char range, int uplo, int n, float *a, int lda, float vl, float vu,
                             int il, int iu, float abstol, int *m, float *w, float *z, int ldz, float *work, int lwork,
@@ -543,103 +570,96 @@ FBR_EXPORT void dsytri_(const char *uplo, const int *n, double *a, const int *ld
              const int *ipiv, double *work, int *info);
 
 /* -- sysv / hesv -- */
-FBR_EXPORT void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda, int *ipiv,
-                             float *b, int ldb, float *work, int *lwork, int *info) {
-    ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
-}
 
-FBR_EXPORT void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda, int *ipiv,
-                             double *b, int ldb, double *work, int *lwork, int *info) {
-    dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, lwork, info);
-}
-
-FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
-                             float _Complex *b, int ldb, float _Complex *work, int *lwork, int *info) {
-    (void)work;
-    (void)lwork;
-    int _info = 0;
-    if (info)
-        *info = 0;
-    /* Factor: A = L*D*L^H or U*D*U^H */
-    int factor_info = chetrf_ref(uplo, n, a, lda, ipiv);
-    if (factor_info != 0) {
-        if (info)
-            *info = factor_info;
-        return;
-    }
-    /* Solve using the factorization */
-    chetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
-    if (info)
-        *info = _info;
-}
-
-FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
-                             double _Complex *b, int ldb, double _Complex *work, int *lwork, int *info) {
-    (void)work;
-    (void)lwork;
-    int _info = 0;
-    if (info)
-        *info = 0;
-    /* Factor: A = L*D*L^H or U*D*U^H */
-    int factor_info = zhetrf_ref(uplo, n, a, lda, ipiv);
-    if (factor_info != 0) {
-        if (info)
-            *info = factor_info;
-        return;
-    }
-    /* Solve using the factorization */
-    zhetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
-    if (info)
-        *info = _info;
-}
 
 /* cblas_csysv / cblas_zsysv — complex symmetric (non-Hermitian) system solver */
-/* Backed by csytrf_ref / csytrs_ref and zsytrf_ref / zsytrs_ref in decomposition/ */
-int csytrf_ref(char uplo, int n, float _Complex *a, int lda, int *ipiv);
-int csytrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda,
-               const int *ipiv, float _Complex *b, int ldb, int *info);
-int zsytrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
-int zsytrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda,
-               const int *ipiv, double _Complex *b, int ldb, int *info);
 
-FBR_EXPORT void cblas_csysv(char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
-                             float _Complex *b, int ldb, float _Complex *work, int *lwork, int *info) {
-    (void)work;
-    (void)lwork;
-    int _info = 0;
-    if (info)
-        *info = 0;
-    /* Factor: A = L*D*L^T or U*D*U^T (symmetric, not Hermitian = no conjugate) */
-    int factor_info = csytrf_ref(uplo, n, a, lda, ipiv);
-    if (factor_info != 0) {
-        if (info)
-            *info = factor_info;
-        return;
-    }
-    /* Solve using the factorization */
-    csytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
-    if (info)
-        *info = _info;
+
+/* ===== LAPACKE_-style SYSV/HESV wrappers =====================================
+ * LAPACKE standard: int layout, char uplo, no workspace params, int return.
+ * The existing cblas_*sysv / cblas_*hesv wrappers are kept for compatibility.
+ * ============================================================================ */
+
+/* Forward declarations for real-precision ref implementations */
+extern int ssytrf_ref(char uplo, int n, float *a, int lda, int *ipiv);
+extern int ssytrs_ref(const char *uplo, int n, int nrhs, const float *a, int lda, const int *ipiv, float *b, int ldb,
+                      int *info);
+extern int dsytrf_ref(char uplo, int n, double *a, int lda, int *ipiv);
+extern int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda, const int *ipiv, double *b, int ldb,
+                      int *info);
+/* Forward declarations for complex symmetric ref implementations */
+extern int csytrf_ref(char uplo, int n, float _Complex *a, int lda, int *ipiv);
+extern int csytrs_ref(const char *uplo, int n, int nrhs, const float _Complex *a, int lda, const int *ipiv, float _Complex *b, int ldb, int *info);
+extern int zsytrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
+extern int zsytrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv, double _Complex *b, int ldb, int *info);
+/* Forward declarations for complex Hermitian ref implementations */
+extern int zhetrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
+extern int zhetrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv,
+                      double _Complex *b, int ldb, int *info);
+
+FBR_EXPORT int LAPACKE_ssysv(int layout, char uplo, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
+    (void)layout;
+    int info = ssytrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    ssytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
 }
 
-FBR_EXPORT void cblas_zsysv(char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
-                             double _Complex *b, int ldb, double _Complex *work, int *lwork, int *info) {
-    (void)work;
-    (void)lwork;
-    int _info = 0;
-    if (info)
-        *info = 0;
-    /* Factor: A = L*D*L^T or U*D*U^T */
-    int factor_info = zsytrf_ref(uplo, n, a, lda, ipiv);
-    if (factor_info != 0) {
-        if (info)
-            *info = factor_info;
-        return;
-    }
-    /* Solve using the factorization */
-    zsytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &_info);
-    if (info)
-        *info = _info;
+FBR_EXPORT int LAPACKE_dsysv(int layout, char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b,
+                             int ldb) {
+    (void)layout;
+    int info = dsytrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    dsytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
+}
+
+FBR_EXPORT int LAPACKE_chesv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+                             float _Complex *b, int ldb) {
+    (void)layout;
+    int info = chetrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    chetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
+}
+
+FBR_EXPORT int LAPACKE_zhesv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+                             double _Complex *b, int ldb) {
+    (void)layout;
+    int info = zhetrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    zhetrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
+}
+
+FBR_EXPORT int LAPACKE_csysv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+                             float _Complex *b, int ldb) {
+    (void)layout;
+    int info = csytrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    csytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
+}
+
+FBR_EXPORT int LAPACKE_zsysv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+                             double _Complex *b, int ldb) {
+    (void)layout;
+    int info = zsytrf_ref(uplo, n, a, lda, ipiv);
+    if (info != 0)
+        return info;
+    int info2 = 0;
+    zsytrs_ref(&uplo, n, nrhs, a, lda, ipiv, b, ldb, &info2);
+    return info2;
 }
 
 /* -- sytri / hetri -- */
@@ -734,89 +754,25 @@ FBR_EXPORT void cblas_cgbsv(int n, int kl, int ku, int nrhs,
 }
 
 /* cgbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cgbsvx(char fact, char trans, int n, int kl, int ku, int nrhs, float _Complex *ab, int ldab, float _Complex *afb, int ldafb, int *ipiv, char equed, float *r_vec, float *c_vec, float _Complex *b, int ldb, float _Complex *x, int *ldx, float rcond, float *ferr, float *berr, float _Complex *work, float *rwork, int *iwork, int *info) {
-    /* stub — underlying cgbsvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cgeesx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cgeesx(char* jobvs, char sort, void* select, char sense, int n, float _Complex* a, int lda, int* sdim, float _Complex* w, float _Complex* vs, int ldvs, float* rconde, float* rcondv, float _Complex* work, int lwork, float* rwork, int* bwork, int* info) {
-    /* stub — underlying cgeesx not compiled */
-    if (info) *info = -999;
-}
-
-
-/* cgelsd */
-FBR_EXPORT void cblas_cgelsd(int m, int n, int nrhs, float _Complex *a, int lda, float _Complex *b, int ldb,
-                              float *s, float rcond, int *rank, float _Complex *work, int lwork,
-                              float *rwork, int *iwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)rwork; (void)iwork;
-    if (info) *info = -999; /* stub */
-}
 
 
 /* cgesvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cgesvxx(int n, int *info) {
-    /* stub — underlying cgesvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cgges */
-/* Forward declaration */
-FBR_EXPORT void cblas_cgges(char* jobvsl, char* jobvsr, char sort, void* selctg, int n, float _Complex* a, int lda, float _Complex* b, int ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float _Complex* work, int lwork, float* rwork, int* bwork, int* info) {
-    /* stub — underlying cgges not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cggesx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cggesx(char* jobvsl, char* jobvsr, char sort, void* selctg, char sense, int n, float _Complex* a, int lda, float _Complex* b, int ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float* rconde, float* rcondv, float _Complex* work, int lwork, float* rwork, int* iwork, int liwork, int* bwork, int* info) {
-    /* stub — underlying cggesx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cggev */
-/* Forward declaration */
-FBR_EXPORT void cblas_cggev(char jobvl, char jobvr, int n, float _Complex* a, int lda, float _Complex* b, int ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int ldvl, float _Complex* vr, int ldvr, float _Complex* work, int lwork, float* rwork, int* info) {
-    /* stub — underlying cggev not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cggevx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cggevx(char balanc, char jobvl, char jobvr, char sense, int n, float _Complex* a, int lda, float _Complex* b, int ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int ldvl, float _Complex* vr, int ldvr, int ilo, int ihi, float* lscale, float* rscale, float* abnrm, float* bbnrm, float* rconde, float* rcondv, float _Complex* work, int lwork, float* rwork, int* iwork, int* bwork, int* info) {
-    /* stub — underlying cggevx not compiled */
-    if (info) *info = -999;
-}
 
-
-/* cggglm */
-FBR_EXPORT void cblas_cggglm(int n, int m, int p, float _Complex *a, int lda, float _Complex *b, int ldb,
-                              float _Complex *d, float _Complex *x, float _Complex *y,
-                              float _Complex *work, int lwork, int *info) {
-    (void)n; (void)m; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)d; (void)x; (void)y; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* cgglse */
-FBR_EXPORT void cblas_cgglse(int m, int n, int p, float _Complex *a, int lda, float _Complex *b, int ldb,
-                              float _Complex *c, float _Complex *d, float _Complex *x,
-                              float _Complex *work, int lwork, int *info) {
-    (void)m; (void)n; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)c; (void)d; (void)x; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
 
 /* cgtsv */
 FBR_EXPORT void cblas_cgtsv(int n, int nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *b, int ldb, int *info) {
@@ -870,11 +826,6 @@ FBR_EXPORT void cblas_cgtsv(int n, int nrhs, float _Complex *dl, float _Complex 
 
 
 /* cgtsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cgtsvx(char fact, char trans, int n, int nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int ldb, float _Complex *x, int *ldx, float rcond, float *ferr, float *berr, float _Complex *work, float *rwork, int *iwork, int *info) {
-    /* stub — underlying cgtsvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* chbev */
@@ -974,19 +925,9 @@ FBR_EXPORT void cblas_chbgvx(char jobz, char range, char uplo, int n, int *ka, i
 }
 
 /* cheevr */
-/* Forward declaration */
-FBR_EXPORT void cblas_cheevr(char jobz, char range, char uplo, int n, float _Complex *a, int lda, float *vl, float *vu, int il, int iu, float abstol, int m, float *w, float _Complex *z, int ldz, int *isuppz, float _Complex *work, int lwork, float *rwork, int lrwork, int *iwork, int liwork, int *info) {
-    /* stub — underlying cheevr not compiled */
-    if (info) *info = -999;
-}
 
 
 /* chesvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_chesvxx(int n, int *info) {
-    /* stub — underlying chesvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* chpev */
@@ -1055,11 +996,6 @@ FBR_EXPORT void cblas_chpsv(char uplo, int n, int nrhs, float _Complex *ap, int 
 }
 
 /* chseqr */
-/* Forward declaration */
-FBR_EXPORT int cblas_chseqr(char job, char compz, int n, int ilo, int ihi, float _Complex *h, int ldh, float _Complex *w, float _Complex *z, int ldz, float _Complex *work, int lwork, int *info) {
-    /* stub — underlying chseqr_ref not compiled */
-    return -999;
-}
 
 
 /* cpbsv — banded Cholesky solve, complex float */
@@ -1071,27 +1007,9 @@ FBR_EXPORT void cblas_cpbsv(char uplo, int n, int kd, int nrhs, float _Complex *
 }
 
 /* cpbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cpbsvx(char fact, char uplo, int n, int kd, int nrhs, float _Complex* ab, int ldab, float _Complex* afb, int ldafb, char equed, float* s, float _Complex* b, int ldb, float _Complex* x, int* ldx, float rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
-    /* stub — underlying cpbsvx not compiled */
-    if (info) *info = -999;
-}
 
-
-/* cposv — Cholesky solve, complex float */
-FBR_EXPORT void cblas_cposv(char uplo, int n, int nrhs, float _Complex *a, int lda, float _Complex *b, int ldb, int *info) {
-    int rc = cpotrf_ref(uplo, n, a, lda);
-    if (rc != 0) { if (info) *info = rc; return; }
-    rc = cpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
-    if (info) *info = rc;
-}
 
 /* cposvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cposvxx(int n, int *info) {
-    /* stub — underlying cposvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cppsv — packed Cholesky solve, complex float */
@@ -1103,11 +1021,6 @@ FBR_EXPORT void cblas_cppsv(char uplo, int n, int nrhs, float _Complex *ap, floa
 }
 
 /* cppsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_cppsvx(char fact, char uplo, int n, int nrhs, float _Complex* ap, float _Complex* afp, char equed, float* s, float _Complex* b, int ldb, float _Complex* x, int* ldx, float rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info) {
-    /* stub — underlying cppsvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* cptsv — tridiagonal Hermitian PD solve, complex float */
@@ -1164,19 +1077,10 @@ FBR_EXPORT void cblas_csygvx(void) {
 }
 
 /* csysvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_csysvxx(int n, int *info) {
-    /* stub — underlying csysvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* ctrevc */
-/* Forward declaration */
-FBR_EXPORT int cblas_ctrevc(char side, char howmny, int *select, int n, float _Complex *t, int ldt, float _Complex *vl, int ldvl, float _Complex *vr, int ldvr, int mm, int *m, float _Complex *work, float *rwork, int *info) {
-    /* stub — underlying ctrevc_ref not compiled */
-    return -999;
-}
+
 
 /* cblas_dgbcon — now implemented in lapack_decomposition_cblas_wrappers.c */
 
@@ -1252,15 +1156,6 @@ FBR_EXPORT void cblas_dgbtrs(char trans, int n, int kl, int ku, int nrhs, double
     dgbtrs_(&_trans, &_n, &_kl, &_ku, &_nrhs, ab, &_ldab, ipiv, b, &_ldb, info);
 }
 
-/* dgelsd */
-FBR_EXPORT void cblas_dgelsd(int m, int n, int nrhs, double *a, int lda, double *b, int ldb,
-                              double *s, double rcond, int *rank, double *work, int lwork, int *iwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)iwork;
-    if (info) *info = -999; /* stub */
-}
-
-
 /* dgerfs */
 /* Forward declaration */
 extern void dgerfs_(char *trans, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf, int *ipiv, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr, double *work, int *iwork, int *info);
@@ -1274,61 +1169,12 @@ FBR_EXPORT void cblas_dgerfs(char trans, int n, int nrhs, double *a, int lda, do
     dgerfs_(&_trans, &_n, &_nrhs, a, &_lda, af, &_ldaf, ipiv, b, &_ldb, x, ldx, ferr, berr, work, iwork, info);
 }
 
-/* dgesvx */
-/* Forward declaration */
-extern void dgesvx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf, int *ipiv, char *equed, double *r, double *c, double *b, int *ldb, double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *lwork, int *iwork, int *info);
-FBR_EXPORT void cblas_dgesvx(char fact, char trans, int n, int nrhs, double *a, int lda, double *af, int ldaf, int *ipiv, char equed, double *r, double *c, double *b, int ldb, double *x, int *ldx, double rcond, double *ferr, double *berr, double *work, int lwork, int *iwork, int *info) {
-    char _fact = fact;
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldaf = ldaf;
-    char _equed = equed;
-    int _ldb = ldb;
-    double _rcond = rcond;
-    int _lwork = lwork;
-    dgesvx_(&_fact, &_trans, &_n, &_nrhs, a, &_lda, af, &_ldaf, ipiv, &_equed, r, c, b, &_ldb, x, ldx, &_rcond, ferr, berr, work, &_lwork, iwork, info);
-}
+/* dgesvx — removed (implementation deleted) */
 
 /* dgges */
-/* Forward declaration */
-FBR_EXPORT void cblas_dgges(char* jobvsl, char* jobvsr, char sort, void* selctg, int n, double* a, int lda, double* b, int ldb, int* sdim, double* alphar, double* alphai, double beta, double* vsl, int* ldvsl, double* vsr, int* ldvsr, double* work, int lwork, int* bwork, int* info) {
-    /* stub — underlying dgges not compiled */
-    return;
-}
 
 
-/* dggglm */
-FBR_EXPORT void cblas_dggglm(int n, int m, int p, double *a, int lda, double *b, int ldb,
-                              double *d, double *x, double *y, double *work, int lwork, int *info) {
-    (void)n; (void)m; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)d; (void)x; (void)y; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* dgglse */
-FBR_EXPORT void cblas_dgglse(int m, int n, int p, double *a, int lda, double *b, int ldb,
-                              double *c, double *d, double *x, double *work, int lwork, int *info) {
-    (void)m; (void)n; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)c; (void)d; (void)x; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* dgtsvx */
-/* Forward declaration */
-extern void dgtsvx_(char *fact, char *trans, int *n, int *nrhs, double *dl, double *d, double *du, double *dlf, double *df, double *duf, double *du2, int *ipiv, double *b, int *ldb, double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info);
-FBR_EXPORT void cblas_dgtsvx(char fact, char trans, int n, int nrhs, double *dl, double *d, double *du, double *dlf, double *df, double *duf, double *du2, int *ipiv, double *b, int ldb, double *x, int *ldx, double rcond, double *ferr, double *berr, double *work, int *iwork, int *info) {
-    char _fact = fact;
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    double _rcond = rcond;
-    dgtsvx_(&_fact, &_trans, &_n, &_nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &_ldb, x, ldx, &_rcond, ferr, berr, work, iwork, info);
-}
+/* dgtsvx — removed (implementation deleted) */
 
 /* dhetd2 */
 /* Forward declaration */
@@ -1338,19 +1184,9 @@ FBR_EXPORT void cblas_dhetd2(void) {
 }
 
 /* dhseqr */
-/* Forward declaration */
-FBR_EXPORT int cblas_dhseqr(char job, char compz, int n, int ilo, int ihi, double *h, int ldh, double *wr, double *wi, double *z, int ldz, double *work, int lwork, int *info) {
-    /* stub — underlying dhseqr_ref not compiled */
-    return -999;
-}
 
 
 /* dorglq */
-/* Forward declaration */
-FBR_EXPORT void cblas_dorglq(int m, int n, int k, double *a, int lda, double *tau, double *work, int lwork, int *info) {
-    /* stub — underlying dorglq not compiled */
-    if (info) *info = -999;
-}
 
 
 /* dpbsv — banded Cholesky solve, real double */
@@ -1362,20 +1198,7 @@ FBR_EXPORT void cblas_dpbsv(char uplo, int n, int kd, int nrhs, double *ab, int 
 }
 
 /* dpbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dpbsvx(char fact, char uplo, int n, int kd, int nrhs, double* ab, int ldab, double* afb, int ldafb, char equed, double* s, double* b, int ldb, double* x, int* ldx, double rcond, double* ferr, double* berr, double* work, int* iwork, int* info) {
-    /* stub — underlying dpbsvx not compiled */
-    return;
-}
 
-
-/* dposv — Cholesky solve, real double */
-FBR_EXPORT void cblas_dposv(char uplo, int n, int nrhs, double *a, int lda, double *b, int ldb, int *info) {
-    int rc = dpotrf_ref(uplo, n, a, lda, &(int){0});
-    if (rc != 0) { if (info) *info = rc; return; }
-    rc = dpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
-    if (info) *info = rc;
-}
 
 /* dposvx */
 /* Forward declaration */
@@ -1394,11 +1217,6 @@ FBR_EXPORT void cblas_dposvx(char fact, char uplo, int n, int nrhs, double* a, i
 }
 
 /* dposvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dposvxx(int n, int *info) {
-    /* stub — underlying dposvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* dppsv — packed Cholesky solve, real double */
@@ -1410,11 +1228,6 @@ FBR_EXPORT void cblas_dppsv(char uplo, int n, int nrhs, double *ap, double *b, i
 }
 
 /* dppsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dppsvx(char fact, char uplo, int n, int nrhs, double* ap, double* afp, char equed, double* s, double* b, int ldb, double* x, int* ldx, double rcond, double* ferr, double* berr, double* work, int* iwork, int* info) {
-    /* stub — underlying dppsvx not compiled */
-    return;
-}
 
 
 /* dptsv — tridiagonal SPD solve, real double */
@@ -1452,19 +1265,9 @@ FBR_EXPORT void cblas_dsbev(char jobz, char uplo, int n, int kd, double *ab, int
 }
 
 /* dsbevd */
-/* Forward declaration */
-FBR_EXPORT void cblas_dsbevd(char jobz, char uplo, int n, int kd, double* ab, int ldab, double* w, double* z, int ldz, double* work, int lwork, int* iwork, int liwork, int* info) {
-    /* stub — underlying dsbevd not compiled */
-    return;
-}
 
 
 /* dsbevx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dsbevx(char jobz, char range, char uplo, int n, int kd, double* ab, int ldab, double* q, int ldq, double* vl, double* vu, int il, int iu, double abstol, int m, double* w, double* z, int ldz, double* work, int* iwork, int* ifail, int* info) {
-    /* stub — underlying dsbevx not compiled */
-    return;
-}
 
 
 /* dsbgv */
@@ -1627,46 +1430,18 @@ FBR_EXPORT void cblas_dsptri(char uplo, int n, double *ap, const int *ipiv, doub
     dsptri_(&_uplo, &_n, ap, ipiv, work, info);
 }
 
-/* dstev */
-/* Forward declaration */
-extern void dstev_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, double *work, int *info);
-FBR_EXPORT void cblas_dstev(char jobz, int n, double *d, double *e, double *z, int ldz, double *work, int *info) {
-    char _jobz = jobz;
-    int _n = n;
-    int _ldz = ldz;
-    dstev_(&_jobz, &_n, d, e, z, &_ldz, work, info);
-}
+/* dstev — removed (implementation deleted) */
 
 /* dsyevr */
-/* Forward declaration */
-FBR_EXPORT void cblas_dsyevr(char jobz, char range, char uplo, int n, double *a, int lda, double *vl, double *vu, int il, int iu, double abstol, int m, double *w, double *z, int ldz, int *isuppz, double *work, int lwork, int *iwork, int liwork, int *info) {
-    /* stub — underlying dsyevr not compiled */
-    if (info) *info = -999;
-}
 
 
 /* dsysvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dsysvx(char fact, char uplo, int n, int nrhs, double *a, int lda, double *af, int ldaf, int *ipiv, double *b, int ldb, double *x, int *ldx, double rcond, double *ferr, double *berr, double *work, int lwork, int *iwork, int *info) {
-    /* stub — underlying dsysvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* dsysvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_dsysvxx(int n, int *info) {
-    /* stub — underlying dsysvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* dtrevc */
-/* Forward declaration */
-FBR_EXPORT int cblas_dtrevc(char side, char howmny, int *select, int n, double *t, int ldt, double *vl, int ldvl, double *vr, int ldvr, int mm, int *m, double *work, int *info) {
-    /* stub — underlying dtrevc_ref not compiled */
-    return -999;
-}
 
 
 /* sgbcon */
@@ -1744,15 +1519,6 @@ FBR_EXPORT void cblas_sgbtrs(char trans, int n, int kl, int ku, int nrhs, float 
     sgbtrs_(&_trans, &_n, &_kl, &_ku, &_nrhs, ab, &_ldab, ipiv, b, &_ldb, info);
 }
 
-/* sgelsd */
-FBR_EXPORT void cblas_sgelsd(int m, int n, int nrhs, float *a, int lda, float *b, int ldb,
-                              float *s, float rcond, int *rank, float *work, int lwork, int *iwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)iwork;
-    if (info) *info = -999; /* stub */
-}
-
-
 /* sgerfs */
 /* Forward declaration */
 extern void sgerfs_(char *trans, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr, float *work, int *iwork, int *info);
@@ -1767,60 +1533,12 @@ FBR_EXPORT void cblas_sgerfs(char trans, int n, int nrhs, float *a, int lda, flo
 }
 
 /* sgesvx */
-/* Forward declaration */
-extern void sgesvx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, int *ipiv, char *equed, float *r, float *c, float *b, int *ldb, float *x, int *ldx, float *rcond, float *ferr, float *berr, float *work, int *lwork, int *iwork, int *info);
-FBR_EXPORT void cblas_sgesvx(char fact, char trans, int n, int nrhs, float *a, int lda, float *af, int ldaf, int *ipiv, char equed, float *r, float *c, float *b, int ldb, float *x, int *ldx, float rcond, float *ferr, float *berr, float *work, int lwork, int *iwork, int *info) {
-    char _fact = fact;
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _lda = lda;
-    int _ldaf = ldaf;
-    char _equed = equed;
-    int _ldb = ldb;
-    float _rcond = rcond;
-    int _lwork = lwork;
-    sgesvx_(&_fact, &_trans, &_n, &_nrhs, a, &_lda, af, &_ldaf, ipiv, &_equed, r, c, b, &_ldb, x, ldx, &_rcond, ferr, berr, work, &_lwork, iwork, info);
-}
+/* sgesvx — removed (implementation deleted) */
 
 /* sgges */
-/* Forward declaration */
-FBR_EXPORT void cblas_sgges(char* jobvsl, char* jobvsr, char sort, void* selctg, int n, float* a, int lda, float* b, int ldb, int* sdim, float* alphar, float* alphai, float beta, float* vsl, int* ldvsl, float* vsr, int* ldvsr, float* work, int lwork, int* bwork, int* info) {
-    /* stub — underlying sgges not compiled */
-    return;
-}
 
 
-/* sggglm */
-FBR_EXPORT void cblas_sggglm(int n, int m, int p, float *a, int lda, float *b, int ldb,
-                              float *d, float *x, float *y, float *work, int lwork, int *info) {
-    (void)n; (void)m; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)d; (void)x; (void)y; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* sgglse */
-FBR_EXPORT void cblas_sgglse(int m, int n, int p, float *a, int lda, float *b, int ldb,
-                              float *c, float *d, float *x, float *work, int lwork, int *info) {
-    (void)m; (void)n; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)c; (void)d; (void)x; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* sgtsvx */
-/* Forward declaration */
-extern void sgtsvx_(char *fact, char *trans, int *n, int *nrhs, float *dl, float *d, float *du, float *dlf, float *df, float *duf, float *du2, int *ipiv, float *b, int *ldb, float *x, int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info);
-FBR_EXPORT void cblas_sgtsvx(char fact, char trans, int n, int nrhs, float *dl, float *d, float *du, float *dlf, float *df, float *duf, float *du2, int *ipiv, float *b, int ldb, float *x, int *ldx, float rcond, float *ferr, float *berr, float *work, int *iwork, int *info) {
-    char _fact = fact;
-    char _trans = trans;
-    int _n = n;
-    int _nrhs = nrhs;
-    int _ldb = ldb;
-    float _rcond = rcond;
-    sgtsvx_(&_fact, &_trans, &_n, &_nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &_ldb, x, ldx, &_rcond, ferr, berr, work, iwork, info);
-}
+/* sgtsvx — removed (implementation deleted) */
 
 /* shetd2 */
 /* Forward declaration */
@@ -1830,19 +1548,9 @@ FBR_EXPORT void cblas_shetd2(void) {
 }
 
 /* shseqr */
-/* Forward declaration */
-FBR_EXPORT int cblas_shseqr(char job, char compz, int n, int ilo, int ihi, float *h, int ldh, float *wr, float *wi, float *z, int ldz, float *work, int lwork, int *info) {
-    /* stub — underlying shseqr_ref not compiled */
-    return -999;
-}
 
 
 /* sorglq */
-/* Forward declaration */
-FBR_EXPORT void cblas_sorglq(int m, int n, int k, float *a, int lda, float *tau, float *work, int lwork, int *info) {
-    /* stub — underlying sorglq not compiled */
-    if (info) *info = -999;
-}
 
 
 /* spbsv — banded Cholesky solve, real float */
@@ -1854,23 +1562,12 @@ FBR_EXPORT void cblas_spbsv(char uplo, int n, int kd, int nrhs, float *ab, int l
 }
 
 /* spbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_spbsvx(char fact, char uplo, int n, int kd, int nrhs, float* ab, int ldab, float* afb, int ldafb, char equed, float* s, float* b, int ldb, float* x, int* ldx, float rcond, float* ferr, float* berr, float* work, int* iwork, int* info) {
-    /* stub — underlying spbsvx not compiled */
-    return;
-}
 
 
 /* sposv */
 /* Forward declaration */
 extern void sposv(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
-/* sposv — Cholesky solve, real float */
-FBR_EXPORT void cblas_sposv(char uplo, int n, int nrhs, float *a, int lda, float *b, int ldb, int *info) {
-    int rc = spotrf_ref(uplo, n, a, lda, &(int){0});
-    if (rc != 0) { if (info) *info = rc; return; }
-    rc = spotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
-    if (info) *info = rc;
-}
+
 
 /* sposvx */
 /* Forward declaration */
@@ -1889,11 +1586,6 @@ FBR_EXPORT void cblas_sposvx(char fact, char uplo, int n, int nrhs, float* a, in
 }
 
 /* sposvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_sposvxx(int n, int *info) {
-    /* stub — underlying sposvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* sppsv — packed Cholesky solve, real float */
@@ -1905,11 +1597,6 @@ FBR_EXPORT void cblas_sppsv(char uplo, int n, int nrhs, float *ap, float *b, int
 }
 
 /* sppsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_sppsvx(char fact, char uplo, int n, int nrhs, float* ap, float* afp, char equed, float* s, float* b, int ldb, float* x, int* ldx, float rcond, float* ferr, float* berr, float* work, int* iwork, int* info) {
-    /* stub — underlying sppsvx not compiled */
-    return;
-}
 
 
 /* sptsv — tridiagonal SPD solve, real float */
@@ -1947,19 +1634,9 @@ FBR_EXPORT void cblas_ssbev(char jobz, char uplo, int n, int kd, float *ab, int 
 }
 
 /* ssbevd */
-/* Forward declaration */
-FBR_EXPORT void cblas_ssbevd(char jobz, char uplo, int n, int kd, float* ab, int ldab, float* w, float* z, int ldz, float* work, int lwork, int* iwork, int liwork, int* info) {
-    /* stub — underlying ssbevd not compiled */
-    return;
-}
 
 
 /* ssbevx */
-/* Forward declaration */
-FBR_EXPORT void cblas_ssbevx(char jobz, char range, char uplo, int n, int kd, float* ab, int ldab, float* q, int ldq, float* vl, float* vu, int il, int iu, float abstol, int m, float* w, float* z, int ldz, float* work, int* iwork, int* ifail, int* info) {
-    /* stub — underlying ssbevx not compiled */
-    return;
-}
 
 
 /* ssbgv */
@@ -2122,46 +1799,18 @@ FBR_EXPORT void cblas_ssptri(char uplo, int n, float *ap, const int *ipiv, float
     ssptri_(&_uplo, &_n, ap, ipiv, work, info);
 }
 
-/* sstev */
-/* Forward declaration */
-extern void sstev_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *info);
-FBR_EXPORT void cblas_sstev(char jobz, int n, float *d, float *e, float *z, int ldz, float *work, int *info) {
-    char _jobz = jobz;
-    int _n = n;
-    int _ldz = ldz;
-    sstev_(&_jobz, &_n, d, e, z, &_ldz, work, info);
-}
+/* sstev — removed (implementation deleted) */
 
 /* ssyevr */
-/* Forward declaration */
-FBR_EXPORT void cblas_ssyevr(char jobz, char range, char uplo, int n, float *a, int lda, float *vl, float *vu, int il, int iu, float abstol, int m, float *w, float *z, int ldz, int *isuppz, float *work, int lwork, int *iwork, int liwork, int *info) {
-    /* stub — underlying ssyevr not compiled */
-    if (info) *info = -999;
-}
 
 
 /* ssysvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_ssysvx(char fact, char uplo, int n, int nrhs, float *a, int lda, float *af, int ldaf, int *ipiv, float *b, int ldb, float *x, int *ldx, float rcond, float *ferr, float *berr, float *work, int lwork, int *iwork, int *info) {
-    /* stub — underlying ssysvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* ssysvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_ssysvxx(int n, int *info) {
-    /* stub — underlying ssysvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* strevc */
-/* Forward declaration */
-FBR_EXPORT int cblas_strevc(char side, char howmny, int *select, int n, float *t, int ldt, float *vl, int ldvl, float *vr, int ldvr, int mm, int *m, float *work, int *info) {
-    /* stub — underlying strevc_ref not compiled */
-    return -999;
-}
 
 
 /* zbdsdc */
@@ -2189,11 +1838,6 @@ FBR_EXPORT void cblas_zgbsv(int n, int kl, int ku, int nrhs,
 }
 
 /* zgbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zgbsvx(char fact, char trans, int n, int kl, int ku, int nrhs, double _Complex *ab, int ldab, double _Complex *afb, int ldafb, int *ipiv, char equed, double *r_vec, double *c_vec, double _Complex *b, int ldb, double _Complex *x, int *ldx, double rcond, double *ferr, double *berr, double _Complex *work, double *rwork, int *iwork, int *info) {
-    /* stub — underlying zgbsvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zgbtrf */
@@ -2209,81 +1853,22 @@ FBR_EXPORT void cblas_zgbtrf(int m, int n, int kl, int ku, double _Complex *ab, 
 }
 
 /* zgeesx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zgeesx(char* jobvs, char sort, void* select, char sense, int n, double _Complex* a, int lda, int* sdim, double _Complex* w, double _Complex* vs, int ldvs, double* rconde, double* rcondv, double _Complex* work, int lwork, double* rwork, int* bwork, int* info) {
-    /* stub — underlying zgeesx not compiled */
-    return;
-}
-
-
-/* zgelsd */
-FBR_EXPORT void cblas_zgelsd(int m, int n, int nrhs, double _Complex *a, int lda, double _Complex *b, int ldb,
-                              double *s, double rcond, int *rank, double _Complex *work, int lwork,
-                              double *rwork, int *iwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)rwork; (void)iwork;
-    if (info) *info = -999; /* stub */
-}
 
 
 /* zgesvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zgesvxx(int n, int *info) {
-    /* stub — underlying zgesvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zgges */
-/* Forward declaration */
-FBR_EXPORT void cblas_zgges(char* jobvsl, char* jobvsr, char sort, void* selctg, int n, double _Complex* a, int lda, double _Complex* b, int ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double _Complex* work, int lwork, double* rwork, int* bwork, int* info) {
-    /* stub — underlying zgges not compiled */
-    return;
-}
 
 
 /* zggesx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zggesx(char* jobvsl, char* jobvsr, char sort, void* selctg, char sense, int n, double _Complex* a, int lda, double _Complex* b, int ldb, int* sdim, double _Complex* alpha, double _Complex* beta, double _Complex* vsl, int* ldvsl, double _Complex* vsr, int* ldvsr, double* rconde, double* rcondv, double _Complex* work, int lwork, double* rwork, int* iwork, int liwork, int* bwork, int* info) {
-    /* stub — underlying zggesx not compiled */
-    return;
-}
 
 
 /* zggev */
-/* Forward declaration */
-FBR_EXPORT void cblas_zggev(char jobvl, char jobvr, int n, double _Complex* a, int lda, double _Complex* b, int ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int ldvl, double _Complex* vr, int ldvr, double _Complex* work, int lwork, double* rwork, int* info) {
-    /* stub — underlying zggev not compiled */
-    return;
-}
 
 
 /* zggevx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zggevx(char balanc, char jobvl, char jobvr, char sense, int n, double _Complex* a, int lda, double _Complex* b, int ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int ldvl, double _Complex* vr, int ldvr, int ilo, int ihi, double* lscale, double* rscale, double* abnrm, double* bbnrm, double* rconde, double* rcondv, double _Complex* work, int lwork, double* rwork, int* iwork, int* bwork, int* info) {
-    /* stub — underlying zggevx not compiled */
-    return;
-}
 
-
-/* zggglm */
-FBR_EXPORT void cblas_zggglm(int n, int m, int p, double _Complex *a, int lda, double _Complex *b, int ldb,
-                              double _Complex *d, double _Complex *x, double _Complex *y,
-                              double _Complex *work, int lwork, int *info) {
-    (void)n; (void)m; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)d; (void)x; (void)y; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-
-/* zgglse */
-FBR_EXPORT void cblas_zgglse(int m, int n, int p, double _Complex *a, int lda, double _Complex *b, int ldb,
-                              double _Complex *c, double _Complex *d, double _Complex *x,
-                              double _Complex *work, int lwork, int *info) {
-    (void)m; (void)n; (void)p; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)c; (void)d; (void)x; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
 
 /* zgtsv */
 FBR_EXPORT void cblas_zgtsv(int n, int nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *b, int ldb, int *info) {
@@ -2337,11 +1922,6 @@ FBR_EXPORT void cblas_zgtsv(int n, int nrhs, double _Complex *dl, double _Comple
 
 
 /* zgtsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zgtsvx(char fact, char trans, int n, int nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2, int *ipiv, double _Complex *b, int ldb, double _Complex *x, int *ldx, double rcond, double *ferr, double *berr, double _Complex *work, double *rwork, int *iwork, int *info) {
-    /* stub — underlying zgtsvx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zhbev */
@@ -2441,19 +2021,9 @@ FBR_EXPORT void cblas_zhbgvx(char jobz, char range, char uplo, int n, int *ka, i
 }
 
 /* zheevr */
-/* Forward declaration */
-FBR_EXPORT void cblas_zheevr(char jobz, char range, char uplo, int n, double _Complex *a, int lda, double *vl, double *vu, int il, int iu, double abstol, int m, double *w, double _Complex *z, int ldz, int *isuppz, double _Complex *work, int lwork, double *rwork, int lrwork, int *iwork, int liwork, int *info) {
-    /* stub — underlying zheevr not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zhesvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zhesvxx(int n, int *info) {
-    /* stub — underlying zhesvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zhpev */
@@ -2522,11 +2092,6 @@ FBR_EXPORT void cblas_zhpsv(char uplo, int n, int nrhs, double _Complex *ap, int
 }
 
 /* zhseqr */
-/* Forward declaration */
-FBR_EXPORT int cblas_zhseqr(char job, char compz, int n, int ilo, int ihi, double _Complex *h, int ldh, double _Complex *w, double _Complex *z, int ldz, double _Complex *work, int lwork, int *info) {
-    /* stub — underlying zhseqr_ref not compiled */
-    return -999;
-}
 
 
 /* zpbsv — banded Cholesky solve, complex double */
@@ -2538,30 +2103,14 @@ FBR_EXPORT void cblas_zpbsv(char uplo, int n, int kd, int nrhs, double _Complex 
 }
 
 /* zpbsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zpbsvx(char fact, char uplo, int n, int kd, int nrhs, double _Complex* ab, int ldab, double _Complex* afb, int ldafb, char equed, double* s, double _Complex* b, int ldb, double _Complex* x, int* ldx, double rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
-    /* stub — underlying zpbsvx not compiled */
-    return;
-}
 
 
 /* zposv */
 /* Forward declaration */
 extern void zposv(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
-/* zposv — Cholesky solve, complex double */
-FBR_EXPORT void cblas_zposv(char uplo, int n, int nrhs, double _Complex *a, int lda, double _Complex *b, int ldb, int *info) {
-    int rc = zpotrf_ref(uplo, n, a, lda);
-    if (rc != 0) { if (info) *info = rc; return; }
-    rc = zpotrs_ref(uplo, n, a, lda, b, ldb, nrhs);
-    if (info) *info = rc;
-}
+
 
 /* zposvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zposvxx(int n, int *info) {
-    /* stub — underlying zposvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* zppsv — packed Cholesky solve, complex double */
@@ -2573,11 +2122,6 @@ FBR_EXPORT void cblas_zppsv(char uplo, int n, int nrhs, double _Complex *ap, dou
 }
 
 /* zppsvx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zppsvx(char fact, char uplo, int n, int nrhs, double _Complex* ap, double _Complex* afp, char equed, double* s, double _Complex* b, int ldb, double _Complex* x, int* ldx, double rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info) {
-    /* stub — underlying zppsvx not compiled */
-    return;
-}
 
 
 /* zptsv — tridiagonal Hermitian PD solve, complex double */
@@ -2634,69 +2178,10 @@ FBR_EXPORT void cblas_zsygvx(void) {
 }
 
 /* zsysvxx */
-/* Forward declaration */
-FBR_EXPORT void cblas_zsysvxx(int n, int *info) {
-    /* stub — underlying zsysvxx not compiled */
-    if (info) *info = -999;
-}
 
 
 /* ztrevc */
-/* Forward declaration */
-FBR_EXPORT int cblas_ztrevc(char side, char howmny, int *select, int n, double _Complex *t, int ldt, double _Complex *vl, int ldvl, double _Complex *vr, int ldvr, int mm, int *m, double _Complex *work, double *rwork, int *info) {
-    /* stub — underlying ztrevc_ref not compiled */
-    return -999;
-}
 
 
 /* ===== Phase 6 batch 2: 6 new exported cblas_ wrappers (stubs — no implementation) ===== */
 
-/* cgels - complex general least squares (single) */
-FBR_EXPORT void cblas_cgels(char trans, int m, int n, int nrhs, float _Complex *a, int lda,
-                             float _Complex *b, int ldb, float _Complex *work, int lwork, int *info) {
-    (void)trans; (void)m; (void)n; (void)nrhs; (void)a; (void)lda;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-/* zgels - complex general least squares (double) */
-FBR_EXPORT void cblas_zgels(char trans, int m, int n, int nrhs, double _Complex *a, int lda,
-                             double _Complex *b, int ldb, double _Complex *work, int lwork, int *info) {
-    (void)trans; (void)m; (void)n; (void)nrhs; (void)a; (void)lda;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-/* sgelss - minimum norm least squares via SVD (single) */
-FBR_EXPORT void cblas_sgelss(int m, int n, int nrhs, float *a, int lda, float *b, int ldb,
-                              float *s, float rcond, int *rank, float *work, int lwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-/* dgelss - minimum norm least squares via SVD (double) */
-FBR_EXPORT void cblas_dgelss(int m, int n, int nrhs, double *a, int lda, double *b, int ldb,
-                              double *s, double rcond, int *rank, double *work, int lwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork;
-    if (info) *info = -999; /* stub */
-}
-
-/* cgelss - minimum norm least squares via SVD (complex single) */
-FBR_EXPORT void cblas_cgelss(int m, int n, int nrhs, float _Complex *a, int lda, float _Complex *b, int ldb,
-                              float *s, float rcond, int *rank, float _Complex *work, int lwork,
-                              float *rwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)rwork;
-    if (info) *info = -999; /* stub */
-}
-
-/* zgelss - minimum norm least squares via SVD (complex double) */
-FBR_EXPORT void cblas_zgelss(int m, int n, int nrhs, double _Complex *a, int lda, double _Complex *b, int ldb,
-                              double *s, double rcond, int *rank, double _Complex *work, int lwork,
-                              double *rwork, int *info) {
-    (void)m; (void)n; (void)nrhs; (void)a; (void)lda; (void)b; (void)ldb;
-    (void)s; (void)rcond; (void)rank; (void)work; (void)lwork; (void)rwork;
-    if (info) *info = -999; /* stub */
-}

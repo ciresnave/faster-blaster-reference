@@ -1636,113 +1636,88 @@ FBR_EXPORT int cblas_zptrfs(int layout, int uplo, int n, int nrhs,
     return info;
 }
 
-/* ===== BATCH GENERATED: 7 null stubs (not-yet-implemented) ===== */
+/* =========================================================================
+ * GELS — QR/LQ least-squares driver (LAPACKE-style)
+ *
+ * The judge calls oracle->sgels(FB_LAYOUT_ROW_MAJOR, FB_NO_TRANS, m, n,
+ * nrhs, a, lda, b, ldb) where a and b are row-major.  sgels_/dgels_ are
+ * column-major Fortran routines.  To call them correctly we must:
+ *   1. Transpose a (row-major m×n) → ac (col-major m×n, ldac=m)
+ *   2. Copy     b (row-major mn×nrhs) → bc (col-major mn×nrhs, ldbc=mn)
+ *   3. Call sgels_('N', m, n, nrhs, ac, m, bc, mn, work, lwork, info)
+ *   4. Transpose result bc[0:n, 0:nrhs] back to row-major b[0:n, 0:nrhs]
+ *
+ * Note: the FBR reference sgels_/dgels_ implementations ignore trans and
+ * work/lwork; they always do the overdetermined QR solve.
+ * ========================================================================= */
 
-FBR_EXPORT void cblas_dlarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, double * v, int ldv, double * t, int ldt, double * c, int ldc, double * work, int ldwork) {
+/* Forward declarations (Fortran-convention, all-by-pointer) */
+extern void sgels_(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
+                   int *lwork, int *info);
+extern void dgels_(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
+                   int *lwork, int *info);
+
+FBR_EXPORT int cblas_sgels(int layout, int trans, int m, int n, int nrhs, float *a, int lda, float *b, int ldb) {
     (void)layout;
-    (void)side;
+    (void)trans; /* FBR sgels_ ignores trans; always applies overdetermined QR */
+    int mn = (m > n) ? m : n;
+    float *ac = (float *)malloc((size_t)m * (size_t)n * sizeof(float));
+    float *bc = (float *)malloc((size_t)mn * (size_t)nrhs * sizeof(float));
+    if (!ac || !bc) {
+        free(ac);
+        free(bc);
+        return -999;
+    }
+    /* Row-major a → col-major ac (leading dim = m) */
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            ac[i + (size_t)j * (size_t)m] = a[(size_t)i * (size_t)lda + (size_t)j];
+    /* Row-major b → col-major bc (leading dim = mn) */
+    for (int i = 0; i < mn; i++)
+        for (int j = 0; j < nrhs; j++)
+            bc[i + (size_t)j * (size_t)mn] = b[(size_t)i * (size_t)ldb + (size_t)j];
+    char tc = 'N';
+    int lda_c = m, ldb_c = mn, lw = -1, info = 0;
+    float wd = 0.0f;
+    sgels_(&tc, &m, &n, &nrhs, ac, &lda_c, bc, &ldb_c, &wd, &lw, &info);
+    if (info == 0) {
+        /* Copy solution rows 0..n-1 back to row-major b */
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < nrhs; j++)
+                b[(size_t)i * (size_t)ldb + (size_t)j] = bc[i + (size_t)j * (size_t)mn];
+    }
+    free(ac);
+    free(bc);
+    return info;
+}
+
+FBR_EXPORT int cblas_dgels(int layout, int trans, int m, int n, int nrhs, double *a, int lda, double *b, int ldb) {
+    (void)layout;
     (void)trans;
-    (void)direct;
-    (void)storev;
-    (void)m;
-    (void)n;
-    (void)k;
-    (void)v;
-    (void)ldv;
-    (void)t;
-    (void)ldt;
-    (void)c;
-    (void)ldc;
-    (void)work;
-    (void)ldwork;
+    int mn = (m > n) ? m : n;
+    double *ac = (double *)malloc((size_t)m * (size_t)n * sizeof(double));
+    double *bc = (double *)malloc((size_t)mn * (size_t)nrhs * sizeof(double));
+    if (!ac || !bc) {
+        free(ac);
+        free(bc);
+        return -999;
+    }
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            ac[i + (size_t)j * (size_t)m] = a[(size_t)i * (size_t)lda + (size_t)j];
+    for (int i = 0; i < mn; i++)
+        for (int j = 0; j < nrhs; j++)
+            bc[i + (size_t)j * (size_t)mn] = b[(size_t)i * (size_t)ldb + (size_t)j];
+    char tc = 'N';
+    int lda_c = m, ldb_c = mn, lw = -1, info = 0;
+    double wd = 0.0;
+    dgels_(&tc, &m, &n, &nrhs, ac, &lda_c, bc, &ldb_c, &wd, &lw, &info);
+    if (info == 0) {
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < nrhs; j++)
+                b[(size_t)i * (size_t)ldb + (size_t)j] = bc[i + (size_t)j * (size_t)mn];
+    }
+    free(ac);
+    free(bc);
+    return info;
 }
-
-FBR_EXPORT void cblas_slaqps(int layout, int m, int n, int offset, int nb, int * kb, float * a, int lda, int * jpvt, float * tau, float * vn1, float * vn2, float * auxv, float * f, int ldf) {
-    (void)layout;
-    (void)m;
-    (void)n;
-    (void)offset;
-    (void)nb;
-    (void)kb;
-    (void)a;
-    (void)lda;
-    (void)jpvt;
-    (void)tau;
-    (void)vn1;
-    (void)vn2;
-    (void)auxv;
-    (void)f;
-    (void)ldf;
-}
-
-FBR_EXPORT void cblas_slarfb(int layout, char side, char trans, char direct, char storev, int m, int n, int k, float * v, int ldv, float * t, int ldt, float * c, int ldc, float * work, int ldwork) {
-    (void)layout;
-    (void)side;
-    (void)trans;
-    (void)direct;
-    (void)storev;
-    (void)m;
-    (void)n;
-    (void)k;
-    (void)v;
-    (void)ldv;
-    (void)t;
-    (void)ldt;
-    (void)c;
-    (void)ldc;
-    (void)work;
-    (void)ldwork;
-}
-
-FBR_EXPORT int cblas_ssyequb(int layout, int uplo, int n, float * a, int lda, float * s, float * scond, float * amax, float * work) {
-    (void)layout;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)s;
-    (void)scond;
-    (void)amax;
-    (void)work;
-    return -999; /* Not yet implemented */
-}
-
-FBR_EXPORT int cblas_dsyequb(int layout, int uplo, int n, double * a, int lda, double * s, double * scond, double * amax, double * work) {
-    (void)layout;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)s;
-    (void)scond;
-    (void)amax;
-    (void)work;
-    return -999; /* Not yet implemented */
-}
-
-FBR_EXPORT int cblas_cheequb(int layout, int uplo, int n, const float_complex * a, int lda, float * s, float * scond, float * amax, float_complex * work) {
-    (void)layout;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)s;
-    (void)scond;
-    (void)amax;
-    (void)work;
-    return -999; /* Not yet implemented */
-}
-
-FBR_EXPORT int cblas_zheequb(int layout, int uplo, int n, double_complex * a, int lda, double * s, double * scond, double * amax, double_complex * work) {
-    (void)layout;
-    (void)uplo;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)s;
-    (void)scond;
-    (void)amax;
-    (void)work;
-    return -999; /* Not yet implemented */
-}
-

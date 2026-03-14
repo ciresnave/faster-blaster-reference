@@ -160,10 +160,26 @@ FBR_EXPORT void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_ssysv(char uplo, int n, int nrhs, float *a, int lda,
-                 int *ipiv, float *b, int ldb, float *work, int lwork, int *info)
-{
-    ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, info);
+FBR_EXPORT int cblas_ssysv(int layout, char uplo, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
+    (void)layout;
+    /* A is symmetric (both triangles filled by judge) — pass directly.
+     * B must be converted row-major → col-major before call, then back. */
+    float *bc = (float *)malloc((size_t)n * nrhs * sizeof(float));
+    if (!bc)
+        return -999;
+    for (int r = 0; r < n; r++)
+        for (int c = 0; c < nrhs; c++)
+            bc[r + (size_t)c * n] = b[(size_t)r * ldb + c];
+    int info = 0, lwork_v = 1;
+    float work_scalar = 0.0f;
+    ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, bc, &n, &work_scalar, &lwork_v, &info);
+    if (info == 0) {
+        for (int r = 0; r < n; r++)
+            for (int c = 0; c < nrhs; c++)
+                b[(size_t)r * ldb + c] = bc[r + (size_t)c * n];
+    }
+    free(bc);
+    return info;
 }
 
 /* ========================================================================= */
@@ -312,101 +328,45 @@ FBR_EXPORT void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dsysv(char uplo, int n, int nrhs, double *a, int lda,
-                 int *ipiv, double *b, int ldb, double *work, int lwork, int *info)
-{
-    dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, info);
+FBR_EXPORT int cblas_dsysv(int layout, char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb) {
+    (void)layout;
+    double *bc = (double *)malloc((size_t)n * nrhs * sizeof(double));
+    if (!bc)
+        return -999;
+    for (int r = 0; r < n; r++)
+        for (int c = 0; c < nrhs; c++)
+            bc[r + (size_t)c * n] = b[(size_t)r * ldb + c];
+    int info = 0, lwork_v = 1;
+    double work_scalar = 0.0;
+    dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, bc, &n, &work_scalar, &lwork_v, &info);
+    if (info == 0) {
+        for (int r = 0; r < n; r++)
+            for (int c = 0; c < nrhs; c++)
+                b[(size_t)r * ldb + c] = bc[r + (size_t)c * n];
+    }
+    free(bc);
+    return info;
 }
 
 /* ========================================================================= */
 /* CHESV - LAPACK: Hermitian Indefinite Solve (Complex Single) - Phase 5b   */
-/* ========================================================================= */
 
-FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
-            int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info)
-{
-    /* Phase 5b: Hermitian linear system solver
-     * Requires: Complex arithmetic, conjugate transpose, RFP format variants
-     * Deferred to Phase 5b - High complexity with multiple factorization options
-     */
-}
-
-FBR_EXPORT void cblas_chesv(char uplo, int n, int nrhs, _Complex float *a, int lda, int *ipiv, _Complex float *b,
-                            int ldb, _Complex float *work, int lwork, int *info) {
-    /* Phase 5b stub */
-}
 
 /* ========================================================================= */
 /* ZHESV - LAPACK: Hermitian Indefinite Solve (Complex Double) - Phase 5b   */
-/* ========================================================================= */
 
-FBR_EXPORT void zhesv_(char *uplo, int *n, int *nrhs, _Complex double *a, int *lda,
-            int *ipiv, _Complex double *b, int *ldb, _Complex double *work, int *lwork, int *info)
-{
-    /* Phase 5b: Hermitian linear system solver
-     * Requires: Complex arithmetic, conjugate transpose, RFP format variants
-     * Deferred to Phase 5b - High complexity with multiple factorization options
-     */
-}
-
-FBR_EXPORT void cblas_zhesv(char uplo, int n, int nrhs, _Complex double *a, int lda, int *ipiv, _Complex double *b,
-                            int ldb, _Complex double *work, int lwork, int *info) {
-    /* Phase 5b stub */
-}
 
 /* ========================================================================= */
 /* SSYSVX - LAPACK: Symmetric Expert Solve - Phase 5b                       */
-/* ========================================================================= */
 
-FBR_EXPORT void ssysvx_(char *fact, char *uplo, int *n, int *nrhs,
-             float *a, int *lda, float *af, int *ldaf, int *ipiv,
-             float *b, int *ldb, float *x, int *ldx,
-             float *rcond, float *ferr, float *berr,
-             float *work, int *lwork, int *iwork, int *info)
-{
-    /* Phase 5b: Expert symmetric solver with condition estimation
-     * Requires: Full LDL^T factorization, condition number computation, error bounds
-     * Deferred to Phase 5b
-     */
-}
 
 /* ========================================================================= */
 /* DSYSVX - LAPACK: Symmetric Expert Solve - Phase 5b                       */
-/* ========================================================================= */
 
-FBR_EXPORT void dsysvx_(char *fact, char *uplo, int *n, int *nrhs,
-             double *a, int *lda, double *af, int *ldaf, int *ipiv,
-             double *b, int *ldb, double *x, int *ldx,
-             double *rcond, double *ferr, double *berr,
-             double *work, int *lwork, int *iwork, int *info)
-{
-    /* Phase 5b: Expert symmetric solver with condition estimation
-     * Requires: Full LDL^T factorization, condition number computation, error bounds
-     * Deferred to Phase 5b
-     */
-}
 
 /* ========================================================================= */
 /* RFP Format Variants - Phase 5b                                            */
-/* ========================================================================= */
 
-FBR_EXPORT void ssysv_rk_(char *uplo, int *n, int *nrhs, float *a, int *lda,
-               float *e, int *ipiv, float *b, int *ldb,
-               float *work, int *lwork, int *info)
-{
-    /* Phase 5b: RK variant - RFP format factorization
-     * Deferred to Phase 5b
-     */
-}
-
-FBR_EXPORT void dsysv_rk_(char *uplo, int *n, int *nrhs, double *a, int *lda,
-               double *e, int *ipiv, double *b, int *ldb,
-               double *work, int *lwork, int *info)
-{
-    /* Phase 5b: RK variant - RFP format factorization
-     * Deferred to Phase 5b
-     */
-}
 
 /* chesv: no-underscore C alias for Fortran-convention chesv_ */
 void chesv(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,

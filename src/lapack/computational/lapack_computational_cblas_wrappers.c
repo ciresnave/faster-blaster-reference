@@ -540,30 +540,6 @@ FBR_EXPORT void cblas_dggesx(void) {
     dggesx_();
 }
 
-/* dggev — stub (dggev_ not yet implemented) */
-FBR_EXPORT void cblas_dggev(char jobvl, char jobvr, int n, double *a, int lda, double *b, int ldb, double *alphar,
-                            double *alphai, double *beta, double *vl, int ldvl, double *vr, int ldvr, double *work,
-                            int lwork, int *info) {
-    (void)jobvl;
-    (void)jobvr;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    (void)alphar;
-    (void)alphai;
-    (void)beta;
-    (void)vl;
-    (void)ldvl;
-    (void)vr;
-    (void)ldvr;
-    (void)work;
-    (void)lwork;
-    if (info)
-        *info = -999;
-}
-
 /* dggevx */
 /* Forward declaration */
 extern void dggevx_();
@@ -1160,30 +1136,6 @@ FBR_EXPORT void cblas_sgerq2(int m, int n, float *A, int lda, float *tau, float 
 extern void sggesx_();
 FBR_EXPORT void cblas_sggesx(void) {
     sggesx_();
-}
-
-/* sggev — stub (sggev_ not yet implemented) */
-FBR_EXPORT void cblas_sggev(char jobvl, char jobvr, int n, float *a, int lda, float *b, int ldb, float *alphar,
-                            float *alphai, float *beta, float *vl, int ldvl, float *vr, int ldvr, float *work,
-                            int lwork, int *info) {
-    (void)jobvl;
-    (void)jobvr;
-    (void)n;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    (void)alphar;
-    (void)alphai;
-    (void)beta;
-    (void)vl;
-    (void)ldvl;
-    (void)vr;
-    (void)ldvr;
-    (void)work;
-    (void)lwork;
-    if (info)
-        *info = -999;
 }
 
 /* sggevx */

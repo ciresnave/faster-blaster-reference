@@ -437,6 +437,34 @@ FBR_EXPORT int cblas_zhetrf(int layout, int uplo, int n, double_complex *a, int 
     return zhetrf_ref(fb_uplo_c(uplo), n, a, lda, ipiv);
 }
 
+/* ===== LAPACKE_-style SYTRF/HETRF wrappers (char uplo, LAPACKE_ prefix) ===== */
+/* These match the LAPACKE standard: int layout, char uplo ('U'/'L').           */
+/* The existing cblas_*sytrf / cblas_*hetrf wrappers are kept for compatibility. */
+FBR_EXPORT int LAPACKE_ssytrf(int layout, char uplo, int n, float *a, int lda, int *ipiv) {
+    (void)layout;
+    return ssytrf_ref(uplo, n, a, lda, ipiv);
+}
+FBR_EXPORT int LAPACKE_dsytrf(int layout, char uplo, int n, double *a, int lda, int *ipiv) {
+    (void)layout;
+    return dsytrf_ref(uplo, n, a, lda, ipiv);
+}
+FBR_EXPORT int LAPACKE_csytrf(int layout, char uplo, int n, float_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return csytrf_ref(uplo, n, a, lda, ipiv);
+}
+FBR_EXPORT int LAPACKE_zsytrf(int layout, char uplo, int n, double_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return zsytrf_ref(uplo, n, a, lda, ipiv);
+}
+FBR_EXPORT int LAPACKE_chetrf(int layout, char uplo, int n, float_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return chetrf_ref(uplo, n, a, lda, ipiv);
+}
+FBR_EXPORT int LAPACKE_zhetrf(int layout, char uplo, int n, double_complex *a, int lda, int *ipiv) {
+    (void)layout;
+    return zhetrf_ref(uplo, n, a, lda, ipiv);
+}
+
 /* ===== SSYCON / DSYCON / CSYCON / ZSYCON / CHECON / ZHECON ===== */
 /* Condition number estimation after LDL^T or LDL^H factorization.  */
 

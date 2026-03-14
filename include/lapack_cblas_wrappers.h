@@ -553,6 +553,37 @@ FBR_EXPORT int cblas_dsyequb(int layout, int uplo, int n, double * a, int lda, d
 FBR_EXPORT int cblas_cheequb(int layout, int uplo, int n, const float_complex * a, int lda, float * s, float * scond, float * amax, float_complex * work);
 FBR_EXPORT int cblas_zheequb(int layout, int uplo, int n, double_complex * a, int lda, double * s, double * scond, double * amax, double_complex * work);
 
+/* =========================================================================
+ * LAPACKE_-style wrappers: int layout, char uplo ('U'/'L'), no workspace.
+ * These match the LAPACKE standard used by MKL, OpenBLAS, and AOCL.
+ * ========================================================================= */
+
+/* LAPACKE_SYTRF / LAPACKE_HETRF */
+FBR_EXPORT int LAPACKE_ssytrf(int layout, char uplo, int n, float *a, int lda, int *ipiv);
+FBR_EXPORT int LAPACKE_dsytrf(int layout, char uplo, int n, double *a, int lda, int *ipiv);
+FBR_EXPORT int LAPACKE_csytrf(int layout, char uplo, int n, float_complex *a, int lda, int *ipiv);
+FBR_EXPORT int LAPACKE_zsytrf(int layout, char uplo, int n, double_complex *a, int lda, int *ipiv);
+FBR_EXPORT int LAPACKE_chetrf(int layout, char uplo, int n, float_complex *a, int lda, int *ipiv);
+FBR_EXPORT int LAPACKE_zhetrf(int layout, char uplo, int n, double_complex *a, int lda, int *ipiv);
+
+/* LAPACKE_SYEVD / LAPACKE_HEEVD */
+FBR_EXPORT int LAPACKE_ssyevd(int layout, char jobz, char uplo, int n, float *a, int lda, float *w);
+FBR_EXPORT int LAPACKE_dsyevd(int layout, char jobz, char uplo, int n, double *a, int lda, double *w);
+FBR_EXPORT int LAPACKE_cheevd(int layout, char jobz, char uplo, int n, float_complex *a, int lda, float *w);
+FBR_EXPORT int LAPACKE_zheevd(int layout, char jobz, char uplo, int n, double_complex *a, int lda, double *w);
+
+/* LAPACKE_SYSV / LAPACKE_HESV */
+FBR_EXPORT int LAPACKE_ssysv(int layout, char uplo, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb);
+FBR_EXPORT int LAPACKE_dsysv(int layout, char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb);
+FBR_EXPORT int LAPACKE_chesv(int layout, char uplo, int n, int nrhs, float_complex *a, int lda, int *ipiv,
+                             float_complex *b, int ldb);
+FBR_EXPORT int LAPACKE_zhesv(int layout, char uplo, int n, int nrhs, double_complex *a, int lda, int *ipiv,
+                             double_complex *b, int ldb);
+FBR_EXPORT int LAPACKE_csysv(int layout, char uplo, int n, int nrhs, float_complex *a, int lda, int *ipiv,
+                             float_complex *b, int ldb);
+FBR_EXPORT int LAPACKE_zsysv(int layout, char uplo, int n, int nrhs, double_complex *a, int lda, int *ipiv,
+                             double_complex *b, int ldb);
+
 #ifdef __cplusplus
 }
 #endif
