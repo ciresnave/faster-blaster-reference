@@ -1,7 +1,15 @@
 /* tests/blas_l2/test_tbsv_hbmv_basic.c
  * Basic correctness tests for:
- *   stbsv_ref / dtbsv_ref  — triangular banded solve
- *   ssbmv_ref / dsbmv_ref  — symmetric banded matrix-vector multiply
+ *   cblas_stbsv / cblas_dtbsv  — triangular banded solve
+ *   cblas_ssbmv / cblas_dsbmv  — symmetric banded matrix-vector multiply
+ *
+ * Note: The _ref internal functions are not exported from the DLL.
+ * This test uses the exported cblas_* API instead.
+ *
+ * CBLAS enum values used:
+ *   CblasColMajor=102, CblasUpper=121, CblasLower=122
+ *   CblasNoTrans=111, CblasTrans=112
+ *   CblasNonUnit=131, CblasUnit=132
  */
 
 #include "../test_common.h"
@@ -14,7 +22,7 @@
 
 static void test_stbsv_upper_unit(void) {
     TEST_SUITE("TBSV/HBMV");
-    TEST_CASE("stbsv_ref: upper triangular, unit diagonal, k=1");
+    TEST_CASE("cblas_stbsv: upper triangular, unit diagonal, k=1");
     {
         /* A = [[1,2,0],[0,1,3],[0,0,1]], unit diagonal, 1 superdiagonal.
          * Upper band storage (k=1, lda=2), col-major:
@@ -24,7 +32,8 @@ static void test_stbsv_upper_unit(void) {
          */
         const float a[6] = {0.0f, 1.0f, 2.0f, 1.0f, 3.0f, 1.0f};
         float x[3] = {5.0f, 7.0f, 9.0f};
-        stbsv_ref('U', 'N', 'U', 3, 1, a, 2, x, 1);
+        /* CblasColMajor=102, CblasUpper=121, CblasNoTrans=111, CblasUnit=132 */
+        cblas_stbsv(102, 121, 111, 132, 3, 1, a, 2, x, 1);
         ASSERT_EQ_FLT(x[0], 45.0f, 0.01f, "x[0] should be 45");
         ASSERT_EQ_FLT(x[1], -20.0f, 0.01f, "x[1] should be -20");
         ASSERT_EQ_FLT(x[2], 9.0f, 0.01f, "x[2] should be 9");
@@ -32,7 +41,7 @@ static void test_stbsv_upper_unit(void) {
 }
 
 static void test_stbsv_upper_nonunit(void) {
-    TEST_CASE("stbsv_ref: upper triangular, non-unit diagonal, k=1");
+    TEST_CASE("cblas_stbsv: upper triangular, non-unit diagonal, k=1");
     {
         /* A = [[2,4,0],[0,3,6],[0,0,1]]
          * Upper band (k=1, lda=2):
@@ -44,7 +53,8 @@ static void test_stbsv_upper_nonunit(void) {
          */
         const float a[6] = {0.0f, 2.0f, 4.0f, 3.0f, 6.0f, 1.0f};
         float x[3] = {2.0f, 3.0f, 1.0f};
-        stbsv_ref('U', 'N', 'N', 3, 1, a, 2, x, 1);
+        /* CblasColMajor=102, CblasUpper=121, CblasNoTrans=111, CblasNonUnit=131 */
+        cblas_stbsv(102, 121, 111, 131, 3, 1, a, 2, x, 1);
         ASSERT_EQ_FLT(x[0], 3.0f, 0.001f, "x[0] should be 3");
         ASSERT_EQ_FLT(x[1], -1.0f, 0.001f, "x[1] should be -1");
         ASSERT_EQ_FLT(x[2], 1.0f, 0.001f, "x[2] should be 1");
@@ -52,7 +62,7 @@ static void test_stbsv_upper_nonunit(void) {
 }
 
 static void test_stbsv_lower(void) {
-    TEST_CASE("stbsv_ref: lower triangular, non-unit, k=1");
+    TEST_CASE("cblas_stbsv: lower triangular, non-unit, k=1");
     {
         /* L = [[4,0,0],[2,3,0],[0,5,2]]
          * Lower band (k=1, lda=2):
@@ -69,7 +79,8 @@ static void test_stbsv_lower(void) {
          */
         const float a[6] = {4.0f, 2.0f, 3.0f, 5.0f, 2.0f, 0.0f};
         float x[3] = {4.0f, 10.0f, 25.0f};
-        stbsv_ref('L', 'N', 'N', 3, 1, a, 2, x, 1);
+        /* CblasColMajor=102, CblasLower=122, CblasNoTrans=111, CblasNonUnit=131 */
+        cblas_stbsv(102, 122, 111, 131, 3, 1, a, 2, x, 1);
         ASSERT_EQ_FLT(x[0], 1.0f, 0.001f, "x[0] should be 1");
         ASSERT_EQ_FLT(x[1], 8.0f/3.0f, 0.001f, "x[1] should be 8/3");
         ASSERT_EQ_FLT(x[2], 35.0f/6.0f, 0.002f, "x[2] should be 35/6");
@@ -77,7 +88,7 @@ static void test_stbsv_lower(void) {
 }
 
 static void test_stbsv_upper_transpose(void) {
-    TEST_CASE("stbsv_ref: upper triangular transpose (solve U^T x = b)");
+    TEST_CASE("cblas_stbsv: upper triangular transpose (solve U^T x = b)");
     {
         /* U = [[2,3],[0,4]], k=1, n=2, lda=2
          * Upper band: a = {0, 2, 3, 4}
@@ -88,7 +99,8 @@ static void test_stbsv_upper_transpose(void) {
          */
         const float a[4] = {0.0f, 2.0f, 3.0f, 4.0f};
         float x[2] = {2.0f, 8.0f};
-        stbsv_ref('U', 'T', 'N', 2, 1, a, 2, x, 1);
+        /* CblasColMajor=102, CblasUpper=121, CblasTrans=112, CblasNonUnit=131 */
+        cblas_stbsv(102, 121, 112, 131, 2, 1, a, 2, x, 1);
         ASSERT_EQ_FLT(x[0], 1.0f, 0.001f, "x[0] should be 1");
         ASSERT_EQ_FLT(x[1], 1.25f, 0.001f, "x[1] should be 1.25");
     }
@@ -99,11 +111,12 @@ static void test_stbsv_upper_transpose(void) {
 /* ------------------------------------------------------------------ */
 
 static void test_dtbsv_basic(void) {
-    TEST_CASE("dtbsv_ref: upper triangular, unit diagonal, k=1");
+    TEST_CASE("cblas_dtbsv: upper triangular, unit diagonal, k=1");
     {
         const double a[6] = {0.0, 1.0, 2.0, 1.0, 3.0, 1.0};
         double x[3] = {5.0, 7.0, 9.0};
-        dtbsv_ref('U', 'N', 'U', 3, 1, a, 2, x, 1);
+        /* CblasColMajor=102, CblasUpper=121, CblasNoTrans=111, CblasUnit=132 */
+        cblas_dtbsv(102, 121, 111, 132, 3, 1, a, 2, x, 1);
         ASSERT_EQ_DBL(x[0], 45.0, 0.001, "x[0] should be 45");
         ASSERT_EQ_DBL(x[1], -20.0, 0.001, "x[1] should be -20");
         ASSERT_EQ_DBL(x[2], 9.0, 0.001, "x[2] should be 9");
@@ -115,7 +128,7 @@ static void test_dtbsv_basic(void) {
 /* ------------------------------------------------------------------ */
 
 static void test_shbmv_upper(void) {
-    TEST_CASE("ssbmv_ref: upper band, n=3 k=1, y=alpha*A*x+beta*y");
+    TEST_CASE("cblas_ssbmv: upper band, n=3 k=1, y=alpha*A*x+beta*y");
     {
         /* A = [[2,1,0],[1,3,2],[0,2,4]], k=1, upper storage, lda=2
          * Upper band (k=1, lda=2):
@@ -128,14 +141,13 @@ static void test_shbmv_upper(void) {
         const float a[6] = {0.0f, 2.0f, 1.0f, 3.0f, 2.0f, 4.0f};
         const float x[3] = {1.0f, 1.0f, 1.0f};
         float y[3] = {0.0f, 0.0f, 0.0f};
-        int n = 3, k = 1, lda = 2, inc = 1;
-        float alpha = 1.0f, beta = 0.0f;
-        ssbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
+        /* CblasColMajor=102, CblasUpper=121 */
+        cblas_ssbmv(102, 121, 3, 1, 1.0f, a, 2, x, 1, 0.0f, y, 1);
         ASSERT_EQ_FLT(y[0], 3.0f, 0.01f, "y[0] should be 3");
         ASSERT_EQ_FLT(y[1], 6.0f, 0.01f, "y[1] should be 6");
         ASSERT_EQ_FLT(y[2], 6.0f, 0.01f, "y[2] should be 6");
     }
-    TEST_CASE("ssbmv_ref: upper band, alpha scaling and beta accumulate");
+    TEST_CASE("cblas_ssbmv: upper band, alpha scaling and beta accumulate");
     {
         /* Same A and x; alpha=2, beta=1, y_init={1,0,0}
          * y[0] = 2*3 + 1*1 = 7
@@ -145,9 +157,8 @@ static void test_shbmv_upper(void) {
         const float a[6] = {0.0f, 2.0f, 1.0f, 3.0f, 2.0f, 4.0f};
         const float x[3] = {1.0f, 1.0f, 1.0f};
         float y[3] = {1.0f, 0.0f, 0.0f};
-        int n = 3, k = 1, lda = 2, inc = 1;
-        float alpha = 2.0f, beta = 1.0f;
-        ssbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
+        /* CblasColMajor=102, CblasUpper=121 */
+        cblas_ssbmv(102, 121, 3, 1, 2.0f, a, 2, x, 1, 1.0f, y, 1);
         ASSERT_EQ_FLT(y[0], 7.0f, 0.01f, "y[0] should be 7");
         ASSERT_EQ_FLT(y[1], 12.0f, 0.01f, "y[1] should be 12");
         ASSERT_EQ_FLT(y[2], 12.0f, 0.01f, "y[2] should be 12");
@@ -155,7 +166,7 @@ static void test_shbmv_upper(void) {
 }
 
 static void test_shbmv_lower(void) {
-    TEST_CASE("ssbmv_ref: lower band, n=3 k=1");
+    TEST_CASE("cblas_ssbmv: lower band, n=3 k=1");
     {
         /* Same symmetric A = [[2,1,0],[1,3,2],[0,2,4]], lower storage
          * Lower band (k=1, lda=2):
@@ -168,9 +179,8 @@ static void test_shbmv_lower(void) {
         const float a[6] = {2.0f, 1.0f, 3.0f, 2.0f, 4.0f, 0.0f};
         const float x[3] = {1.0f, 1.0f, 1.0f};
         float y[3] = {0.0f, 0.0f, 0.0f};
-        int n = 3, k = 1, lda = 2, inc = 1;
-        float alpha = 1.0f, beta = 0.0f;
-        ssbmv_ref('L', n, k, alpha, a, lda, x, inc, beta, y, inc);
+        /* CblasColMajor=102, CblasLower=122 */
+        cblas_ssbmv(102, 122, 3, 1, 1.0f, a, 2, x, 1, 0.0f, y, 1);
         ASSERT_EQ_FLT(y[0], 3.0f, 0.01f, "y[0] should be 3");
         ASSERT_EQ_FLT(y[1], 6.0f, 0.01f, "y[1] should be 6");
         ASSERT_EQ_FLT(y[2], 6.0f, 0.01f, "y[2] should be 6");
@@ -182,14 +192,13 @@ static void test_shbmv_lower(void) {
 /* ------------------------------------------------------------------ */
 
 static void test_dhbmv_basic(void) {
-    TEST_CASE("dsbmv_ref: upper band, n=3 k=1, double");
+    TEST_CASE("cblas_dsbmv: upper band, n=3 k=1, double");
     {
         const double a[6] = {0.0, 2.0, 1.0, 3.0, 2.0, 4.0};
         const double x[3] = {1.0, 1.0, 1.0};
         double y[3] = {0.0, 0.0, 0.0};
-        int n = 3, k = 1, lda = 2, inc = 1;
-        double alpha = 1.0, beta = 0.0;
-        dsbmv_ref('U', n, k, alpha, a, lda, x, inc, beta, y, inc);
+        /* CblasColMajor=102, CblasUpper=121 */
+        cblas_dsbmv(102, 121, 3, 1, 1.0, a, 2, x, 1, 0.0, y, 1);
         ASSERT_EQ_DBL(y[0], 3.0, 0.001, "y[0] should be 3");
         ASSERT_EQ_DBL(y[1], 6.0, 0.001, "y[1] should be 6");
         ASSERT_EQ_DBL(y[2], 6.0, 0.001, "y[2] should be 6");

@@ -30,5 +30,6 @@ FBR_EXPORT void cblas_zrot(int n, double _Complex *zx, int incx, double _Complex
 
 
 FBR_EXPORT void zrot_(int *n, double _Complex *zx, int *incx, double _Complex *zy, int *incy, const double *c, const double _Complex *s) {
+    if (*n <= 0) return;
     cblas_zrot(*n, zx, *incx, zy, *incy, *c, *s);
 }
