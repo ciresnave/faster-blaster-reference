@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
-double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
+FBR_EXPORT double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
     int nn = *n;
     double value = 0.0;
     

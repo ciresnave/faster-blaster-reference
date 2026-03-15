@@ -1,4 +1,4 @@
 #include <blas_reference.h>
 /* zheevd */
-void zheevd_() { }
+FBR_EXPORT void zheevd_() { }
 

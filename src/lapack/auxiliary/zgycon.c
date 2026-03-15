@@ -3,7 +3,7 @@
 #include "blas_complex.h"
 
 /* zgycon - double_complex general symmetric condition */
-void zgycon_(char *norm, const int *n, const float *a, const int *lda, const float *anorm, float *rcond, float *work,
+FBR_EXPORT void zgycon_(char *norm, const int *n, const float *a, const int *lda, const float *anorm, float *rcond, float *work,
              float *rwork, int *info) {
     int nn = *n;
     int ldaa = *lda;

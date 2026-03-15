@@ -2,7 +2,7 @@
 #include "../../../include/complex_math_builtins.h"
 
 /* zsyr2kx - double_complex symmetric rank-2k update */
-void zsyr2kx_(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha, const double *a,
+FBR_EXPORT void zsyr2kx_(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha, const double *a,
               const int *lda, const double *b, const int *ldb, const double *beta, double *c, const int *ldc) {
     int nn = *n;
     int kk = *k;

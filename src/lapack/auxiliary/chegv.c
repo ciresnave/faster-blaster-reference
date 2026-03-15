@@ -1,4 +1,4 @@
 #include <blas_reference.h>
 /* chegv */
-void chegv_() { }
-
+FBR_EXPORT void chegv_() {
+}

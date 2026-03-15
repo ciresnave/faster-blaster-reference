@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-void slags2_(int *n, float *x, float *y, float *z, int *info) {
+FBR_EXPORT void slags2_(int *n, float *x, float *y, float *z, int *info) {
     *info = 0;
 }
 

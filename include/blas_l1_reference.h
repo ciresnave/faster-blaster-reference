@@ -304,6 +304,48 @@ BLAS_L1_KERNEL int idamax_ref(int n, const double *x, int incx);
 BLAS_L1_KERNEL int icamax_ref(int n, const float_complex *x, int incx);
 BLAS_L1_KERNEL int izamax_ref(int n, const double_complex *x, int incx);
 
+/* AXPBY (alpha*x + beta*y → y) */
+FBR_EXPORT void cblas_saxpby(int n, float alpha, const float *x, int incx, float beta, float *y, int incy);
+FBR_EXPORT void cblas_daxpby(int n, double alpha, const double *x, int incx, double beta, double *y, int incy);
+FBR_EXPORT void cblas_caxpby(int n, const float _Complex *alpha, const float _Complex *x, int incx,
+                             const float _Complex *beta, float _Complex *y, int incy);
+FBR_EXPORT void cblas_zaxpby(int n, const double _Complex *alpha, const double _Complex *x, int incx,
+                             const double _Complex *beta, double _Complex *y, int incy);
+
+/* Batched AXPY (uniform-n, single alpha) */
+FBR_EXPORT void cblas_saxpy_batch(int n, float alpha, const float *x, int incx, float *y, int incy, int batch_count);
+FBR_EXPORT void cblas_daxpy_batch(int n, double alpha, const double *x, int incx, double *y, int incy, int batch_count);
+FBR_EXPORT void cblas_caxpy_batch(int n, const float _Complex *alpha, const float _Complex *x, int incx,
+                                  float _Complex *y, int incy, int batch_count);
+FBR_EXPORT void cblas_zaxpy_batch(int n, const double _Complex *alpha, const double _Complex *x, int incx,
+                                  double _Complex *y, int incy, int batch_count);
+FBR_EXPORT void cblas_saxpy_batch_strided(int n, float alpha, const float *x, int incx, long long stride_x, float *y,
+                                          int incy, long long stride_y, int batch_count);
+FBR_EXPORT void cblas_daxpy_batch_strided(int n, double alpha, const double *x, int incx, long long stride_x, double *y,
+                                          int incy, long long stride_y, int batch_count);
+FBR_EXPORT void cblas_caxpy_batch_strided(int n, const float _Complex *alpha, const float _Complex *x, int incx,
+                                          long long stride_x, float _Complex *y, int incy, long long stride_y,
+                                          int batch_count);
+FBR_EXPORT void cblas_zaxpy_batch_strided(int n, const double _Complex *alpha, const double _Complex *x, int incx,
+                                          long long stride_x, double _Complex *y, int incy, long long stride_y,
+                                          int batch_count);
+
+/* Batched COPY (uniform-n) */
+FBR_EXPORT void cblas_scopy_batch(int n, const float *x, int incx, float *y, int incy, int batch_count);
+FBR_EXPORT void cblas_dcopy_batch(int n, const double *x, int incx, double *y, int incy, int batch_count);
+FBR_EXPORT void cblas_ccopy_batch(int n, const float _Complex *x, int incx, float _Complex *y, int incy,
+                                  int batch_count);
+FBR_EXPORT void cblas_zcopy_batch(int n, const double _Complex *x, int incx, double _Complex *y, int incy,
+                                  int batch_count);
+FBR_EXPORT void cblas_scopy_batch_strided(int n, const float *x, int incx, long long stride_x, float *y, int incy,
+                                          long long stride_y, int batch_count);
+FBR_EXPORT void cblas_dcopy_batch_strided(int n, const double *x, int incx, long long stride_x, double *y, int incy,
+                                          long long stride_y, int batch_count);
+FBR_EXPORT void cblas_ccopy_batch_strided(int n, const float _Complex *x, int incx, long long stride_x,
+                                          float _Complex *y, int incy, long long stride_y, int batch_count);
+FBR_EXPORT void cblas_zcopy_batch_strided(int n, const double _Complex *x, int incx, long long stride_x,
+                                          double _Complex *y, int incy, long long stride_y, int batch_count);
+
 #ifdef __cplusplus
 }
 #endif

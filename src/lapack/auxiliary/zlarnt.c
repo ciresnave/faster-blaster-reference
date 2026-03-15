@@ -3,6 +3,6 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 
-void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
     *info = 0;
 }

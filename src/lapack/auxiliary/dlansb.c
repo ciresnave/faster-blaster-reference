@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
-double dlansb_(char *norm, char *uplo, int *n, int *k, double *ab, int *ldab, double *work) {
+FBR_EXPORT double dlansb_(char *norm, char *uplo, int *n, int *k, double *ab, int *ldab, double *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
     double value = 0.0;
     

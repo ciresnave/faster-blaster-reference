@@ -217,6 +217,13 @@ FBR_EXPORT void cblas_cgbtrf(int m, int n, int kl, int ku, float _Complex *ab, i
     cgbtrf(&_m, &_n, &_kl, &_ku, ab, &_ldab, ipiv, info);
 }
 
+/* zgbtrf */
+extern void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, int *ipiv, int *info);
+FBR_EXPORT void cblas_zgbtrf(int m, int n, int kl, int ku, double _Complex *ab, int ldab, int *ipiv, int *info) {
+    int _m = m, _n = n, _kl = kl, _ku = ku, _ldab = ldab;
+    zgbtrf_(&_m, &_n, &_kl, &_ku, ab, &_ldab, ipiv, info);
+}
+
 /* cgbtrs / zgbtrs — now implemented in lapack_decomposition_cblas_wrappers.c */
 
 /* cgebak */

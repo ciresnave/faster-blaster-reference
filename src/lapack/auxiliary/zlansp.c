@@ -1,7 +1,7 @@
 #include "blas_complex.h"
 #include <fbr_export.h>
 
-double zlansp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
+FBR_EXPORT double zlansp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
     int nn = *n;
     double value = 0.0;
     

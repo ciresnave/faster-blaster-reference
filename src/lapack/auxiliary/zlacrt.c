@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
-void zlacrt_(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy) {
+FBR_EXPORT void zlacrt_(int *n, double _Complex *x, int *incx, double _Complex *y, int *incy) {
 }
 
 /* zlacrt: no-underscore C alias for Fortran-convention zlacrt_ */

@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-int dlasq6_(int *i0, int *n0, double *z, int *pp) {
+FBR_EXPORT int dlasq6_(int *i0, int *n0, double *z, int *pp) {
     return 0;
 }
 

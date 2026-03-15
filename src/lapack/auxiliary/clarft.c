@@ -194,7 +194,7 @@ void clarft_ref(char direct, char storev, int n, int k, const float _Complex *v,
 
 
 /* Fortran-compatible wrapper for CLARFT */
-void clarft_(char *direct, char *storev, int *n, int *k,
+FBR_EXPORT void clarft_(char *direct, char *storev, int *n, int *k,
              float _Complex *v, int *ldv,
              float _Complex *tau, float _Complex *t, int *ldt) {
     clarft_ref(*direct, *storev, *n, *k, v, *ldv, tau, t, *ldt);

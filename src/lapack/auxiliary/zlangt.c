@@ -4,7 +4,7 @@
 #include <blas_reference.h>
 
 
-double zlangt_(char *norm, int *n, double _Complex *dl, double _Complex *d, double _Complex *du) {
+FBR_EXPORT double zlangt_(char *norm, int *n, double _Complex *dl, double _Complex *d, double _Complex *du) {
     int nn = *n;
     double value = 0.0;
     char norm_type = *norm;

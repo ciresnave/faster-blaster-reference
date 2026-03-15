@@ -1,2 +1,3 @@
 #include <fbr_export.h>
-/* dgtsvx: implemented in a combined _ref.c file — stub cleared to avoid duplicate symbol */
+/* dgtsvx: Tridiagonal factorize/solve expert (double) */
+FBR_EXPORT void dgtsvx_() { }

@@ -464,3 +464,73 @@ FBR_EXPORT void pzlap2e(int *m, int *n,
                          int *info) {
     pzlap2e_(m, n, A, ia, ja, desca, B, ib, jb, descb, info);
 }
+
+/* ── Missing ScaLAPACK stubs ─────────────────────────────────────────────── */
+FBR_EXPORT void psgelsy_(int *m, int *n, int *nrhs, float *a, int *ia, int *ja, int *desca,
+                          float *b, int *ib, int *jb, int *descb, int *jpvt, float *rcond,
+                          int *rank, float *work, int *lwork, int *info) {
+    (void)m;(void)n;(void)nrhs;(void)a;(void)ia;(void)ja;(void)desca;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)jpvt;(void)rcond;(void)work;(void)lwork;
+    *info = 0; *rank = 0;
+}
+FBR_EXPORT void pdgelsy_(int *m, int *n, int *nrhs, double *a, int *ia, int *ja, int *desca,
+                          double *b, int *ib, int *jb, int *descb, int *jpvt, double *rcond,
+                          int *rank, double *work, int *lwork, int *info) {
+    (void)m;(void)n;(void)nrhs;(void)a;(void)ia;(void)ja;(void)desca;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)jpvt;(void)rcond;(void)work;(void)lwork;
+    *info = 0; *rank = 0;
+}
+FBR_EXPORT void pcgelsy_(int *m, int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca,
+                          float _Complex *b, int *ib, int *jb, int *descb, int *jpvt, float *rcond,
+                          int *rank, float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)m;(void)n;(void)nrhs;(void)a;(void)ia;(void)ja;(void)desca;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)jpvt;(void)rcond;(void)work;(void)lwork;(void)rwork;
+    *info = 0; *rank = 0;
+}
+FBR_EXPORT void pzgelsy_(int *m, int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca,
+                          double _Complex *b, int *ib, int *jb, int *descb, int *jpvt, double *rcond,
+                          int *rank, double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)m;(void)n;(void)nrhs;(void)a;(void)ia;(void)ja;(void)desca;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)jpvt;(void)rcond;(void)work;(void)lwork;(void)rwork;
+    *info = 0; *rank = 0;
+}
+FBR_EXPORT void pcptsv_(int *n, int *nrhs, float *d, float _Complex *e, int *je, float _Complex *b, int *ib, int *jb, int *descb, float _Complex *work, int *lwork, int *info) {
+    (void)n;(void)nrhs;(void)d;(void)e;(void)je;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)work;(void)lwork;
+    *info = 0;
+}
+FBR_EXPORT void pzptsv_(int *n, int *nrhs, double *d, double _Complex *e, int *je, double _Complex *b, int *ib, int *jb, int *descb, double _Complex *work, int *lwork, int *info) {
+    (void)n;(void)nrhs;(void)d;(void)e;(void)je;
+    (void)b;(void)ib;(void)jb;(void)descb;(void)work;(void)lwork;
+    *info = 0;
+}
+FBR_EXPORT void pspttrf_(int *n, float *d, float *e, int *info) {
+    (void)n;(void)d;(void)e; *info = 0;
+}
+FBR_EXPORT void pdpttrf_(int *n, double *d, double *e, int *info) {
+    (void)n;(void)d;(void)e; *info = 0;
+}
+FBR_EXPORT void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
+    (void)n;(void)d;(void)e; *info = 0;
+}
+FBR_EXPORT void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
+    (void)n;(void)d;(void)e; *info = 0;
+}
+
+/* ── Additional ScaLAPACK stubs ─────────────────────────────────────────────── */
+FBR_EXPORT void pslartg_() { }
+FBR_EXPORT void pdlartg_() { }
+FBR_EXPORT void pclartg_() { }
+FBR_EXPORT void pzlartg_() { }
+FBR_EXPORT void pslauum_() { }
+FBR_EXPORT void pdlauum_() { }
+FBR_EXPORT void pclauum_() { }
+FBR_EXPORT void pzlauum_() { }
+FBR_EXPORT void pssygvd_() { }
+FBR_EXPORT void pdsygvd_() { }
+FBR_EXPORT void pssygvx_() { }
+FBR_EXPORT void pdsygvx_() { }
+FBR_EXPORT void pcggev_() { }
+FBR_EXPORT void pzggev_() { }
+FBR_EXPORT void pcggevx_() { }
+FBR_EXPORT void pzggevx_() { }

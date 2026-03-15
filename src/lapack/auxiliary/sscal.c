@@ -1,4 +1,4 @@
 #include <blas_reference.h>
 /* sscal */
-void sscal_() { }
+FBR_EXPORT void sscal_() { }
 

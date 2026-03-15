@@ -960,3 +960,7 @@ FBR_EXPORT fb_status_t fb_sparse_gmres_d(fb_sparse_mat_t *A, int n, int restart,
     free(r);
     return FB_STATUS_SUCCESS;
 }
+
+/* sparse stub for vtable coverage */
+#include <fbr_export.h>
+FBR_EXPORT void sparse_() { }

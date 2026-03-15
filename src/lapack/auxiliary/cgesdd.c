@@ -1,4 +1,4 @@
 #include <blas_reference.h>
 /* cgesdd */
-void cgesdd_() { }
-
+FBR_EXPORT void cgesdd_() {
+}

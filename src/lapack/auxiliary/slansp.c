@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
-float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
+FBR_EXPORT float slansp_(char *norm, char *uplo, int *n, float *ap, float *work) {
     int nn = *n;
     float value = 0.0f;
     
