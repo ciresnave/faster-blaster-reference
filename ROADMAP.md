@@ -205,9 +205,9 @@ Every section of FASTER-BLASTER-OPERATIONS-SUPERSET.md mapped to implementation 
 | **18**       | Computational Chemistry & Materials Science | 15       | ✅ 15        | 0          | `src/chem/`                  | Neighbor lists, Lennard-Jones, Coulomb, DFT-D3/D4, Ewald/PME electrostatics.                                                                                                               |
 | **—**        | ScaLAPACK (Distributed Memory)              | 588      | **~466**    | **~122**   | `src/scalapack/`             | **~79% done** (reference.c 362 + additions.c 61 + additions2.c 83 + additions3.c 36 = 932 exports / 466 stems). Single-node delegation pattern. ~122 missing (psgesvd families, some computational ops).    |
 
-### 3.4 Operations Beyond the Spec (~27 Genuinely New)
+### 3.4 Operations Beyond the Spec (~27 Added in Phase 4)
 
-The following operations are implemented in faster-blaster-reference but do **not** yet appear in FASTER-BLASTER-OPERATIONS-SUPERSET.md. All are genuinely valuable and should be added to the spec (see Phase 4):
+The following operations were implemented in faster-blaster-reference before appearing in FASTER-BLASTER-OPERATIONS-SUPERSET.md. All were added to the spec in Phase 4 (see below):
 
 | Domain       | Operations                                                          | Why Valuable                                              |
 | ------------ | ------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -485,6 +485,25 @@ Key families (all need S/D/C/Z × basic + expert):
 6. **Export audit**: Verify no stubs have `FBR_EXPORT`. Run `dumpbin /exports` and cross-reference against known real implementations. Every exported symbol must route to a working, tested implementation.
 
 7. **Header-implementation consistency**: Every `FBR_EXPORT` function in a `.c` file must have a matching declaration in the appropriate `.h` file. No "source-only" exports that bypass the public API.
+
+---
+
+### Phase 13: Calling Convention Consolidation (Future Work)
+
+**Priority**: Low — the current architecture is correct and functional; this phase improves maintainability.
+**Dependency**: Phases 8-9 (LAPACK driver implementations should be stable before restructuring wrappers)
+
+Consolidate the remaining indirection layers to match the architecture established in Phase 6 (BLAS L1 direct-body cblas_* wrappers):
+
+1. **BLAS L2/L3 wrapper collapse**: Merge `_ref()` bodies directly into `cblas_*` functions in place. Delete the separate `_ref` implementation layer for Level 2 and Level 3 BLAS. Remove `blas_l2_cblas_wrappers.c` and `blas_l3_cblas_wrappers.c` after bodies are merged.
+
+2. **LAPACK decomposition/eigenvalue consolidation**: Add `*_` (Fortran-ABI) exports directly to `_ref.c` aggregators. Delete `lapack_decomp_cblas_wrappers.c` and `lapack_eigenvalue_cblas_wrappers.c`.
+
+3. **LAPACK driver wrapper elimination**: Once driver implementations are stable, convert `_ref.c` aggregators to export `cblas_*` directly. Delete `lapack_drivers_cblas_wrappers.c`.
+
+4. **No-underscore alias cleanup**: Audit remaining no-underscore aliases in auxiliary/computational files; remove those that duplicate `cblas_*` exports.
+
+**Invariant**: After each step, the build must pass with all tests at the same pass rate. No symbol removals — only source-level restructuring.
 
 ---
 
