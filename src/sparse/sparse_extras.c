@@ -736,15 +736,3 @@ FBR_EXPORT fb_status_t fb_sparse_solver_destroy(fb_sparse_solver_ctx_t *ctx) {
     free(ctx);
     return FB_STATUS_SUCCESS;
 }
-
-/* -------------------------------------------------------------------------
- * cblas_sparse — abstract sparse dispatch stub (FB_OP_SPARSE = 911).
- *
- * The stem map entry:  { "sparse", FB_OP_SPARSE }
- * The classifier finds "cblas_sparse" via:  cblas_ prefix + stem "sparse"
- * -> FB_CONV_CBLAS, op_id = FB_OP_SPARSE.
- * -------------------------------------------------------------------------*/
-FBR_EXPORT void cblas_sparse(void) {
-    /* No-op stub: FB_OP_SPARSE is an abstract dispatch marker.
-     * Real sparse operations are accessed via fb_sparse_* functions above. */
-}
