@@ -108,7 +108,7 @@ src/blas/
 
 ```
 src/lapack/
-├── auxiliary/      ~570 files — individual per-op .c + lapack_auxiliary_cblas_wrappers.c
+├── auxiliary/      ~570 files — individual per-op .c (each exports *_ Fortran convention)
 ├── computational/  ~695 files — individual per-op .c + lapack_computational_cblas_wrappers.c
 ├── drivers/        ~310 files — _ref.c aggregators + cleared stubs + lapack_drivers_cblas_wrappers.c
 ├── decomposition/   45 files — _ref.c aggregators + lapack_decomposition_cblas_wrappers.c
@@ -349,7 +349,7 @@ Key work areas:
 - **Equilibration**: `laqge`, `laqsy`, `laqsp` — needed by expert drivers
 - **Scaling**: `lascl`, `la_lin_berr`, `la_gbamv` — numerical stability infrastructure
 
-Implementation pattern: Add real implementations to existing individual per-op `.c` files in `src/lapack/auxiliary/`. Update `lapack_auxiliary_cblas_wrappers.c` to export via `FBR_EXPORT`.
+Implementation pattern: Add real implementations to existing individual per-op `.c` files in `src/lapack/auxiliary/`. Each file exports its operation directly with `FBR_EXPORT` using the `*_` Fortran calling convention.
 
 ---
 
