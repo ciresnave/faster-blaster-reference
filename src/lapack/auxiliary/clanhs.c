@@ -11,7 +11,7 @@
  *       'I' or 'i' — infinity norm (max row sum)
  *       'F', 'E'   — Frobenius norm (sqrt of sum of squares)
  */
-LAPACK_AUX float clanhs_(char *norm, int *n, float _Complex *a, int *lda, float *work) {
+LAPACK_AUX FBR_EXPORT float clanhs_(char *norm, int *n, float _Complex *a, int *lda, float *work) {
     int nn = *n;
     int ldav = *lda;
     float value = 0.0f;

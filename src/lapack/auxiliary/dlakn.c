@@ -1,6 +1,6 @@
 /* dlakn - Double precision Kn parameter */
 #include <blas_reference.h>
-LAPACK_AUX void dlakn_(int *n, double *d, double *e, double *e2,
+LAPACK_AUX FBR_EXPORT void dlakn_(int *n, double *d, double *e, double *e2,
                           double *kn) {
   if (*n < 1) {
     *kn = 0.0;

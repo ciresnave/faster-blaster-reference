@@ -109,9 +109,9 @@ double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda) {
     return -1.0;
 }
 
-
-/* Fortran-compatible wrapper for ZLANGE */
-double zlange_(char *norm, int *m, int *n, double _Complex *a, int *lda, double *work) {
+/* Fortran-style export: zlange_(norm, m, n, A, lda, work) */
+LAPACK_AUX FBR_EXPORT double zlange_(const char *norm, const int *m, const int *n, const double _Complex *A,
+                                     const int *lda, double *work) {
     (void)work;
-    return zlange_ref(*norm, *m, *n, a, *lda);
+    return zlange_ref(*norm, *m, *n, A, *lda);
 }

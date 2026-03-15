@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 
-LAPACK_AUX void slascl_(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
+LAPACK_AUX FBR_EXPORT void slascl_(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
                         const int *m, const int *n, float *A, const int *lda, int *info) {
     {
         *info = 0;
@@ -38,7 +38,7 @@ LAPACK_AUX void slascl_(const char *type, const int *kl, const int *ku, const fl
     }
 }
 
-LAPACK_AUX void dlascl_(const char *type, const int *kl, const int *ku, const double *cfrom, const double *cto,
+LAPACK_AUX FBR_EXPORT void dlascl_(const char *type, const int *kl, const int *ku, const double *cfrom, const double *cto,
                         const int *m, const int *n, double *A, const int *lda, int *info) {
     {
         *info = 0;

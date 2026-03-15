@@ -1,7 +1,7 @@
 /* slars - Apply sequence of plane rotations for bidiagonal reduction */
 #include <blas_reference.h>
 
-LAPACK_AUX void slars_(char *side, int *pivot, int *direct, int *m, int *n,
+LAPACK_AUX FBR_EXPORT void slars_(char *side, int *pivot, int *direct, int *m, int *n,
                           int *k, float *a, int *lda, int *ipiv, float *work) {
   if (*m <= 0 || *n <= 0)
     return;

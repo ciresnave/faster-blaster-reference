@@ -1,7 +1,7 @@
 /* ctpmv2 - Triangular packed matrix-vector multiply (improved) */
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void ctpmv2_(char *uplo, char *trans, char *diag, int *n,
+LAPACK_AUX FBR_EXPORT void ctpmv2_(char *uplo, char *trans, char *diag, int *n,
                            float *ap, float *x, int *incx) {
   if (!uplo || !trans || !diag || !n || !ap || !x || !incx)
     return;

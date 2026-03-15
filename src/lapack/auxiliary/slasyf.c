@@ -1,6 +1,6 @@
 /* slasyf - Bunch-Kaufman pivoting block */
 #include <blas_reference.h>
-LAPACK_AUX void slasyf_(char *uplo, int *n, int *nb, int *kb, float *a,
+LAPACK_AUX FBR_EXPORT void slasyf_(char *uplo, int *n, int *nb, int *kb, float *a,
                            int *lda, int *ipiv, float *w, int *ldw, int *info) {
   int nn = *n, nbb = *nb, ldaa = *lda, ldww = *ldw;
   char up = *uplo;

@@ -1,6 +1,6 @@
 /* dlaccl - Double precision column scaling */
 #include <blas_reference.h>
-LAPACK_AUX void dlaccl_(int *m, int *n, double *a, int *lda, double *c) {
+LAPACK_AUX FBR_EXPORT void dlaccl_(int *m, int *n, double *a, int *lda, double *c) {
   int mm = *m, nn = *n, lda_val = *lda;
 
   for (int j = 0; j < nn; j++) {

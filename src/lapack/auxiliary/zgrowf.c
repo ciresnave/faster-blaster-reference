@@ -1,7 +1,7 @@
 /* zgrowf - Compute Frobenius growth factor */
 #include <blas_reference.h>
 
-LAPACK_AUX void zgrowf_(int *m, int *n, double *a, int *lda, double *u,
+LAPACK_AUX FBR_EXPORT void zgrowf_(int *m, int *n, double *a, int *lda, double *u,
                            int *ldu, double *grow, int *info) {
   if (!m || !n || !a || !lda || !u || !ldu || !grow || !info) {
     if (info)

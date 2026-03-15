@@ -1,6 +1,6 @@
 /* slacsf - Scaling factors for symmetric equilibration */
 #include <blas_reference.h>
-LAPACK_AUX void slacsf_(int *n, float *d, float *s, int *info) {
+LAPACK_AUX FBR_EXPORT void slacsf_(int *n, float *d, float *s, int *info) {
   if (*n < 0) {
     *info = -1;
     return;

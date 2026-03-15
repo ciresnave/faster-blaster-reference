@@ -7,7 +7,7 @@
  * = 2.220446049250313e-16  *   * Note:  * This value represents the relative
  * machine precision for double precision  * floating point operations and is
  * used in error analysis for complex BLAS.  */
-LAPACK_AUX void zberb_(double *berr) {
+LAPACK_AUX FBR_EXPORT void zberb_(double *berr) {
   const double eps = 2.220446049250313e-16;
   if (!berr)
     return;

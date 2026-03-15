@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void snstb_(int *n, int *kd, float *ab, int *ldab, float *norm) {
+LAPACK_AUX FBR_EXPORT void snstb_(int *n, int *kd, float *ab, int *ldab, float *norm) {
   if (*n <= 0) {
     *norm = 0.0f;
     return;

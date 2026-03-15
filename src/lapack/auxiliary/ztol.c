@@ -4,7 +4,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void ztol_(double *a_re, double *a_im, double *eps, double *tol) {
+LAPACK_AUX FBR_EXPORT void ztol_(double *a_re, double *a_im, double *eps, double *tol) {
   if (!a_re || !a_im || !eps || !tol)
     return;
 

@@ -1,6 +1,6 @@
 /* slakx - Eigenvalue bounds with spectral shift */
 #include <blas_reference.h>
-LAPACK_AUX void slakx_(int *n, float *d, float *e, int *k, float *c,
+LAPACK_AUX FBR_EXPORT void slakx_(int *n, float *d, float *e, int *k, float *c,
                           float *s, float *xmin, float *xmax) {
   if (*n < 1) {
     *xmin = 0.0f;

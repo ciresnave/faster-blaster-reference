@@ -1,6 +1,6 @@
 /* dlaks - Double precision Gershgorin disc */
 #include <blas_reference.h>
-LAPACK_AUX void dlaks_(int *n, double *d, double *e, int *k, double *c,
+LAPACK_AUX FBR_EXPORT void dlaks_(int *n, double *d, double *e, int *k, double *c,
                           double *s) {
   if (*n < 1 || *k < 1 || *k > *n) {
     *c = 0.0;

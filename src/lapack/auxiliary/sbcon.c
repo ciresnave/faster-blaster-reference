@@ -1,6 +1,6 @@
 /* sbcon - Condition number estimation for banded matrix */
 #include <blas_reference.h>
-LAPACK_AUX void sbcon_(char *uplo, char *diag, int *n, int *kd, float *ab,
+LAPACK_AUX FBR_EXPORT void sbcon_(char *uplo, char *diag, int *n, int *kd, float *ab,
                           int *ldab, float *anorm, float *rcond, float *work,
                           int *info) {
   int n_val = *n, ldab_val = *ldab, kd_val = *kd;

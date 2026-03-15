@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slarto_(int *dir, int *m, int *n, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void slarto_(int *dir, int *m, int *n, float *a, int *lda,
                            float *c, float *s) {
   if (*m <= 0 || *n <= 0)
     return;

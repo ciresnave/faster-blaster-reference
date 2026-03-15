@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <math.h>
-LAPACK_AUX float clantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n,
+LAPACK_AUX FBR_EXPORT float clantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n,
                          const float _Complex *a, const int *lda, float *work) {
     int i, j;
     float result = 0.0f, sum, value;

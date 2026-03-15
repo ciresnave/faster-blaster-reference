@@ -9,7 +9,7 @@
  * norm: 'M' max-abs, '1'/'O' 1-norm, 'I' inf-norm, 'F'/'E' Frobenius
  * Since A is symmetric, 1-norm == inf-norm.
  */
-LAPACK_AUX float clansp_(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
+LAPACK_AUX FBR_EXPORT float clansp_(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
     int nn = *n;
     float value = 0.0F;
 

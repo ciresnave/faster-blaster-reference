@@ -15,7 +15,7 @@
  * ldab: leading dimension of ab (>= k+1)
  * work: workspace of size n (used for 1/I norm)
  */
-LAPACK_AUX float clanhb_(char *norm, char *uplo, int *n, int *k,
+LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
                           float _Complex *ab, int *ldab, float *work) {
     int nn = *n, kk = *k, ld = *ldab;
     float value = 0.0f;
@@ -134,7 +134,7 @@ LAPACK_AUX float clanhb_(char *norm, char *uplo, int *n, int *k,
 }
 
 /* clanhb: no-underscore C alias */
-LAPACK_AUX float clanhb(char *norm, char *uplo, int *n, int *k,
+LAPACK_AUX FBR_EXPORT float clanhb(char *norm, char *uplo, int *n, int *k,
                          float _Complex *ab, int *ldab, float *work) {
     return clanhb_(norm, uplo, n, k, ab, ldab, work);
 }

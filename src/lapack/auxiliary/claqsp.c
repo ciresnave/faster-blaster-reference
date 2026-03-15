@@ -4,7 +4,7 @@
 /**
  * @brief CLAQSP - Scale a complex symmetric packed float matrix A by complex scaling.
  */
-LAPACK_AUX void claqsp_(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
+LAPACK_AUX FBR_EXPORT void claqsp_(char *uplo, int *n, float _Complex *a, int *lda, float _Complex *s, float _Complex *scond,
                         float _Complex *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;

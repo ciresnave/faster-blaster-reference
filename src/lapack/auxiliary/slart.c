@@ -1,6 +1,6 @@
 /* slart - Givens row/column multiplication */
 #include <blas_reference.h>
-LAPACK_AUX void slart_(int *m, int *n, float *c, float *s, float *a,
+LAPACK_AUX FBR_EXPORT void slart_(int *m, int *n, float *c, float *s, float *a,
                           int *lda) {
   if (*m <= 0 || *n <= 0)
     return;

@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX int iladlr_(int *m, int *n, double *a, int *lda) {
+LAPACK_AUX FBR_EXPORT int iladlr_(int *m, int *n, double *a, int *lda) {
   int mm = *m, nn = *n, ldav = *lda;
 
   if (mm == 0 || nn == 0)

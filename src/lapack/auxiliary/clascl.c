@@ -1,7 +1,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-LAPACK_AUX void clascl_(char *type, int *kl, int *ku, float _Complex *cfrom, float _Complex *cto, int *m, int *n,
+LAPACK_AUX FBR_EXPORT void clascl_(char *type, int *kl, int *ku, float _Complex *cfrom, float _Complex *cto, int *m, int *n,
                         float _Complex *a, int *lda, int *info) {
     *info = 0;
     int mm = *m, nn = *n, ldav = *lda;

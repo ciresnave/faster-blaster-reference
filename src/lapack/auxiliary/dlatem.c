@@ -1,6 +1,6 @@
 /* dlatem - Double precision Hermitian test matrix */
 #include <blas_reference.h>
-LAPACK_AUX void dlatem_(char *uplo, int *n, double *a, int *lda, int *iseed,
+LAPACK_AUX FBR_EXPORT void dlatem_(char *uplo, int *n, double *a, int *lda, int *iseed,
                            double *work) {
   if (*n < 0 || *lda < *n)
     return;

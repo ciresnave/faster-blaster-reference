@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slarot_(int *lplr, int *lpmtr, int *nrot, int *lda, float *a,
+LAPACK_AUX FBR_EXPORT void slarot_(int *lplr, int *lpmtr, int *nrot, int *lda, float *a,
                            int *xl, int *xr, float *c, float *s) {
   if (*nrot <= 0)
     return;

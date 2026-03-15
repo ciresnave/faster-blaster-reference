@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX void dlagts_(int *job, int *n, double *a, double *b, double *c, double *d, int *in, double *y, double *tol,
+LAPACK_AUX FBR_EXPORT void dlagts_(int *job, int *n, double *a, double *b, double *c, double *d, int *in, double *y, double *tol,
                         int *info) {
     *info = 0;
     int nn = *n;

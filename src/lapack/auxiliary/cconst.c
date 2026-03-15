@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file cconst.c
  * @brief Complex constants
  */
@@ -6,7 +6,7 @@
 #include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_AUX float_complex cconst_ref(char name) {
+LAPACK_AUX FBR_EXPORT float_complex cconst_ref(char name) {
   /* Return various complex constants */
   float _Complex result;
   __real__(result) = 0.0f;

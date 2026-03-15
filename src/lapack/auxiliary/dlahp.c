@@ -1,6 +1,6 @@
 /* dlahp - Double precision Householder panel */
 #include <blas_reference.h>
-LAPACK_AUX void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
+LAPACK_AUX FBR_EXPORT void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
                           double *y, int *ldy, int *info) {
   int n_val = *n, lda_val = *lda, ldy_val = *ldy;
   if (*n < 0) {

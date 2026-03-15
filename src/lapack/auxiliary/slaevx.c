@@ -1,6 +1,6 @@
 /* slaevx - Eigenvalue bounds with bisection */
 #include <blas_reference.h>
-LAPACK_AUX void slaevx_(int *n, float *d, float *e, float *e2, int *m,
+LAPACK_AUX FBR_EXPORT void slaevx_(int *n, float *d, float *e, float *e2, int *m,
                            float *w, int *iblock, int *isplit, float *work,
                            int *iwork, int *info) {
   if (*n < 0) {

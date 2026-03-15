@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void srscl_(int *n, float *alpha, float *x, int *incx) {
+LAPACK_AUX FBR_EXPORT void srscl_(int *n, float *alpha, float *x, int *incx) {
   if (*n <= 0)
     return;
 

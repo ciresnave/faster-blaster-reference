@@ -1,6 +1,6 @@
 /* Reciprocal condition */
 #include <blas_reference.h>
-LAPACK_AUX void slarc_(char *type, int *n, float *a, float *b, float *c,
+LAPACK_AUX FBR_EXPORT void slarc_(char *type, int *n, float *a, float *b, float *c,
                           float *s) {
   float r = sqrt((*a) * (*a) + (*b) * (*b));
   if (r > 0.0f) {

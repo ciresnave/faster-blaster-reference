@@ -1,6 +1,6 @@
 /* slanhe - Norm of Hermitian matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slanhe_(char *norm, char *uplo, int *n, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void slanhe_(char *norm, char *uplo, int *n, float *a, int *lda,
                            float *work) {
   float nrmval = 0.0f;
   int lda_val = *lda;

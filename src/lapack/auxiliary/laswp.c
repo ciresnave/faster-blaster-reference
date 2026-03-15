@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 
-LAPACK_AUX void slaswp_(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
+LAPACK_AUX FBR_EXPORT void slaswp_(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
                         const int *incx) {
     {
         if (*n <= 0)
@@ -30,7 +30,7 @@ LAPACK_AUX void slaswp_(const int *n, float *A, const int *lda, const int *k1, c
     }
 }
 
-LAPACK_AUX void dlaswp_(const int *n, double *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
+LAPACK_AUX FBR_EXPORT void dlaswp_(const int *n, double *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
                         const int *incx) {
     {
         if (*n <= 0)

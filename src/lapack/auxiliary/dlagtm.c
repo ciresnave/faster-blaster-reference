@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
+LAPACK_AUX FBR_EXPORT void dlagtm_(char *trans, int *n, int *nrhs, double *alpha, double *dl, double *d, double *du, double *x,
                         int *ldx, double *beta, double *b, int *ldb) {
     int nn = *n, nrhss = *nrhs, ldxv = *ldx, ldbv = *ldb;
 

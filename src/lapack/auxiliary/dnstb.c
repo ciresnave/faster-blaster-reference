@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dnstb_(int *n, int *kd, double *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void dnstb_(int *n, int *kd, double *ab, int *ldab,
                           double *norm) {
   if (*n <= 0) {
     *norm = 0.0;

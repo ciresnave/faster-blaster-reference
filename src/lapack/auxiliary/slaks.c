@@ -1,6 +1,6 @@
 /* slaks - Gershgorin disc computation */
 #include <blas_reference.h>
-LAPACK_AUX void slaks_(int *n, float *d, float *e, int *k, float *c,
+LAPACK_AUX FBR_EXPORT void slaks_(int *n, float *d, float *e, int *k, float *c,
                           float *s) {
   if (*n < 1 || *k < 1 || *k > *n) {
     *c = 0.0f;

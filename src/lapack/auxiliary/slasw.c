@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slasw_(int *n, float *a, int *lda, int *k1, int *k2) {
+LAPACK_AUX FBR_EXPORT void slasw_(int *n, float *a, int *lda, int *k1, int *k2) {
   if (*n <= 0 || *k1 <= 0 || *k2 <= 0 || *k1 == *k2)
     return;
 

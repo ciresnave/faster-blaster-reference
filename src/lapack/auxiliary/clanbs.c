@@ -1,7 +1,7 @@
 /* clanbs - Compute norm of complex band symmetric matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX float clanbs_(char *norm, char *uplo, int *n, int *kd, float *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT float clanbs_(char *norm, char *uplo, int *n, int *kd, float *ab, int *ldab,
               float *work) {
   int nn = *n, kd_val = *kd, ldab_val = *ldab;
   char norm_type = toupper(*norm);

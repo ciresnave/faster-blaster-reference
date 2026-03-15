@@ -1,6 +1,6 @@
 /* slactx - Symmetric scaling transformation */
 #include <blas_reference.h>
-LAPACK_AUX void slactx_(int *n, float *a, int *lda, float *d, float *b,
+LAPACK_AUX FBR_EXPORT void slactx_(int *n, float *a, int *lda, float *d, float *b,
                            int *ldb, int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
   if (*n < 0) {

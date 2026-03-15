@@ -1,6 +1,6 @@
 /* dlahy - Double precision Householder on Hermitian */
 #include <blas_reference.h>
-LAPACK_AUX void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
+LAPACK_AUX FBR_EXPORT void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
                           double *h, int *ldh, int *info) {
   if (*n < 0) {
     *info = -1;

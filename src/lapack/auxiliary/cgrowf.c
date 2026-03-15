@@ -1,7 +1,7 @@
-﻿/* cgrowf - Compute Frobenius growth factor (single complex) */
+/* cgrowf - Compute Frobenius growth factor (single complex) */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void cgrowf_(int *m, int *n, float *a, int *lda, float *u,
+LAPACK_AUX FBR_EXPORT void cgrowf_(int *m, int *n, float *a, int *lda, float *u,
                            int *ldu, float *grow, int *info) {
   if (!m || !n || !a || !lda || !u || !ldu || !grow || !info) {
     if (info)

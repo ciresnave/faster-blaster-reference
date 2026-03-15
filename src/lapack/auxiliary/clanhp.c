@@ -10,7 +10,7 @@
  * work: workspace length n (used for 1/I norm)
  * Note: 1-norm = I-norm for Hermitian matrix.
  */
-LAPACK_AUX float clanhp_(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
+LAPACK_AUX FBR_EXPORT float clanhp_(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
     int nn = *n;
     float value = 0.0F;
     int upper = (*uplo == 'U' || *uplo == 'u');
@@ -136,7 +136,7 @@ LAPACK_AUX float clanhp_(char *norm, char *uplo, int *n, float _Complex *ap, flo
 }
 
 /* clanhp: no-underscore C alias */
-LAPACK_AUX float clanhp(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
+LAPACK_AUX FBR_EXPORT float clanhp(char *norm, char *uplo, int *n, float _Complex *ap, float *work) {
     return clanhp_(norm, uplo, n, ap, work);
 }
 

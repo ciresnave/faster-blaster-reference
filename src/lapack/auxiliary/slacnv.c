@@ -1,6 +1,6 @@
 /* slacnv - Condition number via norm */
 #include <blas_reference.h>
-LAPACK_AUX void slacnv_(int *n, float *v, float *w, float *cond) {
+LAPACK_AUX FBR_EXPORT void slacnv_(int *n, float *v, float *w, float *cond) {
   float vnorm = 0.0f, wnorm = 0.0f;
   for (int i = 0; i < *n; i++) {
     vnorm += v[i] * v[i];

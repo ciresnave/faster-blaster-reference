@@ -1,6 +1,6 @@
 /* dlart - Double precision Givens multiplication */
 #include <blas_reference.h>
-LAPACK_AUX void dlart_(int *m, int *n, double *c, double *s, double *a,
+LAPACK_AUX FBR_EXPORT void dlart_(int *m, int *n, double *c, double *s, double *a,
                           int *lda) {
   if (*m <= 0 || *n <= 0)
     return;

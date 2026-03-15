@@ -1,6 +1,6 @@
 /* dlarrw - Compute error bounds for eigenvalue window */
 #include <blas_reference.h>
-LAPACK_AUX void dlarrw_(int *n, double *d, double *l, double *ld2, int *m,
+LAPACK_AUX FBR_EXPORT void dlarrw_(int *n, double *d, double *l, double *ld2, int *m,
                            double *w, double *werr, int *info) {
   int nn = *n;
   *info = 0;

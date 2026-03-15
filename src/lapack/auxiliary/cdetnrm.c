@@ -1,7 +1,7 @@
-﻿/* cdetnrm - Compute determinant norm (single complex) */
+/* cdetnrm - Compute determinant norm (single complex) */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void cdetnrm_(int *n, float *a, int *lda, float *det) {
+LAPACK_AUX FBR_EXPORT void cdetnrm_(int *n, float *a, int *lda, float *det) {
   if (!n || !a || !lda || !det)
     return;
 

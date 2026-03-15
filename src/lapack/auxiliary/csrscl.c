@@ -5,7 +5,7 @@
  * For each i: x[i] =  c[i]*x[i] + s[i]*y[i]
  *             y[i] = -s[i]*x[i] + c[i]*y[i]
  */
-LAPACK_AUX void csrscl_(int *n, float *x, int *incx, float *y, int *incy, float *c, float *s, int *incc) {
+LAPACK_AUX FBR_EXPORT void csrscl_(int *n, float *x, int *incx, float *y, int *incy, float *c, float *s, int *incc) {
     int nn = *n;
     int ix = *incx, iy = *incy, ic = *incc;
     for (int i = 0; i < nn; i++) {

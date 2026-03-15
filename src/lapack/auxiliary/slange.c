@@ -103,3 +103,9 @@ float slange_ref(char norm, int m, int n, const float *A, int lda) {
     return -1.0F;
 }
 
+/* Fortran-style export: slange_(norm, m, n, A, lda, work) */
+LAPACK_AUX FBR_EXPORT float slange_(const char *norm, const int *m, const int *n, const float *A, const int *lda,
+                                    float *work) {
+    (void)work; /* work array not needed by this implementation */
+    return slange_ref(*norm, *m, *n, A, *lda);
+}

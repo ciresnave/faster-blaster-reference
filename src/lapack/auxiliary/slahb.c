@@ -1,6 +1,6 @@
 /* slahb - Block Householder reflection */
 #include <blas_reference.h>
-LAPACK_AUX void slahb_(int *n, int *nb, float *a, int *lda, float *tau,
+LAPACK_AUX FBR_EXPORT void slahb_(int *n, int *nb, float *a, int *lda, float *tau,
                           float *t, int *ldt, float *work, int *info) {
   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
   if (*n < 0) {

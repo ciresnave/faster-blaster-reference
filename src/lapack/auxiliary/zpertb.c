@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 /* zpertb - Add perturbation to double_complex matrix */
-LAPACK_AUX void zpertb_(const int *m, const int *n, double *a, const int *lda, const double *pert) {
+LAPACK_AUX FBR_EXPORT void zpertb_(const int *m, const int *n, double *a, const int *lda, const double *pert) {
     if (!a || !pert) {
         return;
     }

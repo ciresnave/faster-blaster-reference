@@ -1,7 +1,7 @@
 /* dlarrk - Compute kth eigenvalue via bisection
  * Uses bisection to find eigenvalue in given interval */
 #include <blas_reference.h>
-LAPACK_AUX void dlarrk_(int *n, int *kl, int *ku, double *gl, double *gu,
+LAPACK_AUX FBR_EXPORT void dlarrk_(int *n, int *kl, int *ku, double *gl, double *gu,
                            double *d, double *e2, double *pivmin,
                            double *reltol, double *w, double *werr, int *info) {
   int nn = *n;

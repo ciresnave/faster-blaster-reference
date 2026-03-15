@@ -1,6 +1,6 @@
 /* slakn - Compute Kn for eigenvalue bisection */
 #include <blas_reference.h>
-LAPACK_AUX void slakn_(int *n, float *d, float *e, float *e2, float *kn) {
+LAPACK_AUX FBR_EXPORT void slakn_(int *n, float *d, float *e, float *e2, float *kn) {
   if (*n < 1) {
     *kn = 0.0f;
     return;

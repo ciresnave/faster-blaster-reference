@@ -3,7 +3,7 @@
 #include <blas_reference.h>
 
 /* zrcond - Estimate reciprocal condition number for double complex matrix (stub) */
-LAPACK_AUX void zrcond_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info) {
+LAPACK_AUX FBR_EXPORT void zrcond_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info) {
     (void)n;
     (void)a;
     (void)lda;

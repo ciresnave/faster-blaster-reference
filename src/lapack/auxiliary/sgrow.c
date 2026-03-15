@@ -1,6 +1,6 @@
 /* sgrow - Growth estimation component */
 #include <blas_reference.h>
-LAPACK_AUX void sgrow_(int *n, float *a, int *lda, float *afb, int *ldafb,
+LAPACK_AUX FBR_EXPORT void sgrow_(int *n, float *a, int *lda, float *afb, int *ldafb,
                           int *ipiv, float *grow) {
   if (*n < 0)
     return;

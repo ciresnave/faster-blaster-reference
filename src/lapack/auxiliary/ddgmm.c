@@ -1,7 +1,7 @@
 /* ddgmm - Double precision diagonal general matrix multiply */
 #include <blas_reference.h>
 
-LAPACK_AUX void ddgmm_(char *side, int *m, int *n, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void ddgmm_(char *side, int *m, int *n, double *a, int *lda,
                           double *x, int *incx, double *b, int *ldb,
                           int *info) {
   int mm = *m, nn = *n, lda_val = *lda, ldb_val = *ldb, incx_val = *incx;

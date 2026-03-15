@@ -4,7 +4,7 @@
  */
 #include <blas_reference.h>
 
-LAPACK_AUX void zcon2_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info) {
+LAPACK_AUX FBR_EXPORT void zcon2_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info) {
     *info = 0;
     if (!a || !anorm) {
         *info = -1;

@@ -4,7 +4,7 @@
  * @brief SLAQHP - Scale a real symmetric/Hermitian packed float matrix A.
  * Treated as dense with lda. Sets A(i,j) := s(i)*A(i,j)*s(j) when scond < thresh.
  */
-LAPACK_AUX void slaqhp_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+LAPACK_AUX FBR_EXPORT void slaqhp_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
     int lda_v = *lda;

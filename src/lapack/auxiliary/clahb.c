@@ -1,6 +1,6 @@
 /* clahb - Prepare Hermitian band matrix */
 #include <blas_reference.h>
-LAPACK_AUX void clahb_(int *n, int *kd, float *ab, int *ldab) {
+LAPACK_AUX FBR_EXPORT void clahb_(int *n, int *kd, float *ab, int *ldab) {
   if (!n || !kd || !ab || !ldab)
     return;
 

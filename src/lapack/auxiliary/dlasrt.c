@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void dlasrt_(const char *id, const int *n, double *d, int *info) {
+LAPACK_AUX FBR_EXPORT void dlasrt_(const char *id, const int *n, double *d, int *info) {
   *info = 0;
   if (*n <= 1)
     return;

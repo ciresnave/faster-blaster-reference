@@ -1,6 +1,6 @@
 /* smlm - Single precision matrix multiply C := A*B */
 #include <blas_reference.h>
-LAPACK_AUX void smlm_(int *m, int *n, int *k, float *a, int *lda, float *b,
+LAPACK_AUX FBR_EXPORT void smlm_(int *m, int *n, int *k, float *a, int *lda, float *b,
                          int *ldb, float *c, int *ldc) {
   if (*m <= 0 || *n <= 0 || *k <= 0)
     return;

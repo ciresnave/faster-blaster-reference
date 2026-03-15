@@ -1,6 +1,6 @@
 /* slacul - Row scaling (absolute values) */
 #include <blas_reference.h>
-LAPACK_AUX void slacul_(int *m, int *n, float *a, int *lda, float *r) {
+LAPACK_AUX FBR_EXPORT void slacul_(int *m, int *n, float *a, int *lda, float *r) {
   int lda_val = *lda;
   for (int j = 0; j < *n; j++) {
     for (int i = 0; i < *m; i++) {

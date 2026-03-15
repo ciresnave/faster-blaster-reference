@@ -5,7 +5,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
+LAPACK_AUX FBR_EXPORT void zconst_(int *m, int *n, double *alpha_re, double *alpha_im,
                            double *a, int *lda) {
   if (!a || !alpha_re || !alpha_im)
     return;

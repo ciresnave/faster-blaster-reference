@@ -13,7 +13,7 @@
  *  '1' - one-norm (max column sum)
  *  'I' - infinity norm (max row sum, same as '1' for symmetric)
  */
-LAPACK_AUX double dlanbs_(const char *norm, const char *uplo, const int *n, const int *k,
+LAPACK_AUX FBR_EXPORT double dlanbs_(const char *norm, const char *uplo, const int *n, const int *k,
                const double *AB, const int *ldab, double *work) {
   int i, j;
   double result = 0.0, sum, value;

@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void claesy_(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
+LAPACK_AUX FBR_EXPORT void claesy_(int *n, float _Complex *x, float _Complex *y, float _Complex *z, int *info) {
     *info = 0;
 }
 

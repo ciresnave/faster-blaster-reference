@@ -11,7 +11,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX void clartg_(float _Complex *f, float _Complex *g, float *cs,
+LAPACK_AUX FBR_EXPORT void clartg_(float _Complex *f, float _Complex *g, float *cs,
                         float _Complex *sn, float _Complex *r) {
     float f_abs = cabsf(*f);
     float g_abs = cabsf(*g);

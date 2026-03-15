@@ -9,7 +9,7 @@ static float magnitude_f(float_complex c) {
 static double magnitude_d(double_complex c) {
     return sqrt(__real__(c) * __real__(c) + __imag__(c) * __imag__(c));
 }
-LAPACK_AUX void clacn2_(int *n, float_complex *v, float_complex *x, float *est, int *kase, int *iseed) {
+LAPACK_AUX FBR_EXPORT void clacn2_(int *n, float_complex *v, float_complex *x, float *est, int *kase, int *iseed) {
     static int itry = 0;
     static int est_old = 0;
 
@@ -41,7 +41,7 @@ LAPACK_AUX void clacn2_(int *n, float_complex *v, float_complex *x, float *est, 
         *kase = 0;
     }
 }
-LAPACK_AUX void slacn2_(int *n, float *v, float *x, float *est, int *kase, int *iseed) {
+LAPACK_AUX FBR_EXPORT void slacn2_(int *n, float *v, float *x, float *est, int *kase, int *iseed) {
     static int itry = 0;
     static int est_old = 0;
 
@@ -73,7 +73,7 @@ LAPACK_AUX void slacn2_(int *n, float *v, float *x, float *est, int *kase, int *
         *kase = 0;
     }
 }
-LAPACK_AUX void dlacn2_(int *n, double *v, double *x, double *est, int *kase, int *iseed) {
+LAPACK_AUX FBR_EXPORT void dlacn2_(int *n, double *v, double *x, double *est, int *kase, int *iseed) {
     static int itry = 0;
     static int est_old = 0;
 

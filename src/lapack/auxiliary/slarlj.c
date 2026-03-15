@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX void slarlj_(int *n, float *a, int *lda, int *k1, int *k2,
+LAPACK_AUX FBR_EXPORT void slarlj_(int *n, float *a, int *lda, int *k1, int *k2,
                            float *c, float *s) {
   if (*n <= 0 || *k1 <= 0 || *k2 <= 0)
     return;

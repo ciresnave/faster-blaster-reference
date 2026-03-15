@@ -1,6 +1,6 @@
 /* sgrowf - Growth factor calculation float */
 #include <blas_reference.h>
-LAPACK_AUX void sgrowf_(int *n, float *x, int *incx, float *y, int *incy,
+LAPACK_AUX FBR_EXPORT void sgrowf_(int *n, float *x, int *incx, float *y, int *incy,
                            float *growth) {
   if (*n <= 0) {
     *growth = 1.0f;

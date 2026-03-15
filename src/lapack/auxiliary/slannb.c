@@ -1,6 +1,6 @@
 /* slannb - Norm of symmetric banded matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slannb_(char *norm, int *n, int *k, float *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void slannb_(char *norm, int *n, int *k, float *ab, int *ldab,
                            float *work) {
   float nrmval = 0.0f;
   for (int i = 0; i < *n; i++) {

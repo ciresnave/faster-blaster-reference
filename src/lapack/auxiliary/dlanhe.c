@@ -1,6 +1,6 @@
 /* dlanhe - Double precision Hermitian matrix norm */
 #include <blas_reference.h>
-LAPACK_AUX void dlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void dlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
                            double *work) {
   double nrmval = 0.0;
   int lda_val = *lda;

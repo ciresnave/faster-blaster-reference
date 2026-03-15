@@ -1,7 +1,7 @@
 /* dgels_ - Double-precision least squares via Householder QR */
 #include <blas_reference.h>
 
-LAPACK_AUX void dgels_(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
+LAPACK_AUX FBR_EXPORT void dgels_(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
                        int *lwork, int *info) {
     int i, j, k, ii, mm, nn, nrhs_, lda_, ldb_, minmn;
     double alpha, norm, dot, beta, u1, sum;

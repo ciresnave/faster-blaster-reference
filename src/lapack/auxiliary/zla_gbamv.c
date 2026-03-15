@@ -7,7 +7,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
+LAPACK_AUX FBR_EXPORT void zla_gbamv_(int *trans, int *m, int *n, int *kl, int *ku, double *alpha, double _Complex *ab, int *ldab,
                            double _Complex *x, int *incx, double *beta, double *y, int *incy) {
     int mm = *m, nn = *n, kll = *kl, kuu = *ku;
     int lda = *ldab;

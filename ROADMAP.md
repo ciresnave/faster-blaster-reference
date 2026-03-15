@@ -148,13 +148,14 @@ src/precision/   3 files  — precision_types.c, precision_dispatch.c, precision
 | Layer                        | Internal Function              | Exported Wrapper       | Naming Example            |
 | ---------------------------- | ------------------------------ | ---------------------- | ------------------------- |
 | BLAS L1 (merged, Phase 6)    | (none — direct impl in cblas_*) | `cblas_saxpy(...)`     | `cblas_` prefix           |
-| BLAS L2/L3, LAPACK           | `sgemv_ref(...)` (unexported)  | `cblas_sgemv(...)`     | `cblas_` prefix           |
+| BLAS L2/L3                   | `sgemv_ref(...)` (unexported)  | `cblas_sgemv(...)`     | `cblas_` prefix           |
+| LAPACK                       | (inline in `*_` function)      | `dgetrf_(...)`         | Fortran `*_` suffix       |
 | Extended domains             | (inline in `fb_*`)             | `fb_dnn_relu(...)`     | `fb_` prefix              |
 | Convenience aliases          | —                              | `fb_relu_forward(...)` | Domain-specific shorthand |
 
 - **Only real implementations get `FBR_EXPORT`**. Stubs/placeholders must NOT be exported — `fb_enumerate_and_populate` cannot distinguish stubs from real implementations, and exporting stubs would route real calls to bogus code.
-- `_ref()` internal functions are **not** exported — they are unexported implementation helpers for BLAS L2/L3 and LAPACK. BLAS L1 does not use `_ref` intermediaries at all (implementation is directly in `cblas_*`).
-- Fortran `*_` symbols are NOT exported by this project. faster-blaster's `conv_thunks.c` generates those at runtime.
+- `_ref()` internal functions are **not** exported — they are unexported implementation helpers for BLAS L2/L3. BLAS L1 does not use `_ref` intermediaries at all (implementation is directly in `cblas_*`). LAPACK may use `*_ref` helpers internally but the exported symbol is `*_`.
+- LAPACK operations are exported as `*_` (Fortran-style trailing underscore) — the natural LAPACK interface. BLAS exports `cblas_*`. faster-blaster's `conv_thunks.c` generates alternate-convention symbols at load time; this project does NOT contain any convention-conversion wrapper files.
 
 ---
 
@@ -540,11 +541,12 @@ These are non-negotiable requirements for all implementations in this project.
 ### Export Rules
 
 - BLAS L1 operations are implemented directly in the `cblas_*` exported function — no separate `*_ref()` layer (eliminated in Phase 6).
-- BLAS L2/L3 and LAPACK operations use `*_ref()` as an **unexported** internal helper; the exported symbol is always `cblas_*`.
+- BLAS L2/L3 operations use `*_ref()` as an **unexported** internal helper; the exported symbol is `cblas_*`.
+- LAPACK operations are exported directly as `*_` (Fortran-style trailing underscore) — the natural LAPACK interface. Do NOT add `cblas_*` wrapper files for LAPACK operations; faster-blaster generates those at load time.
 - Extended domains (`fb_*`) implement logic directly in the exported function body.
 - `FBR_EXPORT` is only applied to real, working implementations — never to stubs.
-- One calling convention exported: CBLAS (`cblas_*`) for BLAS/LAPACK, `fb_*` for extended domains.
-- Fortran `*_` symbols are generated at runtime by faster-blaster's `conv_thunks.c`, not by this project.
+- Calling conventions exported: `cblas_*` for BLAS, `*_` for LAPACK, `fb_*` for extended domains.
+- Alternate-convention symbols (e.g. `cblas_*` for LAPACK, `*_` for BLAS) are generated at load time by faster-blaster's `conv_thunks.c`.
 
 ### Testing
 

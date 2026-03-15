@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void clatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *a, int *lda,
+LAPACK_AUX FBR_EXPORT void clatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *a, int *lda,
                         float _Complex *x, float _Complex *scale, float _Complex *cnorm, int *info) {
     *info = 0;
     *scale = 1.0f;

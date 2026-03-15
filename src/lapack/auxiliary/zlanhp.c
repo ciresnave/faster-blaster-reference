@@ -7,7 +7,7 @@
  * Upper: ap[i + j*(j+1)/2] = A(i,j) for i <= j
  * Lower: ap[i - j + j*(2n-j+1)/2] = A(i,j) for i >= j
  */
-LAPACK_AUX double zlanhp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
+LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
     int nn = *n;
     double value = 0.0;
     int upper = (*uplo == 'U' || *uplo == 'u');

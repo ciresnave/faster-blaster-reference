@@ -1,7 +1,7 @@
 /* slantp - single precision triangular matrix norm (simplified: treated as dense triangular) */
 #include <blas_reference.h>
 
-LAPACK_AUX float slantp_(char *norm, char *uplo, int *n, float *a, int *lda) {
+LAPACK_AUX FBR_EXPORT float slantp_(char *norm, char *uplo, int *n, float *a, int *lda) {
     int nn = *n, ld = *lda;
     float value = 0.0F;
     int upper = (*uplo == 'U' || *uplo == 'u');
@@ -55,6 +55,6 @@ LAPACK_AUX float slantp_(char *norm, char *uplo, int *n, float *a, int *lda) {
 }
 
 /* slantp: no-underscore C alias */
-LAPACK_AUX float slantp(char *norm, char *uplo, int *n, float *a, int *lda) {
+LAPACK_AUX FBR_EXPORT float slantp(char *norm, char *uplo, int *n, float *a, int *lda) {
     return slantp_(norm, uplo, n, a, lda);
 }

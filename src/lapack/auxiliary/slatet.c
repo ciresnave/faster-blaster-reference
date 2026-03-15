@@ -1,6 +1,6 @@
 /* slatet - Tridiagonal test with superdiagonal */
 #include <blas_reference.h>
-LAPACK_AUX void slatet_(char *uplo, int *n, float *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void slatet_(char *uplo, int *n, float *a, int *lda) {
   if (*n < 0 || *lda < *n)
     return;
   for (int i = 0; i < *n; i++) {

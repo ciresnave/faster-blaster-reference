@@ -2,7 +2,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
-LAPACK_AUX void zgbmvx_(char *trans, int *m, int *n, int *kl, int *ku,
+LAPACK_AUX FBR_EXPORT void zgbmvx_(char *trans, int *m, int *n, int *kl, int *ku,
                            float *alpha, float *ab, int *ldab, float *x,
                            int *incx, float *beta, float *y, int *incy) {
   int mm = *m, nn = *n, kll = *kl, kuu = *ku, ldabb = *ldab, incxx = *incx,

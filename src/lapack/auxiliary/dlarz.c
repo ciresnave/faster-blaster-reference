@@ -1,6 +1,6 @@
 /* dlarz - Double precision zero-fill reflector */
 #include <blas_reference.h>
-LAPACK_AUX void dlarz_(char *side, int *m, int *n, int *l, double *v,
+LAPACK_AUX FBR_EXPORT void dlarz_(char *side, int *m, int *n, int *l, double *v,
                           int *incv, double *tau, double *c, int *ldc,
                           double *work) {
   if (*m <= 0 || *n <= 0 || *l <= 0)

@@ -1,6 +1,6 @@
 /* Householder */
 #include <blas_reference.h>
-LAPACK_AUX void slahd_(int *m, int *n, float *d, float *scale, float *norm,
+LAPACK_AUX FBR_EXPORT void slahd_(int *m, int *n, float *d, float *scale, float *norm,
                           int *info) {
   if (*m < 0) {
     *info = -1;

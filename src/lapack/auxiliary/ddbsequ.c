@@ -1,6 +1,6 @@
 /* ddbsequ - Double precision database scale */
 #include <blas_reference.h>
-LAPACK_AUX void ddbsequ_(int *n, double *ab, int *ldab, double *r, double *c,
+LAPACK_AUX FBR_EXPORT void ddbsequ_(int *n, double *ab, int *ldab, double *r, double *c,
                             double *rowcnd, double *colcnd, double *amax,
                             int *info) {
   if (*n < 0) {

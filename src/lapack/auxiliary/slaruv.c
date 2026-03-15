@@ -1,6 +1,6 @@
 /* slaruv - Multiple uniform randoms */
 #include <blas_reference.h>
-LAPACK_AUX void slaruv_(int *iseed, int *n, float *x) {
+LAPACK_AUX FBR_EXPORT void slaruv_(int *iseed, int *n, float *x) {
   if (*n <= 0)
     return;
   for (int i = 0; i < *n; i++) {

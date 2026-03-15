@@ -6,7 +6,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX int lsame_(char *ca, char *cb) {
+LAPACK_AUX FBR_EXPORT int lsame_(char *ca, char *cb) {
   char a = *ca, b = *cb;
 
   /* Convert to uppercase */

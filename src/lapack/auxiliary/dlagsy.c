@@ -1,6 +1,6 @@
 /* dlagsy - Double precision symmetric random test matrix */
 #include <blas_reference.h>
-LAPACK_AUX void dlagsy_(int *n, int *k, double *d, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void dlagsy_(int *n, int *k, double *d, double *a, int *lda,
                            int *iseed, double *work, int *info) {
   int n_val = *n, lda_val = *lda;
   if (*n < 0) {

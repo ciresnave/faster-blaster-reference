@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
-LAPACK_AUX void zlagsy_(int *n, int *k, double *d, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void zlagsy_(int *n, int *k, double *d, double *a, int *lda,
                            int *iseed, double *work, int *info) {
   if (!n || !k || !d || !a || !lda || !iseed || !info) {
     if (info)

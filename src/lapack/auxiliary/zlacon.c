@@ -1,7 +1,7 @@
 /* zlacon - Complex 1-norm estimation (simplified variant) */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlacon_(int *n, double *v, double *x, double *est,
+LAPACK_AUX FBR_EXPORT void zlacon_(int *n, double *v, double *x, double *est,
                            int *kase) {
   if (!n || !v || !x || !est || !kase)
     return;

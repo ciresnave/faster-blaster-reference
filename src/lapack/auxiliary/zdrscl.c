@@ -2,7 +2,7 @@
 /* ZDRSCL: Apply N plane rotations to double-precision vector pairs (x,y).
  * For each i: x[i] =  c[i]*x[i] + s[i]*y[i]
  *             y[i] = -s[i]*x[i] + c[i]*y[i]  (c = cos, s = sin, real scalars) */
-LAPACK_AUX void zdrscl_(int *n, double *x, int *incx, double *y, int *incy, double *c, double *s, int *incc) {
+LAPACK_AUX FBR_EXPORT void zdrscl_(int *n, double *x, int *incx, double *y, int *incy, double *c, double *s, int *incc) {
     int nn  = *n;
     int ix  = *incx;
     int iy  = *incy;

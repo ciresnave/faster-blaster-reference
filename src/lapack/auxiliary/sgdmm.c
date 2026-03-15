@@ -1,6 +1,6 @@
 /* sgdmm - General diagonal matrix multiplication */
 #include <blas_reference.h>
-LAPACK_AUX void sgdmm_(int *m, int *n, float *d, float *a, int *lda,
+LAPACK_AUX FBR_EXPORT void sgdmm_(int *m, int *n, float *d, float *a, int *lda,
                           float *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
   if (*m < 0) {

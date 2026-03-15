@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX double dlantr2_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
+LAPACK_AUX FBR_EXPORT double dlantr2_(char *norm, char *uplo, char *diag, int *m, int *n, double *a,
                 int *lda, double *work) {
   if (!a)
     return 0.0;

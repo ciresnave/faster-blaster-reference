@@ -1,6 +1,6 @@
 /* dlahq - Double precision Householder transformation */
 #include <blas_reference.h>
-LAPACK_AUX void dlahq_(int *n, double *tau, double *cs, double *work,
+LAPACK_AUX FBR_EXPORT void dlahq_(int *n, double *tau, double *cs, double *work,
                           int *info) {
   if (*n < 0) {
     *info = -1;

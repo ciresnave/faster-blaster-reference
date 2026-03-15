@@ -1,6 +1,6 @@
 /* dlatdl - Tridiagonal LU factorization without pivoting */
 #include <blas_reference.h>
-LAPACK_AUX void dlatdl_(int *n, double *a, double *b, double *c, double *d,
+LAPACK_AUX FBR_EXPORT void dlatdl_(int *n, double *a, double *b, double *c, double *d,
                            double *e, double *f, int *info) {
   if (*n < 0) {
     *info = -1;

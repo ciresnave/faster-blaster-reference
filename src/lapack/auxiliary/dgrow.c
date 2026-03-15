@@ -1,6 +1,6 @@
 /* dgrow - Double precision growth estimation */
 #include <blas_reference.h>
-LAPACK_AUX void dgrow_(int *n, double *a, int *lda, double *afb, int *ldafb,
+LAPACK_AUX FBR_EXPORT void dgrow_(int *n, double *a, int *lda, double *afb, int *ldafb,
                           int *ipiv, double *grow) {
   if (*n < 0)
     return;

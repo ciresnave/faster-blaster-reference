@@ -2,7 +2,7 @@
 #include <blas_reference.h>
 /**  * @file zpivstr.c  * @brief ZPIVSTR - Complex pivot structure (double
  * precision)  * Analyzes pivot structure for double_complex matrices  */
-LAPACK_AUX void zpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
+LAPACK_AUX FBR_EXPORT void zpivstr_(int *n, int *ipiv, int *perm, int *num_swaps) {
   if (!ipiv || !perm) {
     if (num_swaps)
       *num_swaps = -1;

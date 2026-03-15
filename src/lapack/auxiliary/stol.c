@@ -1,7 +1,7 @@
 /* stol - Compute relative tolerance */
 #include <blas_reference.h>
 
-LAPACK_AUX void stol_(float *a, float *eps, float *tol) {
+LAPACK_AUX FBR_EXPORT void stol_(float *a, float *eps, float *tol) {
   if (!a || !eps || !tol)
     return;
 

@@ -3,7 +3,7 @@
  *   [ A  B ]
  *   [ 0  C ]
  * Output: RT1 = SSMIN (smaller), RT2 = SSMAX (larger singular value). */
-LAPACK_AUX void slas2_(float *a, float *b, float *c, float *rt1, float *rt2) {
+LAPACK_AUX FBR_EXPORT void slas2_(float *a, float *b, float *c, float *rt1, float *rt2) {
     float fa = fabsf(*a);
     float ga = fabsf(*b);
     float ha = fabsf(*c);

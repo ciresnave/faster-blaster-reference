@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
-LAPACK_AUX void zlagge_(int *m, int *n, int *kl, int *ku, double *d,
+LAPACK_AUX FBR_EXPORT void zlagge_(int *m, int *n, int *kl, int *ku, double *d,
                            double *a, int *lda, int *iseed, double *work,
                            int *info) {
   if (!m || !n || !kl || !ku || !d || !a || !lda || !iseed || !info) {

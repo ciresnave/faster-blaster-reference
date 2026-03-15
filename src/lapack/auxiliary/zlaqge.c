@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX void zlaqge_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c, double *rowcnd,
+LAPACK_AUX FBR_EXPORT void zlaqge_(int *m, int *n, double _Complex *a, int *lda, double *r, double *c, double *rowcnd,
                         double *colcnd, double *amax, char *equed) {
     int mm = *m, nn = *n, ldav = *lda;
     double thresh = 0.1;

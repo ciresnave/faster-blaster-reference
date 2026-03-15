@@ -2,7 +2,7 @@
 #include <blas_reference.h>
 #include <stdlib.h>
 
-LAPACK_AUX void dlarzb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *v,
+LAPACK_AUX FBR_EXPORT void dlarzb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *v,
                         int *ldv, double *t, int *ldt, double *c, int *ldc, double *work, int *ldwork) {
     (void)side;
     (void)trans;

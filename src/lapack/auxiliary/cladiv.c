@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 
-LAPACK_AUX void cladiv_(float_complex *a, float_complex *b, float_complex *c) {
+LAPACK_AUX FBR_EXPORT void cladiv_(float_complex *a, float_complex *b, float_complex *c) {
     // c = a / b using complex division
     float re = __real__(*a), im = __imag__(*a);
     float dre = __real__(*b), dim = __imag__(*b);

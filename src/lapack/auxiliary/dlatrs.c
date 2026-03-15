@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX void dlatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, double *a, int *lda, double *x,
+LAPACK_AUX FBR_EXPORT void dlatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, double *a, int *lda, double *x,
                         double *scale, double *cnorm, int *info) {
     *info = 0;
     *scale = 1.0;

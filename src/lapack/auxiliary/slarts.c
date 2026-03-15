@@ -1,6 +1,6 @@
 /* slarts - Givens on tridiagonal matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slarts_(int *m, int *n, int *ks, float *d, float *e,
+LAPACK_AUX FBR_EXPORT void slarts_(int *m, int *n, int *ks, float *d, float *e,
                            float *a, int *lda, float *c, float *s) {
   if (*m <= 0 || *n <= 0)
     return;

@@ -4,7 +4,7 @@
 /**
  * @brief ZLAQSB - Scale a complex double symmetric banded matrix A by complex scaling.
  */
-LAPACK_AUX void zlaqsb_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
+LAPACK_AUX FBR_EXPORT void zlaqsb_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
                         double _Complex *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;

@@ -3,7 +3,7 @@
 #include <blas_reference.h>
 #include <stdlib.h>
 static double random_uniform() { return ((double)rand()) / ((double)RAND_MAX); }
-LAPACK_AUX void zlarnv_(int *idist, int *iseed, int *n, double *x) {
+LAPACK_AUX FBR_EXPORT void zlarnv_(int *idist, int *iseed, int *n, double *x) {
   if (!idist || !iseed || !n || !x)
     return;
 

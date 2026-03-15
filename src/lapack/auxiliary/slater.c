@@ -1,6 +1,6 @@
 /* slater - Generate Lehmer test matrix */
 #include <blas_reference.h>
-LAPACK_AUX void slater_(int *n, float *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void slater_(int *n, float *a, int *lda) {
   if (*n < 0 || *lda < *n)
     return;
   for (int i = 0; i < *n; i++) {

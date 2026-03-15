@@ -91,4 +91,8 @@ double dlange_ref(char norm, int m, int n, const double *A, int lda) {
     return -1.0;
 }
 
-
+/* Fortran-style export: dlange_(norm, m, n, A, lda, work) */
+FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *A, const int *lda, double *work) {
+    (void)work;
+    return dlange_ref(*norm, *m, *n, A, *lda);
+}

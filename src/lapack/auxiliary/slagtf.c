@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX void slagtf_(int *n, float *a, float *lambda, float *b, float *c, float *tol, float *d, int *in, int *info) {
+LAPACK_AUX FBR_EXPORT void slagtf_(int *n, float *a, float *lambda, float *b, float *c, float *tol, float *d, int *in, int *info) {
     *info = 0;
     int nn = *n;
 

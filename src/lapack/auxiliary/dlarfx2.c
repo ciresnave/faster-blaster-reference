@@ -4,7 +4,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX void dlarfx2_(char *side, int *m, int *n, double *v, double *tau,
+LAPACK_AUX FBR_EXPORT void dlarfx2_(char *side, int *m, int *n, double *v, double *tau,
                             double *c, int *ldc, double *work) {
   if (!v || !tau || !c)
     return;

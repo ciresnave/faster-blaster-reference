@@ -3,7 +3,7 @@
 #include <blas_reference.h>
 
 /* zsymmx - double complex symmetric matrix multiply (stub) */
-LAPACK_AUX void zsymmx_(char *side, char *uplo, int *m, int *n, double *alpha, double *a, int *lda, double *b, int *ldb,
+LAPACK_AUX FBR_EXPORT void zsymmx_(char *side, char *uplo, int *m, int *n, double *alpha, double *a, int *lda, double *b, int *ldb,
                         double *beta, double *c, int *ldc) {
     (void)side;
     (void)uplo;

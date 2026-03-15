@@ -1,6 +1,6 @@
 /* dgdmm - Double precision general diagonal scaling */
 #include <blas_reference.h>
-LAPACK_AUX void dgdmm_(int *m, int *n, double *d, double *a, int *lda,
+LAPACK_AUX FBR_EXPORT void dgdmm_(int *m, int *n, double *d, double *a, int *lda,
                           double *result, int *ldresult, int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda, ldresult_val = *ldresult;
   if (*m < 0) {

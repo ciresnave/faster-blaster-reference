@@ -1,7 +1,7 @@
 /* dnorm_batch - Batch infinity norm (double) */
 #include <blas_reference.h>
 
-LAPACK_AUX void dnorm_batch_(int *n, double *x, int *incx, int *batch_size,
+LAPACK_AUX FBR_EXPORT void dnorm_batch_(int *n, double *x, int *incx, int *batch_size,
                                 double *norms) {
   if (!n || !x || !incx || !batch_size || !norms)
     return;
