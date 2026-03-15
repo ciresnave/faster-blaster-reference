@@ -1722,19 +1722,19 @@ FBR_EXPORT void pdgesv_(int *n, int *nrhs, double *a, int *ia, int *ja, int *des
     dgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
-/* pcgesv_: stub — cgesv_ not implemented */
 FBR_EXPORT void pcgesv_(int *n, int *nrhs, float _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              float _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    (void)n; (void)nrhs; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)b; (void)ib; (void)jb; (void)descb;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    cgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
-/* pzgesv_: stub — zgesv_ not implemented */
 FBR_EXPORT void pzgesv_(int *n, int *nrhs, double _Complex *a, int *ia, int *ja, int *desca, int *ipiv,
              double _Complex *b, int *ib, int *jb, int *descb, int *info) {
-    (void)n; (void)nrhs; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)b; (void)ib; (void)jb; (void)descb;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    zgesv_(n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 
 /* Positive Definite - POSV */
@@ -1820,23 +1820,27 @@ FBR_EXPORT void pzgels_(const char *trans, int *m, int *n, int *nrhs,
 }
 
 /* Symmetric Eigenvalue - SYEV / HEEV */
-/* pssyev_: stub — ssyev_ not exposed to ScaLAPACK layer */
 FBR_EXPORT void pssyev_(const char *jobz, const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              float *w, float *z, int *iz, int *jz, int *descz,
              float *work, int *lwork, int *info) {
-    (void)jobz; (void)uplo; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)w; (void)z; (void)iz; (void)jz; (void)descz; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)iz; (void)jz; (void)descz;
+    int lda = (*n > 1) ? *n : 1;
+    ssyev_((char*)jobz, (char*)uplo, n, a, &lda, w, work, lwork, info);
+    if ((*jobz == 'V' || *jobz == 'v') && z && z != a)
+        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(float));
 }
-/* pdsyev_: stub — dsyev_ not exposed to ScaLAPACK layer */
 FBR_EXPORT void pdsyev_(const char *jobz, const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
              double *w, double *z, int *iz, int *jz, int *descz,
              double *work, int *lwork, int *info) {
-    (void)jobz; (void)uplo; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)w; (void)z; (void)iz; (void)jz; (void)descz; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)iz; (void)jz; (void)descz;
+    int lda = (*n > 1) ? *n : 1;
+    dsyev_((char*)jobz, (char*)uplo, n, a, &lda, w, work, lwork, info);
+    if ((*jobz == 'V' || *jobz == 'v') && z && z != a)
+        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(double));
 }
 
 FBR_EXPORT void pcheev_(const char *jobz, const char *uplo, int *n,
@@ -2152,13 +2156,12 @@ FBR_EXPORT void pzungqr_(int *m, int *n, int *k, double _Complex *a, int *ia, in
 }
 
 /* Reduction to Tridiagonal - SYTRD / HETRD */
-/* pssytrd_: stub — ssytrd_ not implemented */
 FBR_EXPORT void pssytrd_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
               float *d, float *e, float *tau,
               float *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)d; (void)e; (void)tau; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ssytrd_((char*)uplo, n, a, &lda, d, e, tau, work, lwork, info);
 }
 
 FBR_EXPORT void pdsytrd_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca,
@@ -3067,12 +3070,11 @@ FBR_EXPORT void pzgeqlf(int *m, int *n, double _Complex *a, int *ia, int *ja, in
     pzgeqlf_(m, n, a, ia, ja, desca, tau, work, lwork, info);
 }
 
-/* psgerqf_: stub — sgerqf_ not implemented */
 FBR_EXPORT void psgerqf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
               float *tau, float *work, int *lwork, int *info) {
-    (void)m; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)tau; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *m;
+    sgerqf_(m, n, a, &lda, tau, work, lwork, info);
 }
 FBR_EXPORT void psgerqf(int *m, int *n, float *a, int *ia, int *ja, int *desca,
              float *tau, float *work, int *lwork, int *info) {
@@ -3205,7 +3207,6 @@ FBR_EXPORT void pzgesdd(const char *jobz, int *m, int *n,
              vt, ivt, jvt, descvt, work, lwork, rwork, iwork, info);
 }
 
-/* psgesvx_: stub — sgesvx_ ScaLAPACK delegation not implemented */
 FBR_EXPORT void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               float *af, int *iaf, int *jaf, int *descaf, int *ipiv,
@@ -3214,14 +3215,13 @@ FBR_EXPORT void psgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               float *x, int *ix, int *jx, int *descx,
               float *rcond, float *ferr, float *berr,
               float *work, int *iwork, int *info) {
-    (void)fact; (void)trans; (void)n; (void)nrhs;
-    (void)a; (void)ia; (void)ja; (void)desca;
-    (void)af; (void)iaf; (void)jaf; (void)descaf; (void)ipiv; (void)equed;
-    (void)r; (void)c; (void)b; (void)ib; (void)jb; (void)descb;
-    (void)x; (void)ix; (void)jx; (void)descx;
-    (void)ferr; (void)berr; (void)work; (void)iwork;
-    if (rcond) *rcond = 1.0f;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    sgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
 FBR_EXPORT void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
@@ -3234,7 +3234,6 @@ FBR_EXPORT void psgesvx(const char *fact, const char *trans, int *n, int *nrhs,
     psgesvx_(fact, trans, n, nrhs, a, ia, ja, desca, af, iaf, jaf, descaf, ipiv,
              equed, r, c, b, ib, jb, descb, x, ix, jx, descx, rcond, ferr, berr, work, iwork, info);
 }
-/* pdgesvx_: stub — dgesvx_ ScaLAPACK delegation not implemented */
 FBR_EXPORT void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               double *af, int *iaf, int *jaf, int *descaf, int *ipiv,
@@ -3243,14 +3242,13 @@ FBR_EXPORT void pdgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
               double *x, int *ix, int *jx, int *descx,
               double *rcond, double *ferr, double *berr,
               double *work, int *iwork, int *info) {
-    (void)fact; (void)trans; (void)n; (void)nrhs;
-    (void)a; (void)ia; (void)ja; (void)desca;
-    (void)af; (void)iaf; (void)jaf; (void)descaf; (void)ipiv; (void)equed;
-    (void)r; (void)c; (void)b; (void)ib; (void)jb; (void)descb;
-    (void)x; (void)ix; (void)jx; (void)descx;
-    (void)ferr; (void)berr; (void)work; (void)iwork;
-    if (rcond) *rcond = 1.0;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)iaf; (void)jaf; (void)descaf;
+    (void)ib; (void)jb; (void)descb;
+    (void)ix; (void)jx; (void)descx;
+    int lda = *n; int ldaf = *n; int ldb = *n; int ldx = *n;
+    dgesvx_(fact, trans, n, nrhs, a, &lda, af, &ldaf, ipiv,
+            equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, info);
 }
 FBR_EXPORT void pdgesvx(const char *fact, const char *trans, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,
@@ -4377,26 +4375,24 @@ FBR_EXPORT void pzsysv(const char *uplo, int *n, int *nrhs,
     pzsysv_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, work, lwork, info);
 }
 
-/* pssytrf_: stub — ssytrf_ not implemented */
 FBR_EXPORT void pssytrf_(const char *uplo, int *n,
               float *a, int *ia, int *ja, int *desca,
               int *ipiv, float *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    ssytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
 FBR_EXPORT void pssytrf(const char *uplo, int *n,
              float *a, int *ia, int *ja, int *desca,
              int *ipiv, float *work, int *lwork, int *info) {
     pssytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
-/* pdsytrf_: stub — dsytrf_ not implemented */
 FBR_EXPORT void pdsytrf_(const char *uplo, int *n,
               double *a, int *ia, int *ja, int *desca,
               int *ipiv, double *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    int lda = *n;
+    dsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
 }
 FBR_EXPORT void pdsytrf(const char *uplo, int *n,
              double *a, int *ia, int *ja, int *desca,
@@ -4457,26 +4453,26 @@ FBR_EXPORT void pzsytrf(const char *uplo, int *n,
     pzsytrf_(uplo, n, a, ia, ja, desca, ipiv, work, lwork, info);
 }
 
-/* pssytrs_: stub — ssytrs_ not implemented */
 FBR_EXPORT void pssytrs_(const char *uplo, int *n, int *nrhs,
               float *a, int *ia, int *ja, int *desca,
               int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
-    (void)uplo; (void)n; (void)nrhs; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)b; (void)ib; (void)jb; (void)descb;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    ssytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 FBR_EXPORT void pssytrs(const char *uplo, int *n, int *nrhs,
              float *a, int *ia, int *ja, int *desca,
              int *ipiv, float *b, int *ib, int *jb, int *descb, int *info) {
     pssytrs_(uplo, n, nrhs, a, ia, ja, desca, ipiv, b, ib, jb, descb, info);
 }
-/* pdsytrs_: stub — dsytrs_ not implemented */
 FBR_EXPORT void pdsytrs_(const char *uplo, int *n, int *nrhs,
               double *a, int *ia, int *ja, int *desca,
               int *ipiv, double *b, int *ib, int *jb, int *descb, int *info) {
-    (void)uplo; (void)n; (void)nrhs; (void)a; (void)ia; (void)ja; (void)desca;
-    (void)ipiv; (void)b; (void)ib; (void)jb; (void)descb;
-    if (info) *info = 0;
+    (void)ia; (void)ja; (void)desca;
+    (void)ib; (void)jb; (void)descb;
+    int lda = *n; int ldb = *n;
+    dsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
 }
 FBR_EXPORT void pdsytrs(const char *uplo, int *n, int *nrhs,
              double *a, int *ia, int *ja, int *desca,

@@ -137,4 +137,16 @@ int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, dou
     return 0;
 }
 
+/* Fortran ABI export: dsyev_ delegates to dsyev_ref, using a as in-place eigenvector storage */
+FBR_EXPORT void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda,
+            double *w, double *work, int *lwork, int *info) {
+    (void)work; (void)lwork;
+    *info = dsyev_ref(jobz, uplo, *n, a, *lda, w, a, *lda);
+}
+
+FBR_EXPORT void dsyev(char *jobz, char *uplo, int *n, double *a, int *lda,
+           double *w, double *work, int *lwork, int *info) {
+    dsyev_(jobz, uplo, n, a, lda, w, work, lwork, info);
+}
+
 

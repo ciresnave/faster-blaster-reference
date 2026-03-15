@@ -311,11 +311,62 @@ FBR_EXPORT int cblas_dgesv(int layout, int n, int nrhs, double *a, int lda, int 
 }
 
 /* ========================================================================= */
-/* CGESV - LAPACK: General Linear System Solve (Complex Single) - Phase 5b  */
+/* CGESV - LAPACK: General Linear System Solve (Complex Single)             */
+/* ========================================================================= */
 
+/* Forward declarations — cgetrf_/cgetrs_ are exported from computational/ */
+extern void cgetrf_(int *m, int *n, float _Complex *a, int *lda, int *ipiv, int *info);
+extern void cgetrs_(const char *trans, int *n, int *nrhs,
+                    const float _Complex *a, int *lda, const int *ipiv,
+                    float _Complex *b, int *ldb, int *info);
+
+FBR_EXPORT void cgesv_(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
+            float _Complex *b, int *ldb, int *info) {
+    *info = 0;
+    if (*n < 0)    { *info = -1; return; }
+    if (*nrhs < 0) { *info = -2; return; }
+    if (*n == 0 || *nrhs == 0) return;
+
+    cgetrf_(n, n, a, lda, ipiv, info);
+    if (*info != 0) return;
+
+    const char trans = 'N';
+    cgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+FBR_EXPORT void cgesv(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
+           float _Complex *b, int *ldb, int *info) {
+    cgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}
 
 /* ========================================================================= */
-/* ZGESV - LAPACK: General Linear System Solve (Complex Double) - Phase 5b  */
+/* ZGESV - LAPACK: General Linear System Solve (Complex Double)             */
+/* ========================================================================= */
+
+/* Forward declarations — zgetrf_/zgetrs_ are exported from computational/ */
+extern void zgetrf_(int *m, int *n, double _Complex *a, int *lda, int *ipiv, int *info);
+extern void zgetrs_(const char *trans, int *n, int *nrhs,
+                    const double _Complex *a, int *lda, const int *ipiv,
+                    double _Complex *b, int *ldb, int *info);
+
+FBR_EXPORT void zgesv_(int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv,
+            double _Complex *b, int *ldb, int *info) {
+    *info = 0;
+    if (*n < 0)    { *info = -1; return; }
+    if (*nrhs < 0) { *info = -2; return; }
+    if (*n == 0 || *nrhs == 0) return;
+
+    zgetrf_(n, n, a, lda, ipiv, info);
+    if (*info != 0) return;
+
+    const char trans = 'N';
+    zgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
+}
+
+FBR_EXPORT void zgesv(int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv,
+           double _Complex *b, int *ldb, int *info) {
+    zgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
+}
 
 
 /* ========================================================================= */
