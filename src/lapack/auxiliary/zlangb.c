@@ -1,7 +1,7 @@
 /* zlangb - complex double general matrix norm (simplified: no band widths, treated as dense) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT double zlangb_(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
+LAPACK_AUX double zlangb_(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     (void)uplo;
@@ -49,6 +49,6 @@ LAPACK_AUX FBR_EXPORT double zlangb_(char *norm, char *uplo, int *n, double _Com
 }
 
 /* zlangb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT double zlangb(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
+LAPACK_AUX double zlangb(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
     return zlangb_(norm, uplo, n, a, lda);
 }

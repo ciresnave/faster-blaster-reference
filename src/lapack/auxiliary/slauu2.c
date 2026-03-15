@@ -1,7 +1,7 @@
 #include <string.h>
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
+LAPACK_AUX void slauu2_(char *uplo, int *n, float *a, int *lda, int *info) {
     *info = 0;
     int nn = *n, ldav = *lda;
 

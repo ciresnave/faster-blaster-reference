@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clacrm_(int *m, int *n, float _Complex *a, int *lda, float *b, int *ldb, float _Complex *c, int *ldc) {
+LAPACK_AUX void clacrm_(int *m, int *n, float _Complex *a, int *lda, float *b, int *ldb, float _Complex *c, int *ldc) {
     int mm = *m, nn = *n, ldav = *lda, ldbv = *ldb, ldcv = *ldc;
 
     for (int j = 0; j < nn; j++) {

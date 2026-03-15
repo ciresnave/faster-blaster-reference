@@ -16,7 +16,7 @@
  * A - symmetric matrix
  * lda - leading dimension
  */
-LAPACK_AUX FBR_EXPORT float slansy_(const char *norm, const char *uplo, const int *n, const float *A,
+LAPACK_AUX float slansy_(const char *norm, const char *uplo, const int *n, const float *A,
               const int *lda, float *work) {
   int i, j;
   float result = 0.0f;

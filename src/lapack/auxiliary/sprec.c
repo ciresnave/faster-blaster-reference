@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void sprec_(float *anorm, float *bnorm, float *xnorm,
+LAPACK_AUX void sprec_(float *anorm, float *bnorm, float *xnorm,
                           float *prec) {
   float eps = 1.1920929e-07f; // Machine epsilon for float
 

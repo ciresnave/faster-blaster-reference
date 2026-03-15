@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
+LAPACK_AUX void dlapmt_(int *forwrd, int *m, int *n, double *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
     if (*forwrd) {

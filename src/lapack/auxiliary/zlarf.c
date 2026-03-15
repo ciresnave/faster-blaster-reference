@@ -89,7 +89,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
 
 
 /* Fortran-compatible wrapper for ZLARF */
-FBR_EXPORT void zlarf_(char *side, char *trans, int *m, int *n,
+void zlarf_(char *side, char *trans, int *m, int *n,
             double _Complex *v, int *incv,
             double _Complex *tau, double _Complex *c, int *ldc) {
     zlarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);

@@ -1,6 +1,6 @@
 /* Eigenvalue perturb */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarge_(int *n, double *a, int *lda, int *iseed,
+LAPACK_AUX void dlarge_(int *n, double *a, int *lda, int *iseed,
                            double *work, int *info) {
   int lda_val = *lda;
   if (*n < 0) {

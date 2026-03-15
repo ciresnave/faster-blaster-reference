@@ -1,6 +1,6 @@
 /* slarow - Givens rotation on matrix row */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarow_(int *m, float *a, int *lda, int *j1, float *f,
+LAPACK_AUX void slarow_(int *m, float *a, int *lda, int *j1, float *f,
                            float *c, float *s) {
   if (*m <= 0 || *j1 <= 0)
     return;

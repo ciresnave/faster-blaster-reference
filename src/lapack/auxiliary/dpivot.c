@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dpivot_(int *n, double *a, int *lda, int *ipiv) {
+LAPACK_AUX void dpivot_(int *n, double *a, int *lda, int *ipiv) {
   if (*n <= 0 || *lda < *n)
     return;
 

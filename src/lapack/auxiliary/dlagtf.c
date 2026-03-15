@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlagtf_(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
+LAPACK_AUX void dlagtf_(int *n, double *a, double *lambda, double *b, double *c, double *tol, double *d, int *in,
                         int *info) {
     *info = 0;
     int nn = *n;

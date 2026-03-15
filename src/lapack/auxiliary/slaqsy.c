@@ -4,7 +4,7 @@
  * @brief SLAQSY - Scale a symmetric matrix A by row/column scaling factors.
  * Sets A(i,j) := s(i)*A(i,j)*s(j) when scond < thresh, else sets equed='N'.
  */
-LAPACK_AUX FBR_EXPORT void slaqsy_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+LAPACK_AUX void slaqsy_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
     int lda_v = *lda;

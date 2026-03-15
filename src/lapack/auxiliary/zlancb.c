@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 /* zlancb - Compute norm of double_complex column band matrix */
-LAPACK_AUX FBR_EXPORT double zlancb_(const char *norm, const int *m, const int *n, const int *k, const double *ab, const int *ldab,
+LAPACK_AUX double zlancb_(const char *norm, const int *m, const int *n, const int *k, const double *ab, const int *ldab,
                           double *work) {
     if (!ab) {
         return 0.0;

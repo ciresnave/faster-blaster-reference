@@ -1,7 +1,7 @@
 /* sdetnrm - Determinant normalization */
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sdetnrm_(float *det, float *base, int *exp) {
+LAPACK_AUX void sdetnrm_(float *det, float *base, int *exp) {
   if (*det == 0.0f) {
     *base = 1.0f;
     *exp = 0;

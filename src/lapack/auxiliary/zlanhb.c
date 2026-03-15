@@ -10,7 +10,7 @@
  * ldab: leading dimension of ab
  * work: workspace length n (used for 1/I norm)
  */
-LAPACK_AUX FBR_EXPORT double zlanhb_(char *norm, char *uplo, int *n, int *k,
+LAPACK_AUX double zlanhb_(char *norm, char *uplo, int *n, int *k,
                            double _Complex *ab, int *ldab, double *work) {
     int nn = *n, kk = *k, ld = *ldab;
     double value = 0.0;

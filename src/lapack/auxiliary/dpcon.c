@@ -2,7 +2,7 @@
  * factorization */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dpcon_(char *uplo, int *n, double *ap, int *ipiv,
+LAPACK_AUX void dpcon_(char *uplo, int *n, double *ap, int *ipiv,
                           double *anorm, double *rcond, double *work,
                           int *iwork, int *info) {
   if (*n < 0) {

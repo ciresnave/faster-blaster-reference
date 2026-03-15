@@ -9,7 +9,7 @@ static float random_f() {
 static double random_d() {
     return ((double)rand()) / (double)RAND_MAX;
 }
-LAPACK_AUX FBR_EXPORT void clarnv_(int *idist, unsigned int *iseed, int *n, float_complex *x) {
+LAPACK_AUX void clarnv_(int *idist, unsigned int *iseed, int *n, float_complex *x) {
     if (*idist == 1) {
         // Uniform on [0, 1]
         for (int i = 0; i < *n; i++) {
@@ -31,7 +31,7 @@ LAPACK_AUX FBR_EXPORT void clarnv_(int *idist, unsigned int *iseed, int *n, floa
         }
     }
 }
-LAPACK_AUX FBR_EXPORT void slarnv_(int *idist, unsigned int *iseed, int *n, float *x) {
+LAPACK_AUX void slarnv_(int *idist, unsigned int *iseed, int *n, float *x) {
     if (*idist == 1) {
         for (int i = 0; i < *n; i++) {
             x[i] = random_f();
@@ -48,7 +48,7 @@ LAPACK_AUX FBR_EXPORT void slarnv_(int *idist, unsigned int *iseed, int *n, floa
         }
     }
 }
-LAPACK_AUX FBR_EXPORT void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
+LAPACK_AUX void dlarnv_(int *idist, unsigned int *iseed, int *n, double *x) {
     if (*idist == 1) {
         for (int i = 0; i < *n; i++) {
             x[i] = random_d();

@@ -1,7 +1,7 @@
 /* sgels_ - Single-precision least squares via Householder QR */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void sgels_(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
+LAPACK_AUX void sgels_(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
                        int *lwork, int *info) {
     int i, j, k, ii, mm, nn, nrhs_, lda_, ldb_, minmn;
     float alpha, norm, dot, beta, u1, sum;

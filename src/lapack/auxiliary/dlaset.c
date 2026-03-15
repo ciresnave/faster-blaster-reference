@@ -1,6 +1,6 @@
 #include <string.h>
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaset_(char *uplo, int *m, int *n, double *alpha,
+LAPACK_AUX void dlaset_(char *uplo, int *m, int *n, double *alpha,
                            double *beta, double *a, int *lda) {
   int mm = *m, nn = *n, ldav = *lda;
   double alph = *alpha, bet = *beta;

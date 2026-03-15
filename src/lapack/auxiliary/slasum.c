@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT float slasum_(const int *n, const float *x, const int *incx) {
+LAPACK_AUX float slasum_(const int *n, const float *x, const int *incx) {
   if (*n <= 0 || *incx <= 0)
     return 0.0f;
 

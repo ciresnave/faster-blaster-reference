@@ -12,7 +12,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX FBR_EXPORT void classq_(int *n, float _Complex *x, int *incx, float *scale,
+LAPACK_AUX void classq_(int *n, float _Complex *x, int *incx, float *scale,
                         float *sumsq) {
     int nn = *n, ix = 0, inc = *incx;
 

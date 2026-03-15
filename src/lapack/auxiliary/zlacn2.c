@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <stdlib.h>
-LAPACK_AUX FBR_EXPORT void zlacn2_(int *n, double *v, double *x, double *est, int *kase,
+LAPACK_AUX void zlacn2_(int *n, double *v, double *x, double *est, int *kase,
                            int *isave) {
   if (!n || !v || !x || !est || !kase || !isave)
     return;

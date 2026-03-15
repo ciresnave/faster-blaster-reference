@@ -4,7 +4,7 @@
 /**
  * DLANTR - Compute norm of a triangular matrix (double precision)
  */
-LAPACK_AUX FBR_EXPORT double dlantr_(const char *norm, const char *uplo, const char *diag,
+LAPACK_AUX double dlantr_(const char *norm, const char *uplo, const char *diag,
                const int *m, const int *n, const double *A, const int *lda,
                double *work) {
   int i, j;

@@ -1,6 +1,6 @@
 /* dlarrr - Test relative representation for eigenvalues */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarrr_(int *n, double *d, double *e, int *m, int *wa,
+LAPACK_AUX void dlarrr_(int *n, double *d, double *e, int *m, int *wa,
                            int *wb, double *wl, double *wu, int *nab,
                            double *abstol, double *reltol, double *work,
                            int *iwork, int *info) {

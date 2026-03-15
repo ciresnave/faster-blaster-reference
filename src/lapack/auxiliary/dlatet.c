@@ -1,6 +1,6 @@
 /* dlatet - Double precision tridiagonal test */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlatet_(char *uplo, int *n, double *a, int *lda) {
+LAPACK_AUX void dlatet_(char *uplo, int *n, double *a, int *lda) {
   if (*n < 0 || *lda < *n)
     return;
   for (int i = 0; i < *n; i++) {

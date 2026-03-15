@@ -1,6 +1,6 @@
 /* dlarlk - Complete LU factorization with rank-k update: A := A - L*U */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarlk_(int *n, int *k, double *a, int *lda, double *l,
+LAPACK_AUX void dlarlk_(int *n, int *k, double *a, int *lda, double *l,
                            int *ldl, double *u, int *ldu, double *tau,
                            double *c, double *s, double *work) {
   if (*n <= 0)

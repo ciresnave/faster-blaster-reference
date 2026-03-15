@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clagtm_(char *trans, int *n, int *nrhs, float _Complex *alpha, float _Complex *dl, float _Complex *d,
+LAPACK_AUX void clagtm_(char *trans, int *n, int *nrhs, float _Complex *alpha, float _Complex *dl, float _Complex *d,
                         float _Complex *du, float _Complex *x, int *ldx, float _Complex *beta, float _Complex *b,
                         int *ldb) {
     int nn = *n, nrhss = *nrhs, ldxv = *ldx, ldbv = *ldb;

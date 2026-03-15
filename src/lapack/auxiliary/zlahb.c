@@ -4,7 +4,7 @@
 /* zlahb - Prepare Hermitian band matrix (double_complex) */
 
 LAPACK_AUX
-FBR_EXPORT void zlahb_(const int *n, const int *kd, double *ab, const int *ldab) {
+void zlahb_(const int *n, const int *kd, double *ab, const int *ldab) {
     if (!n || !kd || !ab || !ldab) {
         return;
     }

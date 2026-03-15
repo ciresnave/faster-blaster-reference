@@ -1,6 +1,6 @@
 /* dgrowf - Double precision growth factor */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dgrowf_(int *n, double *x, int *incx, double *y, int *incy,
+LAPACK_AUX void dgrowf_(int *n, double *x, int *incx, double *y, int *incy,
                            double *growth) {
   if (*n <= 0) {
     *growth = 1.0;

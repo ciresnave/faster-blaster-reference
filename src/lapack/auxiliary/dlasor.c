@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlasor_(char *id, int *n, double *d, int *info) {
+LAPACK_AUX void dlasor_(char *id, int *n, double *d, int *info) {
   *info = 0;
   if (*n <= 1)
     return;

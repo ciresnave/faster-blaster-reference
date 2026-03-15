@@ -1,6 +1,6 @@
 /* sbase - Compute base representation */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sbase_(float *x, int *ibase, float *fbase) {
+LAPACK_AUX void sbase_(float *x, int *ibase, float *fbase) {
   *ibase = 2;
   *fbase = 2.0f;
   if (*x != 0.0f) {

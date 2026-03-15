@@ -5,7 +5,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zmlh_(int *m, int *n, double *tau_re, double *tau_im,
+LAPACK_AUX void zmlh_(int *m, int *n, double *tau_re, double *tau_im,
                          double *v, int *ldv, double *c, int *ldc) {
   if (!tau_re || !tau_im || !v || !c)
     return;

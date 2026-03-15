@@ -2,7 +2,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include "blas_complex.h"
-LAPACK_AUX FBR_EXPORT void ctbmv2_(char *uplo, char *trans, char *diag, int *n, int *k,
+LAPACK_AUX void ctbmv2_(char *uplo, char *trans, char *diag, int *n, int *k,
                            float *a, int *lda, float *x, int *incx) {
   int nn = *n, kk = *k, lda_val = *lda, incx_val = *incx;
   char uplo_type = toupper(*uplo);

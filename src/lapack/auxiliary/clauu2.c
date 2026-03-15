@@ -1,7 +1,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-LAPACK_AUX FBR_EXPORT void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *info) {
+LAPACK_AUX void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *info) {
     *info = 0;
     int nn = *n, ldav = *lda;
 

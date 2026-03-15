@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zlagtf_(int *n, double _Complex *a, double _Complex *lambda, double _Complex *b, double _Complex *c,
+LAPACK_AUX void zlagtf_(int *n, double _Complex *a, double _Complex *lambda, double _Complex *b, double _Complex *c,
                         double _Complex *tol, double _Complex *d, int *in, int *info) {
     *info = 0;
     int nn = *n;

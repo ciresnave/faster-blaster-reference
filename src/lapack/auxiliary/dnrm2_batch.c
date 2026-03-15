@@ -1,7 +1,7 @@
 /* dnrm2_batch - Batch Euclidean norm (double) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dnrm2_batch_(int *n, double *x, int *incx, int *batch_size,
+LAPACK_AUX void dnrm2_batch_(int *n, double *x, int *incx, int *batch_size,
                                 double *norms) {
   if (!n || !x || !incx || !batch_size || !norms)
     return;

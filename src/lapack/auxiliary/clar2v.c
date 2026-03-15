@@ -1,7 +1,7 @@
 /* clar2v - Apply a vector of plane rotations with real cosines to complex vectors */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void clar2v_(int *n, float _Complex *x, float _Complex *y,
+LAPACK_AUX void clar2v_(int *n, float _Complex *x, float _Complex *y,
                         float _Complex *z, int *incx, float *c,
                         float _Complex *s, int *incc) {
     (void)n; (void)x; (void)y; (void)z; (void)incx; (void)c; (void)s; (void)incc;

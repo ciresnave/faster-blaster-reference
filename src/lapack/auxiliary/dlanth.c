@@ -1,6 +1,6 @@
 /* dlanth - Double precision Hessenberg matrix norm */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlanth_(char *norm, int *n, double *a, int *lda,
+LAPACK_AUX void dlanth_(char *norm, int *n, double *a, int *lda,
                            double *work) {
   double nrmval = 0.0;
   int lda_val = *lda;

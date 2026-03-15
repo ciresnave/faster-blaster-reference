@@ -1,6 +1,6 @@
 /* dlaneg - Double precision negative eigenvalue count */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaneg_(int *n, double *d, double *lld, double *sigma,
+LAPACK_AUX void dlaneg_(int *n, double *d, double *lld, double *sigma,
                            double *pivmin, int *r) {
   if (*n < 0) {
     *r = 0;

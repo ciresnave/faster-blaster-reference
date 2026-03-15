@@ -1,6 +1,6 @@
 /* dlaruv - Double precision multiple uniform */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaruv_(int *iseed, int *n, double *x) {
+LAPACK_AUX void dlaruv_(int *iseed, int *n, double *x) {
   if (*n <= 0)
     return;
   for (int i = 0; i < *n; i++) {

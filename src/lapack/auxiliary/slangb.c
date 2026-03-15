@@ -1,7 +1,7 @@
 /* slangb - single precision general matrix norm (simplified: no band widths, treated as dense) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT float slangb_(char *norm, char *uplo, int *n, float *a, int *lda) {
+LAPACK_AUX float slangb_(char *norm, char *uplo, int *n, float *a, int *lda) {
     int nn = *n, ld = *lda;
     float value = 0.0F;
     (void)uplo;
@@ -47,6 +47,6 @@ LAPACK_AUX FBR_EXPORT float slangb_(char *norm, char *uplo, int *n, float *a, in
 }
 
 /* slangb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT float slangb(char *norm, char *uplo, int *n, float *a, int *lda) {
+LAPACK_AUX float slangb(char *norm, char *uplo, int *n, float *a, int *lda) {
     return slangb_(norm, uplo, n, a, lda);
 }

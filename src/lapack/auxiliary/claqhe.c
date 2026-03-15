@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void claqhe_(char *uplo, int *n, float _Complex *a, int *lda, float *s, float *scond, float *amax,
+LAPACK_AUX void claqhe_(char *uplo, int *n, float _Complex *a, int *lda, float *s, float *scond, float *amax,
                         char *equed) {
     int nn = *n, ldav = *lda;
     float thresh = 0.1f;

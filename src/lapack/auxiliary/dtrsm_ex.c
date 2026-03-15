@@ -2,7 +2,7 @@
  * alpha*B*inv(A) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag,
+LAPACK_AUX void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag,
                              int *m, int *n, double *alpha, double *a, int *lda,
                              double *b, int *ldb, int *info) {
   if (!a || !b) {

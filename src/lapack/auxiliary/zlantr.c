@@ -5,7 +5,7 @@
  * ZLANTR - Compute norm of a triangular matrix (complex double precision)
  * norm: 'M'=max-abs, 'I'=infinity-norm, '1'=one-norm, 'F'=Frobenius
  */
-FBR_EXPORT double zlantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n,
+double zlantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n,
                const double _Complex *a, const int *lda, double *work) {
     int i, j;
     double result = 0.0, sum, value;
@@ -99,6 +99,6 @@ FBR_EXPORT double zlantr_(const char *norm, const char *uplo, const char *diag, 
 }
 
 /* zlantr: no-underscore C alias for Fortran-convention zlantr_ */
-FBR_EXPORT double zlantr(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
+double zlantr(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
     return zlantr_(norm, uplo, diag, m, n, a, lda, work);
 }

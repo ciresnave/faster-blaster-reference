@@ -3,7 +3,7 @@
 
 /* ztpmv2 - Triangular packed matrix-vector multiply (double_complex) */
 LAPACK_AUX
-FBR_EXPORT void ztpmv2_(const char *uplo, const char *trans, const char *diag, const int *n, const double *ap, double *x,
+void ztpmv2_(const char *uplo, const char *trans, const char *diag, const int *n, const double *ap, double *x,
              const int *incx) {
     if (!uplo || !trans || !diag || !n || !ap || !x || !incx) {
         return;

@@ -1,6 +1,6 @@
 /* zhemv2 - Hermitian matrix-vector multiply (variant) */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zhemv2_(char *uplo, int *n, double *alpha, double *a,
+LAPACK_AUX void zhemv2_(char *uplo, int *n, double *alpha, double *a,
                            int *lda, double *x, int *incx, double *beta,
                            double *y, int *incy) {
   if (!uplo || !n || !alpha || !a || !lda || !x || !incx || !beta || !y ||

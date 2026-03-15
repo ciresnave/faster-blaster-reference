@@ -10,7 +10,7 @@
 
    This is a stub implementation returning rcond = 1.0 (perfectly conditioned).
 */
-FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
             double *rwork, int *info) {
     *rcond = 1.0;
     *info = 0;

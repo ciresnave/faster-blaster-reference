@@ -12,7 +12,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_AUX FBR_EXPORT float clangt_(char *norm, int *n, float _Complex *dl,
+LAPACK_AUX float clangt_(char *norm, int *n, float _Complex *dl,
                          float _Complex *d, float _Complex *du) {
     int nn = *n;
     float value = 0.0f;

@@ -1,7 +1,7 @@
 /* zhemmx - Hermitian matrix multiply (extended precision) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zhemmx_(char *side, char *uplo, int *m, int *n,
+LAPACK_AUX void zhemmx_(char *side, char *uplo, int *m, int *n,
                            double *alpha, double *a, int *lda, double *b,
                            int *ldb, double *beta, double *c, int *ldc) {
   if (!side || !uplo || !m || !n || !alpha || !a || !lda || !b || !ldb ||

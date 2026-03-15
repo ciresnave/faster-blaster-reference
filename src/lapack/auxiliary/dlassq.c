@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
+LAPACK_AUX void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
     int nn = *n, inc = *incx;
     if (nn <= 0 || inc <= 0)
         return;

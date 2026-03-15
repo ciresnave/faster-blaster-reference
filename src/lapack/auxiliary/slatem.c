@@ -1,6 +1,6 @@
 /* slatem - Hermitian/Symmetric test matrix */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slatem_(char *uplo, int *n, float *a, int *lda, int *iseed,
+LAPACK_AUX void slatem_(char *uplo, int *n, float *a, int *lda, int *iseed,
                            float *work) {
   if (*n < 0 || *lda < *n)
     return;

@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab, double *r, double *c, double *rowcnd,
+LAPACK_AUX void dlaqgb_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab, double *r, double *c, double *rowcnd,
                         double *colcnd, double *amax, char *equed) {
     int mm = *m, nn = *n, ldabv = *ldab;
     double thresh = 0.1;

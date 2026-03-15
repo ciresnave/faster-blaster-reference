@@ -7,7 +7,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slabad_(float *small, float *large) {
+LAPACK_AUX void slabad_(float *small, float *large) {
   // IEEE 754 single precision safe bounds
   float sfmin = 1.1754944e-38f; // Smallest positive normalized number
   float sfmax = 3.4028235e+38f; // Largest finite number

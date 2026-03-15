@@ -1,6 +1,6 @@
 /* csymmx - Symmetric matrix multiply extended */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void csymmx_(char *side, char *uplo, int *m, int *n, float *alpha,
+LAPACK_AUX void csymmx_(char *side, char *uplo, int *m, int *n, float *alpha,
                            float *a, int *lda, float *b, int *ldb, float *beta,
                            float *c, int *ldc) {
   if (!alpha || !a || !b || !beta || !c)

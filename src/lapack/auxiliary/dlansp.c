@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
-FBR_EXPORT double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
+double dlansp_(char *norm, char *uplo, int *n, double *ap, double *work) {
     int nn = *n;
     double value = 0.0;
     
@@ -37,6 +37,6 @@ FBR_EXPORT double dlansp_(char *norm, char *uplo, int *n, double *ap, double *wo
 }
 
 /* dlansp: no-underscore C alias for Fortran-convention dlansp_ */
-FBR_EXPORT double dlansp(char *norm, char *uplo, int *n, double *ap, double *work) {
+double dlansp(char *norm, char *uplo, int *n, double *ap, double *work) {
     return dlansp_(norm, uplo, n, ap, work);
 }

@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaesy_(double *a, double *b, double *c, double *rt1, double *rt2, double *evscal, double *cs1,
+LAPACK_AUX void dlaesy_(double *a, double *b, double *c, double *rt1, double *rt2, double *evscal, double *cs1,
                         double *sn1) {
     double sm = *a + *c;
     double df = *a - *c;

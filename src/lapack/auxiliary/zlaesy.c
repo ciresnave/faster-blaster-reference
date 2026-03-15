@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zlaesy_(int *n, double _Complex *x, double _Complex *y, double _Complex *z, int *info) {
+LAPACK_AUX void zlaesy_(int *n, double _Complex *x, double _Complex *y, double _Complex *z, int *info) {
     *info = 0;
 }
 

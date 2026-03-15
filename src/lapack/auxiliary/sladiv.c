@@ -1,7 +1,7 @@
 /* sladiv - Safe complex division */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sladiv_(float *a, float *b, float *c, float *d, float *p,
+LAPACK_AUX void sladiv_(float *a, float *b, float *c, float *d, float *p,
                            float *q) {
   float abscd = fabs(*c) + fabs(*d);
   if (abscd < 1.0e-30f) {

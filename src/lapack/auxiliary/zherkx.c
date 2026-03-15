@@ -1,7 +1,7 @@
 /* zherkx - Hermitian rank-k update (extended) */
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zherkx_(char *uplo, char *trans, int *n, int *k,
+LAPACK_AUX void zherkx_(char *uplo, char *trans, int *n, int *k,
                            double *alpha, double *a, int *lda, double *beta,
                            double *c, int *ldc) {
   if (!uplo || !trans || !n || !k || !alpha || !a || !lda || !beta || !c ||

@@ -1,7 +1,7 @@
 /* dlantb - double precision triangular matrix norm (simplified: treated as dense triangular) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT double dlantb_(char *norm, char *uplo, int *n, double *a, int *lda) {
+LAPACK_AUX double dlantb_(char *norm, char *uplo, int *n, double *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     int upper = (*uplo == 'U' || *uplo == 'u');
@@ -55,6 +55,6 @@ LAPACK_AUX FBR_EXPORT double dlantb_(char *norm, char *uplo, int *n, double *a, 
 }
 
 /* dlantb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT double dlantb(char *norm, char *uplo, int *n, double *a, int *lda) {
+LAPACK_AUX double dlantb(char *norm, char *uplo, int *n, double *a, int *lda) {
     return dlantb_(norm, uplo, n, a, lda);
 }

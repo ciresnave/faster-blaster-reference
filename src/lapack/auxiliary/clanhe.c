@@ -2,7 +2,7 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT float clanhe_(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work) {
+LAPACK_AUX float clanhe_(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work) {
     float val = 0.0f;
 
     if (*norm == 'F' || *norm == 'f') {

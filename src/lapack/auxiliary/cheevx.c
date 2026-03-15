@@ -1,4 +1,4 @@
 #include <blas_reference.h>
 /* cheevx */
-FBR_EXPORT void cheevx_() { }
+void cheevx_() { }
 

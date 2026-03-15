@@ -1,7 +1,7 @@
 /* slarlt - Apply block reflector H = I - V*T*V**T to trapezoidal matrix */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slarlt_(char *direct, char *storev, int *m, int *n, float *v,
+LAPACK_AUX void slarlt_(char *direct, char *storev, int *m, int *n, float *v,
                            int *ldv, float *tau, float *c, int *ldc) {
   if (*m <= 0 || *n <= 0)
     return;

@@ -1,7 +1,7 @@
 /* dlars - Apply row/column swaps for bidiagonal reduction */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlars_(char *side, int *pivot, int *direct, int *m, int *n,
+LAPACK_AUX void dlars_(char *side, int *pivot, int *direct, int *m, int *n,
                           int *k, double *a, int *lda, int *ipiv,
                           double *work) {
   if (*m <= 0 || *n <= 0)

@@ -3,7 +3,7 @@
 /**
  * @brief DLAQSP - Scale a symmetric packed double matrix A by row/column scaling.
  */
-LAPACK_AUX FBR_EXPORT void dlaqsp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
+LAPACK_AUX void dlaqsp_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
     double thresh = 0.1;
     int nn = *n;
     int lda_v = *lda;

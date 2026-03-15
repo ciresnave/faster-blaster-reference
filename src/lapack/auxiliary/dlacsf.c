@@ -1,7 +1,7 @@
 /* dlacsf - Compute scaling factors from diagonal elements */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlacsf_(int *n, double *d, double *s, int *info) {
+LAPACK_AUX void dlacsf_(int *n, double *d, double *s, int *info) {
   int nn = *n;
   *info = 0;
 

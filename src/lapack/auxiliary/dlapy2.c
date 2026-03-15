@@ -8,7 +8,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT double dlapy2_(double *x, double *y) {
+LAPACK_AUX double dlapy2_(double *x, double *y) {
   double xabs = fabs(*x);
   double yabs = fabs(*y);
   double w, z;

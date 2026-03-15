@@ -1,7 +1,7 @@
 /* dlasyf - Bunch-Kaufman factorization of real symmetric matrix */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlasyf_(char *uplo, int *n, int *nb, int *kb, double *a,
+LAPACK_AUX void dlasyf_(char *uplo, int *n, int *nb, int *kb, double *a,
                            int *lda, int *ipiv, double *w, int *ldw,
                            int *info) {
   if (*n < 0 || *nb < 0) {

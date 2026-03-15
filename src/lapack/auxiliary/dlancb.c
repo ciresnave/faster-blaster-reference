@@ -1,6 +1,6 @@
 /* dlancb - Double precision banded matrix norm */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
+LAPACK_AUX void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
                            int *ldab, double *work) {
   double nrmval = 0.0;
   int n_val = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;

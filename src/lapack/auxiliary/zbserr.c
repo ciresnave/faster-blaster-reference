@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zbserr_(char *srname, int *info) {
+LAPACK_AUX void zbserr_(char *srname, int *info) {
   if (!srname || !info)
     return;
 

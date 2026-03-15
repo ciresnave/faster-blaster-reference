@@ -4,7 +4,7 @@
 /* zgdmm - General diagonal matrix multiply (double_complex) */
 
 LAPACK_AUX
-FBR_EXPORT void zgdmm_(const char *side, const int *m, const int *n, const double *d, const double *a, const int *lda, double *b,
+void zgdmm_(const char *side, const int *m, const int *n, const double *d, const double *a, const int *lda, double *b,
             const int *ldb) {
     if (!side || !m || !n || !d || !a || !lda || !b || !ldb) {
         return;

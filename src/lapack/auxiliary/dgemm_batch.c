@@ -1,6 +1,6 @@
 /* dgemm_batch - Batch matrix multiply double */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dgemm_batch_(char *transa, char *transb, int *m, int *n,
+LAPACK_AUX void dgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, double *alpha, double *a, int *lda,
                                 int *stride_a, double *b, int *ldb,
                                 int *stride_b, double *beta, double *c,

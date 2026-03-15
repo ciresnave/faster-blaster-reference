@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slartj_(float *c, float *s, float *c_inv, float *s_inv) {
+LAPACK_AUX void slartj_(float *c, float *s, float *c_inv, float *s_inv) {
   float cc = *c;
   float ss = *s;
 

@@ -1,6 +1,6 @@
 /* slarz - Zero-fill elementary reflector */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarz_(char *side, int *m, int *n, int *l, float *v,
+LAPACK_AUX void slarz_(char *side, int *m, int *n, int *l, float *v,
                           int *incv, float *tau, float *c, int *ldc,
                           float *work) {
   if (*m <= 0 || *n <= 0 || *l <= 0)

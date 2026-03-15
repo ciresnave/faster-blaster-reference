@@ -16,7 +16,7 @@
  * A - symmetric matrix
  * lda - leading dimension
  */
-LAPACK_AUX FBR_EXPORT double dlansy_(const char *norm, const char *uplo, const int *n,
+LAPACK_AUX double dlansy_(const char *norm, const char *uplo, const int *n,
                const double *A, const int *lda, double *work) {
   int i, j;
   double result = 0.0;

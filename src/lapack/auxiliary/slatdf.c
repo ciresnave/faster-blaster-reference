@@ -1,5 +1,5 @@
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slatdf_(int *ijob, int *n, float *z, int *ldz, float *rhs, float *rdsum, float *rdscal, int *ipiv,
+LAPACK_AUX void slatdf_(int *ijob, int *n, float *z, int *ldz, float *rhs, float *rdsum, float *rdscal, int *ipiv,
                         int *jpiv) {
     int nn = *n, ldzv = *ldz;
 

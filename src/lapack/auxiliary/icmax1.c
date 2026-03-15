@@ -1,7 +1,7 @@
 /* icmax1 - Index of max complex value (stub) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT int icmax1_(int *n, float _Complex *cx, int *incx) {
+LAPACK_AUX int icmax1_(int *n, float _Complex *cx, int *incx) {
     int nn = n ? *n : 0;
     int inc = incx ? *incx : 1;
     int maxidx = 1;

@@ -1,7 +1,7 @@
 /* snorm_batch - Batch infinity norm */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void snorm_batch_(int *n, float *x, int *incx, int *batch_size,
+LAPACK_AUX void snorm_batch_(int *n, float *x, int *incx, int *batch_size,
                                 float *norms) {
   if (!n || !x || !incx || !batch_size || !norms)
     return;

@@ -2,7 +2,7 @@
  * stability */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlarf2_(char *side, int *m, int *n, double *v, int *incv,
+LAPACK_AUX void dlarf2_(char *side, int *m, int *n, double *v, int *incv,
                            double *tau, double *c, int *ldc, double *work) {
   if (!v || !tau || !c)
     return;

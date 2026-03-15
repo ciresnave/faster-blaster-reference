@@ -5,7 +5,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
 
-FBR_EXPORT double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
+double dlangt_(char *norm, int *n, double *dl, double *d, double *du) {
     int nn = *n;
     double value = 0.0;
     char norm_type = *norm;

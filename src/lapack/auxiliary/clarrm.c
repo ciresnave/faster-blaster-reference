@@ -1,6 +1,6 @@
 /* Transform eigenvectors */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clarrm_(int *n, float *d, int *e, int *m, float *w, int *iblock, int *isplit, int *iu, int *il,
+LAPACK_AUX void clarrm_(int *n, float *d, int *e, int *m, float *w, int *iblock, int *isplit, int *iu, int *il,
                         float *z, int *ldz, int *nzc, float *work, int *iwork, int *info) {
     *info = 0;
 
@@ -12,7 +12,7 @@ LAPACK_AUX FBR_EXPORT void clarrm_(int *n, float *d, int *e, int *m, float *w, i
     }
 }
 
-LAPACK_AUX FBR_EXPORT void dlarrm_(int *n, double *d, int *e, int *m, double *w, int *iblock, int *isplit, int *iu, int *il,
+LAPACK_AUX void dlarrm_(int *n, double *d, int *e, int *m, double *w, int *iblock, int *isplit, int *iu, int *il,
                         double *z, int *ldz, int *nzc, double *work, int *iwork, int *info) {
     *info = 0;
 

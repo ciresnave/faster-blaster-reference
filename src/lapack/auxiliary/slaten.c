@@ -1,6 +1,6 @@
 /* slaten - Tridiagonal test matrix */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slaten_(int *n, float *d, float *e, int *iseed,
+LAPACK_AUX void slaten_(int *n, float *d, float *e, int *iseed,
                            float *work) {
   if (*n < 0)
     return;

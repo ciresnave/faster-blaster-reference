@@ -1,7 +1,7 @@
 /* slaru - Generate uniform random number in [0,1) using linear congruential
  * generator */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slaru_(int *iseed, float *x) {
+LAPACK_AUX void slaru_(int *iseed, float *x) {
   if (!iseed || !x)
     return;
 

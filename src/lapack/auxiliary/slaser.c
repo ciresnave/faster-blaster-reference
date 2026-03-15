@@ -1,6 +1,6 @@
 /* slaser - Blocked Householder transformation for Hessenberg reduction */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slaser_(int *m, int *n, int *nb, int *j1, float *alpha,
+LAPACK_AUX void slaser_(int *m, int *n, int *nb, int *j1, float *alpha,
                            float *beta, float *y, int *ldy, float *lh,
                            int *ldlh, float *wh, int *ldwh, float *wk,
                            int *ldwk) {

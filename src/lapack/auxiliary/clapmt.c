@@ -1,6 +1,6 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
+LAPACK_AUX void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
     int mm = *m, nn = *n, ldxv = *ldx;
 
     if (*forwrd) {

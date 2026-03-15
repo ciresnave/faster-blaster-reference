@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slara_(int *itype, int *n, float *a, int *lda, float *b,
+LAPACK_AUX void slara_(int *itype, int *n, float *a, int *lda, float *b,
                           float *tau, float *c, float *vjp, float *work,
                           float *rcond) {
   if (*n <= 0)

@@ -25,7 +25,7 @@
 #include <float.h>
 #include <math.h>
 
-LAPACK_AUX FBR_EXPORT void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax,
+LAPACK_AUX void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax,
                         float *snr, float *csr, float *sn, float *cs) {
     float fv = *f, gv = *g, hv = *h;
     float ft = fv, fa = fabsf(fv);

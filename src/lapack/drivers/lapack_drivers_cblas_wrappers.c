@@ -410,7 +410,7 @@ FBR_EXPORT int cblas_zheevd(int layout, char jobz, int uplo, int n, double _Comp
  * LAPACKE standard: int layout, char jobz, char uplo ('U'/'L'), no workspace.
  * Workspace allocated internally; only eigenvalues/vectors and return code.
  * ============================================================================ */
-FBR_EXPORT int LAPACKE_ssyevd(int layout, char jobz, char uplo, int n, float *a, int lda, float *w) {
+static int LAPACKE_ssyevd(int layout, char jobz, char uplo, int n, float *a, int lda, float *w) {
     (void)layout;
     int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
     float *work = (float *)malloc((size_t)lwork * sizeof(float));
@@ -422,7 +422,7 @@ FBR_EXPORT int LAPACKE_ssyevd(int layout, char jobz, char uplo, int n, float *a,
     return info;
 }
 
-FBR_EXPORT int LAPACKE_dsyevd(int layout, char jobz, char uplo, int n, double *a, int lda, double *w) {
+static int LAPACKE_dsyevd(int layout, char jobz, char uplo, int n, double *a, int lda, double *w) {
     (void)layout;
     int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
     double *work = (double *)malloc((size_t)lwork * sizeof(double));
@@ -434,7 +434,7 @@ FBR_EXPORT int LAPACKE_dsyevd(int layout, char jobz, char uplo, int n, double *a
     return info;
 }
 
-FBR_EXPORT int LAPACKE_cheevd(int layout, char jobz, char uplo, int n, float _Complex *a, int lda, float *w) {
+static int LAPACKE_cheevd(int layout, char jobz, char uplo, int n, float _Complex *a, int lda, float *w) {
     (void)layout;
     int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
     float _Complex *work = (float _Complex *)malloc((size_t)lwork * sizeof(float _Complex));
@@ -446,7 +446,7 @@ FBR_EXPORT int LAPACKE_cheevd(int layout, char jobz, char uplo, int n, float _Co
     return info;
 }
 
-FBR_EXPORT int LAPACKE_zheevd(int layout, char jobz, char uplo, int n, double _Complex *a, int lda, double *w) {
+static int LAPACKE_zheevd(int layout, char jobz, char uplo, int n, double _Complex *a, int lda, double *w) {
     (void)layout;
     int lwork = (n > 0 && (jobz == 'V' || jobz == 'v')) ? 2 * n + n * n + 10 : 2 * n + 10;
     double _Complex *work = (double _Complex *)malloc((size_t)lwork * sizeof(double _Complex));
@@ -597,7 +597,7 @@ extern int zhetrf_ref(char uplo, int n, double _Complex *a, int lda, int *ipiv);
 extern int zhetrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int lda, const int *ipiv,
                       double _Complex *b, int ldb, int *info);
 
-FBR_EXPORT int LAPACKE_ssysv(int layout, char uplo, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
+static int LAPACKE_ssysv(int layout, char uplo, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
     (void)layout;
     int info = ssytrf_ref(uplo, n, a, lda, ipiv);
     if (info != 0)
@@ -607,7 +607,7 @@ FBR_EXPORT int LAPACKE_ssysv(int layout, char uplo, int n, int nrhs, float *a, i
     return info2;
 }
 
-FBR_EXPORT int LAPACKE_dsysv(int layout, char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b,
+static int LAPACKE_dsysv(int layout, char uplo, int n, int nrhs, double *a, int lda, int *ipiv, double *b,
                              int ldb) {
     (void)layout;
     int info = dsytrf_ref(uplo, n, a, lda, ipiv);
@@ -618,7 +618,7 @@ FBR_EXPORT int LAPACKE_dsysv(int layout, char uplo, int n, int nrhs, double *a, 
     return info2;
 }
 
-FBR_EXPORT int LAPACKE_chesv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+static int LAPACKE_chesv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
                              float _Complex *b, int ldb) {
     (void)layout;
     int info = chetrf_ref(uplo, n, a, lda, ipiv);
@@ -629,7 +629,7 @@ FBR_EXPORT int LAPACKE_chesv(int layout, char uplo, int n, int nrhs, float _Comp
     return info2;
 }
 
-FBR_EXPORT int LAPACKE_zhesv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+static int LAPACKE_zhesv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
                              double _Complex *b, int ldb) {
     (void)layout;
     int info = zhetrf_ref(uplo, n, a, lda, ipiv);
@@ -640,7 +640,7 @@ FBR_EXPORT int LAPACKE_zhesv(int layout, char uplo, int n, int nrhs, double _Com
     return info2;
 }
 
-FBR_EXPORT int LAPACKE_csysv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
+static int LAPACKE_csysv(int layout, char uplo, int n, int nrhs, float _Complex *a, int lda, int *ipiv,
                              float _Complex *b, int ldb) {
     (void)layout;
     int info = csytrf_ref(uplo, n, a, lda, ipiv);
@@ -651,7 +651,7 @@ FBR_EXPORT int LAPACKE_csysv(int layout, char uplo, int n, int nrhs, float _Comp
     return info2;
 }
 
-FBR_EXPORT int LAPACKE_zsysv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
+static int LAPACKE_zsysv(int layout, char uplo, int n, int nrhs, double _Complex *a, int lda, int *ipiv,
                              double _Complex *b, int ldb) {
     (void)layout;
     int info = zsytrf_ref(uplo, n, a, lda, ipiv);

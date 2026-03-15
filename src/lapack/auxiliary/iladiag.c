@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT int iladiag_(const char *diag) {
+LAPACK_AUX int iladiag_(const char *diag) {
   if (*diag == 'N' || *diag == 'n') {
     return 131; // 'N'
   } else if (*diag == 'U' || *diag == 'u') {

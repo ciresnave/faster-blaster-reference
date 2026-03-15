@@ -1,7 +1,7 @@
 /* cbdsvd - Bidiagonal SVD for complex single precision (simplified) */
 #include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void cbdsvd_(char *uplo, char *compq, int *n, float *d, float *e,
+LAPACK_AUX void cbdsvd_(char *uplo, char *compq, int *n, float *d, float *e,
                            float *u, int *ldu, float *vt, int *ldvt, float *q,
                            int *iq, float *work, int *iwork, int *info) {
   int nn = *n, ldu_val = *ldu, ldvt_val = *ldvt;

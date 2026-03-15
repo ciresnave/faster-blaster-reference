@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-LAPACK_AUX FBR_EXPORT void slarzb_(char *side, char *trans, char *direct, char *storev,
+LAPACK_AUX void slarzb_(char *side, char *trans, char *direct, char *storev,
                            int *m, int *n, int *k, int *l, float *v, int *ldv,
                            float *t, int *ldt, float *c, int *ldc, float *work,
                            int *ldwork) {

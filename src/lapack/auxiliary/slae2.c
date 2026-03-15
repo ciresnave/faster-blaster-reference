@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slae2_(const float *a, const float *b, const float *c,
+LAPACK_AUX void slae2_(const float *a, const float *b, const float *c,
                           float *rt1, float *rt2) {
   // Eigenvalues of [[a,b],[b,c]]
   // Characteristic equation: lambda^2 - (a+c)*lambda + (ac-b^2) = 0

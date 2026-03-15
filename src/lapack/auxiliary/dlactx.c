@@ -1,6 +1,6 @@
 /* dlactx - Double precision symmetric scaling */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlactx_(int *n, double *a, int *lda, double *d, double *b,
+LAPACK_AUX void dlactx_(int *n, double *a, int *lda, double *d, double *b,
                            int *ldb, int *info) {
   int n_val = *n, lda_val = *lda, ldb_val = *ldb;
   if (*n < 0) {

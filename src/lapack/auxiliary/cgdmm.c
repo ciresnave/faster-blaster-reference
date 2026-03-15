@@ -1,6 +1,6 @@
 ﻿/* cgdmm - General diagonal matrix multiply */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void cgdmm_(char *side, int *m, int *n, float *d, float *a,
+LAPACK_AUX void cgdmm_(char *side, int *m, int *n, float *d, float *a,
                           int *lda, float *b, int *ldb) {
   if (!side || !m || !n || !d || !a || !lda || !b || !ldb)
     return;

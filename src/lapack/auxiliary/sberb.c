@@ -1,6 +1,6 @@
 /* sberb - Banded matrix error bound */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sberb_(int *n, int *kl, int *ku, float *ab, int *ldab,
+LAPACK_AUX void sberb_(int *n, int *kl, int *ku, float *ab, int *ldab,
                           int *ipiv, float *b, int *ldb, float *x, int *ldx,
                           float *ferr, float *berr, int *info) {
   if (*n < 0) {

@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlasw_(int *n, double *a, int *lda, int *k1, int *k2) {
+LAPACK_AUX void dlasw_(int *n, double *a, int *lda, int *k1, int *k2) {
   if (*n <= 0 || *k1 <= 0 || *k2 <= 0 || *k1 == *k2)
     return;
 

@@ -1,7 +1,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 #include <string.h>
-LAPACK_AUX FBR_EXPORT void zlascl_(char *type, int *kl, int *ku, double _Complex *cfrom, double _Complex *cto, int *m, int *n,
+LAPACK_AUX void zlascl_(char *type, int *kl, int *ku, double _Complex *cfrom, double _Complex *cto, int *m, int *n,
                         double _Complex *a, int *lda, int *info) {
     *info = 0;
     int mm = *m, nn = *n, ldav = *lda;

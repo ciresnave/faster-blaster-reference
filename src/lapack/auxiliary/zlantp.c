@@ -1,7 +1,7 @@
 #include <blas_reference.h>
 /* ZLANTP - complex double triangular packed matrix norm (treated as dense triangular) */
 
-LAPACK_AUX FBR_EXPORT double zlantp_(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
+LAPACK_AUX double zlantp_(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     int upper = (*uplo == 'U' || *uplo == 'u');
@@ -57,6 +57,6 @@ LAPACK_AUX FBR_EXPORT double zlantp_(char *norm, char *uplo, int *n, double _Com
 }
 
 /* zlantp: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT double zlantp(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
+LAPACK_AUX double zlantp(char *norm, char *uplo, int *n, double _Complex *a, int *lda) {
     return zlantp_(norm, uplo, n, a, lda);
 }

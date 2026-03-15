@@ -1,6 +1,6 @@
 /* drcond - Estimate reciprocal condition number for double precision matrix */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void drcond_(int *n, double *a, int *lda, double *anorm,
+LAPACK_AUX void drcond_(int *n, double *a, int *lda, double *anorm,
                            double *rcond, int *info) {
   if (*n <= 0) {
     *info = -1;

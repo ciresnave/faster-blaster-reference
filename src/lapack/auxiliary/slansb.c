@@ -1,6 +1,6 @@
 #include "../include/complex_math_builtins.h"
 #include <fbr_export.h>
-FBR_EXPORT float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
+float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
     int nn = *n, kk = *k, ldabv = *ldab;
     float value = 0.0f;
     
@@ -19,6 +19,6 @@ FBR_EXPORT float slansb_(char *norm, char *uplo, int *n, int *k, float *ab, int 
 }
 
 /* slansb: no-underscore C alias for Fortran-convention slansb_ */
-FBR_EXPORT float slansb(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
+float slansb(char *norm, char *uplo, int *n, int *k, float *ab, int *ldab, float *work) {
     return slansb_(norm, uplo, n, k, ab, ldab, work);
 }

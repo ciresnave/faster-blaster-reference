@@ -4,7 +4,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slaqsy2_(char *uplo, int *n, float *a, int *lda, float *s,
+LAPACK_AUX void slaqsy2_(char *uplo, int *n, float *a, int *lda, float *s,
                             float *scond, float *amax, char *equed) {
   if (!a || !s)
     return;

@@ -1,6 +1,6 @@
 /* dlayri - Layer index computation (double) */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlayri_(int *m, int *n, int *k, double *a, int *lda) {
+LAPACK_AUX void dlayri_(int *m, int *n, int *k, double *a, int *lda) {
   if (!m || !n || !k || !a || !lda)
     return;
 

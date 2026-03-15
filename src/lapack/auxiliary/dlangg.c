@@ -2,7 +2,7 @@
 #include <blas_reference.h>
 #include <stddef.h>
 
-LAPACK_AUX FBR_EXPORT double dlangg_(char *norm, int *n, double *a, int *lda, double *b, int *ldb) {
+LAPACK_AUX double dlangg_(char *norm, int *n, double *a, int *lda, double *b, int *ldb) {
     (void)norm;
     (void)n;
     (void)a;

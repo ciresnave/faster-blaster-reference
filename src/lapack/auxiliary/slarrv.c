@@ -3,7 +3,7 @@
  * representations */
 #include <blas_reference.h>
 #include <string.h>
-LAPACK_AUX FBR_EXPORT void slarrv_(int *n, float *vl, float *vu, float *d, float *l,
+LAPACK_AUX void slarrv_(int *n, float *vl, float *vu, float *d, float *l,
                            float *pivmin, int *isplit, int *m, int *dol,
                            int *dou, float *minrgp, float *rtol1, float *rtol2,
                            float *w, float *werr, float *wgap, int *iblock,

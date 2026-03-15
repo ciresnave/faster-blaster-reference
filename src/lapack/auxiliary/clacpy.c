@@ -3,7 +3,7 @@
 #include <blas_reference.h>
 #include <string.h>
 
-LAPACK_AUX FBR_EXPORT void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
+LAPACK_AUX void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
     if (*uplo == 'U' || *uplo == 'u') {
         for (int j = 0; j < *n; j++)
             for (int i = 0; i < (j + 1 < *m ? j + 1 : *m); i++)

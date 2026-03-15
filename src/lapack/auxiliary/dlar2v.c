@@ -2,7 +2,7 @@
 /* DLAR2V: Apply N plane rotations from both sides to vector pairs (x,y).
  * For each i: x[i] =  c[i]*x[i] + s[i]*y[i]
  *             y[i] = -s[i]*x[i] + c[i]*y[i]  (c = cos, s = sin) */
-LAPACK_AUX FBR_EXPORT void dlar2v_(int *n, double *x, int *incx, double *y, int *incy, double *c, double *s, int *incc) {
+LAPACK_AUX void dlar2v_(int *n, double *x, int *incx, double *y, int *incy, double *c, double *s, int *incc) {
     int nn  = *n;
     int ix  = *incx;
     int iy  = *incy;

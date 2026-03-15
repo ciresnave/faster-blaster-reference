@@ -1,6 +1,6 @@
 /* slarp - Givens rotation elimination */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarp_(int *j, float *v, int *incv, float *x, int *incx,
+LAPACK_AUX void slarp_(int *j, float *v, int *incv, float *x, int *incx,
                           float *c, float *s) {
   if (*j <= 0)
     return;

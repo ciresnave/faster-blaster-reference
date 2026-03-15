@@ -2,7 +2,7 @@
 #include <string.h>
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slarzt_(char *direct, char *storev, int *n, int *k, float *v,
+LAPACK_AUX void slarzt_(char *direct, char *storev, int *n, int *k, float *v,
                            int *ldv, float *tau, float *t, int *ldt) {
   if (!direct || !storev || !n || !k || !v || !ldv || !tau || !t || !ldt)
     return;

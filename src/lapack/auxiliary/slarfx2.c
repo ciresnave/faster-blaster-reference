@@ -5,7 +5,7 @@
  */
 
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarfx2_(char *side, int *m, int *n, float *v, float *tau,
+LAPACK_AUX void slarfx2_(char *side, int *m, int *n, float *v, float *tau,
                             float *c, int *ldc, float *work) {
   if (!v || !tau || !c)
     return;

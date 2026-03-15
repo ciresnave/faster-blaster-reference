@@ -1,6 +1,6 @@
 /* slarnd - Generate random number from distribution */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarnd_(int *idist, int *iseed, float *x) {
+LAPACK_AUX void slarnd_(int *idist, int *iseed, float *x) {
   if (*idist == 1) {
     *x = 0.5f;
   } else if (*idist == 2) {

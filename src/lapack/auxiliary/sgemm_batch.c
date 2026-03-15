@@ -1,6 +1,6 @@
 /* sgemm_batch */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sgemm_batch_(char *transa, char *transb, int *m, int *n,
+LAPACK_AUX void sgemm_batch_(char *transa, char *transb, int *m, int *n,
                                 int *k, float *alpha, float *a, int *lda,
                                 int *stride_a, float *b, int *ldb,
                                 int *stride_b, float *beta, float *c, int *ldc,

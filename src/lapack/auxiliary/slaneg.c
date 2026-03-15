@@ -1,6 +1,6 @@
 /* slaneg - Count negative eigenvalues */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slaneg_(int *n, float *d, float *lld, float *sigma,
+LAPACK_AUX void slaneg_(int *n, float *d, float *lld, float *sigma,
                            float *pivmin, int *r) {
   if (*n < 0) {
     *r = 0;

@@ -6,7 +6,7 @@
 /* ztbmv2 - double_complex triangular band matrix-vector multiply y := A*x or A**T*x or A**H*x */
 
 LAPACK_AUX
-FBR_EXPORT void ztbmv2_(char *uplo, char *trans, char *diag, int *n, int *k, double *a, int *lda, double *x, int *incx, double *y,
+void ztbmv2_(char *uplo, char *trans, char *diag, int *n, int *k, double *a, int *lda, double *x, int *incx, double *y,
              int *incy) {
     if (!a || !x || !y)
         return;

@@ -1,7 +1,7 @@
 /* clangb - complex single general matrix norm (simplified: no band widths, treated as dense) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT double clangb_(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
+LAPACK_AUX double clangb_(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
     int nn = *n, ld = *lda;
     double value = 0.0;
     (void)uplo;
@@ -49,6 +49,6 @@ LAPACK_AUX FBR_EXPORT double clangb_(char *norm, char *uplo, int *n, float _Comp
 }
 
 /* clangb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT double clangb(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
+LAPACK_AUX double clangb(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
     return clangb_(norm, uplo, n, a, lda);
 }

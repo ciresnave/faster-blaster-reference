@@ -1,6 +1,6 @@
 /* dlagge - Double precision random general matrix */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
+LAPACK_AUX void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
                            double *a, int *lda, int *iseed, double *work,
                            int *info) {
   int m_val = *m, n_val = *n, lda_val = *lda;

@@ -6,7 +6,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zgrow_(int *n, double *a, int *lda, double *anorm,
+LAPACK_AUX void zgrow_(int *n, double *a, int *lda, double *anorm,
                           double *unorm, double *growth, int *info) {
   *info = 0;
   if (!a || !anorm || !unorm || !growth) {

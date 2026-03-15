@@ -1,7 +1,7 @@
 /* slarrt - Eigenvalue thresholding and root computation (single precision)
  * Applies tolerance thresholds to eigenvalue roots */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarrt_(int *n, float *d, float *e, float *rtol1,
+LAPACK_AUX void slarrt_(int *n, float *d, float *e, float *rtol1,
                            float *rtol2, int *offset, int *cnt, int *nval,
                            int *indx, int *ndim, int *rindex, int *pindex,
                            int *iblock, int *indexw, float *dstats, int *info) {

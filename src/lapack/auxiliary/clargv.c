@@ -3,7 +3,7 @@
 
 extern void clartg_(float _Complex *, float _Complex *, float *, float _Complex *, float _Complex *);
 
-LAPACK_AUX FBR_EXPORT void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
+LAPACK_AUX void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
                         int *incc) {
     int nn = *n, ix = 0, iy = 0, ic = 0;
     int incxv = *incx, incyv = *incy, inccv = *incc;

@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlara_(int *itype, int *n, double *a, int *lda, double *b,
+LAPACK_AUX void dlara_(int *itype, int *n, double *a, int *lda, double *b,
                           double *tau, double *c, double *vjp, double *work,
                           double *rcond) {
   if (*n <= 0)

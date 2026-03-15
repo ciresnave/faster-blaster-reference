@@ -1,6 +1,6 @@
 /* sdbsequ - Database scale sequence */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void sdbsequ_(int *n, float *ab, int *ldab, float *r, float *c,
+LAPACK_AUX void sdbsequ_(int *n, float *ab, int *ldab, float *r, float *c,
                             float *rowcnd, float *colcnd, float *amax,
                             int *info) {
   if (*n < 0) {

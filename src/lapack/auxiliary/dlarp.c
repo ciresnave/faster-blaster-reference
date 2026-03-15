@@ -1,6 +1,6 @@
 /* dlarp - Double precision Givens rotation */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarp_(int *j, double *v, int *incv, double *x, int *incx,
+LAPACK_AUX void dlarp_(int *j, double *v, int *incv, double *x, int *incx,
                           double *c, double *s) {
   if (*j <= 0)
     return;

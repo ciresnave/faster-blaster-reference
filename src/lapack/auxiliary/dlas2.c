@@ -3,7 +3,7 @@
  *   [ A  B ]
  *   [ 0  C ]
  * Output: RT1 = SSMIN (smaller), RT2 = SSMAX (larger singular value). */
-LAPACK_AUX FBR_EXPORT void dlas2_(double *a, double *b, double *c, double *rt1, double *rt2) {
+LAPACK_AUX void dlas2_(double *a, double *b, double *c, double *rt1, double *rt2) {
     double fa = fabs(*a);
     double ga = fabs(*b);
     double ha = fabs(*c);

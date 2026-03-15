@@ -5,7 +5,7 @@
 
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void scon2_(int *n, float *a, int *lda, float *anorm,
+LAPACK_AUX void scon2_(int *n, float *a, int *lda, float *anorm,
                           float *rcond, int *info) {
   if (!a || !anorm || *n <= 0) {
     *info = -1;

@@ -4,7 +4,7 @@
  * @brief SLAQSB - Scale a symmetric banded float matrix A by row/column scaling.
  * Treated as dense with lda. Sets A(i,j) := s(i)*A(i,j)*s(j) when scond < thresh.
  */
-LAPACK_AUX FBR_EXPORT void slaqsb_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
+LAPACK_AUX void slaqsb_(char *uplo, int *n, float *a, int *lda, float *s, float *scond, float *amax, char *equed) {
     float thresh = 0.1f;
     int nn = *n;
     int lda_v = *lda;

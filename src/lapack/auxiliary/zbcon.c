@@ -3,7 +3,7 @@
 #include "blas_complex.h"
 /* zbcon - double_complex band condition number */
 LAPACK_AUX
-FBR_EXPORT void zbcon_(char *norm, int *n, float *ab, int *ldab, float *anorm, float *rcond, float *work, float *rwork,
+void zbcon_(char *norm, int *n, float *ab, int *ldab, float *anorm, float *rcond, float *work, float *rwork,
             int *info) {
     int nn = *n, ldabb = *ldab;
     *info = 0;

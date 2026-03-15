@@ -1,6 +1,6 @@
 #include <blas_reference.h>
 #include "../../../include/complex_math_builtins.h"
-/* zsyrkx - double_complex symmetric rank-k update */ LAPACK_AUX FBR_EXPORT void
+/* zsyrkx - double_complex symmetric rank-k update */ LAPACK_AUX void
 zsyrkx_(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha, const double *a,
         const int *lda, const double *beta, double *c, const int *ldc) {
     if (!a || !c) {

@@ -7,7 +7,7 @@
 #include <blas_reference.h>
 
 /* dlae2 - Compute eigenvalues 2x2 symmetric matrix */
-LAPACK_AUX FBR_EXPORT void dlae2_(double *a, double *b, double *c, double *rt1,
+LAPACK_AUX void dlae2_(double *a, double *b, double *c, double *rt1,
                           double *rt2) {
   if (!a || !b || !c || !rt1 || !rt2)
     return;

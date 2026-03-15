@@ -1,6 +1,6 @@
 /* dlarow - Double precision Givens row rotation */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarow_(int *m, double *a, int *lda, int *j1, double *f,
+LAPACK_AUX void dlarow_(int *m, double *a, int *lda, int *j1, double *f,
                            double *c, double *s) {
   if (*m <= 0 || *j1 <= 0)
     return;

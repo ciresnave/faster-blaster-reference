@@ -5,7 +5,7 @@
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
 
-FBR_EXPORT double dlanst_(char *norm, int *n, double *d, double *e) {
+double dlanst_(char *norm, int *n, double *d, double *e) {
     int nn = *n;
     double value = 0.0;
     char norm_type = *norm;
