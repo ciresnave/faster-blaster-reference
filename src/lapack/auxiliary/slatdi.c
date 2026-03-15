@@ -31,4 +31,3 @@ LAPACK_AUX FBR_EXPORT void slatdi_(char *uplo, char *trans, char *diag, int *n,
 }
 
 
-

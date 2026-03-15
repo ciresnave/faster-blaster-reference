@@ -500,34 +500,4 @@ FBR_EXPORT void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
     free(work_full);
 }
 
-FBR_EXPORT void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz,
-             float *work, int *lwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Phase 5b: Divide-and-conquer algorithm - Deferred */
-}
 
-FBR_EXPORT void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz,
-             double *work, int *lwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Phase 5b: Divide-and-conquer algorithm - Deferred */
-}
-
-FBR_EXPORT void sstevr_(char *jobz, char *range, int *n, float *d, float *e,
-             float *vl, float *vu, int *il, int *iu, float *abstol, int *m,
-             float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Phase 5b: Relatively robust representation algorithm - Deferred */
-}
-
-FBR_EXPORT void dstevr_(char *jobz, char *range, int *n, double *d, double *e,
-             double *vl, double *vu, int *il, int *iu, double *abstol, int *m,
-             double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Phase 5b: Relatively robust representation algorithm - Deferred */
-}

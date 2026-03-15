@@ -8,4 +8,3 @@ LAPACK_AUX FBR_EXPORT void dlaqge2_(int *m, int *n, double *a, int *lda, double 
 }
 
 
-

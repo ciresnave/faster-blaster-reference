@@ -22,4 +22,3 @@ LAPACK_AUX FBR_EXPORT void ddbsequ_(int *n, double *ab, int *ldab, double *r, do
 }
 
 
-

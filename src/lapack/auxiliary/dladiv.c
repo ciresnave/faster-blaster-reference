@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void dladiv_(double *a, double *b, double *c, double *d,
 }
 
 
-

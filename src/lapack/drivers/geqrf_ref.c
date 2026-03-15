@@ -155,128 +155,25 @@ FBR_EXPORT void dgeqrf_(int *m, int *n, double *a, int *lda, double *tau, double
 /* ============================================================================
  * CGEQRF/ZGEQRF - Complex QR factorization (STUBS)
  * ============================================================================ */
-FBR_EXPORT void cgeqrf_(int *m, int *n, float _Complex *a, int *lda, float _Complex *tau,
-             float _Complex *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex QR factorization - Phase 5b */
-}
 
-FBR_EXPORT void zgeqrf_(int *m, int *n, double _Complex *a, int *lda, double _Complex *tau,
-             double _Complex *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex QR factorization - Phase 5b */
-}
 
 /* ============================================================================
  * SGEQRFP/DGEQRFP - QR with column pivoting (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sgeqrfp_(int *m, int *n, float *a, int *lda, float *tau, float *work,
-              int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: QR with column pivoting - Phase 5b */
-}
 
-FBR_EXPORT void dgeqrfp_(int *m, int *n, double *a, int *lda, double *tau, double *work,
-              int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: QR with column pivoting - Phase 5b */
-}
 
 /* ============================================================================
  * GEQP3/SGEQP3/DGEQP3 - QR with partial column pivoting (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sgeqp3_(int *m, int *n, float *a, int *lda, int *jpvt, float *tau,
-             float *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: QR with partial column pivoting - Phase 5b */
-}
 
-FBR_EXPORT void dgeqp3_(int *m, int *n, double *a, int *lda, int *jpvt, double *tau,
-             double *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: QR with partial column pivoting - Phase 5b */
-}
-
-FBR_EXPORT void cgeqp3_(int *m, int *n, float _Complex *a, int *lda, int *jpvt, float _Complex *tau,
-             float _Complex *work, int *lwork, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex QR with partial column pivoting - Phase 5b */
-}
-
-FBR_EXPORT void zgeqp3_(int *m, int *n, double _Complex *a, int *lda, int *jpvt, double _Complex *tau,
-             double _Complex *work, int *lwork, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex QR with partial column pivoting - Phase 5b */
-}
 
 /* ============================================================================
  * ORGQR/DORGQR - Generate Q from QR factorization (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sorgqr_(int *m, int *n, int *k, float *a, int *lda, float *tau,
-             float *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Generate Q from QR (single precision) - Phase 5b */
-}
 
-FBR_EXPORT void dorgqr_(int *m, int *n, int *k, double *a, int *lda, double *tau,
-             double *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Generate Q from QR (double precision) - Phase 5b */
-}
-
-FBR_EXPORT void cungqr_(int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau,
-             float _Complex *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Generate Q from QR (complex single) - Phase 5b */
-}
-
-FBR_EXPORT void zungqr_(int *m, int *n, int *k, double _Complex *a, int *lda, double _Complex *tau,
-             double _Complex *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Generate Q from QR (complex double) - Phase 5b */
-}
 
 /* ============================================================================
  * ORMQR/UNMQR - Apply Q from QR factorization (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sormqr_(char *side, char *trans, int *m, int *n, int *k, float *a, int *lda,
-             float *tau, float *c, int *ldc, float *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Apply Q from QR (single precision) - Phase 5b */
-}
 
-FBR_EXPORT void dormqr_(char *side, char *trans, int *m, int *n, int *k, double *a, int *lda,
-             double *tau, double *c, int *ldc, double *work, int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Apply Q from QR (double precision) - Phase 5b */
-}
 
-FBR_EXPORT void cunmqr_(char *side, char *trans, int *m, int *n, int *k, float _Complex *a, int *lda,
-             float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work,
-             int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Apply Q from QR (complex single) - Phase 5b */
-}
-
-FBR_EXPORT void zunmqr_(char *side, char *trans, int *m, int *n, int *k, double _Complex *a, int *lda,
-             double _Complex *tau, double _Complex *c, int *ldc, double _Complex *work,
-             int *lwork, int *info)
-{
-    *info = 0;
-    /* Stub: Apply Q from QR (complex double) - Phase 5b */
-}

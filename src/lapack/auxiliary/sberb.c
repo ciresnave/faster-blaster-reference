@@ -23,4 +23,3 @@ LAPACK_AUX FBR_EXPORT void sberb_(int *n, int *kl, int *ku, float *ab, int *ldab
 }
 
 
-

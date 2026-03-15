@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void dlag2s_(int *m, int *n, double *a, int *lda, float *s
 }
 
 
-

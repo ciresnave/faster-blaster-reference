@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void dlantg_(int *n, double *d, int *offd, double *x, int 
 }
 
 
-

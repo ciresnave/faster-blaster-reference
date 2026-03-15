@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *
 }
 
 
-

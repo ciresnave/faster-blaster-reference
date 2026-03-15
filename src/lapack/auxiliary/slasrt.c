@@ -27,4 +27,3 @@ LAPACK_AUX FBR_EXPORT void slasrt_(const char *id, const int *n, float *d, int *
 }
 
 
-

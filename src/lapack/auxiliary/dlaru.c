@@ -8,4 +8,3 @@ LAPACK_AUX FBR_EXPORT void dlaru_(int *iseed, double *x) {
 }
 
 
-

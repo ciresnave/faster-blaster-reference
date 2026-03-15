@@ -52,4 +52,3 @@ LAPACK_AUX FBR_EXPORT void dlarlt_(char *direct, char *storev, int *m, int *n,
 }
 
 
-

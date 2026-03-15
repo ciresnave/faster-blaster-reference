@@ -25,4 +25,3 @@ LAPACK_AUX FBR_EXPORT void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
 }
 
 
-

@@ -3,7 +3,6 @@
 #include "blas_complex.h"
 
 /* zgycon - double_complex general symmetric condition */
-LAPACK_AUX
 void zgycon_(char *norm, const int *n, const float *a, const int *lda, const float *anorm, float *rcond, float *work,
              float *rwork, int *info) {
     int nn = *n;

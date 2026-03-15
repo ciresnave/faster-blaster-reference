@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void slarnd_(int *idist, int *iseed, float *x) {
 }
 
 
-

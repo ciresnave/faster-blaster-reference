@@ -21,4 +21,3 @@ LAPACK_AUX FBR_EXPORT void dasum_batch_(int *n, double *x, int *incx, int *batch
 }
 
 
-

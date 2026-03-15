@@ -22,4 +22,3 @@ LAPACK_AUX FBR_EXPORT void sdot_batch_(int *n, float *x, int *incx, float *y, in
 }
 
 
-

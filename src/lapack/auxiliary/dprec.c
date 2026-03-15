@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void dprec_(double *anorm, double *bnorm, double *xnorm,
 }
 
 
-

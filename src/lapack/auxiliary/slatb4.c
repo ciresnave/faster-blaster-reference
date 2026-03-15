@@ -8,4 +8,3 @@ LAPACK_AUX FBR_EXPORT void slatb4_(int *itype, int *n, int *kl, int *ku, int *no
 }
 
 
-

@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void clahb_(int *n, int *kd, float *ab, int *ldab) {
 }
 
 
-

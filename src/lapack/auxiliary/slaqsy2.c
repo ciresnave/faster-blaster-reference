@@ -39,4 +39,3 @@ LAPACK_AUX FBR_EXPORT void slaqsy2_(char *uplo, int *n, float *a, int *lda, floa
 }
 
 
-

@@ -28,4 +28,3 @@ LAPACK_AUX FBR_EXPORT void cbcon_ref(int n, const float *scale, int m, float *co
 }
 
 
-

@@ -30,4 +30,3 @@ LAPACK_AUX FBR_EXPORT void zcon3_(int *n, double *a, int *lda, double *anorm,
 }
 
 
-

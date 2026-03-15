@@ -20,4 +20,3 @@ LAPACK_AUX FBR_EXPORT void dbserr_(int *n, int *nrhs, double *ab, int *ldab,
 }
 
 
-

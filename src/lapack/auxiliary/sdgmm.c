@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void sdgmm_(char *side, int *m, int *n, float *a, int *lda
 }
 
 
-

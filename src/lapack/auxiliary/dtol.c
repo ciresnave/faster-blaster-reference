@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void dtol_(double *a, double *eps, double *tol) {
 }
 
 
-

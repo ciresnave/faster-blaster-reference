@@ -47,4 +47,3 @@ LAPACK_AUX FBR_EXPORT void srscl2_(int *n, float *alpha, float *x, int *incx,
 }
 
 
-

@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void ztol_(double *a_re, double *a_im, double *eps, double
 }
 
 
-

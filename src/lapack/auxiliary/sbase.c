@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void sbase_(float *x, int *ibase, float *fbase) {
 }
 
 
-

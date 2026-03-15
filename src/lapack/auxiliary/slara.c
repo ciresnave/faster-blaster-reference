@@ -45,4 +45,3 @@ LAPACK_AUX FBR_EXPORT void slara_(int *itype, int *n, float *a, int *lda, float 
 }
 
 
-

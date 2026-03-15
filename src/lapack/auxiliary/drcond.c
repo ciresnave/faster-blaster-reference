@@ -37,4 +37,3 @@ LAPACK_AUX FBR_EXPORT void drcond_(int *n, double *a, int *lda, double *anorm,
 }
 
 
-

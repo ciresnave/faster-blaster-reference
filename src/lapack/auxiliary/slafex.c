@@ -16,4 +16,3 @@ LAPACK_AUX FBR_EXPORT void slafex_(int *n, float *a, int *lda, int *idx) {
 }
 
 
-

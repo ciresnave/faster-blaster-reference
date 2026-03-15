@@ -180,22 +180,12 @@ FBR_EXPORT void dpocon_(char *uplo, int *n, double *a, int *lda, double *anorm, 
 /* ============================================================================
  * CPOCON - Complex SPD condition number estimation (STUB - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void cpocon_(char *uplo, int *n, float _Complex *a, int *lda, float *anorm, float *rcond,
-             float _Complex *work, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex SPD condition estimation - Phase 5b */
-}
+
 
 /* ============================================================================
  * ZPOCON - Double complex SPD condition number estimation (STUB - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void zpocon_(char *uplo, int *n, double _Complex *a, int *lda, double *anorm, double *rcond,
-             double _Complex *work, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex SPD condition estimation - Phase 5b */
-}
+
 
 /* ============================================================================
  * SPPCON - Packed SPD condition number estimation
@@ -349,95 +339,20 @@ FBR_EXPORT void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *r
 /* ============================================================================
  * CPPCON - Packed complex SPD condition number (STUB)
  * ============================================================================ */
-FBR_EXPORT void cppcon_(char *uplo, int *n, float _Complex *ap, float *anorm, float *rcond,
-             float _Complex *work, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Packed complex SPD condition estimation */
-}
+
 
 /* ============================================================================
  * ZPPCON - Packed complex SPD condition number (STUB)
  * ============================================================================ */
-FBR_EXPORT void zppcon_(char *uplo, int *n, double _Complex *ap, double *anorm, double *rcond,
-             double _Complex *work, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Packed complex SPD condition estimation */
-}
+
 
 /* ============================================================================
  * PBCON/SYBCON/HBCON - Banded/Symmetric condition (STUBS)
  * ============================================================================ */
-FBR_EXPORT void spbcon_(char *uplo, int *n, int *kd, float *ab, int *ldab,
-             float *anorm, float *rcond, float *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded SPD condition estimation */
-}
 
-FBR_EXPORT void dpbcon_(char *uplo, int *n, int *kd, double *ab, int *ldab,
-             double *anorm, double *rcond, double *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded SPD condition estimation */
-}
-
-FBR_EXPORT void cpbcon_(char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float *anorm, float *rcond, float _Complex *work, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded complex condition estimation */
-}
-
-FBR_EXPORT void zpbcon_(char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double *anorm, double *rcond, double _Complex *work, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded complex condition estimation */
-}
 
 /* ============================================================================
  * SYCON/HECON - Symmetric/Hermitian full matrix condition (STUBS)
  * ============================================================================ */
-FBR_EXPORT void ssycon_(char *uplo, int *n, float *a, int *lda, int *ipiv,
-             float *anorm, float *rcond, float *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Symmetric condition estimation (full) */
-}
 
-FBR_EXPORT void dsycon_(char *uplo, int *n, double *a, int *lda, int *ipiv,
-             double *anorm, double *rcond, double *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Symmetric condition estimation (full) */
-}
 
-FBR_EXPORT void checon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
-             float *anorm, float *rcond, float _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Hermitian condition estimation */
-}
-
-FBR_EXPORT void zhecon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
-             double *anorm, double *rcond, double _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Hermitian condition estimation */
-}
-
-FBR_EXPORT void ccycon_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv,
-             float *anorm, float *rcond, float _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Complex symmetric condition estimation */
-}
-
-FBR_EXPORT void zcycon_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv,
-             double *anorm, double *rcond, double _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Complex symmetric condition estimation */
-}

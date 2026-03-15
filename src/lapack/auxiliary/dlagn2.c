@@ -56,4 +56,3 @@ LAPACK_AUX FBR_EXPORT void dlagn2_(double *a, int *lda, double *b, int *ldb,
 }
 
 
-

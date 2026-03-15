@@ -46,5 +46,3 @@ FBR_EXPORT void zlacpy(char *uplo, int *m, int *n, double _Complex *a, int *lda,
 }
 
 
-
-

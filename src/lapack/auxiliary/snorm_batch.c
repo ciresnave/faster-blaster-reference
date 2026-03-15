@@ -24,4 +24,3 @@ LAPACK_AUX FBR_EXPORT void snorm_batch_(int *n, float *x, int *incx, int *batch_
 }
 
 
-

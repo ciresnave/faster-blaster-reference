@@ -216,65 +216,10 @@ FBR_EXPORT void dgerfs_(char *trans, int *n, int *nrhs, double *a, int *lda,
 /* ============================================================================
  * CGERFS/ZGERFS - Complex iterative refinement (STUBS - Phase 5b+)
  * ============================================================================ */
-FBR_EXPORT void cgerfs_(char *trans, int *n, int *nrhs, float _Complex *a, int *lda,
-             float _Complex *af, int *ldaf, int *ipiv, float _Complex *b, int *ldb,
-             float _Complex *x, int *ldx, float *ferr, float *berr,
-             float _Complex *work, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex iterative refinement - Phase 5b */
-}
 
-FBR_EXPORT void zgerfs_(char *trans, int *n, int *nrhs, double _Complex *a, int *lda,
-             double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb,
-             double _Complex *x, int *ldx, double *ferr, double *berr,
-             double _Complex *work, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Complex iterative refinement - Phase 5b */
-}
 
 /* ============================================================================
  * GERFSX - Extended iterative refinement variants (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sgerfsx_(char *trans, char *equed, int *n, int *nrhs, float *a, int *lda,
-              float *af, int *ldaf, int *ipiv, float *r, float *c, float *b,
-              int *ldb, float *x, int *ldx, float *rcond, float *berr, int *n_err_bnds,
-              float *err_bnds_norm, float *err_bnds_comp, int *nparams, float *params,
-              float *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Extended variant with condition number refinement */
-}
 
-FBR_EXPORT void dgerfsx_(char *trans, char *equed, int *n, int *nrhs, double *a, int *lda,
-              double *af, int *ldaf, int *ipiv, double *r, double *c, double *b,
-              int *ldb, double *x, int *ldx, double *rcond, double *berr, int *n_err_bnds,
-              double *err_bnds_norm, double *err_bnds_comp, int *nparams, double *params,
-              double *work, int *iwork, int *info)
-{
-    *info = 0;
-    /* Stub: Extended variant with condition number refinement */
-}
 
-FBR_EXPORT void cgerfsx_(char *trans, char *equed, int *n, int *nrhs, float _Complex *a, int *lda,
-              float _Complex *af, int *ldaf, int *ipiv, float *r, float *c,
-              float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *rcond,
-              float *berr, int *n_err_bnds, float *err_bnds_norm, float *err_bnds_comp,
-              int *nparams, float *params, float _Complex *work, float *rwork, int *iwork,
-              int *info)
-{
-    *info = 0;
-    /* Stub: Complex extended variant */
-}
-
-FBR_EXPORT void zgerfsx_(char *trans, char *equed, int *n, int *nrhs, double _Complex *a, int *lda,
-              double _Complex *af, int *ldaf, int *ipiv, double *r, double *c,
-              double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *rcond,
-              double *berr, int *n_err_bnds, double *err_bnds_norm, double *err_bnds_comp,
-              int *nparams, double *params, double _Complex *work, double *rwork, int *iwork,
-              int *info)
-{
-    *info = 0;
-    /* Stub: Complex extended variant */
-}

@@ -59,4 +59,3 @@ LAPACK_AUX FBR_EXPORT void zlacon_(int *n, double *v, double *x, double *est,
 }
 
 
-

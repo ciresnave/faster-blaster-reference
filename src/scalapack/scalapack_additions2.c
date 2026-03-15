@@ -124,18 +124,7 @@ extern void dlartg_(const double *f, const double *g, double *c, double *s, doub
 extern void clartg_(const float  _Complex *f, const float  _Complex *g, float  *c, float  _Complex *s, float  _Complex *r);
 extern void zlartg_(const double _Complex *f, const double _Complex *g, double *c, double _Complex *s, double _Complex *r);
 
-extern void slauum_(const char *uplo, const int *n, float  *a, const int *lda, int *info);
-extern void dlauum_(const char *uplo, const int *n, double *a, const int *lda, int *info);
-extern void clauum_(const char *uplo, const int *n, float  _Complex *a, const int *lda, int *info);
-extern void zlauum_(const char *uplo, const int *n, double _Complex *a, const int *lda, int *info);
-
 /* Generalized symmetric/Hermitian eigenvalue (divide-and-conquer) */
-extern void ssygvd_(const int *itype, const char *jobz, const char *uplo, const int *n,
-                    float  *a, const int *lda, float  *b, const int *ldb, float  *w,
-                    float  *work, const int *lwork, int *iwork, const int *liwork, int *info);
-extern void dsygvd_(const int *itype, const char *jobz, const char *uplo, const int *n,
-                    double *a, const int *lda, double *b, const int *ldb, double *w,
-                    double *work, const int *lwork, int *iwork, const int *liwork, int *info);
 extern void chegvd_(const int *itype, const char *jobz, const char *uplo, const int *n,
                     float  _Complex *a, const int *lda, float  _Complex *b, const int *ldb, float  *w,
                     float  _Complex *work, const int *lwork, float  *rwork, const int *lrwork,
@@ -146,16 +135,6 @@ extern void zhegvd_(const int *itype, const char *jobz, const char *uplo, const 
                     int *iwork, const int *liwork, int *info);
 
 /* Generalized symmetric/Hermitian eigenvalue (expert, selected range) */
-extern void ssygvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    float  *a, const int *lda, float  *b, const int *ldb,
-                    const float  *vl, const float  *vu, const int *il, const int *iu, const float  *abstol,
-                    int *m, float  *w, float  *z, const int *ldz,
-                    float  *work, const int *lwork, int *iwork, int *ifail, int *info);
-extern void dsygvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    double *a, const int *lda, double *b, const int *ldb,
-                    const double *vl, const double *vu, const int *il, const int *iu, const double *abstol,
-                    int *m, double *w, double *z, const int *ldz,
-                    double *work, const int *lwork, int *iwork, int *ifail, int *info);
 extern void chegvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
                     float  _Complex *a, const int *lda, float  _Complex *b, const int *ldb,
                     const float  *vl, const float  *vu, const int *il, const int *iu, const float  *abstol,
@@ -582,72 +561,13 @@ FBR_EXPORT void pzlarfg_(int *n, double _Complex *alpha, int *iax, int *jax,
 }
 
 /* p?lartg: generate Givens rotation */
-FBR_EXPORT void pslartg_(float  *f, float  *g, float  *c, float  *s, float  *r) {
-    slartg_(f, g, c, s, r);
-}
-FBR_EXPORT void pdlartg_(double *f, double *g, double *c, double *s, double *r) {
-    dlartg_(f, g, c, s, r);
-}
-FBR_EXPORT void pclartg_(float  _Complex *f, float  _Complex *g, float  *c, float  _Complex *s, float  _Complex *r) {
-    clartg_(f, g, c, s, r);
-}
-FBR_EXPORT void pzlartg_(double _Complex *f, double _Complex *g, double *c, double _Complex *s, double _Complex *r) {
-    zlartg_(f, g, c, s, r);
-}
 
-/* p?lauum: compute product U'*U or L*L' of triangular factor */
-FBR_EXPORT void pslauum_(const char *uplo, int *n, float  *a, int *ia, int *ja, int *desca, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    slauum_(uplo, n, a, &lda, info);
-}
-FBR_EXPORT void pdlauum_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    dlauum_(uplo, n, a, &lda, info);
-}
-FBR_EXPORT void pclauum_(const char *uplo, int *n, float  _Complex *a, int *ia, int *ja, int *desca, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    clauum_(uplo, n, a, &lda, info);
-}
-FBR_EXPORT void pzlauum_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    int lda = *n;
-    zlauum_(uplo, n, a, &lda, info);
-}
 
 /* =====================================================================
  * GENERALIZED EIGENVALUE EXPERT DRIVERS
  * ===================================================================== */
 
-/* p?sygvd: generalized symmetric eigenvalue problem (divide-and-conquer) */
-FBR_EXPORT void pssygvd_(int *itype, const char *jobz, const char *uplo, int *n,
-                          float  *a, int *ia, int *ja, int *desca,
-                          float  *b, int *ib, int *jb, int *descb,
-                          float  *w, float  *z, int *iz, int *jz, int *descz,
-                          float  *work, int *lwork, int *iwork, int *liwork, int *info) {
-    (void)ia; (void)ja; (void)desca; (void)ib; (void)jb; (void)descb;
-    (void)iz; (void)jz; (void)descz;
-    int lda = *n, ldb = *n;
-    ssygvd_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, iwork, liwork, info);
-    if (*jobz == 'V' || *jobz == 'v') {
-        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(float));
-    }
-}
-FBR_EXPORT void pdsygvd_(int *itype, const char *jobz, const char *uplo, int *n,
-                          double *a, int *ia, int *ja, int *desca,
-                          double *b, int *ib, int *jb, int *descb,
-                          double *w, double *z, int *iz, int *jz, int *descz,
-                          double *work, int *lwork, int *iwork, int *liwork, int *info) {
-    (void)ia; (void)ja; (void)desca; (void)ib; (void)jb; (void)descb;
-    (void)iz; (void)jz; (void)descz;
-    int lda = *n, ldb = *n;
-    dsygvd_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, iwork, liwork, info);
-    if (*jobz == 'V' || *jobz == 'v') {
-        memcpy(z, a, (size_t)(*n) * (*n) * sizeof(double));
-    }
-}
+
 FBR_EXPORT void pchegvd_(int *itype, const char *jobz, const char *uplo, int *n,
                           float  _Complex *a, int *ia, int *ja, int *desca,
                           float  _Complex *b, int *ib, int *jb, int *descb,
@@ -677,33 +597,7 @@ FBR_EXPORT void pzhegvd_(int *itype, const char *jobz, const char *uplo, int *n,
     }
 }
 
-/* p?sygvx: generalized symmetric eigenvalue problem (expert, selected range) */
-FBR_EXPORT void pssygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n,
-                          float  *a, int *ia, int *ja, int *desca,
-                          float  *b, int *ib, int *jb, int *descb,
-                          float  *vl, float  *vu, int *il, int *iu, float  *abstol,
-                          int *m, float  *w, float  *z, int *iz, int *jz, int *descz,
-                          float  *orfac, float  *work, int *lwork, int *iwork, int *liwork,
-                          int *ifail, int *iclustr, float  *gap, int *info) {
-    (void)ia; (void)ja; (void)desca; (void)ib; (void)jb; (void)descb;
-    (void)iz; (void)jz; (void)descz; (void)orfac; (void)iclustr; (void)gap; (void)liwork;
-    int lda = *n, ldb = *n, ldz = *n;
-    ssygvx_(itype, jobz, range, uplo, n, a, &lda, b, &ldb, vl, vu, il, iu, abstol,
-            m, w, z, &ldz, work, lwork, iwork, ifail, info);
-}
-FBR_EXPORT void pdsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n,
-                          double *a, int *ia, int *ja, int *desca,
-                          double *b, int *ib, int *jb, int *descb,
-                          double *vl, double *vu, int *il, int *iu, double *abstol,
-                          int *m, double *w, double *z, int *iz, int *jz, int *descz,
-                          double *orfac, double *work, int *lwork, int *iwork, int *liwork,
-                          int *ifail, int *iclustr, double *gap, int *info) {
-    (void)ia; (void)ja; (void)desca; (void)ib; (void)jb; (void)descb;
-    (void)iz; (void)jz; (void)descz; (void)orfac; (void)iclustr; (void)gap; (void)liwork;
-    int lda = *n, ldb = *n, ldz = *n;
-    dsygvx_(itype, jobz, range, uplo, n, a, &lda, b, &ldb, vl, vu, il, iu, abstol,
-            m, w, z, &ldz, work, lwork, iwork, ifail, info);
-}
+
 FBR_EXPORT void pchegvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n,
                           float  _Complex *a, int *ia, int *ja, int *desca,
                           float  _Complex *b, int *ib, int *jb, int *descb,

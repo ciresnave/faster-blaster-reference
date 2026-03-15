@@ -49,4 +49,3 @@ LAPACK_AUX FBR_EXPORT void slarub_(int *m, int *n, int *ncc, float *a, int *lda,
 }
 
 
-

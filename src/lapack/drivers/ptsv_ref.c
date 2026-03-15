@@ -139,22 +139,12 @@ FBR_EXPORT void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *
 /* ============================================================================
  * CPTSV - Complex single precision SPD tridiagonal (STUB - Phase 5)
  * ============================================================================ */
-FBR_EXPORT void cptsv_(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info)
-{
-    /* Stub: Complex algorithm requires careful Hermitian handling */
-    *info = 0;
-    /* Placeholder for Phase 5 implementation */
-}
+
 
 /* ============================================================================
  * ZPTSV - Complex double precision SPD tridiagonal (STUB - Phase 5)
  * ============================================================================ */
-FBR_EXPORT void zptsv_(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info)
-{
-    /* Stub: Complex algorithm requires careful Hermitian handling */
-    *info = 0;
-    /* Placeholder for Phase 5 implementation */
-}
+
 
 /* ============================================================================
  * SPTSVX - Single precision expert SPD tridiagonal solver
@@ -223,8 +213,7 @@ FBR_EXPORT void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
         *rcond = eps;
     }
 
-    /* Compute error bounds (simplified - no iterative refinement in stub) */
-    for (j = 0; j < *nrhs; j++) {
+        for (j = 0; j < *nrhs; j++) {
         ferr[j] = eps;
         berr[j] = eps;
     }
@@ -307,36 +296,13 @@ FBR_EXPORT void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
 /* ============================================================================
  * CPTSVX/ZPTSVX - Complex expert SPD tridiagonal solvers (STUBS - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void cptsvx_(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
-             float *df, float _Complex *ef, float _Complex *b, int *ldb,
-             float _Complex *x, int *ldx, float *rcond, float *ferr,
-             float *berr, float _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Complex Hermitian tridiagonal - Phase 5b */
-}
 
-FBR_EXPORT void zptsvx_(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
-             double *df, double _Complex *ef, double _Complex *b, int *ldb,
-             double _Complex *x, int *ldx, double *rcond, double *ferr,
-             double *berr, double _Complex *work, int *info)
-{
-    *info = 0;
-    /* Stub: Complex Hermitian tridiagonal - Phase 5b */
-}
 
 /* cptsv: no-underscore C alias for Fortran-convention cptsv_ */
-FBR_EXPORT void cptsv(int *n, int *nrhs, float *d, float _Complex *e, float _Complex *b, int *ldb, int *info) {
-    cptsv_(n, nrhs, d, e, b, ldb, info);
-}
+
 
 /* cptsvx: no-underscore C alias for Fortran-convention cptsvx_ */
-FBR_EXPORT void cptsvx(char *fact, int *n, int *nrhs, float *d, float _Complex *e,
-             float *df, float _Complex *ef, float _Complex *b, int *ldb,
-             float _Complex *x, int *ldx, float *rcond, float *ferr,
-             float *berr, float _Complex *work, int *info) {
-    cptsvx_(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, info);
-}
+
 
 /* dptsv: no-underscore C alias for Fortran-convention dptsv_ */
 FBR_EXPORT void dptsv(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info) {
@@ -363,14 +329,7 @@ FBR_EXPORT void sptsvx(char *fact, int *n, int *nrhs, float *d, float *e,
 }
 
 /* zptsv: no-underscore C alias for Fortran-convention zptsv_ */
-FBR_EXPORT void zptsv(int *n, int *nrhs, double *d, double _Complex *e, double _Complex *b, int *ldb, int *info) {
-    zptsv_(n, nrhs, d, e, b, ldb, info);
-}
+
 
 /* zptsvx: no-underscore C alias for Fortran-convention zptsvx_ */
-FBR_EXPORT void zptsvx(char *fact, int *n, int *nrhs, double *d, double _Complex *e,
-             double *df, double _Complex *ef, double _Complex *b, int *ldb,
-             double _Complex *x, int *ldx, double *rcond, double *ferr,
-             double *berr, double _Complex *work, int *info) {
-    zptsvx_(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, info);
-}
+

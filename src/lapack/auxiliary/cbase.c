@@ -8,4 +8,3 @@ LAPACK_AUX FBR_EXPORT float cbase_(void) {
 }
 
 
-

@@ -25,4 +25,3 @@ LAPACK_AUX FBR_EXPORT void slagsy_(int *n, int *k, float *d, float *a, int *lda,
 }
 
 
-

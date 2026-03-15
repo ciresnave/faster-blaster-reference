@@ -376,7 +376,7 @@ list(FILTER LAPACK_DRIVER_SOURCES EXCLUDE REGEX
 gebrd_ref\\.c$|geqrf_ref\\.c$|gecon_ref\\.c$|banded_linear_drivers_ref\\.c$|\
 condition_estimation_ref\\.c$|eigenvalue_refinement_ref\\.c$|gbsvx_ref\\.c$|\
 householder_givens_ref\\.c$|iterative_refinement_ref\\.c$|lansy_lanhd_ref\\.c$|\
-missing_stubs\\.c$|extra_precise_stubs\\.c$|orgqr_ref\\.c$|ormqr_ref\\.c$|\
+orgqr_ref\\.c$|ormqr_ref\\.c$|\
 pocon_ref\\.c$|potrf_ref\\.c$|potri_ref\\.c$|qr_householder_ref\\.c$|\
 stev_ref\\.c$|syev_ref\\.c$|heev_ref\\.c$|sysv_ref\\.c$|sytri_ref\\.c$|\
 tridiagonal_eigen_ref\\.c$|trtri_ref\\.c$|gbtrf_ref\\.c$|[sdcz]gesvd_ref\\.c$")
@@ -387,7 +387,7 @@ list(FILTER LAPACK_COMP_SOURCES EXCLUDE REGEX
 [sd]ormqr_ref\\.c$|[cz]unmqr_ref\\.c$")
 # TODO: Arch policy requires removing these cblas wrappers once tests are updated to use *_ convention.
 list(FILTER LAPACK_AUX_SOURCES EXCLUDE REGEX
-    "missing_fortran_stubs\\.c$|[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[cz]symv_ref\\.c$")
+    "[sdcz]lange_ref\\.c$|[sdcz]lange\\.c$|[cz]symv_ref\\.c$")
 # NOTE: [sd]lansy_ref.c and [cz]lanhe_ref.c are internals used by Fortran *_ exports — keep them included
 # ScaLAPACK: remove only the alias file that duplicates scalapack_reference.c
 list(FILTER SCALAPACK_SOURCES EXCLUDE REGEX "scalapack_no_underscore_aliases\\.c$")

@@ -95,7 +95,6 @@ LAPACK_KERNEL FBR_EXPORT void ctptrs_(char *uplo, char *trans, char *diag,
 }
 
 
-
 /* ctptrs: C alias for Fortran-convention ctptrs_ */
 FBR_EXPORT void ctptrs(char *uplo, char *trans, char *diag,
     int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info) {

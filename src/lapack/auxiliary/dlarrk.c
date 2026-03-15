@@ -48,4 +48,3 @@ LAPACK_AUX FBR_EXPORT void dlarrk_(int *n, int *kl, int *ku, double *gl, double 
 }
 
 
-

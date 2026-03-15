@@ -20,4 +20,3 @@ LAPACK_AUX FBR_EXPORT void dlasw_(int *n, double *a, int *lda, int *k1, int *k2)
 }
 
 
-

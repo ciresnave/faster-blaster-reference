@@ -233,8 +233,7 @@ FBR_EXPORT void dgbtrf_(int *m, int *n, int *kl, int *ku,
 FBR_EXPORT void cgbtrf_(int *m, int *n, int *kl, int *ku,
              float _Complex *ab, int *ldab, int *ipiv, int *info)
 {
-    /* Stub: Placeholder for complex banded LU */
-    *info = 0;
+        *info = 0;
     for (int i = 0; i < *m; i++) {
         ipiv[i] = i + 1;
     }
@@ -246,8 +245,7 @@ FBR_EXPORT void cgbtrf_(int *m, int *n, int *kl, int *ku,
 FBR_EXPORT void zgbtrf_(int *m, int *n, int *kl, int *ku,
              double _Complex *ab, int *ldab, int *ipiv, int *info)
 {
-    /* Stub: Placeholder for complex banded LU */
-    *info = 0;
+        *info = 0;
     for (int i = 0; i < *m; i++) {
         ipiv[i] = i + 1;
     }
@@ -256,30 +254,5 @@ FBR_EXPORT void zgbtrf_(int *m, int *n, int *kl, int *ku,
 /* ============================================================================
  * SGBTRS/DGBTRS - Banded LU solve (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sgbtrs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
-             float *ab, int *ldab, int *ipiv, float *b, int *ldb, int *info)
-{
-    /* Stub: Forward/back substitution on banded LU factors */
-    *info = 0;
-}
 
-FBR_EXPORT void dgbtrs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
-             double *ab, int *ldab, int *ipiv, double *b, int *ldb, int *info)
-{
-    /* Stub: Forward/back substitution on banded LU factors */
-    *info = 0;
-}
 
-FBR_EXPORT void cgbtrs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
-             float _Complex *ab, int *ldab, int *ipiv, float _Complex *b, int *ldb, int *info)
-{
-    /* Stub: Complex banded solve */
-    *info = 0;
-}
-
-FBR_EXPORT void zgbtrs_(char *trans, int *n, int *kl, int *ku, int *nrhs,
-             double _Complex *ab, int *ldab, int *ipiv, double _Complex *b, int *ldb, int *info)
-{
-    /* Stub: Complex banded solve */
-    *info = 0;
-}

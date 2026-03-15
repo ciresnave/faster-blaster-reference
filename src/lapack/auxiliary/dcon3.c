@@ -28,4 +28,3 @@ LAPACK_AUX FBR_EXPORT void dcon3_(int *n, double *a, int *lda, double *anorm,
 }
 
 
-

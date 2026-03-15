@@ -126,7 +126,7 @@ void stpsv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
+
 
 /* ========================================================================= */
 /* DTPSV - BLAS Level 2: Packed Triangular Solve (Double Precision)         */
@@ -239,7 +239,7 @@ void dtpsv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
+
 
 /* ========================================================================= */
 /* CTPSV - BLAS Level 2: Packed Triangular Solve (Complex Single) - Phase 5b */
@@ -253,7 +253,7 @@ void ctpsv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
+
 
 /* ========================================================================= */
 /* ZTPSV - BLAS Level 2: Packed Triangular Solve (Complex Double) - Phase 5b */
@@ -267,5 +267,5 @@ void ztpsv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
+
 

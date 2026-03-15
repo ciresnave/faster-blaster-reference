@@ -19,4 +19,3 @@ LAPACK_AUX FBR_EXPORT void dgrow_(int *n, double *a, int *lda, double *afb, int 
 }
 
 
-

@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void dlater_(int *n, double *a, int *lda) {
 }
 
 
-

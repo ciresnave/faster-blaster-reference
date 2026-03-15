@@ -14,4 +14,3 @@ LAPACK_AUX FBR_EXPORT void slarz_(char *side, int *m, int *n, int *l, float *v,
 }
 
 
-

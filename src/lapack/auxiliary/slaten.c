@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void slaten_(int *n, float *d, float *e, int *iseed,
 }
 
 
-

@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void slaru_(int *iseed, float *x) {
 }
 
 
-

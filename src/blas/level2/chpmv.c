@@ -51,4 +51,3 @@ void chpmv_ref(char uplo, int n, float_complex alpha, const float_complex *AP, c
 }
 
 
-

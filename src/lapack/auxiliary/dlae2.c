@@ -34,4 +34,3 @@ LAPACK_AUX FBR_EXPORT void dlae2_(double *a, double *b, double *c, double *rt1,
 }
 
 
-

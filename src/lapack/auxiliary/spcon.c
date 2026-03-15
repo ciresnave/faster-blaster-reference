@@ -53,4 +53,3 @@ LAPACK_AUX FBR_EXPORT void spcon_(char *uplo, int *n, float *ap, int *ipiv,
 }
 
 
-

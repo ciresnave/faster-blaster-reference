@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void slannb_(char *norm, int *n, int *k, float *ab, int *l
 }
 
 
-

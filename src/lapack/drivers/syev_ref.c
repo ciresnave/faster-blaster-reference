@@ -222,191 +222,43 @@ FBR_EXPORT void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda,
 /* ============================================================================
  * CHEEV/ZHEEV - Hermitian eigenvalue solvers (STUBS - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void cheev_(char *jobz, char *uplo, int *n, float _Complex *a, int *lda,
-            float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork, int *info)
-{
-    *info = 0;
-    /* Stub: Hermitian eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void zheev_(char *jobz, char *uplo, int *n, double _Complex *a, int *lda,
-            double *w, double _Complex *work, int *lwork, double *rwork, int *lrwork, int *info)
-{
-    *info = 0;
-    /* Stub: Hermitian eigenvalue solver - Phase 5b */
-}
 
 /* ============================================================================
  * SSYEVX/DSYEVX - Expert symmetric eigenvalue solvers (STUBS)
  * ============================================================================ */
-FBR_EXPORT void ssyevx_(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float *z, int *ldz, float *work, int *lwork,
-             int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert symmetric eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void dsyevx_(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double *z, int *ldz, double *work, int *lwork,
-             int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert symmetric eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void cheevx_(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
-             float *rwork, int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert Hermitian eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void zheevx_(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
-             double *rwork, int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert Hermitian eigenvalue solver - Phase 5b */
-}
 
 /* ============================================================================
  * SSYEVD/DSYEVD - Divide-and-conquer symmetric eigenvalue (STUBS)
  * ============================================================================ */
-FBR_EXPORT void ssyevd_(char *jobz, char *uplo, int *n, float *a, int *lda,
-             float *w, float *work, int *lwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer symmetric eigenvalue - Phase 5b */
-}
 
-FBR_EXPORT void dsyevd_(char *jobz, char *uplo, int *n, double *a, int *lda,
-             double *w, double *work, int *lwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer symmetric eigenvalue - Phase 5b */
-}
-
-FBR_EXPORT void cheevd_(char *jobz, char *uplo, int *n, float _Complex *a, int *lda,
-             float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer Hermitian eigenvalue - Phase 5b */
-}
-
-FBR_EXPORT void zheevd_(char *jobz, char *uplo, int *n, double _Complex *a, int *lda,
-             double *w, double _Complex *work, int *lwork, double *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer Hermitian eigenvalue - Phase 5b */
-}
 
 /* ============================================================================
  * SSYEVR/DSYEVR - RRR symmetric eigenvalue solvers (STUBS)
  * ============================================================================ */
-FBR_EXPORT void ssyevr_(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR symmetric eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void dsyevr_(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR symmetric eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void cheevr_(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, int *isuppz,
-             float _Complex *work, int *lwork, float *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR Hermitian eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void zheevr_(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, int *isuppz,
-             double _Complex *work, int *lwork, double *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR Hermitian eigenvalue solver - Phase 5b */
-}
 
 /* cheevr: no-underscore C alias for Fortran-convention cheevr_ */
-FBR_EXPORT void cheevr(char *jobz, char *range, char *uplo, int *n, float _Complex *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, int *isuppz,
-             float _Complex *work, int *lwork, float *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info) {
-    cheevr_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, isuppz, work, lwork, rwork, lrwork, iwork, liwork, info);
-}
+
 
 /* dsyevd: no-underscore C alias for Fortran-convention dsyevd_ */
-FBR_EXPORT void dsyevd(char *jobz, char *uplo, int *n, double *a, int *lda,
-             double *w, double *work, int *lwork, int *iwork, int *liwork, int *info) {
-    dsyevd_(jobz, uplo, n, a, lda, w, work, lwork, iwork, liwork, info);
-}
+
 
 /* dsyevr: no-underscore C alias for Fortran-convention dsyevr_ */
-FBR_EXPORT void dsyevr(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
-             int *iwork, int *liwork, int *info) {
-    dsyevr_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, isuppz, work, lwork, iwork, liwork, info);
-}
+
 
 /* dsyevx: no-underscore C alias for Fortran-convention dsyevx_ */
-FBR_EXPORT void dsyevx(char *jobz, char *range, char *uplo, int *n, double *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double *z, int *ldz, double *work, int *lwork,
-             int *iwork, int *ifail, int *info) {
-    dsyevx_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
-}
+
 
 /* ssyevd: no-underscore C alias for Fortran-convention ssyevd_ */
-FBR_EXPORT void ssyevd(char *jobz, char *uplo, int *n, float *a, int *lda,
-             float *w, float *work, int *lwork, int *iwork, int *liwork, int *info) {
-    ssyevd_(jobz, uplo, n, a, lda, w, work, lwork, iwork, liwork, info);
-}
+
 
 /* ssyevr: no-underscore C alias for Fortran-convention ssyevr_ */
-FBR_EXPORT void ssyevr(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
-             int *iwork, int *liwork, int *info) {
-    ssyevr_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, isuppz, work, lwork, iwork, liwork, info);
-}
+
 
 /* ssyevx: no-underscore C alias for Fortran-convention ssyevx_ */
-FBR_EXPORT void ssyevx(char *jobz, char *range, char *uplo, int *n, float *a, int *lda,
-             float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float *z, int *ldz, float *work, int *lwork,
-             int *iwork, int *ifail, int *info) {
-    ssyevx_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, work, lwork, iwork, ifail, info);
-}
+
 
 /* zheevr: no-underscore C alias for Fortran-convention zheevr_ */
-FBR_EXPORT void zheevr(char *jobz, char *range, char *uplo, int *n, double _Complex *a, int *lda,
-             double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, int *isuppz,
-             double _Complex *work, int *lwork, double *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info) {
-    zheevr_(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, m, w, z, ldz, isuppz, work, lwork, rwork, lrwork, iwork, liwork, info);
-}
+

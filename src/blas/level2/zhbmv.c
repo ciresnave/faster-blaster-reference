@@ -86,4 +86,3 @@ void zhbmv_ref(char uplo, int n, int k, double_complex alpha, const double_compl
 }
 
 
-

@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void slatem_(char *uplo, int *n, float *a, int *lda, int *
 }
 
 
-

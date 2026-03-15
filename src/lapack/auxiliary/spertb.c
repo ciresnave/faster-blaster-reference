@@ -33,4 +33,3 @@ LAPACK_AUX FBR_EXPORT void spertb_(int *n, float *d, float *e, float *sep,
 }
 
 
-

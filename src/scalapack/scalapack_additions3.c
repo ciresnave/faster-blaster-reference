@@ -48,23 +48,6 @@ extern void dggev_(const char *jobvl, const char *jobvr, const int *n,
                    double *vl, const int *ldvl,
                    double *vr, const int *ldvr,
                    double *work, const int *lwork, int *info);
-extern void cggev_(const char *jobvl, const char *jobvr, const int *n,
-                   float  _Complex *a, const int *lda,
-                   float  _Complex *b, const int *ldb,
-                   float  _Complex *alpha, float  _Complex *beta,
-                   float  _Complex *vl, const int *ldvl,
-                   float  _Complex *vr, const int *ldvr,
-                   float  _Complex *work, const int *lwork, float  *rwork,
-                   int *info);
-extern void zggev_(const char *jobvl, const char *jobvr, const int *n,
-                   double _Complex *a, const int *lda,
-                   double _Complex *b, const int *ldb,
-                   double _Complex *alpha, double _Complex *beta,
-                   double _Complex *vl, const int *ldvl,
-                   double _Complex *vr, const int *ldvr,
-                   double _Complex *work, const int *lwork, double *rwork,
-                   int *info);
-
 /* Expert generalized non-symmetric eigenvalue */
 extern void sggevx_(const char *balanc, const char *jobvl, const char *jobvr,
                     const char *sense, const int *n,
@@ -92,33 +75,6 @@ extern void dggevx_(const char *balanc, const char *jobvl, const char *jobvr,
                     double *rconde, double *rcondv,
                     double *work, const int *lwork,
                     int *iwork, int *bwork, int *info);
-extern void cggevx_(const char *balanc, const char *jobvl, const char *jobvr,
-                    const char *sense, const int *n,
-                    float  _Complex *a, const int *lda,
-                    float  _Complex *b, const int *ldb,
-                    float  _Complex *alpha, float  _Complex *beta,
-                    float  _Complex *vl, const int *ldvl,
-                    float  _Complex *vr, const int *ldvr,
-                    int *ilo, int *ihi,
-                    float  *lscale, float  *rscale,
-                    float  *abnrm, float  *bbnrm,
-                    float  *rconde, float  *rcondv,
-                    float  _Complex *work, const int *lwork, float  *rwork,
-                    int *iwork, int *bwork, int *info);
-extern void zggevx_(const char *balanc, const char *jobvl, const char *jobvr,
-                    const char *sense, const int *n,
-                    double _Complex *a, const int *lda,
-                    double _Complex *b, const int *ldb,
-                    double _Complex *alpha, double _Complex *beta,
-                    double _Complex *vl, const int *ldvl,
-                    double _Complex *vr, const int *ldvr,
-                    int *ilo, int *ihi,
-                    double *lscale, double *rscale,
-                    double *abnrm, double *bbnrm,
-                    double *rconde, double *rcondv,
-                    double _Complex *work, const int *lwork, double *rwork,
-                    int *iwork, int *bwork, int *info);
-
 /* Hessenberg Schur factorization (real variants: actual implementations) */
 extern void shseqr_(const char *job, const char *compz, const int *n,
                     const int *ilo, const int *ihi,
@@ -196,65 +152,6 @@ FBR_EXPORT void pdggev(const char *jobvl, const char *jobvr, int *n,
             work, lwork, info);
 }
 
-/* pcggev: distributed generalized non-symmetric eigenvalue (complex single) */
-FBR_EXPORT void pcggev_(const char *jobvl, const char *jobvr, int *n,
-                         float  _Complex *a, int *ia, int *ja, int *desca,
-                         float  _Complex *b, int *ib, int *jb, int *descb,
-                         float  _Complex *alpha, float  _Complex *beta,
-                         float  _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                         float  _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                         float  _Complex *work, int *lwork, float  *rwork,
-                         int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    (void)ilvl; (void)jvl; (void)descvl;
-    (void)ilvr; (void)jvr; (void)descvr;
-    int lda = *n, ldb = *n, ldvl = *n, ldvr = *n;
-    cggev_(jobvl, jobvr, n, a, &lda, b, &ldb, alpha, beta,
-           vl, &ldvl, vr, &ldvr, work, lwork, rwork, info);
-}
-FBR_EXPORT void pcggev(const char *jobvl, const char *jobvr, int *n,
-                        float  _Complex *a, int *ia, int *ja, int *desca,
-                        float  _Complex *b, int *ib, int *jb, int *descb,
-                        float  _Complex *alpha, float  _Complex *beta,
-                        float  _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                        float  _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                        float  _Complex *work, int *lwork, float  *rwork,
-                        int *info) {
-    pcggev_(jobvl, jobvr, n, a, ia, ja, desca, b, ib, jb, descb,
-            alpha, beta, vl, ilvl, jvl, descvl, vr, ilvr, jvr, descvr,
-            work, lwork, rwork, info);
-}
-
-/* pzggev: distributed generalized non-symmetric eigenvalue (complex double) */
-FBR_EXPORT void pzggev_(const char *jobvl, const char *jobvr, int *n,
-                         double _Complex *a, int *ia, int *ja, int *desca,
-                         double _Complex *b, int *ib, int *jb, int *descb,
-                         double _Complex *alpha, double _Complex *beta,
-                         double _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                         double _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                         double _Complex *work, int *lwork, double *rwork,
-                         int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    (void)ilvl; (void)jvl; (void)descvl;
-    (void)ilvr; (void)jvr; (void)descvr;
-    int lda = *n, ldb = *n, ldvl = *n, ldvr = *n;
-    zggev_(jobvl, jobvr, n, a, &lda, b, &ldb, alpha, beta,
-           vl, &ldvl, vr, &ldvr, work, lwork, rwork, info);
-}
-FBR_EXPORT void pzggev(const char *jobvl, const char *jobvr, int *n,
-                        double _Complex *a, int *ia, int *ja, int *desca,
-                        double _Complex *b, int *ib, int *jb, int *descb,
-                        double _Complex *alpha, double _Complex *beta,
-                        double _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                        double _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                        double _Complex *work, int *lwork, double *rwork,
-                        int *info) {
-    pzggev_(jobvl, jobvr, n, a, ia, ja, desca, b, ib, jb, descb,
-            alpha, beta, vl, ilvl, jvl, descvl, vr, ilvr, jvr, descvr,
-            work, lwork, rwork, info);
-}
 
 /* =====================================================================
  * EXPERT GENERALIZED NON-SYMMETRIC EIGENVALUE: p?ggevx
@@ -346,91 +243,6 @@ FBR_EXPORT void pdggevx(const char *balanc, const char *jobvl, const char *jobvr
              work, lwork, iwork, bwork, info);
 }
 
-/* pcggevx */
-FBR_EXPORT void pcggevx_(const char *balanc, const char *jobvl, const char *jobvr,
-                          const char *sense, int *n,
-                          float  _Complex *a, int *ia, int *ja, int *desca,
-                          float  _Complex *b, int *ib, int *jb, int *descb,
-                          float  _Complex *alpha, float  _Complex *beta,
-                          float  _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                          float  _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                          int *ilo, int *ihi,
-                          float  *lscale, float  *rscale,
-                          float  *abnrm, float  *bbnrm,
-                          float  *rconde, float  *rcondv,
-                          float  _Complex *work, int *lwork, float  *rwork,
-                          int *iwork, int *bwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    (void)ilvl; (void)jvl; (void)descvl;
-    (void)ilvr; (void)jvr; (void)descvr;
-    int lda = *n, ldb = *n, ldvl = *n, ldvr = *n;
-    cggevx_(balanc, jobvl, jobvr, sense, n, a, &lda, b, &ldb,
-            alpha, beta, vl, &ldvl, vr, &ldvr,
-            ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv,
-            work, lwork, rwork, iwork, bwork, info);
-}
-FBR_EXPORT void pcggevx(const char *balanc, const char *jobvl, const char *jobvr,
-                         const char *sense, int *n,
-                         float  _Complex *a, int *ia, int *ja, int *desca,
-                         float  _Complex *b, int *ib, int *jb, int *descb,
-                         float  _Complex *alpha, float  _Complex *beta,
-                         float  _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                         float  _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                         int *ilo, int *ihi,
-                         float  *lscale, float  *rscale,
-                         float  *abnrm, float  *bbnrm,
-                         float  *rconde, float  *rcondv,
-                         float  _Complex *work, int *lwork, float  *rwork,
-                         int *iwork, int *bwork, int *info) {
-    pcggevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca, b, ib, jb, descb,
-             alpha, beta, vl, ilvl, jvl, descvl, vr, ilvr, jvr, descvr,
-             ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv,
-             work, lwork, rwork, iwork, bwork, info);
-}
-
-/* pzggevx */
-FBR_EXPORT void pzggevx_(const char *balanc, const char *jobvl, const char *jobvr,
-                          const char *sense, int *n,
-                          double _Complex *a, int *ia, int *ja, int *desca,
-                          double _Complex *b, int *ib, int *jb, int *descb,
-                          double _Complex *alpha, double _Complex *beta,
-                          double _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                          double _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                          int *ilo, int *ihi,
-                          double *lscale, double *rscale,
-                          double *abnrm, double *bbnrm,
-                          double *rconde, double *rcondv,
-                          double _Complex *work, int *lwork, double *rwork,
-                          int *iwork, int *bwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    (void)ilvl; (void)jvl; (void)descvl;
-    (void)ilvr; (void)jvr; (void)descvr;
-    int lda = *n, ldb = *n, ldvl = *n, ldvr = *n;
-    zggevx_(balanc, jobvl, jobvr, sense, n, a, &lda, b, &ldb,
-            alpha, beta, vl, &ldvl, vr, &ldvr,
-            ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv,
-            work, lwork, rwork, iwork, bwork, info);
-}
-FBR_EXPORT void pzggevx(const char *balanc, const char *jobvl, const char *jobvr,
-                         const char *sense, int *n,
-                         double _Complex *a, int *ia, int *ja, int *desca,
-                         double _Complex *b, int *ib, int *jb, int *descb,
-                         double _Complex *alpha, double _Complex *beta,
-                         double _Complex *vl, int *ilvl, int *jvl, int *descvl,
-                         double _Complex *vr, int *ilvr, int *jvr, int *descvr,
-                         int *ilo, int *ihi,
-                         double *lscale, double *rscale,
-                         double *abnrm, double *bbnrm,
-                         double *rconde, double *rcondv,
-                         double _Complex *work, int *lwork, double *rwork,
-                         int *iwork, int *bwork, int *info) {
-    pzggevx_(balanc, jobvl, jobvr, sense, n, a, ia, ja, desca, b, ib, jb, descb,
-             alpha, beta, vl, ilvl, jvl, descvl, vr, ilvr, jvr, descvr,
-             ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv,
-             work, lwork, rwork, iwork, bwork, info);
-}
 
 /* =====================================================================
  * HESSENBERG QR ALGORITHM: p?hseqr

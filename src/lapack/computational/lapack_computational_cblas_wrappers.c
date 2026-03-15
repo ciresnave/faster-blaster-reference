@@ -536,16 +536,12 @@ FBR_EXPORT void cblas_dgerq2(int m, int n, double *A, int lda, double *tau, doub
 /* dggesx */
 /* Forward declaration */
 extern void dggesx_();
-FBR_EXPORT void cblas_dggesx(void) {
-    dggesx_();
-}
+
 
 /* dggevx */
 /* Forward declaration */
 extern void dggevx_();
-FBR_EXPORT void cblas_dggevx(void) {
-    dggevx_();
-}
+
 
 /* dgghrd */
 /* Forward declaration */
@@ -774,10 +770,7 @@ FBR_EXPORT void cblas_dlasr(char side, const char *pivot, char direct, int m, in
 /* Forward declaration */
 extern void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax,
                     double *snr, double *csr, double *sn, double *cs);
-FBR_EXPORT void cblas_dlasv2(double f, double g, double h, double *ssmin, double *ssmax,
-                              double *snr, double *csr, double *sn, double *cs) {
-    dlasv2_(&f, &g, &h, ssmin, ssmax, snr, csr, sn, cs);
-}
+
 
 /* dorg2l */
 /* Forward declaration */
@@ -1134,16 +1127,12 @@ FBR_EXPORT void cblas_sgerq2(int m, int n, float *A, int lda, float *tau, float 
 /* sggesx */
 /* Forward declaration */
 extern void sggesx_();
-FBR_EXPORT void cblas_sggesx(void) {
-    sggesx_();
-}
+
 
 /* sggevx */
 /* Forward declaration */
 extern void sggevx_();
-FBR_EXPORT void cblas_sggevx(void) {
-    sggevx_();
-}
+
 
 /* sgghrd */
 /* Forward declaration */
@@ -1356,10 +1345,7 @@ FBR_EXPORT void cblas_slasr(char side, const char *pivot, char direct, int m, in
 /* Forward declaration */
 extern void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax,
                     float *snr, float *csr, float *sn, float *cs);
-FBR_EXPORT void cblas_slasv2(float f, float g, float h, float *ssmin, float *ssmax,
-                              float *snr, float *csr, float *sn, float *cs) {
-    slasv2_(&f, &g, &h, ssmin, ssmax, snr, csr, sn, cs);
-}
+
 
 /* sorg2l */
 /* Forward declaration */

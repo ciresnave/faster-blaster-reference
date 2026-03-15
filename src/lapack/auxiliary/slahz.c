@@ -22,4 +22,3 @@ LAPACK_AUX FBR_EXPORT void slahz_(int *n, float *a, int *lda, float *h, int *ldh
 }
 
 
-

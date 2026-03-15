@@ -28,4 +28,3 @@ LAPACK_AUX FBR_EXPORT float_complex cconst_ref(char name) {
 }
 
 
-

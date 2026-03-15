@@ -67,4 +67,3 @@ LAPACK_AUX FBR_EXPORT void dlarzt_(char *direct, char *storev, int *n, int *k,
 }
 
 
-

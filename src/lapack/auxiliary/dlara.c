@@ -40,4 +40,3 @@ LAPACK_AUX FBR_EXPORT void dlara_(int *itype, int *n, double *a, int *lda, doubl
 }
 
 
-

@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void slaccl_(int *m, int *n, float *a, int *lda, float *c)
 }
 
 
-

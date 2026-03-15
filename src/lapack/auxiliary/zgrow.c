@@ -23,4 +23,3 @@ LAPACK_AUX FBR_EXPORT void zgrow_(int *n, double *a, int *lda, double *anorm,
 }
 
 
-

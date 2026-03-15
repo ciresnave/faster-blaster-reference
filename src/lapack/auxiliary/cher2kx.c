@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void cher2kx_(char *uplo, char *trans, int *n, int *k,
 }
 
 
-

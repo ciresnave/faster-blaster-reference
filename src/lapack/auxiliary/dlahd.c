@@ -19,4 +19,3 @@ LAPACK_AUX FBR_EXPORT void dlahd_(int *m, int *n, double *d, double *scale,
 }
 
 
-

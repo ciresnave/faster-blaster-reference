@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void dlakx_(int *n, double *d, double *e, int *k, double *
 }
 
 
-

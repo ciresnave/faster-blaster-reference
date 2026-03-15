@@ -68,4 +68,3 @@ LAPACK_AUX FBR_EXPORT void dlasyf_(char *uplo, int *n, int *nb, int *kb, double 
 }
 
 
-

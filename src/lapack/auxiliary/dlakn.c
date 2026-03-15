@@ -19,4 +19,3 @@ LAPACK_AUX FBR_EXPORT void dlakn_(int *n, double *d, double *e, double *e2,
 }
 
 
-

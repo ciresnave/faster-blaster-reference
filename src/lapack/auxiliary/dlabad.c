@@ -26,4 +26,3 @@ LAPACK_AUX FBR_EXPORT void dlabad_(double *small, double *large) {
 }
 
 
-

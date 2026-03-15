@@ -28,4 +28,3 @@ LAPACK_AUX FBR_EXPORT void dgdmm_(int *m, int *n, double *d, double *a, int *lda
 }
 
 
-

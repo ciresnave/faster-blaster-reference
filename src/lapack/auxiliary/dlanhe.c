@@ -14,4 +14,3 @@ LAPACK_AUX FBR_EXPORT void dlanhe_(char *norm, char *uplo, int *n, double *a, in
 }
 
 
-

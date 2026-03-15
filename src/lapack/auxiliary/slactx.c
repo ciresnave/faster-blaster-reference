@@ -25,4 +25,3 @@ LAPACK_AUX FBR_EXPORT void slactx_(int *n, float *a, int *lda, float *d, float *
 }
 
 
-

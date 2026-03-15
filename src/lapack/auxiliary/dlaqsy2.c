@@ -39,4 +39,3 @@ LAPACK_AUX FBR_EXPORT void dlaqsy2_(char *uplo, int *n, double *a, int *lda, dou
 }
 
 
-

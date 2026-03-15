@@ -56,4 +56,3 @@ LAPACK_AUX FBR_EXPORT void dlarf2_(char *side, int *m, int *n, double *v, int *i
 }
 
 
-

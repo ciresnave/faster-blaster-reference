@@ -8,4 +8,3 @@ LAPACK_AUX FBR_EXPORT double dbase_(void) {
 }
 
 
-

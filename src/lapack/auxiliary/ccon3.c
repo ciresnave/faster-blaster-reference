@@ -54,4 +54,3 @@ LAPACK_AUX FBR_EXPORT void ccon3_(int *n, float *a, int *lda, float *anorm,
 }
 
 
-

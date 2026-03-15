@@ -52,4 +52,3 @@ LAPACK_AUX FBR_EXPORT void dlatdl_(int *n, double *a, double *b, double *c, doub
 }
 
 
-

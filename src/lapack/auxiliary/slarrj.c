@@ -48,4 +48,3 @@ LAPACK_AUX FBR_EXPORT void slarrj_(int *n, float *d, float *e2, int *ifirst, int
 }
 
 
-

@@ -27,4 +27,3 @@ LAPACK_AUX FBR_EXPORT void zdetnrm_(int *n, double *a, int *lda, double *det) {
 }
 
 
-

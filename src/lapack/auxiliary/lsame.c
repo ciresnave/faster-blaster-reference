@@ -19,4 +19,3 @@ LAPACK_AUX FBR_EXPORT int lsame_(char *ca, char *cb) {
 }
 
 
-

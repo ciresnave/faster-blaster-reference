@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void dlaebz_(int *ijob, int *n, double *d, double *e, doub
 }
 
 
-

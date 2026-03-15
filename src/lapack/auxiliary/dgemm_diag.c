@@ -14,4 +14,3 @@ LAPACK_AUX FBR_EXPORT void dgemm_diag_(char *transa, char *transb, int *m, int *
 }
 
 
-

@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void slarc_(char *type, int *n, float *a, float *b, float 
 }
 
 
-

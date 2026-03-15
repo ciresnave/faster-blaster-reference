@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void ctrsm_ex_(char *side, char *uplo, char *trans, char *
 }
 
 
-

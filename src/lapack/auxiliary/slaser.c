@@ -44,4 +44,3 @@ LAPACK_AUX FBR_EXPORT void slaser_(int *m, int *n, int *nb, int *j1, float *alph
 }
 
 
-

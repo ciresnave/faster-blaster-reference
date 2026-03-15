@@ -43,4 +43,3 @@ void zgbmv_ref(char trans, int m, int n, int kl, int ku, double_complex alpha, c
 }
 
 
-

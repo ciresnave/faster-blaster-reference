@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void slacnv_(int *n, float *v, float *w, float *cond) {
 }
 
 
-

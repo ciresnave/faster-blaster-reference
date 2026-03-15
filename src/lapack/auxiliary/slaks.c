@@ -17,4 +17,3 @@ LAPACK_AUX FBR_EXPORT void slaks_(int *n, float *d, float *e, int *k, float *c,
 }
 
 
-

@@ -19,4 +19,3 @@ LAPACK_AUX FBR_EXPORT void slahd_(int *m, int *n, float *d, float *scale, float 
 }
 
 
-

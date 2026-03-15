@@ -214,4 +214,3 @@ LAPACK_AUX FBR_EXPORT double zlansy_(char *norm, char *uplo, int *n, double *a, 
 }
 
 
-

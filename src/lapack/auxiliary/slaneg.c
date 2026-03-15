@@ -16,4 +16,3 @@ LAPACK_AUX FBR_EXPORT void slaneg_(int *n, float *d, float *lld, float *sigma,
 }
 
 
-

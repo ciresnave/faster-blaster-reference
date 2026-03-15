@@ -22,4 +22,3 @@ LAPACK_AUX FBR_EXPORT void dpivot_(int *n, double *a, int *lda, int *ipiv) {
 }
 
 
-

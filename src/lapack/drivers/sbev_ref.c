@@ -228,155 +228,31 @@ FBR_EXPORT void dsbev_(char *jobz, char *uplo, int *n, int *kd, double *ab, int 
 /* ============================================================================
  * CHBEV/ZHBEV - Banded Hermitian eigenvalue solvers (STUBS)
  * ============================================================================ */
-FBR_EXPORT void chbev_(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-            float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded Hermitian eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void zhbev_(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-            double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info)
-{
-    *info = 0;
-    /* Stub: Banded Hermitian eigenvalue solver - Phase 5b */
-}
 
 /* ============================================================================
  * SBEVX/DBEVX - Expert banded eigenvalue solvers (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, float *ab, int *ldab,
-            float *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
-            int *m, float *w, float *z, int *ldz, float *work, int *iwork,
-            int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert banded eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void dbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, double *ab, int *ldab,
-            double *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
-            int *m, double *w, double *z, int *ldz, double *work, int *iwork,
-            int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert banded eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void chbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work,
-             float *rwork, int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert banded Hermitian eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void zhbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work,
-             double *rwork, int *iwork, int *ifail, int *info)
-{
-    *info = 0;
-    /* Stub: Expert banded Hermitian eigenvalue solver - Phase 5b */
-}
 
 /* ============================================================================
  * SBEVD/DBEVD - Divide-and-conquer banded eigenvalue (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sbevd_(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
-            float *w, float *z, int *ldz, float *work, int *lwork,
-            int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer banded eigenvalue - Phase 5b */
-}
 
-FBR_EXPORT void dbevd_(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
-            double *w, double *z, int *ldz, double *work, int *lwork,
-            int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer banded eigenvalue - Phase 5b */
-}
-
-FBR_EXPORT void chbevd_(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
-             float *rwork, int *lrwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer banded Hermitian - Phase 5b */
-}
-
-FBR_EXPORT void zhbevd_(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
-             double *rwork, int *lrwork, int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: Divide-and-conquer banded Hermitian - Phase 5b */
-}
 
 /* ============================================================================
  * SBEVR/DBEVR - RRR banded eigenvalue solvers (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, float *ab, int *ldab,
-            float *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
-            int *m, float *w, float *z, int *ldz, int *isuppz, float *work, int *lwork,
-            int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR banded eigenvalue solver - Phase 5b */
-}
 
-FBR_EXPORT void dbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, double *ab, int *ldab,
-            double *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
-            int *m, double *w, double *z, int *ldz, int *isuppz, double *work, int *lwork,
-            int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR banded eigenvalue solver - Phase 5b */
-}
-
-FBR_EXPORT void chbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, int *isuppz,
-             float _Complex *work, int *lwork, float *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR banded Hermitian solver - Phase 5b */
-}
-
-FBR_EXPORT void zhbevr_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, int *isuppz,
-             double _Complex *work, int *lwork, double *rwork, int *lrwork,
-             int *iwork, int *liwork, int *info)
-{
-    *info = 0;
-    /* Stub: RRR banded Hermitian solver - Phase 5b */
-}
 
 /* chbev: no-underscore C alias for Fortran-convention chbev_ */
-FBR_EXPORT void chbev(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-            float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info) {
-    chbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info);
-}
+
 
 /* chbevd: no-underscore C alias for Fortran-convention chbevd_ */
-FBR_EXPORT void chbevd(char *jobz, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork,
-             float *rwork, int *lrwork, int *iwork, int *liwork, int *info) {
-    chbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, rwork, lrwork, iwork, liwork, info);
-}
+
 
 /* chbevx: no-underscore C alias for Fortran-convention chbevx_ */
-FBR_EXPORT void chbevx(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab,
-             float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol,
-             int *m, float *w, float _Complex *z, int *ldz, float _Complex *work,
-             float *rwork, int *iwork, int *ifail, int *info) {
-    chbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, rwork, iwork, ifail, info);
-}
+
 
 /* dsbev: no-underscore C alias for Fortran-convention dsbev_ */
 FBR_EXPORT void dsbev(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
@@ -391,22 +267,10 @@ FBR_EXPORT void ssbev(char *jobz, char *uplo, int *n, int *kd, float *ab, int *l
 }
 
 /* zhbev: no-underscore C alias for Fortran-convention zhbev_ */
-FBR_EXPORT void zhbev(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-            double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info) {
-    zhbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info);
-}
+
 
 /* zhbevd: no-underscore C alias for Fortran-convention zhbevd_ */
-FBR_EXPORT void zhbevd(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork,
-             double *rwork, int *lrwork, int *iwork, int *liwork, int *info) {
-    zhbevd_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, lwork, rwork, lrwork, iwork, liwork, info);
-}
+
 
 /* zhbevx: no-underscore C alias for Fortran-convention zhbevx_ */
-FBR_EXPORT void zhbevx(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
-             double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol,
-             int *m, double *w, double _Complex *z, int *ldz, double _Complex *work,
-             double *rwork, int *iwork, int *ifail, int *info) {
-    zhbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z, ldz, work, rwork, iwork, ifail, info);
-}
+

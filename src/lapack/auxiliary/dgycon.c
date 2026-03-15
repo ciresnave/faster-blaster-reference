@@ -24,4 +24,3 @@ LAPACK_AUX FBR_EXPORT void dgycon_(char *norm, int *n, double *a, int *lda, int 
 }
 
 
-

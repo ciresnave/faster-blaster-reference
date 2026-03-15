@@ -23,4 +23,3 @@ LAPACK_AUX FBR_EXPORT void slahp_(int *n, int *k, float *a, int *lda, float *tau
 }
 
 
-

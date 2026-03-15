@@ -36,4 +36,3 @@ LAPACK_AUX FBR_EXPORT void zladiv_(double *x_re, double *x_im, double *y_re,
 }
 
 
-

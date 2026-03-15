@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void zbdsvd_(char *uplo, char *compq, int *n, double *d,
 }
 
 
-

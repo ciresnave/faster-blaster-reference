@@ -81,4 +81,3 @@ LAPACK_AUX FBR_EXPORT void zgbmvx_(char *trans, int *m, int *n, int *kl, int *ku
 }
 
 
-

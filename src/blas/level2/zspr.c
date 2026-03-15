@@ -56,4 +56,3 @@ void zspr_ref(char uplo, int n, double_complex alpha, const double_complex *x, i
 }
 
 
-

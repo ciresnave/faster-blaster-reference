@@ -52,4 +52,3 @@ LAPACK_AUX FBR_EXPORT void zhemv2_(char *uplo, int *n, double *alpha, double *a,
 }
 
 
-

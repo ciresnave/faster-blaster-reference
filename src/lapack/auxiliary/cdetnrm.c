@@ -22,4 +22,3 @@ LAPACK_AUX FBR_EXPORT void cdetnrm_(int *n, float *a, int *lda, float *det) {
 }
 
 
-

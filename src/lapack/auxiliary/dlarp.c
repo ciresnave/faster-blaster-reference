@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void dlarp_(int *j, double *v, int *incv, double *x, int *
 }
 
 
-

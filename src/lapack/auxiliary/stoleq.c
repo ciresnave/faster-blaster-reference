@@ -17,4 +17,3 @@ LAPACK_AUX FBR_EXPORT void stoleq_(float *a, float *b, float *eps, int *result) 
 }
 
 
-

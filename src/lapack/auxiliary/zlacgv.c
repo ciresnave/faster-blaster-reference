@@ -4,8 +4,6 @@
  * @file zlacgv.c
  * @brief ZLACGV - LAPACK auxiliary operation
  */
-
-LAPACK_AUX
 void zlacgv_(int *n, double _Complex *x, int *incx) {
     int nn = *n;
     int inc = *incx;

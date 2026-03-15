@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void dlannb_(char *norm, int *n, int *k, double *ab, int *
 }
 
 
-

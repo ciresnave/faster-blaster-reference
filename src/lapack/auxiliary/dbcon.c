@@ -21,4 +21,3 @@ LAPACK_AUX FBR_EXPORT void dbcon_(char *uplo, char *diag, int *n, int *kd, doubl
 }
 
 
-

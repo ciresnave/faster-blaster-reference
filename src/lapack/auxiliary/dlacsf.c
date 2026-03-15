@@ -24,4 +24,3 @@ LAPACK_AUX FBR_EXPORT void dlacsf_(int *n, double *d, double *s, int *info) {
 }
 
 
-

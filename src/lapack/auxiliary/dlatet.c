@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void dlatet_(char *uplo, int *n, double *a, int *lda) {
 }
 
 
-

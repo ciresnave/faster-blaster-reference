@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void slart_(int *m, int *n, float *c, float *s, float *a,
 }
 
 
-

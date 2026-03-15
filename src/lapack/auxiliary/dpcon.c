@@ -56,4 +56,3 @@ LAPACK_AUX FBR_EXPORT void dpcon_(char *uplo, int *n, double *ap, int *ipiv,
 }
 
 
-

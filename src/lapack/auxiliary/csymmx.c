@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void csymmx_(char *side, char *uplo, int *m, int *n, float
 }
 
 
-

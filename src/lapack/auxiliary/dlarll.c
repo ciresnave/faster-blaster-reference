@@ -24,4 +24,3 @@ LAPACK_AUX FBR_EXPORT void dlarll_(int *n, double *c, double *s, double *a, int 
 }
 
 
-

@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void dlarc_(char *type, int *n, double *a, double *b, doub
 }
 
 
-

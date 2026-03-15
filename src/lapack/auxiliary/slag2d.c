@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void slag2d_(int *m, int *n, float *sa, int *ldsa, double 
 }
 
 
-

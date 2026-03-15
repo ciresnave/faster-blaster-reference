@@ -86,4 +86,3 @@ void chbmv_ref(char uplo, int n, int k, float_complex alpha, const float_complex
 }
 
 
-

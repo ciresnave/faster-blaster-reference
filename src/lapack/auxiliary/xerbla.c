@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void xerbla_(char *srname, int *info) {
 }
 
 
-

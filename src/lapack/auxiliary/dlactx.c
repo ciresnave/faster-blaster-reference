@@ -25,4 +25,3 @@ LAPACK_AUX FBR_EXPORT void dlactx_(int *n, double *a, int *lda, double *d, doubl
 }
 
 
-

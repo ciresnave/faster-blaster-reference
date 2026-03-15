@@ -115,7 +115,7 @@ void stpmv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
+
 
 /* ========================================================================= */
 /* DTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Double Precision) */
@@ -214,7 +214,7 @@ void dtpmv_ref(char uplo, char trans, char diag, int n,
         }
     }
 }
-
+
 
 /* ========================================================================= */
 /* CTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Single) - Phase 5b */
@@ -228,7 +228,7 @@ void ctpmv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
+
 
 /* ========================================================================= */
 /* ZTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Double) - Phase 5b */
@@ -242,5 +242,5 @@ void ztpmv_ref(char uplo, char trans, char diag, int n,
      * Deferred to Phase 5b
      */
 }
-
+
 

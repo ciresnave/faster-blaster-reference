@@ -1,6 +1,5 @@
 #include <blas_reference.h>
 /* zpivot - Apply pivot permutations to double_complex matrix */
-LAPACK_AUX
 void zpivot_(const int *n, double *a, const int *lda, const int *ipiv) {
     if (!a || !ipiv)
         return;

@@ -167,67 +167,23 @@ FBR_EXPORT void dspsv_(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, dou
 /* ============================================================================
  * CSPSV/ZSPSV - Complex packed Hermitian solvers (STUBS - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void cspsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
-    *info = 0;
-    /* Stub: Complex Hermitian packed - Phase 5b */
-}
 
-FBR_EXPORT void zspsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
-    *info = 0;
-    /* Stub: Complex Hermitian packed - Phase 5b */
-}
 
 /* ============================================================================
  * SSPSV Expert variants: SSPSVX, SSPSVD, SSPSVR (STUBS)
  * ============================================================================ */
-FBR_EXPORT void sspsvx_(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
-             int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info) {
-    *info = 0;
-    /* Stub: Expert variant with error estimates */
-}
 
-FBR_EXPORT void dspsvx_(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb,
-             double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info) {
-    *info = 0;
-    /* Stub: Expert variant with error estimates */
-}
 
 /* ============================================================================
  * CHPSV/ZHPSV - Hermitian packed solvers (STUBS - Phase 5b)
  * ============================================================================ */
-FBR_EXPORT void chpsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
-    *info = 0;
-    /* Stub: Complex Hermitian packed - Phase 5b */
-}
 
-FBR_EXPORT void zhpsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
-    *info = 0;
-    /* Stub: Complex Hermitian packed - Phase 5b */
-}
-
-FBR_EXPORT void chpsvx_(char *fact, char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *afp, int *ipiv,
-             float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
-             float _Complex *work, int *iwork, int *info) {
-    *info = 0;
-    /* Stub: Expert variant - Phase 5b */
-}
-
-FBR_EXPORT void zhpsvx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *afp, int *ipiv,
-             double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
-             double _Complex *work, int *iwork, int *info) {
-    *info = 0;
-    /* Stub: Expert variant - Phase 5b */
-}
 
 /* chpsv: no-underscore C alias for Fortran-convention chpsv_ */
-FBR_EXPORT void chpsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
-    chpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
+
 
 /* cspsv: no-underscore C alias for Fortran-convention cspsv_ */
-FBR_EXPORT void cspsv(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info) {
-    cspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
+
 
 /* dspsv: no-underscore C alias for Fortran-convention dspsv_ */
 FBR_EXPORT void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double *b, int *ldb, int *info) {
@@ -235,10 +191,7 @@ FBR_EXPORT void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, doub
 }
 
 /* dspsvx: no-underscore C alias for Fortran-convention dspsvx_ */
-FBR_EXPORT void dspsvx(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb,
-             double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info) {
-    dspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
-}
+
 
 /* sspsv: no-underscore C alias for Fortran-convention sspsv_ */
 FBR_EXPORT void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info) {
@@ -246,17 +199,10 @@ FBR_EXPORT void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float
 }
 
 /* sspsvx: no-underscore C alias for Fortran-convention sspsvx_ */
-FBR_EXPORT void sspsvx(char *fact, char *uplo, int *n, int *nrhs, float *ap, float *afp, int *ipiv, float *b, int *ldb, float *x,
-             int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info) {
-    sspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
-}
+
 
 /* zhpsv: no-underscore C alias for Fortran-convention zhpsv_ */
-FBR_EXPORT void zhpsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
-    zhpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
+
 
 /* zspsv: no-underscore C alias for Fortran-convention zspsv_ */
-FBR_EXPORT void zspsv(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info) {
-    zspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
+

@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void slaebz_(int *ijob, int *n, float *d, float *e, float 
 }
 
 
-

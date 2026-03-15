@@ -50,4 +50,3 @@ LAPACK_AUX FBR_EXPORT void slaqge2_(int *m, int *n, float *a, int *lda, float *r
 }
 
 
-

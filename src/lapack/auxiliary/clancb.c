@@ -48,4 +48,3 @@ LAPACK_AUX FBR_EXPORT float clancb_(char *norm, int *n, int *kd, float *ab, int 
 }
 
 
-

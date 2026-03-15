@@ -38,4 +38,3 @@ LAPACK_AUX FBR_EXPORT void dlarot_(int *lplr, int *lpmtr, int *nrot, int *lda,
 }
 
 
-

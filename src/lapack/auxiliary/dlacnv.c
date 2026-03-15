@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void dlacnv_(int *n, double *v, double *w, double *cond) {
 }
 
 
-

@@ -12,4 +12,3 @@ LAPACK_AUX FBR_EXPORT void dlart_(int *m, int *n, double *c, double *s, double *
 }
 
 
-

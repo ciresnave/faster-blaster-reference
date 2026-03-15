@@ -129,7 +129,6 @@ void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int
 }
 
 
-
 /* Fortran-compatible wrapper for CLARF */
 void clarf_(char *side, char *trans, int *m, int *n,
             float _Complex *v, int *incv,

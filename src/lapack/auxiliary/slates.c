@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void slates_(char *uplo, int *n, float *a, int *lda) {
 }
 
 
-

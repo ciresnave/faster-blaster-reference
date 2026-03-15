@@ -43,4 +43,3 @@ void cgbmv_ref(char trans, int m, int n, int kl, int ku, float_complex alpha, co
 }
 
 
-

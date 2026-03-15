@@ -13,4 +13,3 @@ LAPACK_AUX FBR_EXPORT void slakx_(int *n, float *d, float *e, int *k, float *c,
 }
 
 
-

@@ -18,4 +18,3 @@ LAPACK_AUX FBR_EXPORT void cpivot_(char *direct, char *pivoting, int *m, int *n,
 }
 
 
-

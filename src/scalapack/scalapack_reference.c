@@ -633,10 +633,6 @@ extern void sptsv_(int *n, int *nrhs,
                    float *d, float *e, float *b, int *ldb, int *info);
 extern void dptsv_(int *n, int *nrhs,
                    double *d, double *e, double *b, int *ldb, int *info);
-extern void cptsv_(int *n, int *nrhs,
-                   float *d, float _Complex *e, float _Complex *b, int *ldb, int *info);
-extern void zptsv_(int *n, int *nrhs,
-                   double *d, double _Complex *e, double _Complex *b, int *ldb, int *info);
 extern void spttrf_(int *n, float *d, float *e, int *info);
 extern void dpttrf_(int *n, double *d, double *e, int *info);
 extern void cpttrf_(int *n, float *d, float _Complex *e, int *info);
@@ -710,18 +706,6 @@ extern void cgelss_(int *m, int *n, int *nrhs, float _Complex *a, int *lda,
                     float _Complex *work, int *lwork, float *rwork, int *info);
 extern void zgelss_(int *m, int *n, int *nrhs, double _Complex *a, int *lda,
                     double _Complex *b, int *ldb, double *s, double *rcond, int *rank,
-                    double _Complex *work, int *lwork, double *rwork, int *info);
-extern void sgelsy_(int *m, int *n, int *nrhs, float *a, int *lda,
-                    float *b, int *ldb, int *jpvt, float *rcond, int *rank,
-                    float *work, int *lwork, int *info);
-extern void dgelsy_(int *m, int *n, int *nrhs, double *a, int *lda,
-                    double *b, int *ldb, int *jpvt, double *rcond, int *rank,
-                    double *work, int *lwork, int *info);
-extern void cgelsy_(int *m, int *n, int *nrhs, float _Complex *a, int *lda,
-                    float _Complex *b, int *ldb, int *jpvt, float *rcond, int *rank,
-                    float _Complex *work, int *lwork, float *rwork, int *info);
-extern void zgelsy_(int *m, int *n, int *nrhs, double _Complex *a, int *lda,
-                    double _Complex *b, int *ldb, int *jpvt, double *rcond, int *rank,
                     double _Complex *work, int *lwork, double *rwork, int *info);
 extern void sgeqlf_(int *m, int *n, float *a, int *lda,
                     float *tau, float *work, int *lwork, int *info);
@@ -2948,82 +2932,6 @@ FBR_EXPORT void pzgelss(int *m, int *n, int *nrhs,
     pzgelss_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, s, rcond, rank, work, lwork, rwork, info);
 }
 
-/* psgelsy — rank-revealing QR LS solution */
-FBR_EXPORT void psgelsy_(int *m, int *n, int *nrhs,
-              float *a, int *ia, int *ja, int *desca,
-              float *b, int *ib, int *jb, int *descb,
-              int *jpvt, float *rcond, int *rank,
-              float *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *m;
-    int ldb = (*m > *n) ? *m : *n;
-    sgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
-}
-FBR_EXPORT void psgelsy(int *m, int *n, int *nrhs,
-             float *a, int *ia, int *ja, int *desca,
-             float *b, int *ib, int *jb, int *descb,
-             int *jpvt, float *rcond, int *rank,
-             float *work, int *lwork, int *info) {
-    psgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
-}
-
-FBR_EXPORT void pdgelsy_(int *m, int *n, int *nrhs,
-              double *a, int *ia, int *ja, int *desca,
-              double *b, int *ib, int *jb, int *descb,
-              int *jpvt, double *rcond, int *rank,
-              double *work, int *lwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *m;
-    int ldb = (*m > *n) ? *m : *n;
-    dgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, info);
-}
-FBR_EXPORT void pdgelsy(int *m, int *n, int *nrhs,
-             double *a, int *ia, int *ja, int *desca,
-             double *b, int *ib, int *jb, int *descb,
-             int *jpvt, double *rcond, int *rank,
-             double *work, int *lwork, int *info) {
-    pdgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, info);
-}
-
-FBR_EXPORT void pcgelsy_(int *m, int *n, int *nrhs,
-              float _Complex *a, int *ia, int *ja, int *desca,
-              float _Complex *b, int *ib, int *jb, int *descb,
-              int *jpvt, float *rcond, int *rank,
-              float _Complex *work, int *lwork, float *rwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *m;
-    int ldb = (*m > *n) ? *m : *n;
-    cgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
-}
-FBR_EXPORT void pcgelsy(int *m, int *n, int *nrhs,
-             float _Complex *a, int *ia, int *ja, int *desca,
-             float _Complex *b, int *ib, int *jb, int *descb,
-             int *jpvt, float *rcond, int *rank,
-             float _Complex *work, int *lwork, float *rwork, int *info) {
-    pcgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, rwork, info);
-}
-
-FBR_EXPORT void pzgelsy_(int *m, int *n, int *nrhs,
-              double _Complex *a, int *ia, int *ja, int *desca,
-              double _Complex *b, int *ib, int *jb, int *descb,
-              int *jpvt, double *rcond, int *rank,
-              double _Complex *work, int *lwork, double *rwork, int *info) {
-    (void)ia; (void)ja; (void)desca;
-    (void)ib; (void)jb; (void)descb;
-    int lda = *m;
-    int ldb = (*m > *n) ? *m : *n;
-    zgelsy_(m, n, nrhs, a, &lda, b, &ldb, jpvt, rcond, rank, work, lwork, rwork, info);
-}
-FBR_EXPORT void pzgelsy(int *m, int *n, int *nrhs,
-             double _Complex *a, int *ia, int *ja, int *desca,
-             double _Complex *b, int *ib, int *jb, int *descb,
-             int *jpvt, double *rcond, int *rank,
-             double _Complex *work, int *lwork, double *rwork, int *info) {
-    pzgelsy_(m, n, nrhs, a, ia, ja, desca, b, ib, jb, descb, jpvt, rcond, rank, work, lwork, rwork, info);
-}
 
 /* psgeqlf — QL factorization */
 FBR_EXPORT void psgeqlf_(int *m, int *n, float *a, int *ia, int *ja, int *desca,
@@ -5270,66 +5178,6 @@ FBR_EXPORT void pdptsv(int *n, int *nrhs,
     pdptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
 }
 
-FBR_EXPORT void pcptsv_(int *n, int *nrhs,
-             float *d, float _Complex *e, int *je,
-             float _Complex *b, int *ib, int *jb, int *descb,
-             float _Complex *work, int *lwork, int *info) {
-    (void)je; (void)ib; (void)jb; (void)descb;
-    (void)lwork; (void)work;
-    int ldb = *n;
-    cptsv_(n, nrhs, d, e, b, &ldb, info);
-}
-FBR_EXPORT void pcptsv(int *n, int *nrhs,
-            float *d, float _Complex *e, int *je,
-            float _Complex *b, int *ib, int *jb, int *descb,
-            float _Complex *work, int *lwork, int *info) {
-    pcptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
-}
-
-FBR_EXPORT void pzptsv_(int *n, int *nrhs,
-             double *d, double _Complex *e, int *je,
-             double _Complex *b, int *ib, int *jb, int *descb,
-             double _Complex *work, int *lwork, int *info) {
-    (void)je; (void)ib; (void)jb; (void)descb;
-    (void)lwork; (void)work;
-    int ldb = *n;
-    zptsv_(n, nrhs, d, e, b, &ldb, info);
-}
-FBR_EXPORT void pzptsv(int *n, int *nrhs,
-            double *d, double _Complex *e, int *je,
-            double _Complex *b, int *ib, int *jb, int *descb,
-            double _Complex *work, int *lwork, int *info) {
-    pzptsv_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info);
-}
-
-/* pspttrf — pos-def tridiagonal Cholesky factorization */
-FBR_EXPORT void pspttrf_(int *n, float *d, float *e, int *info) {
-    spttrf_(n, d, e, info);
-}
-FBR_EXPORT void pspttrf(int *n, float *d, float *e, int *info) {
-    pspttrf_(n, d, e, info);
-}
-
-FBR_EXPORT void pdpttrf_(int *n, double *d, double *e, int *info) {
-    dpttrf_(n, d, e, info);
-}
-FBR_EXPORT void pdpttrf(int *n, double *d, double *e, int *info) {
-    pdpttrf_(n, d, e, info);
-}
-
-FBR_EXPORT void pcpttrf_(int *n, float *d, float _Complex *e, int *info) {
-    cpttrf_(n, d, e, info);
-}
-FBR_EXPORT void pcpttrf(int *n, float *d, float _Complex *e, int *info) {
-    pcpttrf_(n, d, e, info);
-}
-
-FBR_EXPORT void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
-    zpttrf_(n, d, e, info);
-}
-FBR_EXPORT void pzpttrf(int *n, double *d, double _Complex *e, int *info) {
-    pzpttrf_(n, d, e, info);
-}
 
 /* pspttrs — pos-def tridiagonal triangular solve */
 FBR_EXPORT void pspttrs_(int *n, int *nrhs,

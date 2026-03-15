@@ -11,4 +11,3 @@ LAPACK_AUX FBR_EXPORT void dlansy2_(char *norm, char *uplo, int *n, double *a, i
 }
 
 
-

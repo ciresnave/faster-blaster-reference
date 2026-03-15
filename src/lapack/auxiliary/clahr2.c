@@ -73,4 +73,3 @@ LAPACK_AUX FBR_EXPORT void clahr2_(int *m, int *n, int *nb, float *a, int *lda,
 }
 
 
-

@@ -42,4 +42,3 @@ LAPACK_AUX FBR_EXPORT void dlarrx_(double *d0, double *d1, double *d2, double *e
 }
 
 
-

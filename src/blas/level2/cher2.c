@@ -70,4 +70,3 @@ void cher2_ref(char uplo, int n, float_complex alpha, const float_complex *x, in
 }
 
 
-

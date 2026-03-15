@@ -14,4 +14,3 @@ LAPACK_AUX FBR_EXPORT void slanhe_(char *norm, char *uplo, int *n, float *a, int
 }
 
 
-

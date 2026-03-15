@@ -49,4 +49,3 @@ LAPACK_AUX FBR_EXPORT void dlarub_(int *m, int *n, int *ncc, double *a, int *lda
 }
 
 
-

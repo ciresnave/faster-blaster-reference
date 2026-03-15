@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void sladiv_(float *a, float *b, float *c, float *d, float
 }
 
 
-

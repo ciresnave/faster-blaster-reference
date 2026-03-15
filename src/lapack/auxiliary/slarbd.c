@@ -17,4 +17,3 @@ LAPACK_AUX FBR_EXPORT void slarbd_(int *n, float *d, float *e, float *tauq, floa
 }
 
 
-

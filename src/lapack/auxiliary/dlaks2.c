@@ -34,4 +34,3 @@ LAPACK_AUX FBR_EXPORT void dlaks2_(int *n, double *a, int *lda, double *b,
 }
 
 
-

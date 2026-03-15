@@ -37,4 +37,3 @@ LAPACK_AUX FBR_EXPORT void dlarto_(int *dir, int *m, int *n, double *a, int *lda
 }
 
 
-

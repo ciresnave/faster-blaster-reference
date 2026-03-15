@@ -15,4 +15,3 @@ LAPACK_AUX FBR_EXPORT void dlahq_(int *n, double *tau, double *cs, double *work,
 }
 
 
-

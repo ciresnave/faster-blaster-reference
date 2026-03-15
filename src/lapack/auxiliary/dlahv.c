@@ -23,4 +23,3 @@ LAPACK_AUX FBR_EXPORT void dlahv_(int *n, double *x, double *tau, double *c,
 }
 
 
-

@@ -38,4 +38,3 @@ LAPACK_AUX FBR_EXPORT void dlarrr_(int *n, double *d, double *e, int *m, int *wa
 }
 
 
-
