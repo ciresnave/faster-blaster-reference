@@ -1,33 +1,24 @@
-/* Test for sspsv_ - smoke test */
+/* Test for sspsv_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void sspsv_(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
 
 static void test_sspsv_basic(void) {
     TEST_SUITE("sspsv_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    int _p_nrhs = 0;
-    static float _buf_ap[4] = {0.0f};
-    int _p_ipiv = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    int _p_info = 0;
-        sspsv_(
-        &_p_uplo,
-        &_p_n,
-        &_p_nrhs,
-        _buf_ap,
-        &_p_ipiv,
-        _buf_b,
-        &_p_ldb,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sspsv_ smoke test");
+    char uplo = 'N';
+    int n = 0;
+    int nrhs = 0;
+    float ap[1] = {0};
+    int ipiv[1] = {0};
+    float b[1] = {0};
+    int ldb = 1;
+    int info = 0;
+
+    sspsv_(&uplo, &n, &nrhs, ap, ipiv, b, &ldb, &info);
+    ASSERT_TRUE(info == 0, "sspsv_ smoke test (n=0)");
     }
 }
 

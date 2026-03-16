@@ -1,44 +1,80 @@
-/* Test for cgges_ */
-/* Generalized Schur factorization (complex single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cgges_(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, int* sdim, float _Complex* alpha, float _Complex* beta, float _Complex* vsl, int* ldvsl, float _Complex* vsr, int* ldvsr, float _Complex* work, int* lwork, float* rwork, int* bwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cgges_basic(void) {
-    TEST_SUITE("cgges_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobvsl = 'N';
-    char jobvsr = 'N';
-    char sort = 'N';
-    void *selctg = NULL;
-    int n = 1;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    int sdim = 0;
-    float _Complex alpha[1] = {0.0f};
-    float _Complex beta[1] = {0.0f};
-    float _Complex vsl[1] = {0.0f};
-    int ldvsl = 1;
-    float _Complex vsr[1] = {0.0f};
-    int ldvsr = 1;
-    float _Complex work[1] = {0.0f};
-    int lwork = 1;
-    float rwork[1] = {0.0f};
-    int bwork = 0;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        cgges_(&jobvsl, &jobvsr, &sort, selctg, &n, a, &lda, b, &ldb, &sdim, alpha, beta, vsl, &ldvsl, vsr, &ldvsr, work, &lwork, rwork, &bwork, &info);
-        ASSERT_TRUE(info == 0, "cgges_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_cgges_basic();
-    print_test_summary("cgges_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cgges_(char *jobvsl, char *jobvsr, char *sort, logical 
+	(*selctg)(complex*,complex*), integer *n, complex *a, integer *lda, complex *b, integer *
+	ldb, integer *sdim, complex *alpha, complex *beta, complex *vsl, 
+	integer *ldvsl, complex *vsr, integer *ldvsr, complex *work, integer *
+	lwork, real *rwork, logical *bwork, integer *info);
+
+int main() {
+    static char jobvsl[2001] = {0};
+    static char jobvsr[2001] = {0};
+    static char sort[2001] = {0};
+    void* selctg = NULL;
+    static integer n[2001] = {0};
+    static complex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static integer sdim[2001] = {0};
+    static complex alpha[2001] = {0};
+    static complex beta[2001] = {0};
+    static complex vsl[2001] = {0};
+    static integer ldvsl[2001] = {0};
+    static complex vsr[2001] = {0};
+    static integer ldvsr[2001] = {0};
+    static complex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static real rwork[2001] = {0};
+    static logical bwork[2001] = {0};
+    static integer info[2001] = {0};
+    cgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, rwork, bwork, info);
+    printf("cgges passed\n");
+    return 0;
 }

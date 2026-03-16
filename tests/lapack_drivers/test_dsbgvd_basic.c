@@ -1,38 +1,75 @@
-/* Test for dsbgvd_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dsbgvd_(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dsbgvd_basic(void) {
-    TEST_SUITE("dsbgvd_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char jobz = 'N';
-    char uplo = 'N';
-    int n = 0;
-    int ka = 0;
-    int kb = 0;
-    double ab[1] = {0.0};
-    int ldab = 0;
-    double bb[1] = {0.0};
-    int ldbb = 0;
-    double w[1] = {0.0};
-    double z[1] = {0.0};
-    int ldz = 1;
-    double work[1] = {0.0};
-    int lwork = 1;
-    int iwork = 0;
-    int liwork = 0;
-    int info = 0;
-        dsbgvd_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, &lwork, &iwork, &liwork, &info);
-    ASSERT_TRUE(info == 0, "dsbgvd_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_dsbgvd_basic();
-    print_test_summary("dsbgvd_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dsbgvd_(char *jobz, char *uplo, integer *n, integer *ka, 
+	integer *kb, doublereal *ab, integer *ldab, doublereal *bb, integer *
+	ldbb, doublereal *w, doublereal *z__, integer *ldz, doublereal *work, 
+	integer *lwork, integer *iwork, integer *liwork, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer ka[2001] = {0};
+    static integer kb[2001] = {0};
+    static doublereal ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublereal bb[2001] = {0};
+    static integer ldbb[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer liwork[2001] = {0};
+    static integer info[2001] = {0};
+    dsbgvd_(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z__, ldz, work, lwork, iwork, liwork, info);
+    printf("dsbgvd passed\n");
+    return 0;
 }

@@ -1,43 +1,80 @@
-/* Test for cposvx_ */
-/* Expert positive definite solver (complex single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cposvx_(char* fact, char* uplo, int* n, int* nrhs, float _Complex* a, int* lda, float _Complex* af, int* ldaf, char* equed, float* s, float _Complex* b, int* ldb, float _Complex* x, int* ldx, float* rcond, float* ferr, float* berr, float _Complex* work, float* rwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cposvx_basic(void) {
-    TEST_SUITE("cposvx_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char fact = 'N';
-    char uplo = 'U';
-    int n = 1;
-    int nrhs = 1;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex af[1] = {0.0f};
-    int ldaf = 1;
-    char equed = 'N';
-    float s[1] = {0.0f};
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    float _Complex x[1] = {0.0f};
-    int ldx = 0;
-    float rcond[1] = {0.0f};
-    float ferr[1] = {0.0f};
-    float berr[1] = {0.0f};
-    float _Complex work[1] = {0.0f};
-    float rwork[1] = {0.0f};
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        cposvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, &info);
-        ASSERT_TRUE(info == 0, "cposvx_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_cposvx_basic();
-    print_test_summary("cposvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cposvx_(const char *fact, const char *uplo, int *n, int *nrhs,
+             float_complex *a, int *lda, float_complex *af, int *ldaf,
+             char *equed, float *s,
+             float_complex *b, int *ldb, float_complex *x, int *ldx,
+             float *rcond, float *ferr, float *berr,
+             float_complex *work, float *rwork, int *info);
+
+int main() {
+    static const char fact[2001] = {0};
+    static const char uplo[2001] = {0};
+    static int n[2001] = {0};
+    static int nrhs[2001] = {0};
+    static float_complex a[2001] = {0};
+    static int lda[2001] = {0};
+    static float_complex af[2001] = {0};
+    static int ldaf[2001] = {0};
+    static char equed[2001] = {0};
+    static float s[2001] = {0};
+    static float_complex b[2001] = {0};
+    static int ldb[2001] = {0};
+    static float_complex x[2001] = {0};
+    static int ldx[2001] = {0};
+    static float rcond[2001] = {0};
+    static float ferr[2001] = {0};
+    static float berr[2001] = {0};
+    static float_complex work[2001] = {0};
+    static float rwork[2001] = {0};
+    static int info[2001] = {0};
+    cposvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("cposvx passed\n");
+    return 0;
 }

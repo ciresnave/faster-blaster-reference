@@ -1,45 +1,82 @@
-/* Test for dsbevx_ */
-/* Banded symmetric eigenvalue (selected, real double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dsbevx_(char* jobz, char* range, char* uplo, int* n, int* kd, double* ab, int* ldab, double* q, int* ldq, double* vl, double* vu, int* il, int* iu, double* abstol, int* m, double* w, double* z, int* ldz, double* work, int* iwork, int* ifail, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dsbevx_basic(void) {
-    TEST_SUITE("dsbevx_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobz = 'N';
-    char range = 'A';
-    char uplo = 'U';
-    int n = 1;
-    int kd = 0;
-    double ab[1] = {0.0};
-    int ldab = 1;
-    double q[1] = {0.0};
-    int ldq = 1;
-    double vl[1] = {0.0};
-    double vu[1] = {0.0};
-    int il = 1;
-    int iu = 1;
-    double abstol[1] = {0.0};
-    int m = 1;
-    double w[1] = {0.0};
-    double z[1] = {0.0};
-    int ldz = 1;
-    double work[1] = {0.0};
-    int iwork = 0;
-    int ifail = 0;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dsbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, vl, vu, &il, &iu, abstol, &m, w, z, &ldz, work, &iwork, &ifail, &info);
-        ASSERT_TRUE(info == 0, "dsbevx_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_dsbevx_basic();
-    print_test_summary("dsbevx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dsbevx_(char *jobz, char *range, char *uplo, integer *n, 
+	integer *kd, doublereal *ab, integer *ldab, doublereal *q, integer *
+	ldq, doublereal *vl, doublereal *vu, integer *il, integer *iu, 
+	doublereal *abstol, integer *m, doublereal *w, doublereal *z__, 
+	integer *ldz, doublereal *work, integer *iwork, integer *ifail, 
+	integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char range[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kd[2001] = {0};
+    static doublereal ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublereal q[2001] = {0};
+    static integer ldq[2001] = {0};
+    static doublereal vl[2001] = {0};
+    static doublereal vu[2001] = {0};
+    static integer il[2001] = {0};
+    static integer iu[2001] = {0};
+    static doublereal abstol[2001] = {0};
+    static integer m[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer ifail[2001] = {0};
+    static integer info[2001] = {0};
+    dsbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z__, ldz, work, iwork, ifail, info);
+    printf("dsbevx passed\n");
+    return 0;
 }

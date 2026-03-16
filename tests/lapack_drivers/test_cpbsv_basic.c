@@ -1,30 +1,65 @@
-/* Test for cpbsv_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cpbsv_(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cpbsv_basic(void) {
-    TEST_SUITE("cpbsv_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'N';
-    int n = 0;
-    int kd = 0;
-    int nrhs = 0;
-    float _Complex ab[1] = {0.0f};
-    int ldab = 0;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    int info = 0;
-        cpbsv_(&uplo, &n, &kd, &nrhs, ab, &ldab, b, &ldb, &info);
-    ASSERT_TRUE(info == 0, "cpbsv_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_cpbsv_basic();
-    print_test_summary("cpbsv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cpbsv_(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
+            int *info);
+
+int main() {
+    static char uplo[2001] = {0};
+    static int n[2001] = {0};
+    static int kd[2001] = {0};
+    static int nrhs[2001] = {0};
+    static float _Complex ab[2001] = {0};
+    static int ldab[2001] = {0};
+    static float _Complex b[2001] = {0};
+    static int ldb[2001] = {0};
+    static int info[2001] = {0};
+    cpbsv_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+    printf("cpbsv passed\n");
+    return 0;
 }

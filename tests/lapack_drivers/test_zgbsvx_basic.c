@@ -1,35 +1,85 @@
-/* Test for zgbsvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *nrhs, double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, int *ipiv, char *equed, double *r_vec, double *c_vec, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr, double _Complex *work, double *rwork, int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zgbsvx_basic(void) {
-    TEST_SUITE("zgbsvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    char _cv2 = 'N';
-    int _iv7 = 0;
-    int _iv8 = 0;
-    int _iv9 = 0;
-    int _iv10 = 0;
-    zgbsvx_(&_cv0, &_cv1, &_iv0, &_iv1, &_iv2, &_iv3, NULL, &_iv4, NULL, &_iv5, &_iv6, &_cv2, NULL, NULL, NULL, &_iv7, NULL, &_iv8, NULL, NULL, NULL, NULL, NULL, &_iv9, &_iv10);
-    ASSERT_TRUE(1, "zgbsvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_zgbsvx_basic();
-    print_test_summary("zgbsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zgbsvx_(char *fact, char *trans, integer *n, integer *kl,
+	 integer *ku, integer *nrhs, doublecomplex *ab, integer *ldab, 
+	doublecomplex *afb, integer *ldafb, integer *ipiv, char *equed, 
+	doublereal *r__, doublereal *c__, doublecomplex *b, integer *ldb, 
+	doublecomplex *x, integer *ldx, doublereal *rcond, doublereal *ferr, 
+	doublereal *berr, doublecomplex *work, doublereal *rwork, integer *
+	info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char trans[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kl[2001] = {0};
+    static integer ku[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublecomplex ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublecomplex afb[2001] = {0};
+    static integer ldafb[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static char equed[2001] = {0};
+    static doublereal r__[2001] = {0};
+    static doublereal c__[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublecomplex x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static doublereal rcond[2001] = {0};
+    static doublereal ferr[2001] = {0};
+    static doublereal berr[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static doublereal rwork[2001] = {0};
+    static integer info[2001] = {0};
+    zgbsvx_(fact, trans, n, kl, ku, nrhs, ab, ldab, afb, ldafb, ipiv, equed, r__, c__, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("zgbsvx passed\n");
+    return 0;
 }

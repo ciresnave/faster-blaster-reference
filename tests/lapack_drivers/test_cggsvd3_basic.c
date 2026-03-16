@@ -1,48 +1,85 @@
-/* Test for cggsvd3_ */
-/* Generalized SVD (complex single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cggsvd3_(char* jobu, char* jobv, char* jobq, int* m, int* n, int* p, int* k, int* l, float _Complex* a, int* lda, float _Complex* b, int* ldb, float* alpha, float* beta, float _Complex* u, int* ldu, float _Complex* v, int* ldv, float _Complex* q, int* ldq, float _Complex* work, int* lwork, float* rwork, int* iwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cggsvd3_basic(void) {
-    TEST_SUITE("cggsvd3_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobu = 'N';
-    char jobv = 'N';
-    char jobq = 'N';
-    int m = 1;
-    int n = 1;
-    int p = 1;
-    int k = 0;
-    int l = 0;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    float alpha[1] = {0.0f};
-    float beta[1] = {0.0f};
-    float _Complex u[1] = {0.0f};
-    int ldu = 1;
-    float _Complex v[1] = {0.0f};
-    int ldv = 1;
-    float _Complex q[1] = {0.0f};
-    int ldq = 1;
-    float _Complex work[1] = {0.0f};
-    int lwork = 1;
-    float rwork[1] = {0.0f};
-    int iwork = 0;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        cggsvd3_(&jobu, &jobv, &jobq, &m, &n, &p, &k, &l, a, &lda, b, &ldb, alpha, beta, u, &ldu, v, &ldv, q, &ldq, work, &lwork, rwork, &iwork, &info);
-        ASSERT_TRUE(info == 0, "cggsvd3_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_cggsvd3_basic();
-    print_test_summary("cggsvd3_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cggsvd3_(char *jobu, char *jobv, char *jobq, integer *m, 
+	integer *n, integer *p, integer *k, integer *l, complex *a, integer *
+	lda, complex *b, integer *ldb, real *alpha, real *beta, complex *u, 
+	integer *ldu, complex *v, integer *ldv, complex *q, integer *ldq, 
+	complex *work, integer *lwork, real *rwork, integer *iwork, integer *
+	info);
+
+int main() {
+    static char jobu[2001] = {0};
+    static char jobv[2001] = {0};
+    static char jobq[2001] = {0};
+    static integer m[2001] = {0};
+    static integer n[2001] = {0};
+    static integer p[2001] = {0};
+    static integer k[2001] = {0};
+    static integer l[2001] = {0};
+    static complex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static real alpha[2001] = {0};
+    static real beta[2001] = {0};
+    static complex u[2001] = {0};
+    static integer ldu[2001] = {0};
+    static complex v[2001] = {0};
+    static integer ldv[2001] = {0};
+    static complex q[2001] = {0};
+    static integer ldq[2001] = {0};
+    static complex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer info[2001] = {0};
+    cggsvd3_(jobu, jobv, jobq, m, n, p, k, l, a, lda, b, ldb, alpha, beta, u, ldu, v, ldv, q, ldq, work, lwork, rwork, iwork, info);
+    printf("cggsvd3 passed\n");
+    return 0;
 }

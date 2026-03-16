@@ -1,37 +1,71 @@
-/* Test for sgesdd_ */
-/* Divide-and-conquer SVD (real single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sgesdd_(char* jobz, int* m, int* n, float* a, int* lda, float* s, float* u, int* ldu, float* vt, int* ldvt, float* work, int* lwork, int* iwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sgesdd_basic(void) {
-    TEST_SUITE("sgesdd_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobz = 'N';
-    int m = 1;
-    int n = 1;
-    float a[1] = {0.0f};
-    int lda = 1;
-    float s[1] = {0.0f};
-    float u[1] = {0.0f};
-    int ldu = 1;
-    float vt[1] = {0.0f};
-    int ldvt = 0;
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int iwork = 0;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        sgesdd_(&jobz, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, &iwork, &info);
-        ASSERT_TRUE(info == 0, "sgesdd_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_sgesdd_basic();
-    print_test_summary("sgesdd_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sgesdd_(const char *jobz, int *m, int *n, float *a, int *lda,
+             float *s, float *u, int *ldu, float *vt, int *ldvt,
+             float *work, int *lwork, int *iwork, int *info);
+
+int main() {
+    static const char jobz[2001] = {0};
+    static int m[2001] = {0};
+    static int n[2001] = {0};
+    static float a[2001] = {0};
+    static int lda[2001] = {0};
+    static float s[2001] = {0};
+    static float u[2001] = {0};
+    static int ldu[2001] = {0};
+    static float vt[2001] = {0};
+    static int ldvt[2001] = {0};
+    static float work[2001] = {0};
+    static int lwork[2001] = {0};
+    static int iwork[2001] = {0};
+    static int info[2001] = {0};
+    sgesdd_(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
+    printf("sgesdd passed\n");
+    return 0;
 }

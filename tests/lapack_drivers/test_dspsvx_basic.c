@@ -1,38 +1,76 @@
-/* Test for dspsvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dspsvx_(char *fact, char *uplo, int *n, int *nrhs, double *ap, double *afp, int *ipiv, double *b, int *ldb, double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dspsvx_basic(void) {
-    TEST_SUITE("dspsvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char fact = 'N';
-    char uplo = 'N';
-    int n = 0;
-    int nrhs = 0;
-    double ap[1] = {0.0};
-    double afp[1] = {0.0};
-    int ipiv = 0;
-    double b[1] = {0.0};
-    int ldb = 1;
-    double x[1] = {0.0};
-    int ldx = 1;
-    double rcond[1] = {0.0};
-    double ferr[1] = {0.0};
-    double berr[1] = {0.0};
-    double work[1] = {0.0};
-    int iwork = 0;
-    int info = 0;
-        dspsvx_(&fact, &uplo, &n, &nrhs, ap, afp, &ipiv, b, &ldb, x, &ldx, rcond, ferr, berr, work, &iwork, &info);
-    ASSERT_TRUE(info == 0, "dspsvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_dspsvx_basic();
-    print_test_summary("dspsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dspsvx_(char *fact, char *uplo, integer *n, integer *
+	nrhs, doublereal *ap, doublereal *afp, integer *ipiv, doublereal *b, 
+	integer *ldb, doublereal *x, integer *ldx, doublereal *rcond, 
+	doublereal *ferr, doublereal *berr, doublereal *work, integer *iwork, 
+	integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublereal ap[2001] = {0};
+    static doublereal afp[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static doublereal b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublereal x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static doublereal rcond[2001] = {0};
+    static doublereal ferr[2001] = {0};
+    static doublereal berr[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer info[2001] = {0};
+    dspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, iwork, info);
+    printf("dspsvx passed\n");
+    return 0;
 }

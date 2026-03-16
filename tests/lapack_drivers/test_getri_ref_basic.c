@@ -1,31 +1,23 @@
-/* Test for sgetri_ - smoke test */
+/* Test for sgetri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void sgetri_(int *n, float *a, int *lda, const int *ipiv, float *work, int *lwork, int *info);
 
 static void test_sgetri_basic(void) {
     TEST_SUITE("sgetri_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    int _p_ipiv = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sgetri_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        &_p_ipiv,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgetri_ smoke test");
+    int n = 0;
+    float a[1] = {0};
+    int lda = 1;
+    int ipiv = 0;
+    float work[1] = {0};
+    int lwork = 1;
+    int info = 0;
+
+    sgetri_(&n, a, &lda, &ipiv, work, &lwork, &info);
+    ASSERT_TRUE(info == 0, "sgetri_ smoke test (n=0)");
     }
 }
 

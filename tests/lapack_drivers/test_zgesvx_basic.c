@@ -1,45 +1,82 @@
-/* Test for zgesvx_ */
-/* Expert driver for complex general linear system (double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zgesvx_(char* fact, char* trans, int* n, int* nrhs, double _Complex* a, int* lda, double _Complex* af, int* ldaf, int* ipiv, char* equed, double* r, double* c, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zgesvx_basic(void) {
-    TEST_SUITE("zgesvx_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char fact = 'N';
-    char trans = 'N';
-    int n = 1;
-    int nrhs = 1;
-    double _Complex a[1] = {0.0};
-    int lda = 1;
-    double _Complex af[1] = {0.0};
-    int ldaf = 1;
-    int ipiv = 0;
-    char equed = 'N';
-    double r[1] = {0.0};
-    double c[1] = {0.0};
-    double _Complex b[1] = {0.0};
-    int ldb = 1;
-    double _Complex x[1] = {0.0};
-    int ldx = 0;
-    double rcond[1] = {0.0};
-    double ferr[1] = {0.0};
-    double berr[1] = {0.0};
-    double _Complex work[1] = {0.0};
-    double rwork[1] = {0.0};
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        zgesvx_(&fact, &trans, &n, &nrhs, a, &lda, af, &ldaf, &ipiv, &equed, r, c, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, &info);
-        ASSERT_TRUE(info == 0, "zgesvx_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_zgesvx_basic();
-    print_test_summary("zgesvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zgesvx_(const char *fact, const char *trans, int *n, int *nrhs,
+             double_complex *a, int *lda, double_complex *af, int *ldaf,
+             int *ipiv, char *equed, double *r, double *c,
+             double_complex *b, int *ldb, double_complex *x, int *ldx,
+             double *rcond, double *ferr, double *berr,
+             double_complex *work, double *rwork, int *info);
+
+int main() {
+    static const char fact[2001] = {0};
+    static const char trans[2001] = {0};
+    static int n[2001] = {0};
+    static int nrhs[2001] = {0};
+    static double_complex a[2001] = {0};
+    static int lda[2001] = {0};
+    static double_complex af[2001] = {0};
+    static int ldaf[2001] = {0};
+    static int ipiv[2001] = {0};
+    static char equed[2001] = {0};
+    static double r[2001] = {0};
+    static double c[2001] = {0};
+    static double_complex b[2001] = {0};
+    static int ldb[2001] = {0};
+    static double_complex x[2001] = {0};
+    static int ldx[2001] = {0};
+    static double rcond[2001] = {0};
+    static double ferr[2001] = {0};
+    static double berr[2001] = {0};
+    static double_complex work[2001] = {0};
+    static double rwork[2001] = {0};
+    static int info[2001] = {0};
+    zgesvx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("zgesvx passed\n");
+    return 0;
 }

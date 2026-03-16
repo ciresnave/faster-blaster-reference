@@ -1,41 +1,71 @@
-/* Test for ssbgv_ */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void ssbgv_(char *jobz, char *uplo, int *n, int *ka, int *kb, float *ab, int *ldab, float *bb, int *ldbb,
-                   float *w, float *z, int *ldz, float *work, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_ssbgv_basic(void) {
-    TEST_SUITE("ssbgv_ basic");
-    TEST_CASE("Symmetric banded generalized eigenvalue problem (single, stub)");
-    {
-        /*
-         * Generalized eigenvalue problem: A*x = lambda*B*x
-         * A = diag(3, 1), B = diag(1, 1) (both diagonal, kd=0/kb=0)
-         * jobz='N', uplo='U', n=2, ka=0, kb=0, ldab=1, ldbb=1
-         * ab = {3, 1}, bb = {1, 1}
-         * Expected eigenvalues w = [1, 3] (sorted ascending)
-         * Note: stub implementations should return info=0
-         */
-        char jobz = 'N';
-        char uplo = 'U';
-        int n = 2, ka = 0, kb = 0;
-        int ldab = 1, ldbb = 1, ldz = 1, info = 0;
-        float ab[2] = {3.0f, 1.0f};
-        float bb[2] = {1.0f, 1.0f};
-        float w[2];
-        float z[1] = {0.0f};
-        float work[3 * 2];
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        ssbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, &info);
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-        ASSERT_TRUE(info == 0, "ssbgv_ returned info==0");
-    }
-}
+typedef float _Complex float_complex;
 
-int main(void) {
-    srand(42);
-    test_ssbgv_basic();
-    print_test_summary("ssbgv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void ssbgv_(char *jobz, char *uplo, integer *n, integer *ka, 
+	integer *kb, real *ab, integer *ldab, real *bb, integer *ldbb, real *
+	w, real *z__, integer *ldz, real *work, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer ka[2001] = {0};
+    static integer kb[2001] = {0};
+    static real ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static real bb[2001] = {0};
+    static integer ldbb[2001] = {0};
+    static real w[2001] = {0};
+    static real z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static real work[2001] = {0};
+    static integer info[2001] = {0};
+    ssbgv_(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z__, ldz, work, info);
+    printf("ssbgv passed\n");
+    return 0;
 }

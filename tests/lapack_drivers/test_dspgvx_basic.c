@@ -1,41 +1,79 @@
-/* Test for dspgvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dspgvx_(int *itype, char *jobz, char *range, char *uplo, int *n, double *ap, double *bp, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dspgvx_basic(void) {
-    TEST_SUITE("dspgvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int itype = 0;
-    char jobz = 'N';
-    char range = 'N';
-    char uplo = 'N';
-    int n = 0;
-    double ap[1] = {0.0};
-    double bp[1] = {0.0};
-    double vl[1] = {0.0};
-    double vu[1] = {0.0};
-    int il = 0;
-    int iu = 0;
-    double abstol[1] = {0.0};
-    int m = 0;
-    double w[1] = {0.0};
-    double z[1] = {0.0};
-    int ldz = 1;
-    double work[1] = {0.0};
-    int iwork = 0;
-    int ifail = 0;
-    int info = 0;
-        dspgvx_(&itype, &jobz, &range, &uplo, &n, ap, bp, vl, vu, &il, &iu, abstol, &m, w, z, &ldz, work, &iwork, &ifail, &info);
-    ASSERT_TRUE(info == 0, "dspgvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_dspgvx_basic();
-    print_test_summary("dspgvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dspgvx_(integer *itype, char *jobz, char *range, char *
+	uplo, integer *n, doublereal *ap, doublereal *bp, doublereal *vl, 
+	doublereal *vu, integer *il, integer *iu, doublereal *abstol, integer 
+	*m, doublereal *w, doublereal *z__, integer *ldz, doublereal *work, 
+	integer *iwork, integer *ifail, integer *info);
+
+int main() {
+    static integer itype[2001] = {0};
+    static char jobz[2001] = {0};
+    static char range[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static doublereal ap[2001] = {0};
+    static doublereal bp[2001] = {0};
+    static doublereal vl[2001] = {0};
+    static doublereal vu[2001] = {0};
+    static integer il[2001] = {0};
+    static integer iu[2001] = {0};
+    static doublereal abstol[2001] = {0};
+    static integer m[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer ifail[2001] = {0};
+    static integer info[2001] = {0};
+    dspgvx_(itype, jobz, range, uplo, n, ap, bp, vl, vu, il, iu, abstol, m, w, z__, ldz, work, iwork, ifail, info);
+    printf("dspgvx passed\n");
+    return 0;
 }

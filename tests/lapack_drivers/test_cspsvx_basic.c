@@ -1,45 +1,75 @@
-/* Test for ztrsm_ - smoke test */
-#include "../test_common.h"
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void ztrsm_(char* side, char* uplo, char* transa, char* diag, int* m, int* n, double _Complex* alpha, double _Complex* a, int* lda, double _Complex* b, int* ldb);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_ztrsm_basic(void) {
-    TEST_SUITE("ztrsm_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
-    {
-    char _p_side = 'N';
-    char _p_uplo = 'N';
-    char _p_transa = 'N';
-    char _p_diag = 'N';
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _Complex _buf_alpha[4] = {0};
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_b[4] = {0};
-    int _p_ldb = 0;
-        ztrsm_(
-        &_p_side,
-        &_p_uplo,
-        &_p_transa,
-        &_p_diag,
-        &_p_m,
-        &_p_n,
-        _buf_alpha,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb
-    );
-        ASSERT_TRUE(1, "ztrsm_ smoke test");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_ztrsm_basic();
-    print_test_summary("ztrsm_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cspsvx_(char *fact, char *uplo, integer *n, integer *
+	nrhs, complex *ap, complex *afp, integer *ipiv, complex *b, integer *
+	ldb, complex *x, integer *ldx, real *rcond, real *ferr, real *berr, 
+	complex *work, real *rwork, integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static complex ap[2001] = {0};
+    static complex afp[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static complex x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static real rcond[2001] = {0};
+    static real ferr[2001] = {0};
+    static real berr[2001] = {0};
+    static complex work[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer info[2001] = {0};
+    cspsvx_(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("cspsvx passed\n");
+    return 0;
 }

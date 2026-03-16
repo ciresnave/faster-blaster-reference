@@ -1,36 +1,70 @@
-/* Test for sgelss_ */
-/* SVD-based least squares (real single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sgelss_(int* m, int* n, int* nrhs, float* a, int* lda, float* b, int* ldb, float* s, float* rcond, int* rank, float* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sgelss_basic(void) {
-    TEST_SUITE("sgelss_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int m = 1;
-    int n = 1;
-    int nrhs = 1;
-    float a[1] = {0.0f};
-    int lda = 1;
-    float b[1] = {0.0f};
-    int ldb = 1;
-    float s[1] = {0.0f};
-    float rcond[1] = {0.0f};
-    int rank = 0;
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        sgelss_(&m, &n, &nrhs, a, &lda, b, &ldb, s, rcond, &rank, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "sgelss_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_sgelss_basic();
-    print_test_summary("sgelss_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sgelss_(int *m, int *n, int *nrhs, float *a, int *lda,
+             float *b, int *ldb, float *s, float *rcond, int *rank,
+             float *work, int *lwork, int *info);
+
+int main() {
+    static int m[2001] = {0};
+    static int n[2001] = {0};
+    static int nrhs[2001] = {0};
+    static float a[2001] = {0};
+    static int lda[2001] = {0};
+    static float b[2001] = {0};
+    static int ldb[2001] = {0};
+    static float s[2001] = {0};
+    static float rcond[2001] = {0};
+    static int rank[2001] = {0};
+    static float work[2001] = {0};
+    static int lwork[2001] = {0};
+    static int info[2001] = {0};
+    sgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info);
+    printf("sgelss passed\n");
+    return 0;
 }

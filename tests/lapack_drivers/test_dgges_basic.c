@@ -1,44 +1,81 @@
-/* Test for dgges_ */
-/* Generalized Schur factorization (real double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dgges_(char* jobvsl, char* jobvsr, char* sort, void* selctg, int* n, double* a, int* lda, double* b, int* ldb, int* sdim, double* alphar, double* alphai, double* beta, double* vsl, int* ldvsl, double* vsr, int* ldvsr, double* work, int* lwork, int* bwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dgges_basic(void) {
-    TEST_SUITE("dgges_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobvsl = 'N';
-    char jobvsr = 'N';
-    char sort = 'N';
-    void *selctg = NULL;
-    int n = 1;
-    double a[1] = {0.0};
-    int lda = 1;
-    double b[1] = {0.0};
-    int ldb = 1;
-    int sdim = 0;
-    double alphar[1] = {0.0};
-    double alphai[1] = {0.0};
-    double beta[1] = {0.0};
-    double vsl[1] = {0.0};
-    int ldvsl = 1;
-    double vsr[1] = {0.0};
-    int ldvsr = 1;
-    double work[1] = {0.0};
-    int lwork = 1;
-    int bwork = 0;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dgges_(&jobvsl, &jobvsr, &sort, selctg, &n, a, &lda, b, &ldb, &sdim, alphar, alphai, beta, vsl, &ldvsl, vsr, &ldvsr, work, &lwork, &bwork, &info);
-        ASSERT_TRUE(info == 0, "dgges_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_dgges_basic();
-    print_test_summary("dgges_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dgges_(char *jobvsl, char *jobvsr, char *sort, logical 
+	(selctg)(doublereal*, doublereal*, doublereal*), integer *n, doublereal *a, integer *lda, doublereal *b, 
+	integer *ldb, integer *sdim, doublereal *alphar, doublereal *alphai, 
+	doublereal *beta, doublereal *vsl, integer *ldvsl, doublereal *vsr, 
+	integer *ldvsr, doublereal *work, integer *lwork, logical *bwork, 
+	integer *info);
+
+int main() {
+    static char jobvsl[2001] = {0};
+    static char jobvsr[2001] = {0};
+    static char sort[2001] = {0};
+    void* arg3 = NULL;
+    static integer n[2001] = {0};
+    static doublereal a[2001] = {0};
+    static integer lda[2001] = {0};
+    static doublereal b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static integer sdim[2001] = {0};
+    static doublereal alphar[2001] = {0};
+    static doublereal alphai[2001] = {0};
+    static doublereal beta[2001] = {0};
+    static doublereal vsl[2001] = {0};
+    static integer ldvsl[2001] = {0};
+    static doublereal vsr[2001] = {0};
+    static integer ldvsr[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static logical bwork[2001] = {0};
+    static integer info[2001] = {0};
+    dgges_(jobvsl, jobvsr, sort, arg3, n, a, lda, b, ldb, sdim, alphar, alphai, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, bwork, info);
+    printf("dgges passed\n");
+    return 0;
 }

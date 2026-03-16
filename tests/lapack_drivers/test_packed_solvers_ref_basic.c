@@ -1,51 +1,33 @@
-/* Test for cspsvx_ - smoke test */
+/* Test for cspsvx_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void cspsvx_(char *fact, char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *afp, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float _Complex *rcond, float _Complex *ferr, float _Complex *berr, float _Complex *work, int *iwork, int *info);
 
 static void test_cspsvx_basic(void) {
     TEST_SUITE("cspsvx_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_fact = 'N';
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    int _p_nrhs = 0;
-    static float _Complex _buf_ap[4] = {0};
-    static float _Complex _buf_afp[4] = {0};
-    int _p_ipiv = 0;
-    static float _Complex _buf_b[4] = {0};
-    int _p_ldb = 0;
-    static float _Complex _buf_x[4] = {0};
-    int _p_ldx = 0;
-    static float _Complex _buf_rcond[4] = {0};
-    static float _Complex _buf_ferr[4] = {0};
-    static float _Complex _buf_berr[4] = {0};
-    static float _Complex _buf_work[4] = {0};
-    int _p_iwork = 0;
-    int _p_info = 0;
-        cspsvx_(
-        &_p_fact,
-        &_p_uplo,
-        &_p_n,
-        &_p_nrhs,
-        _buf_ap,
-        _buf_afp,
-        &_p_ipiv,
-        _buf_b,
-        &_p_ldb,
-        _buf_x,
-        &_p_ldx,
-        _buf_rcond,
-        _buf_ferr,
-        _buf_berr,
-        _buf_work,
-        &_p_iwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "cspsvx_ smoke test");
+    char fact = 'N';
+    char uplo = 'N';
+    int n = 0;
+    int nrhs = 0;
+    float _Complex ap[1] = {0};
+    float _Complex afp[1] = {0};
+    int ipiv[1] = {0};
+    float _Complex b[1] = {0};
+    int ldb = 1;
+    float _Complex x[1] = {0};
+    int ldx = 1;
+    float _Complex rcond[1] = {0};
+    float _Complex ferr[1] = {0};
+    float _Complex berr[1] = {0};
+    float _Complex work[1] = {0};
+    int iwork[1] = {0};
+    int info = 0;
+
+    cspsvx_(&fact, &uplo, &n, &nrhs, ap, afp, ipiv, b, &ldb, x, &ldx, rcond, ferr, berr, work, iwork, &info);
+    ASSERT_TRUE(info == 0, "cspsvx_ smoke test (n=0)");
     }
 }
 

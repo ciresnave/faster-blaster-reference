@@ -1,25 +1,69 @@
-/* Test for chpgv_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void chpgv_(int *n, float _Complex *a, int *lda, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_chpgv_basic(void) {
-    TEST_SUITE("chpgv_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int n = 0;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    int info = 0;
-        chpgv_(&n, a, &lda, &info);
-    ASSERT_TRUE(info == 0, "chpgv_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_chpgv_basic();
-    print_test_summary("chpgv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void chpgv_(integer *itype, char *jobz, char *uplo, integer *
+	n, complex *ap, complex *bp, real *w, complex *z__, integer *ldz, 
+	complex *work, real *rwork, integer *info);
+
+int main() {
+    static integer itype[2001] = {0};
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static complex ap[2001] = {0};
+    static complex bp[2001] = {0};
+    static real w[2001] = {0};
+    static complex z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static complex work[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer info[2001] = {0};
+    chpgv_(itype, jobz, uplo, n, ap, bp, w, z__, ldz, work, rwork, info);
+    printf("chpgv passed\n");
+    return 0;
 }

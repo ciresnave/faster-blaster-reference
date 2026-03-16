@@ -1,31 +1,23 @@
-/* Test for ssytri_ - smoke test */
+/* Test for ssytri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv, float *work, int *info);
 
 static void test_ssytri_basic(void) {
     TEST_SUITE("ssytri_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    int _p_ipiv = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        ssytri_(
-        &_p_uplo,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        &_p_ipiv,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ssytri_ smoke test");
+    char uplo = 'N';
+    int n = 0;
+    float a[1] = {0};
+    int lda = 1;
+    int ipiv = 0;
+    float work[1] = {0};
+    int info = 0;
+
+    ssytri_(&uplo, &n, a, &lda, &ipiv, work, &info);
+    ASSERT_TRUE(info == 0, "ssytri_ smoke test (n=0)");
     }
 }
 

@@ -1,43 +1,29 @@
-/* Test for shseqr_ - smoke test */
+/* Test for shseqr_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void shseqr_(char *job, char *compz, int *n, int *ilo, int *ihi, float *h, int *ldh, float *w, float *z, int *ldz, float *work, int *lwork, int *info);
 
 static void test_shseqr_basic(void) {
     TEST_SUITE("shseqr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_job = 'N';
-    char _p_compz = 'N';
-    int _p_n = 0;
-    int _p_ilo = 0;
-    int _p_ihi = 0;
-    static float _buf_h[4] = {0.0f};
-    int _p_ldh = 0;
-    static float _buf_w[4] = {0.0f};
-    static float _buf_z[4] = {0.0f};
-    int _p_ldz = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        shseqr_(
-        &_p_job,
-        &_p_compz,
-        &_p_n,
-        &_p_ilo,
-        &_p_ihi,
-        _buf_h,
-        &_p_ldh,
-        _buf_w,
-        _buf_z,
-        &_p_ldz,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "shseqr_ smoke test");
+    char job = 'N';
+    char compz = 'N';
+    int n = 0;
+    int ilo = 0;
+    int ihi = 0;
+    float h[1] = {0};
+    int ldh = 1;
+    float w[1] = {0};
+    float z[1] = {0};
+    int ldz = 1;
+    float work[1] = {0};
+    int lwork = 1;
+    int info = 0;
+
+    shseqr_(&job, &compz, &n, &ilo, &ihi, h, &ldh, w, z, &ldz, work, &lwork, &info);
+    ASSERT_TRUE(info == 0, "shseqr_ smoke test (n=0)");
     }
 }
 

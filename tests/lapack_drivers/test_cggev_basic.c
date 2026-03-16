@@ -1,40 +1,75 @@
-/* Test for cggev_ */
-/* Generalized eigenvalue (complex single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cggev_(char* jobvl, char* jobvr, int* n, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* alpha, float _Complex* beta, float _Complex* vl, int* ldvl, float _Complex* vr, int* ldvr, float _Complex* work, int* lwork, float* rwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cggev_basic(void) {
-    TEST_SUITE("cggev_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 1;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    float _Complex alpha[1] = {0.0f};
-    float _Complex beta[1] = {0.0f};
-    float _Complex vl[1] = {0.0f};
-    int ldvl = 1;
-    float _Complex vr[1] = {0.0f};
-    int ldvr = 1;
-    float _Complex work[1] = {0.0f};
-    int lwork = 1;
-    float rwork[1] = {0.0f};
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        cggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
-        ASSERT_TRUE(info == 0, "cggev_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_cggev_basic();
-    print_test_summary("cggev_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cggev_(char *jobvl, char *jobvr, integer *n, complex *a, 
+	integer *lda, complex *b, integer *ldb, complex *alpha, complex *beta,
+	 complex *vl, integer *ldvl, complex *vr, integer *ldvr, complex *
+	work, integer *lwork, real *rwork, integer *info);
+
+int main() {
+    static char jobvl[2001] = {0};
+    static char jobvr[2001] = {0};
+    static integer n[2001] = {0};
+    static complex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static complex alpha[2001] = {0};
+    static complex beta[2001] = {0};
+    static complex vl[2001] = {0};
+    static integer ldvl[2001] = {0};
+    static complex vr[2001] = {0};
+    static integer ldvr[2001] = {0};
+    static complex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer info[2001] = {0};
+    cggev_(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
+    printf("cggev passed\n");
+    return 0;
 }

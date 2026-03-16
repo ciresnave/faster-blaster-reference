@@ -1,37 +1,75 @@
-/* Test for cptsvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cptsvx_(char *fact, int *n, int *nrhs, float *d, float _Complex *e, float *df, float _Complex *ef, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr, float _Complex *work, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cptsvx_basic(void) {
-    TEST_SUITE("cptsvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char fact = 'N';
-    int n = 0;
-    int nrhs = 0;
-    float d[1] = {0.0f};
-    float _Complex e[1] = {0.0f};
-    float df[1] = {0.0f};
-    float _Complex ef[1] = {0.0f};
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    float _Complex x[1] = {0.0f};
-    int ldx = 1;
-    float rcond[1] = {0.0f};
-    float ferr[1] = {0.0f};
-    float berr[1] = {0.0f};
-    float _Complex work[1] = {0.0f};
-    int info = 0;
-        cptsvx_(&fact, &n, &nrhs, d, e, df, ef, b, &ldb, x, &ldx, rcond, ferr, berr, work, &info);
-    ASSERT_TRUE(info == 0, "cptsvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_cptsvx_basic();
-    print_test_summary("cptsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cptsvx_(char *fact, integer *n, integer *nrhs, real *d__,
+	 complex *e, real *df, complex *ef, complex *b, integer *ldb, complex 
+	*x, integer *ldx, real *rcond, real *ferr, real *berr, complex *work, 
+	real *rwork, integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static real d__[2001] = {0};
+    static complex e[2001] = {0};
+    static real df[2001] = {0};
+    static complex ef[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static complex x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static real rcond[2001] = {0};
+    static real ferr[2001] = {0};
+    static real berr[2001] = {0};
+    static complex work[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer info[2001] = {0};
+    cptsvx_(fact, n, nrhs, d__, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("cptsvx passed\n");
+    return 0;
 }

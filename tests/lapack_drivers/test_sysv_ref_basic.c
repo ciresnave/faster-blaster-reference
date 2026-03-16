@@ -1,39 +1,27 @@
-/* Test for ssysv_ - smoke test */
+/* Test for ssysv_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info);
 
 static void test_ssysv_basic(void) {
     TEST_SUITE("ssysv_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    int _p_nrhs = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    int _p_ipiv = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        ssysv_(
-        &_p_uplo,
-        &_p_n,
-        &_p_nrhs,
-        _buf_a,
-        &_p_lda,
-        &_p_ipiv,
-        _buf_b,
-        &_p_ldb,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ssysv_ smoke test");
+    char uplo = 'N';
+    int n = 0;
+    int nrhs = 0;
+    float a[1] = {0};
+    int lda = 1;
+    int ipiv[1] = {0};
+    float b[1] = {0};
+    int ldb = 1;
+    float work[1] = {0};
+    int lwork = 1;
+    int info = 0;
+
+    ssysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, &info);
+    ASSERT_TRUE(info == 0, "ssysv_ smoke test (n=0)");
     }
 }
 

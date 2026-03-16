@@ -1,35 +1,83 @@
-/* Test for zhbevx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zhbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab, double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *iwork, int *ifail, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zhbevx_basic(void) {
-    TEST_SUITE("zhbevx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    char _cv2 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    int _iv7 = 0;
-    int _iv8 = 0;
-    int _iv9 = 0;
-    int _iv10 = 0;
-    zhbevx_(&_cv0, &_cv1, &_cv2, &_iv0, &_iv1, NULL, &_iv2, NULL, &_iv3, NULL, NULL, &_iv4, &_iv5, NULL, &_iv6, NULL, NULL, &_iv7, NULL, NULL, &_iv8, &_iv9, &_iv10);
-    ASSERT_TRUE(1, "zhbevx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_zhbevx_basic();
-    print_test_summary("zhbevx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zhbevx_(char *jobz, char *range, char *uplo, integer *n, 
+	integer *kd, doublecomplex *ab, integer *ldab, doublecomplex *q, 
+	integer *ldq, doublereal *vl, doublereal *vu, integer *il, integer *
+	iu, doublereal *abstol, integer *m, doublereal *w, doublecomplex *z__,
+	 integer *ldz, doublecomplex *work, doublereal *rwork, integer *iwork,
+	 integer *ifail, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char range[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kd[2001] = {0};
+    static doublecomplex ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublecomplex q[2001] = {0};
+    static integer ldq[2001] = {0};
+    static doublereal vl[2001] = {0};
+    static doublereal vu[2001] = {0};
+    static integer il[2001] = {0};
+    static integer iu[2001] = {0};
+    static doublereal abstol[2001] = {0};
+    static integer m[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublecomplex z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static doublereal rwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer ifail[2001] = {0};
+    static integer info[2001] = {0};
+    zhbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z__, ldz, work, rwork, iwork, ifail, info);
+    printf("zhbevx passed\n");
+    return 0;
 }

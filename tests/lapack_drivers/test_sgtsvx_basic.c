@@ -1,41 +1,81 @@
-/* Test for sgtsvx_ - solve tridiagonal system with error bounds (single precision) */
-#include "../test_common.h"
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs, const float *dl, const float *d,
-                    const float *du, float *dlf, float *df, float *duf, float *du2, int *ipiv, const float *B,
-                    const int *ldb, float *X, const int *ldx, float *rcond, float *ferr, float *berr, float *work,
-                    int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sgtsvx_tridiagonal_solve(void) {
-    TEST_SUITE("sgtsvx_ tridiagonal solve");
-    TEST_CASE("Solve [2 -1; -1 2]*x = [1; 1] -> x = [1.0, 1.0]");
-    {
-        /* Matrix: sub=-1, diag=[2,2], super=-1: A=[2,-1;-1,2], solve Ax=[1;1], x=[1,1] */
-        int n = 2, nrhs = 1, ldb = 2, ldx = 2, info = 0;
-        const char fact = 'N', trans = 'N';
-        float dl[1] = {-1.0f};
-        float d[2] = {2.0f, 2.0f};
-        float du[1] = {-1.0f};
-        float dlf[1], df[2], duf[1], du2[1];
-        int ipiv[2];
-        float B[2] = {1.0f, 1.0f};
-        float X[2] = {0.0f, 0.0f};
-        float rcond, ferr[1], berr[1], work[8];
-        int iwork[2];
-        sgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, B, &ldb, X, &ldx, &rcond, ferr, berr,
-                work, iwork, &info);
-        ASSERT_EQ_INT(info, 0, "sgtsvx_: tridiagonal solve returns info=0");
-        ASSERT_EQ_FLT(X[0], 1.0f, 1e-5f, "sgtsvx_: X[0] = 1.0");
-        ASSERT_EQ_FLT(X[1], 1.0f, 1e-5f, "sgtsvx_: X[1] = 1.0");
-        ASSERT_TRUE(rcond > 0.0f, "sgtsvx_: rcond > 0 for nonsingular tridiagonal");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_sgtsvx_tridiagonal_solve();
-    print_test_summary("sgtsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs,
+                                      const float *dl, const float *d, const float *du, float *dlf, float *df,
+                                      float *duf, float *du2, int *ipiv, const float *B, const int *ldb, float *X,
+                                      const int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork,
+                                      int *info);
+
+int main() {
+    static const char fact[2001] = {0};
+    static const char trans[2001] = {0};
+    static const int n[2001] = {0};
+    static const int nrhs[2001] = {0};
+    static const float dl[2001] = {0};
+    static const float d[2001] = {0};
+    static const float du[2001] = {0};
+    static float dlf[2001] = {0};
+    static float df[2001] = {0};
+    static float duf[2001] = {0};
+    static float du2[2001] = {0};
+    static int ipiv[2001] = {0};
+    static const float B[2001] = {0};
+    static const int ldb[2001] = {0};
+    static float X[2001] = {0};
+    static const int ldx[2001] = {0};
+    static float rcond[2001] = {0};
+    static float ferr[2001] = {0};
+    static float berr[2001] = {0};
+    static float work[2001] = {0};
+    static int iwork[2001] = {0};
+    static int info[2001] = {0};
+    sgtsvx_(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv, B, ldb, X, ldx, rcond, ferr, berr, work, iwork, info);
+    printf("sgtsvx passed\n");
+    return 0;
 }

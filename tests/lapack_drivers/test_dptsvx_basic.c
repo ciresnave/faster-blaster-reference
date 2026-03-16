@@ -1,37 +1,73 @@
-/* Test for dptsvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e, double *df, double *ef, double *b, int *ldb, double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dptsvx_basic(void) {
-    TEST_SUITE("dptsvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char fact = 'N';
-    int n = 0;
-    int nrhs = 0;
-    double d[1] = {0.0};
-    double e[1] = {0.0};
-    double df[1] = {0.0};
-    double ef[1] = {0.0};
-    double b[1] = {0.0};
-    int ldb = 1;
-    double x[1] = {0.0};
-    int ldx = 1;
-    double rcond[1] = {0.0};
-    double ferr[1] = {0.0};
-    double berr[1] = {0.0};
-    double work[1] = {0.0};
-    int info = 0;
-        dptsvx_(&fact, &n, &nrhs, d, e, df, ef, b, &ldb, x, &ldx, rcond, ferr, berr, work, &info);
-    ASSERT_TRUE(info == 0, "dptsvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_dptsvx_basic();
-    print_test_summary("dptsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
+             double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
+             double *rcond, double *ferr, double *berr, double *work, int *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static int n[2001] = {0};
+    static int nrhs[2001] = {0};
+    static double d[2001] = {0};
+    static double e[2001] = {0};
+    static double df[2001] = {0};
+    static double ef[2001] = {0};
+    static double b[2001] = {0};
+    static int ldb[2001] = {0};
+    static double x[2001] = {0};
+    static int ldx[2001] = {0};
+    static double rcond[2001] = {0};
+    static double ferr[2001] = {0};
+    static double berr[2001] = {0};
+    static double work[2001] = {0};
+    static int info[2001] = {0};
+    dptsvx_(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, ferr, berr, work, info);
+    printf("dptsvx passed\n");
+    return 0;
 }

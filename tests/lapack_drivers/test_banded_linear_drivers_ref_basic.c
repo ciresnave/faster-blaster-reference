@@ -1,37 +1,26 @@
-/* Test for sgbsv_ - smoke test */
+/* Test for sgbsv_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void sgbsv_(int *n, int *kl, int *ku, int *nrhs, float *ab, int *ldab, int *ipiv, float *b, int *ldb, int *info);
 
 static void test_sgbsv_basic(void) {
     TEST_SUITE("sgbsv_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    int _p_n = 0;
-    int _p_kl = 0;
-    int _p_ku = 0;
-    int _p_nrhs = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    int _p_ipiv = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    int _p_info = 0;
-        sgbsv_(
-        &_p_n,
-        &_p_kl,
-        &_p_ku,
-        &_p_nrhs,
-        _buf_ab,
-        &_p_ldab,
-        &_p_ipiv,
-        _buf_b,
-        &_p_ldb,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgbsv_ smoke test");
+    int n = 0;
+    int kl = 1;
+    int ku = 1;
+    int nrhs = 0;
+    float ab[1] = {0};
+    int ldab = 1;
+    int ipiv[1] = {0};
+    float b[1] = {0};
+    int ldb = 1;
+    int info = 0;
+
+    sgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+    ASSERT_TRUE(info == 0, "sgbsv_ smoke test (n=0)");
     }
 }
 

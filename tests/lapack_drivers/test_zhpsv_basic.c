@@ -1,29 +1,65 @@
-/* Test for zhpsv_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zhpsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, int *ipiv, double _Complex *b, int *ldb, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zhpsv_basic(void) {
-    TEST_SUITE("zhpsv_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'N';
-    int n = 0;
-    int nrhs = 0;
-    double _Complex ap[1] = {0.0};
-    int ipiv = 0;
-    double _Complex b[1] = {0.0};
-    int ldb = 1;
-    int info = 0;
-        zhpsv_(&uplo, &n, &nrhs, ap, &ipiv, b, &ldb, &info);
-    ASSERT_TRUE(info == 0, "zhpsv_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_zhpsv_basic();
-    print_test_summary("zhpsv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zhpsv_(char *uplo, integer *n, integer *nrhs, 
+	doublecomplex *ap, integer *ipiv, doublecomplex *b, integer *ldb, 
+	integer *info);
+
+int main() {
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublecomplex ap[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static integer info[2001] = {0};
+    zhpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+    printf("zhpsv passed\n");
+    return 0;
 }

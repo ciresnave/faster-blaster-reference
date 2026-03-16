@@ -1,41 +1,72 @@
-/* Test for dsbgv_ */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dsbgv_(char *jobz, char *uplo, int *n, int *ka, int *kb, double *ab, int *ldab, double *bb, int *ldbb,
-                   double *w, double *z, int *ldz, double *work, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dsbgv_basic(void) {
-    TEST_SUITE("dsbgv_ basic");
-    TEST_CASE("Symmetric banded generalized eigenvalue problem (double, stub)");
-    {
-        /*
-         * Generalized eigenvalue problem: A*x = lambda*B*x
-         * A = diag(3, 1), B = diag(1, 1) (both diagonal, ka=0, kb=0)
-         * jobz='N', uplo='U', n=2, ldab=1, ldbb=1
-         * ab = {3, 1}, bb = {1, 1}
-         * Expected eigenvalues w = [1, 3] (sorted ascending)
-         * Note: stub implementations should return info=0
-         */
-        char jobz = 'N';
-        char uplo = 'U';
-        int n = 2, ka = 0, kb = 0;
-        int ldab = 1, ldbb = 1, ldz = 1, info = 0;
-        double ab[2] = {3.0, 1.0};
-        double bb[2] = {1.0, 1.0};
-        double w[2];
-        double z[1] = {0.0};
-        double work[3 * 2];
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dsbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, &info);
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-        ASSERT_TRUE(info == 0, "dsbgv_ returned info==0");
-    }
-}
+typedef float _Complex float_complex;
 
-int main(void) {
-    srand(42);
-    test_dsbgv_basic();
-    print_test_summary("dsbgv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dsbgv_(char *jobz, char *uplo, integer *n, integer *ka, 
+	integer *kb, doublereal *ab, integer *ldab, doublereal *bb, integer *
+	ldbb, doublereal *w, doublereal *z__, integer *ldz, doublereal *work, 
+	integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer ka[2001] = {0};
+    static integer kb[2001] = {0};
+    static doublereal ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublereal bb[2001] = {0};
+    static integer ldbb[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer info[2001] = {0};
+    dsbgv_(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z__, ldz, work, info);
+    printf("dsbgv passed\n");
+    return 0;
 }

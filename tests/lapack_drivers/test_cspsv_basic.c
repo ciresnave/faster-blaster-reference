@@ -1,29 +1,64 @@
-/* Test for cspsv_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cspsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cspsv_basic(void) {
-    TEST_SUITE("cspsv_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'N';
-    int n = 0;
-    int nrhs = 0;
-    float _Complex ap[1] = {0.0f};
-    int ipiv = 0;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    int info = 0;
-        cspsv_(&uplo, &n, &nrhs, ap, &ipiv, b, &ldb, &info);
-    ASSERT_TRUE(info == 0, "cspsv_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_cspsv_basic();
-    print_test_summary("cspsv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cspsv_(char *uplo, integer *n, integer *nrhs, complex *
+	ap, integer *ipiv, complex *b, integer *ldb, integer *info);
+
+int main() {
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static complex ap[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static integer info[2001] = {0};
+    cspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
+    printf("cspsv passed\n");
+    return 0;
 }

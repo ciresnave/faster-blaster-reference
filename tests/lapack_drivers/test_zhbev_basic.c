@@ -1,33 +1,69 @@
-/* Test for zhbev_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zhbev_(char *jobz, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab, double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zhbev_basic(void) {
-    TEST_SUITE("zhbev_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char jobz = 'N';
-    char uplo = 'N';
-    int n = 0;
-    int kd = 0;
-    double _Complex ab[1] = {0.0};
-    int ldab = 0;
-    double w[1] = {0.0};
-    double _Complex z[1] = {0.0};
-    int ldz = 1;
-    double _Complex work[1] = {0.0};
-    double rwork[1] = {0.0};
-    int info = 0;
-        zhbev_(&jobz, &uplo, &n, &kd, ab, &ldab, w, z, &ldz, work, rwork, &info);
-    ASSERT_TRUE(info == 0, "zhbev_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_zhbev_basic();
-    print_test_summary("zhbev_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zhbev_(char *jobz, char *uplo, integer *n, integer *kd, 
+	doublecomplex *ab, integer *ldab, doublereal *w, doublecomplex *z__, 
+	integer *ldz, doublecomplex *work, doublereal *rwork, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kd[2001] = {0};
+    static doublecomplex ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublecomplex z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static doublereal rwork[2001] = {0};
+    static integer info[2001] = {0};
+    zhbev_(jobz, uplo, n, kd, ab, ldab, w, z__, ldz, work, rwork, info);
+    printf("zhbev passed\n");
+    return 0;
 }

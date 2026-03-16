@@ -1,33 +1,24 @@
-/* Test for sgbtrf_ - smoke test */
+/* Test for sgbtrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void sgbtrf_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, int *ipiv, int *info);
 
 static void test_sgbtrf_basic(void) {
     TEST_SUITE("sgbtrf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    int _p_kl = 0;
-    int _p_ku = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    int _p_ipiv = 0;
-    int _p_info = 0;
-        sgbtrf_(
-        &_p_m,
-        &_p_n,
-        &_p_kl,
-        &_p_ku,
-        _buf_ab,
-        &_p_ldab,
-        &_p_ipiv,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgbtrf_ smoke test");
+    int m = 0;
+    int n = 0;
+    int kl = 1;
+    int ku = 1;
+    float ab[1] = {0};
+    int ldab = 1;
+    int ipiv[1] = {0};
+    int info = 0;
+
+    sgbtrf_(&m, &n, &kl, &ku, ab, &ldab, ipiv, &info);
+    ASSERT_TRUE(info == 0, "sgbtrf_ smoke test (n=0)");
     }
 }
 

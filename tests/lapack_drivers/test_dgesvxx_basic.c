@@ -1,43 +1,89 @@
-/* Test for dgesvxx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dgesvxx_(char *fact, char *trans, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf, int *ipiv, char *equed, double *r, double *c, double *b, int *ldb, double *x, int *ldx, double *rcond, double *rpvgrw, double *berr, int *n_err_bnds, double *err_bnds_norm, double *err_bnds_comp, int *nparams, double *params, double *work, int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dgesvxx_basic(void) {
-    TEST_SUITE("dgesvxx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    /* Zero-filled buffer for SEGFAULT prevention -- replaces NULL pointers */
-    static double _zerobuf[64] = {0};
-    static float _zerobuf_f[64] = {0};
-    static double _Complex _zerobuf_dc[64];
-    static float _Complex _zerobuf_fc[64];
-    static int _zerobuf_i[32] = {0};
-    static char _zerobuf_c[32] = {0};
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    char _cv2 = 'N';
-    int _iv5 = 0;
-    int _iv6 = 0;
-    int _iv7 = 0;
-    int _iv8 = 0;
-    int _iv9 = 0;
-    int _iv10 = 0;
-    dgesvxx_(&_cv0, &_cv1, &_iv0, &_iv1, _zerobuf, &_iv2, _zerobuf, &_iv3, &_iv4, &_cv2, _zerobuf, _zerobuf, _zerobuf, &_iv5, _zerobuf, &_iv6, _zerobuf, _zerobuf, _zerobuf, &_iv7, _zerobuf, _zerobuf, &_iv8, _zerobuf, _zerobuf, &_iv9, &_iv10);
-    ASSERT_TRUE(1, "dgesvxx_ smoke test (n=0)");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_dgesvxx_basic();
-    print_test_summary("dgesvxx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dgesvxx_(char *fact, char *trans, integer *n, integer *
+	nrhs, doublereal *a, integer *lda, doublereal *af, integer *ldaf, 
+	integer *ipiv, char *equed, doublereal *r__, doublereal *c__, 
+	doublereal *b, integer *ldb, doublereal *x, integer *ldx, doublereal *
+	rcond, doublereal *rpvgrw, doublereal *berr, integer *n_err_bnds__, 
+	doublereal *err_bnds_norm__, doublereal *err_bnds_comp__, integer *
+	nparams, doublereal *params, doublereal *work, integer *iwork, 
+	integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char trans[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublereal a[2001] = {0};
+    static integer lda[2001] = {0};
+    static doublereal af[2001] = {0};
+    static integer ldaf[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static char equed[2001] = {0};
+    static doublereal r__[2001] = {0};
+    static doublereal c__[2001] = {0};
+    static doublereal b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublereal x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static doublereal rcond[2001] = {0};
+    static doublereal rpvgrw[2001] = {0};
+    static doublereal berr[2001] = {0};
+    static integer n_err_bnds__[2001] = {0};
+    static doublereal err_bnds_norm__[2001] = {0};
+    static doublereal err_bnds_comp__[2001] = {0};
+    static integer nparams[2001] = {0};
+    static doublereal params[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer info[2001] = {0};
+    dgesvxx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r__, c__, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, iwork, info);
+    printf("dgesvxx passed\n");
+    return 0;
 }

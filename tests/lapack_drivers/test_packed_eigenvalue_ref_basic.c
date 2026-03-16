@@ -1,35 +1,25 @@
-/* Test for sspev_ - smoke test */
+/* Test for sspev_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void sspev_(char *jobz, char *uplo, int *n, float *ap, float *w, float *z, int *ldz, float *work, int *info);
 
 static void test_sspev_basic(void) {
     TEST_SUITE("sspev_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_jobz = 'N';
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_ap[4] = {0.0f};
-    static float _buf_w[4] = {0.0f};
-    static float _buf_z[4] = {0.0f};
-    int _p_ldz = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        sspev_(
-        &_p_jobz,
-        &_p_uplo,
-        &_p_n,
-        _buf_ap,
-        _buf_w,
-        _buf_z,
-        &_p_ldz,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sspev_ smoke test");
+    char jobz = 'N';
+    char uplo = 'N';
+    int n = 0;
+    float ap[1] = {0};
+    float w[1] = {0};
+    float z[1] = {0};
+    int ldz = 1;
+    float work[1] = {0};
+    int info = 0;
+
+    sspev_(&jobz, &uplo, &n, ap, w, z, &ldz, work, &info);
+    ASSERT_TRUE(info == 0, "sspev_ smoke test (n=0)");
     }
 }
 

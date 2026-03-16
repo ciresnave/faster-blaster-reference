@@ -1,27 +1,21 @@
-/* Test for spotrf_ - smoke test */
+/* Test for spotrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void spotrf_(char *uplo, int *n, float *a, int *lda, int *info);
 
 static void test_spotrf_basic(void) {
     TEST_SUITE("spotrf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    int _p_info = 0;
-        spotrf_(
-        &_p_uplo,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "spotrf_ smoke test");
+    char uplo = 'N';
+    int n = 0;
+    float a[1] = {0};
+    int lda = 1;
+    int info = 0;
+
+    spotrf_(&uplo, &n, a, &lda, &info);
+    ASSERT_TRUE(info == 0, "spotrf_ smoke test (n=0)");
     }
 }
 

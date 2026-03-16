@@ -1,37 +1,71 @@
-/* Test for ssbevd_ */
-/* Banded symmetric eigenvalue divide-and-conquer (real single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void ssbevd_(char* jobz, char* uplo, int* n, int* kd, float* ab, int* ldab, float* w, float* z, int* ldz, float* work, int* lwork, int* iwork, int* liwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_ssbevd_basic(void) {
-    TEST_SUITE("ssbevd_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobz = 'N';
-    char uplo = 'U';
-    int n = 1;
-    int kd = 0;
-    float ab[1] = {0.0f};
-    int ldab = 1;
-    float w[1] = {0.0f};
-    float z[1] = {0.0f};
-    int ldz = 1;
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int iwork = 0;
-    int liwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        ssbevd_(&jobz, &uplo, &n, &kd, ab, &ldab, w, z, &ldz, work, &lwork, &iwork, &liwork, &info);
-        ASSERT_TRUE(info == 0, "ssbevd_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_ssbevd_basic();
-    print_test_summary("ssbevd_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void ssbevd_(char *jobz, char *uplo, integer *n, integer *kd, 
+	real *ab, integer *ldab, real *w, real *z__, integer *ldz, real *work,
+	 integer *lwork, integer *iwork, integer *liwork, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kd[2001] = {0};
+    static real ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static real w[2001] = {0};
+    static real z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static real work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer liwork[2001] = {0};
+    static integer info[2001] = {0};
+    ssbevd_(jobz, uplo, n, kd, ab, ldab, w, z__, ldz, work, lwork, iwork, liwork, info);
+    printf("ssbevd passed\n");
+    return 0;
 }

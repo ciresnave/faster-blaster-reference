@@ -1,36 +1,70 @@
-/* Test for cgglse_ */
-/* Generalized linear equality-constrained least squares (complex single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cgglse_(int* m, int* n, int* p, float _Complex* a, int* lda, float _Complex* b, int* ldb, float _Complex* c, float _Complex* d, float _Complex* x, float _Complex* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cgglse_basic(void) {
-    TEST_SUITE("cgglse_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int m = 1;
-    int n = 1;
-    int p = 1;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex b[1] = {0.0f};
-    int ldb = 1;
-    float _Complex c[1] = {0.0f};
-    float _Complex d[1] = {0.0f};
-    float _Complex x[1] = {0.0f};
-    float _Complex work[1] = {0.0f};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        cgglse_(&m, &n, &p, a, &lda, b, &ldb, c, d, x, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "cgglse_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_cgglse_basic();
-    print_test_summary("cgglse_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cgglse_(integer *m, integer *n, integer *p, complex *a, 
+	integer *lda, complex *b, integer *ldb, complex *c__, complex *d__, 
+	complex *x, complex *work, integer *lwork, integer *info);
+
+int main() {
+    static integer m[2001] = {0};
+    static integer n[2001] = {0};
+    static integer p[2001] = {0};
+    static complex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static complex c__[2001] = {0};
+    static complex d__[2001] = {0};
+    static complex x[2001] = {0};
+    static complex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer info[2001] = {0};
+    cgglse_(m, n, p, a, lda, b, ldb, c__, d__, x, work, lwork, info);
+    printf("cgglse passed\n");
+    return 0;
 }

@@ -1,24 +1,65 @@
-/* Test for zgtsv_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
-extern void zgtsv_(int *n, int *nrhs, double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *b, int *ldb, int *info);
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-static void test_zgtsv_basic(void) {
-    TEST_SUITE("zgtsv_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int _i0 = 0;
-    int _i1 = 0;
-    int _i2 = 0;
-    int _i3 = 0;
-    zgtsv_(&_i0, &_i1, NULL, NULL, NULL, NULL, &_i2, &_i3);
-    ASSERT_TRUE(1, "zgtsv_ smoke test (n=0)");
-    }
-}
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-int main(void) {
-    srand(42);
-    test_zgtsv_basic();
-    print_test_summary("zgtsv_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
+
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zgtsv_(integer *n, integer *nrhs, doublecomplex *dl, 
+	doublecomplex *d__, doublecomplex *du, doublecomplex *b, integer *ldb,
+	 integer *info);
+
+int main() {
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublecomplex dl[2001] = {0};
+    static doublecomplex d__[2001] = {0};
+    static doublecomplex du[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static integer info[2001] = {0};
+    zgtsv_(n, nrhs, dl, d__, du, b, ldb, info);
+    printf("zgtsv passed\n");
+    return 0;
 }

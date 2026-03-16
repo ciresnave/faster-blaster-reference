@@ -1,36 +1,70 @@
-/* Test for sgglse_ */
-/* Generalized linear equality-constrained least squares (real single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sgglse_(int* m, int* n, int* p, float* a, int* lda, float* b, int* ldb, float* c, float* d, float* x, float* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sgglse_basic(void) {
-    TEST_SUITE("sgglse_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int m = 1;
-    int n = 1;
-    int p = 1;
-    float a[1] = {0.0f};
-    int lda = 1;
-    float b[1] = {0.0f};
-    int ldb = 1;
-    float c[1] = {0.0f};
-    float d[1] = {0.0f};
-    float x[1] = {0.0f};
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        sgglse_(&m, &n, &p, a, &lda, b, &ldb, c, d, x, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "sgglse_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_sgglse_basic();
-    print_test_summary("sgglse_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sgglse_(integer *m, integer *n, integer *p, real *a, 
+	integer *lda, real *b, integer *ldb, real *c__, real *d__, real *x, 
+	real *work, integer *lwork, integer *info);
+
+int main() {
+    static integer m[2001] = {0};
+    static integer n[2001] = {0};
+    static integer p[2001] = {0};
+    static real a[2001] = {0};
+    static integer lda[2001] = {0};
+    static real b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static real c__[2001] = {0};
+    static real d__[2001] = {0};
+    static real x[2001] = {0};
+    static real work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer info[2001] = {0};
+    sgglse_(m, n, p, a, lda, b, ldb, c__, d__, x, work, lwork, info);
+    printf("sgglse passed\n");
+    return 0;
 }

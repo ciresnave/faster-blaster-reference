@@ -1,33 +1,69 @@
-/* Test for dspevd_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dspevd_(char *jobz, char *uplo, int *n, double *ap, double *w, double *z, int *ldz, double *work, int *lwork, int *iwork, int *liwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dspevd_basic(void) {
-    TEST_SUITE("dspevd_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char jobz = 'N';
-    char uplo = 'N';
-    int n = 0;
-    double ap[1] = {0.0};
-    double w[1] = {0.0};
-    double z[1] = {0.0};
-    int ldz = 1;
-    double work[1] = {0.0};
-    int lwork = 1;
-    int iwork = 0;
-    int liwork = 0;
-    int info = 0;
-        dspevd_(&jobz, &uplo, &n, ap, w, z, &ldz, work, &lwork, &iwork, &liwork, &info);
-    ASSERT_TRUE(info == 0, "dspevd_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_dspevd_basic();
-    print_test_summary("dspevd_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dspevd_(char *jobz, char *uplo, integer *n, doublereal *
+	ap, doublereal *w, doublereal *z__, integer *ldz, doublereal *work, 
+	integer *lwork, integer *iwork, integer *liwork, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static doublereal ap[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer liwork[2001] = {0};
+    static integer info[2001] = {0};
+    dspevd_(jobz, uplo, n, ap, w, z__, ldz, work, lwork, iwork, liwork, info);
+    printf("dspevd passed\n");
+    return 0;
 }

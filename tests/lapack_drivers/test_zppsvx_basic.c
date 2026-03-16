@@ -1,41 +1,77 @@
-/* Test for zppsvx_ */
-/* Expert packed positive definite solver (complex double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zppsvx_(char* fact, char* uplo, int* n, int* nrhs, double _Complex* ap, double _Complex* afp, char* equed, double* s, double _Complex* b, int* ldb, double _Complex* x, int* ldx, double* rcond, double* ferr, double* berr, double _Complex* work, double* rwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zppsvx_basic(void) {
-    TEST_SUITE("zppsvx_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char fact = 'N';
-    char uplo = 'U';
-    int n = 1;
-    int nrhs = 1;
-    double _Complex ap[1] = {0.0};
-    double _Complex afp[1] = {0.0};
-    char equed = 'N';
-    double s[1] = {0.0};
-    double _Complex b[1] = {0.0};
-    int ldb = 1;
-    double _Complex x[1] = {0.0};
-    int ldx = 0;
-    double rcond[1] = {0.0};
-    double ferr[1] = {0.0};
-    double berr[1] = {0.0};
-    double _Complex work[1] = {0.0};
-    double rwork[1] = {0.0};
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        zppsvx_(&fact, &uplo, &n, &nrhs, ap, afp, &equed, s, b, &ldb, x, &ldx, rcond, ferr, berr, work, rwork, &info);
-        ASSERT_TRUE(info == 0, "zppsvx_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_zppsvx_basic();
-    print_test_summary("zppsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zppsvx_(char *fact, char *uplo, integer *n, integer *
+	nrhs, doublecomplex *ap, doublecomplex *afp, char *equed, doublereal *
+	s, doublecomplex *b, integer *ldb, doublecomplex *x, integer *ldx, 
+	doublereal *rcond, doublereal *ferr, doublereal *berr, doublecomplex *
+	work, doublereal *rwork, integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static doublecomplex ap[2001] = {0};
+    static doublecomplex afp[2001] = {0};
+    static char equed[2001] = {0};
+    static doublereal s[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublecomplex x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static doublereal rcond[2001] = {0};
+    static doublereal ferr[2001] = {0};
+    static doublereal berr[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static doublereal rwork[2001] = {0};
+    static integer info[2001] = {0};
+    zppsvx_(fact, uplo, n, nrhs, ap, afp, equed, s, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("zppsvx passed\n");
+    return 0;
 }

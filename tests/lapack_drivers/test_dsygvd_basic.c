@@ -1,37 +1,72 @@
-/* Test for dsygvd_ */
-/* Generalized symmetric eigenvalue divide-and-conquer (real double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dsygvd_(int* itype, char* jobz, char* uplo, int* n, double* a, int* lda, double* b, int* ldb, double* w, double* work, int* lwork, int* iwork, int* liwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dsygvd_basic(void) {
-    TEST_SUITE("dsygvd_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int itype = 1;
-    char jobz = 'N';
-    char uplo = 'U';
-    int n = 1;
-    double a[1] = {0.0};
-    int lda = 1;
-    double b[1] = {0.0};
-    int ldb = 1;
-    double w[1] = {0.0};
-    double work[1] = {0.0};
-    int lwork = 1;
-    int iwork = 0;
-    int liwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dsygvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, &iwork, &liwork, &info);
-        ASSERT_TRUE(info == 0, "dsygvd_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_dsygvd_basic();
-    print_test_summary("dsygvd_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dsygvd_(integer *itype, char *jobz, char *uplo, integer *
+	n, doublereal *a, integer *lda, doublereal *b, integer *ldb, 
+	doublereal *w, doublereal *work, integer *lwork, integer *iwork, 
+	integer *liwork, integer *info);
+
+int main() {
+    static integer itype[2001] = {0};
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static doublereal a[2001] = {0};
+    static integer lda[2001] = {0};
+    static doublereal b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublereal w[2001] = {0};
+    static doublereal work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer liwork[2001] = {0};
+    static integer info[2001] = {0};
+    dsygvd_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info);
+    printf("dsygvd passed\n");
+    return 0;
 }

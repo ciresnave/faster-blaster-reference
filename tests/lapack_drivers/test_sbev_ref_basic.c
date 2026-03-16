@@ -1,39 +1,27 @@
-/* Test for ssbev_ - smoke test */
+/* Test for ssbev_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void ssbev_(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab, float *w, float *z, int *ldz, float *work, int *info);
 
 static void test_ssbev_basic(void) {
     TEST_SUITE("ssbev_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_jobz = 'N';
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    int _p_kd = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    static float _buf_w[4] = {0.0f};
-    static float _buf_z[4] = {0.0f};
-    int _p_ldz = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        ssbev_(
-        &_p_jobz,
-        &_p_uplo,
-        &_p_n,
-        &_p_kd,
-        _buf_ab,
-        &_p_ldab,
-        _buf_w,
-        _buf_z,
-        &_p_ldz,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ssbev_ smoke test");
+    char jobz = 'N';
+    char uplo = 'N';
+    int n = 0;
+    int kd = 1;
+    float ab[1] = {0};
+    int ldab = 1;
+    float w[1] = {0};
+    float z[1] = {0};
+    int ldz = 1;
+    float work[1] = {0};
+    int info = 0;
+
+    ssbev_(&jobz, &uplo, &n, &kd, ab, &ldab, w, z, &ldz, work, &info);
+    ASSERT_TRUE(info == 0, "ssbev_ smoke test (n=0)");
     }
 }
 

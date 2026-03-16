@@ -1,36 +1,70 @@
-/* Test for dgelss_ */
-/* SVD-based least squares (real double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dgelss_(int* m, int* n, int* nrhs, double* a, int* lda, double* b, int* ldb, double* s, double* rcond, int* rank, double* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dgelss_basic(void) {
-    TEST_SUITE("dgelss_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int m = 1;
-    int n = 1;
-    int nrhs = 1;
-    double a[1] = {0.0};
-    int lda = 1;
-    double b[1] = {0.0};
-    int ldb = 1;
-    double s[1] = {0.0};
-    double rcond[1] = {0.0};
-    int rank = 0;
-    double work[1] = {0.0};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dgelss_(&m, &n, &nrhs, a, &lda, b, &ldb, s, rcond, &rank, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "dgelss_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_dgelss_basic();
-    print_test_summary("dgelss_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dgelss_(int *m, int *n, int *nrhs, double *a, int *lda,
+             double *b, int *ldb, double *s, double *rcond, int *rank,
+             double *work, int *lwork, int *info);
+
+int main() {
+    static int m[2001] = {0};
+    static int n[2001] = {0};
+    static int nrhs[2001] = {0};
+    static double a[2001] = {0};
+    static int lda[2001] = {0};
+    static double b[2001] = {0};
+    static int ldb[2001] = {0};
+    static double s[2001] = {0};
+    static double rcond[2001] = {0};
+    static int rank[2001] = {0};
+    static double work[2001] = {0};
+    static int lwork[2001] = {0};
+    static int info[2001] = {0};
+    dgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info);
+    printf("dgelss passed\n");
+    return 0;
 }

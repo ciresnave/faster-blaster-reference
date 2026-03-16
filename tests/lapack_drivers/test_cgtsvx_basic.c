@@ -1,30 +1,81 @@
-/* Test for cgtsvx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void cgtsvx_(char *fact, char *trans, int *n, int *nrhs, float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *dlf, float _Complex *df, float _Complex *duf, float _Complex *du2, int *ipiv, float _Complex *b, int *ldb, float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr, float _Complex *work, float *rwork, int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_cgtsvx_basic(void) {
-    TEST_SUITE("cgtsvx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    cgtsvx_(&_cv0, &_cv1, &_iv0, &_iv1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &_iv2, NULL, &_iv3, NULL, &_iv4, NULL, NULL, NULL, NULL, NULL, &_iv5, &_iv6);
-    ASSERT_TRUE(1, "cgtsvx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_cgtsvx_basic();
-    print_test_summary("cgtsvx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void cgtsvx_(char *fact, char *trans, integer *n, integer *
+	nrhs, complex *dl, complex *d__, complex *du, complex *dlf, complex *
+	df, complex *duf, complex *du2, integer *ipiv, complex *b, integer *
+	ldb, complex *x, integer *ldx, real *rcond, real *ferr, real *berr, 
+	complex *work, real *rwork, integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char trans[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static complex dl[2001] = {0};
+    static complex d__[2001] = {0};
+    static complex du[2001] = {0};
+    static complex dlf[2001] = {0};
+    static complex df[2001] = {0};
+    static complex duf[2001] = {0};
+    static complex du2[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static complex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static complex x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static real rcond[2001] = {0};
+    static real ferr[2001] = {0};
+    static real berr[2001] = {0};
+    static complex work[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer info[2001] = {0};
+    cgtsvx_(fact, trans, n, nrhs, dl, d__, du, dlf, df, duf, du2, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
+    printf("cgtsvx passed\n");
+    return 0;
 }

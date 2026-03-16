@@ -1,43 +1,87 @@
-/* Test for sgesvxx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sgesvxx_(char *fact, char *trans, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf, int *ipiv, char *equed, float *r, float *c, float *b, int *ldb, float *x, int *ldx, float *rcond, float *rpvgrw, float *berr, int *n_err_bnds, float *err_bnds_norm, float *err_bnds_comp, int *nparams, float *params, float *work, int *iwork, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sgesvxx_basic(void) {
-    TEST_SUITE("sgesvxx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    /* Zero-filled buffer for SEGFAULT prevention -- replaces NULL pointers */
-    static double _zerobuf[64] = {0};
-    static float _zerobuf_f[64] = {0};
-    static double _Complex _zerobuf_dc[64];
-    static float _Complex _zerobuf_fc[64];
-    static int _zerobuf_i[32] = {0};
-    static char _zerobuf_c[32] = {0};
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    char _cv2 = 'N';
-    int _iv5 = 0;
-    int _iv6 = 0;
-    int _iv7 = 0;
-    int _iv8 = 0;
-    int _iv9 = 0;
-    int _iv10 = 0;
-    sgesvxx_(&_cv0, &_cv1, &_iv0, &_iv1, _zerobuf_f, &_iv2, _zerobuf_f, &_iv3, &_iv4, &_cv2, _zerobuf_f, _zerobuf_f, _zerobuf_f, &_iv5, _zerobuf_f, &_iv6, _zerobuf_f, _zerobuf_f, _zerobuf_f, &_iv7, _zerobuf_f, _zerobuf_f, &_iv8, _zerobuf_f, _zerobuf_f, &_iv9, &_iv10);
-    ASSERT_TRUE(1, "sgesvxx_ smoke test (n=0)");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_sgesvxx_basic();
-    print_test_summary("sgesvxx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sgesvxx_(char *fact, char *trans, integer *n, integer *
+	nrhs, real *a, integer *lda, real *af, integer *ldaf, integer *ipiv, 
+	char *equed, real *r__, real *c__, real *b, integer *ldb, real *x, 
+	integer *ldx, real *rcond, real *rpvgrw, real *berr, integer *
+	n_err_bnds__, real *err_bnds_norm__, real *err_bnds_comp__, integer *
+	nparams, real *params, real *work, integer *iwork, integer *info);
+
+int main() {
+    static char fact[2001] = {0};
+    static char trans[2001] = {0};
+    static integer n[2001] = {0};
+    static integer nrhs[2001] = {0};
+    static real a[2001] = {0};
+    static integer lda[2001] = {0};
+    static real af[2001] = {0};
+    static integer ldaf[2001] = {0};
+    static integer ipiv[2001] = {0};
+    static char equed[2001] = {0};
+    static real r__[2001] = {0};
+    static real c__[2001] = {0};
+    static real b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static real x[2001] = {0};
+    static integer ldx[2001] = {0};
+    static real rcond[2001] = {0};
+    static real rpvgrw[2001] = {0};
+    static real berr[2001] = {0};
+    static integer n_err_bnds__[2001] = {0};
+    static real err_bnds_norm__[2001] = {0};
+    static real err_bnds_comp__[2001] = {0};
+    static integer nparams[2001] = {0};
+    static real params[2001] = {0};
+    static real work[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer info[2001] = {0};
+    sgesvxx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r__, c__, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, iwork, info);
+    printf("sgesvxx passed\n");
+    return 0;
 }

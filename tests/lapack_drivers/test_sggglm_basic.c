@@ -1,36 +1,70 @@
-/* Test for sggglm_ */
-/* Generalized linear model (real single) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void sggglm_(int* n, int* m, int* p, float* a, int* lda, float* b, int* ldb, float* d, float* x, float* y, float* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_sggglm_basic(void) {
-    TEST_SUITE("sggglm_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int n = 1;
-    int m = 1;
-    int p = 1;
-    float a[1] = {0.0f};
-    int lda = 1;
-    float b[1] = {0.0f};
-    int ldb = 1;
-    float d[1] = {0.0f};
-    float x[1] = {0.0f};
-    float y[1] = {0.0f};
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        sggglm_(&n, &m, &p, a, &lda, b, &ldb, d, x, y, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "sggglm_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_sggglm_basic();
-    print_test_summary("sggglm_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void sggglm_(integer *n, integer *m, integer *p, real *a, 
+	integer *lda, real *b, integer *ldb, real *d__, real *x, real *y, 
+	real *work, integer *lwork, integer *info);
+
+int main() {
+    static integer n[2001] = {0};
+    static integer m[2001] = {0};
+    static integer p[2001] = {0};
+    static real a[2001] = {0};
+    static integer lda[2001] = {0};
+    static real b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static real d__[2001] = {0};
+    static real x[2001] = {0};
+    static real y[2001] = {0};
+    static real work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer info[2001] = {0};
+    sggglm_(n, m, p, a, lda, b, ldb, d__, x, y, work, lwork, info);
+    printf("sggglm passed\n");
+    return 0;
 }

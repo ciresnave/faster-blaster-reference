@@ -1,35 +1,25 @@
-/* Test for spocon_ - smoke test */
+/* Test for spocon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 extern void spocon_(char *uplo, int *n, float *a, int *lda, float *anorm, float *rcond, float *work, int *iwork, int *info);
 
 static void test_spocon_basic(void) {
     TEST_SUITE("spocon_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Smoke test n=0 quick-return");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_anorm[4] = {0.0f};
-    static float _buf_rcond[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    int _p_iwork = 0;
-    int _p_info = 0;
-        spocon_(
-        &_p_uplo,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_anorm,
-        _buf_rcond,
-        _buf_work,
-        &_p_iwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "spocon_ smoke test");
+    char uplo = 'N';
+    int n = 0;
+    float a[1] = {0};
+    int lda = 1;
+    float anorm[1] = {0};
+    float rcond[1] = {0};
+    float work[1] = {0};
+    int iwork[1] = {0};
+    int info = 0;
+
+    spocon_(&uplo, &n, a, &lda, anorm, rcond, work, iwork, &info);
+    ASSERT_TRUE(info == 0, "spocon_ smoke test (n=0)");
     }
 }
 

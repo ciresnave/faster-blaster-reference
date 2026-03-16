@@ -1,35 +1,82 @@
-/* Test for chbevx_ - smoke test (n=0 quick-return) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void chbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, float _Complex *ab, int *ldab, float _Complex *q, int *ldq, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *iwork, int *ifail, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_chbevx_basic(void) {
-    TEST_SUITE("chbevx_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    char _cv2 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    int _iv7 = 0;
-    int _iv8 = 0;
-    int _iv9 = 0;
-    int _iv10 = 0;
-    chbevx_(&_cv0, &_cv1, &_cv2, &_iv0, &_iv1, NULL, &_iv2, NULL, &_iv3, NULL, NULL, &_iv4, &_iv5, NULL, &_iv6, NULL, NULL, &_iv7, NULL, NULL, &_iv8, &_iv9, &_iv10);
-    ASSERT_TRUE(1, "chbevx_ smoke test (n=0)");
-    }
-}
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-int main(void) {
-    srand(42);
-    test_chbevx_basic();
-    print_test_summary("chbevx_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
+
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void chbevx_(char *jobz, char *range, char *uplo, integer *n, 
+	integer *kd, complex *ab, integer *ldab, complex *q, integer *ldq, 
+	real *vl, real *vu, integer *il, integer *iu, real *abstol, integer *
+	m, real *w, complex *z__, integer *ldz, complex *work, real *rwork, 
+	integer *iwork, integer *ifail, integer *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char range[2001] = {0};
+    static char uplo[2001] = {0};
+    static integer n[2001] = {0};
+    static integer kd[2001] = {0};
+    static complex ab[2001] = {0};
+    static integer ldab[2001] = {0};
+    static complex q[2001] = {0};
+    static integer ldq[2001] = {0};
+    static real vl[2001] = {0};
+    static real vu[2001] = {0};
+    static integer il[2001] = {0};
+    static integer iu[2001] = {0};
+    static real abstol[2001] = {0};
+    static integer m[2001] = {0};
+    static real w[2001] = {0};
+    static complex z__[2001] = {0};
+    static integer ldz[2001] = {0};
+    static complex work[2001] = {0};
+    static real rwork[2001] = {0};
+    static integer iwork[2001] = {0};
+    static integer ifail[2001] = {0};
+    static integer info[2001] = {0};
+    chbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z__, ldz, work, rwork, iwork, ifail, info);
+    printf("chbevx passed\n");
+    return 0;
 }

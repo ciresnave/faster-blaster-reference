@@ -1,36 +1,71 @@
-/* Test for zggglm_ */
-/* Generalized linear model (complex double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zggglm_(int* n, int* m, int* p, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* d, double _Complex* x, double _Complex* y, double _Complex* work, int* lwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zggglm_basic(void) {
-    TEST_SUITE("zggglm_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    int n = 1;
-    int m = 1;
-    int p = 1;
-    double _Complex a[1] = {0.0};
-    int lda = 1;
-    double _Complex b[1] = {0.0};
-    int ldb = 1;
-    double _Complex d[1] = {0.0};
-    double _Complex x[1] = {0.0};
-    double _Complex y[1] = {0.0};
-    double _Complex work[1] = {0.0};
-    int lwork = 1;
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        zggglm_(&n, &m, &p, a, &lda, b, &ldb, d, x, y, work, &lwork, &info);
-        ASSERT_TRUE(info == 0, "zggglm_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_zggglm_basic();
-    print_test_summary("zggglm_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zggglm_(integer *n, integer *m, integer *p, 
+	doublecomplex *a, integer *lda, doublecomplex *b, integer *ldb, 
+	doublecomplex *d__, doublecomplex *x, doublecomplex *y, doublecomplex 
+	*work, integer *lwork, integer *info);
+
+int main() {
+    static integer n[2001] = {0};
+    static integer m[2001] = {0};
+    static integer p[2001] = {0};
+    static doublecomplex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublecomplex d__[2001] = {0};
+    static doublecomplex x[2001] = {0};
+    static doublecomplex y[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static integer info[2001] = {0};
+    zggglm_(n, m, p, a, lda, b, ldb, d__, x, y, work, lwork, info);
+    printf("zggglm passed\n");
+    return 0;
 }

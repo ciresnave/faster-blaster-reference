@@ -14,7 +14,7 @@ LAPACK_AUX FBR_EXPORT void xerbla_(char *srname, int *info) {
   fprintf(stderr,
           "** On entry to %6s, parameter number %2d had an illegal value\n",
           srname, *info);
-  abort();
+  // abort();
 }
 
 

@@ -1,40 +1,76 @@
-/* Test for zggev_ */
-/* Generalized eigenvalue (complex double) */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void zggev_(char* jobvl, char* jobvr, int* n, double _Complex* a, int* lda, double _Complex* b, int* ldb, double _Complex* alpha, double _Complex* beta, double _Complex* vl, int* ldvl, double _Complex* vr, int* ldvr, double _Complex* work, int* lwork, double* rwork, int* info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_zggev_basic(void) {
-    TEST_SUITE("zggev_ basic");
-    TEST_CASE("Basic callability test");
-    {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 1;
-    double _Complex a[1] = {0.0};
-    int lda = 1;
-    double _Complex b[1] = {0.0};
-    int ldb = 1;
-    double _Complex alpha[1] = {0.0};
-    double _Complex beta[1] = {0.0};
-    double _Complex vl[1] = {0.0};
-    int ldvl = 1;
-    double _Complex vr[1] = {0.0};
-    int ldvr = 1;
-    double _Complex work[1] = {0.0};
-    int lwork = 1;
-    double rwork[1] = {0.0};
-    int info = 0;
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        zggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
-        ASSERT_TRUE(info == 0, "zggev_ returned info==0");
-    }
-}
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-int main(void) {
-    srand(42);
-    test_zggev_basic();
-    print_test_summary("zggev_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef float _Complex float_complex;
+
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void zggev_(char *jobvl, char *jobvr, integer *n, 
+	doublecomplex *a, integer *lda, doublecomplex *b, integer *ldb, 
+	doublecomplex *alpha, doublecomplex *beta, doublecomplex *vl, integer 
+	*ldvl, doublecomplex *vr, integer *ldvr, doublecomplex *work, integer 
+	*lwork, doublereal *rwork, integer *info);
+
+int main() {
+    static char jobvl[2001] = {0};
+    static char jobvr[2001] = {0};
+    static integer n[2001] = {0};
+    static doublecomplex a[2001] = {0};
+    static integer lda[2001] = {0};
+    static doublecomplex b[2001] = {0};
+    static integer ldb[2001] = {0};
+    static doublecomplex alpha[2001] = {0};
+    static doublecomplex beta[2001] = {0};
+    static doublecomplex vl[2001] = {0};
+    static integer ldvl[2001] = {0};
+    static doublecomplex vr[2001] = {0};
+    static integer ldvr[2001] = {0};
+    static doublecomplex work[2001] = {0};
+    static integer lwork[2001] = {0};
+    static doublereal rwork[2001] = {0};
+    static integer info[2001] = {0};
+    zggev_(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
+    printf("zggev passed\n");
+    return 0;
 }

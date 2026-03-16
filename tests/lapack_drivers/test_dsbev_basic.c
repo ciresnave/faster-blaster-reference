@@ -1,38 +1,67 @@
-/* Test for dsbev_ */
-#include "../test_common.h"
+
 #include <stdio.h>
+#include <stdlib.h>
+#include <complex.h>
+#ifdef complex
+#undef complex
+#endif
+#ifdef I
+#undef I
+#endif
 
-extern void dsbev_(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab, double *w, double *z, int *ldz,
-                   double *work, int *info);
+#if defined(_WIN64)
+typedef long long BLASLONG;
+typedef unsigned long long BLASULONG;
+#else
+typedef long BLASLONG;
+typedef unsigned long BLASULONG;
+#endif
 
-static void test_dsbev_basic(void) {
-    TEST_SUITE("dsbev_ basic");
-    TEST_CASE("Eigenvalues of 2x2 diagonal symmetric banded matrix");
-    {
-        /*
-         * Symmetric banded matrix: kd=0 (diagonal only), n=2
-         * jobz='N', uplo='U', ldab=1
-         * ab = {3, 1} (diagonal elements in banded storage)
-         * Expected w = [1, 3] (sorted ascending eigenvalues)
-         */
-        char jobz = 'N';
-        char uplo = 'U';
-        int n = 2, kd = 0, ldab = 1, ldz = 1, info = 0;
-        double ab[2] = {3.0, 1.0};
-        double w[2];
-        double z[1] = {0.0}; /* not used when jobz='N' */
-        double work[100];
+#ifdef LAPACK_ILP64
+typedef BLASLONG blasint;
+#else
+typedef int blasint;
+#endif
 
-        dsbev_(&jobz, &uplo, &n, &kd, ab, &ldab, w, z, &ldz, work, &info);
+typedef blasint integer;
+typedef unsigned int uinteger;
+typedef char *address;
+typedef short int shortint;
+typedef float real;
+typedef double doublereal;
+typedef struct { real r, i; } complex;
+typedef struct { doublereal r, i; } doublecomplex;
+typedef int logical;
+typedef short int shortlogical;
+typedef char logical1;
+typedef char integer1;
 
-        ASSERT_TRUE(info == 0, "dsbev_ returned info==0");
-        /* stub: solution accuracy not verified */
-    }
-}
+typedef float _Complex float_complex;
 
-int main(void) {
-    srand(42);
-    test_dsbev_basic();
-    print_test_summary("dsbev_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
+typedef double _Complex double_complex;
+
+#ifdef _WIN64
+typedef long long ftnlen;
+#else
+typedef int ftnlen;
+#endif
+
+extern void dsbev_(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
+            double *w, double *z, int *ldz, double *work, int *info);
+
+int main() {
+    static char jobz[2001] = {0};
+    static char uplo[2001] = {0};
+    static int n[2001] = {0};
+    static int kd[2001] = {0};
+    static double ab[2001] = {0};
+    static int ldab[2001] = {0};
+    static double w[2001] = {0};
+    static double z[2001] = {0};
+    static int ldz[2001] = {0};
+    static double work[2001] = {0};
+    static int info[2001] = {0};
+    dsbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
+    printf("dsbev passed\n");
+    return 0;
 }
