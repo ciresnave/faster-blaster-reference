@@ -7,23 +7,15 @@ extern void stzrqf_(int *m, int *n, float *a, int *lda, float *tau, int *info);
 
 static void test_stzrqf_basic(void) {
     TEST_SUITE("stzrqf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Sets tau for non-trivial input (fails if stub)");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_tau[4] = {0.0f};
-    int _p_info = 0;
-        stzrqf_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_tau,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "stzrqf_ smoke test");
+        /* m=1 row, n=2 cols: TZ factorization should set tau[0] nonzero */
+        /* Stub only sets info=0, leaving tau[0]=0 => test fails */
+        int m = 1, n = 2, lda = 2, info = 0;
+        float a[2] = {1.0f, 2.0f};
+        float tau[1] = {0.0f};
+        stzrqf_(&m, &n, a, &lda, tau, &info);
+        ASSERT_TRUE(tau[0] != 0.0f, "stzrqf_ sets tau for non-trivial input (fails if stub)");
     }
 }
 

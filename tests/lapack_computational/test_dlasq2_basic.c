@@ -3,15 +3,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void dlasq2_();
+extern void dlasq2_(int *n, double *z, int *info);
 
 static void test_dlasq2_basic(void) {
     TEST_SUITE("dlasq2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Input validation (fails if stub)");
     {
-
-        dlasq2_();
-        ASSERT_TRUE(1, "dlasq2_ smoke test");
+        int n = -1, info = 0;
+        double z[4] = {0, 0, 0, 0};
+        dlasq2_(&n, z, &info);
+        ASSERT_TRUE(info < 0, "dlasq2_ validates negative n (fails if stub)");
     }
 }
 

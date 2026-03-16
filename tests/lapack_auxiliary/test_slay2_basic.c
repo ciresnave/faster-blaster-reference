@@ -7,21 +7,15 @@ extern void slay2_(float *a, float *b, float *c, float *rt1, float *rt2);
 
 static void test_slay2_basic(void) {
     TEST_SUITE("slay2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Computes distinct eigenvalues for non-trivial input (fails if stub)");
     {
-    static float _buf_a[4] = {0.0f};
-    static float _buf_b[4] = {0.0f};
-    static float _buf_c[4] = {0.0f};
-    static float _buf_rt1[4] = {0.0f};
-    static float _buf_rt2[4] = {0.0f};
-        slay2_(
-        _buf_a,
-        _buf_b,
-        _buf_c,
-        _buf_rt1,
-        _buf_rt2
-    );
-        ASSERT_TRUE(1, "slay2_ smoke test");
+        /* 2x2 matrix [[2,1],[1,2]]: eigenvalues are 1 and 3 */
+        /* Stub sets rt1=a=2, rt2=c=2 => |rt1-rt2|=0, test fails */
+        float a = 2.0f, b = 1.0f, c = 2.0f;
+        float rt1 = 0.0f, rt2 = 0.0f;
+        slay2_(&a, &b, &c, &rt1, &rt2);
+        float diff = rt1 > rt2 ? rt1 - rt2 : rt2 - rt1;
+        ASSERT_TRUE(diff > 0.5f, "slay2_ computes distinct eigenvalues (fails if stub)");
     }
 }
 

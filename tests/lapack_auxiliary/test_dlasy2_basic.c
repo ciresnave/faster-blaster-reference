@@ -7,21 +7,15 @@ extern void dlasy2_(double *a, double *b, double *c, double *rt1, double *rt2);
 
 static void test_dlasy2_basic(void) {
     TEST_SUITE("dlasy2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Computes distinct eigenvalues for non-trivial input (fails if stub)");
     {
-    static double _buf_a[4] = {0.0};
-    static double _buf_b[4] = {0.0};
-    static double _buf_c[4] = {0.0};
-    static double _buf_rt1[4] = {0.0};
-    static double _buf_rt2[4] = {0.0};
-        dlasy2_(
-        _buf_a,
-        _buf_b,
-        _buf_c,
-        _buf_rt1,
-        _buf_rt2
-    );
-        ASSERT_TRUE(1, "dlasy2_ smoke test");
+        /* 2x2 matrix [[2,1],[1,2]]: eigenvalues are 1 and 3 */
+        /* Stub sets rt1=a=2, rt2=c=2 => |rt1-rt2|=0, test fails */
+        double a = 2.0, b = 1.0, c = 2.0;
+        double rt1 = 0.0, rt2 = 0.0;
+        dlasy2_(&a, &b, &c, &rt1, &rt2);
+        double diff = rt1 > rt2 ? rt1 - rt2 : rt2 - rt1;
+        ASSERT_TRUE(diff > 0.5, "dlasy2_ computes distinct eigenvalues (fails if stub)");
     }
 }
 

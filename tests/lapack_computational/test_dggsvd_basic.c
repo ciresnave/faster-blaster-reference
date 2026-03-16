@@ -3,15 +3,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void dggsvd_();
+extern void dggsvd_(char *jobu, char *jobv, char *jobq,
+    int *m, int *n, int *p, int *k, int *l,
+    double *a, int *lda, double *b, int *ldb,
+    double *alpha, double *beta,
+    double *u, int *ldu, double *v, int *ldv, double *q, int *ldq,
+    double *work, int *iwork, int *info);
 
 static void test_dggsvd_basic(void) {
     TEST_SUITE("dggsvd_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Input validation (fails if stub)");
     {
-
-        dggsvd_();
-        ASSERT_TRUE(1, "dggsvd_ smoke test");
+        char jobu = 'N', jobv = 'N', jobq = 'N';
+        int m = -1, n = 0, p = 0, k = 0, l = 0, lda = 1, ldb = 1, ldu = 1, ldv = 1, ldq = 1, info = 0;
+        int iwork[1] = {0};
+        double a[1] = {0}, b[1] = {0}, alpha[1] = {0}, beta_[1] = {0};
+        double u[1] = {0}, v[1] = {0}, q[1] = {0}, work[1] = {0};
+        dggsvd_(&jobu, &jobv, &jobq, &m, &n, &p, &k, &l,
+                a, &lda, b, &ldb, alpha, beta_, u, &ldu, v, &ldv, q, &ldq, work, iwork, &info);
+        ASSERT_TRUE(info < 0, "dggsvd_ validates negative m (fails if stub)");
     }
 }
 

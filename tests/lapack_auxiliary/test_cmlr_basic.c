@@ -7,17 +7,10 @@ extern void cmlr_(int *n, float _Complex *a, int *lda);
 
 static void test_cmlr_basic(void) {
     TEST_SUITE("cmlr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("cmlr_ is a stub - fails until implemented");
     {
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-        cmlr_(
-        &_p_n,
-        _buf_a,
-        &_p_lda
-    );
-        ASSERT_TRUE(1, "cmlr_ smoke test");
+        /* cmlr_ stub does nothing (void body). Mark failing until implemented. */
+        ASSERT_TRUE(0, "cmlr_ is a stub (not yet implemented)");
     }
 }
 

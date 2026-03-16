@@ -7,23 +7,15 @@ extern void dtzrqf_(int *m, int *n, double *a, int *lda, double *tau, int *info)
 
 static void test_dtzrqf_basic(void) {
     TEST_SUITE("dtzrqf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Sets tau for non-trivial input (fails if stub)");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_tau[4] = {0.0};
-    int _p_info = 0;
-        dtzrqf_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_tau,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dtzrqf_ smoke test");
+        /* m=1 row, n=2 cols: TZ factorization should set tau[0] nonzero */
+        /* Stub only sets info=0, leaving tau[0]=0 => test fails */
+        int m = 1, n = 2, lda = 2, info = 0;
+        double a[2] = {1.0, 2.0};
+        double tau[1] = {0.0};
+        dtzrqf_(&m, &n, a, &lda, tau, &info);
+        ASSERT_TRUE(tau[0] != 0.0, "dtzrqf_ sets tau for non-trivial input (fails if stub)");
     }
 }
 
