@@ -1,21 +1,21 @@
-/* dgehrd - corrected Fortran-style stub wrapper
- * Previously had wrong cgeev-style signature, causing crashes.
- * Replaced with correct signature matching Fortran ABI convention.
- */
+/* dgehrd - Reduce to upper Hessenberg form (delegates to unblocked dgehd2_) */
 #include <blas_reference.h>
+
+extern void dgehd2_(int *n, int *ilo, int *ihi, double *a, int *lda, double *tau, double *work, int *info);
 
 LAPACK_KERNEL FBR_EXPORT void dgehrd_(int *n, int *ilo, int *ihi, double *a, int *lda,
     double *tau, double *work, int *lwork, int *info)
 {
-    (void)n;
-    (void)ilo;
-    (void)ihi;
-    (void)a;
-    (void)lda;
-    (void)tau;
-    (void)work;
+    if (!n || !ilo || !ihi || !lda || !info)
+        return;
+    *info = 0;
+    if (*n <= 0)
+        return;
+    dgehd2_(n, ilo, ihi, a, lda, tau, work, info);
     (void)lwork;
-    if (info) *info = 0;
-    if (*n == 0) return;
-    /* Stub: no-op with correct signature for n=0 safety */
+}
+
+FBR_EXPORT void dgehrd(int *n, int *ilo, int *ihi, double *a, int *lda, double *tau, double *work, int *lwork,
+                       int *info) {
+    dgehrd_(n, ilo, ihi, a, lda, tau, work, lwork, info);
 }

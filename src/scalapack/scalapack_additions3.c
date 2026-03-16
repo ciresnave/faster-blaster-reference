@@ -517,20 +517,267 @@ FBR_EXPORT void pzpttrf_(int *n, double *d, double _Complex *e, int *info) {
     (void)n;(void)d;(void)e; *info = 0;
 }
 
-/* ── Additional ScaLAPACK stubs ─────────────────────────────────────────────── */
-FBR_EXPORT void pslartg_() { }
-FBR_EXPORT void pdlartg_() { }
-FBR_EXPORT void pclartg_() { }
-FBR_EXPORT void pzlartg_() { }
-FBR_EXPORT void pslauum_() { }
-FBR_EXPORT void pdlauum_() { }
-FBR_EXPORT void pclauum_() { }
-FBR_EXPORT void pzlauum_() { }
-FBR_EXPORT void pssygvd_() { }
-FBR_EXPORT void pdsygvd_() { }
-FBR_EXPORT void pssygvx_() { }
-FBR_EXPORT void pdsygvx_() { }
-FBR_EXPORT void pcggev_() { }
-FBR_EXPORT void pzggev_() { }
-FBR_EXPORT void pcggevx_() { }
-FBR_EXPORT void pzggevx_() { }
+/* ── Additional ScaLAPACK operations: single-node delegation wrappers ──────── */
+
+/* Forward declarations for local LAPACK routines used below */
+extern void slartg_(float *f, float *g, float *cs, float *sn, float *r);
+extern void dlartg_(double *f, double *g, double *cs, double *sn, double *r);
+extern void clartg_(float _Complex *f, float _Complex *g, float *cs, float _Complex *sn, float _Complex *r);
+extern void zlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r);
+extern void slauum_(const char *uplo, const int *n, float *a, const int *lda, int *info);
+extern void dlauum_(const char *uplo, const int *n, double *a, const int *lda, int *info);
+extern void clauum_(const char *uplo, const int *n, float _Complex *a, const int *lda, int *info);
+extern void zlauum_(const char *uplo, const int *n, double _Complex *a, const int *lda, int *info);
+extern void ssygvd_(int *itype, const char *jobz, const char *uplo, int *n, float *a, int *lda, float *b, int *ldb,
+                    float *w, float *work, int *lwork, int *iwork, int *liwork, int *info);
+extern void dsygvd_(int *itype, const char *jobz, const char *uplo, int *n, double *a, int *lda, double *b, int *ldb,
+                    double *w, double *work, int *lwork, int *iwork, int *liwork, int *info);
+extern void ssygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float *a, int *lda,
+                    float *b, int *ldb, float *vl, float *vu, int *il, int *iu, float *abstol, int *m, float *w,
+                    float *z, int *ldz, float *work, int *lwork, int *iwork, int *ifail, int *info);
+extern void dsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double *a, int *lda,
+                    double *b, int *ldb, double *vl, double *vu, int *il, int *iu, double *abstol, int *m, double *w,
+                    double *z, int *ldz, double *work, int *lwork, int *iwork, int *ifail, int *info);
+extern void cggev_(const char *jobvl, const char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *b,
+                   int *ldb, float _Complex *alpha, float _Complex *beta, float _Complex *vl, int *ldvl,
+                   float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zggev_(const char *jobvl, const char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *b,
+                   int *ldb, double _Complex *alpha, double _Complex *beta, double _Complex *vl, int *ldvl,
+                   double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void cggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+                    float _Complex *a, int *lda, float _Complex *b, int *ldb, float _Complex *alpha,
+                    float _Complex *beta, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, int *ilo,
+                    int *ihi, float *lscale, float *rscale, float *abnrm, float *bbnrm, float *rconde, float *rcondv,
+                    float _Complex *work, int *lwork, float *rwork, int *iwork, int *bwork, int *info);
+extern void zggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+                    double _Complex *a, int *lda, double _Complex *b, int *ldb, double _Complex *alpha,
+                    double _Complex *beta, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, int *ilo,
+                    int *ihi, double *lscale, double *rscale, double *abnrm, double *bbnrm, double *rconde,
+                    double *rcondv, double _Complex *work, int *lwork, double *rwork, int *iwork, int *bwork,
+                    int *info);
+
+/* pslartg_: ScaLAPACK distributed Givens rotation — delegates to local slartg_ */
+FBR_EXPORT void pslartg_(float *f, float *g, float *cs, float *sn, float *r, int *ictxt) {
+    (void)ictxt;
+    slartg_(f, g, cs, sn, r);
+}
+
+/* pdlartg_: double-precision distributed Givens rotation */
+FBR_EXPORT void pdlartg_(double *f, double *g, double *cs, double *sn, double *r, int *ictxt) {
+    (void)ictxt;
+    dlartg_(f, g, cs, sn, r);
+}
+
+/* pclartg_: complex single-precision distributed Givens rotation */
+FBR_EXPORT void pclartg_(float _Complex *f, float _Complex *g, float *cs, float _Complex *sn, float _Complex *r,
+                         int *ictxt) {
+    (void)ictxt;
+    clartg_(f, g, cs, sn, r);
+}
+
+/* pzlartg_: complex double-precision distributed Givens rotation */
+FBR_EXPORT void pzlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r,
+                         int *ictxt) {
+    (void)ictxt;
+    zlartg_(f, g, cs, sn, r);
+}
+
+/* pslauum_: ScaLAPACK distributed triangular matrix product (single) */
+FBR_EXPORT void pslauum_(const char *uplo, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    slauum_(uplo, n, a, n, info);
+}
+
+/* pdlauum_: double-precision distributed triangular matrix product */
+FBR_EXPORT void pdlauum_(const char *uplo, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    dlauum_(uplo, n, a, n, info);
+}
+
+/* pclauum_: complex single-precision distributed triangular matrix product */
+FBR_EXPORT void pclauum_(const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    clauum_(uplo, n, a, n, info);
+}
+
+/* pzlauum_: complex double-precision distributed triangular matrix product */
+FBR_EXPORT void pzlauum_(const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    zlauum_(uplo, n, a, n, info);
+}
+
+/* pssygvd_: ScaLAPACK distributed symmetric generalized eigenproblem (D&C) */
+FBR_EXPORT void pssygvd_(int *itype, const char *jobz, const char *uplo, int *n, float *a, int *ia, int *ja, int *desca,
+                         float *b, int *ib, int *jb, int *descb, float *w, float *z, int *iz, int *jz, int *descz,
+                         float *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)iz;
+    (void)jz;
+    (void)descz;
+    (void)z;
+    ssygvd_(itype, jobz, uplo, n, a, n, b, n, w, work, lwork, iwork, liwork, info);
+}
+
+/* pdsygvd_: double-precision distributed symmetric generalized eigenproblem */
+FBR_EXPORT void pdsygvd_(int *itype, const char *jobz, const char *uplo, int *n, double *a, int *ia, int *ja,
+                         int *desca, double *b, int *ib, int *jb, int *descb, double *w, double *z, int *iz, int *jz,
+                         int *descz, double *work, int *lwork, int *iwork, int *liwork, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)iz;
+    (void)jz;
+    (void)descz;
+    (void)z;
+    dsygvd_(itype, jobz, uplo, n, a, n, b, n, w, work, lwork, iwork, liwork, info);
+}
+
+/* pssygvx_: ScaLAPACK distributed expert symmetric generalized eigenproblem */
+FBR_EXPORT void pssygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float *a, int *ia,
+                         int *ja, int *desca, float *b, int *ib, int *jb, int *descb, float *vl, float *vu, int *il,
+                         int *iu, float *abstol, int *m, int *nz, float *w, float *orfac, float *z, int *iz, int *jz,
+                         int *descz, float *work, int *lwork, int *iwork, int *liwork, int *ifail, int *iclustr,
+                         float *gap, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)iz;
+    (void)jz;
+    (void)descz;
+    (void)nz;
+    (void)orfac;
+    (void)iclustr;
+    (void)gap;
+    ssygvx_(itype, jobz, range, uplo, n, a, n, b, n, vl, vu, il, iu, abstol, m, w, z, n, work, lwork, iwork, ifail,
+            info);
+}
+
+/* pdsygvx_: double-precision expert distributed symmetric generalized eigenproblem */
+FBR_EXPORT void pdsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double *a, int *ia,
+                         int *ja, int *desca, double *b, int *ib, int *jb, int *descb, double *vl, double *vu, int *il,
+                         int *iu, double *abstol, int *m, int *nz, double *w, double *orfac, double *z, int *iz,
+                         int *jz, int *descz, double *work, int *lwork, int *iwork, int *liwork, int *ifail,
+                         int *iclustr, double *gap, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)iz;
+    (void)jz;
+    (void)descz;
+    (void)nz;
+    (void)orfac;
+    (void)iclustr;
+    (void)gap;
+    dsygvx_(itype, jobz, range, uplo, n, a, n, b, n, vl, vu, il, iu, abstol, m, w, z, n, work, lwork, iwork, ifail,
+            info);
+}
+
+/* pcggev_: ScaLAPACK distributed complex generalized non-symmetric eigenproblem */
+FBR_EXPORT void pcggev_(const char *jobvl, const char *jobvr, int *n, float _Complex *a, int *ia, int *ja, int *desca,
+                        float _Complex *b, int *ib, int *jb, int *descb, float _Complex *alpha, float _Complex *beta,
+                        float _Complex *vl, int *ilvl, int *jvl, int *descvl, float _Complex *vr, int *ilvr, int *jvr,
+                        int *descvr, float _Complex *work, int *lwork, float *rwork, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)ilvl;
+    (void)jvl;
+    (void)descvl;
+    (void)ilvr;
+    (void)jvr;
+    (void)descvr;
+    cggev_(jobvl, jobvr, n, a, n, b, n, alpha, beta, vl, n, vr, n, work, lwork, rwork, info);
+}
+
+/* pzggev_: double-complex distributed generalized non-symmetric eigenproblem */
+FBR_EXPORT void pzggev_(const char *jobvl, const char *jobvr, int *n, double _Complex *a, int *ia, int *ja, int *desca,
+                        double _Complex *b, int *ib, int *jb, int *descb, double _Complex *alpha, double _Complex *beta,
+                        double _Complex *vl, int *ilvl, int *jvl, int *descvl, double _Complex *vr, int *ilvr, int *jvr,
+                        int *descvr, double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)ilvl;
+    (void)jvl;
+    (void)descvl;
+    (void)ilvr;
+    (void)jvr;
+    (void)descvr;
+    zggev_(jobvl, jobvr, n, a, n, b, n, alpha, beta, vl, n, vr, n, work, lwork, rwork, info);
+}
+
+/* pcggevx_: ScaLAPACK distributed expert complex generalized non-symmetric eigenvalue */
+FBR_EXPORT void pcggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+                         float _Complex *a, int *ia, int *ja, int *desca, float _Complex *b, int *ib, int *jb,
+                         int *descb, float _Complex *alpha, float _Complex *beta, float _Complex *vl, int *ilvl,
+                         int *jvl, int *descvl, float _Complex *vr, int *ilvr, int *jvr, int *descvr, int *ilo,
+                         int *ihi, float *lscale, float *rscale, float *abnrm, float *bbnrm, float *rconde,
+                         float *rcondv, float _Complex *work, int *lwork, float *rwork, int *iwork, int *bwork,
+                         int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)ilvl;
+    (void)jvl;
+    (void)descvl;
+    (void)ilvr;
+    (void)jvr;
+    (void)descvr;
+    cggevx_(balanc, jobvl, jobvr, sense, n, a, n, b, n, alpha, beta, vl, n, vr, n, ilo, ihi, lscale, rscale, abnrm,
+            bbnrm, rconde, rcondv, work, lwork, rwork, iwork, bwork, info);
+}
+
+/* pzggevx_: double-complex distributed expert generalized non-symmetric eigenvalue */
+FBR_EXPORT void pzggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+                         double _Complex *a, int *ia, int *ja, int *desca, double _Complex *b, int *ib, int *jb,
+                         int *descb, double _Complex *alpha, double _Complex *beta, double _Complex *vl, int *ilvl,
+                         int *jvl, int *descvl, double _Complex *vr, int *ilvr, int *jvr, int *descvr, int *ilo,
+                         int *ihi, double *lscale, double *rscale, double *abnrm, double *bbnrm, double *rconde,
+                         double *rcondv, double _Complex *work, int *lwork, double *rwork, int *iwork, int *bwork,
+                         int *info) {
+    (void)ia;
+    (void)ja;
+    (void)desca;
+    (void)ib;
+    (void)jb;
+    (void)descb;
+    (void)ilvl;
+    (void)jvl;
+    (void)descvl;
+    (void)ilvr;
+    (void)jvr;
+    (void)descvr;
+    zggevx_(balanc, jobvl, jobvr, sense, n, a, n, b, n, alpha, beta, vl, n, vr, n, ilo, ihi, lscale, rscale, abnrm,
+            bbnrm, rconde, rcondv, work, lwork, rwork, iwork, bwork, info);
+}

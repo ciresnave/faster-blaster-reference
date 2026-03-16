@@ -961,6 +961,11 @@ FBR_EXPORT fb_status_t fb_sparse_gmres_d(fb_sparse_mat_t *A, int n, int restart,
     return FB_STATUS_SUCCESS;
 }
 
-/* sparse stub for vtable coverage */
-#include <fbr_export.h>
-FBR_EXPORT void sparse_() { }
+/* sparse_(): Fortran-convention sparse support sentinel.
+ * This function has no computational semantics — it is exported solely so that
+ * fb_enumerate_and_populate() can detect sparse support by finding the "sparse"
+ * stem in the DLL exports and filling ext_ops[FB_OP_SPARSE][FB_CONV_FORTRAN].
+ * All real sparse computations are in fb_sparse_s_mv / fb_sparse_d_mv / etc.
+ */
+FBR_EXPORT void sparse_(void) {
+}

@@ -1,23 +1,88 @@
-/* ctrtrs - corrected Fortran-style stub wrapper
- * Previously had wrong cgeev-style signature, causing crashes.
- * Replaced with correct signature matching Fortran ABI convention.
- */
+/* ctrtrs - Solve triangular system AX=B (or A^T X=B or A^H X=B) for complex single */
 #include <blas_reference.h>
 
 LAPACK_KERNEL FBR_EXPORT void ctrtrs_(const char *uplo, const char *trans, const char *diag,
     int *n, int *nrhs, const float _Complex *a, int *lda,
     float _Complex *b, int *ldb, int *info)
 {
-    (void)uplo;
-    (void)trans;
-    (void)diag;
-    (void)n;
-    (void)nrhs;
-    (void)a;
-    (void)lda;
-    (void)b;
-    (void)ldb;
-    if (info) *info = 0;
-    if (*n == 0 || *nrhs == 0) return;
-    /* Stub: no-op with correct signature for n=0 safety */
+    int nn = *n, nr = *nrhs, ldav = *lda, ldbv = *ldb;
+    *info = 0;
+    if (nn <= 0 || nr <= 0)
+        return;
+
+    int lo = (*uplo == 'L' || *uplo == 'l');
+    int nt = (*trans == 'N' || *trans == 'n');
+    int nc = (*trans == 'C' || *trans == 'c');
+    int uni = (*diag == 'U' || *diag == 'u');
+
+    /* Check for zero diagonal if non-unit */
+    if (!uni) {
+        for (int i = 0; i < nn; i++) {
+            if (crealf(a[i + i * ldav]) == 0.0f && cimagf(a[i + i * ldav]) == 0.0f) {
+                *info = i + 1;
+                return;
+            }
+        }
+    }
+
+    for (int j = 0; j < nr; j++) {
+        float _Complex *bj = b + j * ldbv;
+        if (nt) {
+            /* No-transpose: A*x = b */
+            if (lo) {
+                for (int i = 0; i < nn; i++) {
+                    float _Complex s = bj[i];
+                    for (int k = 0; k < i; k++)
+                        s -= a[i + k * ldav] * bj[k];
+                    bj[i] = uni ? s : s / a[i + i * ldav];
+                }
+            } else {
+                for (int i = nn - 1; i >= 0; i--) {
+                    float _Complex s = bj[i];
+                    for (int k = i + 1; k < nn; k++)
+                        s -= a[i + k * ldav] * bj[k];
+                    bj[i] = uni ? s : s / a[i + i * ldav];
+                }
+            }
+        } else if (nc) {
+            /* Conjugate-transpose: A^H x = b */
+            if (lo) {
+                for (int i = nn - 1; i >= 0; i--) {
+                    float _Complex s = bj[i];
+                    for (int k = i + 1; k < nn; k++)
+                        s -= conjf(a[k + i * ldav]) * bj[k];
+                    bj[i] = uni ? s : s / conjf(a[i + i * ldav]);
+                }
+            } else {
+                for (int i = 0; i < nn; i++) {
+                    float _Complex s = bj[i];
+                    for (int k = 0; k < i; k++)
+                        s -= conjf(a[k + i * ldav]) * bj[k];
+                    bj[i] = uni ? s : s / conjf(a[i + i * ldav]);
+                }
+            }
+        } else {
+            /* Transpose: A^T x = b */
+            if (lo) {
+                for (int i = nn - 1; i >= 0; i--) {
+                    float _Complex s = bj[i];
+                    for (int k = i + 1; k < nn; k++)
+                        s -= a[k + i * ldav] * bj[k];
+                    bj[i] = uni ? s : s / a[i + i * ldav];
+                }
+            } else {
+                for (int i = 0; i < nn; i++) {
+                    float _Complex s = bj[i];
+                    for (int k = 0; k < i; k++)
+                        s -= a[k + i * ldav] * bj[k];
+                    bj[i] = uni ? s : s / a[i + i * ldav];
+                }
+            }
+        }
+    }
+}
+
+FBR_EXPORT void ctrtrs(const char *uplo, const char *trans, const char *diag, int *n, int *nrhs,
+                       const float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info) {
+    ctrtrs_(uplo, trans, diag, n, nrhs, a, lda, b, ldb, info);
 }

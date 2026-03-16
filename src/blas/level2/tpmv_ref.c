@@ -215,32 +215,4 @@ void dtpmv_ref(char uplo, char trans, char diag, int n,
     }
 }
 
-
-/* ========================================================================= */
-/* CTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Single) - Phase 5b */
-/* ========================================================================= */
-
-void ctpmv_ref(char uplo, char trans, char diag, int n,
-               const float_complex *ap, float_complex *x, int incx)
-{
-    /* Phase 5b: Complex packed triangular matrix-vector
-     * Requires: Complex arithmetic, conjugate transpose
-     * Deferred to Phase 5b
-     */
-}
-
-
-/* ========================================================================= */
-/* ZTPMV - BLAS Level 2: Packed Triangular Matrix-Vector (Complex Double) - Phase 5b */
-/* ========================================================================= */
-
-void ztpmv_ref(char uplo, char trans, char diag, int n,
-               const double_complex *ap, double_complex *x, int incx)
-{
-    /* Phase 5b: Complex packed triangular matrix-vector
-     * Requires: Complex arithmetic, conjugate transpose
-     * Deferred to Phase 5b
-     */
-}
-
-
+/* ctpmv_ref and ztpmv_ref are implemented in ctpmv.c and ztpmv.c */

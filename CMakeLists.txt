@@ -327,7 +327,8 @@ file(GLOB CHEM_SOURCES       "src/chem/*.c")
 # Filter out placeholder files AND level2/level3 stubs that duplicate level1
 list(FILTER BLAS_L1_SOURCES EXCLUDE REGEX "placeholder")
 # Exclude old partial complex implementations that have duplicate symbols with _ref.c files
-list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "ctpmv\\.c|ctpsv\\.c|ztpmv\\.c|ztpsv\\.c")
+# NOTE: ctpmv.c/ctpsv.c/ztpmv.c/ztpsv.c cblas_ wrappers have been stripped - safe to include now
+# list(FILTER BLAS_L2_SOURCES EXCLUDE REGEX "ctpmv\\.c|ctpsv\\.c|ztpmv\\.c|ztpsv\\.c")
 # ✅ PHASE 2: Complex BLAS Level 1 now supported - removed exclusions to enable C/Z operations for test_blas_level1_extended
 # tpmv_ref.c and tpsv_ref.c cblas_ wrappers have been stripped - files are safe to include
 
