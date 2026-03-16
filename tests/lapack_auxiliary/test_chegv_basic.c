@@ -3,15 +3,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void chegv_();
+extern void chegv_(int *itype, const char *jobz, const char *uplo,
+    int *n, float _Complex *a, int *lda, float _Complex *b, int *ldb,
+    float *w, float _Complex *work, int *lwork, float *rwork, int *info);
 
 static void test_chegv_basic(void) {
     TEST_SUITE("chegv_ basic");
     TEST_CASE("Smoke test (n=0 or trivial)");
     {
-
-        chegv_();
-        ASSERT_TRUE(1, "chegv_ smoke test");
+        int itype=1, n=0, lda=1, ldb=1, lwork=-1, info=0;
+        float w[1]={0}, rwork[1]={0};
+        float _Complex a[1]={0}, b[1]={0}, work[2]={0};
+        char jobz='N', uplo='U';
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_TRUE(info == 0, "chegv_ n=0 smoke test");
     }
 }
 
