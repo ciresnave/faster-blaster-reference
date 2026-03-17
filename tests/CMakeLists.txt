@@ -252,3 +252,12 @@ message(STATUS "  - Geometric DL (Section 17: spherical harmonics, SO(3), equiva
 message(STATUS "  - Chemistry (Section 18: neighbor lists, Coulomb, dispersion, Ewald/PME)")
 message(STATUS "  - Total: 1248+ operations with comprehensive testing")
 
+
+add_executable(test_missing_extensions test_missing_extensions.c)
+target_include_directories(test_missing_extensions PRIVATE \/tests \/include)
+target_link_libraries(test_missing_extensions PRIVATE test_common faster_blaster_reference)
+add_test(NAME test_missing_extensions COMMAND test_missing_extensions)
+set_property(TARGET test_missing_extensions PROPERTY ENABLE_EXPORTS OFF)
+if(TARGET patch_ninja)
+    add_dependencies(test_missing_extensions patch_ninja)
+endif()
