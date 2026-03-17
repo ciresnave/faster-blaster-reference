@@ -1,3 +1,15 @@
+
+    TEST_CASE("sbdsqr_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "sbdsqr lacks real implementation and test");
+    }
+    
+    TEST_CASE("sbdsdc_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "sbdsdc lacks real implementation and test");
+    }
 /* test_lapack_drivers.c */
 #include "test_common.h"
 #include <math.h>

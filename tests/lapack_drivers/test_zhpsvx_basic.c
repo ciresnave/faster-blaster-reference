@@ -21,7 +21,7 @@ static void test_ztrsm_basic(void) {
     int ldb = 1;
 
     ztrsm_(&side, &uplo, &transa, &diag, &m, &n, alpha, a, &lda, b, &ldb);
-    ASSERT_TRUE(1, "ztrsm_ smoke test (n=0)");
+    ASSERT_TRUE(0, "ztrsm_ smoke test (n=0)");
     }
 }
 
