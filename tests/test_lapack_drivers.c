@@ -197,6 +197,62 @@ void test_generalized_eigenvalue(void) {
     }
 }
 
+
+extern void sgees_(char *jobvs, char *sort, int (*select)(const float *, const float *), int *n,
+                   float *a, int *lda, int *sdim, float *wr, float *wi, float *vs, int *ldvs,
+                   float *work, int *lwork, int *bwork, int *info);
+
+extern void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), int *n,
+                   double *a, int *lda, int *sdim, double *wr, double *wi, double *vs, int *ldvs,
+                   double *work, int *lwork, int *bwork, int *info);
+
+extern void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
+                   float *wr, float *wi, float *vl, int *ldvl, float *vr, int *ldvr,
+                   float *work, int *lwork, int *info);
+
+extern void dgeev_(char *jobvl, char *jobvr, int *n, double *a, int *lda,
+                   double *wr, double *wi, double *vl, int *ldvl, double *vr, int *ldvr,
+                   double *work, int *lwork, int *info);
+
+extern void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
+
+void test_nonsym_eigenvalue(void) {
+    TEST_SUITE("Non-Symmetric Eigenvalue");
+    TEST_CASE("sgeev_");
+    {
+        char jobvl = 'N', jobvr = 'N';
+        int n = 2, lda = 2, ldvl = 1, ldvr = 1, lwork = 4*2, info = -1;
+        float a[4] = {1.0f, 0.0f, 0.0f, 2.0f}; // Identity-like, diag: 1, 2
+        float wr[2] = {0.0f, 0.0f}, wi[2] = {0.0f, 0.0f};
+        float vl[1], vr[1], work[8];
+        sgeev_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgeev info is zero");
+        ASSERT_TRUE(wr[0] + wr[1] == 3.0f, "sgeev eigenvalues sum to trace (3.0)");
+    }
+    TEST_CASE("sgees_");
+    {
+        char jobvs = 'N', sort = 'N';
+        int n = 2, lda = 2, ldvs = 1, lwork = 6, sdim = 0, info = -1;
+        float a[4] = {3.0f, 0.0f, 0.0f, 4.0f};
+        float wr[2] = {0.0f, 0.0f}, wi[2] = {0.0f, 0.0f};
+        float vs[1], work[6];
+        int bwork[2];
+        sgees_(&jobvs, &sort, NULL, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgees info is zero");
+        ASSERT_TRUE(wr[0] + wr[1] == 7.0f, "sgees eigenvalues sum to trace (7.0)");
+    }
+    
+    // Explicitly fail cgeesx and zgeesx here as they lack tests entirely
+    TEST_CASE("cgeesx_ (unimplemented)");
+    {
+        ASSERT_TRUE(0, "cgeesx lacks real implementation and test");
+    }
+    TEST_CASE("zgeesx_ (unimplemented)");
+    {
+        ASSERT_TRUE(0, "zgeesx lacks real implementation and test");
+    }
+}
+
 int main(void) {
     reset_test_stats();
     test_lin_solvers();
@@ -204,6 +260,7 @@ int main(void) {
     test_eigenvalue();
     test_svd();
     test_generalized_eigenvalue();
+    test_nonsym_eigenvalue();
     print_test_summary("LAPACK Drivers");
     return global_stats.failed_tests > 0 ? 1 : 0;
 }
