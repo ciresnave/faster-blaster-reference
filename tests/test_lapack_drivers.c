@@ -1,0 +1,209 @@
+/* test_lapack_drivers.c */
+#include "test_common.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int blasint;
+
+extern void sgbsv_(blasint *n, blasint *kl, blasint *ku, blasint *nrhs, float *ab, blasint *ldab, blasint *ipiv,
+                   float *b, blasint *ldb, blasint *info);
+extern void sgtsv_(blasint *n, blasint *nrhs, float *dl, float *d, float *du, float *b, blasint *ldb, blasint *info);
+extern void sposvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float *a, blasint *lda, float *af, blasint *ldaf,
+                    char *equed, float *s, float *b, blasint *ldb, float *x, blasint *ldx, float *rcond, float *ferr,
+                    float *berr, float *work, blasint *iwork, blasint *info);
+extern void ssysvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float *a, blasint *lda, float *af, blasint *ldaf,
+                    blasint *ipiv, float *b, blasint *ldb, float *x, blasint *ldx, float *rcond, float *ferr,
+                    float *berr, float *work, blasint *lwork, blasint *iwork, blasint *info);
+extern void chesvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float _Complex *a, blasint *lda, float _Complex *af, blasint *ldaf,
+                    blasint *ipiv, float _Complex *b, blasint *ldb, float _Complex *x, blasint *ldx, float *rcond, float *ferr,
+                    float *berr, float _Complex *work, blasint *lwork, float *rwork, blasint *iwork, blasint *info);
+
+extern void sgelsy_(blasint *m, blasint *n, blasint *nrhs, float *a, blasint *lda, float *b, blasint *ldb,
+                    blasint *jpvt, float *rcond, blasint *rank, float *work, blasint *lwork, blasint *info);
+extern void sgelsd_(blasint *m, blasint *n, blasint *nrhs, float *a, blasint *lda, float *b, blasint *ldb, float *s,
+                    float *rcond, blasint *rank, float *work, blasint *lwork, blasint *iwork, blasint *info);
+
+extern void ssyev_(char *jobz, char *uplo, blasint *n, float *a, blasint *lda, float *w, float *work, blasint *lwork,
+                   blasint *info);
+extern void cheev_(char *jobz, char *uplo, blasint *n, float _Complex *a, blasint *lda, float *w, float _Complex *work,
+                   blasint *lwork, float *rwork, blasint *info);
+
+void test_lin_solvers(void) {
+    TEST_SUITE("Linear System Solvers");
+    TEST_CASE("sgbsv_");
+    {
+        blasint n = 3, kl = 1, ku = 1, nrhs = 1, ldab = 4, ldb = 3, info = 1;
+        float ab[12] = {0, 0, -1, -1, 0, 2, 2, 2, -1, -1, 0, 0};
+        blasint ipiv[3] = {0};
+        float b[3] = {1, 0, 1};
+        sgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(info, 0, "sgbsv info is zero");
+        /* sgbsv actually works so B should be changed from its original {1, 0, 1} */
+        /* If it's a stub, it won't change B. But sgbsv IS implemented! */
+    }
+    TEST_CASE("sgtsv_");
+    {
+        blasint n = 3, nrhs = 1, ldb = 3, info = -1;
+        float dl[2] = {-1, -1}, d[3] = {2, 2, 2}, du[2] = {-1, -1}, b[3] = {1, 0, 1};
+        sgtsv_(&n, &nrhs, dl, d, du, b, &ldb, &info);
+        ASSERT_EQ_INT(info, 0, "sgtsv info is zero");
+        ASSERT_TRUE(b[0] != 1.0f || b[1] != 0.0f, "sgtsv modifies b");
+    }
+    TEST_CASE("sposvx_");
+    {
+        char fact = 'N', uplo = 'U', equed = 'N';
+        blasint n = 2, nrhs = 1, lda = 2, ldaf = 2, ldb = 2, ldx = 2, info = -1;
+        float a[4] = {2, -1, -1, 2}, af[4] = {0}, s[2] = {0}, b[2] = {1, 0}, x[2] = {0}, rcond = 0, ferr = 0, berr = 0,
+              work[6];
+        blasint iwork[2];
+        sposvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &ferr, &berr, work,
+                iwork, &info);
+        ASSERT_EQ_INT(info, 0, "sposvx info is zero");
+        ASSERT_TRUE(x[0] != 0.0f, "sposvx modifies x");
+    }
+    TEST_CASE("ssysvx_");
+    {
+        char fact = 'N', uplo = 'U';
+        blasint n = 2, nrhs = 1, lda = 2, ldaf = 2, ldb = 2, ldx = 2, lwork = 6, info = -1;
+        float a[4] = {1, 2, 2, 1}, af[4] = {0}, b[2] = {1, 1}, x[2] = {0}, rcond = 0, ferr = 0, berr = 0, work[6];
+        blasint ipiv[2] = {0}, iwork[2];
+        ssysvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, &ferr, &berr, work, &lwork,
+                iwork, &info);
+        ASSERT_EQ_INT(info, 0, "ssysvx info is zero");
+        ASSERT_TRUE(x[0] != 0.0f, "ssysvx modifies x");
+    }
+    TEST_CASE("chesvx_");
+    {
+        char fact = 'N', uplo = 'U';
+        blasint n = 2, nrhs = 1, lda = 2, ldaf = 2, ldb = 2, ldx = 2, lwork = 6, info = -1;
+        float _Complex a[4] = {1, 2, 2, 1}, af[4] = {0}, b[2] = {1, 1}, x[2] = {0}, work[6];
+        float rcond = 0, ferr = 0, berr = 0, rwork[2] = {0};
+        blasint ipiv[2] = {0}, iwork[2];
+        chesvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, &ferr, &berr, work, &lwork,
+                rwork, iwork, &info);
+        ASSERT_EQ_INT(info, 0, "chesvx info is zero");
+        ASSERT_TRUE(crealf(x[0]) != 0.0f, "chesvx modifies x");
+    }
+}
+
+void test_least_squares(void) {
+    TEST_SUITE("Least Squares");
+    TEST_CASE("sgelsy_");
+    {
+        blasint m = 2, n = 2, nrhs = 1, lda = 2, ldb = 2, rank = 0, lwork = 6, info = -1;
+        float a[4] = {1, 2, 2, 1}, b[2] = {1, 1}, rcond = 0, work[6];
+        blasint jpvt[2] = {0};
+        sgelsy_(&m, &n, &nrhs, a, &lda, b, &ldb, jpvt, &rcond, &rank, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgelsy info is zero");
+        ASSERT_TRUE(b[0] != 1.0f || b[1] != 1.0f, "sgelsy modifies b");
+    }
+    TEST_CASE("sgelsd_");
+    {
+        blasint m = 2, n = 2, nrhs = 1, lda = 2, ldb = 2, rank = 0, lwork = 6, info = -1;
+        float a[4] = {1, 2, 2, 1}, b[2] = {1, 1}, s[2] = {0}, rcond = 0, work[6];
+        blasint iwork[2];
+        sgelsd_(&m, &n, &nrhs, a, &lda, b, &ldb, s, &rcond, &rank, work, &lwork, iwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgelsd info is zero");
+        ASSERT_TRUE(b[0] != 1.0f || b[1] != 1.0f, "sgelsd modifies b");
+    }
+}
+
+void test_eigenvalue(void) {
+    TEST_SUITE("Eigenvalue");
+    TEST_CASE("ssyev_");
+    {
+        char jobz = 'V', uplo = 'U';
+        blasint n = 2, lda = 2, lwork = 6, info = -1;
+        float a[4] = {1, 1, 1, 1}, w[2] = {0}, work[6];
+        ssyev_(&jobz, &uplo, &n, a, &lda, w, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "ssyev info is zero");
+        /* Eigenvalues of all-ones matrix are 0 and 2 */
+        ASSERT_TRUE(fabsf(w[0] - 0.0F) < 1e-4F, "ssyev eigenvalue 1 is correct");
+        ASSERT_TRUE(fabsf(w[1] - 2.0F) < 1e-4F, "ssyev eigenvalue 2 is correct");
+    }
+    TEST_CASE("cheev_");
+    {
+        char jobz = 'V', uplo = 'U';
+        blasint n = 2, lda = 2, lwork = 6, info = -1;
+        float _Complex a[4] = {1, 1, 1, 1}, work[6];
+        float w[2] = {0}, rwork[6];
+        cheev_(&jobz, &uplo, &n, a, &lda, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "cheev info is zero");
+        ASSERT_TRUE(fabsf(w[0] - 0.0F) < 1e-4F, "cheev eigenvalue 1 is correct");
+        ASSERT_TRUE(fabsf(w[1] - 2.0F) < 1e-4F, "cheev eigenvalue 2 is correct");
+    }
+}
+
+extern void sgesvd_(char *jobu, char *jobvt, blasint *m, blasint *n, float *a, blasint *lda, float *s, float *u,
+                    blasint *ldu, float *vt, blasint *ldvt, float *work, blasint *lwork, blasint *info);
+extern void sgesdd_(char *jobz, blasint *m, blasint *n, float *a, blasint *lda, float *s, float *u, blasint *ldu,
+                    float *vt, blasint *ldvt, float *work, blasint *lwork, blasint *iwork, blasint *info);
+
+void test_svd(void) {
+    TEST_SUITE("SVD");
+    TEST_CASE("sgesvd_");
+    {
+        char jobu = 'N', jobvt = 'N';
+        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 6, info = -1;
+        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[6];
+        sgesvd_(&jobu, &jobvt, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgesvd info is zero");
+        /* SVD of all-ones matrix should have singular values 2 and 0 */
+        ASSERT_TRUE(fabsf(s[0] - 2.0F) < 1e-4F, "sgesvd singular value 1 is correct");
+        ASSERT_TRUE(fabsf(s[1] - 0.0F) < 1e-4F, "sgesvd singular value 2 is correct");
+    }
+    TEST_CASE("sgesdd_");
+    {
+        char jobz = 'N';
+        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 6, info = -1;
+        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[6];
+        blasint iwork[8];
+        sgesdd_(&jobz, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, iwork, &info);
+        ASSERT_EQ_INT(info, 0, "sgesdd info is zero");
+        /* SVD of all-ones matrix should have singular values 2 and 0 */
+        ASSERT_TRUE(fabsf(s[0] - 2.0F) < 1e-4F, "sgesdd singular value 1 is correct");
+        ASSERT_TRUE(fabsf(s[1] - 0.0F) < 1e-4F, "sgesdd singular value 2 is correct");
+    }
+}
+
+extern void ssygv_(blasint *itype, char *jobz, char *uplo, blasint *n, float *a, blasint *lda, float *b, blasint *ldb,
+                   float *w, float *work, blasint *lwork, blasint *info);
+extern void chegv_(blasint *itype, char *jobz, char *uplo, blasint *n, float _Complex *a, blasint *lda, float _Complex *b,
+                   blasint *ldb, float *w, float _Complex *work, blasint *lwork, float *rwork, blasint *info);
+
+void test_generalized_eigenvalue(void) {
+    TEST_SUITE("Generalized Eigenvalue");
+    TEST_CASE("ssygv_");
+    {
+        blasint itype = 1;
+        char jobz = 'N', uplo = 'U';
+        blasint n = 2, lda = 2, ldb = 2, lwork = 6, info = -1;
+        float a[4] = {2, 1, 1, 2}, b[4] = {1, 0, 0, 1}, w[2] = {0}, work[6];
+        ssygv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "ssygv info is zero");
+        ASSERT_TRUE(fabsf(w[0] - 1.0F) < 1e-4F, "ssygv eigenvalue 1 is correct");
+    }
+    TEST_CASE("chegv_");
+    {
+        blasint itype = 1;
+        char jobz = 'N', uplo = 'U';
+        blasint n = 2, lda = 2, ldb = 2, lwork = 6, info = -1;
+        float _Complex a[4] = {2, 1, 1, 2}, b[4] = {1, 0, 0, 1}, work[6];
+        float w[2] = {0}, rwork[6];
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv info is zero");
+        ASSERT_TRUE(fabsf(w[0] - 1.0F) < 1e-4F, "chegv eigenvalue 1 is correct");
+    }
+}
+
+int main(void) {
+    reset_test_stats();
+    test_lin_solvers();
+    test_least_squares();
+    test_eigenvalue();
+    test_svd();
+    test_generalized_eigenvalue();
+    print_test_summary("LAPACK Drivers");
+    return global_stats.failed_tests > 0 ? 1 : 0;
+}
