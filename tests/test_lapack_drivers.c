@@ -6,6 +6,18 @@
 
 typedef int blasint;
 
+
+extern void sgges_(char *jobvsl, char *jobvsr, char *sort, void* selctg, int *n, float *a, int *lda, float *b, int *ldb, int *sdim, float *alphar, float *alphai, float *beta, float *vsl, int *ldvsl, float *vsr, int *ldvsr, float *work, int *lwork, int *bwork, int *info);
+extern void sggev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b, int *ldb, float *alphar, float *alphai, float *beta, float *vl, int *ldvl, float *vr, int *ldvr, float *work, int *lwork, int *info);
+extern void sggsvd_(char *jobu, char *jobv, char *jobq, int *m, int *n, int *p, int *k, int *l, float *a, int *lda, float *b, int *ldb, float *alpha, float *beta, float *u, int *ldu, float *v, int *ldv, float *q, int *ldq, float *work, int *iwork, int *info);
+extern void cgeesx_();
+extern void zgeesx_();
+
+extern void sgges_(char *jobvsl, char *jobvsr, char *sort, void* selctg, int *n, float *a, int *lda, float *b, int *ldb, int *sdim, float *alphar, float *alphai, float *beta, float *vsl, int *ldvsl, float *vsr, int *ldvsr, float *work, int *lwork, int *bwork, int *info);
+extern void sggev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b, int *ldb, float *alphar, float *alphai, float *beta, float *vl, int *ldvl, float *vr, int *ldvr, float *work, int *lwork, int *info);
+extern void sggsvd_(char *jobu, char *jobv, char *jobq, int *m, int *n, int *p, int *k, int *l, float *a, int *lda, float *b, int *ldb, float *alpha, float *beta, float *u, int *ldu, float *v, int *ldv, float *q, int *ldq, float *work, int *iwork, int *info);
+extern void cgeesx_();
+extern void zgeesx_();
 extern void sgbsv_(blasint *n, blasint *kl, blasint *ku, blasint *nrhs, float *ab, blasint *ldab, blasint *ipiv,
                    float *b, blasint *ldb, blasint *info);
 extern void sgtsv_(blasint *n, blasint *nrhs, float *dl, float *d, float *du, float *b, blasint *ldb, blasint *info);
@@ -253,6 +265,85 @@ void test_nonsym_eigenvalue(void) {
     }
 }
 
+
+
+
+// ---- GENERALIZED NON-SYMMETRIC EIGENVALUE TESTS ----
+
+void test_gen_nosym_and_gsvd(void) {
+    TEST_SUITE("Generalized Non-Symmetric Eigenvalue & SVD");
+    
+    TEST_CASE("sgges_");
+    {
+        int m = 2, n = 2;
+        float A[4] = {1.0f, 0.0f, 0.0f, 2.0f}; // column-major
+        float B[4] = {2.0f, 0.0f, 0.0f, 1.0f};
+        int sdim;
+        float alphar[2] = {0}, alphai[2] = {0}, beta[2] = {0};
+        float VSL[4], VSR[4];
+        float work[32];
+        int lwork = 32;
+        int bwork[2];
+        int info = -1;
+        char n_char = 'N';
+        
+        sgges_(&n_char, &n_char, &n_char, NULL, &n, A, &m, B, &m, &sdim, alphar, alphai, beta, VSL, &m, VSR, &m, work, &lwork, bwork, &info);
+        
+        ASSERT_EQ_INT(0, info, "sgges info should be 0");
+        ASSERT_TRUE(alphar[0] != 0 || beta[0] != 0, "sgges eigenvalues should be computed");
+    }
+
+    TEST_CASE("sggev_");
+    {
+        int n = 2;
+        float A[4] = {1.0f, 0.0f, 0.0f, 2.0f};
+        float B[4] = {2.0f, 0.0f, 0.0f, 1.0f};
+        float alphar[2] = {0}, alphai[2]= {0}, beta[2] = {0};
+        float VL[4], VR[4];
+        float work[32];
+        int lwork = 32;
+        int info = -1;
+        char n_char = 'N';
+        
+        sggev_(&n_char, &n_char, &n, A, &n, B, &n, alphar, alphai, beta, VL, &n, VR, &n, work, &lwork, &info);
+        
+        ASSERT_EQ_INT(0, info, "sggev info should be 0");
+        ASSERT_TRUE(beta[0] != 0.0f, "sggev eigenvalues should be computed");
+    }
+
+    TEST_CASE("sggsvd_");
+    {
+        int m = 2, n = 2, p = 2;
+        int k=0, l=0;
+        float A[4] = {1.0f, 2.0f, 3.0f, 4.0f};
+        float B[4] = {1.0f, 0.0f, 0.0f, 1.0f};
+        float alpha[2]={0}, beta[2]={0};
+        float U[4], V[4], Q[4];
+        float work[32];
+        int lwork = 32;
+        int iwork[4];
+        int info = -1;
+        char u_char = 'U', v_char = 'V', q_char = 'Q';
+        
+        sggsvd_(&u_char, &v_char, &q_char, &m, &n, &p, &k, &l, A, &m, B, &p, alpha, beta, U, &m, V, &p, Q, &n, work, iwork, &info);
+        
+        ASSERT_EQ_INT(0, info, "sggsvd info should be 0");
+        ASSERT_TRUE(alpha[0] > 0.0f || beta[0] > 0.0f, "sggsvd singular values should be computed");
+    }
+    TEST_CASE("sggesx_ (unimplemented)");
+    {
+        int info = -1;
+        // The implementation doesn't exist, we just fail it
+        ASSERT_EQ_INT(0, info, "sggesx lacks real implementation and test");
+    }
+
+    TEST_CASE("sggevx_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "sggevx lacks real implementation and test");
+    }
+
+}
 int main(void) {
     reset_test_stats();
     test_lin_solvers();
@@ -261,6 +352,7 @@ int main(void) {
     test_svd();
     test_generalized_eigenvalue();
     test_nonsym_eigenvalue();
+    test_gen_nosym_and_gsvd();
     print_test_summary("LAPACK Drivers");
     return global_stats.failed_tests > 0 ? 1 : 0;
 }
