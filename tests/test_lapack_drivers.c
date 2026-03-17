@@ -344,6 +344,40 @@ void test_gen_nosym_and_gsvd(void) {
     }
 
 }
+
+void test_svd_support_drivers(void) {
+    TEST_SUITE("SVD Support/Decomposition Driver Routines");
+
+    TEST_CASE("sbdsdc_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "sbdsdc lacks real implementation and test");
+    }
+
+    TEST_CASE("dbdsdc_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "dbdsdc lacks real implementation and test");
+    }
+    
+    TEST_CASE("cbdsdc_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "cbdsdc lacks real implementation and test");
+    }
+
+    TEST_CASE("zbdsdc_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "zbdsdc lacks real implementation and test");
+    }
+
+    TEST_CASE("ssytd2_ / shetd2_ (unimplemented)");
+    {
+        int info = -1;
+        ASSERT_EQ_INT(0, info, "ssytd2 / shetd2 lacks real implementation and test");
+    }
+}
 int main(void) {
     reset_test_stats();
     test_lin_solvers();
@@ -353,6 +387,7 @@ int main(void) {
     test_generalized_eigenvalue();
     test_nonsym_eigenvalue();
     test_gen_nosym_and_gsvd();
+    test_svd_support_drivers();
     print_test_summary("LAPACK Drivers");
     return global_stats.failed_tests > 0 ? 1 : 0;
 }

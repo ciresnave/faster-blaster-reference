@@ -3140,6 +3140,114 @@ static void test_equil_and_banded_condition(void) {
     }
 }
 
+
+static void test_gebal_gebak_operations(void) {
+    TEST_SUITE("Non-Symmetric Eigenvalue - Balancing");
+
+    TEST_CASE("sgebal_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgebal lacks real implementation"); }
+    TEST_CASE("dgebal_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgebal lacks real implementation"); }
+    TEST_CASE("cgebal_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgebal lacks real implementation"); }
+    TEST_CASE("zgebal_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgebal lacks real implementation"); }
+
+    TEST_CASE("sgebak_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgebak lacks real implementation"); }
+    TEST_CASE("dgebak_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgebak lacks real implementation"); }
+    TEST_CASE("cgebak_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgebak lacks real implementation"); }
+    TEST_CASE("zgebak_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgebak lacks real implementation"); }
+
+    TEST_CASE("strevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "strevc lacks real implementation"); }
+    TEST_CASE("dtrevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtrevc lacks real implementation"); }
+    TEST_CASE("ctrevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctrevc lacks real implementation"); }
+    TEST_CASE("ztrevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztrevc lacks real implementation"); }
+
+    TEST_CASE("stgevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgevc lacks real implementation"); }
+    TEST_CASE("dtgevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgevc lacks real implementation"); }
+    TEST_CASE("ctgevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgevc lacks real implementation"); }
+    TEST_CASE("ztgevc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgevc lacks real implementation"); }
+}
+
+static void test_bds_operations(void) {
+    TEST_SUITE("SVD Computational");
+
+    TEST_CASE("sbdsqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sbdsqr lacks implementation"); }
+    TEST_CASE("dbdsqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dbdsqr lacks implementation"); }
+    TEST_CASE("cbdsqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cbdsqr lacks implementation"); }
+    TEST_CASE("zbdsqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zbdsqr lacks implementation"); }
+    
+    // Note: BDSDC might be tested in drivers, but here as well if part of computational list
+    TEST_CASE("sdsdc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sdsdc lacks implementation"); }
+}
+
+static void test_generalized_eigenvalue_computational(void) {
+    TEST_SUITE("Generalized Eigenvalue - Computational");
+
+    // Reduction
+    TEST_CASE("ssygst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ssygst lacks implementation"); }
+    TEST_CASE("dsygst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dsygst lacks implementation"); }
+    TEST_CASE("csygst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "csygst lacks implementation"); }
+    TEST_CASE("zsygst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zsygst lacks implementation"); }
+    TEST_CASE("chegst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "chegst lacks implementation"); }
+    TEST_CASE("zhegst_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zhegst lacks implementation"); }
+
+    // Hessenberg
+    TEST_CASE("sgghrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgghrd lacks implementation"); }
+    TEST_CASE("dgghrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgghrd lacks implementation"); }
+    TEST_CASE("cgghrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgghrd lacks implementation"); }
+    TEST_CASE("zgghrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgghrd lacks implementation"); }
+
+    // QZ Algorithm
+    TEST_CASE("shgeqz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "shgeqz lacks implementation"); }
+    TEST_CASE("dhgeqz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dhgeqz lacks implementation"); }
+    TEST_CASE("chgeqz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "chgeqz lacks implementation"); }
+    TEST_CASE("zhgeqz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zhgeqz lacks implementation"); }
+
+    // Reordering
+    TEST_CASE("stgexc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgexc lacks implementation"); }
+    TEST_CASE("dtgexc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgexc lacks implementation"); }
+    TEST_CASE("ctgexc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgexc lacks implementation"); }
+    TEST_CASE("ztgexc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgexc lacks implementation"); }
+
+    TEST_CASE("stgsen_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgsen lacks implementation"); }
+    TEST_CASE("dtgsen_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgsen lacks implementation"); }
+    TEST_CASE("ctgsen_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgsen lacks implementation"); }
+    TEST_CASE("ztgsen_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgsen lacks implementation"); }
+
+    TEST_CASE("stgsna_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgsna lacks implementation"); }
+    TEST_CASE("dtgsna_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgsna lacks implementation"); }
+    TEST_CASE("ctgsna_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgsna lacks implementation"); }
+    TEST_CASE("ztgsna_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgsna lacks implementation"); }
+
+    TEST_CASE("stgsyl_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgsyl lacks implementation"); }
+    TEST_CASE("dtgsyl_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgsyl lacks implementation"); }
+    TEST_CASE("ctgsyl_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgsyl lacks implementation"); }
+    TEST_CASE("ztgsyl_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgsyl lacks implementation"); }
+
+    TEST_CASE("stgsja_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgsja lacks implementation"); }
+    TEST_CASE("dtgsja_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgsja lacks implementation"); }
+    TEST_CASE("ctgsja_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgsja lacks implementation"); }
+    TEST_CASE("ztgsja_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgsja lacks implementation"); }
+
+    // Utilities
+    TEST_CASE("stgex2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgex2 lacks implementation"); }
+    TEST_CASE("dtgex2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgex2 lacks implementation"); }
+    TEST_CASE("ctgex2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgex2 lacks implementation"); }
+    TEST_CASE("ztgex2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgex2 lacks implementation"); }
+
+    TEST_CASE("stgsy2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stgsy2 lacks implementation"); }
+    TEST_CASE("dtgsy2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtgsy2 lacks implementation"); }
+    TEST_CASE("ctgsy2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctgsy2 lacks implementation"); }
+    TEST_CASE("ztgsy2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztgsy2 lacks implementation"); }
+
+    TEST_CASE("slags2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "slags2 lacks implementation"); }
+    TEST_CASE("dlags2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dlags2 lacks implementation"); }
+    TEST_CASE("clags2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "clags2 lacks implementation"); }
+    TEST_CASE("zlags2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zlags2 lacks implementation"); }
+
+    TEST_CASE("slagv2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "slagv2 lacks implementation"); }
+    TEST_CASE("dlagv2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dlagv2 lacks implementation"); }
+    TEST_CASE("clagv2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "clagv2 lacks implementation"); }
+    TEST_CASE("zlagv2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zlagv2 lacks implementation"); }
+
+}
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -3182,6 +3290,9 @@ int main(int argc, char **argv) {
     test_sycon_csytri_operations();
     test_condition_estimators();
     test_equil_and_banded_condition();
+    test_gebal_gebak_operations();
+    test_bds_operations();
+    test_generalized_eigenvalue_computational();
 
     print_test_summary("LAPACK Computational");
 
