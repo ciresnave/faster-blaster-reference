@@ -3248,6 +3248,203 @@ static void test_generalized_eigenvalue_computational(void) {
     TEST_CASE("zlagv2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zlagv2 lacks implementation"); }
 
 }
+
+static void test_sym_he_tridiag_operations(void) {
+    TEST_SUITE("Symmetric/Hermitian Eigenvalue - Tridiagonal Solver");
+
+    TEST_CASE("ssteqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ssteqr lacks implementation"); }
+    TEST_CASE("dsteqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dsteqr lacks implementation"); }
+    TEST_CASE("csteqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "csteqr lacks implementation"); }
+    TEST_CASE("zsteqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zsteqr lacks implementation"); }
+
+    TEST_CASE("sstedc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstedc lacks implementation"); }
+    TEST_CASE("dstedc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstedc lacks implementation"); }
+    TEST_CASE("cstedc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cstedc lacks implementation"); }
+    TEST_CASE("zstedc_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zstedc lacks implementation"); }
+
+    TEST_CASE("sstegr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstegr lacks implementation"); }
+    TEST_CASE("dstegr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstegr lacks implementation"); }
+    TEST_CASE("cstegr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cstegr lacks implementation"); }
+    TEST_CASE("zstegr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zstegr lacks implementation"); }
+
+    TEST_CASE("sstein_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstein lacks implementation"); }
+    TEST_CASE("dstein_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstein lacks implementation"); }
+    TEST_CASE("cstein_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cstein lacks implementation"); }
+    TEST_CASE("zstein_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zstein lacks implementation"); }
+
+    TEST_CASE("sstevd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstevd lacks implementation"); }
+    TEST_CASE("dstevd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstevd lacks implementation"); }
+
+    TEST_CASE("sstevr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstevr lacks implementation"); }
+    TEST_CASE("dstevr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstevr lacks implementation"); }
+
+    TEST_CASE("sstevx_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstevx lacks implementation"); }
+    TEST_CASE("dstevx_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstevx lacks implementation"); }
+
+    TEST_CASE("ssterf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ssterf lacks implementation"); }
+    TEST_CASE("dsterf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dsterf lacks implementation"); }
+
+    TEST_CASE("sstebz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sstebz lacks implementation"); }
+    TEST_CASE("dstebz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dstebz lacks implementation"); }
+
+    TEST_CASE("spteqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "spteqr lacks implementation"); }
+}
+
+static void test_nonsym_hessenberg_operations(void) {
+    TEST_SUITE("Non-Symmetric Eigenvalue - Hessenberg Reduction & Schur Form");
+
+    TEST_CASE("sorghr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorghr lacks implementation"); }
+    TEST_CASE("dorghr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorghr lacks implementation"); }
+    TEST_CASE("cunghr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunghr lacks implementation"); }
+    TEST_CASE("zunghr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunghr lacks implementation"); }
+
+    TEST_CASE("sormhr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormhr lacks implementation"); }
+    TEST_CASE("dormhr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormhr lacks implementation"); }
+    TEST_CASE("cunmhr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmhr lacks implementation"); }
+    TEST_CASE("zunmhr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmhr lacks implementation"); }
+
+    TEST_CASE("sgehd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgehd2 lacks implementation"); }
+    TEST_CASE("dgehd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgehd2 lacks implementation"); }
+    TEST_CASE("cgehd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgehd2 lacks implementation"); }
+    TEST_CASE("zgehd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgehd2 lacks implementation"); }
+
+    TEST_CASE("sgebd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgebd2 lacks implementation"); }
+    TEST_CASE("dgebd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgebd2 lacks implementation"); }
+    TEST_CASE("cgebd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgebd2 lacks implementation"); }
+    TEST_CASE("zgebd2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgebd2 lacks implementation"); }
+
+    TEST_CASE("shseqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "shseqr lacks implementation"); }
+    TEST_CASE("dhseqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dhseqr lacks implementation"); }
+    TEST_CASE("chseqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "chseqr lacks implementation"); }
+    TEST_CASE("zhseqr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zhseqr lacks implementation"); }
+}
+
+static void test_bidiagonal_support_operations(void) {
+    TEST_SUITE("Bidiagonal Reduction for SVD Support");
+
+    TEST_CASE("sorgbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgbr lacks implementation"); }
+    TEST_CASE("dorgbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgbr lacks implementation"); }
+    TEST_CASE("cungbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungbr lacks implementation"); }
+    TEST_CASE("zungbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungbr lacks implementation"); }
+
+    TEST_CASE("sormbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormbr lacks implementation"); }
+    TEST_CASE("dormbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormbr lacks implementation"); }
+    TEST_CASE("cunmbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmbr lacks implementation"); }
+    TEST_CASE("zunmbr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmbr lacks implementation"); }
+
+    TEST_CASE("slabrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "slabrd lacks implementation"); }
+    TEST_CASE("dlabrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dlabrd lacks implementation"); }
+    TEST_CASE("clabrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "clabrd lacks implementation"); }
+    TEST_CASE("zlabrd_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zlabrd lacks implementation"); }
+
+    TEST_CASE("sorgtr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgtr lacks implementation"); }
+    TEST_CASE("dorgtr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgtr lacks implementation"); }
+    TEST_CASE("cungtr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungtr lacks implementation"); }
+    TEST_CASE("zungtr_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungtr lacks implementation"); }
+}
+
+static void test_qr_lq_rq_ql_rz_operations(void) {
+    TEST_SUITE("Orthogonal Factorizations (QR, LQ, RQ, QL, RZ)");
+
+    // QR Factorization
+    TEST_CASE("sgeqp3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgeqp3 lacks implementation"); }
+    TEST_CASE("dgeqp3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgeqp3 lacks implementation"); }
+    TEST_CASE("cgeqp3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgeqp3 lacks implementation"); }
+    TEST_CASE("zgeqp3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgeqp3 lacks implementation"); }
+
+    TEST_CASE("sgeqpf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgeqpf lacks implementation"); }
+    TEST_CASE("dgeqpf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgeqpf lacks implementation"); }
+    TEST_CASE("cgeqpf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgeqpf lacks implementation"); }
+    TEST_CASE("zgeqpf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgeqpf lacks implementation"); }
+
+    // LQ Factorization
+    TEST_CASE("sorglq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorglq lacks implementation"); }
+    TEST_CASE("dorglq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorglq lacks implementation"); }
+    TEST_CASE("cunglq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunglq lacks implementation"); }
+    TEST_CASE("zunglq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunglq lacks implementation"); }
+
+    TEST_CASE("cunmlq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmlq lacks implementation"); }
+    TEST_CASE("zunmlq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmlq lacks implementation"); }
+
+    TEST_CASE("sgelq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgelq2 lacks implementation"); }
+    TEST_CASE("dgelq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgelq2 lacks implementation"); }
+    TEST_CASE("cgelq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgelq2 lacks implementation"); }
+    TEST_CASE("zgelq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgelq2 lacks implementation"); }
+
+    TEST_CASE("sorgl2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgl2 lacks implementation"); }
+    TEST_CASE("dorgl2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgl2 lacks implementation"); }
+    TEST_CASE("cungl2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungl2 lacks implementation"); }
+    TEST_CASE("zungl2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungl2 lacks implementation"); }
+
+    // RQ Factorization
+    TEST_CASE("sgerqf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgerqf lacks implementation"); }
+    TEST_CASE("dgerqf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgerqf lacks implementation"); }
+    TEST_CASE("cgerqf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgerqf lacks implementation"); }
+    TEST_CASE("zgerqf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgerqf lacks implementation"); }
+
+    TEST_CASE("sorgrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgrq lacks implementation"); }
+    TEST_CASE("dorgrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgrq lacks implementation"); }
+    TEST_CASE("cungrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungrq lacks implementation"); }
+    TEST_CASE("zungrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungrq lacks implementation"); }
+
+    TEST_CASE("sormrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormrq lacks implementation"); }
+    TEST_CASE("dormrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormrq lacks implementation"); }
+    TEST_CASE("cunmrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmrq lacks implementation"); }
+    TEST_CASE("zunmrq_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmrq lacks implementation"); }
+
+    TEST_CASE("sgerq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgerq2 lacks implementation"); }
+    TEST_CASE("dgerq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgerq2 lacks implementation"); }
+    TEST_CASE("cgerq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgerq2 lacks implementation"); }
+    TEST_CASE("zgerq2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgerq2 lacks implementation"); }
+
+    TEST_CASE("sorgr2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgr2 lacks implementation"); }
+    TEST_CASE("dorgr2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgr2 lacks implementation"); }
+    TEST_CASE("cungr2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungr2 lacks implementation"); }
+    TEST_CASE("zungr2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungr2 lacks implementation"); }
+
+    // QL Factorization
+    TEST_CASE("sgeqlf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgeqlf lacks implementation"); }
+    TEST_CASE("dgeqlf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgeqlf lacks implementation"); }
+    TEST_CASE("cgeqlf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgeqlf lacks implementation"); }
+    TEST_CASE("zgeqlf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgeqlf lacks implementation"); }
+
+    TEST_CASE("sorgql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorgql lacks implementation"); }
+    TEST_CASE("dorgql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorgql lacks implementation"); }
+    TEST_CASE("cungql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cungql lacks implementation"); }
+    TEST_CASE("zungql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zungql lacks implementation"); }
+
+    TEST_CASE("sormql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormql lacks implementation"); }
+    TEST_CASE("dormql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormql lacks implementation"); }
+    TEST_CASE("cunmql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmql lacks implementation"); }
+    TEST_CASE("zunmql_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmql lacks implementation"); }
+
+    TEST_CASE("sgeql2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sgeql2 lacks implementation"); }
+    TEST_CASE("dgeql2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dgeql2 lacks implementation"); }
+    TEST_CASE("cgeql2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cgeql2 lacks implementation"); }
+    TEST_CASE("zgeql2_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zgeql2 lacks implementation"); }
+
+    TEST_CASE("sorg2l_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sorg2l lacks implementation"); }
+    TEST_CASE("dorg2l_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dorg2l lacks implementation"); }
+    TEST_CASE("cung2l_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cung2l lacks implementation"); }
+    TEST_CASE("zung2l_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zung2l lacks implementation"); }
+
+    // RZ Factorization
+    TEST_CASE("stzrzf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "stzrzf lacks implementation"); }
+    TEST_CASE("dtzrzf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dtzrzf lacks implementation"); }
+    TEST_CASE("ctzrzf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ctzrzf lacks implementation"); }
+    TEST_CASE("ztzrzf_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "ztzrzf lacks implementation"); }
+
+    TEST_CASE("sormrz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormrz lacks implementation"); }
+    TEST_CASE("dormrz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormrz lacks implementation"); }
+    TEST_CASE("cunmrz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmrz lacks implementation"); }
+    TEST_CASE("zunmrz_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmrz lacks implementation"); }
+
+    TEST_CASE("sormr3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "sormr3 lacks implementation"); }
+    TEST_CASE("dormr3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "dormr3 lacks implementation"); }
+    TEST_CASE("cunmr3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "cunmr3 lacks implementation"); }
+    TEST_CASE("zunmr3_ (unimplemented)"); { int info = -1; ASSERT_EQ_INT(0, info, "zunmr3 lacks implementation"); }
+
+}
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     printf("========================================\n");
@@ -3293,6 +3490,10 @@ int main(int argc, char **argv) {
     test_gebal_gebak_operations();
     test_bds_operations();
     test_generalized_eigenvalue_computational();
+    test_sym_he_tridiag_operations();
+    test_nonsym_hessenberg_operations();
+    test_bidiagonal_support_operations();
+    test_qr_lq_rq_ql_rz_operations();
 
     print_test_summary("LAPACK Computational");
 
