@@ -2991,7 +2991,10 @@ FBR_EXPORT fb_status_t fb_spectral_clustering_fit(const float *data, int n_sampl
     }
 
     /* Run k-means on the K-dimensional embedding */
-    fb_status_t s = fb_kmeans(embed, N, K, K, max_iter, labels, NULL);
+    float *centroids_tmp = (float *)malloc((size_t)(K * K) * sizeof(float));
+    if (!centroids_tmp) { free(embed); return FB_STATUS_ALLOC_FAILED; }
+    fb_status_t s = fb_kmeans(embed, N, K, K, max_iter, centroids_tmp, labels);
+    free(centroids_tmp);
     free(embed);
     return s;
 }
