@@ -48,9 +48,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeequ_(int *m, int *n, double *a, int *lda,
     *colcnd = cmin / cmax;
 }
 
-/* dgeequ: C alias for Fortran-convention dgeequ_ */
-FBR_EXPORT void dgeequ(int *m, int *n, double *a, int *lda,
-    double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
-    dgeequ_(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
-}
-

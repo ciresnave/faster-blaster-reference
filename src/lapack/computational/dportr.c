@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void dportr_(const int *m, const int *n, const int *k, 
     }
   }
 }
-
-

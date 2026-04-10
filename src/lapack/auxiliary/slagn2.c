@@ -9,5 +9,3 @@ LAPACK_AUX FBR_EXPORT void slagn2_(float *a, int *lda, float *b, int *ldb,
   }
   *info = 0;
 }
-
-

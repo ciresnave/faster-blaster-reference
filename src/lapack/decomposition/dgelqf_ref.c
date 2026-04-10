@@ -65,5 +65,3 @@ int dgelqf_ref(int m, int n, double *a, int lda, double *tau, double *work, int 
     
     return 0;
 }
-
-

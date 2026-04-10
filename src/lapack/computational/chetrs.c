@@ -48,7 +48,3 @@ LAPACK_KERNEL FBR_EXPORT void chetrs_(char *uplo, int *n, int *nrhs, float _Comp
     }
 }
 
-FBR_EXPORT void chetrs(char *uplo, int *n, int *nrhs, float _Complex *A, int *lda,
-    int *ipiv, float _Complex *B, int *ldb, int *info) {
-    chetrs_(uplo, n, nrhs, A, lda, ipiv, B, ldb, info);
-}

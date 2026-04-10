@@ -3,9 +3,9 @@
 
 /* DGGHRD - Reduce (A,B) to Hessenberg-triangular form using Givens rotations.
    Q^T * A * Z = H (upper Hessenberg), Q^T * B * Z = T (upper triangular). */
-LAPACK_KERNEL FBR_EXPORT void dgghrd_(char *compq, char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr, double *A,
-                                      int *lda_ptr, double *B, int *ldb_ptr, double *Q, int *ldq_ptr, double *Z,
-                                      int *ldz_ptr, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dgghrd_(const char *compq, const char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
+                                      double *A, int *lda_ptr, double *B, int *ldb_ptr, double *Q, int *ldq_ptr,
+                                      double *Z, int *ldz_ptr, int *info) {
     if (!n_ptr || !info)
         return;
     int n = *n_ptr;
@@ -104,10 +104,4 @@ LAPACK_KERNEL FBR_EXPORT void dgghrd_(char *compq, char *compz, int *n_ptr, int 
             }
         }
     }
-}
-
-FBR_EXPORT void dgghrd(char *compq, char *compz, int *n, int *ilo, int *ihi,
-    double *A, int *lda, double *B, int *ldb, double *Q, int *ldq, double *Z, int *ldz,
-    int *info) {
-    dgghrd_(compq, compz, n, ilo, ihi, A, lda, B, ldb, Q, ldq, Z, ldz, info);
 }

@@ -33,7 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void zhetrf_(char *uplo, int *n, double _Complex *A, in
     (void)work; (void)lwork;
 }
 
-FBR_EXPORT void zhetrf(char *uplo, int *n, double _Complex *A, int *lda,
-    int *ipiv, double _Complex *work, int *lwork, int *info) {
-    zhetrf_(uplo, n, A, lda, ipiv, work, lwork, info);
-}

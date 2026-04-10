@@ -28,5 +28,3 @@ LAPACK_AUX FBR_EXPORT void zbase_(int *n, double *a, int *lda, int *info) {
     }
   }
 }
-
-

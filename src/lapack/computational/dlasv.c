@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasv_(int *n, double *d, double *e, double *u, in
       sn[i] = 0.0;
   }
 }
-
-

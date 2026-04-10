@@ -2,8 +2,6 @@
  * Computes nb columns of A[:,offset:n] in the pivoted QR factorization. */
 #include <blas_reference.h>
 
-extern void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau);
-
 LAPACK_KERNEL FBR_EXPORT void slaqps_(int *m, int *n, int *offset, int *nb, int *kb,
     float *a, int *lda, int *jpvt, float *tau,
     float *vn1, float *vn2, float *auxv, float *f, int *ldf)

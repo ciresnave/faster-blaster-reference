@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlarog_(double *x, double *y, double *c, double *s) {
     *s = (*y) / r;
   }
 }
-
-

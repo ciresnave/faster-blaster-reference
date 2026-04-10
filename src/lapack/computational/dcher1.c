@@ -32,5 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void dcher1_(char *uplo, int *n, double *alpha, double 
     }
   }
 }
-
-

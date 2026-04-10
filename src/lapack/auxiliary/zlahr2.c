@@ -67,5 +67,3 @@ LAPACK_AUX FBR_EXPORT void zlahr2_(int *m, int *n, int *nb, double *a, int *lda,
     }
   }
 }
-
-

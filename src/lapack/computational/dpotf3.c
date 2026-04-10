@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotf3_(const char *uplo, const int *n, double *A,
   int lda_val = *lda;
   dpotrf_(uplo, &n_val, A, &lda_val, info);
 }
-
-

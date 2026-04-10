@@ -1,0 +1,14 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 264: test_chegv_basic
+1/3 Test #264: test_chegv_basic .................   Passed    0.04 sec
+    Start 265: test_chegvd_basic
+2/3 Test #265: test_chegvd_basic ................   Passed    0.04 sec
+    Start 266: test_chegvx_basic
+3/3 Test #266: test_chegvx_basic ................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Label Time Summary:
+lapack_auxiliary    =   0.12 sec*proc (3 tests)
+
+Total Test time (real) =   0.30 sec

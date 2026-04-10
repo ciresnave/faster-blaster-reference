@@ -175,5 +175,3 @@ FBR_EXPORT void dgeqrf_(int *m, int *n, double *a, int *lda, double *tau, double
 /* ============================================================================
  * ORMQR/UNMQR - Apply Q from QR factorization (STUBS)
  * ============================================================================ */
-
-

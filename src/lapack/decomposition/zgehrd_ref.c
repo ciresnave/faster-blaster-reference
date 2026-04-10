@@ -108,5 +108,3 @@ int zgehrd_ref(int n, int ilo, int ihi, double _Complex *a, int lda,
 
     return 0;
 }
-
-

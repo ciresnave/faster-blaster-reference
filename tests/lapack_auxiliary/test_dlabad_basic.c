@@ -1,24 +1,56 @@
-/* Test for dlabad_ - smoke test (n=0 quick-return) */
+/* Tests for dlabad_ */
 #include "../test_common.h"
-#include <stdio.h>
+#include <float.h>
 
 extern void dlabad_(double *small, double *large);
 
-static void test_dlabad_basic(void) {
-    TEST_SUITE("dlabad_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+static void test_dlabad_no_adjustment(void) {
+    TEST_SUITE("dlabad_ unchanged path");
+    TEST_CASE("Leaves normal IEEE bounds unchanged");
     {
-    double small[1] = {0.0};
-    double large[1] = {0.0};
-        dlabad_(small, large);
-    /* BLAS op, verify no crash */
-    ASSERT_TRUE(1, "dlabad_ smoke test (n=0)");
+        double small = DBL_MIN;
+        double large = DBL_MAX;
+
+        dlabad_(&small, &large);
+
+        ASSERT_EQ_DBL(small, DBL_MIN, 0.0, "small unchanged");
+        ASSERT_EQ_DBL(large, DBL_MAX, 0.0, "large unchanged");
+    }
+}
+
+static void test_dlabad_does_not_clamp_small_when_exponent_range_is_ordinary(void) {
+    TEST_SUITE("dlabad_ no implicit clamping");
+    TEST_CASE("Leaves tiny finite values alone when exponent range test does not trigger");
+    {
+        double small = 1.0e-320;
+        double large = 1.0;
+
+        dlabad_(&small, &large);
+
+        ASSERT_EQ_DBL(small, 1.0e-320, 0.0, "small preserved");
+        ASSERT_EQ_DBL(large, 1.0, 0.0, "large preserved");
+    }
+}
+
+static void test_dlabad_adjustment(void) {
+    TEST_SUITE("dlabad_ adjusted path");
+    TEST_CASE("Applies square-root scaling when large has huge exponent range");
+    {
+        double small = 1.0e-300;
+        double large = __builtin_inf();
+
+        dlabad_(&small, &large);
+
+        ASSERT_EQ_DBL(small, 1.0e-150, 1.0e-12, "small square-rooted");
+        ASSERT_TRUE(large > DBL_MAX * 0.5, "large remains huge after square root");
     }
 }
 
 int main(void) {
     srand(42);
-    test_dlabad_basic();
+    test_dlabad_no_adjustment();
+    test_dlabad_does_not_clamp_small_when_exponent_range_is_ordinary();
+    test_dlabad_adjustment();
     print_test_summary("dlabad_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,18 +1,41 @@
-/* sgerqf - RQ factorization of general single-precision matrix
- * Delegates to sgerqf_ref internal implementation.
- */
 #include <blas_reference.h>
 
-extern int sgerqf_ref(int m, int n, float *a, int lda, float *tau);
+extern void sgerq2_(int *m, int *n, float *a, int *lda, float *tau, float *work, int *info);
 
 LAPACK_KERNEL FBR_EXPORT void sgerqf_(int *m, int *n, float *a, int *lda,
                            float *tau, float *work, int *lwork, int *info) {
-    (void)work; (void)lwork;
-    if (!m || !n || !info) return;
-    *info = sgerqf_ref(*m, *n, a, *lda, tau);
-}
+    int minmn;
 
-FBR_EXPORT void sgerqf(int *m, int *n, float *a, int *lda,
-            float *tau, float *work, int *lwork, int *info) {
-    sgerqf_(m, n, a, lda, tau, work, lwork, info);
+    if (!m || !n || !lda || !info) {
+        return;
+    }
+
+    *info = 0;
+    if (*m < 0) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0) {
+        *info = -2;
+        return;
+    }
+    if (*lda < ((*m > 0) ? *m : 1)) {
+        *info = -4;
+        return;
+    }
+
+    minmn = (*m < *n) ? *m : *n;
+    if (work && lwork && *lwork == -1) {
+        work[0] = (float)((minmn > 0) ? minmn : 1);
+        return;
+    }
+
+    if (*m == 0 || *n == 0) {
+        return;
+    }
+    if (!a || (minmn > 0 && !tau)) {
+        return;
+    }
+
+    sgerq2_(m, n, a, lda, tau, work, info);
 }

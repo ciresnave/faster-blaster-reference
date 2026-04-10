@@ -84,5 +84,3 @@ LAPACK_KERNEL FBR_EXPORT void dgejp_(int *m, int *n, double *a, int *lda, int *p
 
   free(norms);
 }
-
-

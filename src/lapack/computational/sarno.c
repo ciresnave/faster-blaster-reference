@@ -49,5 +49,3 @@ LAPACK_KERNEL FBR_EXPORT void sarno_(int *n, float *a, int *lda, float *arn, flo
     arn[0] = *arnorm;
   }
 }
-
-

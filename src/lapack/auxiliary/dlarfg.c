@@ -72,5 +72,3 @@ void dlarfg_ref(int n, double *alpha, double *x, int incx, double *tau) {
     /* Set alpha to beta */
     *alpha = beta;
 }
-
-

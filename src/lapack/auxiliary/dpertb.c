@@ -26,5 +26,3 @@ LAPACK_AUX FBR_EXPORT void dpertb_(int *n, double *d, double *e, double *sep,
 
   *bound = eps * tnorm / ((*sep > eps) ? *sep : eps);
 }
-
-

@@ -62,5 +62,3 @@ int sgeev_ref(char jobvl, char jobvr, int n, float *a, int lda, float *wr, float
 
     return 0;
 }
-
-

@@ -92,5 +92,3 @@ int sgetrf_ref(int m, int n, float *a, int lda, int *ipiv) {
 
     return info;
 }
-
-

@@ -60,5 +60,3 @@ LAPACK_KERNEL FBR_EXPORT void dgetrf_(int *m, int *n, double *A, int *lda, int *
     }
   }
 }
-
-

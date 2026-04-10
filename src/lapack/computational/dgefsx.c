@@ -41,5 +41,3 @@ LAPACK_KERNEL FBR_EXPORT void dgefsx_(char *fact, char *trans, int *n, int *nrhs
   *rcond = 1.0;
   *info = 0;
 }
-
-

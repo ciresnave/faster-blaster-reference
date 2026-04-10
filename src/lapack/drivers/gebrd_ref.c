@@ -441,14 +441,5 @@ FBR_EXPORT void zgebrd_(int *m, int *n, double *a, int *lda, double *d, double *
     *info = -1;
 }
 
-/* dgebrd: no-underscore C alias for Fortran-convention dgebrd_ */
-FBR_EXPORT void dgebrd(int *m, int *n, double *a, int *lda, double *d, double *e,
-             double *tauq, double *taup, double *work, int *lwork, int *info) {
-    dgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
-}
-
-/* sgebrd: no-underscore C alias for Fortran-convention sgebrd_ */
-FBR_EXPORT void sgebrd(int *m, int *n, float *a, int *lda, float *d, float *e,
-             float *tauq, float *taup, float *work, int *lwork, int *info) {
-    sgebrd_(m, n, a, lda, d, e, tauq, taup, work, lwork, info);
-}
+/* dgebrd: alias removed - faster-blaster generates dgebrd at load time */
+/* sgebrd: alias removed - faster-blaster generates sgebrd at load time */

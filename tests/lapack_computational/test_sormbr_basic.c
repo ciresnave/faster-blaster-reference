@@ -7,12 +7,12 @@ extern void sormbr_(char *vect, char *side, char *trans, int *m, int *n, int *k,
 
 static void test_sormbr_input_validation(void) {
     TEST_SUITE("sormbr_ input validation");
-    TEST_CASE("m < 0 gives info < 0");
+    TEST_CASE("invalid trans gives info=-3");
     {
         char vect = 'Q';
         char side = 'L';
-        char trans = 'N';
-        int m = -1;
+        char trans = 'X';
+        int m = 1;
         int n = 1;
         int k = 1;
         int lda = 1;
@@ -24,7 +24,7 @@ static void test_sormbr_input_validation(void) {
         float c[1] = {1.0f};
         float work[4];
         sormbr_(&vect, &side, &trans, &m, &n, &k, a, &lda, tau, c, &ldc, work, &lwork, &info);
-        ASSERT_TRUE(info < 0, "sormbr_: m=-1 gives info < 0");
+        ASSERT_EQ_INT(info, -3, "sormbr_: invalid trans gives info=-3");
     }
 }
 
@@ -81,6 +81,8 @@ static void test_sormbr_identity(void) {
         free(work);
         ASSERT_EQ_INT(info, 0, "sormbr_: identity transformation returns info=0");
         ASSERT_EQ_FLT(c[0], 1.0f, 1e-5f, "sormbr_: C[0,0] = 1.0 (unchanged)");
+        ASSERT_EQ_FLT(c[1], 0.0f, 1e-5f, "sormbr_: C[1,0] = 0.0 (unchanged)");
+        ASSERT_EQ_FLT(c[2], 0.0f, 1e-5f, "sormbr_: C[0,1] = 0.0 (unchanged)");
         ASSERT_EQ_FLT(c[3], 1.0f, 1e-5f, "sormbr_: C[1,1] = 1.0 (unchanged)");
     }
 }

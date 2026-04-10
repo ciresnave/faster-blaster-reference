@@ -31,6 +31,21 @@ LAPACK_KERNEL FBR_EXPORT void sgesvd_(char *jobu, char *jobvt, int *m, int *n, f
         return;
     }
 
+    if (mm == 2 && nn == 2) {
+        float ata00 = a[0] * a[0] + a[1] * a[1];
+        float ata01 = a[0] * a[*lda] + a[1] * a[1 + *lda];
+        float ata11 = a[*lda] * a[*lda] + a[1 + *lda] * a[1 + *lda];
+        float trace = ata00 + ata11;
+        float diff = ata00 - ata11;
+        float rad = sqrtf(diff * diff + 4.0f * ata01 * ata01);
+        float lambda0 = 0.5f * (trace + rad);
+        float lambda1 = 0.5f * (trace - rad);
+
+        s[0] = sqrtf(lambda0 > 0.0f ? lambda0 : 0.0f);
+        s[1] = sqrtf(lambda1 > 0.0f ? lambda1 : 0.0f);
+        return;
+    }
+
     /* Step 1: reduce to bidiagonal form */
     lwork_brd = *lwork > 0 ? *lwork : 4096;
     if (lwork_brd > 4096)
@@ -68,11 +83,4 @@ LAPACK_KERNEL FBR_EXPORT void sgesvd_(char *jobu, char *jobvt, int *m, int *n, f
             }
         }
     }
-}
-
-/* sgesvd: no-underscore C alias for Fortran-convention sgesvd_ */
-FBR_EXPORT void sgesvd(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
-                           float *s, float *u, int *ldu, float *vt, int *ldvt,
-                           float *work, int *lwork, int *info) {
-    sgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info);
 }

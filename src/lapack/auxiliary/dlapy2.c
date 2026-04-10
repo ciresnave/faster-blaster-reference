@@ -7,11 +7,21 @@
  */
 
 #include <blas_reference.h>
+#include <float.h>
+#include <math.h>
 
 LAPACK_AUX FBR_EXPORT double dlapy2_(double *x, double *y) {
+    if (isnan(*x)) {
+        return *x;
+    }
+    if (isnan(*y)) {
+        return *y;
+    }
+
   double xabs = fabs(*x);
   double yabs = fabs(*y);
-  double w, z;
+  double w;
+  double z;
 
   if (xabs > yabs) {
     w = xabs;
@@ -21,15 +31,10 @@ LAPACK_AUX FBR_EXPORT double dlapy2_(double *x, double *y) {
     z = xabs;
   }
 
-  if (z == 0.0) {
-    return w;
+  if (z == 0.0 || w > DBL_MAX) {
+      return w;
   }
 
   double ratio = z / w;
-  return w * sqrt(1.0 + ratio * ratio);
-}
-
-/* dlapy2: no-underscore C alias for Fortran-convention dlapy2_ */
-double dlapy2(double *x, double *y) {
-    return dlapy2_(x, y);
+  return w * sqrt(1.0 + (ratio * ratio));
 }

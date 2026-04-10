@@ -20,85 +20,139 @@ LAPACK_KERNEL FBR_EXPORT void dlasr_(const char *side, const char *pivot, const 
   int m_val = *m;
   int n_val = *n;
   int lda_val = *lda;
+  char side_val = side[0];
+  char pivot_val = pivot[0];
+  char direct_val = direct[0];
 
-  if (side[0] == 'L') {
-    /* Apply rotations from left (to rows) */
-    int istart, iend, iinc;
-    if (direct[0] == 'F') {
-      istart = 0;
-      iend = m_val - 1;
-      iinc = 1;
-    } else {
-      istart = m_val - 2;
-      iend = 0;
-      iinc = -1;
-    }
-
-    for (int i = istart; (iinc > 0) ? (i < iend) : (i > iend); i += iinc) {
-      int i1, i2;
-      if (pivot[0] == 'V') {
-        i1 = i;
-        i2 = i + 1;
-      } else if (pivot[0] == 'T') {
-        i1 = 0;
-        i2 = i + 1;
-      } else {
-        i1 = i;
-        i2 = m_val - 1;
-      }
-
-      double ci = c[i];
-      double si = s[i];
-
-      for (int j = 0; j < n_val; j++) {
-        double tmp1 = ci * a[i1 + j * lda_val] + si * a[i2 + j * lda_val];
-        double tmp2 = -si * a[i1 + j * lda_val] + ci * a[i2 + j * lda_val];
-        a[i1 + j * lda_val] = tmp1;
-        a[i2 + j * lda_val] = tmp2;
-      }
-    }
-  } else {
-    /* Apply rotations from right (to columns) */
-    int jstart, jend, jinc;
-    if (direct[0] == 'F') {
-      jstart = 0;
-      jend = n_val - 1;
-      jinc = 1;
-    } else {
-      jstart = n_val - 2;
-      jend = 0;
-      jinc = -1;
-    }
-
-    for (int j = jstart; (jinc > 0) ? (j < jend) : (j > jend); j += jinc) {
-      int j1, j2;
-      if (pivot[0] == 'V') {
-        j1 = j;
-        j2 = j + 1;
-      } else if (pivot[0] == 'T') {
-        j1 = 0;
-        j2 = j + 1;
-      } else {
-        j1 = j;
-        j2 = n_val - 1;
-      }
-
-      double cj = c[j];
-      double sj = s[j];
-
-      for (int i = 0; i < m_val; i++) {
-        double tmp1 = cj * a[i + j1 * lda_val] + sj * a[i + j2 * lda_val];
-        double tmp2 = -sj * a[i + j1 * lda_val] + cj * a[i + j2 * lda_val];
-        a[i + j1 * lda_val] = tmp1;
-        a[i + j2 * lda_val] = tmp2;
-      }
-    }
+  if (m_val <= 0 || n_val <= 0) {
+      return;
   }
-}
 
-/* dlasr: no-underscore C alias for Fortran-convention dlasr_ */
-FBR_EXPORT void dlasr(const char *side, const char *pivot, const char *direct,
-            const int *m, const int *n, const double *c, const double *s,
-            double *a, const int *lda) {
-    dlasr_(side, pivot, direct, m, n, c, s, a, lda);
+  if (side_val == 'L') {
+      if (m_val <= 1) {
+          return;
+      }
+
+      if (direct_val == 'F') {
+          for (int i = 0; i < m_val - 1; ++i) {
+              int i1;
+              int i2;
+
+              if (pivot_val == 'V') {
+                  i1 = i;
+                  i2 = i + 1;
+              } else if (pivot_val == 'T') {
+                  i1 = 0;
+                  i2 = i + 1;
+              } else if (pivot_val == 'B') {
+                  i1 = i;
+                  i2 = m_val - 1;
+              } else {
+                  return;
+              }
+
+              for (int j = 0; j < n_val; ++j) {
+                  int idx1 = i1 + (j * lda_val);
+                  int idx2 = i2 + (j * lda_val);
+                  double a1 = a[idx1];
+                  double a2 = a[idx2];
+                  a[idx1] = (c[i] * a1) + (s[i] * a2);
+                  a[idx2] = (c[i] * a2) - (s[i] * a1);
+              }
+          }
+      } else if (direct_val == 'B') {
+          for (int i = m_val - 2; i >= 0; --i) {
+              int i1;
+              int i2;
+
+              if (pivot_val == 'V') {
+                  i1 = i;
+                  i2 = i + 1;
+              } else if (pivot_val == 'T') {
+                  i1 = 0;
+                  i2 = i + 1;
+              } else if (pivot_val == 'B') {
+                  i1 = i;
+                  i2 = m_val - 1;
+              } else {
+                  return;
+              }
+
+              for (int j = 0; j < n_val; ++j) {
+                  int idx1 = i1 + (j * lda_val);
+                  int idx2 = i2 + (j * lda_val);
+                  double a1 = a[idx1];
+                  double a2 = a[idx2];
+                  a[idx1] = (c[i] * a1) + (s[i] * a2);
+                  a[idx2] = (c[i] * a2) - (s[i] * a1);
+              }
+          }
+      }
+
+      return;
+  }
+
+  if (side_val != 'R') {
+      return;
+  }
+
+  if (n_val <= 1) {
+      return;
+  }
+
+  if (direct_val == 'F') {
+      for (int j = 0; j < n_val - 1; ++j) {
+          int j1;
+          int j2;
+
+          if (pivot_val == 'V') {
+              j1 = j;
+              j2 = j + 1;
+          } else if (pivot_val == 'T') {
+              j1 = 0;
+              j2 = j + 1;
+          } else if (pivot_val == 'B') {
+              j1 = j;
+              j2 = n_val - 1;
+          } else {
+              return;
+          }
+
+          for (int i = 0; i < m_val; ++i) {
+              int idx1 = i + (j1 * lda_val);
+              int idx2 = i + (j2 * lda_val);
+              double a1 = a[idx1];
+              double a2 = a[idx2];
+              a[idx1] = (c[j] * a1) + (s[j] * a2);
+              a[idx2] = (c[j] * a2) - (s[j] * a1);
+          }
+      }
+  } else if (direct_val == 'B') {
+      for (int j = n_val - 2; j >= 0; --j) {
+          int j1;
+          int j2;
+
+          if (pivot_val == 'V') {
+              j1 = j;
+              j2 = j + 1;
+          } else if (pivot_val == 'T') {
+              j1 = 0;
+              j2 = j + 1;
+          } else if (pivot_val == 'B') {
+              j1 = j;
+              j2 = n_val - 1;
+          } else {
+              return;
+          }
+
+          for (int i = 0; i < m_val; ++i) {
+              int idx1 = i + (j1 * lda_val);
+              int idx2 = i + (j2 * lda_val);
+              double a1 = a[idx1];
+              double a2 = a[idx2];
+              a[idx1] = (c[j] * a1) + (s[j] * a2);
+              a[idx2] = (c[j] * a2) - (s[j] * a1);
+          }
+      }
+  }
 }

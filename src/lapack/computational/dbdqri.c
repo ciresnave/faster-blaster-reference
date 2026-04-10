@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void dbdqri_(int *n, double *d, double *e, double *u, i
   }
   *info = 0;
 }
-
-

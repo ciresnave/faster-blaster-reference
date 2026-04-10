@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT void dlancb_(char *norm, int *n, int *kl, int *ku, double 
     }
   }
 }
-
-

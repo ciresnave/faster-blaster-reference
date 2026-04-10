@@ -39,7 +39,3 @@ LAPACK_KERNEL FBR_EXPORT void zpbequ_(const char *uplo, const int *n, const int 
     *scond = (smax > (double)0) ? sqrt(smin / smax) : (double)0;
 }
 
-FBR_EXPORT void zpbequ(const char *uplo, const int *n, const int *kd,
-        const double _Complex *ab, const int *ldab, double *s, double *scond, double *amax, int *info) {
-    zpbequ_(uplo, n, kd, ab, ldab, s, scond, amax, info);
-}

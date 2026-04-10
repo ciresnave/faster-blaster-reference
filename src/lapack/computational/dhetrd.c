@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dhetrd_(const char *uplo, int *n, double *a, int *
     }
   }
 }
-
-

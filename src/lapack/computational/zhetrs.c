@@ -38,7 +38,3 @@ LAPACK_KERNEL FBR_EXPORT void zhetrs_(char *uplo, int *n, int *nrhs, double _Com
     }
 }
 
-FBR_EXPORT void zhetrs(char *uplo, int *n, int *nrhs, double _Complex *A, int *lda,
-    int *ipiv, double _Complex *B, int *ldb, int *info) {
-    zhetrs_(uplo, n, nrhs, A, lda, ipiv, B, ldb, info);
-}

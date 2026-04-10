@@ -5,91 +5,55 @@
  * @file csyr2k.c
  * @brief CSYR2K - Complex Symmetric Rank-2K Update
  * C := alpha*A*B**T + alpha*B*A**T + beta*C
- * or C := alpha*A**T*B + alpha*B**T*A + beta*C  */
-BLAS_L3_KERNEL
-void csyr2k_ref(char uplo, char trans, int n, int k, float_complex alpha, float_complex *a, int lda,
-             float_complex *b, int ldb, float_complex beta, float_complex *c, int ldc) {
-    if (!a || !b || !c || n <= 0)
-        return;
-    if ((beta == ((1.0f + 1.0fi * 0.0f)) && (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f)) || k == 0)
-        return;
-    int upper = (uplo == 'U' || uplo == 'u');
-    int notrans = (trans == 'N' || trans == 'n'); // Scale C by beta
-    if (__real__(beta) == 0.0f && __imag__(beta) == 0.0f) {
-        for (int j = 0; j < n; j++) {
-            if (upper) {
-                for (int i = 0; i <= j; i++)
-                    c[i + j * (ldc)] = (0.0f + 1.0fi * 0.0f);
-            } else {
-                for (int i = j; i < n; i++)
-                    c[i + j * (ldc)] = (0.0f + 1.0fi * 0.0f);
-            }
-        }
-    } else if (beta != ((1.0f + 1.0fi * 0.0f))) {
-        for (int j = 0; j < n; j++) {
-            if (upper) {
-                for (int i = 0; i <= j; i++)
-                    c[i + j * (ldc)] *= beta;
-            } else {
-                for (int i = j; i < n; i++)
-                    c[i + j * (ldc)] *= beta;
-            }
-        }
+ * or C := alpha*A**T*B + alpha*B**T*A + beta*C
+ */
+
+static float_complex syr2k_term1_f(const float_complex *a, int lda, const float_complex *b, int ldb, char trans,
+                                   int row, int col, int index) {
+    if (trans == 'N' || trans == 'n') {
+        return a[row + (index * lda)] * b[col + (index * ldb)];
     }
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f)
+
+    return a[index + (row * lda)] * b[index + (col * ldb)];
+}
+
+static float_complex syr2k_term2_f(const float_complex *a, int lda, const float_complex *b, int ldb, char trans,
+                                   int row, int col, int index) {
+    if (trans == 'N' || trans == 'n') {
+        return b[row + (index * ldb)] * a[col + (index * lda)];
+    }
+
+    return b[index + (row * ldb)] * a[index + (col * lda)];
+}
+
+BLAS_L3_KERNEL void csyr2k_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a,
+                               int lda, const float_complex *b, int ldb, float_complex beta, float_complex *c,
+                               int ldc) {
+    int upper;
+
+    if (!a || !b || !c || n <= 0) {
         return;
-    if (notrans) { // C := alpha*A*B**T + alpha*B*A**T + beta*C
-        if (upper) {
-            for (int j = 0; j < n; j++) {
-                for (int i = 0; i <= j; i++) {
-                    float_complex temp1 = (0.0f + 1.0fi * 0.0f);
-                    float_complex temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (int l = 0; l < k; l++) {
-                        temp1 += a[i + l * (lda)] * b[j + l * (ldb)];
-                        temp2 += b[i + l * (ldb)] * a[j + l * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp1 + alpha * temp2;
-                }
+    }
+
+    if (alpha == csetf(0.0F, 0.0F) && beta == csetf(1.0F, 0.0F)) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        int row_start = upper ? 0 : col;
+        int row_end = upper ? col : (n - 1);
+
+        for (int row = row_start; row <= row_end; ++row) {
+            float_complex sum = csetf(0.0F, 0.0F);
+
+            for (int index = 0; index < k; ++index) {
+                sum += syr2k_term1_f(a, lda, b, ldb, trans, row, col, index);
+                sum += syr2k_term2_f(a, lda, b, ldb, trans, row, col, index);
             }
-        } else {
-            for (int j = 0; j < n; j++) {
-                for (int i = j; i < n; i++) {
-                    float_complex temp1 = (0.0f + 1.0fi * 0.0f);
-                    float_complex temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (int l = 0; l < k; l++) {
-                        temp1 += a[i + l * (lda)] * b[j + l * (ldb)];
-                        temp2 += b[i + l * (ldb)] * a[j + l * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp1 + alpha * temp2;
-                }
-            }
-        }
-    } else { // C := alpha*A**T*B + alpha*B**T*A + beta*C
-        if (upper) {
-            for (int j = 0; j < n; j++) {
-                for (int i = 0; i <= j; i++) {
-                    float_complex temp1 = (0.0f + 1.0fi * 0.0f);
-                    float_complex temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (int l = 0; l < k; l++) {
-                        temp1 += a[l + i * (lda)] * b[l + j * (ldb)];
-                        temp2 += b[l + i * (ldb)] * a[l + j * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp1 + alpha * temp2;
-                }
-            }
-        } else {
-            for (int j = 0; j < n; j++) {
-                for (int i = j; i < n; i++) {
-                    float_complex temp1 = (0.0f + 1.0fi * 0.0f);
-                    float_complex temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (int l = 0; l < k; l++) {
-                        temp1 += a[l + i * (lda)] * b[l + j * (ldb)];
-                        temp2 += b[l + i * (ldb)] * a[l + j * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp1 + alpha * temp2;
-                }
-            }
+
+            c[row + (col * ldc)] = (alpha * sum) + (beta * c[row + (col * ldc)]);
         }
     }
 }
-

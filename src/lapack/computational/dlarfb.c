@@ -152,8 +152,3 @@ LAPACK_KERNEL FBR_EXPORT void dlarfb_(char *side, char *trans, char *direct, cha
             }
     }
 }
-
-FBR_EXPORT void dlarfb(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *v, int *ldv,
-                       double *t, int *ldt, double *c, int *ldc, double *work, int *ldwork) {
-    dlarfb_(side, trans, direct, storev, m, n, k, v, ldv, t, ldt, c, ldc, work, ldwork);
-}

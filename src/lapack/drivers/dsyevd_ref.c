@@ -70,5 +70,3 @@ int dsyevd_ref(char jobz, char uplo, int n, double *a, int lda, double *w, doubl
 
     return 0;
 }
-
-

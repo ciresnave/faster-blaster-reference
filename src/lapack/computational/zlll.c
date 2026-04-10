@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zlll_(char *jobvl, char *jobvr, int *n, double_com
   if (info)
     *info = 0;
 }
-
-

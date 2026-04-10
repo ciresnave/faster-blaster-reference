@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void dtrevc_(char *side, char *howmny, int *select, int
     (void)side; (void)howmny; (void)select; (void)t; (void)ldt; (void)mm; (void)work;
 }
 
-FBR_EXPORT void dtrevc(char *side, char *howmny, int *select, int *n,
-    const double *t, int *ldt, double *vl, int *ldvl, double *vr, int *ldvr,
-    int *mm, int *m, double *work, int *info) {
-    dtrevc_(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, work, info);
-}

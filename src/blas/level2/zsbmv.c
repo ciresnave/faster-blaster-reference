@@ -4,84 +4,70 @@
  * y := alpha*A*x + beta*y where A is symmetric banded
  */
 
-#include <blas_complex.h>
 #include <blas_reference.h>
 
-
-/**
- * Complex double precision symmetric banded matrix-vector multiply
- */
-__attribute__((noinline)) void zsbmv_ref(char uplo, int n, int k, double_complex alpha, const double_complex *a,
-                                         int lda, const double_complex *x, int incx, double_complex beta,
-                                         double_complex *y, int incy) {
-    if (n <= 0)
-        return;
-
-    if ((__real__(beta) == 1.0 && __imag__(beta) == 0.0) && (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0))
-        return;
-
-    int upper = (uplo == 'U' || uplo == 'u');
-    int kx = (incx > 0) ? 0 : (n - 1) * (-incx);
-    int ky = (incy > 0) ? 0 : (n - 1) * (-incy);
-
-    // Scale y by beta
-    if (__real__(beta) == 0.0 && __imag__(beta) == 0.0) {
-        int iy = ky;
-        for (int i = 0; i < n; i++) {
-            __real__(y[iy]) = 0.0;
-            __imag__(y[iy]) = 0.0;
-            iy += incy;
+static double_complex symmetric_banded_entry_d(const double_complex *a, int lda, int k, int upper, int row, int col) {
+    if (upper) {
+        if (row <= col && (col - row) <= k) {
+            return a[(k + row - col) + (col * lda)];
         }
-    } else if (!(__real__(beta) == 1.0 && __imag__(beta) == 0.0)) {
-        int iy = ky;
-        for (int i = 0; i < n; i++) {
-            y[iy] = y[iy] * beta;
-            iy += incy;
+        if (row > col && (row - col) <= k) {
+            return a[(k + col - row) + (row * lda)];
+        }
+    } else {
+        if (row >= col && (row - col) <= k) {
+            return a[(row - col) + (col * lda)];
+        }
+        if (row < col && (col - row) <= k) {
+            return a[(col - row) + (row * lda)];
         }
     }
 
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)
-        return;
+    return cset(0.0, 0.0);
+}
 
-    if (upper) {
-        int jx = kx;
-        int jy = ky;
-        for (int j = 0; j < n; j++) {
-            double_complex temp1 = alpha * x[jx];
-            double_complex temp2 = (double_complex){0.0, 0.0};
-            int m = (k < j) ? k : j;
-            int ix = jx - (m * incx);
-            int iy = jy - (m * incy);
-            for (int i = j - m; i < j; i++) {
-                y[iy] = y[iy] + temp1 * a[k + i - j + (j * lda)];
-                temp2 = temp2 + a[k + i - j + (j * lda)] * x[ix];
-                ix += incx;
-                iy += incy;
-            }
-            y[jy] = y[jy] + temp1 * a[k + (j * lda)] + alpha * temp2;
-            jx += incx;
-            jy += incy;
+BLAS_L2_KERNEL void zsbmv_ref(char uplo, int n, int k, double_complex alpha, const double_complex *a, int lda,
+                              const double_complex *x, int incx, double_complex beta, double_complex *y, int incy) {
+    int upper;
+    int x_start;
+    int y_start;
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0 || incy == 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
+    for (int row = 0; row < n; ++row) {
+        int y_index = y_start + (row * incy);
+
+        if (creal(beta) == 0.0 && cimag(beta) == 0.0) {
+            y[y_index] = cset(0.0, 0.0);
+        } else if (creal(beta) != 1.0 || cimag(beta) != 0.0) {
+            y[y_index] *= beta;
         }
-    } else {
-        int jx = kx;
-        int jy = ky;
-        for (int j = 0; j < n; j++) {
-            double_complex temp1 = alpha * x[jx];
-            double_complex temp2 = (double_complex){0.0, 0.0};
-            y[jy] = y[jy] + temp1 * a[0 + (j * lda)];
-            int m = ((n - j - 1) < k) ? (n - j - 1) : k;
-            int ix = jx + incx;
-            int iy = jy + incy;
-            for (int i = 1; i <= m; i++) {
-                y[iy] = y[iy] + temp1 * a[i + (j * lda)];
-                temp2 = temp2 + a[i + (j * lda)] * x[ix];
-                ix += incx;
-                iy += incy;
-            }
-            y[jy] = y[jy] + alpha * temp2;
-            jx += incx;
-            jy += incy;
+    }
+
+    if (creal(alpha) == 0.0 && cimag(alpha) == 0.0) {
+        return;
+    }
+
+    for (int row = 0; row < n; ++row) {
+        int col_start = (row > k) ? (row - k) : 0;
+        int col_end = ((row + k) < (n - 1)) ? (row + k) : (n - 1);
+        int y_index = y_start + (row * incy);
+        double_complex sum = cset(0.0, 0.0);
+
+        for (int col = col_start; col <= col_end; ++col) {
+            int x_index = x_start + (col * incx);
+            double_complex a_val = symmetric_banded_entry_d(a, lda, k, upper, row, col);
+
+            sum += a_val * x[x_index];
         }
+
+        y[y_index] += alpha * sum;
     }
 }
 
@@ -90,8 +76,9 @@ __attribute__((noinline)) void zsbmv_ref(char uplo, int n, int k, double_complex
  */
 void zsbmv_(char *uplo, int *n, int *k, double_complex *alpha, double_complex *a, int *lda, double_complex *x,
             int *incx, double_complex *beta, double_complex *y, int *incy) {
-    if (!uplo || !n || !k || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy)
+    if (!uplo || !n || !k || !alpha || !a || !lda || !x || !incx || !beta || !y || !incy) {
         return;
+    }
     zsbmv_ref(*uplo, *n, *k, *alpha, a, *lda, x, *incx, *beta, y, *incy);
 }
 

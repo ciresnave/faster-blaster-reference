@@ -145,5 +145,3 @@ int chetri_ref(const char *uplo, int n, float _Complex *a, int lda, const int *i
     
     return 0;
 }
-
-

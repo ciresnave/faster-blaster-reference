@@ -116,5 +116,3 @@ void dlarft_ref(char direct, char storev, int n, int k, const double *v, int ldv
         }
     }
 }
-
-

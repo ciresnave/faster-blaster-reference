@@ -20,5 +20,3 @@ LAPACK_KERNEL FBR_EXPORT void syrfs_(const char *uplo, const int *n, const int *
     berr[j] = 1e-15f;
   }
 }
-
-

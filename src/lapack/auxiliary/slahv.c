@@ -20,5 +20,3 @@ LAPACK_AUX FBR_EXPORT void slahv_(int *n, float *x, float *tau, float *c, float 
     *tau = (*s) / (1.0f + *c);
   }
 }
-
-

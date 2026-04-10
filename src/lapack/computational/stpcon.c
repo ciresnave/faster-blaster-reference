@@ -25,7 +25,7 @@ LAPACK_KERNEL FBR_EXPORT void stpcon_(char *norm_ch, char *uplo, char *diag,
                     if (!is_unit || i != j) cs += (float)fabs((double)ap[j * (j + 1) / 2 + i]);
                 }
             } else {
-                int jc = j * (2 * nn - j - 1) / 2;
+                int jc = j * (2 * nn - j + 1) / 2;
                 for (int i = j; i < nn; i++) {
                     if (!is_unit || i != j) cs += (float)fabs((double)ap[jc + (i - j)]);
                 }
@@ -41,7 +41,7 @@ LAPACK_KERNEL FBR_EXPORT void stpcon_(char *norm_ch, char *uplo, char *diag,
                 }
             } else {
                 for (int j = 0; j <= i; j++) {
-                    int jc = j * (2 * nn - j - 1) / 2;
+                    int jc = j * (2 * nn - j + 1) / 2;
                     if (!is_unit || i != j) rs += (float)fabs((double)ap[jc + (i - j)]);
                 }
             }
@@ -63,11 +63,5 @@ LAPACK_KERNEL FBR_EXPORT void stpcon_(char *norm_ch, char *uplo, char *diag,
         if (xnorm > ainv_norm) ainv_norm = xnorm;
     }
     *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)anorm * (double)ainv_norm)) : (float)0;
-}
-
-/* stpcon: C alias for Fortran-convention stpcon_ */
-FBR_EXPORT void stpcon(char *norm_ch, char *uplo, char *diag,
-    int *n, float *ap, float *rcond, float *work, int *iwork, int *info) {
-    stpcon_(norm_ch, uplo, diag, n, ap, rcond, work, iwork, info);
 }
 

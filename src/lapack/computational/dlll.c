@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void dlll_(int *m, int *n, double *a, int *lda, int *r,
   }
   *info = 0;
 }
-
-

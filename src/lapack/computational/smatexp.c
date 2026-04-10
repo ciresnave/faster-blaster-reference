@@ -21,5 +21,3 @@ LAPACK_KERNEL FBR_EXPORT void smatexp_(int *n, float *a, int *lda, float *expa, 
   }
   *info = 0;
 }
-
-

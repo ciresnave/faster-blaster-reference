@@ -1,56 +1,81 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void csygv_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                   float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static float _Complex make_cf(float real_part, float imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void test_csygv_basic(void) {
+    TEST_SUITE("csygv_ basic");
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        float _Complex a[1] = {make_cf(12.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(4.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[2] = {0.0F};
+        int info = 0;
 
-typedef float _Complex float_complex;
+        csygv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "csygv invalid itype");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Type 1 upper 1x1 returns expected eigenvalue");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        float _Complex a[1] = {make_cf(12.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(4.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[2] = {0.0F};
+        int info = -1;
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        csygv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "csygv type1 info");
+        ASSERT_EQ_FLT(w[0], 3.0F, 1.0E-5F, "csygv type1 eigenvalue");
+    }
 
-extern void csygv_();
+    TEST_CASE("Type 3 lower 1x1 returns expected eigenvalue");
+    {
+        int itype = 3;
+        char jobz = 'N';
+        char uplo = 'L';
+        int n = 1;
+        float _Complex a[1] = {make_cf(2.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(5.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[2] = {0.0F};
+        int info = -1;
 
-int main() {
+        csygv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "csygv type3 info");
+        ASSERT_EQ_FLT(w[0], 10.0F, 1.0E-5F, "csygv type3 eigenvalue");
+    }
+}
 
-    csygv_();
-    printf("csygv passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_csygv_basic();
+    print_test_summary("csygv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

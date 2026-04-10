@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void strevc_(char *side, char *howmny, int *select, int
     (void)side; (void)howmny; (void)select; (void)t; (void)ldt; (void)mm; (void)work;
 }
 
-FBR_EXPORT void strevc(char *side, char *howmny, int *select, int *n,
-    const float *t, int *ldt, float *vl, int *ldvl, float *vr, int *ldvr,
-    int *mm, int *m, float *work, int *info) {
-    strevc_(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, work, info);
-}

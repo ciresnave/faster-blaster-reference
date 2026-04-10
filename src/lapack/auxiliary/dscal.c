@@ -8,8 +8,3 @@ LAPACK_AUX FBR_EXPORT void dscal_(int *n, double *alpha, double *x, int *incx) {
     cblas_dscal(*n, *alpha, x, *incx);
 }
 
-FBR_EXPORT void dscal(int *n, double *alpha, double *x, int *incx) {
-    dscal_(n, alpha, x, incx);
-}
-
-

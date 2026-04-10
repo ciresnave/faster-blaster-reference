@@ -17,5 +17,3 @@ LAPACK_AUX FBR_EXPORT void sgrowf_(int *n, float *x, int *incx, float *y, int *i
   }
   *growth = (norm_x > 0.0f) ? norm_y / norm_x : 1.0f;
 }
-
-

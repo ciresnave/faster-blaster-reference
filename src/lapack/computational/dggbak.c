@@ -25,5 +25,3 @@ LAPACK_KERNEL FBR_EXPORT void dggbak_(const char *job, const char *side, const i
     return;
   }
 }
-
-

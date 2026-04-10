@@ -1,50 +1,29 @@
-/* zpotri - Invert triangular Cholesky factor (double complex) */
+/* zpotri - Compute inverse of complex Hermitian positive-definite matrix
+ *          from its Cholesky factorization (double complex).
+ *
+ * Algorithm: A^{-1} = (U^H U)^{-1} = U^{-1} U^{-H}   (upper)
+ *            A^{-1} = (L L^H)^{-1} = L^{-H} L^{-1}    (lower)
+ *
+ * Step 1: ZTRTRI — invert the triangular Cholesky factor in-place
+ * Step 2: ZLAUUM — form the product U^{-1}*U^{-H} or L^{-H}*L^{-1}
+ */
 #include <blas_reference.h>
 
-LAPACK_KERNEL FBR_EXPORT void zpotri_(const char *uplo, int *n, double _Complex *a, int *lda, int *info)
-{
-    int nn = *n, ldav = *lda;
+extern void ztrtri_(const char *uplo, const char *diag, int *n, double _Complex *a, int *lda, int *info);
+extern void zlauum_(char *uplo, int *n, double _Complex *a, int *lda, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void zpotri_(const char *uplo, int *n, double _Complex *a, int *lda, int *info) {
     *info = 0;
-    if (nn <= 0)
+    if (*n <= 0)
         return;
 
-    if (*uplo == 'U' || *uplo == 'u') {
-        for (int j = nn - 1; j >= 0; j--) {
-            if (creal(a[j + j * ldav]) == 0.0 && cimag(a[j + j * ldav]) == 0.0) {
-                *info = j + 1;
-                return;
-            }
-            a[j + j * ldav] = 1.0 / a[j + j * ldav];
-            double _Complex ajj = -a[j + j * ldav];
-            for (int i = 0; i < j; i++)
-                a[i + j * ldav] *= ajj;
-            for (int k = 0; k < j; k++) {
-                a[k + j * ldav] = a[k + j * ldav] / a[k + k * ldav];
-                double _Complex akj = -a[k + j * ldav];
-                for (int i = 0; i < k; i++)
-                    a[i + j * ldav] += akj * a[i + k * ldav];
-            }
-        }
-    } else {
-        for (int j = 0; j < nn; j++) {
-            if (creal(a[j + j * ldav]) == 0.0 && cimag(a[j + j * ldav]) == 0.0) {
-                *info = j + 1;
-                return;
-            }
-            a[j + j * ldav] = 1.0 / a[j + j * ldav];
-            double _Complex ajj = -a[j + j * ldav];
-            for (int i = j + 1; i < nn; i++)
-                a[i + j * ldav] *= ajj;
-            for (int k = j + 1; k < nn; k++) {
-                a[k + j * ldav] = a[k + j * ldav] / a[k + k * ldav];
-                double _Complex akj = -a[k + j * ldav];
-                for (int i = k + 1; i < nn; i++)
-                    a[i + j * ldav] += akj * a[i + k * ldav];
-            }
-        }
-    }
-}
+    /* Step 1: Invert the triangular factor in-place */
+    char diag = 'N';
+    ztrtri_(uplo, &diag, n, a, lda, info);
+    if (*info != 0)
+        return;
 
-FBR_EXPORT void zpotri(const char *uplo, int *n, double _Complex *a, int *lda, int *info) {
-    zpotri_(uplo, n, a, lda, info);
+    /* Step 2: Form A^{-1} = U^{-1}*U^{-H}  or  L^{-H}*L^{-1} */
+    char uplo_mut = *uplo;
+    zlauum_(&uplo_mut, n, a, lda, info);
 }

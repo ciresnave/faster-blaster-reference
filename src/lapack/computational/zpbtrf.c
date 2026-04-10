@@ -76,7 +76,3 @@ LAPACK_KERNEL FBR_EXPORT void zpbtrf_(const char *uplo, const int *n, const int 
     }
 }
 
-FBR_EXPORT void zpbtrf(const char *uplo, const int *n, const int *kd,
-    double _Complex *ab, const int *ldab, int *info) {
-    zpbtrf_(uplo, n, kd, ab, ldab, info);
-}

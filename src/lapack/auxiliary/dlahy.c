@@ -16,5 +16,3 @@ LAPACK_AUX FBR_EXPORT void dlahy_(int *n, double *tau, double *c, double *x, int
   }
   *info = 0;
 }
-
-

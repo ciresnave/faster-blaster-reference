@@ -4,42 +4,61 @@
 /* chpr - Hermitian packed rank-1 update (complex single) */
 BLAS_L2_KERNEL
 void chpr_(char *uplo, int *n, float *alpha, float_complex *x, int *incx, float_complex *ap) {
-    int i, j, ix, jx, kk;
-    float_complex temp;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-    if (*n == 0 || *alpha == 0.0f)
+    int upper;
+    int x_start;
+    int kk;
+
+    if (!uplo || !n || !alpha || !x || !incx || !ap)
         return;
+
+    upper = (*uplo == 'U' || *uplo == 'u');
+    if (*n <= 0 || *incx == 0 || *alpha == 0.0f)
+        return;
+
+    x_start = (*incx > 0) ? 0 : (1 - *n) * (*incx);
+
     if (upper) {
-        jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
         kk = 0;
-        for (j = 0; j < *n; j++) {
-            if (__real__(x[jx]) != 0.0f || __imag__(x[jx]) != 0.0f) {
-                temp = (*alpha) * (__real__(x[jx]) - __imag__(x[jx]) * 1.0fi);
-                ix = (*incx > 0) ? 0 : (1 - *n) * (*incx);
-                for (i = 0; i <= j; i++) {
-                    ap[kk + i] += x[ix] * temp;
-                    ix += *incx;
+        for (int col = 0; col < *n; ++col) {
+            int x_col_index = x_start + (col * (*incx));
+            float_complex x_col = x[x_col_index];
+            float_complex scale = (*alpha) * conjf(x_col);
+            int x_row_index = x_start;
+
+            for (int row = 0; row <= col; ++row) {
+                float_complex update = x[x_row_index] * scale;
+
+                if (row == col) {
+                    ap[kk + row] = csetf(crealf(ap[kk + row]) + crealf(update), 0.0f);
+                } else {
+                    ap[kk + row] += update;
                 }
-                ap[kk + j] = __real__(ap[kk + j]) + 0.0f * 1.0fi;
+                x_row_index += *incx;
             }
-            jx += *incx;
-            kk += j + 1;
+
+            kk += col + 1;
         }
     } else {
-        jx = (*incx > 0) ? 0 : (1 - *n) * (*incx);
         kk = 0;
-        for (j = 0; j < *n; j++) {
-            if (__real__(x[jx]) != 0.0f || __imag__(x[jx]) != 0.0f) {
-                temp = (*alpha) * (__real__(x[jx]) - __imag__(x[jx]) * 1.0fi);
-                ap[kk] = __real__(ap[kk]) + __real__(x[jx] * temp) + 0.0f * 1.0fi;
-                ix = jx + *incx;
-                for (i = j + 1; i < *n; i++) {
-                    ap[kk + i - j] += x[ix] * temp;
-                    ix += *incx;
+        for (int col = 0; col < *n; ++col) {
+            int x_col_index = x_start + (col * (*incx));
+            float_complex x_col = x[x_col_index];
+            float_complex scale = (*alpha) * conjf(x_col);
+            int x_row_index = x_col_index;
+
+            for (int row = col; row < *n; ++row) {
+                float_complex update = x[x_row_index] * scale;
+                int offset = row - col;
+
+                if (row == col) {
+                    ap[kk + offset] = csetf(crealf(ap[kk + offset]) + crealf(update), 0.0f);
+                } else {
+                    ap[kk + offset] += update;
                 }
+                x_row_index += *incx;
             }
-            jx += *incx;
-            kk += *n - j;
+
+            kk += *n - col;
         }
     }
 }

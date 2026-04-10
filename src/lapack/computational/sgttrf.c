@@ -11,6 +11,8 @@ LAPACK_KERNEL FBR_EXPORT void sgttrf_(const int *n, float *dl, float *d, float *
     return;
 
   /* Gaussian elimination with partial pivoting */
+  for (int i = 0; i < n_val - 2; i++)
+      du2[i] = 0.0f;
   for (int i = 0; i < n_val; i++) {
     ipiv[i] = i + 1; /* 1-based indexing */
 
@@ -39,10 +41,4 @@ LAPACK_KERNEL FBR_EXPORT void sgttrf_(const int *n, float *dl, float *d, float *
       d[i + 1] -= dl[i] * du[i];
     }
   }
-}
-
-/* sgttrf: no-underscore C alias for Fortran-convention sgttrf_ */
-FBR_EXPORT void sgttrf(const int *n, float *dl, float *d, float *du, float *du2,
-             int *ipiv, int *info) {
-    sgttrf_(n, dl, d, du, du2, ipiv, info);
 }

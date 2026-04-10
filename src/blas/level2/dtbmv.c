@@ -5,91 +5,68 @@
 
 #include <blas_reference.h>
 
-void dtbmv_ref(char uplo, char trans, char diag, int n, int k,
-               const double *A, int lda, double *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_notrans = (trans == 'N' || trans == 'n');
-    int is_unit = (diag == 'U' || diag == 'u');
-    
-    if (is_notrans) {
-        if (is_lower) {
-            int ix = 0;
-            for (int i = 0; i < n; i++) {
-                double xi = x[ix];
-                
-                int jmin = (i - k >= 0) ? i - k : 0;
-                for (int j = jmin; j < i; j++) {
-                    int idx = i - j + j * lda;
-                    xi += A[idx] * x[j * incx];
-                }
-                
-                if (!is_unit) {
-                    xi /= A[k + i * lda];
-                }
-                x[ix] = xi;
-                
-                ix += incx;
-            }
-        } else {
-            int ix = (n - 1) * incx;
-            for (int i = n - 1; i >= 0; i--) {
-                double xi = x[ix];
-                
-                int jmax = (i + k < n) ? i + k : n - 1;
-                for (int j = i + 1; j <= jmax; j++) {
-                    int idx = j - i + i * lda;
-                    xi += A[idx] * x[j * incx];
-                }
-                
-                if (!is_unit) {
-                    xi /= A[i * lda];
-                }
-                x[ix] = xi;
-                
-                ix -= incx;
-            }
+static double dtbmv_triangular_banded_entry(const double *a, int lda, int k, int is_upper, int is_unit, int row,
+                                            int col) {
+    int column_offset = col * lda;
+
+    if (row == col) {
+        if (is_unit) {
+            return 1.0;
+        }
+
+        return is_upper ? a[k + column_offset] : a[column_offset];
+    }
+
+    if (is_upper) {
+        if (row < col && (col - row) <= k) {
+            return a[(k + row - col) + column_offset];
         }
     } else {
-        if (is_lower) {
-            int ix = (n - 1) * incx;
-            for (int i = n - 1; i >= 0; i--) {
-                double xi = x[ix];
-                
-                if (!is_unit) {
-                    xi /= A[k + i * lda];
-                }
-                
-                int jmin = (i - k >= 0) ? i - k : 0;
-                for (int j = jmin; j < i; j++) {
-                    int idx = i - j + j * lda;
-                    x[j * incx] += xi * A[idx];
-                }
-                
-                x[ix] = xi;
-                ix -= incx;
-            }
-        } else {
-            int ix = 0;
-            for (int i = 0; i < n; i++) {
-                double xi = x[ix];
-                
-                if (!is_unit) {
-                    xi /= A[i * lda];
-                }
-                
-                int jmax = (i + k < n) ? i + k : n - 1;
-                for (int j = i + 1; j <= jmax; j++) {
-                    int idx = j - i + i * lda;
-                    x[j * incx] += xi * A[idx];
-                }
-                
-                x[ix] = xi;
-                ix += incx;
-            }
+        if (row > col && (row - col) <= k) {
+            return a[(row - col) + column_offset];
         }
     }
+
+    return 0.0;
 }
 
+BLAS_L2_KERNEL
+void dtbmv_ref(char uplo, char trans, char diag, int n, int k, const double *a, int lda, double *x, int incx) {
+    int is_upper;
+    int is_unit;
+    int x_start;
+    double x_copy[n];
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0) {
+        return;
+    }
+
+    is_upper = (uplo == 'U' || uplo == 'u');
+    is_unit = (diag == 'U' || diag == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        x_copy[i] = x[x_start + (i * incx)];
+    }
+
+    for (int row = 0; row < n; ++row) {
+        double sum = 0.0;
+
+        for (int col = 0; col < n; ++col) {
+            double a_val;
+
+            if (trans == 'N' || trans == 'n') {
+                a_val = dtbmv_triangular_banded_entry(a, lda, k, is_upper, is_unit, row, col);
+            } else {
+                int source_row = col;
+                int source_col = row;
+
+                a_val = dtbmv_triangular_banded_entry(a, lda, k, is_upper, is_unit, source_row, source_col);
+            }
+
+            sum += a_val * x_copy[col];
+        }
+
+        x[x_start + (row * incx)] = sum;
+    }
+}

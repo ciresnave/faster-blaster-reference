@@ -67,5 +67,3 @@ LAPACK_KERNEL FBR_EXPORT void dpmd_(int *n, double *x, int *incx, double *y, int
   /* Return distance metric (eigenvalue spread estimate) */
   *dist = vu - vl;
 }
-
-

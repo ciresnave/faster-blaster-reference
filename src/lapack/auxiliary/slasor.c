@@ -25,5 +25,3 @@ LAPACK_AUX FBR_EXPORT void slasor_(char *id, int *n, float *d, int *info) {
     }
   }
 }
-
-

@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dsytri_(const char *uplo, const int *n, double *A,
     }
   }
 }
-
-

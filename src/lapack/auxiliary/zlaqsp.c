@@ -1,31 +1,47 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-/**
- * @brief ZLAQSP - Scale a complex double symmetric packed matrix A by complex scaling.
- */
-LAPACK_AUX FBR_EXPORT void zlaqsp_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
-                        double _Complex *amax, char *equed) {
-    double thresh = 0.1;
-    int nn = *n;
-    int lda_v = *lda;
-    *equed = 'N';
-    if (cabs(*amax) == 0.0 || cabs(*scond) >= thresh)
-        return;
-    *equed = 'Y';
-    if (*uplo == 'U' || *uplo == 'u') {
-        for (int j = 0; j < nn; j++)
-            for (int i = 0; i <= j; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    } else {
-        for (int j = 0; j < nn; j++)
-            for (int i = j; i < nn; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    }
-}
+LAPACK_AUX FBR_EXPORT void zlaqsp_(char *uplo, int *n, double _Complex *ap, double *s, double *scond, double *amax,
+                                   char *equed) {
+    const double thresh = 0.1;
+    const double small = 2.2250738585072014e-308;
+    const double large = 1.7976931348623157e+308;
+    int packed_index = 0;
 
-/* zlaqsp: no-underscore C alias for Fortran-convention zlaqsp_ */
-FBR_EXPORT void zlaqsp(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *s, double _Complex *scond,
-                        double _Complex *amax, char *equed) {
-    zlaqsp_(uplo, n, a, lda, s, scond, amax, equed);
+    if (equed == NULL) {
+        return;
+    }
+
+    *equed = 'N';
+
+    if (uplo == NULL || n == NULL || ap == NULL || s == NULL || scond == NULL || amax == NULL) {
+        return;
+    }
+
+    if (*n <= 0) {
+        return;
+    }
+
+    if (*scond >= thresh && *amax >= small && *amax <= large) {
+        return;
+    }
+
+    *equed = 'Y';
+
+    if (*uplo == 'U' || *uplo == 'u') {
+        for (int j = 0; j < *n; ++j) {
+            for (int i = 0; i <= j; ++i) {
+                ap[packed_index] *= s[i] * s[j];
+                ++packed_index;
+            }
+        }
+        return;
+    }
+
+    for (int j = 0; j < *n; ++j) {
+        for (int i = j; i < *n; ++i) {
+            ap[packed_index] *= s[i] * s[j];
+            ++packed_index;
+        }
+    }
 }

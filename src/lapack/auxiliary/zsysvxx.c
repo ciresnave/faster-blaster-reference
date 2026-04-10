@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* > \brief <b> ZSYSVXX computes the solution to system of linear equations A * X = B for SY matrices</b> */
 
 /*  =========== DOCUMENTATION =========== */

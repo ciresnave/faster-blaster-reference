@@ -29,5 +29,3 @@ LAPACK_AUX FBR_EXPORT void slatdi_(char *uplo, char *trans, char *diag, int *n,
 
   *rcond = (max_diag > 0.0f) ? (min_diag / max_diag) : 0.0f;
 }
-
-

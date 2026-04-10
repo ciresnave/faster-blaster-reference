@@ -202,5 +202,3 @@ FBR_EXPORT void dgetrf_(int *m, int *n, double *a, int *lda, int *ipiv, int *inf
 /* ============================================================================
  * GETF2X/GETRF_XX - Batch/GPU variants (STUBS)
  * ============================================================================ */
-
-

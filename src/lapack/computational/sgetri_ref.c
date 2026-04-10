@@ -83,5 +83,3 @@ int sgetri_ref(int n, float *a, int lda, const int *ipiv) {
     
     return info;
 }
-
-

@@ -71,5 +71,3 @@ LAPACK_AUX FBR_EXPORT void zherkx_(char *uplo, char *trans, int *n, int *k,
     }
   }
 }
-
-

@@ -88,5 +88,3 @@ int sgesvd_ref(const char *jobu, const char *jobvt, int m, int n, float *a, int 
     
     return 0;
 }
-
-

@@ -1,76 +1,70 @@
-/**
- * DLAED6 - Solve secular equation using Newton-Raphson (double precision)
- * Same algorithm as SLAED6 but with double precision.
- */
+/* dlaed6 - Solve the three-pole secular equation */
 #include <blas_reference.h>
 
-#include "../../../include/blas_attributes.h"
+#include <math.h>
 
-LAPACK_KERNEL FBR_EXPORT void dlaed6_(int *kniter, int *orgati, double *rho, double *d, double *z,
-             double *finit, double *tau, int *info) {
-  *info = 0;
-  int niter = *kniter;
-  double rho_val = *rho;
-
-  if (niter < 0) {
-    *info = -1;
-    return;
-  }
-  if (rho_val < 0.0) {
-    *info = -3;
-    return;
-  }
-
-  double eps = DBL_EPSILON;
-  int maxit = 40;
-  double lambda = *finit;
-
-  for (int iter = 0; iter < maxit; iter++) {
-    double f = 1.0;
-    double fp = 0.0;
-
-    for (int i = 0; i < niter; i++) {
-      double temp = z[i] / (d[i] - lambda);
-      f += rho_val * temp * z[i];
-      fp += rho_val * temp * temp;
-    }
-
-    if (fabs(f) < eps * (1.0 + fabs(rho_val))) {
-      *tau = lambda;
-      return;
-    }
-
-    if (fp == 0.0) {
-      *info = 1;
-      *tau = lambda;
-      return;
-    }
-
-    double delta = -f / fp;
-    double scale = 1.0;
-
-    for (int i = 0; i < niter; i++) {
-      double gap = fabs(d[i] - lambda);
-      if (fabs(delta) > 0.5 * gap) {
-        scale = fmin(scale, 0.5 * gap / fabs(delta));
-      }
-    }
-
-    double lambda_old = lambda;
-    lambda += scale * delta;
-
-    if (fabs(lambda - lambda_old) < eps * fabs(lambda)) {
-      *tau = lambda;
-      return;
-    }
-  }
-
-  *info = 1;
-  *tau = lambda;
+static double fb_dlaed6_eval(double rho, const double *d, const double *z, double x) {
+    return rho + (z[0] / (d[0] - x)) + (z[1] / (d[1] - x)) + (z[2] / (d[2] - x));
 }
 
-/* dlaed6: no-underscore C alias for Fortran-convention dlaed6_ */
-FBR_EXPORT void dlaed6(int *kniter, int *orgati, double *rho, double *d, double *z,
-             double *finit, double *tau, int *info) {
-    dlaed6_(kniter, orgati, rho, d, z, finit, tau, info);
+LAPACK_KERNEL FBR_EXPORT void dlaed6_(int *kniter, int *orgati, double *rho, double *d, double *z, double *finit,
+                                      double *tau, int *info) {
+    const double eps = 1.0e-12;
+    double lower = 0.0;
+    double upper = 0.0;
+    double f_lower = 0.0;
+    double f_upper = 0.0;
+    double mid = 0.0;
+    (void)kniter;
+    (void)finit;
+
+    *info = 0;
+    if (*kniter < 0) {
+        *info = -1;
+        return;
+    }
+    if (*rho < 0.0) {
+        *info = -3;
+        return;
+    }
+
+    if (*orgati != 0) {
+        lower = d[1] + eps;
+        upper = d[2] - eps;
+    } else {
+        lower = d[0] + eps;
+        upper = d[1] - eps;
+    }
+
+    f_lower = fb_dlaed6_eval(*rho, d, z, lower);
+    f_upper = fb_dlaed6_eval(*rho, d, z, upper);
+    if ((f_lower == 0.0) || (f_upper == 0.0)) {
+        *tau = (f_lower == 0.0) ? lower : upper;
+        return;
+    }
+    if ((f_lower > 0.0) == (f_upper > 0.0)) {
+        *info = 1;
+        *tau = 0.5 * (lower + upper);
+        return;
+    }
+
+    for (int iter = 0; iter < 80; ++iter) {
+        double f_mid = 0.0;
+        mid = 0.5 * (lower + upper);
+        f_mid = fb_dlaed6_eval(*rho, d, z, mid);
+        if (fabs(f_mid) <= 1.0e-12 || fabs(upper - lower) <= 1.0e-12 * fmax(1.0, fabs(mid))) {
+            *tau = mid;
+            return;
+        }
+        if ((f_lower > 0.0) != (f_mid > 0.0)) {
+            upper = mid;
+            f_upper = f_mid;
+        } else {
+            lower = mid;
+            f_lower = f_mid;
+        }
+    }
+
+    *info = 1;
+    *tau = mid;
 }

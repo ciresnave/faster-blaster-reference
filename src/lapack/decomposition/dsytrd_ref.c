@@ -130,5 +130,3 @@ void dsytrd_ref(char uplo, int n, double *a, int lda, double *d, double *e, doub
         d[n - 1] = a[n - 1 + (n - 1) * lda];
     }
 }
-
-

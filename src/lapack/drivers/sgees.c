@@ -31,7 +31,7 @@ LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(cons
         *info = -6;
         return;
     }
-    if (*ldvs < (*n > 1 ? *n : 1)) {
+    if (*ldvs < 1 || ((jobvs[0] == 'V' || jobvs[0] == 'v') && *ldvs < (*n > 1 ? *n : 1))) {
         *info = -10;
         return;
     }

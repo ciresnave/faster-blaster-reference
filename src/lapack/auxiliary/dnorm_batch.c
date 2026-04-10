@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dnorm_batch_(int *n, double *x, int *incx, int *batch
     norms[b] = maxval;
   }
 }
-
-

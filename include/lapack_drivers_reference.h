@@ -103,7 +103,11 @@ extern "C" {
  * BDSDC family: Bidiagonal SVD via divide-and-conquer
  * HETD2 family: Hermitian tridiagonal reduction
  */
-/* TODO: Add 8 SVD support declarations */
+void sbdsdc_(char *uplo, char *compq, int *n, float *d, float *e, float *u, int *ldu, float *vt, int *ldvt, float *q,
+             int *iq, float *work, int *iwork, int *info);
+void dbdsdc_(char *uplo, char *compq, int *n, double *d, double *e, double *u, int *ldu, double *vt, int *ldvt,
+             double *q, int *iq, double *work, int *iwork, int *info);
+/* TODO: Add remaining SVD support declarations */
 
 #ifdef __cplusplus
 }

@@ -148,11 +148,6 @@ FBR_EXPORT void spotri_(char *uplo, int *n, float *a, int *lda, int *info)
     *info = 0;
 }
 
-FBR_EXPORT void cblas_spotri(char uplo, int n, float *a, int lda, int *info)
-{
-    spotri_(&uplo, &n, a, &lda, info);
-}
-
 /* ========================================================================= */
 /* DPOTRI - LAPACK: SPD Matrix Inversion from Cholesky (Double Precision)   */
 /* ========================================================================= */
@@ -278,11 +273,6 @@ FBR_EXPORT void dpotri_(char *uplo, int *n, double *a, int *lda, int *info)
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dpotri(char uplo, int n, double *a, int lda, int *info)
-{
-    dpotri_(&uplo, &n, a, &lda, info);
-}
-
 /* ========================================================================= */
 /* CPOTRI - LAPACK: SPD Matrix Inversion from Cholesky (Complex Single) - Phase 5b */
 /* ========================================================================= */
@@ -295,11 +285,6 @@ FBR_EXPORT void cpotri_(char *uplo, int *n, _Complex float *a, int *lda, int *in
      */
 }
 
-FBR_EXPORT void cblas_cpotri(char uplo, int n, _Complex float *a, int lda, int *info)
-{
-    /* Phase 5b stub */
-}
-
 /* ========================================================================= */
 /* ZPOTRI - LAPACK: SPD Matrix Inversion from Cholesky (Complex Double) - Phase 5b */
 /* ========================================================================= */
@@ -310,11 +295,6 @@ FBR_EXPORT void zpotri_(char *uplo, int *n, _Complex double *a, int *lda, int *i
      * Requires: Complex arithmetic, Cholesky from ZPOTRF
      * Deferred to Phase 5b
      */
-}
-
-FBR_EXPORT void cblas_zpotri(char uplo, int n, _Complex double *a, int lda, int *info)
-{
-    /* Phase 5b stub */
 }
 
 /* ========================================================================= */
@@ -333,14 +313,4 @@ FBR_EXPORT void dpbtri_(char *uplo, int *n, int *kd, double *ab, int *ldab, int 
     /* Phase 5b: Banded SPD inversion
      * Deferred to Phase 5b
      */
-}
-
-/* dpotri: no-underscore C alias for Fortran-convention dpotri_ */
-FBR_EXPORT void dpotri(char *uplo, int *n, double *a, int *lda, int *info) {
-    dpotri_(uplo, n, a, lda, info);
-}
-
-/* spotri: no-underscore C alias for Fortran-convention spotri_ */
-FBR_EXPORT void spotri(char *uplo, int *n, float *a, int *lda, int *info) {
-    spotri_(uplo, n, a, lda, info);
 }

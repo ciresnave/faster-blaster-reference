@@ -5,10 +5,35 @@
 LAPACK_KERNEL FBR_EXPORT void dgehd2_(int *n, int *ilo, int *ihi, double *A, int *lda,
     double *tau, double *work, int *info) {
     if (!n || !ilo || !ihi || !lda || !info) return;
-    int n_val = *n, ilo_val = *ilo - 1, ihi_val = *ihi - 1;
+
+    int n_val = *n;
+    int ilo_val = *ilo;
+    int ihi_val = *ihi;
     int lda_val = *lda;
+
     *info = 0;
+    if (n_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (ilo_val < 1 || ilo_val > ((n_val > 0) ? n_val : 1)) {
+        *info = -2;
+        return;
+    }
+    if (ihi_val < ((ilo_val < n_val) ? ilo_val : n_val) || ihi_val > n_val) {
+        *info = -3;
+        return;
+    }
+    if (lda_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -5;
+        return;
+    }
     if (n_val <= 0 || ilo_val >= ihi_val) return;
+    if (!A || !tau)
+        return;
+
+    ilo_val -= 1;
+    ihi_val -= 1;
 
     for (int k = ilo_val; k < ihi_val - 1; k++) {
         double norm2 = 0.0;
@@ -33,16 +58,13 @@ LAPACK_KERNEL FBR_EXPORT void dgehd2_(int *n, int *ilo, int *ihi, double *A, int
         }
         for (int i = 0; i <= ihi_val; i++) {
             double dot = A[i + (k+1)*lda_val];
-            for (int j = k + 2; j <= ihi_val; j++) dot += A[k + j*lda_val] * A[i + j*lda_val];
+            for (int j = k + 2; j <= ihi_val; j++)
+                dot += A[j + k * lda_val] * A[i + j * lda_val];
             dot *= tau[k - ilo_val];
             A[i + (k+1)*lda_val] -= dot;
-            for (int j = k + 2; j <= ihi_val; j++) A[i + j*lda_val] -= A[k + j*lda_val] * dot;
+            for (int j = k + 2; j <= ihi_val; j++)
+                A[i + j * lda_val] -= A[j + k * lda_val] * dot;
         }
     }
     (void)work;
-}
-
-FBR_EXPORT void dgehd2(int *n, int *ilo, int *ihi, double *A, int *lda,
-    double *tau, double *work, int *info) {
-    dgehd2_(n, ilo, ihi, A, lda, tau, work, info);
 }

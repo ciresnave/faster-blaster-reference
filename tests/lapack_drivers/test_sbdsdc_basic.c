@@ -1,71 +1,87 @@
+/* Test for sbdsdc_ */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void sbdsdc_(char *uplo, char *compq, int *n, float *d, float *e, float *u, int *ldu, float *vt, int *ldvt,
+                    float *q, int *iq, float *work, int *iwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_sbdsdc_basic(void) {
+    TEST_SUITE("sbdsdc_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Rejects unsupported COMPQ modes");
+    {
+        char uplo = 'U';
+        char compq = 'I';
+        int n = 2;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = 0;
+        float d[2] = {3.0F, 1.0F};
+        float e[1] = {0.0F};
+        float u[1] = {0.0F};
+        float vt[1] = {0.0F};
+        float q[1] = {0.0F};
+        float work[2] = {9.0F, 9.0F};
+        int iq[1] = {7};
+        int iwork[2] = {5, 5};
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        sbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
 
-typedef float _Complex float_complex;
+        ASSERT_EQ_INT(-2, info, "sbdsdc invalid COMPQ info");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Rejects negative sizes");
+    {
+        char uplo = 'U';
+        char compq = 'N';
+        int n = -1;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = 0;
+        float d[1] = {0.0F};
+        float e[1] = {0.0F};
+        float u[1] = {0.0F};
+        float vt[1] = {0.0F};
+        float q[1] = {0.0F};
+        float work[1] = {0.0F};
+        int iq[1] = {0};
+        int iwork[1] = {0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        sbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
 
-extern void sbdsdc_(char *uplo, char *compq, int *n, float *d, float *e,
-    float *u, int *ldu, float *vt, int *ldvt, float *q, int *iq, float *work,
-    int *iwork, int *info);
+        ASSERT_EQ_INT(-3, info, "sbdsdc negative n info");
+    }
 
-int main() {
-    static char uplo[2001] = {0};
-    static char compq[2001] = {0};
-    static int n[2001] = {0};
-    static float d[2001] = {0};
-    static float e[2001] = {0};
-    static float u[2001] = {0};
-    static int ldu[2001] = {0};
-    static float vt[2001] = {0};
-    static int ldvt[2001] = {0};
-    static float q[2001] = {0};
-    static int iq[2001] = {0};
-    static float work[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    sbdsdc_(uplo, compq, n, d, e, u, ldu, vt, ldvt, q, iq, work, iwork, info);
-    printf("sbdsdc passed\n");
-    return 0;
+    TEST_CASE("Computes sorted singular values with COMPQ='N'");
+    {
+        char uplo = 'U';
+        char compq = 'N';
+        int n = 2;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = -1;
+        float d[2] = {3.0F, 1.0F};
+        float e[1] = {0.0F};
+        float u[1] = {0.0F};
+        float vt[1] = {0.0F};
+        float q[1] = {0.0F};
+        float work[4] = {11.0F, 0.0F, 0.0F, 0.0F};
+        int iq[1] = {9};
+        int iwork[2] = {8, 8};
+
+        sbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sbdsdc success info");
+        ASSERT_EQ_FLT(1.0F, d[0], 1.0e-6F, "sbdsdc smallest singular value");
+        ASSERT_EQ_FLT(3.0F, d[1], 1.0e-6F, "sbdsdc largest singular value");
+        ASSERT_EQ_INT(0, iq[0], "sbdsdc iq cleared");
+        ASSERT_EQ_INT(0, iwork[0], "sbdsdc iwork cleared");
+        ASSERT_EQ_FLT(0.0F, work[0], 0.0F, "sbdsdc work flag cleared");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sbdsdc_basic();
+    print_test_summary("sbdsdc_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

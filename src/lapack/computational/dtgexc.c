@@ -69,10 +69,3 @@ LAPACK_KERNEL FBR_EXPORT void dtgexc_(int *wantq, int *wantz, int *n,
     while (here < dest) { dtgex2_(here, n_, a, lds, b, ldp, q, ldq_, z, ldz_, wq, wz); here++; }
     while (here > dest) { dtgex2_(here-1, n_, a, lds, b, ldp, q, ldq_, z, ldz_, wq, wz); here--; }
 }
-
-FBR_EXPORT void dtgexc(int *wantq, int *wantz, int *n,
-    double *a, int *lda, double *b, int *ldb,
-    double *q, int *ldq, double *z, int *ldz,
-    int *ifst, int *ilst, double *work, int *lwork, int *info) {
-    dtgexc_(wantq, wantz, n, a, lda, b, ldb, q, ldq, z, ldz, ifst, ilst, work, lwork, info);
-}

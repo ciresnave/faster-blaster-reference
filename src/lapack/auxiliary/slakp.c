@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slakp_(int *n, float *d, float *e, int *k, float *z,
   float denom = fabs(*lambd);
   *relerr = denom > 0.0f ? numer / denom : numer;
 }
-
-

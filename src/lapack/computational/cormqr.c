@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cormqr_(char *jobvl, char *jobvr, int *n, float_co
   if (info)
     *info = 0;
 }
-
-

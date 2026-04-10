@@ -11,5 +11,3 @@ LAPACK_AUX FBR_EXPORT void slacul_(int *m, int *n, float *a, int *lda, float *r)
     }
   }
 }
-
-

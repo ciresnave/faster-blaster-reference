@@ -14,7 +14,3 @@ LAPACK_KERNEL FBR_EXPORT void csycon_(char *uplo, int *n, float _Complex *A, int
     (void)uplo; (void)A; (void)lda; (void)ipiv; (void)work;
 }
 
-FBR_EXPORT void csycon(char *uplo, int *n, float _Complex *A, int *lda,
-    int *ipiv, float *anorm, float *rcond, float _Complex *work, int *info) {
-    csycon_(uplo, n, A, lda, ipiv, anorm, rcond, work, info);
-}

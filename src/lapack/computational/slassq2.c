@@ -25,5 +25,3 @@ LAPACK_KERNEL FBR_EXPORT void slassq2_(int *n, float *x, int *incx, float *scale
   *scale = scl;
   *sumsq = ssq;
 }
-
-

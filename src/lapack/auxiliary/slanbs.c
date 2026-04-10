@@ -103,5 +103,3 @@ LAPACK_AUX FBR_EXPORT float slanbs_(const char *norm, const char *uplo, const in
 
   return result;
 }
-
-

@@ -62,5 +62,3 @@ int dgeev_ref(char jobvl, char jobvr, int n, double *a, int lda, double *wr, dou
 
     return 0;
 }
-
-

@@ -102,5 +102,3 @@ LAPACK_KERNEL FBR_EXPORT void ssytf2_(const char *uplo, const int *n, float *A, 
     }
   }
 }
-
-

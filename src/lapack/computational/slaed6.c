@@ -1,88 +1,70 @@
-/**
- * SLAED6 - Solve secular equation using Newton-Raphson
- *
- * Computes one eigenvalue for a symmetric rank-one modification
- * using Newton-Raphson iteration: f(lambda) = 1 + rho*sum(z[i]^2/(d[i]-lambda))
- *
- * Algorithm: Newton-Raphson with safeguards for convergence.
- */
+/* slaed6 - Solve the three-pole secular equation */
 #include <blas_reference.h>
 
-LAPACK_KERNEL FBR_EXPORT void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z,
-             float *finit, float *tau, int *info) {
-  *info = 0;
-  int niter = *kniter;
-  float rho_val = *rho;
+#include <math.h>
 
-  if (niter < 0) {
-    *info = -1;
-    return;
-  }
-  if (rho_val < 0.0f) {
-    *info = -3;
-    return;
-  }
-
-  float eps = FLT_EPSILON;
-  int maxit = 40;
-
-  /* Initial guess */
-  float lambda = *finit;
-  float lambda_old = lambda;
-
-  /* Newton-Raphson iteration */
-  for (int iter = 0; iter < maxit; iter++) {
-    /* Evaluate secular equation and its derivative */
-    float f = 1.0f;
-    float fp = 0.0f;
-
-    for (int i = 0; i < niter; i++) {
-      float temp = z[i] / (d[i] - lambda);
-      f += rho_val * temp * z[i];
-      fp += rho_val * temp * temp;
-    }
-
-    /* Check for convergence */
-    if (fabsf(f) < eps * (1.0f + fabsf(rho_val))) {
-      *tau = lambda;
-      return;
-    }
-
-    /* Newton step with damping for stability */
-    if (fp == 0.0f) {
-      *info = 1;
-      *tau = lambda;
-      return;
-    }
-
-    float delta = -f / fp;
-
-    /* Damp the step if too large */
-    float scale = 1.0f;
-    for (int i = 0; i < niter; i++) {
-      float gap = fabsf(d[i] - lambda);
-      if (fabsf(delta) > 0.5f * gap) {
-        scale = fminf(scale, 0.5f * gap / fabsf(delta));
-      }
-    }
-
-    lambda_old = lambda;
-    lambda += scale * delta;
-
-    /* Check for convergence in lambda */
-    if (fabsf(lambda - lambda_old) < eps * fabsf(lambda)) {
-      *tau = lambda;
-      return;
-    }
-  }
-
-  /* Failed to converge */
-  *info = 1;
-  *tau = lambda;
+static float fb_slaed6_eval(float rho, const float *d, const float *z, float x) {
+    return rho + (z[0] / (d[0] - x)) + (z[1] / (d[1] - x)) + (z[2] / (d[2] - x));
 }
 
-/* slaed6: no-underscore C alias for Fortran-convention slaed6_ */
-FBR_EXPORT void slaed6(int *kniter, int *orgati, float *rho, float *d, float *z,
-             float *finit, float *tau, int *info) {
-    slaed6_(kniter, orgati, rho, d, z, finit, tau, info);
+LAPACK_KERNEL FBR_EXPORT void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z, float *finit,
+                                      float *tau, int *info) {
+    const float eps = 1.0e-6F;
+    float lower = 0.0F;
+    float upper = 0.0F;
+    float f_lower = 0.0F;
+    float f_upper = 0.0F;
+    float mid = 0.0F;
+    (void)kniter;
+    (void)finit;
+
+    *info = 0;
+    if (*kniter < 0) {
+        *info = -1;
+        return;
+    }
+    if (*rho < 0.0F) {
+        *info = -3;
+        return;
+    }
+
+    if (*orgati != 0) {
+        lower = d[1] + eps;
+        upper = d[2] - eps;
+    } else {
+        lower = d[0] + eps;
+        upper = d[1] - eps;
+    }
+
+    f_lower = fb_slaed6_eval(*rho, d, z, lower);
+    f_upper = fb_slaed6_eval(*rho, d, z, upper);
+    if ((f_lower == 0.0F) || (f_upper == 0.0F)) {
+        *tau = (f_lower == 0.0F) ? lower : upper;
+        return;
+    }
+    if ((f_lower > 0.0F) == (f_upper > 0.0F)) {
+        *info = 1;
+        *tau = 0.5F * (lower + upper);
+        return;
+    }
+
+    for (int iter = 0; iter < 80; ++iter) {
+        float f_mid = 0.0F;
+        mid = 0.5F * (lower + upper);
+        f_mid = fb_slaed6_eval(*rho, d, z, mid);
+        if (fabsf(f_mid) <= 1.0e-5F || fabsf(upper - lower) <= 1.0e-6F * fmaxf(1.0F, fabsf(mid))) {
+            *tau = mid;
+            return;
+        }
+        if ((f_lower > 0.0F) != (f_mid > 0.0F)) {
+            upper = mid;
+            f_upper = f_mid;
+        } else {
+            lower = mid;
+            f_lower = f_mid;
+        }
+    }
+
+    *info = 1;
+    *tau = mid;
 }

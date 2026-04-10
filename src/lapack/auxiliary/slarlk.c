@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void slarlk_(int *n, int *k, float *a, int *lda, float *l,
     }
   }
 }
-
-

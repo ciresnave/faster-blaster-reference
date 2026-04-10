@@ -2,8 +2,6 @@
  * Uses Householder reflectors: A = Q * T * Q^H  */
 #include <blas_reference.h>
 
-extern void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau);
-
 LAPACK_KERNEL FBR_EXPORT void zhetrd_(const char *uplo, int *n, double _Complex *a, int *lda,
     double *d, double *e, double _Complex *tau, double _Complex *work, int *lwork, int *info)
 {

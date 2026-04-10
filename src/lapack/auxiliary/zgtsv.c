@@ -509,9 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
-
 /* > \brief <b> ZGTSV computes the solution to system of linear equations A * X = B for GT matrices </b> */
 
 /*  =========== DOCUMENTATION =========== */

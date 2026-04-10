@@ -21,21 +21,35 @@ static inline double_complex cadd_d(double_complex a, double_complex b) {
  */
 void zsyr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx,
                const double_complex *y, int incy, double_complex *A, int lda) {
-    
-    if (n <= 0) return;
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) return;
-    
+    int x_start;
+    int y_start;
+
+    if (n <= 0) {
+        return;
+    }
+    if (incx == 0 || incy == 0) {
+        return;
+    }
+    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) {
+        return;
+    }
+
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
     if (uplo == 'U' || uplo == 'u') {
         /* Upper triangle: A[i + j*lda] for i <= j (row <= col) */
-        int jx = 0, jy = 0;
+        int jx = x_start;
+        int jy = y_start;
         for (int j = 0; j < n; j++) {
             double_complex xj = x[jx];
             double_complex yj = y[jy];
-            int ix = 0, iy = 0;
+            int ix = x_start;
+            int iy = y_start;
             for (int i = 0; i <= j; i++) {
                 double_complex term1 = cmul_d(alpha, cmul_d(x[ix], yj));
                 double_complex term2 = cmul_d(alpha, cmul_d(y[iy], xj));
-                A[i + j * lda] = cadd_d(A[i + j * lda], cadd_d(term1, term2));
+                A[i + (j * lda)] = cadd_d(A[i + (j * lda)], cadd_d(term1, term2));
                 ix += incx;
                 iy += incy;
             }
@@ -43,16 +57,18 @@ void zsyr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, 
             jy += incy;
         }
     } else {
-        int ix = 0, iy = 0;
+        int ix = x_start;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             double_complex xi = x[ix];
             double_complex yi = y[iy];
-            
-            int jx = 0, jy = 0;
+
+            int jx = x_start;
+            int jy = y_start;
             for (int j = 0; j <= i; j++) {
                 double_complex term1 = cmul_d(alpha, cmul_d(xi, y[jy]));
                 double_complex term2 = cmul_d(alpha, cmul_d(yi, x[jx]));
-                A[i + j * lda] = cadd_d(A[i + j * lda], cadd_d(term1, term2));
+                A[i + (j * lda)] = cadd_d(A[i + (j * lda)], cadd_d(term1, term2));
                 jx += incx;
                 jy += incy;
             }

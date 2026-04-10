@@ -1,45 +1,86 @@
-﻿/**
-#include "blas_complex.h"
- * @file cgbmv.c
- * @brief CGBMV: y := alpha*A*x + beta*y (general banded)
- */
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
-static inline float_complex cmul_f(float_complex a, float_complex b) {
-    return (float_complex){__real__(a)*__real__(b) - __imag__(a)*__imag__(b), __real__(a)*__imag__(b) + __imag__(a)*__real__(b)};
-}
-static inline float_complex cadd_f(float_complex a, float_complex b) {
-    return (float_complex){__real__(a)+__real__(b), __imag__(a)+__imag__(b)};
-}
-void cgbmv_ref(char trans, int m, int n, int kl, int ku, float_complex alpha, const float_complex *A,
-               int lda, const float_complex *x, int incx, float_complex beta, float_complex *y, int incy) {
-    if (m <= 0 || n <= 0) return;
-    int len_y = (trans == 'N' || trans == 'n') ? m : n;
-    int iy = 0;
-    if (__real__(beta) == 0.0f && __imag__(beta) == 0.0f) {
-        for (int i = 0; i < len_y; i++) { __real__(y[iy]) = __imag__(y[iy]) = 0.0f; iy += incy; }
-    } else if (__real__(beta) != 1.0f || __imag__(beta) != 0.0f) {
-        iy = 0;
-        for (int i = 0; i < len_y; i++) { y[iy] = cmul_f(beta, y[iy]); iy += incy; }
+void cgbmv_ref(char trans, int m, int n, int kl, int ku, float_complex alpha, const float_complex *a, int lda,
+               const float_complex *x, int incx, float_complex beta, float_complex *y, int incy) {
+    int conjugate;
+    int transpose;
+    int len_x;
+    int len_y;
+    int x_start;
+    int y_start;
+    int y_index;
+
+    if (m <= 0 || n <= 0 || incx == 0 || incy == 0) {
+        return;
     }
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
-    
-    iy = 0;
-    for (int i = 0; i < m; i++) {
-        float _Complex sum; __real__(sum) = 0.0f; __imag__(sum) = 0.0f;
-        int jstart = (i - kl > 0) ? (i - kl) : 0;
-        int jend = (i + ku < n) ? (i + ku) : (n - 1);
-        int jx = jstart * incx;
-        for (int j = jstart; j <= jend; j++) {
-            int k = ku + i - j;
-            if (k >= 0 && k < lda) {
-                sum = cadd_f(sum, cmul_f(A[k + i * lda], x[jx]));
-            }
-            jx += incx;
+
+    conjugate = (trans == 'C' || trans == 'c');
+    transpose = (trans == 'T' || trans == 't' || conjugate);
+    len_x = transpose ? m : n;
+    len_y = transpose ? n : m;
+    x_start = (incx > 0) ? 0 : (1 - len_x) * incx;
+    y_start = (incy > 0) ? 0 : (1 - len_y) * incy;
+
+    y_index = y_start;
+    if (crealf(beta) == 0.0F && cimagf(beta) == 0.0F) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] = csetf(0.0F, 0.0F);
+            y_index += incy;
         }
-        y[iy] = cadd_f(y[iy], cmul_f(alpha, sum));
-        iy += incy;
+    } else if (crealf(beta) != 1.0F || cimagf(beta) != 0.0F) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] *= beta;
+            y_index += incy;
+        }
+    }
+
+    if (crealf(alpha) == 0.0F && cimagf(alpha) == 0.0F) {
+        return;
+    }
+
+    if (!transpose) {
+        y_index = y_start;
+        for (int row = 0; row < m; ++row) {
+            float_complex sum = csetf(0.0F, 0.0F);
+            int col_begin = (row - kl > 0) ? (row - kl) : 0;
+            int col_end = (row + ku < n) ? (row + ku) : (n - 1);
+            int x_index = x_start + (col_begin * incx);
+
+            for (int col = col_begin; col <= col_end; ++col) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    sum += a[band_row + (col * lda)] * x[x_index];
+                }
+                x_index += incx;
+            }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
+        }
+    } else {
+        y_index = y_start;
+        for (int col = 0; col < n; ++col) {
+            float_complex sum = csetf(0.0F, 0.0F);
+            int row_begin = (col - ku > 0) ? (col - ku) : 0;
+            int row_end = (col + kl < m) ? (col + kl) : (m - 1);
+            int x_index = x_start + (row_begin * incx);
+
+            for (int row = row_begin; row <= row_end; ++row) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    float_complex a_value = a[band_row + (col * lda)];
+                    if (conjugate) {
+                        a_value = conjf(a_value);
+                    }
+                    sum += a_value * x[x_index];
+                }
+                x_index += incx;
+            }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
+        }
     }
 }
-
-

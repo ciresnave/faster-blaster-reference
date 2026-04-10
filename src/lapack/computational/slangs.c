@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void slangs_(const char *norm, int *m, int *n, float *a
     *result = max_val;
   }
 }
-
-

@@ -8,5 +8,3 @@ LAPACK_AUX FBR_EXPORT void sconst_(int *n, float *val, float *a, int *lda) {
     }
   }
 }
-
-

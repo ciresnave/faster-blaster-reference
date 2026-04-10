@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zmatexp_(char *jobvl, char *jobvr, int *n, double_
   if (info)
     *info = 0;
 }
-
-

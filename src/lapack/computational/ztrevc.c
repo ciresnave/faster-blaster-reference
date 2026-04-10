@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void ztrevc_(char *side, char *howmny, int *select, int
     (void)side; (void)howmny; (void)select; (void)t; (void)ldt; (void)mm; (void)work; (void)rwork;
 }
 
-FBR_EXPORT void ztrevc(char *side, char *howmny, int *select, int *n,
-    const double _Complex *t, int *ldt, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr,
-    int *mm, int *m, double _Complex *work, double *rwork, int *info) {
-    ztrevc_(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, work, rwork, info);
-}

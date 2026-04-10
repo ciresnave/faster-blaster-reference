@@ -93,5 +93,3 @@ LAPACK_AUX FBR_EXPORT void strsm_ex_(char *side, char *uplo, char *transa, char 
     }
   }
 }
-
-

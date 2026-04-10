@@ -12,5 +12,3 @@ LAPACK_AUX FBR_EXPORT void dlartj_(double *c, double *s, double *c_inv, double *
   *c_inv = cc;
   *s_inv = -ss;
 }
-
-

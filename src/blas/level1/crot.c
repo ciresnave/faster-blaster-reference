@@ -1,26 +1,35 @@
 #include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
-/* crot - Apply plane rotation (complex single) */
+/* crot - Apply plane rotation (complex single)
+   cx(i) := c * cx(i) + s * cy(i)
+   cy(i) := c * cy(i) - conjf(s) * cx(i)
+   c is real, s is complex */
+
+static inline float _Complex conjf_manual(float _Complex z) {
+    float _Complex r;
+    __real__(r) = __real__(z);
+    __imag__(r) = -__imag__(z);
+    return r;
+}
 
 /* CBLAS wrapper: modern pass-by-value convention */
 FBR_EXPORT void cblas_crot(int n, float_complex *cx, int incx, float_complex *cy, int incy, float c, float_complex s) {
-    int i, ix, iy;
-    float_complex temp;
     if (n <= 0)
         return;
+    float _Complex conjs = conjf_manual(s);
     if (incx == 1 && incy == 1) {
-        for (i = 0; i < n; i++) {
-            temp = c * cx[i] + s * cy[i];
-            cy[i] = c * cy[i] - (__real__(s) - __imag__(s) * 1.0fi) * cx[i];
+        for (int i = 0; i < n; i++) {
+            float _Complex temp = c * cx[i] + s * cy[i];
+            cy[i] = c * cy[i] - conjs * cx[i];
             cx[i] = temp;
         }
     } else {
-        ix = (incx > 0) ? 0 : (1 - n) * incx;
-        iy = (incy > 0) ? 0 : (1 - n) * incy;
-        for (i = 0; i < n; i++) {
-            temp = c * cx[ix] + s * cy[iy];
-            cy[iy] = c * cy[iy] - (__real__(s) - __imag__(s) * 1.0fi) * cx[ix];
+        int ix = (incx > 0) ? 0 : (1 - n) * incx;
+        int iy = (incy > 0) ? 0 : (1 - n) * incy;
+        for (int i = 0; i < n; i++) {
+            float _Complex temp = c * cx[ix] + s * cy[iy];
+            cy[iy] = c * cy[iy] - conjs * cx[ix];
             cx[ix] = temp;
             ix += incx;
             iy += incy;

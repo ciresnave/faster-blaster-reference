@@ -243,34 +243,3 @@ FBR_EXPORT void dsbev_(char *jobz, char *uplo, int *n, int *kd, double *ab, int 
 /* ============================================================================
  * SBEVR/DBEVR - RRR banded eigenvalue solvers (STUBS)
  * ============================================================================ */
-
-
-/* chbev: no-underscore C alias for Fortran-convention chbev_ */
-
-
-/* chbevd: no-underscore C alias for Fortran-convention chbevd_ */
-
-
-/* chbevx: no-underscore C alias for Fortran-convention chbevx_ */
-
-
-/* dsbev: no-underscore C alias for Fortran-convention dsbev_ */
-FBR_EXPORT void dsbev(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab,
-            double *w, double *z, int *ldz, double *work, int *info) {
-    dsbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
-}
-
-/* ssbev: no-underscore C alias for Fortran-convention ssbev_ */
-FBR_EXPORT void ssbev(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
-            float *w, float *z, int *ldz, float *work, int *info) {
-    ssbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
-}
-
-/* zhbev: no-underscore C alias for Fortran-convention zhbev_ */
-
-
-/* zhbevd: no-underscore C alias for Fortran-convention zhbevd_ */
-
-
-/* zhbevx: no-underscore C alias for Fortran-convention zhbevx_ */
-

@@ -54,8 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zgetri_(int *n, double _Complex *a, int *lda,
         }
     }
 }
-
-FBR_EXPORT void zgetri(int *n, double _Complex *a, int *lda,
-    const int *ipiv, double _Complex *work, int *lwork, int *info) {
-    zgetri_(n, a, lda, ipiv, work, lwork, info);
-}

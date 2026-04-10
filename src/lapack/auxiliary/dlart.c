@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlart_(int *m, int *n, double *c, double *s, double *
     a[i + *n * (*lda)] = -(*s) * tmp + *c * a[i + *n * (*lda)];
   }
 }
-
-

@@ -4,83 +4,43 @@
 /**
  * @file zsyrk.c
  * @brief ZSYRK - double_complex Symmetric Rank-K Update
- * C := alpha*A*A**T + beta*C  or  C := alpha*A**T*A + beta*C  */
-BLAS_L3_KERNEL
-void zsyrk_ref(char uplo, char trans, int n, int k, double_complex alpha, double_complex *a, int lda,
-            double_complex beta, double_complex *c, int ldc) {
-    if (!a || !c || n <= 0)
-        return;
-    if ((beta == ((1.0 + 1.0i * 0.0)) && (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)) || k == 0)
-        return;
-    int upper = (uplo == 'U' || uplo == 'u');
-    int notrans = (trans == 'N' || trans == 'n'); // Scale C by beta
-    if (__real__(beta) == 0.0 && __imag__(beta) == 0.0) {
-        for (int j = 0; j < n; j++) {
-            if (upper) {
-                for (int i = 0; i <= j; i++)
-                    c[i + j * (ldc)] = (0.0 + 1.0i * 0.0);
-            } else {
-                for (int i = j; i < n; i++)
-                    c[i + j * (ldc)] = (0.0 + 1.0i * 0.0);
-            }
-        }
-    } else if (beta != ((1.0 + 1.0i * 0.0))) {
-        for (int j = 0; j < n; j++) {
-            if (upper) {
-                for (int i = 0; i <= j; i++)
-                    c[i + j * (ldc)] *= beta;
-            } else {
-                for (int i = j; i < n; i++)
-                    c[i + j * (ldc)] *= beta;
-            }
-        }
+ * C := alpha*A*A**T + beta*C  or  C := alpha*A**T*A + beta*C
+ */
+
+static double_complex syrk_product_d(const double_complex *a, int lda, char trans, int row, int col, int index) {
+    if (trans == 'N' || trans == 'n') {
+        return a[row + (index * lda)] * a[col + (index * lda)];
     }
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)
+
+    return a[index + (row * lda)] * a[index + (col * lda)];
+}
+
+BLAS_L3_KERNEL void zsyrk_ref(char uplo, char trans, int n, int k, double_complex alpha, const double_complex *a,
+                              int lda, double_complex beta, double_complex *c, int ldc) {
+    int upper;
+
+    if (!a || !c || n <= 0) {
         return;
-    if (notrans) {
-        if (upper) {
-            for (int j = 0; j < n; j++) {
-                for (int i = 0; i <= j; i++) {
-                    double_complex temp = (0.0 + 1.0i * 0.0);
-                    for (int l = 0; l < k; l++) {
-                        temp += a[i + l * (lda)] * a[j + l * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp;
-                }
+    }
+
+    if (alpha == cset(0.0, 0.0) && beta == cset(1.0, 0.0)) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        int row_start = upper ? 0 : col;
+        int row_end = upper ? col : (n - 1);
+
+        for (int row = row_start; row <= row_end; ++row) {
+            double_complex sum = cset(0.0, 0.0);
+
+            for (int index = 0; index < k; ++index) {
+                sum += syrk_product_d(a, lda, trans, row, col, index);
             }
-        } else {
-            for (int j = 0; j < n; j++) {
-                for (int i = j; i < n; i++) {
-                    double_complex temp = (0.0 + 1.0i * 0.0);
-                    for (int l = 0; l < k; l++) {
-                        temp += a[i + l * (lda)] * a[j + l * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp;
-                }
-            }
-        }
-    } else {
-        if (upper) {
-            for (int j = 0; j < n; j++) {
-                for (int i = 0; i <= j; i++) {
-                    double_complex temp = (0.0 + 1.0i * 0.0);
-                    for (int l = 0; l < k; l++) {
-                        temp += a[l + i * (lda)] * a[l + j * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp;
-                }
-            }
-        } else {
-            for (int j = 0; j < n; j++) {
-                for (int i = j; i < n; i++) {
-                    double_complex temp = (0.0 + 1.0i * 0.0);
-                    for (int l = 0; l < k; l++) {
-                        temp += a[l + i * (lda)] * a[l + j * (lda)];
-                    }
-                    c[i + j * (ldc)] += alpha * temp;
-                }
-            }
+
+            c[row + (col * ldc)] = (alpha * sum) + (beta * c[row + (col * ldc)]);
         }
     }
 }
-

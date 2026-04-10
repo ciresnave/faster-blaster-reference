@@ -16,5 +16,3 @@ LAPACK_AUX FBR_EXPORT void slahy_(int *n, float *tau, float *c, float *x, int *l
   }
   *info = 0;
 }
-
-

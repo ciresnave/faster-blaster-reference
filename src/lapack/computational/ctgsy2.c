@@ -7,6 +7,15 @@ LAPACK_KERNEL FBR_EXPORT void ctgsy2_(char *trans, int *ijob, int *m, int *n, co
                                       const float _Complex *d, int *ldd, const float _Complex *e, int *lde,
                                       float _Complex *f, int *ldf, float *scale, float *rdsum, float *rdscal,
                                       int *iwork, int *pq, int *info) {
+    int lda_;
+    int ldb_;
+    int ldc_;
+    int ldd_;
+    int lde_;
+    int ldf_;
+    int m_;
+    int n_;
+
     if (!m || !n || !info) return;
     *info = 0;
     if (scale) *scale = 1.0f;
@@ -14,10 +23,48 @@ LAPACK_KERNEL FBR_EXPORT void ctgsy2_(char *trans, int *ijob, int *m, int *n, co
     if (rdscal) *rdscal = 1.0f;
     if (pq)
         *pq = 0;
-    int m_ = *m, n_ = *n;
+    m_ = *m;
+    n_ = *n;
+    if (m_ < 0) {
+        *info = -3;
+        return;
+    }
+    if (n_ < 0) {
+        *info = -4;
+        return;
+    }
+    if (!lda || *lda < (m_ > 1 ? m_ : 1)) {
+        *info = -6;
+        return;
+    }
+    if (!ldb || *ldb < (n_ > 1 ? n_ : 1)) {
+        *info = -8;
+        return;
+    }
+    if (!ldc || *ldc < (m_ > 1 ? m_ : 1)) {
+        *info = -10;
+        return;
+    }
+    if (!ldd || *ldd < (m_ > 1 ? m_ : 1)) {
+        *info = -12;
+        return;
+    }
+    if (!lde || *lde < (n_ > 1 ? n_ : 1)) {
+        *info = -14;
+        return;
+    }
+    if (!ldf || *ldf < (m_ > 1 ? m_ : 1)) {
+        *info = -16;
+        return;
+    }
     if (m_ <= 0 || n_ <= 0)
         return;
-    int lda_ = *lda, ldb_ = *ldb, ldc_ = *ldc, ldd_ = *ldd, lde_ = *lde, ldf_ = *ldf;
+    lda_ = *lda;
+    ldb_ = *ldb;
+    ldc_ = *ldc;
+    ldd_ = *ldd;
+    lde_ = *lde;
+    ldf_ = *ldf;
     (void)trans;
     (void)ijob;
     (void)iwork;
@@ -43,13 +90,4 @@ LAPACK_KERNEL FBR_EXPORT void ctgsy2_(char *trans, int *ijob, int *m, int *n, co
             f[i + j * ldf_] = (-aii * rf + dii * rc) / det;
         }
     }
-}
-FBR_EXPORT void ctgsy2(char *trans, int *ijob, int *m, int *n, const float _Complex *a, int *lda,
-                       const float _Complex *b, int *ldb, float _Complex *c, int *ldc, const float _Complex *d,
-                       int *ldd, const float _Complex *e, int *lde, float _Complex *f, int *ldf, float *scale,
-                       float *rdsum, float *rdscal, int *info) {
-    int dummy_pq = 0;
-    int dummy_iwork[1] = {0};
-    ctgsy2_(trans, ijob, m, n, a, lda, b, ldb, c, ldc, d, ldd, e, lde, f, ldf, scale, rdsum, rdscal, dummy_iwork,
-            &dummy_pq, info);
 }

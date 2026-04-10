@@ -25,5 +25,3 @@ LAPACK_AUX FBR_EXPORT void zdetnrm_(int *n, double *a, int *lda, double *det) {
   // Return magnitude |det|
   *det = sqrt(det_re * det_re + det_im * det_im);
 }
-
-

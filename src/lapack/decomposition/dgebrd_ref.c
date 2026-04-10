@@ -137,5 +137,3 @@ int dgebrd_ref(int m, int n, double *a, int lda, double *d, double *e,
 
     return 0;
 }
-
-

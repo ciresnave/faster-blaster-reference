@@ -30,5 +30,3 @@ LAPACK_AUX FBR_EXPORT void dmlr_(int *m, int *n, double *tau, double *v, int *ld
     }
   }
 }
-
-

@@ -16,5 +16,3 @@ LAPACK_AUX FBR_EXPORT void slakn_(int *n, float *d, float *e, float *e2, float *
   }
   *kn = maxa > 0.0f ? maxa : 1.0f;
 }
-
-

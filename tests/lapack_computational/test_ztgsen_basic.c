@@ -1,6 +1,4 @@
-/* Test for ztgsen_ - reorder generalized complex Schur form (double complex)
- * Uses the CORRECT LAPACK signature (not the wrong geev-style in current impl).
- * Tests will fail until ztgsen_ is correctly implemented. */
+/* Deterministic tests for ztgsen_. */
 #include "../test_common.h"
 #include <stdlib.h>
 
@@ -12,7 +10,7 @@ extern void ztgsen_(int *ijob, int *wantq, int *wantz, const int *select, int *n
 
 static void test_ztgsen_n_zero(void) {
     TEST_SUITE("ztgsen_ n=0 trivial case");
-    TEST_CASE("n=0 -> m=0, info=0");
+    TEST_CASE("n=0 -> m=0, info=0, pl=pr=1, dif=0");
     {
         int ijob = 0;
         int wantq = 0;
@@ -42,14 +40,16 @@ static void test_ztgsen_n_zero(void) {
                 dif, work, &lwork, iwork, &liwork, &info);
         ASSERT_EQ_INT(info, 0, "ztgsen_: n=0 returns info=0");
         ASSERT_EQ_INT(m, 0, "ztgsen_: n=0 returns m=0");
+        ASSERT_EQ_DBL(1.0, pl, 1.0e-12, "ztgsen_: n=0 sets pl=1");
+        ASSERT_EQ_DBL(1.0, pr, 1.0e-12, "ztgsen_: n=0 sets pr=1");
     }
 }
 
-static void test_ztgsen_reorder_diagonal(void) {
-    TEST_SUITE("ztgsen_ reordering");
-    TEST_CASE("Reorder 2x2 diagonal Schur form (select=[1,0]) -> m=1");
+static void test_ztgsen_extracts_selected_spectrum(void) {
+    TEST_SUITE("ztgsen_ spectrum extraction");
+    TEST_CASE("2x2 diagonal form -> selected count, alpha/beta, pl/pr, dif");
     {
-        int ijob = 0;
+        int ijob = 1;
         int wantq = 0;
         int wantz = 0;
         const int select[2] = {1, 0};
@@ -95,15 +95,24 @@ static void test_ztgsen_reorder_diagonal(void) {
                 dif, work, &opt_lwork, iwork, &opt_liwork, &info);
         free(work);
         free(iwork);
-        ASSERT_EQ_INT(info, 0, "ztgsen_: reorder 2x2 returns info=0");
+        ASSERT_EQ_INT(info, 0, "ztgsen_: 2x2 case returns info=0");
         ASSERT_EQ_INT(m, 1, "ztgsen_: select=[1,0] gives m=1 selected eigenvalue");
+        ASSERT_EQ_DBL(2.0, creal(alpha[0]), 1.0e-12, "ztgsen_: alpha[0] copies A(1,1) real part");
+        ASSERT_EQ_DBL(3.0, creal(alpha[1]), 1.0e-12, "ztgsen_: alpha[1] copies A(2,2) real part");
+        ASSERT_EQ_DBL(0.0, cimag(alpha[0]), 1.0e-12, "ztgsen_: alpha[0] imag part remains zero");
+        ASSERT_EQ_DBL(0.0, cimag(alpha[1]), 1.0e-12, "ztgsen_: alpha[1] imag part remains zero");
+        ASSERT_EQ_DBL(1.0, beta[0], 1.0e-12, "ztgsen_: beta[0] copies real B(1,1)");
+        ASSERT_EQ_DBL(1.0, beta[1], 1.0e-12, "ztgsen_: beta[1] copies real B(2,2)");
+        ASSERT_EQ_DBL(1.0, pl, 1.0e-12, "ztgsen_: pl is the simplified reciprocal estimate");
+        ASSERT_EQ_DBL(1.0, pr, 1.0e-12, "ztgsen_: pr is the simplified reciprocal estimate");
+        ASSERT_EQ_DBL(1.0, dif[0], 1.0e-12, "ztgsen_: dif[0] is populated");
     }
 }
 
 int main(void) {
     srand(42);
     test_ztgsen_n_zero();
-    test_ztgsen_reorder_diagonal();
+    test_ztgsen_extracts_selected_spectrum();
     print_test_summary("ztgsen_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

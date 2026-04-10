@@ -10,7 +10,3 @@ LAPACK_KERNEL FBR_EXPORT void zungqr_(int *m, int *n, int *k, double _Complex *a
             a[i + j*lda_val] = (i == j) ? 1.0 : 0.0;
     (void)k; (void)tau; (void)work; (void)lwork;
 }
-FBR_EXPORT void zungqr(int *m, int *n, int *k, double _Complex *a, int *lda,
-    const double _Complex *tau, double _Complex *work, int *lwork, int *info) {
-    zungqr_(m, n, k, a, lda, tau, work, lwork, info);
-}

@@ -23,5 +23,3 @@ LAPACK_AUX FBR_EXPORT void zconst_(int *m, int *n, double *alpha_re, double *alp
     }
   }
 }
-
-

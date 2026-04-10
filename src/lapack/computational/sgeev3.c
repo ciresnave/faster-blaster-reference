@@ -51,5 +51,3 @@ LAPACK_KERNEL FBR_EXPORT void sgeev3_(char *jobvl, char *jobvr, int *n, float *a
   }
   *info = 0;
 }
-
-

@@ -7,91 +7,98 @@
 
 #include <blas_reference.h>
 
+static double dtrsv_triangular_entry(const double *a, int lda, int is_lower, int is_unit, int row, int col) {
+    if (row == col) {
+        return is_unit ? 1.0 : a[row + (col * lda)];
+    }
+
+    if (is_lower) {
+        return (row > col) ? a[row + (col * lda)] : 0.0;
+    }
+
+    return (row < col) ? a[row + (col * lda)] : 0.0;
+}
+
+static double dtrsv_operator_entry(const double *a, int lda, int is_lower, int is_unit, int transpose, int row,
+                                   int col) {
+    if (transpose) {
+        int source_row = col;
+        int source_col = row;
+
+        return dtrsv_triangular_entry(a, lda, is_lower, is_unit, source_row, source_col);
+    }
+
+    return dtrsv_triangular_entry(a, lda, is_lower, is_unit, row, col);
+}
+
 /**
  * Double precision triangular solve
  */
 BLAS_L2_KERNEL
-void dtrsv_ref(char uplo, char trans, char diag, int n, const double *A, int lda,
-               double *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    int is_unit = (diag == 'U' || diag == 'u');
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_notrans = (trans == 'N' || trans == 'n');
-    
-    if (is_lower && is_notrans) {
-        int ix = 0;
-        for (int i = 0; i < n; i++) {
-            double sum = x[ix];
-            int jx = 0;
-            for (int j = 0; j < i; j++) {
-                sum -= A[i + j * lda] * x[jx];
-                jx += incx;
+void dtrsv_ref(char uplo, char trans, char diag, int n, const double *a, int lda, double *x, int incx) {
+    int is_unit;
+    int is_lower;
+    int transpose;
+    int op_is_lower;
+    int x_start;
+    double rhs[n];
+    double solution[n];
+
+    if (n <= 0 || incx == 0) {
+        return;
+    }
+
+    is_unit = (diag == 'U' || diag == 'u');
+    is_lower = (uplo == 'L' || uplo == 'l');
+    transpose = !(trans == 'N' || trans == 'n');
+    op_is_lower = transpose ? !is_lower : is_lower;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
+    }
+
+    if (op_is_lower) {
+        for (int row = 0; row < n; ++row) {
+            double sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                sum -= dtrsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, col) * solution[col];
             }
-            
+
             if (!is_unit) {
-                double aii = A[i + i * lda];
-                if (aii == 0.0) aii = 1.0;
-                sum /= aii;
+                double diagonal = dtrsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, row);
+
+                if (diagonal == 0.0) {
+                    diagonal = 1.0;
+                }
+                sum /= diagonal;
             }
-            x[ix] = sum;
-            ix += incx;
-        }
-    } else if (!is_lower && is_notrans) {
-        int ix = (n - 1) * incx;
-        for (int i = n - 1; i >= 0; i--) {
-            double sum = x[ix];
-            int jx = n * incx;
-            for (int j = n - 1; j > i; j--) {
-                jx -= incx;
-                sum -= A[i + j * lda] * x[jx];
-            }
-            
-            if (!is_unit) {
-                double aii = A[i + i * lda];
-                if (aii == 0.0) aii = 1.0;
-                sum /= aii;
-            }
-            x[ix] = sum;
-            ix -= incx;
-        }
-    } else if (is_lower && !is_notrans) {
-        int ix = (n - 1) * incx;
-        for (int j = n - 1; j >= 0; j--) {
-            double sum = x[ix];
-            int ix_temp = 0;
-            for (int i = 0; i < j; i++) {
-                sum -= A[j + i * lda] * x[ix_temp];
-                ix_temp += incx;
-            }
-            
-            if (!is_unit) {
-                double ajj = A[j + j * lda];
-                if (ajj == 0.0) ajj = 1.0;
-                sum /= ajj;
-            }
-            x[ix] = sum;
-            ix -= incx;
+
+            solution[row] = sum;
         }
     } else {
-        int ix = 0;
-        for (int j = 0; j < n; j++) {
-            double sum = x[ix];
-            int ix_temp = (j + 1) * incx;
-            for (int i = j + 1; i < n; i++) {
-                sum -= A[j + i * lda] * x[ix_temp];
-                ix_temp += incx;
+        for (int row = n - 1; row >= 0; --row) {
+            double sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                sum -= dtrsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, col) * solution[col];
             }
-            
+
             if (!is_unit) {
-                double ajj = A[j + j * lda];
-                if (ajj == 0.0) ajj = 1.0;
-                sum /= ajj;
+                double diagonal = dtrsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, row);
+
+                if (diagonal == 0.0) {
+                    diagonal = 1.0;
+                }
+                sum /= diagonal;
             }
-            x[ix] = sum;
-            ix += incx;
+
+            solution[row] = sum;
         }
     }
-}
 
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = solution[i];
+    }
+}

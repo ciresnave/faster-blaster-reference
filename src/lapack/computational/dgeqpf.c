@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqpf_(const int *m, const int *n, double *a, con
   int lw = (*n > 0) ? (3 * (*n) + 1) : 1;
   dgeqp3_(m, n, a, lda, jpvt, tau, work, &lw, info);
 }
-
-

@@ -5,7 +5,6 @@
 #include "../../../include/blas_attributes.h"
 #include <string.h>
 
-extern void dlarfg_(int *, double *, double *, int *, double *);
 extern void dlarf_(char *, int *, int *, double *, int *, double *, double *,
                    int *, double *);
 extern void dgemv_(char *, int *, int *, double *, double *, int *, double *,
@@ -54,5 +53,3 @@ LAPACK_KERNEL FBR_EXPORT void dhqr2_(int *m, int *n, double *a, int *lda, double
     }
   }
 }
-
-

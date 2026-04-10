@@ -33,7 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dppcon_(const char *uplo, const int *n, const doub
     if (*rcond > (double)1) *rcond = (double)1;
 }
 
-FBR_EXPORT void dppcon(const char *uplo, const int *n, const double *ap,
-        const double *anorm, double *rcond, double *work, int *iwork, int *info) {
-    dppcon_(uplo, n, ap, anorm, rcond, work, iwork, info);
-}

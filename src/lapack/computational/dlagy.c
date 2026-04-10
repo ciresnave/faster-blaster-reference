@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dlagy_(const char *uplo, int *n, double *a, int *l
     ipiv[j] = j + 1;
   }
 }
-
-

@@ -87,5 +87,3 @@ LAPACK_KERNEL FBR_EXPORT void sorgqr_(const int *m, const int *n, const int *k, 
     }
   }
 }
-
-

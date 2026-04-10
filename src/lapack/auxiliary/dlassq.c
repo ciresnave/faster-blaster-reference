@@ -1,29 +1,31 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
-    int nn = *n, inc = *incx;
-    if (nn <= 0 || inc <= 0)
-        return;
 
-    double scl = *scale, ssq = *sumsq;
-    int ix = 0;
-    for (int i = 0; i < nn; i++) {
-        double absval = fabs(x[ix]);
-        if (absval > 0.0) {
-            if (scl < absval) {
-                ssq = 1.0 + ssq * (scl / absval) * (scl / absval);
-                scl = absval;
-            } else {
-                ssq += (absval / scl) * (absval / scl);
-            }
+static void dlassq_update(double absval, double *scale, double *sumsq) {
+    if (absval > 0.0 || isnan(absval)) {
+        if (*scale < absval) {
+            double ratio = *scale / absval;
+            *sumsq = (*sumsq * ratio * ratio) + 1.0;
+            *scale = absval;
+        } else {
+            double ratio = absval / *scale;
+            *sumsq += ratio * ratio;
         }
-        ix += inc;
     }
-    *scale = scl;
-    *sumsq = ssq;
 }
 
-/* dlassq: no-underscore C alias for Fortran-convention dlassq_ */
-FBR_EXPORT void dlassq(int *n, double *x, int *incx, double *scale, double *sumsq) {
-    dlassq_(n, x, incx, scale, sumsq);
+LAPACK_AUX FBR_EXPORT void dlassq_(int *n, double *x, int *incx, double *scale, double *sumsq) {
+    int nn = *n;
+    int inc = *incx;
+
+    if (nn <= 0) {
+        return;
+    }
+
+    int ix = (inc < 0) ? ((1 - nn) * inc) : 0;
+    int stop = ix + (nn * inc);
+
+    for (; ix != stop; ix += inc) {
+        dlassq_update(fabs(x[ix]), scale, sumsq);
+    }
 }

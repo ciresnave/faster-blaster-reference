@@ -2,9 +2,9 @@
 #include <math.h>
 
 /* ZGGHRD - Reduce double complex (A,B) to Hessenberg-triangular form. */
-LAPACK_KERNEL FBR_EXPORT void zgghrd_(char *compq, char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
-    double _Complex *A, int *lda_ptr, double _Complex *B, int *ldb_ptr,
-    double _Complex *Q, int *ldq_ptr, double _Complex *Z, int *ldz_ptr, int *info) {
+LAPACK_KERNEL FBR_EXPORT void zgghrd_(const char *compq, const char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
+                                      double _Complex *A, int *lda_ptr, double _Complex *B, int *ldb_ptr,
+                                      double _Complex *Q, int *ldq_ptr, double _Complex *Z, int *ldz_ptr, int *info) {
     if (!n_ptr || !info) return;
     int n = *n_ptr; *info = 0;
     if (n < 0) { *info = -3; return; }
@@ -39,8 +39,4 @@ LAPACK_KERNEL FBR_EXPORT void zgghrd_(char *compq, char *compz, int *n_ptr, int 
             if(wantz&&Z){for(int i=0;i<n;i++){double _Complex t1=Z[i+(jrow-1)*ldz],t2=Z[i+jrow*ldz];Z[i+(jrow-1)*ldz]=c2*t1+s2*t2;Z[i+jrow*ldz]=-conj(s2)*t1+c2*t2;}}
         }
     }
-}
-FBR_EXPORT void zgghrd(char *compq, char *compz, int *n, int *ilo, int *ihi,
-    double _Complex *A, int *lda, double _Complex *B, int *ldb, double _Complex *Q, int *ldq, double _Complex *Z, int *ldz, int *info) {
-    zgghrd_(compq, compz, n, ilo, ihi, A, lda, B, ldb, Q, ldq, Z, ldz, info);
 }

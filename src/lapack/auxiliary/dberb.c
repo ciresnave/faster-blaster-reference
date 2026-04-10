@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dberb_(int *n, int *kl, int *ku, double *ab, int *lda
     berr[j] = 0.01;
   *info = 0;
 }
-
-

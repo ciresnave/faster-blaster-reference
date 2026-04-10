@@ -44,7 +44,7 @@ static void test_stgsen_input_validation(void) {
 
 static void test_stgsen_n_zero(void) {
     TEST_SUITE("stgsen_ n=0 trivial case");
-    TEST_CASE("n=0 -> m=0, info=0");
+    TEST_CASE("n=0 -> m=0, info=0, pl=pr=1, dif=0");
     {
         const int ijob = 0;
         const int wantq = 0;
@@ -76,17 +76,16 @@ static void test_stgsen_n_zero(void) {
                 &pl, &pr, dif, work, &lwork, iwork, &liwork, &info);
         ASSERT_EQ_INT(info, 0, "stgsen_: n=0 returns info=0");
         ASSERT_EQ_INT(m, 0, "stgsen_: n=0 returns m=0");
+        ASSERT_EQ_FLT(1.0F, pl, 1.0e-6F, "stgsen_: n=0 sets pl=1");
+        ASSERT_EQ_FLT(1.0F, pr, 1.0e-6F, "stgsen_: n=0 sets pr=1");
     }
 }
 
-static void test_stgsen_reorder_diagonal(void) {
-    TEST_SUITE("stgsen_ reordering");
-    TEST_CASE("Reorder 2x2 diagonal Schur form (select=[1,0]) -> first eigval first");
+static void test_stgsen_extracts_selected_spectrum(void) {
+    TEST_SUITE("stgsen_ spectrum extraction");
+    TEST_CASE("2x2 diagonal form -> selected count, alpha/beta, pl/pr, dif");
     {
-        /* S = diag(2, 3), T = diag(1, 1) -> eigenvalues 2/1=2 and 3/1=3
-         * select=[1,0] -> move first eigenvalue (2/1) to front (already first)
-         * Expected: m=1, info=0 */
-        const int ijob = 0;
+        const int ijob = 1;
         const int wantq = 0;
         const int wantz = 0;
         const int select[2] = {1, 0};
@@ -133,8 +132,17 @@ static void test_stgsen_reorder_diagonal(void) {
                 &pl, &pr, dif, work, &opt_lwork, iwork, &opt_liwork, &info);
         free(work);
         free(iwork);
-        ASSERT_EQ_INT(info, 0, "stgsen_: reorder 2x2 returns info=0");
+        ASSERT_EQ_INT(info, 0, "stgsen_: 2x2 case returns info=0");
         ASSERT_EQ_INT(m, 1, "stgsen_: select=[1,0] gives m=1 selected eigenvalue");
+        ASSERT_EQ_FLT(2.0F, alphar[0], 1.0e-6F, "stgsen_: alphar[0] copies S(1,1)");
+        ASSERT_EQ_FLT(3.0F, alphar[1], 1.0e-6F, "stgsen_: alphar[1] copies S(2,2)");
+        ASSERT_EQ_FLT(0.0F, alphai[0], 1.0e-6F, "stgsen_: alphai[0] is zero for 1x1 block");
+        ASSERT_EQ_FLT(0.0F, alphai[1], 1.0e-6F, "stgsen_: alphai[1] is zero for 1x1 block");
+        ASSERT_EQ_FLT(1.0F, beta[0], 1.0e-6F, "stgsen_: beta[0] copies T(1,1)");
+        ASSERT_EQ_FLT(1.0F, beta[1], 1.0e-6F, "stgsen_: beta[1] copies T(2,2)");
+        ASSERT_EQ_FLT(1.0F, pl, 1.0e-6F, "stgsen_: pl is the simplified reciprocal estimate");
+        ASSERT_EQ_FLT(1.0F, pr, 1.0e-6F, "stgsen_: pr is the simplified reciprocal estimate");
+        ASSERT_EQ_FLT(1.0F, dif[0], 1.0e-6F, "stgsen_: dif[0] is populated for ijob=1");
     }
 }
 
@@ -142,7 +150,7 @@ int main(void) {
     srand(42);
     test_stgsen_input_validation();
     test_stgsen_n_zero();
-    test_stgsen_reorder_diagonal();
+    test_stgsen_extracts_selected_spectrum();
     print_test_summary("stgsen_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

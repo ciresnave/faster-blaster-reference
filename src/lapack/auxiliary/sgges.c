@@ -266,8 +266,6 @@ typedef logical (*L_fp)();
 */
 
 
-
-
 /* Table of constant values */
 
 static integer c__1 = 1;

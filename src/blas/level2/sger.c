@@ -24,19 +24,28 @@
  */
 void sger_ref(int m, int n, float alpha, const float *x, int incx, const float *y, int incy,
               float *A, int lda) {
-    
-    if (m <= 0 || n <= 0) return;
-    if (alpha == 0.0f) return;
-    
-    int jy = 0;
+    int x_start;
+    int y_index;
+
+    if (m <= 0 || n <= 0 || incx == 0 || incy == 0) {
+        return;
+    }
+    if (alpha == 0.0F) {
+        return;
+    }
+
+    x_start = (incx > 0) ? 0 : (1 - m) * incx;
+    y_index = (incy > 0) ? 0 : (1 - n) * incy;
+
     for (int j = 0; j < n; j++) {
-        float temp = alpha * y[jy];
-        int ix = 0;
+        float temp = alpha * y[y_index];
+        int x_index = x_start;
+
         for (int i = 0; i < m; i++) {
-            A[i + j * lda] += x[ix] * temp;
-            ix += incx;
+            A[i + (j * lda)] += x[x_index] * temp;
+            x_index += incx;
         }
-        jy += incy;
+        y_index += incy;
     }
 }
 

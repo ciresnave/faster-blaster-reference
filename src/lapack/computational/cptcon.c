@@ -32,7 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void cptcon_(const int *n, const float *d, const float 
     }
 }
 
-FBR_EXPORT void cptcon(const int *n, const float *d, const float _Complex *e,
-        const float *anorm, float *rcond, float *work, int *info) {
-    cptcon_(n, d, e, anorm, rcond, work, info);
-}

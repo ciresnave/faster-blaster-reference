@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void chetrf_rook_(char *jobvl, char *jobvr, int *n, flo
   if (info)
     *info = 0;
 }
-
-

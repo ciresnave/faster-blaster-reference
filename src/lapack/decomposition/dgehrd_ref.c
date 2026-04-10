@@ -88,5 +88,3 @@ int dgehrd_ref(int n, int ilo, int ihi, double *a, int lda, double *tau) {
 
     return 0;
 }
-
-

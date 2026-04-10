@@ -251,5 +251,3 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
 
     return 0;
 }
-
-

@@ -34,8 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void cpbcon_(const char *uplo, const int *n, const int 
     if (*rcond > (float)1) *rcond = (float)1;
 }
 
-FBR_EXPORT void cpbcon(const char *uplo, const int *n, const int *kd,
-        const float _Complex *ab, const int *ldab, const float *anorm, float *rcond,
-        float _Complex *work, int *iwork, int *info) {
-    cpbcon_(uplo, n, kd, ab, ldab, anorm, rcond, work, iwork, info);
-}

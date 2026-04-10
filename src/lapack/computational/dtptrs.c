@@ -51,15 +51,15 @@ LAPACK_KERNEL FBR_EXPORT void dtptrs_(char *uplo, char *trans, char *diag,
                 }
             }
         } else {
-            /* Lower packed: A[i,j] (i>=j) at AP[j*(2n-j-1)/2 + (i-j)] */
+            /* Lower packed: A[i,j] (i>=j) at AP[j*(2n-j+1)/2 + (i-j)] */
             if (is_notrans) {
                 /* Lower, no-trans: forward substitution */
                 int jc = 0;
                 for (int i = 0; i < nn; i++) {
                     double sum = bj[i];
                     for (int k = 0; k < i; k++) {
-                        /* A[i,k] = AP[k*(2n-k-1)/2 + (i-k)] */
-                        int kc_ik = k * (2 * nn - k - 1) / 2 + (i - k);
+                        /* A[i,k] = AP[k*(2n-k+1)/2 + (i-k)] */
+                        int kc_ik = k * (2 * nn - k + 1) / 2 + (i - k);
                         double aval = ap[kc_ik];
                         
                         sum -= aval * bj[k];
@@ -76,8 +76,8 @@ LAPACK_KERNEL FBR_EXPORT void dtptrs_(char *uplo, char *trans, char *diag,
                 /* Lower, trans: back substitution */
                 int jc = nn * (nn + 1) / 2 - 1; /* last element */
                 for (int i = nn - 1; i >= 0; i--) {
-                    /* jc = i*(2n-i-1)/2 current column start */
-                    jc = i * (2 * nn - i - 1) / 2;
+                    /* jc = i*(2n-i+1)/2 current column start */
+                    jc = i * (2 * nn - i + 1) / 2;
                     if (!is_unit) {
                         double dval = ap[jc];
                         if (dval == 0) { *info = i + 1; return; }
@@ -92,11 +92,5 @@ LAPACK_KERNEL FBR_EXPORT void dtptrs_(char *uplo, char *trans, char *diag,
             }
         }
     }
-}
-
-/* dtptrs: C alias for Fortran-convention dtptrs_ */
-FBR_EXPORT void dtptrs(char *uplo, char *trans, char *diag,
-    int *n, int *nrhs, double *ap, double *b, int *ldb, int *info) {
-    dtptrs_(uplo, trans, diag, n, nrhs, ap, b, ldb, info);
 }
 

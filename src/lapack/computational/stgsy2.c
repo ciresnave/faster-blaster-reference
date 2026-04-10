@@ -10,15 +10,62 @@ LAPACK_KERNEL FBR_EXPORT void stgsy2_(char *trans, int *ijob, int *m, int *n,
     const float *d, int *ldd, const float *e, int *lde, float *f, int *ldf,
     float *scale, float *rdsum, float *rdscal,
     int *iwork, int *pq, int *info) {
+    int lda_;
+    int ldb_;
+    int ldc_;
+    int ldd_;
+    int lde_;
+    int ldf_;
+    int m_;
+    int n_;
+
     if (!m || !n || !info) return;
     *info = 0;
     if (scale) *scale = 1.0f;
     if (rdsum) *rdsum = 0.0f;
     if (rdscal) *rdscal = 1.0f;
     if (pq) *pq = 0;
-    int m_=*m, n_=*n;
+    m_ = *m;
+    n_ = *n;
+    if (m_ < 0) {
+        *info = -3;
+        return;
+    }
+    if (n_ < 0) {
+        *info = -4;
+        return;
+    }
+    if (!lda || *lda < (m_ > 1 ? m_ : 1)) {
+        *info = -6;
+        return;
+    }
+    if (!ldb || *ldb < (n_ > 1 ? n_ : 1)) {
+        *info = -8;
+        return;
+    }
+    if (!ldc || *ldc < (m_ > 1 ? m_ : 1)) {
+        *info = -10;
+        return;
+    }
+    if (!ldd || *ldd < (m_ > 1 ? m_ : 1)) {
+        *info = -12;
+        return;
+    }
+    if (!lde || *lde < (n_ > 1 ? n_ : 1)) {
+        *info = -14;
+        return;
+    }
+    if (!ldf || *ldf < (m_ > 1 ? m_ : 1)) {
+        *info = -16;
+        return;
+    }
     if (m_<=0 || n_<=0) return;
-    int lda_=*lda, ldb_=*ldb, ldc_=*ldc, ldd_=*ldd, lde_=*lde, ldf_=*ldf;
+    lda_ = *lda;
+    ldb_ = *ldb;
+    ldc_ = *ldc;
+    ldd_ = *ldd;
+    lde_ = *lde;
+    ldf_ = *ldf;
     (void)trans; (void)ijob; (void)iwork;
     /* Solve by back-substitution assuming all 1x1 blocks */
     for (int j=0; j<n_; j++) {
@@ -36,11 +83,4 @@ LAPACK_KERNEL FBR_EXPORT void stgsy2_(char *trans, int *ijob, int *m, int *n,
             f[i+j*ldf_] = (-aii*rf + dii*rc) / det;
         }
     }
-}
-
-FBR_EXPORT void stgsy2(char *trans, int *ijob, int *m, int *n,
-    const float *a, int *lda, const float *b, int *ldb, float *c, int *ldc,
-    const float *d, int *ldd, const float *e, int *lde, float *f, int *ldf,
-    float *scale, float *rdsum, float *rdscal, int *iwork, int *pq, int *info) {
-    stgsy2_(trans, ijob, m, n, a, lda, b, ldb, c, ldc, d, ldd, e, lde, f, ldf, scale, rdsum, rdscal, iwork, pq, info);
 }

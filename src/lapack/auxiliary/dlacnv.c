@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlacnv_(int *n, double *v, double *w, double *cond) {
   wnorm = sqrt(wnorm);
   *cond = (wnorm > 0.0 && vnorm > 0.0) ? wnorm / vnorm : 1.0;
 }
-
-

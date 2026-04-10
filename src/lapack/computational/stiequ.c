@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void stiequ_(int *n, float *d, float *e, float *s, floa
   *scond = 1.0f;
   *info = 0;
 }
-
-

@@ -24,31 +24,42 @@
 BLAS_L2_KERNEL
 void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda, const float *x, int incx, float beta, float *y,
                int incy) {
+    int is_lower;
+    int x_start;
+    int y_start;
 
-    if (n <= 0)
+    if (n <= 0) {
         return;
-    if (alpha == 0.0F && beta == 1.0F)
+    }
+    if (incx == 0 || incy == 0) {
         return;
+    }
+    if (alpha == 0.0F && beta == 1.0F) {
+        return;
+    }
+
+    is_lower = (uplo == 'L' || uplo == 'l');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
 
     /* Scale y by beta */
     if (beta == 0.0F) {
-        int iy = 0;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             y[iy] = 0.0F;
             iy += incy;
         }
     } else if (beta != 1.0F) {
-        int iy = 0;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             y[iy] *= beta;
             iy += incy;
         }
     }
 
-    if (alpha == 0.0F)
+    if (alpha == 0.0F) {
         return;
-
-    int is_lower = (uplo == 'L' || uplo == 'l');
+    }
 
     if (is_lower) {
         /* Lower triangle: compute y = alpha*A*x + y
@@ -60,15 +71,17 @@ void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda, const flo
 
             /* Diagonal and lower part: A[i,j] where j <= i */
             for (int j = 0; j <= i; j++) {
-                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                int x_index = x_start + (j * incx);
+                yi += A[(size_t)i + ((size_t)j * (size_t)lda)] * x[x_index];
             }
 
             /* Upper part via symmetry: A[i,j] = A[j,i] where j > i */
             for (int j = i + 1; j < n; j++) {
-                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                int x_index = x_start + (j * incx);
+                yi += A[(size_t)j + ((size_t)i * (size_t)lda)] * x[x_index];
             }
 
-            y[(size_t)i * (size_t)incy] += alpha * yi;
+            y[y_start + (i * incy)] += alpha * yi;
         }
     } else {
         /* Upper triangle: compute y = alpha*A*x + y
@@ -80,15 +93,17 @@ void ssymv_ref(char uplo, int n, float alpha, const float *A, int lda, const flo
 
             /* Lower part via symmetry: A[i,j] = A[j,i] where j < i */
             for (int j = 0; j < i; j++) {
-                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                int x_index = x_start + (j * incx);
+                yi += A[(size_t)j + ((size_t)i * (size_t)lda)] * x[x_index];
             }
 
             /* Diagonal and upper part: A[i,j] where j >= i */
             for (int j = i; j < n; j++) {
-                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                int x_index = x_start + (j * incx);
+                yi += A[(size_t)i + ((size_t)j * (size_t)lda)] * x[x_index];
             }
 
-            y[(size_t)i * (size_t)incy] += alpha * yi;
+            y[y_start + (i * incy)] += alpha * yi;
         }
     }
 }

@@ -22,5 +22,3 @@ LAPACK_AUX FBR_EXPORT void dlahs_(char *side, char *trans, int *m, int *n, doubl
   }
   *info = 0;
 }
-
-

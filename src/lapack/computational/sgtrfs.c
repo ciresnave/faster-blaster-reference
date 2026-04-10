@@ -35,5 +35,3 @@ LAPACK_KERNEL FBR_EXPORT void sgtrfs_(const char *trans, const int *n, const int
     berr[j] = 1e-7f;
   }
 }
-
-

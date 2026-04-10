@@ -1,87 +1,53 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dsysvxx_(char *fact, char *uplo, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf, int *ipiv,
+                     char *equed, double *s, double *b, int *ldb, double *x, int *ldx, double *rcond, double *rpvgrw,
+                     double *berr, int *n_err_bnds, double *err_bnds_norm, double *err_bnds_comp, int *nparams,
+                     double *params, double *work, int *iwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_dsysvxx_basic(void) {
+    TEST_SUITE("dsysvxx_ basic");
+    TEST_CASE("Solve 1x1 diagonal symmetric system with expert-refined driver");
+    {
+        char fact = 'N';
+        char uplo = 'U';
+        char equed = 'N';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int ipiv[1] = {0};
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = -1;
+        double a[1] = {2.0};
+        double af[1] = {0.0};
+        double s[1] = {1.0};
+        double b[1] = {10.0};
+        double x[1] = {0.0};
+        double rcond = -1.0;
+        double rpvgrw = -1.0;
+        double berr[1] = {-1.0};
+        double err_bnds_norm[1] = {0.0};
+        double err_bnds_comp[1] = {0.0};
+        double params[1] = {0.0};
+        double work[32] = {0.0};
+        int iwork[32] = {0};
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+        dsysvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, iwork, &info);
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        ASSERT_EQ_INT(info, 0, "dsysvxx_ info");
+        ASSERT_EQ_DBL(x[0], 5.0, 1.0e-12, "dsysvxx_ solution");
+        ASSERT_TRUE(rcond > 0.0, "dsysvxx_ rcond positive");
+    }
+}
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dsysvxx_(char *fact, char *uplo, integer *n, integer *
-	nrhs, doublereal *a, integer *lda, doublereal *af, integer *ldaf, 
-	integer *ipiv, char *equed, doublereal *s, doublereal *b, integer *
-	ldb, doublereal *x, integer *ldx, doublereal *rcond, doublereal *
-	rpvgrw, doublereal *berr, integer *n_err_bnds__, doublereal *
-	err_bnds_norm__, doublereal *err_bnds_comp__, integer *nparams, 
-	doublereal *params, doublereal *work, integer *iwork, integer *info);
-
-int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublereal a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublereal af[2001] = {0};
-    static integer ldaf[2001] = {0};
-    static integer ipiv[2001] = {0};
-    static char equed[2001] = {0};
-    static doublereal s[2001] = {0};
-    static doublereal b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublereal x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static doublereal rpvgrw[2001] = {0};
-    static doublereal berr[2001] = {0};
-    static integer n_err_bnds__[2001] = {0};
-    static doublereal err_bnds_norm__[2001] = {0};
-    static doublereal err_bnds_comp__[2001] = {0};
-    static integer nparams[2001] = {0};
-    static doublereal params[2001] = {0};
-    static doublereal work[2001] = {0};
-    static integer iwork[2001] = {0};
-    static integer info[2001] = {0};
-    dsysvxx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, equed, s, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, iwork, info);
-    printf("dsysvxx passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_dsysvxx_basic();
+    print_test_summary("dsysvxx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

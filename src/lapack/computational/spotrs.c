@@ -71,9 +71,3 @@ LAPACK_KERNEL FBR_EXPORT void spotrs_(const char *uplo, const int *n, const int 
     }
   }
 }
-
-/* spotrs: no-underscore C alias for Fortran-convention spotrs_ */
-FBR_EXPORT void spotrs(const char *uplo, const int *n, const int *nrhs, const float *A,
-             const int *lda, float *B, const int *ldb, int *info) {
-    spotrs_(uplo, n, nrhs, A, lda, B, ldb, info);
-}

@@ -141,5 +141,3 @@ LAPACK_KERNEL FBR_EXPORT void dormqr_(char *side, char *trans, int *m, int *n,
     }
   }
 }
-
-

@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void strfs_(const char *uplo, const char *trans, const 
     berr[i] = 1.0e-7f; /* Backward error estimate */
   }
 }
-
-

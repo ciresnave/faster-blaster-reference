@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void ctrevc_(char *side, char *howmny, int *select, int
     (void)side; (void)howmny; (void)select; (void)t; (void)ldt; (void)mm; (void)work; (void)rwork;
 }
 
-FBR_EXPORT void ctrevc(char *side, char *howmny, int *select, int *n,
-    const float _Complex *t, int *ldt, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr,
-    int *mm, int *m, float _Complex *work, float *rwork, int *info) {
-    ctrevc_(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, work, rwork, info);
-}

@@ -1,23 +1,57 @@
-#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
-    int mm = *m, nn = *n, ldxv = *ldx;
 
-    if (*forwrd) {
-        for (int j = 0; j < nn; j++) {
-            int kk = k[j] - 1;
-            if (kk != j) {
-                for (int i = 0; i < mm; i++) {
-                    float _Complex temp = x[i + j * ldxv];
-                    x[i + j * ldxv] = x[i + kk * ldxv];
-                    x[i + kk * ldxv] = temp;
-                }
-            }
-        }
+static void clapmt_swap_columns(int row_count, float _Complex *x, int ldx, int left, int right) {
+    for (int row = 0; row < row_count; ++row) {
+        float _Complex temp = x[row + (left * ldx)];
+        x[row + (left * ldx)] = x[row + (right * ldx)];
+        x[row + (right * ldx)] = temp;
     }
 }
 
-/* clapmt: no-underscore C alias for Fortran-convention clapmt_ */
-FBR_EXPORT void clapmt(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
-    clapmt_(forwrd, m, n, x, ldx, k);
+LAPACK_AUX FBR_EXPORT void clapmt_(int *forwrd, int *m, int *n, float _Complex *x, int *ldx, int *k) {
+    int row_count = *m;
+    int column_count = *n;
+    int leading_dim = *ldx;
+
+    if (column_count <= 1) {
+        return;
+    }
+
+    for (int column = 0; column < column_count; ++column) {
+        k[column] = -k[column];
+    }
+
+    if (*forwrd) {
+        for (int column = 0; column < column_count; ++column) {
+            if (k[column] > 0) {
+                continue;
+            }
+
+            int current = column;
+            k[current] = -k[current];
+            int next = k[current] - 1;
+
+            while (k[next] <= 0) {
+                clapmt_swap_columns(row_count, x, leading_dim, current, next);
+                k[next] = -k[next];
+                current = next;
+                next = k[next] - 1;
+            }
+        }
+    } else {
+        for (int column = 0; column < column_count; ++column) {
+            if (k[column] > 0) {
+                continue;
+            }
+
+            k[column] = -k[column];
+            int current = k[column] - 1;
+
+            while (current != column) {
+                clapmt_swap_columns(row_count, x, leading_dim, column, current);
+                k[current] = -k[current];
+                current = k[current] - 1;
+            }
+        }
+    }
 }

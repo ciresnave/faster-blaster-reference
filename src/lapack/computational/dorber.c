@@ -83,5 +83,3 @@ LAPACK_KERNEL FBR_EXPORT void dorber_(int *m, int *n, double *a, int *lda, doubl
   *residual = dnrm2_(m, r, &inc);
   free(r);
 }
-
-

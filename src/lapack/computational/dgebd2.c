@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 #include <blas_reference.h>
 #include <math.h>
 
@@ -7,7 +9,21 @@ LAPACK_KERNEL FBR_EXPORT void dgebd2_(int *m, int *n, double *A, int *lda,
     if (!m || !n || !lda || !info) return;
     int m_val = *m, n_val = *n, lda_val = *lda;
     *info = 0;
+    if (m_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < ((m_val > 0) ? m_val : 1)) {
+        *info = -4;
+        return;
+    }
     if (m_val <= 0 || n_val <= 0) return;
+    if (!A || !d || !e || !tauq || !taup)
+        return;
     int minmn = (m_val < n_val) ? m_val : n_val;
 
     for (int k = 0; k < minmn; k++) {
@@ -57,9 +73,4 @@ LAPACK_KERNEL FBR_EXPORT void dgebd2_(int *m, int *n, double *A, int *lda,
         }
     }
     (void)work;
-}
-
-FBR_EXPORT void dgebd2(int *m, int *n, double *A, int *lda,
-    double *d, double *e, double *tauq, double *taup, double *work, int *info) {
-    dgebd2_(m, n, A, lda, d, e, tauq, taup, work, info);
 }

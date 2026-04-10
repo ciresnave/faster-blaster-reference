@@ -3,126 +3,45 @@
 
 /**
  * @file zherk.c
- * @brief ZHERK - double_complex Hermitian Rank-K Update
- * C := alpha*A*A**H + beta*C  or  C := alpha*A**H*A + beta*C  */
-BLAS_L3_KERNEL
-void zherk_ref(char uplo, char trans, int n, int k, double alpha,
-            const double_complex *A, int lda, double beta, double_complex *C, int ldc) {
-    int i, j, l;
-    double temp;
-    if (n <= 0)
-        return;
-    if ((beta == 1.0 && alpha == 0.0) || k == 0)
-        return; // Scale C by beta
-    if (beta == 0.0) {
-        for (j = 0; j < n; j++) {
-            if (uplo == 'U' || uplo == 'u') {
-                for (i = 0; i <= j; i++)
-                    C[i + j * (ldc)] = (0.0 + 1.0i * 0.0);
-            } else {
-                for (i = j; i < n; i++)
-                    C[i + j * (ldc)] = (0.0 + 1.0i * 0.0);
-            }
-        }
-    } else if (beta != 1.0) {
-        for (j = 0; j < n; j++) {
-            if (uplo == 'U' || uplo == 'u') {
-                for (i = 0; i <= j; i++)
-                    C[i + j * (ldc)] *= beta;
-                C[j + j * (ldc)] = beta * __real__(C[j + j * (ldc)]);
-            } else {
-                C[j + j * (ldc)] = beta * __real__(C[j + j * (ldc)]);
-                for (i = j + 1; i < n; i++)
-                    C[i + j * (ldc)] *= beta;
-            }
-        }
-    }
-    if (alpha == 0.0)
-        return;
+ * @brief ZHERK - Complex double Hermitian Rank-K Update
+ * C := alpha*A*A**H + beta*C  or  C := alpha*A**H*A + beta*C
+ */
+
+static double_complex herk_product_d(const double_complex *a, int lda, char trans, int row, int col, int index) {
     if (trans == 'N' || trans == 'n') {
-        if (uplo == 'U' || uplo == 'u') {
-            for (j = 0; j < n; j++) {
-                for (i = 0; i <= j; i++) {
-                    if (i == j) {
-                        temp = 0.0;
-                        for (l = 0; l < k; l++) {
-                            temp += __real__(A[i + l * (lda)] *
-                                             (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0i));
-                        }
-                        C[j + j * (ldc)] = alpha * temp + beta * __real__(C[j + j * (ldc)]);
-                    } else {
-                        double_complex ctemp = (0.0 + 1.0i * 0.0);
-                        for (l = 0; l < k; l++) {
-                            ctemp +=
-                                A[i + l * (lda)] * (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0i);
-                        }
-                        C[i + j * (ldc)] = alpha * ctemp + C[i + j * (ldc)];
-                    }
-                }
+        return a[row + (index * lda)] * __builtin_conj(a[col + (index * lda)]);
+    }
+
+    return __builtin_conj(a[index + (row * lda)]) * a[index + (col * lda)];
+}
+
+BLAS_L3_KERNEL void zherk_ref(char uplo, char trans, int n, int k, double alpha, const double_complex *A, int lda,
+                              double beta, double_complex *C, int ldc) {
+    int upper;
+
+    if (!A || !C || n <= 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        int row_start = upper ? 0 : col;
+        int row_end = upper ? col : (n - 1);
+
+        for (int row = row_start; row <= row_end; ++row) {
+            double_complex sum = (double_complex)0.0;
+
+            for (int index = 0; index < k; ++index) {
+                sum += herk_product_d(A, lda, trans, row, col, index);
             }
-        } else {
-            for (j = 0; j < n; j++) {
-                for (i = j; i < n; i++) {
-                    if (i == j) {
-                        temp = 0.0;
-                        for (l = 0; l < k; l++) {
-                            temp += __real__(A[i + l * (lda)] *
-                                             (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0i));
-                        }
-                        C[j + j * (ldc)] = alpha * temp + beta * __real__(C[j + j * (ldc)]);
-                    } else {
-                        double_complex ctemp = (0.0 + 1.0i * 0.0);
-                        for (l = 0; l < k; l++) {
-                            ctemp +=
-                                A[i + l * (lda)] * (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0i);
-                        }
-                        C[i + j * (ldc)] = alpha * ctemp + C[i + j * (ldc)];
-                    }
-                }
-            }
-        }
-    } else {
-        if (uplo == 'U' || uplo == 'u') {
-            for (j = 0; j < n; j++) {
-                for (i = 0; i <= j; i++) {
-                    if (i == j) {
-                        temp = 0.0;
-                        for (l = 0; l < k; l++) {
-                            temp += __real__((__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0i) *
-                                             A[l + j * (lda)]);
-                        }
-                        C[j + j * (ldc)] = alpha * temp + beta * __real__(C[j + j * (ldc)]);
-                    } else {
-                        double_complex ctemp = (0.0 + 1.0i * 0.0);
-                        for (l = 0; l < k; l++) {
-                            ctemp +=
-                                (__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0i) * A[l + j * (lda)];
-                        }
-                        C[i + j * (ldc)] = alpha * ctemp + C[i + j * (ldc)];
-                    }
-                }
-            }
-        } else {
-            for (j = 0; j < n; j++) {
-                for (i = j; i < n; i++) {
-                    if (i == j) {
-                        temp = 0.0;
-                        for (l = 0; l < k; l++) {
-                            temp += __real__((__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0i) *
-                                             A[l + j * (lda)]);
-                        }
-                        C[j + j * (ldc)] = alpha * temp + beta * __real__(C[j + j * (ldc)]);
-                    } else {
-                        double_complex ctemp = (0.0 + 1.0i * 0.0);
-                        for (l = 0; l < k; l++) {
-                            ctemp +=
-                                (__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0i) * A[l + j * (lda)];
-                        }
-                        C[i + j * (ldc)] = alpha * ctemp + C[i + j * (ldc)];
-                    }
-                }
+
+            if (row == col) {
+                double diagonal = (alpha * creal(sum)) + (beta * creal(C[row + (col * ldc)]));
+                C[row + (col * ldc)] = (double_complex)diagonal;
+            } else {
+                C[row + (col * ldc)] = (alpha * sum) + (beta * C[row + (col * ldc)]);
             }
         }
     }
 }
-

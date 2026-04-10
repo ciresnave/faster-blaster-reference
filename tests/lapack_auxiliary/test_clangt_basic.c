@@ -1,85 +1,66 @@
 ﻿/* Tests for clangt_ - norm of complex general tridiagonal matrix */
 #include "../test_common.h"
-#include "complex_math_builtins.h"
-#include <stdio.h>
+#include <math.h>
 
+/* NOLINTNEXTLINE(readability-identifier-naming) */
 extern float clangt_(char *norm, int *n, float _Complex *dl,
                      float _Complex *d, float _Complex *du);
 
-static void test_clangt_max_norm(void) {
-    TEST_SUITE("clangt_ max norm");
-    TEST_CASE("M-norm = max absolute element = 7");
+static void test_clangt_zero_size(void) {
+    TEST_SUITE("clangt_ quick return");
+    TEST_CASE("n <= 0 returns zero");
     {
-        char norm = 'M'; int n = 3;
-        float _Complex dl[2] = { __builtin_complex(1.0f,0.0f), __builtin_complex(2.0f,0.0f) };
-        float _Complex d[3]  = { __builtin_complex(3.0f,0.0f), __builtin_complex(4.0f,0.0f), __builtin_complex(5.0f,0.0f) };
-        float _Complex du[2] = { __builtin_complex(6.0f,0.0f), __builtin_complex(7.0f,0.0f) };
-        float result = clangt_(&norm, &n, dl, d, du);
-        ASSERT_EQ_FLT(result, 7.0f, 1e-5f, "M-norm = 7");
+        char norm = 'M';
+        int n = 0;
+        float _Complex dummy = 0.0F + (0.0F * _Complex_I);
+        float result = clangt_(&norm, &n, &dummy, &dummy, &dummy);
+        ASSERT_EQ_FLT(result, 0.0F, 1.0e-6F, "quick return");
     }
 }
 
-static void test_clangt_one_norm(void) {
-    TEST_SUITE("clangt_ 1-norm");
-    TEST_CASE("1-norm: max column sum = 12");
+static void test_clangt_distinct_norms(void) {
+    TEST_SUITE("clangt_ mixed tridiagonal norms");
+    TEST_CASE("M, 1, I, and F norms use complex magnitudes and correct sums");
     {
-        char norm = '1'; int n = 3;
-        float _Complex dl[2] = { __builtin_complex(1.0f,0.0f), __builtin_complex(2.0f,0.0f) };
-        float _Complex d[3]  = { __builtin_complex(3.0f,0.0f), __builtin_complex(4.0f,0.0f), __builtin_complex(5.0f,0.0f) };
-        float _Complex du[2] = { __builtin_complex(6.0f,0.0f), __builtin_complex(7.0f,0.0f) };
-        float result = clangt_(&norm, &n, dl, d, du);
-        /* col1: du[0]+d[1]+dl[1] = 6+4+2 = 12 */
-        ASSERT_EQ_FLT(result, 12.0f, 1e-5f, "1-norm = 12");
+        char max_norm = 'm';
+        char one_norm = '1';
+        char inf_norm = 'i';
+        char fro_norm = 'f';
+        int n = 3;
+        float _Complex dl[2] = {8.0F + (0.0F * _Complex_I), 1.0F + (0.0F * _Complex_I)};
+        float _Complex d[3] = {2.0F + (0.0F * _Complex_I), 3.0F + (4.0F * _Complex_I), 4.0F + (0.0F * _Complex_I)};
+        float _Complex du[2] = {5.0F + (0.0F * _Complex_I), 0.0F + (7.0F * _Complex_I)};
+
+        float max_value = clangt_(&max_norm, &n, dl, d, du);
+        float one_value = clangt_(&one_norm, &n, dl, d, du);
+        float inf_value = clangt_(&inf_norm, &n, dl, d, du);
+        float fro_value = clangt_(&fro_norm, &n, dl, d, du);
+
+        ASSERT_EQ_FLT(max_value, 8.0F, 1.0e-5F, "max norm");
+        ASSERT_EQ_FLT(one_value, 11.0F, 1.0e-5F, "one norm");
+        ASSERT_EQ_FLT(inf_value, 20.0F, 1.0e-5F, "infinity norm");
+        ASSERT_EQ_FLT(fro_value, sqrtf(184.0F), 1.0e-5F, "Frobenius norm");
     }
 }
 
-static void test_clangt_inf_norm(void) {
-    TEST_SUITE("clangt_ inf-norm");
-    TEST_CASE("I-norm: max row sum = 12");
+static void test_clangt_singleton(void) {
+    TEST_SUITE("clangt_ singleton");
+    TEST_CASE("1x1 tridiagonal uses complex magnitude");
     {
-        char norm = 'I'; int n = 3;
-        float _Complex dl[2] = { __builtin_complex(1.0f,0.0f), __builtin_complex(2.0f,0.0f) };
-        float _Complex d[3]  = { __builtin_complex(3.0f,0.0f), __builtin_complex(4.0f,0.0f), __builtin_complex(5.0f,0.0f) };
-        float _Complex du[2] = { __builtin_complex(6.0f,0.0f), __builtin_complex(7.0f,0.0f) };
+        char norm = 'O';
+        int n = 1;
+        float _Complex dl[1] = {0.0F + (0.0F * _Complex_I)};
+        float _Complex d[1] = {3.0F + (4.0F * _Complex_I)};
+        float _Complex du[1] = {0.0F + (0.0F * _Complex_I)};
         float result = clangt_(&norm, &n, dl, d, du);
-        /* row1: dl[0]+d[1]+du[1] = 1+4+7 = 12 */
-        ASSERT_EQ_FLT(result, 12.0f, 1e-5f, "I-norm = 12");
-    }
-}
-
-static void test_clangt_frob_norm(void) {
-    TEST_SUITE("clangt_ Frobenius norm");
-    TEST_CASE("F-norm of 2x2 identity = sqrt(2)");
-    {
-        char norm = 'F'; int n = 2;
-        float _Complex dl[1] = { __builtin_complex(0.0f,0.0f) };
-        float _Complex d[2]  = { __builtin_complex(1.0f,0.0f), __builtin_complex(1.0f,0.0f) };
-        float _Complex du[1] = { __builtin_complex(0.0f,0.0f) };
-        float result = clangt_(&norm, &n, dl, d, du);
-        ASSERT_EQ_FLT(result, sqrtf(2.0f), 1e-5f, "F-norm of identity = sqrt(2)");
-    }
-}
-
-static void test_clangt_complex_elements(void) {
-    TEST_SUITE("clangt_ complex elements");
-    TEST_CASE("M-norm with |3+4i|=5");
-    {
-        char norm = 'M'; int n = 1;
-        float _Complex dl[1] = { __builtin_complex(0.0f,0.0f) };
-        float _Complex d[1]  = { __builtin_complex(3.0f, 4.0f) };
-        float _Complex du[1] = { __builtin_complex(0.0f,0.0f) };
-        float result = clangt_(&norm, &n, dl, d, du);
-        ASSERT_EQ_FLT(result, 5.0f, 1e-5f, "|3+4i|=5");
+        ASSERT_EQ_FLT(result, 5.0F, 1.0e-5F, "|3+4i| = 5");
     }
 }
 
 int main(void) {
-    srand(42);
-    test_clangt_max_norm();
-    test_clangt_one_norm();
-    test_clangt_inf_norm();
-    test_clangt_frob_norm();
-    test_clangt_complex_elements();
+    test_clangt_zero_size();
+    test_clangt_distinct_norms();
+    test_clangt_singleton();
     print_test_summary("clangt_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

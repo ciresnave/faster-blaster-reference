@@ -188,14 +188,23 @@ FBR_EXPORT fb_status_t fb_rng_d_exponential(fb_rng_state_t *s, int n, double lam
 FBR_EXPORT fb_status_t fb_rng_c_exponential(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
+    float re_lam = crealf(lambda);
+    float im_lam = cimagf(lambda);
+    if (re_lam <= 0.0f)
+        return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
         float u;
         do {
             u = fb_rng_next_float(s);
         } while (u == 0.0f);
-        float re = -logf(u) / crealf(lambda);
-        u = fb_rng_next_float(s);
-        float im = u == 0.0f ? 0.0f : -logf(u) / cimagf(lambda);
+        float re = -logf(u) / re_lam;
+        float im = 0.0f;
+        if (im_lam > 0.0f) {
+            do {
+                u = fb_rng_next_float(s);
+            } while (u == 0.0f);
+            im = -logf(u) / im_lam;
+        }
         out[i] = re + im * _Complex_I;
     }
     return FB_STATUS_SUCCESS;
@@ -311,9 +320,14 @@ FBR_EXPORT fb_status_t fb_rng_d_beta(fb_rng_state_t *s, int n, double alpha, dou
 FBR_EXPORT fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex alpha, float _Complex beta, float _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
+    float re_a = crealf(alpha), re_b = crealf(beta);
+    float im_a = cimagf(alpha), im_b = cimagf(beta);
+    if (re_a <= 0.0f || re_b <= 0.0f)
+        return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
-        float re = (float)beta_sample(s, crealf(alpha), crealf(beta));
-        float im = (float)beta_sample(s, cimagf(alpha), cimagf(beta));
+        float re = (float)beta_sample(s, (double)re_a, (double)re_b);
+        /* imaginary part: only sample if imaginary parameters are valid */
+        float im = (im_a > 0.0f && im_b > 0.0f) ? (float)beta_sample(s, (double)im_a, (double)im_b) : 0.0f;
         out[i] = re + im * _Complex_I;
     }
     return FB_STATUS_SUCCESS;
@@ -321,9 +335,13 @@ FBR_EXPORT fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex al
 FBR_EXPORT fb_status_t fb_rng_z_beta(fb_rng_state_t *s, int n, double _Complex alpha, double _Complex beta, double _Complex *out) {
     if (!s || !out || n < 0)
         return FB_STATUS_INVALID_ARG;
+    double re_a = creal(alpha), re_b = creal(beta);
+    double im_a = cimag(alpha), im_b = cimag(beta);
+    if (re_a <= 0.0 || re_b <= 0.0)
+        return FB_STATUS_INVALID_ARG;
     for (int i = 0; i < n; ++i) {
-        double re = beta_sample(s, creal(alpha), creal(beta));
-        double im = beta_sample(s, cimag(alpha), cimag(beta));
+        double re = beta_sample(s, re_a, re_b);
+        double im = (im_a > 0.0 && im_b > 0.0) ? beta_sample(s, im_a, im_b) : 0.0;
         out[i] = re + im * _Complex_I;
     }
     return FB_STATUS_SUCCESS;

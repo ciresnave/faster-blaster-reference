@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void skry_(int *n, float *a, int *lda, float *x, int *i
   *rcond = 1.0f;
   *info = 0;
 }
-
-

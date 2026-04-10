@@ -37,5 +37,3 @@ LAPACK_KERNEL FBR_EXPORT void dpttrs_(const int *n, const int *nrhs, const doubl
     }
   }
 }
-
-

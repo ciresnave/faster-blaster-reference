@@ -7,7 +7,3 @@ FBR_EXPORT void sysvx_()
 {
 }
 
-/* C-alias entry point */
-FBR_EXPORT void sysvx() {
-    sysvx_();
-}

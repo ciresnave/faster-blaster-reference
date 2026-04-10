@@ -130,5 +130,3 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
     }
   }
 }
-
-

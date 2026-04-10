@@ -7,7 +7,3 @@ LAPACK_KERNEL FBR_EXPORT void ztpcon_(char *norm, char *uplo, char *diag, int *n
     *rcond = 1.0;
     (void)norm; (void)uplo; (void)diag; (void)ap; (void)work; (void)rwork;
 }
-FBR_EXPORT void ztpcon(char *norm, char *uplo, char *diag, int *n,
-    double _Complex *ap, double *rcond, double _Complex *work, double *rwork, int *info) {
-    ztpcon_(norm, uplo, diag, n, ap, rcond, work, rwork, info);
-}

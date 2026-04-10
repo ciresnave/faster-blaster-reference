@@ -50,7 +50,7 @@ LAPACK_KERNEL FBR_EXPORT void cpptrs_(const char *uplo, const int *n, const int 
         for (int j = 0; j < nrhs_val; j++) {
             float _Complex *bj = &b[j*ldb_val];
             for (int k = 0; k < n_val; k++) {
-                int kstart = k*(2*n_val-k-1)/2;
+                int kstart = k*(2*n_val-k+1)/2;
                 float diag = __real__(ap[kstart]);
                 __real__(bj[k]) /= diag;
                 __imag__(bj[k]) /= diag;
@@ -67,7 +67,7 @@ LAPACK_KERNEL FBR_EXPORT void cpptrs_(const char *uplo, const int *n, const int 
         for (int j = 0; j < nrhs_val; j++) {
             float _Complex *bj = &b[j*ldb_val];
             for (int k = n_val-1; k >= 0; k--) {
-                int kstart = k*(2*n_val-k-1)/2;
+                int kstart = k*(2*n_val-k+1)/2;
                 for (int i = k+1; i < n_val; i++) {
                     /* conj(L[i,k]) */
                     float lr =  __real__(ap[kstart + (i-k)]);
@@ -84,7 +84,3 @@ LAPACK_KERNEL FBR_EXPORT void cpptrs_(const char *uplo, const int *n, const int 
     }
 }
 
-FBR_EXPORT void cpptrs(const char *uplo, const int *n, const int *nrhs,
-    const float _Complex *ap, float _Complex *b, const int *ldb, int *info) {
-    cpptrs_(uplo, n, nrhs, ap, b, ldb, info);
-}

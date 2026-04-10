@@ -60,9 +60,3 @@ LAPACK_AUX FBR_EXPORT void zhegv_(int *itype, const char *jobz, const char *uplo
         else       ztrsm_(&sL,&uU,&tN,&dN,n,n,&one,b,ldb,a,lda);
     }
 }
-
-FBR_EXPORT void zhegv(int *itype, const char *jobz, const char *uplo,
-    int *n, double _Complex *a, int *lda, double _Complex *b, int *ldb,
-    double *w, double _Complex *work, int *lwork, double *rwork, int *info) {
-    zhegv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, info);
-}

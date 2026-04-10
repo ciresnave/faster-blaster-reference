@@ -53,10 +53,10 @@ FBR_EXPORT float slanst_(char *norm, int *n, float *d, float *e) {
             float absval = fabsf(e[i]);
             if (absval > 0.0f) {
                 if (scale < absval) {
-                    sum = 1.0f + sum * (scale / absval) * (scale / absval);
+                    sum = 2.0f + sum * (scale / absval) * (scale / absval);
                     scale = absval;
                 } else {
-                    sum += (absval / scale) * (absval / scale);
+                    sum += 2.0f * (absval / scale) * (absval / scale);
                 }
             }
         }

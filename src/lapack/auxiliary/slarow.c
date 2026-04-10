@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slarow_(int *m, float *a, int *lda, int *j1, float *f
     a[i + (*j1 - 1) * (*lda)] = tmp;
   }
 }
-
-

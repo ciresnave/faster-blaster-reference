@@ -16,7 +16,3 @@ LAPACK_KERNEL FBR_EXPORT void chetri_(char *uplo, int *n, float _Complex *A, int
     (void)uplo; (void)ipiv; (void)work;
 }
 
-FBR_EXPORT void chetri(char *uplo, int *n, float _Complex *A, int *lda,
-    int *ipiv, float _Complex *work, int *info) {
-    chetri_(uplo, n, A, lda, ipiv, work, info);
-}

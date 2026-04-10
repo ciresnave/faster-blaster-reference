@@ -26,5 +26,3 @@ LAPACK_AUX FBR_EXPORT void sgdmm_(int *m, int *n, float *d, float *a, int *lda,
   }
   *info = 0;
 }
-
-

@@ -79,8 +79,11 @@ extern test_stats_t global_stats;
         global_stats.total_tests++; \
     } while(0)
 
-#define TEST_CASE(name) \
-    printf("  %s\n", name)
+#define TEST_CASE(name)                                                                                                \
+    do {                                                                                                               \
+        printf("  %s\n", name);                                                                                        \
+        fflush(stdout);                                                                                                \
+    } while (0)
 
 #define TEST_SUITE(name) \
     printf("\n%s\n", name); \

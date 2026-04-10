@@ -43,5 +43,3 @@ LAPACK_KERNEL FBR_EXPORT void dgivnm_(double *a, double *b, double *c, double *s
   *c = *a / *r;
   *s = *b / *r;
 }
-
-

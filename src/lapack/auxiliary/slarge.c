@@ -19,8 +19,3 @@ LAPACK_AUX FBR_EXPORT void slarge_(int *n, float *a, int *lda, int *iseed, float
   *info = 0;
 }
 
-/* slarge: no-underscore C alias for Fortran-convention slarge_ */
-FBR_EXPORT void slarge(int *n, float *a, int *lda, int *iseed, float *work,
-                           int *info) {
-    slarge_(n, a, lda, iseed, work, info);
-}

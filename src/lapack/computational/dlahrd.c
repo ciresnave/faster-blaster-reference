@@ -30,5 +30,3 @@ LAPACK_KERNEL FBR_EXPORT void dlahrd_(int *n, int *k, int *nb, double *a, int *l
     }
   }
 }
-
-

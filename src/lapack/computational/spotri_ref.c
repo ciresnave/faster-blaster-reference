@@ -108,5 +108,3 @@ int spotri_ref(char uplo, int n, float *a, int lda) {
     
     return 0;
 }
-
-

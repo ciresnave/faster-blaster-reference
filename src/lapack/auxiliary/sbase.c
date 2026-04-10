@@ -9,5 +9,3 @@ LAPACK_AUX FBR_EXPORT void sbase_(float *x, int *ibase, float *fbase) {
     *fbase = absval / powf(2.0f, (float)exp);
   }
 }
-
-

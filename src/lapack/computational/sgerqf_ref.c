@@ -73,5 +73,3 @@ int sgerqf_ref(int m, int n, float *a, int lda, float *tau) {
     
     return 0;
 }
-
-

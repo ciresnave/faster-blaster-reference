@@ -34,19 +34,23 @@ void dsyr2k_ref(char uplo, char trans, int n, int k, double alpha,
     }
     
     if (is_trans) {
-        for (int i = 0; i < n; i++) {
-            for (int j = (is_lower ? i : 0); j < (is_lower ? n : i + 1); j++) {
+        for (int j = 0; j < n; j++) {
+            int start = is_lower ? j : 0;
+            int end = is_lower ? n : j + 1;
+            for (int i = start; i < end; i++) {
                 double sum = 0.0;
                 for (int l = 0; l < k; l++) {
-                    sum += A[i + l * lda] * B[j + l * ldb];
-                    sum += B[i + l * ldb] * A[j + l * lda];
+                    sum += A[l + i * lda] * B[l + j * ldb];
+                    sum += B[l + i * ldb] * A[l + j * lda];
                 }
                 C[i + j * ldc] += alpha * sum;
             }
         }
     } else {
-        for (int i = 0; i < n; i++) {
-            for (int j = (is_lower ? i : 0); j < (is_lower ? n : i + 1); j++) {
+        for (int j = 0; j < n; j++) {
+            int start = is_lower ? j : 0;
+            int end = is_lower ? n : j + 1;
+            for (int i = start; i < end; i++) {
                 double sum = 0.0;
                 for (int l = 0; l < k; l++) {
                     sum += A[i + l * lda] * B[j + l * ldb];

@@ -81,5 +81,3 @@ int ssygvx_ref(int itype, char jobz, char range, char uplo, int n, float *a, int
 
     return 0;
 }
-
-

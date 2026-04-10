@@ -2,15 +2,23 @@
  * For m >= n: reduces columns, tauq for left Householders, taup for right.
  * X(m,nb) and Y(n,nb) contain auxiliary matrices for blocked bidiagonal reduction.
  */
+#include <stdint.h>
+
 #include <blas_reference.h>
 
-extern void slarfg_(int *n, float *alpha, float *x, int *incx, float *tau);
+extern void slarfg_(const int *n, float *alpha, float *x, const int *incx, float *tau);
 
 FBR_EXPORT void slabrd_(int *m, int *n, int *nb, float *a, int *lda, float *d, float *e, float *tauq, float *taup,
                         float *x, int *ldx, float *y, int *ldy) {
+    if (!m || !n || !nb || !a || !lda || !d || !e || !tauq || !taup || !x || !ldx || !y || !ldy)
+        return;
     int mm = *m, nn = *n, nb_ = *nb, la = *lda, lxx = *ldx, lyy = *ldy;
     if (mm <= 0 || nn <= 0 || nb_ <= 0)
         return;
+    if (la < ((mm > 0) ? mm : 1) || lxx < ((mm > 0) ? mm : 1) || lyy < ((nn > 0) ? nn : 1))
+        return;
+    if (nb_ > ((mm < nn) ? mm : nn))
+        nb_ = (mm < nn) ? mm : nn;
 
     for (int i = 0; i < nb_; i++) {
         /* Update A[i:m,i] using Y (apply accumulated right reflectors) */
@@ -76,9 +84,4 @@ FBR_EXPORT void slabrd_(int *m, int *n, int *nb, float *a, int *lda, float *d, f
             taup[i] = 0.0f;
         }
     }
-}
-
-FBR_EXPORT void slabrd(int *m, int *n, int *nb, float *a, int *lda, float *d, float *e, float *tauq, float *taup,
-                       float *x, int *ldx, float *y, int *ldy) {
-    slabrd_(m, n, nb, a, lda, d, e, tauq, taup, x, ldx, y, ldy);
 }

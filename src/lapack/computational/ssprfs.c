@@ -19,11 +19,3 @@ LAPACK_KERNEL FBR_EXPORT void ssprfs_(char *uplo, int *n, int *nrhs,
     for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0f; berr[j] = 0.0f; }
 }
 
-LAPACK_KERNEL FBR_EXPORT void ssprfs(char *uplo, int *n, int *nrhs,
-    float *ap, float *afp, int *ipiv,
-    float *b, int *ldb, float *x, int *ldx,
-    float *ferr, float *berr, float *work, int *iwork, int *info) {
-    ssprfs_(uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx,
-            ferr, berr, work, iwork, info);
-}
-

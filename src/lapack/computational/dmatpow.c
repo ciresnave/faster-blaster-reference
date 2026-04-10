@@ -22,5 +22,3 @@ LAPACK_KERNEL FBR_EXPORT void dmatpow_(int *n, double *a, int *lda, double *p, d
   }
   *info = 0;
 }
-
-

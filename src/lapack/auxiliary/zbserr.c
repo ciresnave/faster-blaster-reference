@@ -18,5 +18,3 @@ LAPACK_AUX FBR_EXPORT void zbserr_(char *srname, int *info) {
     fprintf(stderr, "** %s returned INFO = %d\n", srname, err);
   }
 }
-
-

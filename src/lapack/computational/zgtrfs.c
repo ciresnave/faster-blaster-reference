@@ -26,13 +26,3 @@ LAPACK_KERNEL FBR_EXPORT void zgtrfs_(char *trans, int *n, int *nrhs,
     for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
 }
 
-LAPACK_KERNEL FBR_EXPORT void zgtrfs(char *trans, int *n, int *nrhs,
-    double _Complex *dl, double _Complex *d, double _Complex *du,
-    double _Complex *dlf, double _Complex *df, double _Complex *duf, double _Complex *du2,
-    int *ipiv,
-    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
-    double *ferr, double *berr, double _Complex *work, double *rwork, int *info) {
-    zgtrfs_(trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv,
-            b, ldb, x, ldx, ferr, berr, work, rwork, info);
-}
-

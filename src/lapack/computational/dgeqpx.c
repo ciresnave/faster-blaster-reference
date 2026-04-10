@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqpx_(int *m, int *n, double *a, int *lda, int *
     tau[i] = 0.0;
   }
 }
-
-

@@ -1,29 +1,36 @@
-/* Test for slaneg_ - smoke test */
+/* Test for slaneg_ */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void slaneg_(int *n, float *d, float *lld, float *sigma, float *pivmin, int *r);
+extern int slaneg_(const int *n, const float *d, const float *lld, const float *sigma, const float *pivmin,
+                   const int *r);
 
 static void test_slaneg_basic(void) {
     TEST_SUITE("slaneg_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Returns zero for negative size");
     {
-    int _p_n = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_lld[4] = {0.0f};
-    static float _buf_sigma[4] = {0.0f};
-    static float _buf_pivmin[4] = {0.0f};
-    int _p_r = 0;
-        slaneg_(
-        &_p_n,
-        _buf_d,
-        _buf_lld,
-        _buf_sigma,
-        _buf_pivmin,
-        &_p_r
-    );
-        ASSERT_TRUE(1, "slaneg_ smoke test");
+        int n = -1;
+        float d[1] = {0.0F};
+        float lld[1] = {0.0F};
+        float sigma = 0.0F;
+        float pivmin = 0.0F;
+        int twist = 3;
+        int result = slaneg_(&n, d, lld, &sigma, &pivmin, &twist);
+
+        ASSERT_EQ_INT(0, result, "slaneg negative n result");
+        ASSERT_EQ_INT(3, twist, "slaneg leaves twist unchanged");
+    }
+    TEST_CASE("Counts diagonal entries below sigma");
+    {
+        int n = 4;
+        float d[4] = {0.5F, 2.0F, -1.0F, 3.0F};
+        float lld[4] = {9.0F, 8.0F, 7.0F, 6.0F};
+        float sigma = 1.0F;
+        float pivmin = 1.0e-5F;
+        int twist = 2;
+        int result = slaneg_(&n, d, lld, &sigma, &pivmin, &twist);
+
+        ASSERT_EQ_INT(2, result, "slaneg count");
+        ASSERT_EQ_INT(2, twist, "slaneg preserves twist input");
     }
 }
 

@@ -32,5 +32,3 @@ LAPACK_AUX FBR_EXPORT void dlaks2_(int *n, double *a, int *lda, double *b,
 
   *shift = (fabs(lambda1 - a22) < fabs(lambda2 - a22)) ? lambda1 : lambda2;
 }
-
-

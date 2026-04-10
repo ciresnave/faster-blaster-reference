@@ -12,8 +12,3 @@ LAPACK_KERNEL FBR_EXPORT void csytrd_(char *uplo, int *n, float _Complex *a, int
     if (tau) for (int i = 0; i < n_val - 1; i++) tau[i] = 0.0f;
     (void)uplo; (void)a; (void)lda; (void)work; (void)lwork;
 }
-FBR_EXPORT void csytrd(char *uplo, int *n, float _Complex *a, int *lda,
-    float _Complex *d, float _Complex *e, float _Complex *tau, float _Complex *work,
-    int *lwork, int *info) {
-    csytrd_(uplo, n, a, lda, d, e, tau, work, lwork, info);
-}

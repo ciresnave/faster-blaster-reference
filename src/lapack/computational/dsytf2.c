@@ -50,5 +50,3 @@ LAPACK_KERNEL FBR_EXPORT void dsytf2_(const char *uplo, const int *n, double *A,
     }
   }
 }
-
-

@@ -1,0 +1,43 @@
+warning: in the working copy of 'src/lapack/auxiliary/cgelss2.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/auxiliary/cgelsy.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/cgghrd.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ctgevc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ctgexc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ctgsy2.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ctgsyl.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/dtgevc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/dtgexc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/dtgsy2.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/dtgsyl.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/stgevc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/stgexc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/stgsy2.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/stgsyl.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/zgghrd.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ztgevc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ztgexc.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ztgsy2.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lapack/computational/ztgsyl.c', LF will be replaced by CRLF the next time Git touches it
+src/lapack/auxiliary/cgelss2.c
+src/lapack/auxiliary/cgelsy.c
+src/lapack/auxiliary/zrcond.c
+src/lapack/computational/cgghrd.c
+src/lapack/computational/ctgevc.c
+src/lapack/computational/ctgexc.c
+src/lapack/computational/ctgsy2.c
+src/lapack/computational/ctgsyl.c
+src/lapack/computational/dgghrd.c
+src/lapack/computational/dtgevc.c
+src/lapack/computational/dtgexc.c
+src/lapack/computational/dtgsy2.c
+src/lapack/computational/dtgsyl.c
+src/lapack/computational/sgghrd.c
+src/lapack/computational/stgevc.c
+src/lapack/computational/stgexc.c
+src/lapack/computational/stgsy2.c
+src/lapack/computational/stgsyl.c
+src/lapack/computational/zgghrd.c
+src/lapack/computational/ztgevc.c
+src/lapack/computational/ztgexc.c
+src/lapack/computational/ztgsy2.c
+src/lapack/computational/ztgsyl.c

@@ -1,5 +1,4 @@
 ﻿/**
-#include "blas_complex.h"
  * @file chbmv.c
  * @brief Reference implementation of CHBMV (Complex single precision Hermitian banded matrix-vector)
  *
@@ -7,82 +6,79 @@
  */
 #include <blas_reference.h>
 
-static inline float_complex conj_f(float_complex a) {
-    return (float_complex){__real__(a), -__imag__(a)};
-}
-static inline float_complex cmul_f(float_complex a, float_complex b) {
-    return (float_complex){
-        __real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-        __real__(a) * __imag__(b) + __imag__(a) * __real__(b)
-    };
-}
-static inline float_complex cadd_f(float_complex a, float_complex b) {
-    return (float_complex){__real__(a) + __real__(b), __imag__(a) + __imag__(b)};
-}
-/**
- * Complex single precision Hermitian banded matrix-vector
- */
-void chbmv_ref(char uplo, int n, int k, float_complex alpha, const float_complex *A, int lda,
-               const float_complex *x, int incx, float_complex beta, float_complex *y, int incy) {
-    
-    if (n <= 0) return;
-    
-    // Scale y by beta
-    if (__real__(beta) == 0.0f && __imag__(beta) == 0.0f) {
-        int iy = 0;
-        for (int i = 0; i < n; i++) { __real__(y[iy]) = 0.0f; __imag__(y[iy]) = 0.0f; iy += incy; }
-    } else if (__real__(beta) != 1.0f || __imag__(beta) != 0.0f) {
-        int iy = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex prod = cmul_f(beta, y[iy]);
-            y[iy] = prod;
-            iy += incy;
+void chbmv_ref(char uplo, int n, int k, float_complex alpha, const float_complex *a, int lda, const float_complex *x,
+               int incx, float_complex beta, float_complex *y, int incy) {
+    int upper;
+    int x_start;
+    int y_start;
+
+    if (n <= 0 || k < 0 || incx == 0 || incy == 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
+    for (int row = 0; row < n; ++row) {
+        int y_index = y_start + (row * incy);
+
+        if (crealf(beta) == 0.0F && cimagf(beta) == 0.0F) {
+            y[y_index] = csetf(0.0F, 0.0F);
+        } else if (crealf(beta) != 1.0F || cimagf(beta) != 0.0F) {
+            y[y_index] *= beta;
         }
     }
-    
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
-    
-    if (uplo == 'U' || uplo == 'u') {
-        int iy = 0;
-        for (int i = 0; i < n; i++) {
-            float _Complex sum; __real__(sum) = 0.0f; __imag__(sum) = 0.0f;
-            int jstart = (i - k > 0) ? (i - k) : 0;
-            int ix = jstart * incx;
-            for (int j = jstart; j <= i; j++) {
-                if (j < i) {
-                    sum = cadd_f(sum, cmul_f(A[k + i - j + j * lda], x[ix]));
-                } else {
-                    sum = cadd_f(sum, cmul_f((float_complex){__real__(A[k + i * lda]), 0.0f}, x[ix]));
-                }
-                ix += incx;
+
+    if (crealf(alpha) == 0.0F && cimagf(alpha) == 0.0F) {
+        return;
+    }
+
+    if (upper) {
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            float_complex temp1 = alpha * x[x_col_index];
+            float_complex temp2 = csetf(0.0F, 0.0F);
+            int row_start = (col > k) ? (col - k) : 0;
+            int x_row_index = x_start + (row_start * incx);
+            int y_row_index = y_start + (row_start * incy);
+            int band_row = k - (col - row_start);
+
+            for (int row = row_start; row < col; ++row) {
+                float_complex a_val = a[band_row + (col * lda)];
+                y[y_row_index] += temp1 * a_val;
+                temp2 += conjf(a_val) * x[x_row_index];
+                ++band_row;
+                x_row_index += incx;
+                y_row_index += incy;
             }
-            int jx = (i + 1) * incx;
-            for (int j = i + 1; j < fminf(i + k + 1, n); j++) {
-                sum = cadd_f(sum, cmul_f(conj_f(A[j - i - 1 + i * lda]), x[jx]));
-                jx += incx;
-            }
-            y[iy] = cadd_f(y[iy], cmul_f(alpha, sum));
-            iy += incy;
+
+            y[y_col_index] += (temp1 * csetf(crealf(a[k + (col * lda)]), 0.0F)) + (alpha * temp2);
         }
     } else {
-        int iy = 0;
-        for (int i = 0; i < n; i++) {
-            float _Complex sum; __real__(sum) = 0.0f; __imag__(sum) = 0.0f;
-            int ix = fmaxf(0, i - k) * incx;
-            for (int j = fmaxf(0, i - k); j < i; j++) {
-                sum = cadd_f(sum, cmul_f(conj_f(A[i - j - 1 + j * lda]), x[ix]));
-                ix += incx;
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            float_complex temp1 = alpha * x[x_col_index];
+            float_complex temp2 = csetf(0.0F, 0.0F);
+            int row_end = ((col + k) < (n - 1)) ? (col + k) : (n - 1);
+            int x_row_index = x_col_index + incx;
+            int y_row_index = y_col_index + incy;
+            int band_row = 1;
+
+            y[y_col_index] += temp1 * csetf(crealf(a[col * lda]), 0.0F);
+
+            for (int row = col + 1; row <= row_end; ++row) {
+                float_complex a_val = a[band_row + (col * lda)];
+                y[y_row_index] += temp1 * a_val;
+                temp2 += conjf(a_val) * x[x_row_index];
+                ++band_row;
+                x_row_index += incx;
+                y_row_index += incy;
             }
-            sum = cadd_f(sum, cmul_f((float_complex){__real__(A[i * lda]), 0.0f}, x[ix]));
-            ix += incx;
-            for (int j = i + 1; j <= fminf(i + k, n - 1); j++) {
-                sum = cadd_f(sum, cmul_f(A[j - i + i * lda], x[ix]));
-                ix += incx;
-            }
-            y[iy] = cadd_f(y[iy], cmul_f(alpha, sum));
-            iy += incy;
+
+            y[y_col_index] += alpha * temp2;
         }
     }
 }
-
-

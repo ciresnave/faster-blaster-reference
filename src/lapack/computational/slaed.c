@@ -21,5 +21,3 @@ LAPACK_KERNEL FBR_EXPORT void slaed_(int *icompq, int *qsiz, int *n, float *d, f
   *rho = 0.0f;
   *info = 0;
 }
-
-

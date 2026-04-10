@@ -1,72 +1,52 @@
-﻿/**
-#include "blas_complex.h"
- * @file cher2.c
- * @brief Reference implementation of CHER2 (Complex single precision Hermitian rank-2)
- *
- * CHER2: A := A + alpha*x*conj(y)^T + conj(alpha)*y*conj(x)^T
- */
-#include <blas_reference.h>
+﻿#include <blas_reference.h>
 
-static inline float_complex conj_f(float_complex a) {
-    return (float_complex){__real__(a), -__imag__(a)};
-}
-static inline float_complex cmul_f(float_complex a, float_complex b) {
-    return (float_complex){
-        __real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-        __real__(a) * __imag__(b) + __imag__(a) * __real__(b)
-    };
-}
-static inline float_complex cadd_f(float_complex a, float_complex b) {
-    return (float_complex){__real__(a) + __real__(b), __imag__(a) + __imag__(b)};
-}
-/**
- * Complex single precision Hermitian rank-2 update
- */
-void cher2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
-               const float_complex *y, int incy, float_complex *A, int lda) {
-    
-    if (n <= 0) return;
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
-    
-    float_complex conj_alpha = conj_f(alpha);
-    
-    if (uplo == 'U' || uplo == 'u') {
-        /* Upper triangle */
-        int ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex xi = x[ix];
-            float_complex yi = y[iy];
-            
-            int jx = 0, jy = 0;
-            for (int j = i; j < n; j++) {
-                float_complex term1 = cmul_f(alpha, cmul_f(xi, conj_f(y[jy])));
-                float_complex term2 = cmul_f(conj_alpha, cmul_f(yi, conj_f(x[jx])));
-                A[i + j * lda] = cadd_f(A[i + j * lda], cadd_f(term1, term2));
-                jx += incx;
-                jy += incy;
+void cher2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
+               int incy, float_complex *a, int lda) {
+    float_complex alpha_conj;
+    int x_start;
+    int y_start;
+    int x_i_index;
+    int y_i_index;
+    int upper;
+
+    if (n <= 0 || incx == 0 || incy == 0) {
+        return;
+    }
+
+    if (crealf(alpha) == 0.0F && cimagf(alpha) == 0.0F) {
+        return;
+    }
+
+    alpha_conj = conjf(alpha);
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+    x_i_index = x_start;
+    y_i_index = y_start;
+    upper = (uplo == 'U' || uplo == 'u');
+
+    for (int i = 0; i < n; ++i) {
+        float_complex x_i = x[x_i_index];
+        float_complex y_i = y[y_i_index];
+        int x_j_index = upper ? x_i_index : x_start;
+        int y_j_index = upper ? y_i_index : y_start;
+        int j_begin = upper ? i : 0;
+        int j_end = upper ? n : (i + 1);
+
+        for (int j = j_begin; j < j_end; ++j) {
+            int a_index = i + (j * lda);
+            float_complex update = (alpha * x_i * conjf(y[y_j_index])) + (alpha_conj * y_i * conjf(x[x_j_index]));
+
+            if (i == j) {
+                a[a_index] = csetf(crealf(a[a_index]) + crealf(update), 0.0F);
+            } else {
+                a[a_index] += update;
             }
-            ix += incx;
-            iy += incy;
+
+            x_j_index += incx;
+            y_j_index += incy;
         }
-    } else {
-        /* Lower triangle */
-        int ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex xi = x[ix];
-            float_complex yi = y[iy];
-            
-            int jx = 0, jy = 0;
-            for (int j = 0; j <= i; j++) {
-                float_complex term1 = cmul_f(alpha, cmul_f(xi, conj_f(y[jy])));
-                float_complex term2 = cmul_f(conj_alpha, cmul_f(yi, conj_f(x[jx])));
-                A[i + j * lda] = cadd_f(A[i + j * lda], cadd_f(term1, term2));
-                jx += incx;
-                jy += incy;
-            }
-            ix += incx;
-            iy += incy;
-        }
+
+        x_i_index += incx;
+        y_i_index += incy;
     }
 }
-
-

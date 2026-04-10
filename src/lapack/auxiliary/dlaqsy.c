@@ -1,28 +1,45 @@
 #include <blas_reference.h>
 
-/**
- * @brief DLAQSY - Scale a symmetric double matrix A by row/column scaling factors.
- */
-LAPACK_AUX FBR_EXPORT void dlaqsy_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
-    double thresh = 0.1;
-    int nn = *n;
-    int lda_v = *lda;
-    *equed = 'N';
-    if (*amax == 0.0 || *scond >= thresh)
-        return;
-    *equed = 'Y';
-    if (*uplo == 'U' || *uplo == 'u') {
-        for (int j = 0; j < nn; j++)
-            for (int i = 0; i <= j; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    } else {
-        for (int j = 0; j < nn; j++)
-            for (int i = j; i < nn; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    }
-}
+LAPACK_AUX FBR_EXPORT void dlaqsy_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax,
+                                   char *equed) {
+    const double thresh = 0.1;
+    const double small = 1.0e-290;
+    const double large = 1.0e290;
 
-/* dlaqsy: no-underscore C alias for Fortran-convention dlaqsy_ */
-FBR_EXPORT void dlaqsy(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
-    dlaqsy_(uplo, n, a, lda, s, scond, amax, equed);
+    if (equed == NULL) {
+        return;
+    }
+
+    *equed = 'N';
+
+    if (uplo == NULL || n == NULL || a == NULL || lda == NULL || s == NULL || scond == NULL || amax == NULL) {
+        return;
+    }
+
+    if (*n <= 0) {
+        return;
+    }
+
+    if (*scond >= thresh && *amax >= small && *amax <= large) {
+        return;
+    }
+
+    *equed = 'Y';
+
+    if (*uplo == 'U' || *uplo == 'u') {
+        for (int j = 0; j < *n; ++j) {
+            const double cj = s[j];
+            for (int i = 0; i <= j; ++i) {
+                a[i + (j * *lda)] *= cj * s[i];
+            }
+        }
+        return;
+    }
+
+    for (int j = 0; j < *n; ++j) {
+        const double cj = s[j];
+        for (int i = j; i < *n; ++i) {
+            a[i + (j * *lda)] *= cj * s[i];
+        }
+    }
 }

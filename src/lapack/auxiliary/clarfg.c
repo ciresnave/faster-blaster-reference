@@ -72,6 +72,6 @@ void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float
 
 
 /* Fortran-compatible wrapper for CLARFG */
-FBR_EXPORT void clarfg_(int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *tau) {
+FBR_EXPORT void clarfg_(const int *n, float _Complex *alpha, float _Complex *x, const int *incx, float _Complex *tau) {
     clarfg_ref(*n, alpha, x, *incx, tau);
 }

@@ -221,5 +221,3 @@ FBR_EXPORT void dgerfs_(char *trans, int *n, int *nrhs, double *a, int *lda,
 /* ============================================================================
  * GERFSX - Extended iterative refinement variants (STUBS)
  * ============================================================================ */
-
-

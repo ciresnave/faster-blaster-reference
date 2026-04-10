@@ -34,8 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void zspcon_(char *uplo, int *n, double _Complex *ap, i
     if (*rcond > 1.0) *rcond = 1.0;
 }
 
-LAPACK_KERNEL FBR_EXPORT void zspcon(char *uplo, int *n, double _Complex *ap, int *ipiv,
-    double *anorm, double *rcond, double _Complex *work, int *info) {
-    zspcon_(uplo, n, ap, ipiv, anorm, rcond, work, info);
-}
-

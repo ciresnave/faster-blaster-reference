@@ -24,5 +24,3 @@ LAPACK_AUX FBR_EXPORT int iladlc_(int *m, int *n, double *a, int *lda) {
 
   return 0;
 }
-
-

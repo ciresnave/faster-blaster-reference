@@ -21,5 +21,3 @@ LAPACK_KERNEL FBR_EXPORT void dtorhr_(int *m, int *n, double *a, int *lda, doubl
   }
   *info = 0;
 }
-
-

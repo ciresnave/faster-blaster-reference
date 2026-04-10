@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* > \brief \b SLARRB provides limited bisection to locate eigenvalues for more accuracy. */
 
 /*  =========== DOCUMENTATION =========== */
@@ -733,7 +731,6 @@ FBR_EXPORT void slarrb_(integer *n, real *d__, real *lld, integer *
 
 
 /*  ===================================================================== */
-
 
 
     /* Parameter adjustments */

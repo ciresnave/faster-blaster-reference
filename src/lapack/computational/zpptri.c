@@ -59,7 +59,7 @@ LAPACK_KERNEL FBR_EXPORT void zpptri_(const char *uplo, const int *n, double _Co
 
         /* Step 1: Invert L in-place (left-to-right, bottom-up within each column) */
         for (int j = 0; j < n_val; j++) {
-            int jstart = j*(2*n_val-j-1)/2;
+            int jstart = j*(2*n_val-j+1)/2;
             double ljj = __real__(ap[jstart]);
             if (ljj == (double)0) { *info = j+1; return; }
             __real__(ap[jstart]) = (double)1 / ljj;
@@ -69,13 +69,13 @@ LAPACK_KERNEL FBR_EXPORT void zpptri_(const char *uplo, const int *n, double _Co
                 double sr = __real__(ap[jstart]) * __real__(ap[jstart+(i-j)]);
                 double si = __real__(ap[jstart]) * __imag__(ap[jstart+(i-j)]);
                 for (int k = j+1; k < i; k++) {
-                    int kstart = k*(2*n_val-k-1)/2;
+                    int kstart = k*(2*n_val-k+1)/2;
                     double likr = __real__(ap[kstart+(i-k)]), liki = __imag__(ap[kstart+(i-k)]);
                     double invkjr = __real__(ap[jstart+(k-j)]), invkji = __imag__(ap[jstart+(k-j)]);
                     sr += likr*invkjr - liki*invkji;
                     si += likr*invkji + liki*invkjr;
                 }
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 double inv_lii = (double)1 / __real__(ap[istart]);
                 __real__(ap[jstart+(i-j)]) = -sr * inv_lii;
                 __imag__(ap[jstart+(i-j)]) = -si * inv_lii;
@@ -83,11 +83,11 @@ LAPACK_KERNEL FBR_EXPORT void zpptri_(const char *uplo, const int *n, double _Co
         }
 
         /* Step 2: Form A^-1 = L^-H * L^-1 (right-to-left, top-down) */
-        for (int j = n_val-1; j >= 0; j--) {
-            int jstart = j*(2*n_val-j-1)/2;
+        for (int j = 0; j < n_val; j++) {
+            int jstart = j*(2*n_val-j+1)/2;
             for (int i = j; i < n_val; i++) {
                 /* A^-1[i,j] = sum_{k=i}^{n-1} conj(L^-1[k,i]) * L^-1[k,j] */
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 double sr = 0, si = 0;
                 for (int k = i; k < n_val; k++) {
                     double litkr =  __real__(ap[istart+(k-i)]);
@@ -106,6 +106,3 @@ LAPACK_KERNEL FBR_EXPORT void zpptri_(const char *uplo, const int *n, double _Co
     }
 }
 
-FBR_EXPORT void zpptri(const char *uplo, const int *n, double _Complex *ap, int *info) {
-    zpptri_(uplo, n, ap, info);
-}

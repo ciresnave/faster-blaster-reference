@@ -1,104 +1,144 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 #include <math.h>
+
+static char fb_ascii_upper(char value) {
+    if (value >= 'a' && value <= 'z') {
+        return (char)(value - ('a' - 'A'));
+    }
+
+    return value;
+}
+
+static int fb_min_int(int left, int right) {
+    return (left < right) ? left : right;
+}
 /**
  * ZLANTR - Compute norm of a triangular matrix (complex double precision)
  * norm: 'M'=max-abs, 'I'=infinity-norm, '1'=one-norm, 'F'=Frobenius
  */
 FBR_EXPORT double zlantr_(const char *norm, const char *uplo, const char *diag, const int *m, const int *n,
                const double _Complex *a, const int *lda, double *work) {
-    int i, j;
-    double result = 0.0, sum, value;
-    int diag_is_unit = (diag[0] == 'U' || diag[0] == 'u');
+    int i;
+    int j;
+    int upper;
+    int diag_is_unit;
+    int diag_count;
+    char norm_type;
+    double result;
+    double sum;
 
-    if (*m == 0 || *n == 0)
+    (void)work;
+
+    if (*m == 0 || *n == 0) {
         return 0.0;
-
-    if (norm[0] == 'M' || norm[0] == 'm') {
-        if (uplo[0] == 'U' || uplo[0] == 'u') {
-            for (j = 0; j < *n; j++)
-                for (i = 0; i <= (j < *m ? j : *m - 1); i++) {
-                    value = cabs(a[i + j * *lda]);
-                    if (value > result)
-                        result = value;
-                }
-        } else {
-            for (j = 0; j < *n; j++)
-                for (i = j; i < *m; i++) {
-                    value = cabs(a[i + j * *lda]);
-                    if (value > result)
-                        result = value;
-                }
-        }
-        if (diag_is_unit && result < 1.0)
-            result = 1.0;
-    } else if (norm[0] == 'I' || norm[0] == 'i') {
-        if (uplo[0] == 'U' || uplo[0] == 'u') {
-            for (i = 0; i < *m; i++) {
-                sum = diag_is_unit ? 1.0 : (i < *n ? cabs(a[i + i * *lda]) : 0.0);
-                for (j = i + 1; j < *n; j++)
-                    sum += cabs(a[i + j * *lda]);
-                if (sum > result)
-                    result = sum;
-            }
-        } else {
-            for (i = 0; i < *m; i++) {
-                sum = 0.0;
-                for (j = 0; j < i && j < *n; j++)
-                    sum += cabs(a[i + j * *lda]);
-                if (i < *n)
-                    sum += diag_is_unit ? 1.0 : cabs(a[i + i * *lda]);
-                if (sum > result)
-                    result = sum;
-            }
-        }
-    } else if (norm[0] == '1') {
-        if (uplo[0] == 'U' || uplo[0] == 'u') {
-            for (j = 0; j < *n; j++) {
-                sum = diag_is_unit && j < *m ? 1.0 : 0.0;
-                for (i = 0; i <= (j < *m ? j : *m - 1); i++) {
-                    if (!(diag_is_unit && i == j))
-                        sum += cabs(a[i + j * *lda]);
-                }
-                if (sum > result)
-                    result = sum;
-            }
-        } else {
-            for (j = 0; j < *n; j++) {
-                sum = diag_is_unit && j < *m ? 1.0 : 0.0;
-                for (i = j; i < *m; i++) {
-                    if (!(diag_is_unit && i == j))
-                        sum += cabs(a[i + j * *lda]);
-                }
-                if (sum > result)
-                    result = sum;
-            }
-        }
-    } else { /* Frobenius */
-        sum = diag_is_unit ? (double)(*m < *n ? *m : *n) : 0.0;
-        if (uplo[0] == 'U' || uplo[0] == 'u') {
-            for (j = 0; j < *n; j++)
-                for (i = 0; i <= (j < *m ? j : *m - 1); i++) {
-                    if (diag_is_unit && i == j)
-                        continue;
-                    value = cabs(a[i + j * *lda]);
-                    sum += value * value;
-                }
-        } else {
-            for (j = 0; j < *n; j++)
-                for (i = j; i < *m; i++) {
-                    if (diag_is_unit && i == j)
-                        continue;
-                    value = cabs(a[i + j * *lda]);
-                    sum += value * value;
-                }
-        }
-        result = sqrt(sum);
     }
-    return result;
-}
 
-/* zlantr: no-underscore C alias for Fortran-convention zlantr_ */
-double zlantr(char *norm, char *uplo, char *diag, int *m, int *n, double _Complex *a, int *lda, double *work) {
-    return zlantr_(norm, uplo, diag, m, n, a, lda, work);
+    upper = (fb_ascii_upper(uplo[0]) == 'U');
+    diag_is_unit = (fb_ascii_upper(diag[0]) == 'U');
+    diag_count = (*m < *n) ? *m : *n;
+    norm_type = fb_ascii_upper(norm[0]);
+    result = 0.0;
+
+    if (norm_type == 'M') {
+        result = diag_is_unit ? 1.0 : 0.0;
+        for (j = 0; j < *n; ++j) {
+            int row_start = upper ? 0 : j;
+            int row_end = upper ? fb_min_int(*m - 1, j) : *m - 1;
+
+            if (row_start > row_end) {
+                continue;
+            }
+
+            for (i = row_start; i <= row_end; ++i) {
+                double value;
+
+                if (diag_is_unit && i == j) {
+                    continue;
+                }
+
+                value = cabs(a[i + (j * *lda)]);
+                if (value > result) {
+                    result = value;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    if (norm_type == '1' || norm_type == 'O') {
+        for (j = 0; j < *n; ++j) {
+            int row_start = upper ? 0 : j;
+            int row_end = upper ? fb_min_int(*m - 1, j) : *m - 1;
+
+            sum = 0.0;
+            if (row_start > row_end) {
+                continue;
+            }
+
+            for (i = row_start; i <= row_end; ++i) {
+                if (diag_is_unit && i == j) {
+                    sum += 1.0;
+                } else {
+                    sum += cabs(a[i + (j * *lda)]);
+                }
+            }
+
+            if (sum > result) {
+                result = sum;
+            }
+        }
+
+        return result;
+    }
+
+    if (norm_type == 'I') {
+        for (i = 0; i < *m; ++i) {
+            int col_start = upper ? i : 0;
+            int col_end = upper ? *n - 1 : fb_min_int(*n - 1, i);
+
+            sum = 0.0;
+            if (col_start > col_end) {
+                continue;
+            }
+
+            for (j = col_start; j <= col_end; ++j) {
+                if (diag_is_unit && i == j) {
+                    sum += 1.0;
+                } else {
+                    sum += cabs(a[i + (j * *lda)]);
+                }
+            }
+
+            if (sum > result) {
+                result = sum;
+            }
+        }
+
+        return result;
+    }
+
+    sum = diag_is_unit ? (double)diag_count : 0.0;
+    for (j = 0; j < *n; ++j) {
+        int row_start = upper ? 0 : j;
+        int row_end = upper ? fb_min_int(*m - 1, j) : *m - 1;
+
+        if (row_start > row_end) {
+            continue;
+        }
+
+        for (i = row_start; i <= row_end; ++i) {
+            double value;
+
+            if (diag_is_unit && i == j) {
+                continue;
+            }
+
+            value = cabs(a[i + (j * *lda)]);
+            sum += value * value;
+        }
+    }
+
+    return sqrt(sum);
 }

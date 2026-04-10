@@ -57,8 +57,3 @@ LAPACK_KERNEL FBR_EXPORT void cgetri_(int *n, float _Complex *a, int *lda,
         }
     }
 }
-
-FBR_EXPORT void cgetri(int *n, float _Complex *a, int *lda,
-    const int *ipiv, float _Complex *work, int *lwork, int *info) {
-    cgetri_(n, a, lda, ipiv, work, lwork, info);
-}

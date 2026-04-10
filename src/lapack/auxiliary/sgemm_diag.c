@@ -7,5 +7,3 @@ LAPACK_AUX FBR_EXPORT void sgemm_diag_(char *transa, char *transb, int *m, int *
   if (!a || !b || !c || !alpha || !beta)
     return;
 }
-
-

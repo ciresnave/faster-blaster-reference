@@ -1,53 +1,66 @@
-/* Test for slasda_ - smoke test */
+/* Focused tests for slasda_ */
 #include "../test_common.h"
-#include <stdio.h>
+
 #include <stdlib.h>
 
-extern void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e, float *u, int *ldu, float *vt, int *ldvt, int *k, float *difl, float *difr, float *z, float *zw, float *work, int *iwork, int *info);
+extern void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e, float *u, int *ldu, float *vt,
+                    int *ldvt, int *k, float *difl, float *difr, float *z, float *zw, float *work, int *iwork,
+                    int *info);
 
 static void test_slasda_basic(void) {
     TEST_SUITE("slasda_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid ICOMPQ");
     {
-    int _p_icompq = 0;
-    int _p_smlsiz = 0;
-    int _p_n = 0;
-    int _p_sqre = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_e[4] = {0.0f};
-    static float _buf_u[4] = {0.0f};
-    int _p_ldu = 0;
-    static float _buf_vt[4] = {0.0f};
-    int _p_ldvt = 0;
-    int _p_k = 0;
-    static float _buf_difl[4] = {0.0f};
-    static float _buf_difr[4] = {0.0f};
-    static float _buf_z[4] = {0.0f};
-    static float _buf_zw[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    int _p_iwork = 0;
-    int _p_info = 0;
-        slasda_(
-        &_p_icompq,
-        &_p_smlsiz,
-        &_p_n,
-        &_p_sqre,
-        _buf_d,
-        _buf_e,
-        _buf_u,
-        &_p_ldu,
-        _buf_vt,
-        &_p_ldvt,
-        &_p_k,
-        _buf_difl,
-        _buf_difr,
-        _buf_z,
-        _buf_zw,
-        _buf_work,
-        &_p_iwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slasda_ smoke test");
+        int icompq = 4;
+        int smlsiz = 3;
+        int n = 4;
+        int sqre = 0;
+        float d[4] = {0.0F};
+        float e[4] = {0.0F};
+        float u[16] = {0.0F};
+        int ldu = 4;
+        float vt[16] = {0.0F};
+        int ldvt = 4;
+        int k = -1;
+        float difl[4] = {0.0F};
+        float difr[4] = {0.0F};
+        float z[4] = {0.0F};
+        float zw[4] = {0.0F};
+        float work[16] = {0.0F};
+        int iwork[8] = {0};
+        int info = 0;
+
+        slasda_(&icompq, &smlsiz, &n, &sqre, d, e, u, &ldu, vt, &ldvt, &k, difl, difr, z, zw, work, iwork, &info);
+
+        ASSERT_EQ_INT(info, -1, "slasda invalid icompq");
+    }
+
+    TEST_CASE("Returns the midpoint split count for active input");
+    {
+        int icompq = 0;
+        int smlsiz = 3;
+        int n = 5;
+        int sqre = 1;
+        float d[5] = {0.0F};
+        float e[5] = {0.0F};
+        float u[25] = {0.0F};
+        int ldu = 5;
+        float vt[25] = {0.0F};
+        int ldvt = 5;
+        int k = -1;
+        float difl[5] = {0.0F};
+        float difr[5] = {0.0F};
+        float z[5] = {0.0F};
+        float zw[5] = {0.0F};
+        float work[32] = {0.0F};
+        int iwork[16] = {0};
+        int info = -1;
+
+        slasda_(&icompq, &smlsiz, &n, &sqre, d, e, u, &ldu, vt, &ldvt, &k, difl, difr, z, zw, work, iwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "slasda active info");
+        ASSERT_EQ_INT(k, 2, "slasda midpoint split count");
     }
 }
 

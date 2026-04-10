@@ -71,5 +71,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotrs_(const char *uplo, const int *n, const int 
     }
   }
 }
-
-

@@ -2,12 +2,32 @@
 
 LAPACK_KERNEL FBR_EXPORT void dgelqf_(int *m, int *n, double *A, int *lda, double *tau,
              double *work, int *lwork, int *info) {
-  int i, j, k, minmn;
-  double alpha, norm, sigma, inv_sigma, beta;
+    if (!m || !n || !lda || !tau || !info)
+        return;
+    int i, j, k, minmn;
+    double alpha, norm, sigma, inv_sigma, beta;
 
-  *info = 0;
+    *info = 0;
+    if (*m < 0) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0) {
+        *info = -2;
+        return;
+    }
+    if (*lda < ((*m > 0) ? *m : 1)) {
+        *info = -4;
+        return;
+    }
+    if (work && lwork && *lwork == -1) {
+        work[0] = 1.0;
+        return;
+    }
   if (*m <= 0 || *n <= 0)
     return;
+  if (!A)
+      return;
 
   minmn = (*m < *n) ? *m : *n;
 
@@ -55,10 +75,4 @@ LAPACK_KERNEL FBR_EXPORT void dgelqf_(int *m, int *n, double *A, int *lda, doubl
       }
     }
   }
-}
-
-/* dgelqf: no-underscore C alias for Fortran-convention dgelqf_ */
-FBR_EXPORT void dgelqf(int *m, int *n, double *A, int *lda, double *tau,
-             double *work, int *lwork, int *info) {
-    dgelqf_(m, n, A, lda, tau, work, lwork, info);
 }

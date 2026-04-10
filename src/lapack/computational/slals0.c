@@ -100,5 +100,3 @@ LAPACK_KERNEL FBR_EXPORT void slals0_(int *icompq, int *nl, int *nr, int *sqre, 
     }
   }
 }
-
-

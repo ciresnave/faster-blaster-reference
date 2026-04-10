@@ -324,5 +324,3 @@ void chetrd_ref(char uplo, int n, float _Complex *a, int lda, float *d, float *e
         d[n - 1] = *(float *)&a[n - 1 + (n - 1) * lda];
     }
 }
-
-

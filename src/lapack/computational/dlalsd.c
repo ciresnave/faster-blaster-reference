@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void dlalsd_(char *uplo, int *smlsiz, int *n, int *nrhs
   *rcond = 1.0;
   *info = 0;
 }
-
-

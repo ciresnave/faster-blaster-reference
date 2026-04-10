@@ -5,72 +5,81 @@
 
 #include <blas_reference.h>
 
-void dgbmv_ref(char trans, int m, int n, int kl, int ku, double alpha,
-               const double *A, int lda, const double *x, int incx,
-               double beta, double *y, int incy) {
-    
-    if (m <= 0 || n <= 0 || (alpha == 0.0 && beta == 1.0)) return;
-    
-    int is_notrans = (trans == 'N' || trans == 'n');
-    
-    if (is_notrans) {
-        int nrow = m;
-        int ncol = n;
-        
-        if (beta != 1.0) {
-            int iy = (incy > 0 ? 0 : (nrow - 1) * (-incy));
-            if (beta == 0.0) {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] = 0.0;
-                    iy += incy;
-                }
-            } else {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] *= beta;
-                    iy += incy;
-                }
-            }
+void dgbmv_ref(char trans, int m, int n, int kl, int ku, double alpha, const double *a, int lda, const double *x,
+               int incx, double beta, double *y, int incy) {
+    int transpose;
+    int len_x;
+    int len_y;
+    int x_start;
+    int y_start;
+    int y_index;
+
+    if (m <= 0 || n <= 0 || incx == 0 || incy == 0) {
+        return;
+    }
+
+    transpose = (trans == 'T' || trans == 't');
+    len_x = transpose ? m : n;
+    len_y = transpose ? n : m;
+    x_start = (incx > 0) ? 0 : (1 - len_x) * incx;
+    y_start = (incy > 0) ? 0 : (1 - len_y) * incy;
+
+    y_index = y_start;
+    if (beta == 0.0) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] = 0.0;
+            y_index += incy;
         }
-        
-        for (int j = 0; j < ncol; j++) {
-            double xj = alpha * x[j * incx];
-            int k_start = (j - ku < 0) ? 0 : j - ku;
-            int k_end = (j + kl >= nrow) ? nrow : j + kl + 1;
-            
-            for (int i = k_start; i < k_end; i++) {
-                int idx = ku + i - j + j * lda;
-                y[i * incy] += xj * A[idx];
+    } else if (beta != 1.0) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] *= beta;
+            y_index += incy;
+        }
+    }
+
+    if (alpha == 0.0) {
+        return;
+    }
+
+    if (!transpose) {
+        y_index = y_start;
+        for (int row = 0; row < m; ++row) {
+            double sum = 0.0;
+            int col_begin = (row - kl > 0) ? (row - kl) : 0;
+            int col_end = (row + ku < n) ? (row + ku) : (n - 1);
+            int x_index = x_start + (col_begin * incx);
+
+            for (int col = col_begin; col <= col_end; ++col) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    sum += a[band_row + (col * lda)] * x[x_index];
+                }
+                x_index += incx;
             }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
         }
     } else {
-        int nrow = n;
-        int ncol = m;
-        
-        if (beta != 1.0) {
-            int iy = (incy > 0 ? 0 : (nrow - 1) * (-incy));
-            if (beta == 0.0) {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] = 0.0;
-                    iy += incy;
+        y_index = y_start;
+        for (int col = 0; col < n; ++col) {
+            double sum = 0.0;
+            int row_begin = (col - ku > 0) ? (col - ku) : 0;
+            int row_end = (col + kl < m) ? (col + kl) : (m - 1);
+            int x_index = x_start + (row_begin * incx);
+
+            for (int row = row_begin; row <= row_end; ++row) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    sum += a[band_row + (col * lda)] * x[x_index];
                 }
-            } else {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] *= beta;
-                    iy += incy;
-                }
+                x_index += incx;
             }
-        }
-        
-        for (int i = 0; i < ncol; i++) {
-            double xi = alpha * x[i * incx];
-            int k_start = (i - kl < 0) ? 0 : i - kl;
-            int k_end = (i + ku >= nrow) ? nrow : i + ku + 1;
-            
-            for (int j = k_start; j < k_end; j++) {
-                int idx = ku + i - j + j * lda;
-                y[j * incy] += xi * A[idx];
-            }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
         }
     }
 }
-

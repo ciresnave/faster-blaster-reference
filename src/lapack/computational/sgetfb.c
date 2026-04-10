@@ -25,5 +25,3 @@ LAPACK_KERNEL FBR_EXPORT void sgetfb_(const int *m, const int *n, const int *nb,
       return;
   }
 }
-
-

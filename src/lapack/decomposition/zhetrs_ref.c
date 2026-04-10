@@ -102,5 +102,3 @@ int zhetrs_ref(const char *uplo, int n, int nrhs, const double _Complex *a, int 
 
     return 0;
 }
-
-

@@ -26,5 +26,3 @@ LAPACK_AUX FBR_EXPORT void scon3_(int *n, float *a, int *lda, float *anorm,
   if (*rcond < smlnum)
     *rcond = 0.0f;
 }
-
-

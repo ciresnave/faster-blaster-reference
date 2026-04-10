@@ -1,45 +1,68 @@
-/* Test for slasd1_ - smoke test */
+/* Focused tests for slasd1_ */
 #include "../test_common.h"
-#include <stdio.h>
+
 #include <stdlib.h>
 
-extern void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu, float *vt, int *ldvt, int *idxq, int *iwork, float *work, int *info);
+extern void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu, float *vt,
+                    int *ldvt, int *idxq, int *iwork, float *work, int *info);
 
 static void test_slasd1_basic(void) {
     TEST_SUITE("slasd1_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid split sizes and SQRE");
     {
-    int _p_nl = 0;
-    int _p_nr = 0;
-    int _p_sqre = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_alpha[4] = {0.0f};
-    static float _buf_beta[4] = {0.0f};
-    static float _buf_u[4] = {0.0f};
-    int _p_ldu = 0;
-    static float _buf_vt[4] = {0.0f};
-    int _p_ldvt = 0;
-    int _p_idxq = 0;
-    int _p_iwork = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        slasd1_(
-        &_p_nl,
-        &_p_nr,
-        &_p_sqre,
-        _buf_d,
-        _buf_alpha,
-        _buf_beta,
-        _buf_u,
-        &_p_ldu,
-        _buf_vt,
-        &_p_ldvt,
-        &_p_idxq,
-        &_p_iwork,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slasd1_ smoke test");
+        int nl = 0;
+        int nr = 1;
+        int sqre = 0;
+        float d[3] = {0.0F, 0.0F, 0.0F};
+        float alpha = 0.0F;
+        float beta = 0.0F;
+        float u[9] = {0.0F};
+        int ldu = 3;
+        float vt[9] = {0.0F};
+        int ldvt = 3;
+        int idxq[3] = {0, 0, 0};
+        int iwork[16] = {0};
+        float work[16] = {0.0F};
+        int info = 0;
+
+        slasd1_(&nl, &nr, &sqre, d, &alpha, &beta, u, &ldu, vt, &ldvt, idxq, iwork, work, &info);
+        ASSERT_EQ_INT(info, -1, "slasd1 invalid nl");
+
+        nl = 1;
+        nr = 0;
+        info = 0;
+        slasd1_(&nl, &nr, &sqre, d, &alpha, &beta, u, &ldu, vt, &ldvt, idxq, iwork, work, &info);
+        ASSERT_EQ_INT(info, -2, "slasd1 invalid nr");
+
+        nr = 1;
+        sqre = 2;
+        info = 0;
+        slasd1_(&nl, &nr, &sqre, d, &alpha, &beta, u, &ldu, vt, &ldvt, idxq, iwork, work, &info);
+        ASSERT_EQ_INT(info, -3, "slasd1 invalid sqre");
+    }
+
+    TEST_CASE("Returns cleanly when deflation removes every singular value");
+    {
+        int nl = 1;
+        int nr = 1;
+        int sqre = 0;
+        float d[3] = {0.0F, 99.0F, 0.0F};
+        float alpha = 0.0F;
+        float beta = 0.0F;
+        float u[9] = {0.0F};
+        int ldu = 3;
+        float vt[9] = {0.0F};
+        int ldvt = 3;
+        int idxq[3] = {-1, -1, -1};
+        int iwork[16] = {0};
+        float work[16] = {0.0F};
+        int info = 0;
+
+        slasd1_(&nl, &nr, &sqre, d, &alpha, &beta, u, &ldu, vt, &ldvt, idxq, iwork, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "slasd1 deflated info");
+        ASSERT_EQ_FLT(d[1], 0.0F, 0.0F, "slasd1 inserts absolute alpha into center slot");
     }
 }
 

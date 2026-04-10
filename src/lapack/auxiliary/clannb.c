@@ -43,5 +43,3 @@ LAPACK_AUX FBR_EXPORT float clannb_(char *norm, int *n, int *kd, float *ab, int 
 
   return value;
 }
-
-

@@ -27,28 +27,28 @@ FBR_EXPORT float slangt_(char *norm, int *n, float *dl, float *d, float *du) {
             if (temp > value) value = temp;
         }
     } else if (norm_type == '1' || norm_type == 'O' || norm_type == 'o') {
-        /* One norm */
+        /* One norm: max column sum */
         if (nn == 1) {
             value = fabsf(d[0]);
         } else {
-            value = fabsf(d[0]) + fabsf(du[0]);
-            float temp = fabsf(d[nn - 1]) + fabsf(dl[nn - 2]);
+            value = fabsf(d[0]) + fabsf(dl[0]);
+            float temp = fabsf(du[nn - 2]) + fabsf(d[nn - 1]);
             if (temp > value) value = temp;
             for (int i = 1; i < nn - 1; i++) {
-                temp = fabsf(d[i]) + fabsf(dl[i - 1]) + fabsf(du[i]);
+                temp = fabsf(du[i - 1]) + fabsf(d[i]) + fabsf(dl[i]);
                 if (temp > value) value = temp;
             }
         }
     } else if (norm_type == 'I' || norm_type == 'i') {
-        /* Infinity norm (same as one norm for symmetric tridiagonal) */
+        /* Infinity norm: max row sum */
         if (nn == 1) {
             value = fabsf(d[0]);
         } else {
             value = fabsf(d[0]) + fabsf(du[0]);
-            float temp = fabsf(d[nn - 1]) + fabsf(dl[nn - 2]);
+            float temp = fabsf(dl[nn - 2]) + fabsf(d[nn - 1]);
             if (temp > value) value = temp;
             for (int i = 1; i < nn - 1; i++) {
-                temp = fabsf(d[i]) + fabsf(dl[i - 1]) + fabsf(du[i]);
+                temp = fabsf(dl[i - 1]) + fabsf(d[i]) + fabsf(du[i]);
                 if (temp > value) value = temp;
             }
         }

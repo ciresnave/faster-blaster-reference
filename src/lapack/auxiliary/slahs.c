@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void slahs_(char *side, char *trans, int *m, int *n, float
   }
   *info = 0;
 }
-
-

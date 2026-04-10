@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dconvx_(int *m, int *n, double *a, int *lda, doubl
   }
   *info = 0;
 }
-
-

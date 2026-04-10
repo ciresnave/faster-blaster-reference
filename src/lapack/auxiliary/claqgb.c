@@ -1,20 +1,70 @@
 #include "../../../include/complex_math_builtins.h"
+#include <float.h>
 #include <blas_reference.h>
 LAPACK_AUX FBR_EXPORT void claqgb_(int *m, int *n, int *kl, int *ku, float _Complex *ab, int *ldab, float *r, float *c,
                         float *rowcnd, float *colcnd, float *amax, char *equed) {
-    int mm = *m, nn = *n, ldabv = *ldab;
-    float thresh = 0.1f;
+    const float thresh = 0.1F;
+    const float small = FLT_MIN;
+    const float large = FLT_MAX;
+
+    if (equed == 0) {
+        return;
+    }
 
     *equed = 'N';
-    if (*rowcnd >= thresh && *colcnd >= thresh)
+
+    if (m == 0 || n == 0 || kl == 0 || ku == 0 || ab == 0 || ldab == 0 || r == 0 || c == 0 || rowcnd == 0 || colcnd == 0 ||
+        amax == 0) {
         return;
+    }
 
-    // Simple equilibration
+    if (*m <= 0 || *n <= 0) {
+        return;
+    }
+
+    if (*kl < 0 || *ku < 0 || *ldab < (*kl + *ku + 1)) {
+        return;
+    }
+
+    if (*rowcnd >= thresh && *amax >= small && *amax <= large) {
+        if (*colcnd >= thresh) {
+            return;
+        }
+
+        *equed = 'C';
+        for (int j = 0; j < *n; ++j) {
+            const float cj = c[j];
+            const int i_start = (j - *ku) > 0 ? (j - *ku) : 0;
+            const int i_end = (j + *kl) < (*m - 1) ? (j + *kl) : (*m - 1);
+            for (int i = i_start; i <= i_end; ++i) {
+                const int band_row = *ku + i - j;
+                ab[band_row + (j * (*ldab))] *= cj;
+            }
+        }
+        return;
+    }
+
+    if (*colcnd >= thresh) {
+        *equed = 'R';
+        for (int j = 0; j < *n; ++j) {
+            const int i_start = (j - *ku) > 0 ? (j - *ku) : 0;
+            const int i_end = (j + *kl) < (*m - 1) ? (j + *kl) : (*m - 1);
+            for (int i = i_start; i <= i_end; ++i) {
+                const int band_row = *ku + i - j;
+                ab[band_row + (j * (*ldab))] *= r[i];
+            }
+        }
+        return;
+    }
+
     *equed = 'B';
-}
-
-/* claqgb: no-underscore C alias for Fortran-convention claqgb_ */
-FBR_EXPORT void claqgb(int *m, int *n, int *kl, int *ku, float _Complex *ab, int *ldab, float *r, float *c,
-                        float *rowcnd, float *colcnd, float *amax, char *equed) {
-    claqgb_(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, equed);
+    for (int j = 0; j < *n; ++j) {
+        const float cj = c[j];
+        const int i_start = (j - *ku) > 0 ? (j - *ku) : 0;
+        const int i_end = (j + *kl) < (*m - 1) ? (j + *kl) : (*m - 1);
+        for (int i = i_start; i <= i_end; ++i) {
+            const int band_row = *ku + i - j;
+            ab[band_row + (j * (*ldab))] *= r[i] * cj;
+        }
+    }
 }

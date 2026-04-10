@@ -11,8 +11,3 @@ LAPACK_KERNEL FBR_EXPORT void zsytrd_(char *uplo, int *n, double _Complex *a, in
     if (tau) for (int i = 0; i < n_val - 1; i++) tau[i] = 0.0;
     (void)uplo; (void)a; (void)lda; (void)work; (void)lwork;
 }
-FBR_EXPORT void zsytrd(char *uplo, int *n, double _Complex *a, int *lda,
-    double _Complex *d, double _Complex *e, double _Complex *tau, double _Complex *work,
-    int *lwork, int *info) {
-    zsytrd_(uplo, n, a, lda, d, e, tau, work, lwork, info);
-}

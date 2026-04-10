@@ -66,17 +66,3 @@ LAPACK_AUX FBR_EXPORT void dlarnv_(int *idist, unsigned int *iseed, int *n, doub
     }
 }
 
-/* clarnv: no-underscore C alias for Fortran-convention clarnv_ */
-FBR_EXPORT void clarnv(int *idist, unsigned int *iseed, int *n, float_complex *x) {
-    clarnv_(idist, iseed, n, x);
-}
-
-/* dlarnv: no-underscore C alias for Fortran-convention dlarnv_ */
-FBR_EXPORT void dlarnv(int *idist, unsigned int *iseed, int *n, double *x) {
-    dlarnv_(idist, iseed, n, x);
-}
-
-/* slarnv: no-underscore C alias for Fortran-convention slarnv_ */
-FBR_EXPORT void slarnv(int *idist, unsigned int *iseed, int *n, float *x) {
-    slarnv_(idist, iseed, n, x);
-}

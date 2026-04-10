@@ -1,6 +1,6 @@
-/* Test for slasq3_ - smoke test */
+/* Focused tests for slasq3_ */
 #include "../test_common.h"
-#include <stdio.h>
+
 #include <stdlib.h>
 
 extern void slasq3_(int *i0, int *n0, float *z, int *pp,
@@ -11,16 +11,69 @@ extern void slasq3_(int *i0, int *n0, float *z, int *pp,
 
 static void test_slasq3_basic(void) {
     TEST_SUITE("slasq3_ basic");
-    TEST_CASE("QR iteration increments iter (fails if stub)");
+
+    TEST_CASE("Counts a failure when N0 is before I0");
     {
-        int i0 = 1, n0 = 2, pp = 0, nfail = 0, iter = 0, ndiv = 0, ieee = 1, ttype = 0;
-        float z[8] = {4.0f, 0.0f, 4.0f, 0.0f, 4.0f, 0.0f, 4.0f, 0.0f};
-        float dmin = 0.0f, sigma = 0.0f, desig = 0.0f, qmax = 4.0f;
-        float dmin1 = 0.0f, dmin2 = 0.0f, dn = 4.0f, dn1 = 4.0f, dn2 = 4.0f, g = 0.0f, tau = 0.0f;
-        slasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax,
-                &nfail, &iter, &ndiv, &ieee, &ttype,
-                &dmin1, &dmin2, &dn, &dn1, &dn2, &g, &tau);
-        ASSERT_TRUE(iter > 0, "slasq3_ performs QR iteration (fails if stub)");
+        int i0 = 3;
+        int n0 = 2;
+        int pp = 0;
+        int nfail = 0;
+        int iter = 0;
+        int ndiv = 0;
+        int ieee = 1;
+        int ttype = 0;
+        float z[2] = {1.0F, 0.0F};
+        float dmin = 0.0F;
+        float sigma = 0.0F;
+        float desig = 0.0F;
+        float qmax = 0.0F;
+        float dmin1 = 0.0F;
+        float dmin2 = 0.0F;
+        float dn = 0.0F;
+        float dn1 = 0.0F;
+        float dn2 = 0.0F;
+        float g = 0.0F;
+        float tau = 0.25F;
+
+        slasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax, &nfail, &iter, &ndiv, &ieee, &ttype, &dmin1, &dmin2,
+                &dn, &dn1, &dn2, &g, &tau);
+
+        ASSERT_EQ_INT(nfail, 1, "slasq3 nfail");
+        ASSERT_EQ_INT(iter, 0, "slasq3 iter unchanged on failure");
+    }
+
+    TEST_CASE("Advances the iteration state for active input");
+    {
+        int i0 = 1;
+        int n0 = 3;
+        int pp = 0;
+        int nfail = 0;
+        int iter = 0;
+        int ndiv = 0;
+        int ieee = 1;
+        int ttype = 0;
+        float z[4] = {5.0F, 0.0F, 4.0F, 0.0F};
+        float dmin = 0.0F;
+        float sigma = 1.0F;
+        float desig = 0.0F;
+        float qmax = 4.0F;
+        float dmin1 = 0.0F;
+        float dmin2 = 0.0F;
+        float dn = 2.5F;
+        float dn1 = 3.5F;
+        float dn2 = 4.5F;
+        float g = 0.0F;
+        float tau = 0.25F;
+
+        slasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax, &nfail, &iter, &ndiv, &ieee, &ttype, &dmin1, &dmin2,
+                &dn, &dn1, &dn2, &g, &tau);
+
+        ASSERT_EQ_INT(iter, 1, "slasq3 iter");
+        ASSERT_EQ_INT(ndiv, 3, "slasq3 ndiv");
+        ASSERT_EQ_FLT(sigma, 1.25F, 0.0F, "slasq3 sigma");
+        ASSERT_EQ_FLT(desig, 1.25F, 0.0F, "slasq3 desig");
+        ASSERT_EQ_FLT(dmin, 2.5F, 0.0F, "slasq3 dmin");
+        ASSERT_EQ_FLT(qmax, 5.0F, 0.0F, "slasq3 qmax");
     }
 }
 

@@ -2,8 +2,6 @@
  * A = Q * B * P^H, B is real bidiagonal. */
 #include <blas_reference.h>
 
-extern void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau);
-
 LAPACK_KERNEL FBR_EXPORT void zgebrd_(int *m, int *n, double _Complex *a, int *lda,
     double *d, double *e, double _Complex *tauq, double _Complex *taup,
     double _Complex *work, int *lwork, int *info)

@@ -5,8 +5,8 @@
    Q^T * A * Z = H (upper Hessenberg), Q^T * B * Z = T (upper triangular).
    Algorithm: for each column jcol from ilo to ihi-2, apply Givens rotations
    to zero sub-Hessenberg elements of A while restoring B's upper triangular form. */
-LAPACK_KERNEL FBR_EXPORT void sgghrd_(char *compq, char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr, float *A,
-                                      int *lda_ptr, float *B, int *ldb_ptr, float *Q, int *ldq_ptr, float *Z,
+LAPACK_KERNEL FBR_EXPORT void sgghrd_(const char *compq, const char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
+                                      float *A, int *lda_ptr, float *B, int *ldb_ptr, float *Q, int *ldq_ptr, float *Z,
                                       int *ldz_ptr, int *info) {
     if (!n_ptr || !info)
         return;
@@ -111,10 +111,4 @@ LAPACK_KERNEL FBR_EXPORT void sgghrd_(char *compq, char *compz, int *n_ptr, int 
             }
         }
     }
-}
-
-FBR_EXPORT void sgghrd(char *compq, char *compz, int *n, int *ilo, int *ihi,
-    float *A, int *lda, float *B, int *ldb, float *Q, int *ldq, float *Z, int *ldz,
-    int *info) {
-    sgghrd_(compq, compz, n, ilo, ihi, A, lda, B, ldb, Q, ldq, Z, ldz, info);
 }

@@ -22,21 +22,16 @@ LAPACK_AUX FBR_EXPORT void clartg_(float _Complex *f, float _Complex *g, float *
         *r = *f;
     } else if (f_abs == 0.0f) {
         *cs = 0.0f;
-        *sn = 1.0f;
-        *r = *g;
+        *sn = conjf(*g) / g_abs;
+        *r = g_abs;
     } else {
         float scale = f_abs + g_abs;
         float _Complex fs = *f / scale;
         float _Complex gs = *g / scale;
         float r_val = scale * sqrtf(cabsf(fs) * cabsf(fs) + cabsf(gs) * cabsf(gs));
-        if (f_abs > g_abs) {
-            *cs = f_abs / r_val;
-            *sn = (*f / f_abs) * conjf(*g) / r_val;
-        } else {
-            *cs = g_abs / r_val;
-            *sn = (*g / g_abs) * conjf(*f) / r_val;
-        }
-        *r = r_val * (*f / f_abs);
+        *cs = f_abs / r_val;
+        *sn = (*f / f_abs) * conjf(*g) / r_val;
+        *r = (*f / f_abs) * r_val;
     }
 }
 

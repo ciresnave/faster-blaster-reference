@@ -86,5 +86,3 @@ int dsygvd_ref(int itype, char jobz, char uplo, int n, double *a, int lda, doubl
 
     return 0;
 }
-
-

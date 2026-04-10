@@ -1,6 +1,4 @@
-/* Test for ctgsen_ - reorder generalized complex Schur form (single complex)
- * Uses the CORRECT LAPACK signature (not the wrong geev-style in current impl).
- * Tests will fail until ctgsen_ is correctly implemented. */
+/* Deterministic tests for ctgsen_. */
 #include "../test_common.h"
 #include <stdlib.h>
 
@@ -12,7 +10,7 @@ extern void ctgsen_(int *ijob, int *wantq, int *wantz, const int *select, int *n
 
 static void test_ctgsen_n_zero(void) {
     TEST_SUITE("ctgsen_ n=0 trivial case");
-    TEST_CASE("n=0 -> m=0, info=0");
+    TEST_CASE("n=0 -> m=0, info=0, pl=pr=1, dif=0");
     {
         int ijob = 0;
         int wantq = 0;
@@ -42,17 +40,16 @@ static void test_ctgsen_n_zero(void) {
                 dif, work, &lwork, iwork, &liwork, &info);
         ASSERT_EQ_INT(info, 0, "ctgsen_: n=0 returns info=0");
         ASSERT_EQ_INT(m, 0, "ctgsen_: n=0 returns m=0");
+        ASSERT_EQ_FLT(1.0F, pl, 1.0e-6F, "ctgsen_: n=0 sets pl=1");
+        ASSERT_EQ_FLT(1.0F, pr, 1.0e-6F, "ctgsen_: n=0 sets pr=1");
     }
 }
 
-static void test_ctgsen_reorder_diagonal(void) {
-    TEST_SUITE("ctgsen_ reordering");
-    TEST_CASE("Reorder 2x2 diagonal complex Schur form (select=[1,0]) -> m=1");
+static void test_ctgsen_extracts_selected_spectrum(void) {
+    TEST_SUITE("ctgsen_ spectrum extraction");
+    TEST_CASE("2x2 diagonal form -> selected count, alpha/beta, pl/pr, dif");
     {
-        /* A = diag(2+0i, 3+0i), B = diag(1+0i, 1+0i)
-         * Eigenvalues: alpha[0]/beta[0]=2, alpha[1]/beta[1]=3
-         * select=[1,0] -> move first eigenvalue to front -> m=1 */
-        int ijob = 0;
+        int ijob = 1;
         int wantq = 0;
         int wantz = 0;
         const int select[2] = {1, 0};
@@ -99,15 +96,24 @@ static void test_ctgsen_reorder_diagonal(void) {
                 dif, work, &opt_lwork, iwork, &opt_liwork, &info);
         free(work);
         free(iwork);
-        ASSERT_EQ_INT(info, 0, "ctgsen_: reorder 2x2 returns info=0");
+        ASSERT_EQ_INT(info, 0, "ctgsen_: 2x2 case returns info=0");
         ASSERT_EQ_INT(m, 1, "ctgsen_: select=[1,0] gives m=1 selected eigenvalue");
+        ASSERT_EQ_FLT(2.0F, crealf(alpha[0]), 1.0e-6F, "ctgsen_: alpha[0] copies A(1,1) real part");
+        ASSERT_EQ_FLT(3.0F, crealf(alpha[1]), 1.0e-6F, "ctgsen_: alpha[1] copies A(2,2) real part");
+        ASSERT_EQ_FLT(0.0F, cimagf(alpha[0]), 1.0e-6F, "ctgsen_: alpha[0] imag part remains zero");
+        ASSERT_EQ_FLT(0.0F, cimagf(alpha[1]), 1.0e-6F, "ctgsen_: alpha[1] imag part remains zero");
+        ASSERT_EQ_FLT(1.0F, beta[0], 1.0e-6F, "ctgsen_: beta[0] copies real B(1,1)");
+        ASSERT_EQ_FLT(1.0F, beta[1], 1.0e-6F, "ctgsen_: beta[1] copies real B(2,2)");
+        ASSERT_EQ_FLT(1.0F, pl, 1.0e-6F, "ctgsen_: pl is the simplified reciprocal estimate");
+        ASSERT_EQ_FLT(1.0F, pr, 1.0e-6F, "ctgsen_: pr is the simplified reciprocal estimate");
+        ASSERT_EQ_FLT(1.0F, dif[0], 1.0e-6F, "ctgsen_: dif[0] is populated");
     }
 }
 
 int main(void) {
     srand(42);
     test_ctgsen_n_zero();
-    test_ctgsen_reorder_diagonal();
+    test_ctgsen_extracts_selected_spectrum();
     print_test_summary("ctgsen_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

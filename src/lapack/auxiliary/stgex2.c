@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* Table of constant values */
 
 static integer c__4 = 4;

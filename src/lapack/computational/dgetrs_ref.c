@@ -108,5 +108,3 @@ int dgetrs_ref(char trans, int n, int nrhs, const double *a, int lda,
 
     return 0;
 }
-
-

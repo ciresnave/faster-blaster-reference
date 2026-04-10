@@ -71,5 +71,3 @@ int strtri_ref(const char *uplo, const char *diag, int n, float *a, int lda) {
     
     return 0;
 }
-
-

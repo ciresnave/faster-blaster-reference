@@ -536,6 +536,34 @@ FBR_EXPORT void cblas_zgemm3m_batch_strided(int order, char transa, char transb,
                                             const double _Complex *b, int ldb, long long strideb, double _Complex beta,
                                             double _Complex *c, int ldc, long long stridec, int batch_count);
 
+/* Plain-stem batch GEMM (judge_op_ids.h canonical names) */
+FBR_EXPORT void sgemm_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+                            const float *b, int ldb, float beta, float *c, int ldc, int batch_count);
+FBR_EXPORT void dgemm_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+                            const double *b, int ldb, double beta, double *c, int ldc, int batch_count);
+FBR_EXPORT void cgemm_batch(char transa, char transb, int m, int n, int k, float _Complex alpha,
+                            const float _Complex *a, int lda, const float _Complex *b, int ldb, float _Complex beta,
+                            float _Complex *c, int ldc, int batch_count);
+FBR_EXPORT void zgemm_batch(char transa, char transb, int m, int n, int k, double _Complex alpha,
+                            const double _Complex *a, int lda, const double _Complex *b, int ldb, double _Complex beta,
+                            double _Complex *c, int ldc, int batch_count);
+
+/* Plain-stem strided batched GEMM (judge_op_ids.h canonical names) */
+FBR_EXPORT void sgemm_strided(int layout, int transa, int transb, int m, int n, int k, float alpha, const float *A,
+                              int lda, long long strideA, const float *B, int ldb, long long strideB, float beta,
+                              float *C, int ldc, long long strideC, int batch_count);
+FBR_EXPORT void dgemm_strided(int layout, int transa, int transb, int m, int n, int k, double alpha, const double *A,
+                              int lda, long long strideA, const double *B, int ldb, long long strideB, double beta,
+                              double *C, int ldc, long long strideC, int batch_count);
+FBR_EXPORT void cgemm_strided(int layout, int transa, int transb, int m, int n, int k, float _Complex alpha,
+                              const float _Complex *A, int lda, long long strideA, const float _Complex *B, int ldb,
+                              long long strideB, float _Complex beta, float _Complex *C, int ldc, long long strideC,
+                              int batch_count);
+FBR_EXPORT void zgemm_strided(int layout, int transa, int transb, int m, int n, int k, double _Complex alpha,
+                              const double _Complex *A, int lda, long long strideA, const double _Complex *B, int ldb,
+                              long long strideB, double _Complex beta, double _Complex *C, int ldc, long long strideC,
+                              int batch_count);
+
 /* Batched DGMM (diagonal matrix multiply) */
 FBR_EXPORT void cblas_sdgmm_batch(char side, int m, int n, const float *a, int lda, const float *x, int incx, float *b,
                                   int ldb, int batch_count);

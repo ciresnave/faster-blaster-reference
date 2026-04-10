@@ -57,6 +57,10 @@ extern float sasum_(int *n, const float *x, int *incx);
 extern double dasum_(int *n, const double *x, int *incx);
 extern float scasum_(int *n, const float _Complex *x, int *incx);
 extern double dzasum_(int *n, const double _Complex *x, int *incx);
+extern void csygst_(int *itype, const char *uplo, int *n, float _Complex *a, int *lda, const float _Complex *b,
+                    int *ldb, int *info);
+extern void zsygst_(int *itype, const char *uplo, int *n, double _Complex *a, int *lda, const double _Complex *b,
+                    int *ldb, int *info);
 
 extern  int isamax_(int *n, const float *x, int *incx);
 extern int idamax_(int *n, const double *x, int *incx);
@@ -491,6 +495,11 @@ extern void chegv_(int *itype, const char *jobz, const char *uplo, int *n,
 extern void zhegv_(int *itype, const char *jobz, const char *uplo, int *n,
                    double _Complex *a, int *lda, double _Complex *b, int *ldb,
                    double *w, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void csygv_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                   float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void zsygv_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda,
+                   double _Complex *b, int *ldb, double *w, double _Complex *work, int *lwork, double *rwork,
+                   int *info);
 
 /* Sym/Herm solve/factor + complex-sym variants (Batch 10b) */
 extern void ssysv_(const char *uplo, int *n, int *nrhs,
@@ -4485,7 +4494,7 @@ FBR_EXPORT void pcsygst_(int *itype, const char *uplo, int *n,
     (void)ib; (void)jb; (void)descb;
     (void)scale;
     int lda = *n; int ldb = *n;
-    chegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+    csygst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
 FBR_EXPORT void pcsygst(int *itype, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
@@ -4502,7 +4511,7 @@ FBR_EXPORT void pzsygst_(int *itype, const char *uplo, int *n,
     (void)ib; (void)jb; (void)descb;
     (void)scale;
     int lda = *n; int ldb = *n;
-    zhegst_(itype, uplo, n, a, &lda, b, &ldb, info);
+    zsygst_(itype, uplo, n, a, &lda, b, &ldb, info);
 }
 FBR_EXPORT void pzsygst(int *itype, const char *uplo, int *n,
              double _Complex *a, int *ia, int *ja, int *desca,
@@ -4511,7 +4520,7 @@ FBR_EXPORT void pzsygst(int *itype, const char *uplo, int *n,
     pzsygst_(itype, uplo, n, a, ia, ja, desca, b, ib, jb, descb, scale, info);
 }
 
-/* pcsygv / pzsygv — complex symmetric generalized eigenvalue (delegate to hegv) */
+/* pcsygv / pzsygv — complex symmetric generalized eigenvalue */
 FBR_EXPORT void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
              float _Complex *a, int *ia, int *ja, int *desca,
              float _Complex *b, int *ib, int *jb, int *descb,
@@ -4519,7 +4528,7 @@ FBR_EXPORT void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n,
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
     int lda = *n; int ldb = *n;
-    chegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+    csygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
 FBR_EXPORT void pcsygv(int *itype, const char *jobz, const char *uplo, int *n,
             float _Complex *a, int *ia, int *ja, int *desca,
@@ -4535,7 +4544,7 @@ FBR_EXPORT void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n,
     (void)ia; (void)ja; (void)desca;
     (void)ib; (void)jb; (void)descb;
     int lda = *n; int ldb = *n;
-    zhegv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
+    zsygv_(itype, jobz, uplo, n, a, &lda, b, &ldb, w, work, lwork, rwork, info);
 }
 FBR_EXPORT void pzsygv(int *itype, const char *jobz, const char *uplo, int *n,
             double _Complex *a, int *ia, int *ja, int *desca,

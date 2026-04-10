@@ -9,44 +9,46 @@
 
 void ssyr2_ref(char uplo, int n, float alpha, const float *x, int incx,
                const float *y, int incy, float *A, int lda) {
-    
-    if (n <= 0 || alpha == 0.0f) return;
-    
+    int x_start;
+    int y_start;
     int is_lower = (uplo == 'L' || uplo == 'l');
-    
+
+    if (n <= 0 || alpha == 0.0F || incx == 0 || incy == 0) {
+        return;
+    }
+
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
     if (is_lower) {
         /* Lower triangle: update A[i,j] for i >= j */
-        int jx = 0, jy = 0;
         for (int j = 0; j < n; j++) {
+            int jx = x_start + (j * incx);
+            int jy = y_start + (j * incy);
             float xj = alpha * x[jx];
             float yj = alpha * y[jy];
-            
-            int ix = jx, iy = jy;
+
             for (int i = j; i < n; i++) {
-                A[i + j * lda] += x[ix] * yj + y[iy] * xj;
-                ix += incx;
-                iy += incy;
+                int ix = x_start + (i * incx);
+                int iy = y_start + (i * incy);
+
+                A[i + (j * lda)] += (x[ix] * yj) + (y[iy] * xj);
             }
-            
-            jx += incx;
-            jy += incy;
         }
     } else {
         /* Upper triangle: update A[i,j] for i <= j */
-        int jx = 0, jy = 0;
         for (int j = 0; j < n; j++) {
+            int jx = x_start + (j * incx);
+            int jy = y_start + (j * incy);
             float xj = alpha * x[jx];
             float yj = alpha * y[jy];
-            
-            int ix = 0, iy = 0;
+
             for (int i = 0; i <= j; i++) {
-                A[i + j * lda] += x[ix] * yj + y[iy] * xj;
-                ix += incx;
-                iy += incy;
+                int ix = x_start + (i * incx);
+                int iy = y_start + (i * incy);
+
+                A[i + (j * lda)] += (x[ix] * yj) + (y[iy] * xj);
             }
-            
-            jx += incx;
-            jy += incy;
         }
     }
 }

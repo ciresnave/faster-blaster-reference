@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slacnv_(int *n, float *v, float *w, float *cond) {
   wnorm = sqrt(wnorm);
   *cond = (wnorm > 0.0f && vnorm > 0.0f) ? wnorm / vnorm : 1.0f;
 }
-
-

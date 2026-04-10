@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void slll_(int *m, int *n, float *a, int *lda, int *r, 
   }
   *info = 0;
 }
-
-

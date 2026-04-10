@@ -92,5 +92,3 @@ int sgehrd_ref(int n, int ilo, int ihi, float *a, int lda, float *tau) {
 
     return 0;
 }
-
-

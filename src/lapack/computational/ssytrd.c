@@ -120,7 +120,3 @@ LAPACK_KERNEL FBR_EXPORT void ssytrd_(char *uplo, int *n, float *a, int *lda, fl
     }
 }
 
-FBR_EXPORT void ssytrd(char *uplo, int *n, float *a, int *lda, float *d,
-            float *e, float *tau, float *work, int *lwork, int *info) {
-    ssytrd_(uplo, n, a, lda, d, e, tau, work, lwork, info);
-}

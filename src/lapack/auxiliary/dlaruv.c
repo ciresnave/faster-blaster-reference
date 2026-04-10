@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlaruv_(int *iseed, int *n, double *x) {
     x[i] = iseed[0] / 2147483647.0;
   }
 }
-
-

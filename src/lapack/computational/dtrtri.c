@@ -64,5 +64,3 @@ LAPACK_KERNEL FBR_EXPORT void dtrtri_(const char *uplo, const char *diag, const 
     }
   }
 }
-
-

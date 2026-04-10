@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void dpttrf_(const int *n, double *d, double *e, int *i
     *info = nn;
   }
 }
-
-

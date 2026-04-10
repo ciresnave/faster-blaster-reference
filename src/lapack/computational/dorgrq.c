@@ -1,90 +1,49 @@
 #include <blas_reference.h>
 
-/**
- * DORGRQ - Generate m-by-n matrix Q with orthonormal rows from RQ factorization
- *
- * Generates m-by-n orthogonal matrix Q from RQ factorization via DGERQF.
- * Q consists of the first k Householder reflectors for row reduction.
- *
- * Parameters:
- *   m, n  : Dimensions of Q (m <= n)
- *   k     : Number of elementary reflectors (k <= m)
- *   A     : RQ factorization from DGERQF (input/output)
- *   lda   : Leading dimension of A
- *   tau   : Scalar factors from DGERQF
- *   work  : Workspace
- *   lwork : Size of workspace
- *   info  : Status (0=success, <0=invalid param)
- */
-LAPACK_KERNEL FBR_EXPORT void dorgrq_(const int *m, const int *n, const int *k, double *A,
-             const int *lda, const double *tau, double *work, const int *lwork,
-             int *info) {
-  int i, j, l;
-  double aii;
+extern void dorgr2_(int *m, int *n, int *k, double *a, int *lda, const double *tau, double *work, int *info);
 
-  *info = 0;
+LAPACK_KERNEL FBR_EXPORT void dorgrq_(int *m, int *n, int *k, double *A, int *lda, double *tau, double *work,
+                                      int *lwork, int *info) {
+    int m_val;
+    int n_val;
+    int k_val;
+    int lda_val;
 
-  /* Validate inputs */
-  if (*m < 0) {
-    *info = -1;
-    return;
-  }
-  if (*n < 0 || *n < *m) {
-    *info = -2;
-    return;
-  }
-  if (*k < 0 || *k > *m) {
-    *info = -3;
-    return;
-  }
-  if (*lda < (*m > 1 ? *m : 1)) {
-    *info = -5;
-    return;
-  }
-
-  if (*m == 0 || *n == 0) {
-    return;
-  }
-
-  /* Initialize Q to identity */
-  for (i = 0; i < *m; i++) {
-    for (j = 0; j < *n; j++) {
-      A[i + j * *lda] = (i == j) ? 1.0 : 0.0;
-    }
-  }
-
-  /* Generate Q from elementary reflectors (row-wise, RQ form) */
-  /* RQ factorization stores reflectors in reverse (from bottom-right) */
-  for (l = *k - 1; l >= 0; l--) {
-    if (tau[l] == 0.0)
-      continue;
-
-    int col = *n - *k + l; /* Column position of reflector */
-    if (col < 0 || col >= *n)
-      continue;
-
-    aii = A[l + col * *lda];
-    A[l + col * *lda] = 1.0;
-
-    /* Apply H_l to rows l:m-1 and columns 0:col */
-    for (i = l + 1; i < *m; i++) {
-      double vnorm = 0.0;
-      for (j = 0; j <= col; j++) {
-        vnorm += A[l + j * *lda] * A[i + j * *lda];
-      }
-      vnorm *= tau[l];
-      for (j = 0; j <= col; j++) {
-        A[i + j * *lda] -= vnorm * A[l + j * *lda];
-      }
+    if (!m || !n || !k || !lda || !info) {
+        return;
     }
 
-    A[l + col * *lda] = aii;
-  }
-}
+    *info = 0;
+    if (*m < 0) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0 || *n < *m) {
+        *info = -2;
+        return;
+    }
+    if (*k < 0 || *k > *m) {
+        *info = -3;
+        return;
+    }
+    if (*lda < ((*m > 0) ? *m : 1)) {
+        *info = -5;
+        return;
+    }
+    if (work && lwork && *lwork == -1) {
+        work[0] = (double)((*m > 0) ? *m : 1);
+        return;
+    }
+    if (*m == 0 || *n == 0) {
+        return;
+    }
+    if (!A || (*k > 0 && !tau)) {
+        return;
+    }
 
-/* dorgrq: no-underscore C alias for Fortran-convention dorgrq_ */
-FBR_EXPORT void dorgrq(const int *m, const int *n, const int *k, double *A,
-             const int *lda, const double *tau, double *work, const int *lwork,
-             int *info) {
-    dorgrq_(m, n, k, A, lda, tau, work, lwork, info);
+    m_val = *m;
+    n_val = *n;
+    k_val = *k;
+    lda_val = *lda;
+    dorgr2_(&m_val, &n_val, &k_val, A, &lda_val, tau, work, info);
 }

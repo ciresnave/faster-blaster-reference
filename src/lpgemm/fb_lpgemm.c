@@ -266,13 +266,13 @@ FBR_EXPORT fb_status_t fb_gemm_bias_fp32(int M, int N, int K,
 FBR_EXPORT fb_status_t fb_gemm_bias_bf16(int M, int N, int K,
                                float alpha, const void *A, const void *B,
                                float beta, void *C, const void *bias) {
-    if (!A || !B || !C || !bias || M <= 0 || N <= 0 || K <= 0) return FB_STATUS_INVALID_ARG;
+    if (!A || !B || !C || M <= 0 || N <= 0 || K <= 0)
+        return FB_STATUS_INVALID_ARG;
     float *Cf = (float *)C;
-    /* bias treated as BF16 */
-    const uint16_t *bias_b = (const uint16_t *)bias;
     fb_status_t s = fb_lpgemm_bf16(M, N, K, alpha, A, B, beta, Cf);
-    if (s == FB_STATUS_SUCCESS) {
+    if (s == FB_STATUS_SUCCESS && bias) {
         /* expand BF16 bias and add */
+        const uint16_t *bias_b = (const uint16_t *)bias;
         for (int i = 0; i < M; i++)
             for (int j = 0; j < N; j++)
                 Cf[i*N+j] += bf16_to_f32(bias_b[j]);

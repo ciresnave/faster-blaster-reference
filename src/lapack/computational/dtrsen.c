@@ -51,5 +51,3 @@ LAPACK_KERNEL FBR_EXPORT void dtrsen_(const char *compq, const char *select, con
     }
   }
 }
-
-

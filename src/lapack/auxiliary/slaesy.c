@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void slaesy_(float *a, float *b, float *c, float *rt1, flo
     *cs1 = 1.0f;
     *sn1 = 0.0f;
 }
-
-

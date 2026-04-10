@@ -19,5 +19,3 @@ LAPACK_AUX FBR_EXPORT double dlasum_(const int *n, const double *x, const int *i
 
   return sum;
 }
-
-

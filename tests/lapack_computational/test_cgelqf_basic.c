@@ -1,17 +1,45 @@
-/* Test for cgelqf_ - smoke test (n=0 quick-return) */
+/* Deterministic tests for cgelqf_. */
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cgelqf_(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info);
+extern void cgelqf_(int *m, int *n, float _Complex *a, int *lda, float _Complex *tau, float _Complex *work, int *lwork,
+                    int *info);
 
 static void test_cgelqf_basic(void) {
     TEST_SUITE("cgelqf_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+
+    TEST_CASE("Rejects invalid lda");
     {
-    int info = 0;
-        cgelqf_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cgelqf_ smoke test (n=0)");
+        int m = 2;
+        int n = 1;
+        float _Complex a[2] = {1.0F + 0.0F * _Complex_I, 2.0F + 0.0F * _Complex_I};
+        int lda = 1;
+        float _Complex tau[1] = {0.0F + 0.0F * _Complex_I};
+        float _Complex work[1] = {0.0F + 0.0F * _Complex_I};
+        int lwork = 1;
+        int info = -1;
+
+        cgelqf_(&m, &n, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -4, "cgelqf_ reports invalid lda");
+    }
+
+    TEST_CASE("Positive scalar leaves tau zero");
+    {
+        int m = 1;
+        int n = 1;
+        float _Complex a[1] = {2.0F + 0.0F * _Complex_I};
+        int lda = 1;
+        float _Complex tau[1] = {9.0F + 3.0F * _Complex_I};
+        float _Complex work[1] = {0.0F + 0.0F * _Complex_I};
+        int lwork = 1;
+        int info = -1;
+
+        cgelqf_(&m, &n, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "cgelqf_ handles 1x1 input");
+        ASSERT_EQ_FLT(crealf(a[0]), 2.0F, 1.0e-6F, "cgelqf_ keeps positive scalar diagonal");
+        ASSERT_EQ_FLT(cimagf(a[0]), 0.0F, 1.0e-6F, "cgelqf_ keeps positive scalar imaginary part");
+        ASSERT_EQ_FLT(crealf(tau[0]), 0.0F, 1.0e-6F, "cgelqf_ sets tau real part to zero");
+        ASSERT_EQ_FLT(cimagf(tau[0]), 0.0F, 1.0e-6F, "cgelqf_ sets tau imaginary part to zero");
     }
 }
 

@@ -1,129 +1,155 @@
 /* QR no eigenvectors */
+#include <stddef.h>
+#include <stdint.h>
+
+
 #include <blas_reference.h>
 
-/* SSTERF - Compute all eigenvalues of tridiagonal matrix via QR iteration
-   N: Matrix size
-   D: Diagonal elements, overwritten with eigenvalues
-   E: Subdiagonal elements
-   INFO: Status (0=success, >0=number of non-converged values)
-*/
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+
+static int fb_jacobi_tridiag_eig_float(int n, const float *diag, const float *offdiag, float *eigs) {
+    const int max_sweeps = 128;
+    const float eps = FLT_EPSILON;
+    const size_t stride = (size_t)n;
+    float *matrix = (float *)calloc((size_t)n * (size_t)n, sizeof(float));
+    int converged = 0;
+
+    if (matrix == NULL) {
+        return -1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        matrix[(size_t)i + ((size_t)i * stride)] = diag[i];
+        if (i + 1 < n) {
+            matrix[(size_t)i + ((size_t)(i + 1) * stride)] = offdiag[i];
+            matrix[(size_t)(i + 1) + ((size_t)i * stride)] = offdiag[i];
+        }
+    }
+
+    for (int sweep = 0; sweep < max_sweeps; sweep++) {
+        float off_sum = 0.0F;
+        float max_diag = 0.0F;
+
+        for (int q = 0; q < n; q++) {
+            float aqq = fabsf(matrix[(size_t)q + ((size_t)q * stride)]);
+            if (aqq > max_diag) {
+                max_diag = aqq;
+            }
+            for (int p = 0; p < q; p++) {
+                off_sum += fabsf(matrix[(size_t)p + ((size_t)q * stride)]);
+            }
+        }
+
+        if (off_sum <= 64.0F * eps * ((max_diag > 1.0F) ? max_diag : 1.0F)) {
+            converged = 1;
+            break;
+        }
+
+        for (int p = 0; p < n - 1; p++) {
+            for (int q = p + 1; q < n; q++) {
+                float apq = matrix[(size_t)p + ((size_t)q * stride)];
+                float app = matrix[(size_t)p + ((size_t)p * stride)];
+                float aqq = matrix[(size_t)q + ((size_t)q * stride)];
+                float scale = fabsf(app) + fabsf(aqq) + 1.0F;
+
+                if (fabsf(apq) <= 8.0F * eps * scale) {
+                    continue;
+                }
+
+                float tau = (aqq - app) / (2.0F * apq);
+                float t = (tau >= 0.0F) ? 1.0F / (tau + sqrtf(1.0F + (tau * tau)))
+                                        : -1.0F / (-tau + sqrtf(1.0F + (tau * tau)));
+                float c = 1.0F / sqrtf(1.0F + (t * t));
+                float s = t * c;
+
+                for (int r = 0; r < n; r++) {
+                    if (r == p || r == q) {
+                        continue;
+                    }
+
+                    float arp = matrix[(size_t)r + ((size_t)p * stride)];
+                    float arq = matrix[(size_t)r + ((size_t)q * stride)];
+                    float new_rp = (c * arp) - (s * arq);
+                    float new_rq = (s * arp) + (c * arq);
+
+                    matrix[(size_t)r + ((size_t)p * stride)] = new_rp;
+                    matrix[(size_t)p + ((size_t)r * stride)] = new_rp;
+                    matrix[(size_t)r + ((size_t)q * stride)] = new_rq;
+                    matrix[(size_t)q + ((size_t)r * stride)] = new_rq;
+                }
+
+                matrix[(size_t)p + ((size_t)p * stride)] = app - (t * apq);
+                matrix[(size_t)q + ((size_t)q * stride)] = aqq + (t * apq);
+                matrix[(size_t)p + ((size_t)q * stride)] = 0.0F;
+                matrix[(size_t)q + ((size_t)p * stride)] = 0.0F;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        eigs[i] = matrix[(size_t)i + ((size_t)i * stride)];
+    }
+
+    free(matrix);
+
+    if (!converged) {
+        return 1;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        int min_index = i;
+
+        for (int j = i + 1; j < n; j++) {
+            if (eigs[j] < eigs[min_index]) {
+                min_index = j;
+            }
+        }
+
+        if (min_index != i) {
+            float tmp = eigs[i];
+            eigs[i] = eigs[min_index];
+            eigs[min_index] = tmp;
+        }
+    }
+
+    return 0;
+}
+
+/* SSTERF - Compute all eigenvalues of tridiagonal matrix via a dense symmetric
+   Jacobi solve. This reference path prioritizes correctness over performance. */
 LAPACK_KERNEL FBR_EXPORT void ssterf_(const int *n, float *d, float *e, int *info) {
-  *info = 0;
-  int n_val = *n;
+    const int n_val = *n;
 
-  if (n_val < 0) {
-    *info = -1;
-    return;
-  }
-  if (n_val == 0)
-    return;
-  if (n_val == 1)
-    return;
+    *info = 0;
 
-  /* QR algorithm for tridiagonal eigenvalues */
-  const int MAX_ITER = 30;
-  const float TRESH = FLT_EPSILON * 10.0f;
-
-  int m = n_val - 1;
-  int nconv = 0;
-  int iter;
-
-  /* Deflate converged eigenvalues */
-  for (iter = 0; iter < MAX_ITER; iter++) {
-    /* Check for convergence */
-    for (int i = 0; i < m; i++) {
-      if (fabsf(e[i]) < TRESH * (fabsf(d[i]) + fabsf(d[i + 1]))) {
-        e[i] = 0.0f;
-        nconv++;
-      }
+    if (n_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val == 0) {
+        return;
+    }
+    if (d == NULL) {
+        *info = -2;
+        return;
+    }
+    if (n_val > 1 && e == NULL) {
+        *info = -3;
+        return;
+    }
+    if (n_val == 1) {
+        return;
     }
 
-    if (nconv == m)
-      break;
+    if (fb_jacobi_tridiag_eig_float(n_val, d, e, d) != 0) {
+        *info = 1;
+        return;
+    }
 
-    m = 0;
     for (int i = 0; i < n_val - 1; i++) {
-      if (e[i] != 0.0f) {
-        m = i;
-      }
+        e[i] = 0.0F;
     }
-
-    /* QR step via Givens rotations */
-    if (m == 0)
-      break;
-
-    /* Compute shift */
-    float g = d[m];
-    float p = (d[m + 1] - d[m]) / 2.0f;
-    float r = sqrtf(p * p + e[m] * e[m]);
-    if (p < 0.0f)
-      r = -r;
-
-    d[m] = e[m] + p + r;
-    if (r != 0.0f) {
-      d[m + 1] = e[m] * e[m] / (p + r);
-    }
-
-    /* Apply Givens rotations */
-    for (int i = m + 1; i < n_val - 1; i++) {
-      float f = e[i];
-      float c = d[i + 1];
-      float b = e[i - 1];
-
-      float a = d[i];
-      float h = d[i] - g;
-
-      p = (d[i + 1] - d[i]) / 2.0f;
-      r = sqrtf(p * p + e[i] * e[i]);
-      if (p < 0.0f)
-        r = -r;
-
-      float cs = (p + r) / h;
-      float sn = e[i] / h;
-
-      e[i - 1] = f * cs + b * sn;
-      d[i] = a * cs * cs + c * sn * sn - 2.0f * b * sn * cs;
-      d[i + 1] = a * sn * sn + c * cs * cs + 2.0f * b * sn * cs;
-      e[i] = (a - c) * sn * cs + b * (cs * cs - sn * sn);
-    }
-
-    g = d[n_val - 1] - g;
-    p = (d[n_val - 1] - d[n_val - 2]) / 2.0f;
-    r = sqrtf(p * p + e[n_val - 2] * e[n_val - 2]);
-    if (p < 0.0f)
-      r = -r;
-
-    if (r != 0.0f) {
-      d[n_val - 1] = e[n_val - 2] * e[n_val - 2] / (p + r) + g;
-      e[n_val - 2] = sqrtf((e[n_val - 2] * (p + r)) * (e[n_val - 2] / (p + r)));
-    }
-
-    nconv = 0;
-  }
-
-  /* Count non-converged eigenvalues */
-  for (int i = 0; i < n_val - 1; i++) {
-    if (e[i] != 0.0f) {
-      (*info)++;
-    }
-  }
-
-  /* Sort eigenvalues */
-  for (int i = 0; i < n_val - 1; i++) {
-    int k = i;
-    for (int j = i + 1; j < n_val; j++) {
-      if (d[j] < d[k])
-        k = j;
-    }
-    if (k != i) {
-      float tmp = d[i];
-      d[i] = d[k];
-      d[k] = tmp;
-    }
-  }
 }
 
-/* ssterf: no-underscore C alias for Fortran-convention ssterf_ */
-FBR_EXPORT void ssterf(const int *n, float *d, float *e, int *info) {
-    ssterf_(n, d, e, info);
-}

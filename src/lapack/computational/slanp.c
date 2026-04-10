@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void slanp_(const char *norm, const char *uplo, int *n,
     *result = max_val;
   }
 }
-
-

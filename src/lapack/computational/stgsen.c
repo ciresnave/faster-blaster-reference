@@ -130,5 +130,3 @@ LAPACK_KERNEL FBR_EXPORT void stgsen_(const int *ijob, const int *wantq, const i
       dif[1] = 1.0f;
   }
 }
-
-

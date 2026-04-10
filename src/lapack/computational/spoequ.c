@@ -47,8 +47,3 @@ LAPACK_KERNEL FBR_EXPORT void spoequ_(const int *n, const float *A, const int *l
   *scond = sqrtf(smin / smax);
 }
 
-/* spoequ: no-underscore C alias for Fortran-convention spoequ_ */
-FBR_EXPORT void spoequ(const int *n, const float *A, const int *lda, float *s,
-             float *scond, float *amax, int *info) {
-    spoequ_(n, A, lda, s, scond, amax, info);
-}

@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT int ilauplo_(const char *uplo) {
   }
   return -1; // Invalid
 }
-
-

@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slantg_(int *n, float *d, int *offd, float *x, int *l
     }
   }
 }
-
-

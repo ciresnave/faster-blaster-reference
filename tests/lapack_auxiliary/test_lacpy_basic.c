@@ -1,31 +1,36 @@
-/* Test for slacpy_ - smoke test */
+/* Deterministic compatibility test for slacpy_ */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void slacpy_(const char *uplo, const int *m, const int *n, const float *A, const int *lda, float *B, const int *ldb);
+extern void slacpy_(const char *uplo, const int *m, const int *n, const float *a, const int *lda, float *b,
+                    const int *ldb);
 
 static void test_slacpy_basic(void) {
     TEST_SUITE("slacpy_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("Copies the upper triangle without disturbing the lower triangle");
     {
-    char _p_uplo = 'N';
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_A[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_B[4] = {0.0f};
-    int _p_ldb = 0;
-        slacpy_(
-        &_p_uplo,
-        &_p_m,
-        &_p_n,
-        _buf_A,
-        &_p_lda,
-        _buf_B,
-        &_p_ldb
-    );
-        ASSERT_TRUE(1, "slacpy_ smoke test");
+        char uplo = 'U';
+        int m = 3;
+        int n = 3;
+        int lda = 3;
+        int ldb = 3;
+        float a[9] = {1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F, 7.0F, 8.0F, 9.0F};
+        float b[9];
+
+        for (int i = 0; i < 9; i++) {
+            b[i] = -3.0F;
+        }
+
+        slacpy_(&uplo, &m, &n, a, &lda, b, &ldb);
+
+        ASSERT_EQ_FLT(b[0], 1.0F, 1.0e-6F, "diag00 copied");
+        ASSERT_EQ_FLT(b[3], 4.0F, 1.0e-6F, "upper01 copied");
+        ASSERT_EQ_FLT(b[6], 7.0F, 1.0e-6F, "upper02 copied");
+        ASSERT_EQ_FLT(b[4], 5.0F, 1.0e-6F, "diag11 copied");
+        ASSERT_EQ_FLT(b[7], 8.0F, 1.0e-6F, "upper12 copied");
+        ASSERT_EQ_FLT(b[8], 9.0F, 1.0e-6F, "diag22 copied");
+        ASSERT_EQ_FLT(b[1], -3.0F, 1.0e-6F, "lower10 unchanged");
+        ASSERT_EQ_FLT(b[2], -3.0F, 1.0e-6F, "lower20 unchanged");
+        ASSERT_EQ_FLT(b[5], -3.0F, 1.0e-6F, "lower21 unchanged");
     }
 }
 

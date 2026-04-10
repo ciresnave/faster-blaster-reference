@@ -5,17 +5,14 @@
 /*
  * Upper Hessenberg: H(i,j) = 0 for i > j+1
  * Valid elements per column j: rows 0..min(j+1, n-1)
- *
- * Uses result output param (matches calling convention in wrappers)
  */
-FBR_EXPORT void slanhs_(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
+FBR_EXPORT float slanhs_(const char *norm, int *n, float *a, int *lda, float *work) {
     int nn = *n;
     int ldav = *lda;
     float value = 0.0F;
 
     if (nn == 0) {
-        *result = 0.0F;
-        return;
+        return 0.0F;
     }
 
     char c = (*norm == 'M' || *norm == 'm')                   ? 'M'
@@ -79,10 +76,5 @@ FBR_EXPORT void slanhs_(const char *norm, int *n, float *a, int *lda, float *wor
         }
         value = scale * sqrtf(sumsq);
     }
-    *result = value;
-}
-
-/* slanhs: no-underscore C alias */
-FBR_EXPORT void slanhs(const char *norm, int *n, float *a, int *lda, float *work, float *result) {
-    slanhs_(norm, n, a, lda, work, result);
+    return value;
 }

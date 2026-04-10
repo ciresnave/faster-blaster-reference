@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlarts_(int *m, int *n, int *ks, double *d, double *e
     e[j] = -(*s) * tmp + *c * e[j];
   }
 }
-
-

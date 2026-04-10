@@ -49,5 +49,3 @@ LAPACK_AUX FBR_EXPORT void zhesvx_(char *fact, char *uplo, int *n, int *nrhs, fl
     berr[j] = (float)eps;
   }
 }
-
-

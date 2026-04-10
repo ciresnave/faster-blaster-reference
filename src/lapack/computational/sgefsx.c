@@ -39,5 +39,3 @@ LAPACK_KERNEL FBR_EXPORT void sgefsx_(char *fact, char *trans, int *n, int *nrhs
   *rcond = 1.0f;
   *info = 0;
 }
-
-

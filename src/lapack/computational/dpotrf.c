@@ -70,5 +70,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotrf_(char *uplo, int *n, double *A, int *lda,
     }
   }
 }
-
-

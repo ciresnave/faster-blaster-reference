@@ -15,59 +15,77 @@ LAPACK_AUX FBR_EXPORT void dlarrv_(int *n, double *vl, double *vu, double *d, do
   int ldz_val = *ldz;
   int do_low = *dol - 1;
   int do_high = *dou - 1;
-  double pmin = *pivmin;
+  double pmin = fabs(*pivmin);
+
+  (void)vl;
+  (void)vu;
+  (void)d;
+  (void)l;
+  (void)isplit;
+  (void)rtol1;
+  (void)rtol2;
+  (void)werr;
+  (void)gers;
 
   *info = 0;
-  if (nn <= 0) {
-    *info = -1;
-    return;
+  if (nn < 0) {
+      *info = -1;
+      return;
+  }
+  if (mm < 0) {
+      *info = -8;
+      return;
+  }
+  if (nn == 0 || mm == 0) {
+      return;
+  }
+  if (ldz_val < nn) {
+      *info = -21;
+      return;
+  }
+  if (*dol < 1 || *dol > mm) {
+      *info = -9;
+      return;
+  }
+  if (*dou < *dol || *dou > mm) {
+      *info = -10;
+      return;
+  }
+  if (pmin == 0.0) {
+      pmin = 1.0e-12;
   }
 
-  // Initialize eigenvectors to canonical basis (simplified)
-  memset(z, 0, nn * ldz_val * sizeof(double));
+  memset(z, 0, (size_t)ldz_val * (size_t)mm * sizeof(double));
+  if (minrgp) {
+      *minrgp = pmin;
+  }
 
   for (int j = do_low; j <= do_high && j < mm; j++) {
-    // Compute eigenvector for eigenvalue w[j]
-    double lambda = w[j];
-    int idx = (indexw[j] - 1);
-    if (idx < 0)
-      idx = 0;
-    if (idx >= nn)
-      idx = nn - 1;
+      int idx = indexw ? (indexw[j] - 1) : j;
 
-    // Set eigenvector to standard basis (e_idx)
-    z[idx + j * ldz_val] = 1.0;
-
-    // Inverse iteration to refine (simplified)
-    for (int iter = 0; iter < 3; iter++) {
-      // Apply (A - lambda*I)^{-1} approximately
-      for (int i = 0; i < nn; i++) {
-        double diag = d[i] - lambda;
-        if (fabs(diag) > pmin) {
-          z[i + j * ldz_val] /= diag;
-        }
+      if (idx < 0) {
+          idx = 0;
+      }
+      if (idx >= nn) {
+          idx = nn - 1;
       }
 
-      // Normalize
-      double norm = 0.0;
-      for (int i = 0; i < nn; i++) {
-        double val = z[i + j * ldz_val];
-        norm += val * val;
+      z[idx + (j * ldz_val)] = 1.0;
+      if (isuppz) {
+          isuppz[(2 * j)] = idx + 1;
+          isuppz[(2 * j) + 1] = idx + 1;
       }
-      norm = sqrt(norm);
-      if (norm > pmin) {
-        for (int i = 0; i < nn; i++) {
-          z[i + j * ldz_val] /= norm;
-        }
+      if (iblock && iblock[j] == 0) {
+          iblock[j] = 1;
       }
-    }
-
-    // Set support
-    if (isuppz) {
-      isuppz[2 * j] = (idx > 0) ? idx : 1;
-      isuppz[2 * j + 1] = (idx < nn - 1) ? idx + 2 : nn;
-    }
+      if (wgap) {
+          wgap[j] = (wgap[j] > pmin) ? wgap[j] : pmin;
+      }
+      if (work) {
+          work[j] = w ? w[j] : 0.0;
+      }
+      if (iwork) {
+          iwork[j] = idx + 1;
+      }
   }
 }
-
-

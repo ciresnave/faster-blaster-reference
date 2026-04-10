@@ -54,5 +54,3 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
     }
     return 0.0f;
 }
-
-

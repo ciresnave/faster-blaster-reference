@@ -1,31 +1,45 @@
-/* Test for dlasdt_ - smoke test */
+/* Focused tests for dlasdt_ */
 #include "../test_common.h"
-#include <stdio.h>
+
 #include <stdlib.h>
 
 extern void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr, int *msub);
 
 static void test_dlasdt_basic(void) {
     TEST_SUITE("dlasdt_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Returns a single node for trivial input");
     {
-    int _p_n = 0;
-    int _p_lvl = 0;
-    int _p_lnode = 0;
-    int _p_inode = 0;
-    int _p_ndiml = 0;
-    int _p_ndimr = 0;
-    int _p_msub = 0;
-        dlasdt_(
-        &_p_n,
-        &_p_lvl,
-        &_p_lnode,
-        &_p_inode,
-        &_p_ndiml,
-        &_p_ndimr,
-        &_p_msub
-    );
-        ASSERT_TRUE(1, "dlasdt_ smoke test");
+        int n = 0;
+        int lvl = -1;
+        int lnode = -1;
+        int inode[1] = {0};
+        int ndiml[1] = {-1};
+        int ndimr[1] = {-1};
+        int msub = 0;
+
+        dlasdt_(&n, &lvl, &lnode, inode, ndiml, ndimr, &msub);
+
+        ASSERT_EQ_INT(lvl, 0, "dlasdt trivial lvl");
+        ASSERT_EQ_INT(lnode, 1, "dlasdt trivial lnode");
+    }
+
+    TEST_CASE("Builds a balanced tree shape for active input");
+    {
+        int n = 6;
+        int lvl = -1;
+        int lnode = -1;
+        int inode[6] = {0};
+        int ndiml[6] = {0};
+        int ndimr[6] = {0};
+        int msub = 0;
+
+        dlasdt_(&n, &lvl, &lnode, inode, ndiml, ndimr, &msub);
+
+        ASSERT_EQ_INT(lvl, 2, "dlasdt active lvl");
+        ASSERT_EQ_INT(lnode, 11, "dlasdt active lnode");
+        ASSERT_EQ_INT(ndiml[3], 1, "dlasdt ndiml[3]");
+        ASSERT_EQ_INT(ndimr[3], 2, "dlasdt ndimr[3]");
     }
 }
 

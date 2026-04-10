@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dlant_(const char *norm, const char *uplo, const c
     *result = max_val;
   }
 }
-
-

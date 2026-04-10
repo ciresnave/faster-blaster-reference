@@ -108,20 +108,6 @@ FBR_EXPORT void sgetri_(int *n, float *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_sgetri(int n, float *a, int lda, const int *ipiv, int *info)
-{
-    int lwork = n;  /* Minimal workspace */
-    float *work = (float *)malloc(lwork * sizeof(float));
-    
-    if (work == NULL) {
-        *info = -5;
-        return;
-    }
-    
-    sgetri_(&n, a, &lda, ipiv, work, &lwork, info);
-    free(work);
-}
-
 /* ========================================================================= */
 /* DGETRI - LAPACK: General Matrix Inversion (Double Precision)             */
 /* ========================================================================= */
@@ -217,20 +203,6 @@ FBR_EXPORT void dgetri_(int *n, double *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dgetri(int n, double *a, int lda, const int *ipiv, int *info)
-{
-    int lwork = n;  /* Minimal workspace */
-    double *work = (double *)malloc(lwork * sizeof(double));
-    
-    if (work == NULL) {
-        *info = -5;
-        return;
-    }
-    
-    dgetri_(&n, a, &lda, ipiv, work, &lwork, info);
-    free(work);
-}
-
 /* ========================================================================= */
 /* CGETRI - LAPACK: General Matrix Inversion (Complex Single) - Phase 5b    */
 /* ========================================================================= */
@@ -244,11 +216,6 @@ FBR_EXPORT void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv,
      */
 }
 
-FBR_EXPORT void cblas_cgetri(int n, _Complex float *a, int lda, const int *ipiv, int *info)
-{
-    /* Phase 5b stub */
-}
-
 /* ========================================================================= */
 /* ZGETRI - LAPACK: General Matrix Inversion (Complex Double) - Phase 5b    */
 /* ========================================================================= */
@@ -260,11 +227,6 @@ FBR_EXPORT void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv,
      * Requires: Complex arithmetic, LU factorization from ZGETRF
      * Deferred to Phase 5b
      */
-}
-
-FBR_EXPORT void cblas_zgetri(int n, _Complex double *a, int lda, const int *ipiv, int *info)
-{
-    /* Phase 5b stub */
 }
 
 /* ========================================================================= */

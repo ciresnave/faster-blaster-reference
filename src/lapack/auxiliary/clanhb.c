@@ -1,5 +1,6 @@
 /* clanhb - Matrix norm of a Hermitian banded matrix (complex single precision) */
 #include <blas_reference.h>
+#include <ctype.h>
 
 /*
  * Computes the value of the one norm, Frobenius norm, infinity norm, or the
@@ -18,18 +19,21 @@
 LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
                           float _Complex *ab, int *ldab, float *work) {
     int nn = *n, kk = *k, ld = *ldab;
-    float value = 0.0f;
+    float value = 0.0F;
+    char norm_type = (char)toupper((unsigned char)norm[0]);
     int upper = (*uplo == 'U' || *uplo == 'u');
 
-    if (nn == 0) return 0.0f;
+    if (nn == 0)
+        return 0.0F;
 
-    if (*norm == 'M' || *norm == 'm') {
+    if (norm_type == 'M') {
         /* Max absolute element in stored triangle */
         if (upper) {
             for (int j = 0; j < nn; j++) {
                 int imin = (j - kk > 0) ? j - kk : 0;
                 for (int i = imin; i <= j; i++) {
-                    float mag = cabsf(ab[(kk + i - j) + (long)j * ld]);
+                    int index = (kk + i - j) + ((long)j * ld);
+                    float mag = (i == j) ? fabsf(crealf(ab[index])) : cabsf(ab[index]);
                     if (mag > value) value = mag;
                 }
             }
@@ -37,21 +41,22 @@ LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
             for (int j = 0; j < nn; j++) {
                 int imax = (j + kk < nn - 1) ? j + kk : nn - 1;
                 for (int i = j; i <= imax; i++) {
-                    float mag = cabsf(ab[(i - j) + (long)j * ld]);
+                    int index = (i - j) + ((long)j * ld);
+                    float mag = (i == j) ? fabsf(crealf(ab[index])) : cabsf(ab[index]);
                     if (mag > value) value = mag;
                 }
             }
         }
-    } else if (*norm == 'O' || *norm == 'o' || *norm == '1' ||
-               *norm == 'I' || *norm == 'i') {
+    } else if (norm_type == 'O' || norm_type == '1' || norm_type == 'I') {
         /* 1-norm = I-norm for Hermitian. Accumulate row sums. */
-        for (int i = 0; i < nn; i++) work[i] = 0.0f;
+        for (int i = 0; i < nn; i++)
+            work[i] = 0.0F;
 
         if (upper) {
             for (int j = 0; j < nn; j++) {
                 int imin = (j - kk > 0) ? j - kk : 0;
                 /* diagonal */
-                float diag = cabsf(ab[kk + (long)j * ld]);
+                float diag = fabsf(crealf(ab[kk + ((long)j * ld)]));
                 work[j] += diag;
                 /* off-diagonal (upper triangle row i < j) */
                 for (int i = imin; i < j; i++) {
@@ -64,7 +69,7 @@ LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
             for (int j = 0; j < nn; j++) {
                 int imax = (j + kk < nn - 1) ? j + kk : nn - 1;
                 /* diagonal (AB[0,j] in lower storage) */
-                float diag = cabsf(ab[(long)j * ld]);
+                float diag = fabsf(crealf(ab[(long)j * ld]));
                 work[j] += diag;
                 /* off-diagonal (lower triangle row i > j) */
                 for (int i = j + 1; i <= imax; i++) {
@@ -78,50 +83,57 @@ LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
         for (int i = 0; i < nn; i++) {
             if (work[i] > value) value = work[i];
         }
-    } else if (*norm == 'F' || *norm == 'f' || *norm == 'E' || *norm == 'e') {
+    } else if (norm_type == 'F' || norm_type == 'E') {
         /* Frobenius norm: sqrt(sum |a_ij|^2), counting off-diag twice */
-        float scale = 0.0f, sumsq = 1.0f;
+        float scale = 0.0F, sumsq = 1.0F;
 
         /* Helper to accumulate one value into (scale, sumsq) */
-        #define _UPDATE_SS(val) do { \
-            float _v = (val); \
-            if (_v != 0.0f) { \
-                if (scale < _v) { sumsq = 1.0f + sumsq * (scale/_v)*(scale/_v); scale = _v; } \
-                else            { sumsq += (_v/scale)*(_v/scale); } \
-            } \
-        } while (0)
+#define _UPDATE_SS(val)                                                                                                \
+    do {                                                                                                               \
+        float _v = (val);                                                                                              \
+        if (_v != 0.0F) {                                                                                              \
+            if (scale < _v) {                                                                                          \
+                sumsq = 1.0F + (sumsq * (scale / _v) * (scale / _v));                                                  \
+                scale = _v;                                                                                            \
+            } else {                                                                                                   \
+                sumsq += (_v / scale) * (_v / scale);                                                                  \
+            }                                                                                                          \
+        }                                                                                                              \
+    } while (0)
 
         if (upper) {
             for (int j = 0; j < nn; j++) {
                 /* diagonal */
-                _UPDATE_SS(crealf(ab[kk + (long)j * ld]));
-                _UPDATE_SS(cimagf(ab[kk + (long)j * ld]));
+                _UPDATE_SS(fabsf(crealf(ab[kk + ((long)j * ld)])));
                 /* off-diagonal: count twice for Hermitian */
                 int imin = (j - kk > 0) ? j - kk : 0;
                 for (int i = imin; i < j; i++) {
-                    float re = crealf(ab[(kk + i - j) + (long)j * ld]);
-                    float im = cimagf(ab[(kk + i - j) + (long)j * ld]);
-                    float mag = sqrtf(re * re + im * im);
-                    if (mag != 0.0f) {
-                        if (scale < mag) { sumsq = 2.0f + sumsq * (scale/mag)*(scale/mag) * 2.0f; scale = mag; }
-                        else             { sumsq += 2.0f * (mag/scale)*(mag/scale); }
+                    float mag = cabsf(ab[(kk + i - j) + ((long)j * ld)]);
+                    if (mag != 0.0F) {
+                        if (scale < mag) {
+                            sumsq = 2.0F + (sumsq * (scale / mag) * (scale / mag));
+                            scale = mag;
+                        } else {
+                            sumsq += 2.0F * (mag / scale) * (mag / scale);
+                        }
                     }
                 }
             }
         } else {
             for (int j = 0; j < nn; j++) {
                 /* diagonal */
-                _UPDATE_SS(crealf(ab[(long)j * ld]));
-                _UPDATE_SS(cimagf(ab[(long)j * ld]));
+                _UPDATE_SS(fabsf(crealf(ab[(long)j * ld])));
                 /* off-diagonal: count twice */
                 int imax = (j + kk < nn - 1) ? j + kk : nn - 1;
                 for (int i = j + 1; i <= imax; i++) {
-                    float re = crealf(ab[(i - j) + (long)j * ld]);
-                    float im = cimagf(ab[(i - j) + (long)j * ld]);
-                    float mag = sqrtf(re * re + im * im);
-                    if (mag != 0.0f) {
-                        if (scale < mag) { sumsq = 2.0f + sumsq * (scale/mag)*(scale/mag) * 2.0f; scale = mag; }
-                        else             { sumsq += 2.0f * (mag/scale)*(mag/scale); }
+                    float mag = cabsf(ab[(i - j) + ((long)j * ld)]);
+                    if (mag != 0.0F) {
+                        if (scale < mag) {
+                            sumsq = 2.0F + (sumsq * (scale / mag) * (scale / mag));
+                            scale = mag;
+                        } else {
+                            sumsq += 2.0F * (mag / scale) * (mag / scale);
+                        }
                     }
                 }
             }
@@ -132,10 +144,3 @@ LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
 
     return value;
 }
-
-/* clanhb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT float clanhb(char *norm, char *uplo, int *n, int *k,
-                         float _Complex *ab, int *ldab, float *work) {
-    return clanhb_(norm, uplo, n, k, ab, ldab, work);
-}
-

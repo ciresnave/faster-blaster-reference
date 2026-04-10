@@ -1,9 +1,0 @@
-chetrf_rook
-csytrf_rook
-dsytrf_rook
-lsame
-ssytrf_aa
-ssytrf_rook
-xerbla
-zhetrf_rook
-zsytrf_rook

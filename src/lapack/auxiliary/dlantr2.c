@@ -100,5 +100,3 @@ LAPACK_AUX FBR_EXPORT double dlantr2_(char *norm, char *uplo, char *diag, int *m
 
   return value;
 }
-
-

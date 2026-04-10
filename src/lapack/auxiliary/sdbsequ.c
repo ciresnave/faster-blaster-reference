@@ -20,5 +20,3 @@ LAPACK_AUX FBR_EXPORT void sdbsequ_(int *n, float *ab, int *ldab, float *r, floa
   *amax = 1.0f;
   *info = 0;
 }
-
-

@@ -18,5 +18,3 @@ LAPACK_AUX FBR_EXPORT void sprec_(float *anorm, float *bnorm, float *xnorm,
     *prec = (*bnorm > 0.0f) ? (num / *bnorm) : eps;
   }
 }
-
-

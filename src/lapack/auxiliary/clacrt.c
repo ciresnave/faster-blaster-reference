@@ -1,9 +1,29 @@
-#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void clacrt_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, float _Complex *c,
-                        float _Complex *s) {
-    int nn = *n, ix = 0, iy = 0;
-    int incxv = *incx, incyv = *incy;
+
+LAPACK_AUX FBR_EXPORT void clacrt_(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy,
+                                   float _Complex *c, float _Complex *s) {
+    int nn = *n;
+    if (nn <= 0)
+        return;
+
+    int incxv = *incx;
+    int incyv = *incy;
+
+    if (incxv == 1 && incyv == 1) {
+        for (int i = 0; i < nn; i++) {
+            float _Complex ctemp = (*c) * cx[i] + (*s) * cy[i];
+            cy[i] = (*c) * cy[i] - (*s) * cx[i];
+            cx[i] = ctemp;
+        }
+        return;
+    }
+
+    int ix = 0;
+    int iy = 0;
+    if (incxv < 0)
+        ix = (1 - nn) * incxv;
+    if (incyv < 0)
+        iy = (1 - nn) * incyv;
 
     for (int i = 0; i < nn; i++) {
         float _Complex ctemp = (*c) * cx[ix] + (*s) * cy[iy];
@@ -12,10 +32,4 @@ LAPACK_AUX FBR_EXPORT void clacrt_(int *n, float _Complex *cx, int *incx, float 
         ix += incxv;
         iy += incyv;
     }
-}
-
-/* clacrt: no-underscore C alias for Fortran-convention clacrt_ */
-FBR_EXPORT void clacrt(int *n, float _Complex *cx, int *incx, float _Complex *cy, int *incy, float _Complex *c,
-                        float _Complex *s) {
-    clacrt_(n, cx, incx, cy, incy, c, s);
 }

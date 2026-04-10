@@ -1,71 +1,181 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <stddef.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void sspgvd_(int *itype, char *jobz, char *uplo, int *n, float *ap, float *bp, float *w, float *z, int *ldz,
+                    float *work, int *lwork, int *iwork, int *liwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void multiply_symmetric_vector(const float *a, int n, int lda, const float *vector, float *result) {
+    int row;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    for (row = 0; row < n; row++) {
+        float accum = 0.0F;
+        int col;
 
-typedef float _Complex float_complex;
+        for (col = 0; col < n; col++) {
+            accum += a[row + (col * lda)] * vector[col];
+        }
+        result[row] = accum;
+    }
+}
 
-typedef double _Complex double_complex;
+static void assert_b_column_normalized(const float *b, int n, int ldb, const float *vectors, int ldv, int column,
+                                       const char *label) {
+    float b_times_v[3] = {0.0F};
+    float inner = 0.0F;
+    char message[128];
+    int row;
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    multiply_symmetric_vector(b, n, ldb, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += vectors[row + (column * ldv)] * b_times_v[row];
+    }
 
-extern void sspgvd_(integer *itype, char *jobz, char *uplo, integer *
-	n, real *ap, real *bp, real *w, real *z__, integer *ldz, real *work, 
-	integer *lwork, integer *iwork, integer *liwork, integer *info);
+    snprintf(message, sizeof(message), "%s column %d B-normalized", label, column);
+    ASSERT_EQ_FLT(inner, 1.0F, 4.0E-4F, message);
+}
 
-int main() {
-    static integer itype[2001] = {0};
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static real ap[2001] = {0};
-    static real bp[2001] = {0};
-    static real w[2001] = {0};
-    static real z__[2001] = {0};
-    static integer ldz[2001] = {0};
-    static real work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static integer iwork[2001] = {0};
-    static integer liwork[2001] = {0};
-    static integer info[2001] = {0};
-    sspgvd_(itype, jobz, uplo, n, ap, bp, w, z__, ldz, work, lwork, iwork, liwork, info);
-    printf("sspgvd passed\n");
-    return 0;
+static void assert_b_columns_orthogonal(const float *b, int n, int ldb, const float *vectors, int ldv, int left_col,
+                                        int right_col, const char *label) {
+    float b_times_v[3] = {0.0F};
+    float inner = 0.0F;
+    char message[128];
+    int row;
+
+    multiply_symmetric_vector(b, n, ldb, vectors + ((ptrdiff_t)right_col * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += vectors[row + (left_col * ldv)] * b_times_v[row];
+    }
+
+    snprintf(message, sizeof(message), "%s columns %d and %d B-orthogonal", label, left_col, right_col);
+    ASSERT_EQ_FLT(inner, 0.0F, 4.0E-4F, message);
+}
+
+static void assert_generalized_residual(const float *a, const float *b, int n, int lda, const float *vectors, int ldv,
+                                        int column, float eigenvalue, const char *label) {
+    float a_times_v[3] = {0.0F};
+    float b_times_v[3] = {0.0F};
+    int row;
+
+    multiply_symmetric_vector(a, n, lda, vectors + ((ptrdiff_t)column * ldv), a_times_v);
+    multiply_symmetric_vector(b, n, lda, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        char message[128];
+        float residual = a_times_v[row] - (eigenvalue * b_times_v[row]);
+
+        snprintf(message, sizeof(message), "%s residual row %d col %d", label, row, column);
+        ASSERT_EQ_FLT(residual, 0.0F, 5.0E-4F, message);
+    }
+}
+
+static void test_sspgvd_basic(void) {
+    TEST_SUITE("sspgvd_ basic");
+
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        float ap[3] = {2.0F, 0.0F, 4.0F};
+        float bp[3] = {1.0F, 0.0F, 1.0F};
+        float w[2] = {0.0F};
+        float z[1] = {0.0F};
+        int ldz = 1;
+        float work[8] = {0.0F};
+        int lwork = 8;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int info = 0;
+
+        sspgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -1, "sspgvd invalid itype");
+    }
+
+    TEST_CASE("Invalid ldz returns argument error when eigenvectors requested");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        float ap[6] = {2.0F, 0.0F, 6.0F, 0.0F, 0.0F, 5.0F};
+        float bp[6] = {1.0F, 0.0F, 2.0F, 0.0F, 0.0F, 1.0F};
+        float w[3] = {0.0F};
+        float z[6] = {0.0F};
+        int ldz = 2;
+        float work[16] = {0.0F};
+        int lwork = 16;
+        int iwork[8] = {0};
+        int liwork = 8;
+        int info = 0;
+
+        sspgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -9, "sspgvd invalid ldz");
+    }
+
+    TEST_CASE("All eigenvalues are returned in ascending order");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        float ap[6] = {2.0F, 0.0F, 6.0F, 0.0F, 0.0F, 5.0F};
+        float bp[6] = {1.0F, 0.0F, 2.0F, 0.0F, 0.0F, 1.0F};
+        float w[3] = {0.0F};
+        float z[1] = {0.0F};
+        int ldz = 1;
+        float work[16] = {0.0F};
+        int lwork = 16;
+        int iwork[8] = {0};
+        int liwork = 8;
+        int info = 0;
+
+        sspgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "sspgvd eigenvalue solve info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "sspgvd eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "sspgvd eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "sspgvd eigenvalue 2");
+    }
+
+    TEST_CASE("Eigenvectors are B-orthonormal and satisfy the generalized residual");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        float original_a[9] = {2.0F, 0.0F, 0.0F, 0.0F, 6.0F, 0.0F, 0.0F, 0.0F, 5.0F};
+        float original_b[9] = {1.0F, 0.0F, 0.0F, 0.0F, 2.0F, 0.0F, 0.0F, 0.0F, 1.0F};
+        float ap[6] = {2.0F, 0.0F, 6.0F, 0.0F, 0.0F, 5.0F};
+        float bp[6] = {1.0F, 0.0F, 2.0F, 0.0F, 0.0F, 1.0F};
+        float w[3] = {0.0F};
+        float z[9] = {0.0F};
+        int ldz = 3;
+        float work[16] = {0.0F};
+        int lwork = 16;
+        int iwork[8] = {0};
+        int liwork = 8;
+        int info = 0;
+
+        sspgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "sspgvd vector solve info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "sspgvd vector eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "sspgvd vector eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "sspgvd vector eigenvalue 2");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 0, "sspgvd vectors");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 1, "sspgvd vectors");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 2, "sspgvd vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 0, 1, "sspgvd vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 0, 2, "sspgvd vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 1, 2, "sspgvd vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 0, w[0], "sspgvd vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 1, w[1], "sspgvd vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 2, w[2], "sspgvd vectors");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sspgvd_basic();
+    print_test_summary("sspgvd_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

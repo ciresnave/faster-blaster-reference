@@ -21,8 +21,3 @@ LAPACK_AUX FBR_EXPORT void clar2v_(int *n, float _Complex *x, float _Complex *y,
     }
 }
 
-/* clar2v: no-underscore C alias for Fortran-convention clar2v_ */
-FBR_EXPORT void clar2v(int *n, float _Complex *x, float _Complex *y, float _Complex *z,
-            int *incx, float *c, float _Complex *s, int *incc) {
-    clar2v_(n, x, y, z, incx, c, s, incc);
-}

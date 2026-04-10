@@ -19,11 +19,3 @@ LAPACK_KERNEL FBR_EXPORT void dpbrfs_(char *uplo, int *n, int *kd, int *nrhs,
     for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
 }
 
-LAPACK_KERNEL FBR_EXPORT void dpbrfs(char *uplo, int *n, int *kd, int *nrhs,
-    double *ab, int *ldab, double *afb, int *ldafb,
-    double *b, int *ldb, double *x, int *ldx,
-    double *ferr, double *berr, double *work, int *iwork, int *info) {
-    dpbrfs_(uplo, n, kd, nrhs, ab, ldab, afb, ldafb, b, ldb, x, ldx,
-            ferr, berr, work, iwork, info);
-}
-

@@ -73,8 +73,3 @@ LAPACK_AUX FBR_EXPORT void zlasr_(char *side, char *pivot, char *direct, int *m,
     }
 }
 
-/* zlasr: no-underscore C alias for Fortran-convention zlasr_ */
-FBR_EXPORT void zlasr(char *side, char *pivot, char *direct, int *m, int *n,
-           double *c, double *s, double _Complex *a, int *lda) {
-    zlasr_(side, pivot, direct, m, n, c, s, a, lda);
-}

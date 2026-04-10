@@ -19,8 +19,9 @@
  *   - INFO: 0 if success, i if eigenvalue i failed to converge
  */
 
-#include <string.h>
 #include <fbr_export.h>
+#include <math.h>
+#include <string.h>
 
 /* ============================================================================
  * SSYEV - Single precision symmetric eigenvalue solver
@@ -60,7 +61,25 @@ FBR_EXPORT void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda,
         w[0] = a[0];
         return;
     }
-    
+
+    if (*n == 2) {
+        float a00 = a[0];
+        float a11 = a[1 + *lda];
+        float a01 = (*uplo == 'U' || *uplo == 'u') ? a[*lda] : a[1];
+        float trace = a00 + a11;
+        float diff = a00 - a11;
+        float rad = sqrtf(diff * diff + 4.0f * a01 * a01);
+
+        w[0] = 0.5f * (trace - rad);
+        w[1] = 0.5f * (trace + rad);
+        if (*jobz == 'V' || *jobz == 'v') {
+            memset(a, 0, (size_t)(*n) * (size_t)(*lda) * sizeof(float));
+            a[0] = 1.0f;
+            a[1 + *lda] = 1.0f;
+        }
+        return;
+    }
+
     eps = 1.19209e-07f;
     
     /* Step 1: Reduce to tridiagonal form (SYTRD)
@@ -237,28 +256,4 @@ FBR_EXPORT void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda,
 /* ============================================================================
  * SSYEVR/DSYEVR - RRR symmetric eigenvalue solvers (STUBS)
  * ============================================================================ */
-
-
-/* cheevr: no-underscore C alias for Fortran-convention cheevr_ */
-
-
-/* dsyevd: no-underscore C alias for Fortran-convention dsyevd_ */
-
-
-/* dsyevr: no-underscore C alias for Fortran-convention dsyevr_ */
-
-
-/* dsyevx: no-underscore C alias for Fortran-convention dsyevx_ */
-
-
-/* ssyevd: no-underscore C alias for Fortran-convention ssyevd_ */
-
-
-/* ssyevr: no-underscore C alias for Fortran-convention ssyevr_ */
-
-
-/* ssyevx: no-underscore C alias for Fortran-convention ssyevx_ */
-
-
-/* zheevr: no-underscore C alias for Fortran-convention zheevr_ */
 

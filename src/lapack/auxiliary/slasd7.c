@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* Table of constant values */
 
 static integer c__1 = 1;
@@ -828,7 +826,6 @@ FBR_EXPORT void slasd7_(integer *icompq, integer *nl, integer *nr,
 
 
 /*  ===================================================================== */
-
 
 
 /*     Test the input parameters. */

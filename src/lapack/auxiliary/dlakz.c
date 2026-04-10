@@ -52,5 +52,3 @@ LAPACK_AUX FBR_EXPORT void dlakz_(int *n, double *d, double *z, int *k, double *
     }
   }
 }
-
-

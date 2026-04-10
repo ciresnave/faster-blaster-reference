@@ -1,77 +1,74 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
-/* Helper functions for complex arithmetic */
-static inline float_complex conj_c(float_complex a) {
-    return (float_complex){__real__(a), -__imag__(a)};
-}
-static inline float_complex cmul_c(float_complex a, float_complex b) {
-    return (float_complex){__real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-                           __real__(a) * __imag__(b) + __imag__(a) * __real__(b)};
-}
-static inline float_complex cadd_c(float_complex a, float_complex b) {
-    return (float_complex){__real__(a) + __real__(b), __imag__(a) + __imag__(b)};
-}
-
 /* Complex single precision Hermitian packed rank-2 update (C calling convention) */
 __attribute__((noinline)) void chpr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
                                          const float_complex *y, int incy, float_complex *ap) {
+    int upper;
+    int x_start;
+    int y_start;
+    int kk;
+
     if (n <= 0)
+        return;
+    if (incx == 0 || incy == 0)
         return;
     if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f)
         return;
 
-    float_complex conj_alpha = conj_c(alpha);
+    upper = (uplo == 'U' || uplo == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+    kk = 0;
 
-    if (uplo == 'U' || uplo == 'u') {
-        /* Upper triangle packed */
-        int kk = 0;
-        int ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex xi = x[ix];
-            float_complex yi = y[iy];
+    if (upper) {
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            float_complex x_col = x[x_col_index];
+            float_complex y_col = y[y_col_index];
+            int x_row_index = x_start;
+            int y_row_index = y_start;
 
-            int jx = 0, jy = 0;
-            for (int j = 0; j <= i; j++) {
-                float_complex term1 = cmul_c(alpha, cmul_c(xi, y[jy]));
-                float_complex term2 = cmul_c(conj_alpha, cmul_c(yi, x[jx]));
-                ap[kk] = cadd_c(ap[kk], cadd_c(term1, term2));
+            for (int row = 0; row <= col; ++row) {
+                float_complex update =
+                    alpha * x[x_row_index] * conjf(y_col) + conjf(alpha) * y[y_row_index] * conjf(x_col);
 
-                /* Diagonal element must be real */
-                if (i == j) {
-                    ap[kk] = (float_complex){__real__(ap[kk]), 0.0f};
+                if (row == col) {
+                    ap[kk + row] = csetf(crealf(ap[kk + row]) + crealf(update), 0.0f);
+                } else {
+                    ap[kk + row] += update;
                 }
-                kk++;
-                jx += incx;
-                jy += incy;
+                x_row_index += incx;
+                y_row_index += incy;
             }
-            ix += incx;
-            iy += incy;
+
+            kk += col + 1;
         }
     } else {
-        /* Lower triangle packed */
-        int kk = 0;
-        int ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex xi = x[ix];
-            float_complex yi = y[iy];
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            float_complex x_col = x[x_col_index];
+            float_complex y_col = y[y_col_index];
+            int x_row_index = x_col_index;
+            int y_row_index = y_col_index;
 
-            int jx = ix, jy = iy;
-            for (int j = i; j < n; j++) {
-                float_complex term1 = cmul_c(alpha, cmul_c(xi, y[jy]));
-                float_complex term2 = cmul_c(conj_alpha, cmul_c(yi, x[jx]));
-                ap[kk] = cadd_c(ap[kk], cadd_c(term1, term2));
+            for (int row = col; row < n; ++row) {
+                float_complex update =
+                    alpha * x[x_row_index] * conjf(y_col) + conjf(alpha) * y[y_row_index] * conjf(x_col);
+                int offset = row - col;
 
-                /* Diagonal element must be real */
-                if (i == j) {
-                    ap[kk] = (float_complex){__real__(ap[kk]), 0.0f};
+                if (row == col) {
+                    ap[kk + offset] = csetf(crealf(ap[kk + offset]) + crealf(update), 0.0f);
+                } else {
+                    ap[kk + offset] += update;
                 }
-                kk++;
-                jx += incx;
-                jy += incy;
+                x_row_index += incx;
+                y_row_index += incy;
             }
-            ix += incx;
-            iy += incy;
+
+            kk += n - col;
         }
     }
 }
@@ -86,6 +83,6 @@ void chpr2_(const char *uplo, const int *n, const float_complex *alpha, const fl
 
 /* chpr2: no-underscore C alias for Fortran-convention chpr2_ */
 void chpr2(const char *uplo, const int *n, const float_complex *alpha, const float_complex *x, const int *incx,
-            const float_complex *y, const int *incy, float_complex *ap) {
+           const float_complex *y, const int *incy, float_complex *ap) {
     chpr2_(uplo, n, alpha, x, incx, y, incy, ap);
 }

@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void slagy_(const char *uplo, int *n, float *a, int *ld
     ipiv[j] = j + 1;
   }
 }
-
-

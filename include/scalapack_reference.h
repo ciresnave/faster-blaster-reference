@@ -1015,7 +1015,42 @@ FBR_EXPORT void pcsygv_(int *itype, const char *jobz, const char *uplo, int *n, 
 FBR_EXPORT void pcsygv(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *ia, int *ja, int *desca, float _Complex *b, int *ib, int *jb, int *descb, float *w, float _Complex *work, int *lwork, float *rwork, int *info);
 FBR_EXPORT void pzsygv_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *w, double _Complex *work, int *lwork, double *rwork, int *info);
 FBR_EXPORT void pzsygv(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *ia, int *ja, int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *w, double _Complex *work, int *lwork, double *rwork, int *info);
-
+FBR_EXPORT void pcsygvd_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *ia, int *ja,
+                         int *desca, float _Complex *b, int *ib, int *jb, int *descb, float *w, float _Complex *z,
+                         int *iz, int *jz, int *descz, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                         int *iwork, int *liwork, int *info);
+FBR_EXPORT void pcsygvd(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *ia, int *ja,
+                        int *desca, float _Complex *b, int *ib, int *jb, int *descb, float *w, float _Complex *z,
+                        int *iz, int *jz, int *descz, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                        int *iwork, int *liwork, int *info);
+FBR_EXPORT void pzsygvd_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *ia, int *ja,
+                         int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *w, double _Complex *z,
+                         int *iz, int *jz, int *descz, double _Complex *work, int *lwork, double *rwork, int *lrwork,
+                         int *iwork, int *liwork, int *info);
+FBR_EXPORT void pzsygvd(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *ia, int *ja,
+                        int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *w, double _Complex *z,
+                        int *iz, int *jz, int *descz, double _Complex *work, int *lwork, double *rwork, int *lrwork,
+                        int *iwork, int *liwork, int *info);
+FBR_EXPORT void pcsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float _Complex *a,
+                         int *ia, int *ja, int *desca, float _Complex *b, int *ib, int *jb, int *descb, float *vl,
+                         float *vu, int *il, int *iu, float *abstol, int *m, float *w, float _Complex *z, int *iz,
+                         int *jz, int *descz, float *orfac, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                         int *iwork, int *liwork, int *ifail, int *iclustr, float *gap, int *info);
+FBR_EXPORT void pcsygvx(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float _Complex *a,
+                        int *ia, int *ja, int *desca, float _Complex *b, int *ib, int *jb, int *descb, float *vl,
+                        float *vu, int *il, int *iu, float *abstol, int *m, float *w, float _Complex *z, int *iz,
+                        int *jz, int *descz, float *orfac, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                        int *iwork, int *liwork, int *ifail, int *iclustr, float *gap, int *info);
+FBR_EXPORT void pzsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double _Complex *a,
+                         int *ia, int *ja, int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *vl,
+                         double *vu, int *il, int *iu, double *abstol, int *m, double *w, double _Complex *z, int *iz,
+                         int *jz, int *descz, double *orfac, double _Complex *work, int *lwork, double *rwork,
+                         int *lrwork, int *iwork, int *liwork, int *ifail, int *iclustr, double *gap, int *info);
+FBR_EXPORT void pzsygvx(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double _Complex *a,
+                        int *ia, int *ja, int *desca, double _Complex *b, int *ib, int *jb, int *descb, double *vl,
+                        double *vu, int *il, int *iu, double *abstol, int *m, double *w, double _Complex *z, int *iz,
+                        int *jz, int *descz, double *orfac, double _Complex *work, int *lwork, double *rwork,
+                        int *lrwork, int *iwork, int *liwork, int *ifail, int *iclustr, double *gap, int *info);
 
 /* Batch 10c: Positive-definite band/dense routines */
 FBR_EXPORT void pspbsv_(const char *uplo, int *n, int *kd, int *nrhs, float *ab, int *iab, int *jab, int *descab, float *b, int *ib, int *jb, int *descb, int *info);

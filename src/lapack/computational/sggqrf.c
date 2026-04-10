@@ -1,60 +1,103 @@
-/* Generalized QR */
+/* Generalized QR factorization. */
 #include <blas_reference.h>
 
-#include <stdlib.h>
+extern void sgeqrf_(int *m, int *n, float *a, int *lda, float *tau, float *work, int *lwork, int *info);
+extern void sormqr_(char *side, char *trans, int *m, int *n, int *k, float *a, int *lda, float *tau, float *c, int *ldc,
+                    float *work, int *lwork, int *info);
+extern void sgerqf_(int *m, int *n, float *a, int *lda, float *tau, float *work, int *lwork, int *info);
 
-LAPACK_KERNEL FBR_EXPORT void sggqrf_(const int *m, const int *p, const int *n, float *a, const int *lda,
-             float *taua, float *b, const int *ldb, float *taub, float *work,
-             const int *lwork, int *info) {
-  int m_val = *m;
-  int p_val = *p;
-  int n_val = *n;
-  int lda_val = *lda;
-  int ldb_val = *ldb;
+LAPACK_KERNEL FBR_EXPORT void sggqrf_(int *n, int *m, int *p, float *a, int *lda, float *taua, float *b, int *ldb,
+                                      float *taub, float *work, int *lwork, int *info) {
+    const int nv = *n;
+    const int mv = *m;
+    const int pv = *p;
+    const int ldav = *lda;
+    const int ldbv = *ldb;
+    const int kq = (nv < mv) ? nv : mv;
+    int query_max = 1;
 
-  *info = 0;
-
-  if (m_val < 0) {
-    *info = -1;
-    return;
-  }
-  if (p_val < 0) {
-    *info = -2;
-    return;
-  }
-  if (n_val < 0) {
-    *info = -3;
-    return;
-  }
-  if (lda_val < m_val) {
-    *info = -5;
-    return;
-  }
-  if (ldb_val < p_val) {
-    *info = -8;
-    return;
-  }
-
-  if (m_val <= 0 || n_val <= 0)
-    return;
-
-  /* Simplified: Initialize to identity-like structure */
-  for (int j = 0; j < n_val && j < m_val; j++) {
-    for (int i = 0; i < m_val; i++) {
-      if (i == j)
-        a[i + j * lda_val] = 1.0f;
-      else
-        a[i + j * lda_val] = 0.0f;
+    *info = 0;
+    if (nv < 0) {
+        *info = -1;
+        return;
     }
-  }
+    if (mv < 0) {
+        *info = -2;
+        return;
+    }
+    if (pv < 0) {
+        *info = -3;
+        return;
+    }
+    if (ldav < ((nv > 1) ? nv : 1)) {
+        *info = -5;
+        return;
+    }
+    if (ldbv < ((nv > 1) ? nv : 1)) {
+        *info = -8;
+        return;
+    }
 
-  for (int i = 0; i < (m_val < n_val ? m_val : n_val); i++) {
-    taua[i] = 0.0f;
-  }
+    if (nv > 0 && mv > 0) {
+        int query_lwork = -1;
+        int dummy_info = 0;
+        float query_work = 0.0F;
+        sgeqrf_((int *)&nv, (int *)&mv, a, (int *)&ldav, taua, &query_work, &query_lwork, &dummy_info);
+        if ((int)query_work > query_max) {
+            query_max = (int)query_work;
+        }
+    }
+    if (nv > 0 && pv > 0 && kq > 0) {
+        int query_lwork = -1;
+        int dummy_info = 0;
+        float query_work = 0.0F;
+        char side = 'L';
+        char trans = 'T';
+        sormqr_(&side, &trans, (int *)&nv, (int *)&pv, (int *)&kq, a, (int *)&ldav, taua, b, (int *)&ldbv, &query_work,
+                &query_lwork, &dummy_info);
+        if ((int)query_work > query_max) {
+            query_max = (int)query_work;
+        }
+    }
+    if (nv > 0 && pv > 0) {
+        int query_lwork = -1;
+        int dummy_info = 0;
+        float query_work = 0.0F;
+        sgerqf_((int *)&nv, (int *)&pv, b, (int *)&ldbv, taub, &query_work, &query_lwork, &dummy_info);
+        if ((int)query_work > query_max) {
+            query_max = (int)query_work;
+        }
+    }
 
-  for (int i = 0; i < (p_val < n_val ? p_val : n_val); i++) {
-    taub[i] = 0.0f;
-  }
+    if (*lwork == -1) {
+        work[0] = (float)query_max;
+        return;
+    }
+    if (*lwork < query_max) {
+        *info = -11;
+        return;
+    }
+    if (nv == 0 || (mv == 0 && pv == 0)) {
+        work[0] = 1.0F;
+        return;
+    }
+
+    if (mv > 0) {
+        sgeqrf_((int *)&nv, (int *)&mv, a, (int *)&ldav, taua, work, lwork, info);
+        if (*info != 0) {
+            return;
+        }
+    }
+    if (pv > 0 && kq > 0) {
+        char side = 'L';
+        char trans = 'T';
+        sormqr_(&side, &trans, (int *)&nv, (int *)&pv, (int *)&kq, a, (int *)&ldav, taua, b, (int *)&ldbv, work, lwork,
+                info);
+        if (*info != 0) {
+            return;
+        }
+    }
+    if (pv > 0) {
+        sgerqf_((int *)&nv, (int *)&pv, b, (int *)&ldbv, taub, work, lwork, info);
+    }
 }
-
-

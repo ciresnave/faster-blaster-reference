@@ -92,7 +92,3 @@ LAPACK_KERNEL FBR_EXPORT void csptrf_(char *uplo, int *n, float _Complex *ap, in
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void csptrf(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info) {
-    csptrf_(uplo, n, ap, ipiv, info);
-}
-

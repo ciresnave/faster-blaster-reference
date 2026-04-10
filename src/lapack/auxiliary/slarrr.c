@@ -8,32 +8,58 @@ LAPACK_AUX FBR_EXPORT void slarrr_(int *n, float *d, float *e, int *m, int *wa, 
   float lower = *wl;
   float upper = *wu;
   int count = 0;
+  int first = 0;
+  int last = 0;
+
+  (void)abstol;
+  (void)reltol;
 
   *info = 0;
-  if (nn <= 0) {
-    *m = 0;
-    return;
+  if (nn < 0) {
+      *info = -1;
+      return;
+  }
+  if (lower > upper) {
+      *info = -8;
+      return;
+  }
+  if (nn == 0) {
+      *m = 0;
+      *wa = 0;
+      *wb = 0;
+      *nab = 0;
+      return;
   }
 
-  // Count eigenvalues in [wl,wu] using Gershgorin circles
   for (int i = 0; i < nn; i++) {
     float center = d[i];
-    float radius = 0.0f;
+    float radius = 0.0F;
 
-    if (i > 0)
-      radius += fabsf(e[i - 1]);
-    if (i < nn - 1)
-      radius += fabsf(e[i]);
+    if (i > 0) {
+        radius += fabsf(e[i - 1]);
+    }
+    if (i < nn - 1) {
+        radius += fabsf(e[i]);
+    }
 
-    float eig_min = center - radius;
-    float eig_max = center + radius;
-
-    // Check if interval overlaps [wl,wu]
-    if (eig_max >= lower && eig_min <= upper)
-      count++;
+    if (center + radius >= lower && center - radius <= upper) {
+        if (count == 0) {
+            first = i + 1;
+        }
+        last = i + 1;
+        count++;
+    }
   }
 
   *m = count;
+  *wa = first;
+  *wb = last;
+  *nab = count;
+  if (work) {
+      work[0] = lower;
+      work[1] = upper;
+  }
+  if (iwork) {
+      iwork[0] = count;
+  }
 }
-
-

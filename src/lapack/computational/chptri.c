@@ -60,7 +60,3 @@ LAPACK_KERNEL FBR_EXPORT void chptri_(char *uplo, int *n, float _Complex *ap, in
     if (info2 != 0) *info = info2;
 }
 
-LAPACK_KERNEL FBR_EXPORT void chptri(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info) {
-    chptri_(uplo, n, ap, ipiv, work, info);
-}
-

@@ -12,8 +12,3 @@ LAPACK_AUX FBR_EXPORT void zlahrd_(int *n, int *k, int *nb, double _Complex *a, 
     }
 }
 
-/* zlahrd: no-underscore C alias for Fortran-convention zlahrd_ */
-FBR_EXPORT void zlahrd(int *n, int *k, int *nb, double _Complex *a, int *lda, double _Complex *tau, double _Complex *t,
-                        int *ldt, double _Complex *y, int *ldy) {
-    zlahrd_(n, k, nb, a, lda, tau, t, ldt, y, ldy);
-}

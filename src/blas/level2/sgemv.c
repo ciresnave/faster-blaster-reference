@@ -10,7 +10,6 @@
  */
 
 #include <blas_reference.h>
-#include <string.h>
 /**
  * Single precision general matrix-vector multiply
  *
@@ -28,92 +27,108 @@
  */
 __attribute__((noinline)) void sgemv_ref(char trans, int m, int n, float alpha, const float *A, int lda, const float *x,
                                          int incx, float beta, float *y, int incy) {
+    int x_start;
+    int y_start;
 
-    if (m <= 0 || n <= 0)
+    if (m <= 0 || n <= 0 || incx == 0 || incy == 0) {
         return;
-    if (alpha == 0.0f && beta == 1.0f)
+    }
+    if (alpha == 0.0F && beta == 1.0F) {
         return;
+    }
 
     if (trans == 'N' || trans == 'n') {
         /* y := alpha*A*x + beta*y */
 
         /* Scale y by beta */
-        if (beta == 0.0f) {
-            int iy = 0;
+        y_start = (incy > 0) ? 0 : (1 - m) * incy;
+        if (beta == 0.0F) {
+            int iy = y_start;
             for (int i = 0; i < m; i++) {
-                y[iy] = 0.0f;
+                y[iy] = 0.0F;
                 iy += incy;
             }
-        } else if (beta != 1.0f) {
-            int iy = 0;
+        } else if (beta != 1.0F) {
+            int iy = y_start;
             for (int i = 0; i < m; i++) {
                 y[iy] *= beta;
                 iy += incy;
             }
         }
 
-        if (alpha == 0.0f)
+        if (alpha == 0.0F) {
             return;
+        }
+
+        x_start = (incx > 0) ? 0 : (1 - n) * incx;
 
         /* Compute alpha*A*x */
         if (incx == 1) {
+            int iy = y_start;
             for (int i = 0; i < m; i++) {
-                float sum = 0.0f;
+                float sum = 0.0F;
                 for (int j = 0; j < n; j++) {
-                    sum += A[i + j * lda] * x[j];
+                    sum += A[i + (j * lda)] * x[j];
                 }
-                y[i * incy] += alpha * sum;
+                y[iy] += alpha * sum;
+                iy += incy;
             }
         } else {
+            int iy = y_start;
             for (int i = 0; i < m; i++) {
-                float sum = 0.0f;
-                int jx = 0;
+                float sum = 0.0F;
+                int jx = x_start;
                 for (int j = 0; j < n; j++) {
-                    sum += A[i + j * lda] * x[jx];
+                    sum += A[i + (j * lda)] * x[jx];
                     jx += incx;
                 }
-                y[i * incy] += alpha * sum;
+                y[iy] += alpha * sum;
+                iy += incy;
             }
         }
     } else {
         /* y := alpha*A^T*x + beta*y (or A^H for complex) */
 
         /* Scale y by beta */
-        if (beta == 0.0f) {
-            int jy = 0;
+        y_start = (incy > 0) ? 0 : (1 - n) * incy;
+        if (beta == 0.0F) {
+            int jy = y_start;
             for (int j = 0; j < n; j++) {
-                y[jy] = 0.0f;
+                y[jy] = 0.0F;
                 jy += incy;
             }
-        } else if (beta != 1.0f) {
-            int jy = 0;
+        } else if (beta != 1.0F) {
+            int jy = y_start;
             for (int j = 0; j < n; j++) {
                 y[jy] *= beta;
                 jy += incy;
             }
         }
 
-        if (alpha == 0.0f)
+        if (alpha == 0.0F) {
             return;
+        }
+
+        x_start = (incx > 0) ? 0 : (1 - m) * incx;
 
         /* Compute alpha*A^T*x */
         if (incx == 1) {
-            int jy = 0;
+            int jy = y_start;
             for (int j = 0; j < n; j++) {
-                float sum = 0.0f;
+                float sum = 0.0F;
                 for (int i = 0; i < m; i++) {
-                    sum += A[i + j * lda] * x[i];
+                    sum += A[i + (j * lda)] * x[i];
                 }
                 y[jy] += alpha * sum;
                 jy += incy;
             }
         } else {
-            int jy = 0;
+            int jy = y_start;
             for (int j = 0; j < n; j++) {
-                float sum = 0.0f;
-                int ix = 0;
+                float sum = 0.0F;
+                int ix = x_start;
                 for (int i = 0; i < m; i++) {
-                    sum += A[i + j * lda] * x[ix];
+                    sum += A[i + (j * lda)] * x[ix];
                     ix += incx;
                 }
                 y[jy] += alpha * sum;

@@ -88,5 +88,3 @@ LAPACK_KERNEL FBR_EXPORT void dorgqr_(const int *m, const int *n, const int *k, 
     }
   }
 }
-
-

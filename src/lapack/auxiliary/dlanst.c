@@ -53,10 +53,10 @@ FBR_EXPORT double dlanst_(char *norm, int *n, double *d, double *e) {
             double absval = fabs(e[i]);
             if (absval > 0.0) {
                 if (scale < absval) {
-                    sum = 1.0 + sum * (scale / absval) * (scale / absval);
+                    sum = 2.0 + sum * (scale / absval) * (scale / absval);
                     scale = absval;
                 } else {
-                    sum += (absval / scale) * (absval / scale);
+                    sum += 2.0 * (absval / scale) * (absval / scale);
                 }
             }
         }

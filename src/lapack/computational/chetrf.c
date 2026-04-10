@@ -35,7 +35,3 @@ LAPACK_KERNEL FBR_EXPORT void chetrf_(char *uplo, int *n, float _Complex *A, int
     (void)work; (void)lwork;
 }
 
-FBR_EXPORT void chetrf(char *uplo, int *n, float _Complex *A, int *lda,
-    int *ipiv, float _Complex *work, int *lwork, int *info) {
-    chetrf_(uplo, n, A, lda, ipiv, work, lwork, info);
-}

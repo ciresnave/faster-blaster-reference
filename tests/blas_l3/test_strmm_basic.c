@@ -1,34 +1,156 @@
-
-/* Auto-generated test for strmm */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
+#include <string.h>
 
-extern void sgemm_(char *transa, char *transb, int *m, int *n, int *k, float *alpha, float *a, int *lda, float *b, int *ldb, float *beta, float *c, int *ldc);
+enum {
+    CBLAS_ROW_MAJOR = 101,
+    CBLAS_COL_MAJOR = 102,
+    CBLAS_LEFT = 141,
+    CBLAS_RIGHT = 142,
+    CBLAS_NO_TRANS = 111,
+    CBLAS_TRANS = 112,
+    CBLAS_UPPER = 121,
+    CBLAS_LOWER = 122,
+    CBLAS_NON_UNIT = 131,
+    CBLAS_UNIT = 132
+};
 
-static void test_strmm_basic(void) {
-    TEST_SUITE("strmm basic");
+static float triangular_dense_entry_f(const float *a, int lda, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        return unit_diag ? 1.0F : a[row + (col * lda)];
+    }
 
-    TEST_CASE("small 2x2 multiply");
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : 0.0F;
+    }
+
+    return (row > col) ? a[row + (col * lda)] : 0.0F;
+}
+
+static void assert_matrix_close_f(const float *actual, const float *expected, int m, int n, int lda, float tol,
+                                  const char *prefix) {
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            char label[96];
+            snprintf(label, sizeof(label), "%s(%d,%d)", prefix, row, col);
+            ASSERT_EQ_FLT(actual[row + (col * lda)], expected[row + (col * m)], tol, label);
+        }
+    }
+}
+
+static void apply_trmm_expected_f(char side, char uplo, char transa, char diag, int m, int n, float alpha,
+                                  const float *a, int lda, const float *b, int ldb, float *out) {
+    int left = (side == 'L' || side == 'l');
+    int upper = (uplo == 'U' || uplo == 'u');
+    int unit_diag = (diag == 'U' || diag == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            float sum = 0.0F;
+
+            if (left) {
+                for (int k = 0; k < m; ++k) {
+                    float a_val = (transa == 'N' || transa == 'n')
+                                      ? triangular_dense_entry_f(a, lda, upper, unit_diag, row, k)
+                                      : triangular_dense_entry_f(a, lda, upper, unit_diag, k, row);
+                    sum += a_val * b[k + (col * ldb)];
+                }
+            } else {
+                for (int k = 0; k < n; ++k) {
+                    float a_val = (transa == 'N' || transa == 'n')
+                                      ? triangular_dense_entry_f(a, lda, upper, unit_diag, k, col)
+                                      : triangular_dense_entry_f(a, lda, upper, unit_diag, col, k);
+                    sum += b[row + (k * ldb)] * a_val;
+                }
+            }
+
+            out[row + (col * m)] = alpha * sum;
+        }
+    }
+}
+
+static void test_strmm_alpha_zero_zeros_output(void) {
+    TEST_SUITE("STRMM basic");
+    TEST_CASE("cblas_strmm: alpha zero clears the output matrix");
     {
-        int m = 2, n = 2, k = 2;
-        int lda = 2, ldb = 2, ldc = 2;
-        char ta = 'N', tb = 'N';
-        float alpha = (float)1.0, beta = (float)0.0;
+        float a[4] = {7.0F, 0.0F, -1.0F, 3.0F};
+        float b[4] = {1.0F, 3.0F, -2.0F, 4.0F};
+        float expected[4] = {0.0F, 0.0F, 0.0F, 0.0F};
 
-        float a[] = {1, 3, 2, 4}; /* 2x2 col-major */
-        float b[] = {5, 6, 7, 8};
-        float c[4] = {0, 0, 0, 0};
-        float expected[] = {17, 39, 23, 53}; /* A*B */
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 0.0F, a, 2, b, 2);
+        assert_matrix_close_f(b, expected, 2, 2, 2, 1.0e-6F, "alpha zero");
+    }
+}
 
-        sgemm_(&ta, &tb, &m, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
-        ASSERT_TRUE(compare_float_array(c, expected, 4, (float)1e-6), "strmm result");
+static void test_strmm_left_upper_unit_diagonal(void) {
+    TEST_CASE("cblas_strmm: left upper unit diagonal ignores stored diagonal values");
+    {
+        float a[9] = {9.0F, 0.0F, 0.0F, 1.0F, 7.0F, 0.0F, -0.5F, 5.0F, 3.0F};
+        float b[6] = {1.0F, 2.0F, -0.25F, 0.5F, -1.0F, 3.0F};
+        float original[6];
+        float expected[6];
+
+        memcpy(original, b, sizeof(b));
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_UNIT, 3, 2, 1.0F, a, 3, b, 3);
+        apply_trmm_expected_f('L', 'U', 'N', 'U', 3, 2, 1.0F, a, 3, original, 3, expected);
+        assert_matrix_close_f(b, expected, 3, 2, 3, 1.0e-5F, "left unit diag");
+    }
+}
+
+static void test_strmm_left_upper_transpose(void) {
+    TEST_CASE("cblas_strmm: left upper transpose matches explicit triangular multiply");
+    {
+        float a[9] = {2.0F, 0.0F, 0.0F, 1.0F, 4.0F, 0.0F, -0.75F, 5.0F, 3.0F};
+        float b[6] = {1.0F, -1.0F, 0.5F, 2.0F, 1.5F, -0.5F};
+        float original[6];
+        float expected[6];
+
+        memcpy(original, b, sizeof(b));
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, 2, 1.0F, a, 3, b, 3);
+        apply_trmm_expected_f('L', 'U', 'T', 'N', 3, 2, 1.0F, a, 3, original, 3, expected);
+        assert_matrix_close_f(b, expected, 3, 2, 3, 1.0e-5F, "left transpose");
+    }
+}
+
+static void test_strmm_right_lower_nonunit(void) {
+    TEST_CASE("cblas_strmm: right lower no-transpose matches explicit triangular multiply");
+    {
+        float a[4] = {2.0F, 1.0F, 0.0F, 3.0F};
+        float b[6] = {3.0F, -2.0F, 1.0F, 0.25F, 2.5F, -0.75F};
+        float original[6];
+        float expected[6];
+
+        memcpy(original, b, sizeof(b));
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_RIGHT, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, 2, 0.5F, a, 2, b, 3);
+        apply_trmm_expected_f('R', 'L', 'N', 'N', 3, 2, 0.5F, a, 2, original, 3, expected);
+        assert_matrix_close_f(b, expected, 3, 2, 3, 1.0e-5F, "right lower");
+    }
+}
+
+static void test_strmm_row_major_flip_matches_col_major(void) {
+    TEST_CASE("cblas_strmm: row-major left upper no-trans matches col-major right lower transpose for square matrices");
+    {
+        float a[4] = {2.0F, -1.0F, 0.0F, 3.0F};
+        float b_col[4] = {1.0F, -2.0F, 0.75F, -1.5F};
+        float b_row[4];
+
+        memcpy(b_row, b_col, sizeof(b_col));
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_RIGHT, CBLAS_LOWER, CBLAS_TRANS, CBLAS_NON_UNIT, 2, 2, 1.0F, a, 2, b_col, 2);
+        cblas_strmm(CBLAS_ROW_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 1.0F, a, 2, b_row,
+                    2);
+        assert_matrix_close_f(b_row, b_col, 2, 2, 2, 1.0e-5F, "row-major flip");
     }
 }
 
 int main(void) {
     srand(42);
-    test_strmm_basic();
-    print_test_summary("strmm");
+    test_strmm_alpha_zero_zeros_output();
+    test_strmm_left_upper_unit_diagonal();
+    test_strmm_left_upper_transpose();
+    test_strmm_right_lower_nonunit();
+    test_strmm_row_major_flip_matches_col_major();
+    print_test_summary("strmm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

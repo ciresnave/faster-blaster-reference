@@ -32,7 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void zptcon_(const int *n, const double *d, const doubl
     }
 }
 
-FBR_EXPORT void zptcon(const int *n, const double *d, const double _Complex *e,
-        const double *anorm, double *rcond, double *work, int *info) {
-    zptcon_(n, d, e, anorm, rcond, work, info);
-}

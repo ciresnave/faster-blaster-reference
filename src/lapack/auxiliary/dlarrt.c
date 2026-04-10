@@ -36,5 +36,3 @@ LAPACK_AUX FBR_EXPORT void dlarrt_(int *n, double *d, double *e, double *rtol1,
   *cnt = count;
   *nval = count;
 }
-
-

@@ -24,10 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void cgebak_(char *job, char *side, int *n, int *ilo, i
         }
     }
 }
-
-/* cgebak: C alias for Fortran-convention cgebak_ */
-FBR_EXPORT void cgebak(char *job, char *side, int *n, int *ilo, int *ihi,
-    float *scale, int *m, float _Complex *v, int *ldv, int *info) {
-    cgebak_(job, side, n, ilo, ihi, scale, m, v, ldv, info);
-}
-

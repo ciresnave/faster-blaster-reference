@@ -1,68 +1,34 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dsysv_(const char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb,
+                   double *work, int *lwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_dsysv_basic(void) {
+    TEST_SUITE("dsysv_ basic");
+    TEST_CASE("Solve 1x1 diagonal symmetric system");
+    {
+        char uplo = 'U';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 8;
+        int ipiv[1] = {0};
+        int info = -1;
+        double a[1] = {2.0};
+        double b[1] = {10.0};
+        double work[8] = {0.0};
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+        dsysv_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, work, &lwork, &info);
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        ASSERT_EQ_INT(info, 0, "dsysv_ info");
+        ASSERT_EQ_DBL(b[0], 5.0, 1.0e-12, "dsysv_ solution");
+    }
+}
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dsysv_(const char *uplo, int *n, int *nrhs,
-            double *a, int *lda, int *ipiv,
-            double *b, int *ldb, double *work, int *lwork, int *info);
-
-int main() {
-    static const char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double a[2001] = {0};
-    static int lda[2001] = {0};
-    static int ipiv[2001] = {0};
-    static double b[2001] = {0};
-    static int ldb[2001] = {0};
-    static double work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    dsysv_(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info);
-    printf("dsysv passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_dsysv_basic();
+    print_test_summary("dsysv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

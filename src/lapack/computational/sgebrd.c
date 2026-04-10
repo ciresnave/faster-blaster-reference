@@ -104,5 +104,3 @@ LAPACK_KERNEL FBR_EXPORT void sgebrd_(const int *m, const int *n, float *A, cons
     }
   }
 }
-
-

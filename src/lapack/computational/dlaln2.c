@@ -37,5 +37,3 @@ LAPACK_KERNEL FBR_EXPORT void dlaln2_(int *ltrans, int *na, int *nw, double *smi
   *xnorm = 0.0;
   *info = 0;
 }
-
-

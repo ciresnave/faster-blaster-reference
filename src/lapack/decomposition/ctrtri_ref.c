@@ -104,5 +104,3 @@ int ctrtri_ref(const char *uplo, const char *diag, int n, float _Complex *a, int
     
     return 0;
 }
-
-

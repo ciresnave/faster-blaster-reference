@@ -63,8 +63,8 @@ static void philox4x32_bump_key(uint32_t key[2]) {
     key[1] += 0xBB67AE85u;
 }
 
-/* Generate next 4 uint32 from Philox state */
-FBR_EXPORT void fb_rng_philox_next4(fb_rng_impl_t *s, uint32_t out[4]) {
+/* Generate next 4 uint32 from Philox state (internal, takes impl pointer) */
+static void philox_next4_impl(fb_rng_impl_t *s, uint32_t out[4]) {
     uint32_t key[2] = {s->philox.key[0], s->philox.key[1]};
     memcpy(out, s->philox.ctr, 4 * sizeof(uint32_t));
     for (int round = 0; round < 10; ++round) {
@@ -77,6 +77,11 @@ FBR_EXPORT void fb_rng_philox_next4(fb_rng_impl_t *s, uint32_t out[4]) {
         if (++s->philox.ctr[1] == 0)
             if (++s->philox.ctr[2] == 0)
                 ++s->philox.ctr[3];
+}
+
+/* Public API: generate next 4 uint32 from a Philox state */
+FBR_EXPORT void fb_rng_philox_next4(fb_rng_state_t *state, uint32_t out[4]) {
+    philox_next4_impl(IMPL(state), out);
 }
 
 /* =========================================================================
@@ -128,7 +133,7 @@ uint32_t fb_rng_next_u32(fb_rng_state_t *state) {
     switch (s->type) {
     case FB_RNG_PHILOX4X32_10: {
         uint32_t buf[4];
-        fb_rng_philox_next4(s, buf);
+        philox_next4_impl(s, buf);
         return buf[0]; /* Use first word; caller should batch if needed */
     }
     case FB_RNG_MT19937:

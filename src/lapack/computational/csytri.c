@@ -12,7 +12,3 @@ LAPACK_KERNEL FBR_EXPORT void csytri_(char *uplo, int *n, float _Complex *a, int
     }
     (void)uplo; (void)ipiv; (void)work;
 }
-FBR_EXPORT void csytri(char *uplo, int *n, float _Complex *a, int *lda,
-    const int *ipiv, float _Complex *work, int *info) {
-    csytri_(uplo, n, a, lda, ipiv, work, info);
-}

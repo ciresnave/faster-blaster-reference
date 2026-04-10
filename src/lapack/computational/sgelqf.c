@@ -1,11 +1,31 @@
 #include <blas_reference.h>
 
 LAPACK_KERNEL FBR_EXPORT void sgelqf_(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
+    if (!m || !n || !lda || !tau || !info)
+        return;
     int i, j, k, minmn;
     float alpha, norm, sigma, inv_sigma, beta;
 
     *info = 0;
+    if (*m < 0) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0) {
+        *info = -2;
+        return;
+    }
+    if (*lda < ((*m > 0) ? *m : 1)) {
+        *info = -4;
+        return;
+    }
+    if (work && lwork && *lwork == -1) {
+        work[0] = 1.0f;
+        return;
+    }
     if (*m <= 0 || *n <= 0)
+        return;
+    if (!A)
         return;
 
     minmn = (*m < *n) ? *m : *n;
@@ -53,9 +73,4 @@ LAPACK_KERNEL FBR_EXPORT void sgelqf_(int *m, int *n, float *A, int *lda, float 
             }
         }
     }
-}
-
-/* sgelqf: no-underscore C alias for Fortran-convention sgelqf_ */
-FBR_EXPORT void sgelqf(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
-    sgelqf_(m, n, A, lda, tau, work, lwork, info);
 }

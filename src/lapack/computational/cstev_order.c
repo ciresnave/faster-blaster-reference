@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cstev_order_(char *jobvl, char *jobvr, int *n, flo
   if (info)
     *info = 0;
 }
-
-

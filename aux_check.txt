@@ -1,0 +1,8 @@
+chegv.c: 73b | STUB
+dscal.c: 74b | STUB
+sgtsv.c: NOT FOUND in auxiliary
+dgtsv.c: NOT FOUND in auxiliary
+zhegv.c: 74b | STUB
+sscal.c: 74b | STUB
+cgesdd.c: 75b | STUB
+chegvd.c: 75b | STUB

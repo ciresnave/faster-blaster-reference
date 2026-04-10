@@ -1,15 +1,30 @@
 ﻿#!/usr/bin/env python3
 """
-Patch Ninja rule template to remove MSVC DLL flags that vcpkg injects.
-These flags cause LNK1181 errors on console .exe targets in MinGW/Clang builds.
+Patch Ninja rule templates to remove Windows import-library flags from executable
+link rules.
+
+Recent CMake + Clang/lld configurations can emit either GNU-style flags like
+`-Wl,--out-implib,...` or MSVC-style flags like `-Wl,/IMPLIB:...`, plus image
+version arguments. Those flags are valid for DLLs but break console test
+executables by making lld-link look for nonexistent import libraries.
 """
 
 import re
 import sys
 from pathlib import Path
 
+
+PATCH_PATTERNS = (
+    r'-Wl,--out-implib,\$TARGET_IMPLIB\s*',
+    r'-Wl,/IMPLIB:\$TARGET_IMPLIB\s*',
+    r'-Wl,--major-image-version,\$TARGET_VERSION_MAJOR(?:,--minor-image-version,\$TARGET_VERSION_MINOR)?\s*',
+    r'-Wl,--major-image-version,0(?:,--minor-image-version,0)?\s*',
+    r'-Wl,/VERSION:\$TARGET_VERSION_MAJOR(?:\.\$TARGET_VERSION_MINOR)?\s*',
+    r'-Wl,/VERSION:0(?:\.0)?\s*',
+)
+
 def patch_ninja_rules(rules_file):
-    """Remove DLL flag sequences from Ninja C_EXECUTABLE_LINKER rule."""
+    """Remove DLL/import-library flag sequences from Ninja linker rules."""
     if not Path(rules_file).exists():
         print(f"ERROR: {rules_file} not found")
         return False
@@ -19,19 +34,8 @@ def patch_ninja_rules(rules_file):
     
     original = content
     
-    # Pattern to find and remove: -Wl,--out-implib,$TARGET_IMPLIB
-    content = re.sub(
-        r'-Wl,--out-implib,\$TARGET_IMPLIB\s*',
-        '',
-        content
-    )
-    
-    # Pattern to find and remove: -Wl,--major-image-version,0,--minor-image-version,0
-    content = re.sub(
-        r'-Wl,--major-image-version,0(?:,--minor-image-version,0)?\s*',
-        '',
-        content
-    )
+    for pattern in PATCH_PATTERNS:
+        content = re.sub(pattern, '', content)
     
     # Remove any duplicate spaces
     content = re.sub(r'  +', ' ', content)

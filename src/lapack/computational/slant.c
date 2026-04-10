@@ -32,5 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void slant_(const char *norm, const char *uplo, const c
     *result = max_val;
   }
 }
-
-

@@ -167,5 +167,3 @@ int cgebrd_ref(int m, int n, float _Complex *a, int lda, float *d, float *e,
 
     return 0;
 }
-
-

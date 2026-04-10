@@ -95,5 +95,3 @@ int cgelqf_ref(int m, int n, float _Complex *a, int lda, float _Complex *tau, fl
     
     return 0;
 }
-
-

@@ -20,5 +20,3 @@ LAPACK_AUX FBR_EXPORT void cdetnrm_(int *n, float *a, int *lda, float *det) {
 
   *det = sqrtf(det_re * det_re + det_im * det_im);
 }
-
-

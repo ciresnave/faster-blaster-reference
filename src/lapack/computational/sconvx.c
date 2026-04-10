@@ -32,5 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void sconvx_(int *m, int *n, float *a, int *lda, float 
   }
   *info = 0;
 }
-
-

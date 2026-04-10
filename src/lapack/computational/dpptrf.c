@@ -31,13 +31,13 @@ LAPACK_KERNEL FBR_EXPORT void dpptrf_(const char *uplo, const int *n, double *ap
             }
         }
     } else {
-        /* Lower: A = L * L^T, AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
+        /* Lower: A = L * L^T, AP[j*(2n-j+1)/2 + (i-j)] = L[i,j] for i>=j */
         for (int j = 0; j < n_val; j++) {
-            int jj = j*(2*n_val-j-1)/2;  /* start of column j in lower packed */
+            int jj = j * (2 * n_val - j + 1) / 2; /* start of column j in lower packed */
             double ajj = ap[jj];
             for (int k = 0; k < j; k++) {
-                /* L[j,k] = AP[k*(2n-k-1)/2 + (j-k)] */
-                double ljk = ap[k*(2*n_val-k-1)/2 + (j-k)];
+                /* L[j,k] = AP[k*(2n-k+1)/2 + (j-k)] */
+                double ljk = ap[k * (2 * n_val - k + 1) / 2 + (j - k)];
                 ajj -= ljk * ljk;
             }
             if (ajj <= (double)0) { *info = j+1; return; }
@@ -46,16 +46,12 @@ LAPACK_KERNEL FBR_EXPORT void dpptrf_(const char *uplo, const int *n, double *ap
             for (int i = j+1; i < n_val; i++) {
                 double xij = ap[jj + (i-j)];
                 for (int k = 0; k < j; k++) {
-                    double lik = ap[k*(2*n_val-k-1)/2 + (i-k)];
-                    double ljk = ap[k*(2*n_val-k-1)/2 + (j-k)];
+                    double lik = ap[k * (2 * n_val - k + 1) / 2 + (i - k)];
+                    double ljk = ap[k * (2 * n_val - k + 1) / 2 + (j - k)];
                     xij -= lik * ljk;
                 }
                 ap[jj + (i-j)] = xij * inv;
             }
         }
     }
-}
-
-FBR_EXPORT void dpptrf(const char *uplo, const int *n, double *ap, int *info) {
-    dpptrf_(uplo, n, ap, info);
 }

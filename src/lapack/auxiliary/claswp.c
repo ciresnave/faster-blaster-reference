@@ -1,43 +1,35 @@
-/**
- * @file claswp.c
- * @brief CLASWP - Perform a series of row interchanges on a complex matrix
- *
- * Applies row interchanges to a general complex matrix A using pivot array.
- * Rows k1..k2 (1-based) are interchanged as specified by ipiv[].
- * incx > 0: apply pivots k1..k2 in forward order
- * incx < 0: apply pivots k2..k1 in backward order (undo forward)
- */
-#include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void claswp_(int *n, float _Complex *a, int *lda, int *k1, int *k2,
-                        int *ipiv, int *incx) {
-    int nn = *n, ldav = *lda, k1v = *k1 - 1, k2v = *k2 - 1, inc = *incx;
-
-    if (nn <= 0) return;
-
-    if (inc > 0) {
-        for (int i = k1v; i <= k2v; i++) {
-            int ip = ipiv[i] - 1;
-            if (ip != i) {
-                for (int j = 0; j < nn; j++) {
-                    float _Complex temp = a[i + j * ldav];
-                    a[i + j * ldav] = a[ip + j * ldav];
-                    a[ip + j * ldav] = temp;
-                }
-            }
-        }
-    } else if (inc < 0) {
-        for (int i = k2v; i >= k1v; i--) {
-            int ip = ipiv[i] - 1;
-            if (ip != i) {
-                for (int j = 0; j < nn; j++) {
-                    float _Complex temp = a[i + j * ldav];
-                    a[i + j * ldav] = a[ip + j * ldav];
-                    a[ip + j * ldav] = temp;
-                }
-            }
-        }
+static void claswp_swap_rows(int column_count, float _Complex *matrix, int lda, int left_row, int right_row) {
+    for (int column = 0; column < column_count; ++column) {
+        float _Complex temp = matrix[left_row + (column * lda)];
+        matrix[left_row + (column * lda)] = matrix[right_row + (column * lda)];
+        matrix[right_row + (column * lda)] = temp;
     }
 }
 
+LAPACK_AUX FBR_EXPORT void claswp_(int *n, float _Complex *a, int *lda, int *k1, int *k2, int *ipiv, int *incx) {
+    if (*n <= 0 || *k2 < *k1 || *incx == 0) {
+        return;
+    }
+
+    if (*incx > 0) {
+        int pivot_index = *k1 - 1;
+        for (int row = *k1 - 1; row <= *k2 - 1; ++row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                claswp_swap_rows(*n, a, *lda, row, pivot_row);
+            }
+            pivot_index += *incx;
+        }
+    } else {
+        int pivot_index = (*k1 - 1) + ((*k1 - *k2) * *incx);
+        for (int row = *k2 - 1; row >= *k1 - 1; --row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                claswp_swap_rows(*n, a, *lda, row, pivot_row);
+            }
+            pivot_index += *incx;
+        }
+    }
+}

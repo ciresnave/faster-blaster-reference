@@ -51,5 +51,3 @@ LAPACK_AUX FBR_EXPORT void spcon_(char *uplo, int *n, float *ap, int *ipiv,
 
   *rcond = (ainvnorm > 0.0f) ? (1.0f / (an * ainvnorm)) : 0.0f;
 }
-
-

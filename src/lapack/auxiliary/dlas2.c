@@ -44,8 +44,3 @@ LAPACK_AUX FBR_EXPORT void dlas2_(double *a, double *b, double *c, double *rt1, 
         }
     }
 }
-
-/* dlas2: no-underscore C alias for Fortran-convention dlas2_ */
-FBR_EXPORT void dlas2(double *a, double *b, double *c, double *rt1, double *rt2) {
-    dlas2_(a, b, c, rt1, rt2);
-}

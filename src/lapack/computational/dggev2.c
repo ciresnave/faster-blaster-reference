@@ -35,5 +35,3 @@ LAPACK_KERNEL FBR_EXPORT void dggev2_(char *jobvl, char *jobvr, int *n, double *
   }
   *info = 0;
 }
-
-

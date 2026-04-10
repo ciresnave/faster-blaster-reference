@@ -56,7 +56,3 @@ LAPACK_KERNEL FBR_EXPORT void cgttrf_(int *n, float _Complex *dl, float _Complex
     }
 }
 
-FBR_EXPORT void cgttrf(int *n, float _Complex *dl, float _Complex *d,
-    float _Complex *du, float _Complex *du2, int *ipiv, int *info) {
-    cgttrf_(n, dl, d, du, du2, ipiv, info);
-}

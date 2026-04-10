@@ -82,7 +82,3 @@ LAPACK_KERNEL FBR_EXPORT void ctrtrs_(const char *uplo, const char *trans, const
     }
 }
 
-FBR_EXPORT void ctrtrs(const char *uplo, const char *trans, const char *diag, int *n, int *nrhs,
-                       const float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info) {
-    ctrtrs_(uplo, trans, diag, n, nrhs, a, lda, b, ldb, info);
-}

@@ -11,5 +11,3 @@ LAPACK_AUX FBR_EXPORT void ztol_(double *a_re, double *a_im, double *eps, double
   double mag = sqrt((*a_re) * (*a_re) + (*a_im) * (*a_im));
   *tol = mag * (*eps);
 }
-
-

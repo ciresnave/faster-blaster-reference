@@ -15,8 +15,3 @@ LAPACK_AUX FBR_EXPORT void zlacrm_(int *m, int *n, double _Complex *a, int *lda,
     }
 }
 
-/* zlacrm: no-underscore C alias for Fortran-convention zlacrm_ */
-FBR_EXPORT void zlacrm(int *m, int *n, double _Complex *a, int *lda, double *b, int *ldb, double _Complex *c,
-                        int *ldc) {
-    zlacrm_(m, n, a, lda, b, ldb, c, ldc);
-}

@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void ztr2sy_(char *jobvl, char *jobvr, int *n, double_c
   if (info)
     *info = 0;
 }
-
-

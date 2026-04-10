@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dlahp_(int *n, int *k, double *a, int *lda, double *t
   }
   *info = 0;
 }
-
-

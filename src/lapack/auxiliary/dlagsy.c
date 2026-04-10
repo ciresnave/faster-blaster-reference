@@ -23,5 +23,3 @@ LAPACK_AUX FBR_EXPORT void dlagsy_(int *n, int *k, double *d, double *a, int *ld
   }
   *info = 0;
 }
-
-

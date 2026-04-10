@@ -56,5 +56,3 @@ LAPACK_KERNEL FBR_EXPORT void swilk_(char *side, char *uvs, int *m, int *n, floa
     pivot[0] = shift;
   }
 }
-
-

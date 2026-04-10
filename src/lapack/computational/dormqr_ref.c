@@ -99,5 +99,3 @@ int dormqr_ref(char side, char trans, int m, int n, int k,
     
     return info;
 }
-
-

@@ -108,5 +108,3 @@ int cgehrd_ref(int n, int ilo, int ihi, float _Complex *a, int lda,
 
     return 0;
 }
-
-

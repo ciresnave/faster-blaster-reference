@@ -56,5 +56,3 @@ LAPACK_KERNEL FBR_EXPORT void dwilk_(char *side, char *uvs, int *m, int *n, doub
     pivot[0] = shift;
   }
 }
-
-

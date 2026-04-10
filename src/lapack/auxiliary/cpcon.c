@@ -52,5 +52,3 @@ LAPACK_AUX FBR_EXPORT void cpcon_(char *uplo, int *n, float *ap, int *ipiv,
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
-
-

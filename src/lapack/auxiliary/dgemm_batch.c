@@ -12,5 +12,3 @@ LAPACK_AUX FBR_EXPORT void dgemm_batch_(char *transa, char *transb, int *m, int 
   }
   *info = 0;
 }
-
-

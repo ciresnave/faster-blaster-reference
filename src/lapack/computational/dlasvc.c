@@ -69,5 +69,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasvc_(double *d, int *n, double *q, double *u, d
       v[i] /= vnorm;
   }
 }
-
-

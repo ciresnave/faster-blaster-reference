@@ -18,5 +18,3 @@ LAPACK_AUX FBR_EXPORT void sbserr_(int *n, int *nrhs, float *ab, int *ldab, floa
   }
   *info = 0;
 }
-
-

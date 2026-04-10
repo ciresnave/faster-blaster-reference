@@ -31,20 +31,20 @@ LAPACK_KERNEL FBR_EXPORT void dsptrs_(char *uplo, int *n, int *nrhs, double *ap,
                 int piv = ipiv[k] - 1;
                 if (piv != k) { double t = bv[k]; bv[k] = bv[piv]; bv[piv] = t; }
             }
-            /* Forward sub with U^T (unit lower tri; U^T[i,j] = U[j,i] = AP[PU(j,i)]) */
-            for (int j = 0; j < nn; j++) {
-                for (int i = j + 1; i < nn; i++) {
-                    bv[i] -= ap[sptrs_pu(j, i)] * bv[j];
+            /* Backward sub with U (solve U*y = b) */
+            for (int j = nn - 1; j >= 0; j--) {
+                for (int i = 0; i < j; i++) {
+                    bv[i] -= ap[sptrs_pu(i, j)] * bv[j];
                 }
             }
             /* Diagonal solve: D */
             for (int j = 0; j < nn; j++) {
                 bv[j] /= ap[sptrs_pu(j, j)];
             }
-            /* Backward sub with U (unit upper tri; U[i,j] = AP[PU(i,j)]) */
-            for (int j = nn - 1; j >= 0; j--) {
-                for (int i = 0; i < j; i++) {
-                    bv[i] -= ap[sptrs_pu(i, j)] * bv[j];
+            /* Forward sub with U^T (solve U^T*x = z) */
+            for (int j = 0; j < nn; j++) {
+                for (int i = j + 1; i < nn; i++) {
+                    bv[i] -= ap[sptrs_pu(j, i)] * bv[j];
                 }
             }
             /* Apply P^T (reverse permutations: k = 0 to n-1) */

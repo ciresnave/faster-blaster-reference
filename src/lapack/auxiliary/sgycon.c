@@ -22,5 +22,3 @@ LAPACK_AUX FBR_EXPORT void sgycon_(char *norm, int *n, float *a, int *lda, int *
   }
   *info = 0;
 }
-
-

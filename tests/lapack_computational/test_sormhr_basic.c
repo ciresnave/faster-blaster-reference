@@ -1,96 +1,114 @@
-/* Test for sormhr_ - apply Hessenberg reduction orthogonal matrix (single) */
+/* Test for sormhr_ */
 #include "../test_common.h"
-#include <stdlib.h>
 
-extern void sormhr_(const char *side, const char *trans, const int *m, const int *n, const int *ilo, const int *ihi,
-                    const float *a, const int *lda, const float *tau, float *c, const int *ldc, float *work,
-                    const int *lwork, int *info);
+extern void sormhr_(char *side, char *trans, int *m, int *n, int *ilo, int *ihi, float *a, int *lda, float *tau,
+                    float *c, int *ldc, float *work, int *lwork, int *info);
 
-static void test_sormhr_input_validation(void) {
-    TEST_SUITE("sormhr_ input validation");
-    TEST_CASE("m < 0 gives info < 0");
+static void build_expected_q(float tau, float v2, float *q) {
+    for (int col = 0; col < 3; ++col) {
+        for (int row = 0; row < 3; ++row) {
+            q[row + col * 3] = (row == col) ? 1.0f : 0.0f;
+        }
+    }
+
+    const float v[2] = {1.0f, v2};
+    for (int col = 0; col < 2; ++col) {
+        for (int row = 0; row < 2; ++row) {
+            q[(row + 1) + (col + 1) * 3] -= tau * v[row] * v[col];
+        }
+    }
+}
+
+static void apply_left(const float *q, const float *input, float *output) {
+    for (int col = 0; col < 2; ++col) {
+        for (int row = 0; row < 3; ++row) {
+            float sum = 0.0f;
+            for (int inner = 0; inner < 3; ++inner) {
+                sum += q[row + inner * 3] * input[inner + col * 3];
+            }
+            output[row + col * 3] = sum;
+        }
+    }
+}
+
+static void test_sormhr_basic(void) {
+    TEST_SUITE("sormhr_ basic");
+
+    TEST_CASE("Rejects invalid side");
     {
-        const char side = 'L';
-        const char trans = 'N';
-        const int m = -1;
-        const int n = 1;
-        const int ilo = 1;
-        const int ihi = 0;
-        const int lda = 1;
-        const int ldc = 1;
-        const int lwork = 4;
+        char side = 'X';
+        char trans = 'N';
+        int m = 1;
+        int n = 1;
+        int ilo = 1;
+        int ihi = 0;
+        int lda = 1;
+        int ldc = 1;
+        int lwork = 1;
         int info = 0;
-        float a[1] = {1.0f};
+        float a[1] = {0.0f};
         float tau[1] = {0.0f};
         float c[1] = {1.0f};
-        float work[4];
+        float work[1] = {0.0f};
+
         sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work, &lwork, &info);
-        ASSERT_TRUE(info < 0, "sormhr_: m=-1 gives info < 0");
+        ASSERT_EQ_INT(info, -1, "sormhr_ invalid side");
     }
-}
 
-static void test_sormhr_workspace_query(void) {
-    TEST_SUITE("sormhr_ workspace query");
-    TEST_CASE("lwork=-1 returns info=0 and optimal work size");
+    TEST_CASE("Workspace query reports positive size");
     {
-        const char side = 'L';
-        const char trans = 'N';
-        const int m = 4;
-        const int n = 4;
-        const int ilo = 1;
-        const int ihi = 4;
-        const int lda = 4;
-        const int ldc = 4;
-        const int lwork = -1;
-        int info = 0;
-        float a[16] = {0.0f};
-        float tau[3] = {0.0f, 0.0f, 0.0f};
-        float c[16] = {0.0f};
-        float work_q[1];
-        sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work_q, &lwork, &info);
-        ASSERT_EQ_INT(info, 0, "sormhr_: workspace query returns info=0");
-        ASSERT_TRUE(work_q[0] >= 1.0f, "sormhr_: workspace query returns positive work size");
+        char side = 'L';
+        char trans = 'N';
+        int m = 3;
+        int n = 2;
+        int ilo = 1;
+        int ihi = 3;
+        int lda = 3;
+        int ldc = 3;
+        int lwork = -1;
+        int info = -1;
+        float a[9] = {0.0f};
+        float tau[2] = {1.6f, 0.0f};
+        float c[6] = {0.0f};
+        float work[1] = {0.0f};
+
+        sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sormhr_ workspace query info");
+        ASSERT_TRUE(work[0] >= 2.0f, "sormhr_ workspace query size");
     }
-}
 
-static void test_sormhr_identity(void) {
-    TEST_SUITE("sormhr_ identity transformation");
-    TEST_CASE("Apply zero-tau Q (ihi < ilo) -> C unchanged");
+    TEST_CASE("Applies Q from the left");
     {
-        /* With ihi < ilo (no reflections), C should be unchanged */
-        const char side = 'L';
-        const char trans = 'N';
-        const int m = 2;
-        const int n = 2;
-        const int ilo = 2;
-        const int ihi = 1; /* ihi < ilo -> no reflections applied */
-        const int lda = 2;
-        const int ldc = 2;
-        const int lwork = -1;
-        int info = 0;
-        float a[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-        float tau[1] = {0.0f};
-        float c[4] = {3.0f, 0.0f, 0.0f, 5.0f};
-        float work_q[1];
-        sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work_q, &lwork, &info);
-        int opt = (int)work_q[0];
-        if (opt < 1) {
-            opt = 1;
+        char side = 'L';
+        char trans = 'N';
+        int m = 3;
+        int n = 2;
+        int ilo = 1;
+        int ihi = 3;
+        int lda = 3;
+        int ldc = 3;
+        int lwork = 2;
+        int info = -1;
+        float a[9] = {0.0f, 0.0f, -0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+        float tau[2] = {1.6f, 0.0f};
+        float c[6] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
+        float work[2] = {0.0f, 0.0f};
+        float q[9];
+        float expected[6];
+
+        build_expected_q(tau[0], a[2], q);
+        apply_left(q, c, expected);
+        sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work, &lwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "sormhr_ apply info");
+        for (int idx = 0; idx < 6; ++idx) {
+            ASSERT_EQ_FLT(c[idx], expected[idx], 1.0e-5f, "sormhr_ result matches explicit application");
         }
-        float *work = (float *)malloc((size_t)opt * sizeof(float));
-        sormhr_(&side, &trans, &m, &n, &ilo, &ihi, a, &lda, tau, c, &ldc, work, &opt, &info);
-        free(work);
-        ASSERT_EQ_INT(info, 0, "sormhr_: identity case returns info=0");
-        ASSERT_EQ_FLT(c[0], 3.0f, 1e-5f, "sormhr_: C[0,0] = 3.0 (unchanged)");
-        ASSERT_EQ_FLT(c[3], 5.0f, 1e-5f, "sormhr_: C[1,1] = 5.0 (unchanged)");
     }
 }
 
 int main(void) {
-    srand(42);
-    test_sormhr_input_validation();
-    test_sormhr_workspace_query();
-    test_sormhr_identity();
+    test_sormhr_basic();
     print_test_summary("sormhr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

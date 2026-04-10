@@ -1,70 +1,198 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <stddef.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zhpgv_(int *itype, char *jobz, char *uplo, int *n, double _Complex *ap, double _Complex *bp, double *w,
+                   double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double _Complex make_cd(double real_part, double imag_part) {
+    return cset(real_part, imag_part);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void multiply_hermitian_vector(const double _Complex *a, int n, int lda, const double _Complex *vector,
+                                      double _Complex *result) {
+    int row;
 
-typedef float _Complex float_complex;
+    for (row = 0; row < n; row++) {
+        double _Complex accum = cset(0.0, 0.0);
+        int col;
 
-typedef double _Complex double_complex;
+        for (col = 0; col < n; col++) {
+            accum += a[row + (col * lda)] * vector[col];
+        }
+        result[row] = accum;
+    }
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static void assert_b_column_normalized(const double _Complex *b, int n, int ldb, const double _Complex *vectors,
+                                       int ldv, int column, const char *label) {
+    double _Complex b_times_v[3] = {0};
+    double _Complex inner = cset(0.0, 0.0);
+    char real_message[128];
+    char imag_message[128];
+    int row;
 
-extern void zhpgv_(integer *itype, char *jobz, char *uplo, integer *
-	n, doublecomplex *ap, doublecomplex *bp, doublereal *w, doublecomplex 
-	*z__, integer *ldz, doublecomplex *work, doublereal *rwork, integer *
-	info);
+    multiply_hermitian_vector(b, n, ldb, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conj(vectors[row + (column * ldv)]) * b_times_v[row];
+    }
 
-int main() {
-    static integer itype[2001] = {0};
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static doublecomplex ap[2001] = {0};
-    static doublecomplex bp[2001] = {0};
-    static doublereal w[2001] = {0};
-    static doublecomplex z__[2001] = {0};
-    static integer ldz[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer info[2001] = {0};
-    zhpgv_(itype, jobz, uplo, n, ap, bp, w, z__, ldz, work, rwork, info);
-    printf("zhpgv passed\n");
-    return 0;
+    snprintf(real_message, sizeof(real_message), "%s column %d real", label, column);
+    snprintf(imag_message, sizeof(imag_message), "%s column %d imag", label, column);
+    ASSERT_EQ_DBL(__real__ inner, 1.0, 4.0E-10, real_message);
+    ASSERT_EQ_DBL(__imag__ inner, 0.0, 4.0E-10, imag_message);
+}
+
+static void assert_b_columns_orthogonal(const double _Complex *b, int n, int ldb, const double _Complex *vectors,
+                                        int ldv, int left_col, int right_col, const char *label) {
+    double _Complex b_times_v[3] = {0};
+    double _Complex inner = cset(0.0, 0.0);
+    char real_message[128];
+    char imag_message[128];
+    int row;
+
+    multiply_hermitian_vector(b, n, ldb, vectors + ((ptrdiff_t)right_col * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conj(vectors[row + (left_col * ldv)]) * b_times_v[row];
+    }
+
+    snprintf(real_message, sizeof(real_message), "%s columns %d and %d real", label, left_col, right_col);
+    snprintf(imag_message, sizeof(imag_message), "%s columns %d and %d imag", label, left_col, right_col);
+    ASSERT_EQ_DBL(__real__ inner, 0.0, 4.0E-10, real_message);
+    ASSERT_EQ_DBL(__imag__ inner, 0.0, 4.0E-10, imag_message);
+}
+
+static void assert_generalized_residual(const double _Complex *a, const double _Complex *b, int n, int lda,
+                                        const double _Complex *vectors, int ldv, int column, double eigenvalue,
+                                        const char *label) {
+    double _Complex a_times_v[3] = {0};
+    double _Complex b_times_v[3] = {0};
+    int row;
+
+    multiply_hermitian_vector(a, n, lda, vectors + ((ptrdiff_t)column * ldv), a_times_v);
+    multiply_hermitian_vector(b, n, lda, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        char real_message[128];
+        char imag_message[128];
+        double _Complex residual = a_times_v[row] - (eigenvalue * b_times_v[row]);
+
+        snprintf(real_message, sizeof(real_message), "%s residual row %d col %d real", label, row, column);
+        snprintf(imag_message, sizeof(imag_message), "%s residual row %d col %d imag", label, row, column);
+        ASSERT_EQ_DBL(__real__ residual, 0.0, 5.0E-10, real_message);
+        ASSERT_EQ_DBL(__imag__ residual, 0.0, 5.0E-10, imag_message);
+    }
+}
+
+static void test_zhpgv_basic(void) {
+    TEST_SUITE("zhpgv_ basic");
+
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        double _Complex ap[3] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(4.0, 0.0)};
+        double _Complex bp[3] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double w[2] = {0.0};
+        double _Complex z[1] = {0};
+        int ldz = 1;
+        double _Complex work[3] = {0};
+        double rwork[6] = {0.0};
+        int info = 0;
+
+        zhpgv_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "zhpgv invalid itype");
+    }
+
+    TEST_CASE("Invalid ldz returns argument error when eigenvectors requested");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double _Complex ap[6] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(6.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex bp[6] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(2.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double w[3] = {0.0};
+        double _Complex z[6] = {0};
+        int ldz = 2;
+        double _Complex work[3] = {0};
+        double rwork[9] = {0.0};
+        int info = 0;
+
+        zhpgv_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, -9, "zhpgv invalid ldz");
+    }
+
+    TEST_CASE("All eigenvalues are returned in ascending order");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        double _Complex ap[6] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(6.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex bp[6] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(2.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double w[3] = {0.0};
+        double _Complex z[1] = {0};
+        int ldz = 1;
+        double _Complex work[3] = {0};
+        double rwork[9] = {0.0};
+        int info = 0;
+
+        zhpgv_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhpgv eigenvalue solve info");
+        ASSERT_EQ_DBL(w[0], 2.0, 4.0E-10, "zhpgv eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 4.0E-10, "zhpgv eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 4.0E-10, "zhpgv eigenvalue 2");
+    }
+
+    TEST_CASE("Eigenvectors are B-orthonormal and satisfy the generalized residual");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double _Complex original_a[9] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                         make_cd(0.0, 0.0), make_cd(6.0, 0.0), make_cd(0.0, 0.0),
+                                         make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex original_b[9] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                         make_cd(0.0, 0.0), make_cd(2.0, 0.0), make_cd(0.0, 0.0),
+                                         make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double _Complex ap[6] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(6.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex bp[6] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(2.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work[3] = {0};
+        double rwork[9] = {0.0};
+        int info = 0;
+
+        zhpgv_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhpgv vector solve info");
+        ASSERT_EQ_DBL(w[0], 2.0, 4.0E-10, "zhpgv vector eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 4.0E-10, "zhpgv vector eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 4.0E-10, "zhpgv vector eigenvalue 2");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 0, "zhpgv vectors");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 1, "zhpgv vectors");
+        assert_b_column_normalized(original_b, n, 3, z, ldz, 2, "zhpgv vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 0, 1, "zhpgv vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 0, 2, "zhpgv vectors");
+        assert_b_columns_orthogonal(original_b, n, 3, z, ldz, 1, 2, "zhpgv vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 0, w[0], "zhpgv vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 1, w[1], "zhpgv vectors");
+        assert_generalized_residual(original_a, original_b, n, 3, z, ldz, 2, w[2], "zhpgv vectors");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zhpgv_basic();
+    print_test_summary("zhpgv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

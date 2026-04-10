@@ -1,82 +1,125 @@
 ﻿/**
-#include "blas_complex.h"
  * @file ztbsv.c
- * @brief Reference implementation of ZTBSV (Complex double precision Triangular banded solve)
+ * @brief Reference implementation of ZTBSV (Complex double precision triangular banded solve)
  *
- * ZTBSV: x := A^(-1)*x where A is triangular banded
+ * ZTBSV: x := op(A)^(-1) * x where A is triangular banded and op(A) is A, A^T, or A^H.
  */
-#include <blas_reference.h>
 
-static inline double_complex cmul_d(double_complex a, double_complex b) {
-    return (double_complex){
-        __real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-        __real__(a) * __imag__(b) + __imag__(a) * __real__(b)
-    };
-}
-static inline double_complex cdiv_d(double_complex a, double_complex b) {
-    double denom = __real__(b) * __real__(b) + __imag__(b) * __imag__(b);
-    return (double_complex){
-        (__real__(a) * __real__(b) + __imag__(a) * __imag__(b)) / denom,
-        (__imag__(a) * __real__(b) - __real__(a) * __imag__(b)) / denom
-    };
-}
-static inline double_complex csub_d(double_complex a, double_complex b) {
-    return (double_complex){__real__(a) - __real__(b), __imag__(a) - __imag__(b)};
-}
-/**
- * Complex double precision Triangular banded solve
- */
-void ztbsv_ref(char uplo, char trans, char diag, int n, int k, const double_complex *A, int lda,
-               double_complex *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    if (uplo == 'U' || uplo == 'u') {
-        int ix = (n - 1) * incx;
-        for (int i = n - 1; i >= 0; i--) {
-            double_complex sum = x[ix];
-            int jx = (n - 1) * incx;
-            int jmax = (i + k >= n) ? (n - 1 - i) : k;
-            for (int j = 1; j <= jmax; j++) {
-                if (i + j < n) {
-                    sum = csub_d(sum, cmul_d(A[k - j + i * lda], x[jx]));
-                    jx -= incx;
-                }
-            }
-            if (diag == 'N' || diag == 'n') {
-                x[ix] = cdiv_d(sum, A[k + i * lda]);
-            } else {
-                x[ix] = sum;
-            }
-            ix -= incx;
+#include <blas_reference.h>
+#include <stdlib.h>
+
+static double_complex triangular_banded_entry_d(const double_complex *a, int lda, int k, int upper, int unit_diag,
+                                                int row, int col) {
+    if (row == col) {
+        if (unit_diag) {
+            return cset(1.0, 0.0);
+        }
+
+        return upper ? a[k + (col * lda)] : a[col * lda];
+    }
+
+    if (upper) {
+        if (row < col && (col - row) <= k) {
+            return a[(k + row - col) + (col * lda)];
         }
     } else {
-        int ix = 0;
-        for (int i = 0; i < n; i++) {
-            double_complex sum = x[ix];
-            int jx = 0;
-            int jmax = (i < k) ? i : k;
-            for (int j = 1; j <= jmax; j++) {
-                if (i - j >= 0) {
-                    sum = csub_d(sum, cmul_d(A[j + i * lda], x[jx]));
-                    jx += incx;
-                }
-            }
-            if (diag == 'N' || diag == 'n') {
-                x[ix] = cdiv_d(sum, A[i * lda]);
-            } else {
-                x[ix] = sum;
-            }
-            ix += incx;
+        if (row > col && (row - col) <= k) {
+            return a[(row - col) + (col * lda)];
         }
     }
+
+    return cset(0.0, 0.0);
+}
+
+static double_complex op_triangular_banded_entry_d(const double_complex *a, int lda, int k, int upper, int unit_diag,
+                                                   char trans, int row, int col) {
+    double_complex value;
+
+    if (trans == 'N' || trans == 'n') {
+        return triangular_banded_entry_d(a, lda, k, upper, unit_diag, row, col);
+    }
+
+    value = triangular_banded_entry_d(a, lda, k, upper, unit_diag, col, row);
+    if (trans == 'C' || trans == 'c') {
+        value = conj(value);
+    }
+
+    return value;
+}
+
+BLAS_L2_KERNEL void ztbsv_ref(char uplo, char trans, char diag, int n, int k, const double_complex *a, int lda,
+                              double_complex *x, int incx) {
+    int upper;
+    int unit_diag;
+    int solve_upper;
+    int x_start;
+    double_complex *rhs;
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    solve_upper = (trans == 'N' || trans == 'n') ? upper : !upper;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    rhs = (double_complex *)malloc((size_t)n * sizeof(*rhs));
+
+    if (!rhs) {
+        return;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
+    }
+
+    if (solve_upper) {
+        for (int row = n - 1; row >= 0; --row) {
+            double_complex sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                double_complex a_val = op_triangular_banded_entry_d(a, lda, k, upper, unit_diag, trans, row, col);
+                sum -= a_val * rhs[col];
+            }
+
+            if (!unit_diag) {
+                double_complex diag_val = op_triangular_banded_entry_d(a, lda, k, upper, 0, trans, row, row);
+                sum /= diag_val;
+            }
+
+            rhs[row] = sum;
+        }
+    } else {
+        for (int row = 0; row < n; ++row) {
+            double_complex sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                double_complex a_val = op_triangular_banded_entry_d(a, lda, k, upper, unit_diag, trans, row, col);
+                sum -= a_val * rhs[col];
+            }
+
+            if (!unit_diag) {
+                double_complex diag_val = op_triangular_banded_entry_d(a, lda, k, upper, 0, trans, row, row);
+                sum /= diag_val;
+            }
+
+            rhs[row] = sum;
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = rhs[i];
+    }
+
+    free(rhs);
 }
 
 /* Fortran wrapper */
 BLAS_L2_KERNEL void ztbsv_(char *uplo, char *trans, char *diag, int *n, int *k, double_complex *a, int *lda,
                            double_complex *x, int *incx) {
-    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx)
+    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx) {
         return;
+    }
     ztbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
 }
 

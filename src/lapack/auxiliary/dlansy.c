@@ -1,141 +1,120 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
+#include <ctype.h>
 
 /**
  * DLANSY - Compute norm of a symmetric matrix (double precision)
  *
- * Computes one of four matrix norms:
- * 'F' or 'E': Frobenius norm
- * '1': One norm (max column sum)
- * 'I': Infinity norm (max row sum)
- * 'M': Max norm (max absolute element)
+ * Returns the value of the norm specified by NORM:
+ *   'M' or 'm': max(abs(A(i,j)))
+ *   '1' or 'O' or 'o': one norm (max column sum)
+ *   'I' or 'i': infinity norm (max row sum)
+ *   'F' or 'f' or 'E' or 'e': Frobenius norm
  *
- * Parameters:
- * uplo - 'U' (upper triangular) or 'L' (lower triangular)
- * n - order of matrix
- * A - symmetric matrix
- * lda - leading dimension
+ * For symmetric matrices, the one norm equals the infinity norm.
  */
 LAPACK_AUX FBR_EXPORT double dlansy_(const char *norm, const char *uplo, const int *n,
                const double *A, const int *lda, double *work) {
   int i, j;
   double result = 0.0;
-  double sum, value, scale;
+  double value, scale, sum;
+  char ntype = (char)toupper((unsigned char)norm[0]);
+  char ul = (char)toupper((unsigned char)uplo[0]);
 
   if (*n == 0)
     return 0.0;
 
-  switch (norm[0]) {
-  case 'M': /* Max norm */
-    if (uplo[0] == 'U') {
-      for (j = 0; j < *n; j++) {
-        for (i = 0; i <= j; i++) {
-          value = fabs(A[i + j * *lda]);
-          if (value > result)
-            result = value;
-        }
+  if (ntype == 'M') {
+      if (ul == 'U') {
+          for (j = 0; j < *n; j++)
+              for (i = 0; i <= j; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  if (value > result)
+                      result = value;
+              }
+      } else {
+          for (j = 0; j < *n; j++)
+              for (i = j; i < *n; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  if (value > result)
+                      result = value;
+              }
       }
-    } else {
-      for (j = 0; j < *n; j++) {
-        for (i = j; i < *n; i++) {
-          value = fabs(A[i + j * *lda]);
-          if (value > result)
-            result = value;
-        }
-      }
-    }
-    break;
+  } else if (ntype == 'I' || ntype == '1' || ntype == 'O') {
+      for (i = 0; i < *n; i++)
+          work[i] = 0.0;
 
-  case 'F': /* Frobenius norm */
-  case 'E': {
-    scale = 0.0;
-    sum = 1.0;
-    if (uplo[0] == 'U') {
-      for (j = 0; j < *n; j++) {
-        for (i = 0; i < j; i++) {
-          value = fabs(A[i + j * *lda]);
-          if (value != 0.0) {
-            if (value > scale) {
-              sum = 1.0 + sum * (scale / value) * (scale / value);
-              scale = value;
-            } else {
-              sum = sum + (value / scale) * (value / scale);
-            }
+      if (ul == 'U') {
+          for (j = 0; j < *n; j++) {
+              sum = 0.0;
+              for (i = 0; i < j; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  sum += value;
+                  work[i] += value;
+              }
+              work[j] = sum + fabs(A[j + j * *lda]);
           }
-        }
-        value = fabs(A[j + j * *lda]);
-        if (value != 0.0) {
-          if (value > scale) {
-            sum = 1.0 + sum * (scale / value) * (scale / value);
-            scale = value;
-          } else {
-            sum = sum + (value / scale) * (value / scale);
+      } else {
+          for (j = 0; j < *n; j++) {
+              sum = 0.0;
+              for (i = j + 1; i < *n; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  sum += value;
+                  work[i] += value;
+              }
+              work[j] += sum + fabs(A[j + j * *lda]);
           }
-        }
       }
-    } else {
-      for (j = 0; j < *n; j++) {
-        value = fabs(A[j + j * *lda]);
-        if (value != 0.0) {
-          if (value > scale) {
-            sum = 1.0 + sum * (scale / value) * (scale / value);
-            scale = value;
-          } else {
-            sum = sum + (value / scale) * (value / scale);
-          }
-        }
-        for (i = j + 1; i < *n; i++) {
-          value = fabs(A[i + j * *lda]);
-          if (value != 0.0) {
-            if (value > scale) {
-              sum = 1.0 + sum * (scale / value) * (scale / value);
-              scale = value;
-            } else {
-              sum = sum + (value / scale) * (value / scale);
-            }
-          }
-        }
-      }
-    }
-    result = scale * sqrt(sum);
-    break;
-  }
+      for (i = 0; i < *n; i++)
+          if (work[i] > result)
+              result = work[i];
+  } else if (ntype == 'F' || ntype == 'E') {
+      scale = 0.0;
+      sum = 1.0;
 
-  case 'I': /* Infinity norm */
-  case '1': /* One norm = Infinity norm for symmetric */
-    if (uplo[0] == 'U') {
-      for (i = 0; i < *n; i++) {
-        sum = fabs(A[i + i * *lda]);
-        for (j = i + 1; j < *n; j++) {
-          sum += fabs(A[i + j * *lda]);
-        }
-        for (j = 0; j < i; j++) {
-          sum += fabs(A[j + i * *lda]);
-        }
-        if (sum > result)
-          result = sum;
+      if (ul == 'U') {
+          for (j = 1; j < *n; j++) {
+              for (i = 0; i < j; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  if (value != 0.0) {
+                      if (value > scale) {
+                          sum = 1.0 + sum * (scale / value) * (scale / value);
+                          scale = value;
+                      } else {
+                          sum += (value / scale) * (value / scale);
+                      }
+                  }
+              }
+          }
+      } else {
+          for (j = 0; j < *n - 1; j++) {
+              for (i = j + 1; i < *n; i++) {
+                  value = fabs(A[i + j * *lda]);
+                  if (value != 0.0) {
+                      if (value > scale) {
+                          sum = 1.0 + sum * (scale / value) * (scale / value);
+                          scale = value;
+                      } else {
+                          sum += (value / scale) * (value / scale);
+                      }
+                  }
+              }
+          }
       }
-    } else {
+      sum *= 2.0;
       for (i = 0; i < *n; i++) {
-        sum = fabs(A[i + i * *lda]);
-        for (j = 0; j < i; j++) {
-          sum += fabs(A[i + j * *lda]);
-        }
-        for (j = i + 1; j < *n; j++) {
-          sum += fabs(A[j + i * *lda]);
-        }
-        if (sum > result)
-          result = sum;
+          value = fabs(A[i + i * *lda]);
+          if (value != 0.0) {
+              if (value > scale) {
+                  sum = 1.0 + sum * (scale / value) * (scale / value);
+                  scale = value;
+              } else {
+                  sum += (value / scale) * (value / scale);
+              }
+          }
       }
-    }
-    break;
+      result = scale * sqrt(sum);
   }
 
   return result;
-}
-
-/* dlansy: no-underscore C alias for Fortran-convention dlansy_ */
-double dlansy(const char *norm, const char *uplo, const int *n,
-               const double *A, const int *lda, double *work) {
-    return dlansy_(norm, uplo, n, A, lda, work);
 }

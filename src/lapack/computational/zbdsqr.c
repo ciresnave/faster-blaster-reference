@@ -37,8 +37,3 @@ LAPACK_KERNEL FBR_EXPORT void zbdsqr_(char *uplo, int *n, int *ncvt, int *nru, i
     (void)uplo; (void)VT; (void)ldvt; (void)U; (void)ldu; (void)C; (void)ldc; (void)rwork;
 }
 
-FBR_EXPORT void zbdsqr(char *uplo, int *n, int *ncvt, int *nru, int *ncc,
-    double *d, double *e, double _Complex *VT, int *ldvt, double _Complex *U, int *ldu,
-    double _Complex *C, int *ldc, double *rwork, int *info) {
-    zbdsqr_(uplo, n, ncvt, nru, ncc, d, e, VT, ldvt, U, ldu, C, ldc, rwork, info);
-}

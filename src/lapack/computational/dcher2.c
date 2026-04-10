@@ -25,5 +25,3 @@ LAPACK_KERNEL FBR_EXPORT void dcher2_(char *uplo, int *n, double *alpha, double 
 
   zher2_(uplo, n, alpha, x, incx, y, incy, a, lda);
 }
-
-

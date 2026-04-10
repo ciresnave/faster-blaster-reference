@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void clahb_(int *n, int *kd, float *ab, int *ldab) {
     ab[idx_diag + 1] = 0.0f; // Set imaginary part to zero
   }
 }
-
-

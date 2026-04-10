@@ -90,5 +90,3 @@ int dgetrf_ref(int m, int n, double *a, int lda, int *ipiv) {
     
     return info;
 }
-
-

@@ -40,5 +40,3 @@ LAPACK_KERNEL FBR_EXPORT void dgbsvx_(char *fact, char *trans, int *n, int *kl, 
   *rcond = 1.0;
   *info = 0;
 }
-
-

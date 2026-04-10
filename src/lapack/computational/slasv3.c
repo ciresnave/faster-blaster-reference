@@ -87,5 +87,3 @@ LAPACK_KERNEL FBR_EXPORT void slasv3_(float *f, float *g, float *h, float *sv1, 
     *ssmin = 0.0f;
   }
 }
-
-

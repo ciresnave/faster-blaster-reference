@@ -52,5 +52,3 @@ LAPACK_KERNEL FBR_EXPORT void dgtcon_(const char *norm, const int *n, const doub
     *rcond = 1e-15;
   }
 }
-
-

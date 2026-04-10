@@ -103,5 +103,3 @@ LAPACK_AUX FBR_EXPORT double dlanbs_(const char *norm, const char *uplo, const i
 
   return result;
 }
-
-

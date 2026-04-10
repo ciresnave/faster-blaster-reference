@@ -1,189 +1,162 @@
 #include <blas_reference.h>
-#include "blas_complex.h"
-#include "../../../include/blas_attributes.h"
-#include <string.h>
-/**
- * DHSEQR - Compute eigenvalues and Schur decomposition of upper Hessenberg
- * matrix (double precision)
- *
- * Computes the eigenvalues and optionally the Schur form of an upper Hessenberg
- * matrix using the implicit shifted QR algorithm.
- *
- * Parameters:
- * job - 'E' (eigenvalues only), 'S' (eigenvalues + Schur form)
- * compz - 'N' (no Z), 'I' (initialize Z), 'V' (update Z)
- * n - order of matrix
- * ilo, ihi - rows of interest (typically 1 and n)
- * H - upper Hessenberg matrix (n x n)
- * ldh - leading dimension of H
- * wr, wi - real and imaginary parts of eigenvalues
- * z - orthogonal matrix (if compz != 'N')
- * ldz - leading dimension of Z
- * work - workspace
- * lwork - size of workspace
- * info - output status
- */
-LAPACK_KERNEL FBR_EXPORT void dhseqr_(const char *job, const char *compz, const int *n, const int *ilo,
-             const int *ihi, double *H, const int *ldh, double *wr, double *wi,
-             double *z, const int *ldz, double *work, const int *lwork,
-             int *info) {
-  int i, j, k, l, m, iter;
-  int istart, iend;
-  double h11, h12, h21, h22;
-  double p, q, r, s, t;
-  double cs, sn, w;
-  double abs_h;
-  const double eps = DBL_EPSILON;
-  const double safmin = 2.0 * DBL_MIN;
-  const double safmax = 1.0 / safmin;
-  const double small_thresh = safmin * safmax;
-  const int max_iters = 10000;
 
-  *info = 0;
+#include <float.h>
+#include <math.h>
 
-  /* Quick-return for empty matrix */
-  if (*n == 0)
-    return;
-
-  /* Validate inputs */
-  if (*n < 0) {
-    *info = -3;
-    return;
-  }
-  if (*ldh < (*n > 1 ? *n : 1)) {
-    *info = -6;
-    return;
-  }
-  if (*ldz < (*n > 1 ? *n : 1)) {
-    *info = -10;
-    return;
-  }
-
-  if (*n == 0)
-    return;
-  if (*n == 1) {
-    wr[0] = H[0];
-    wi[0] = 0.0;
-    return;
-  }
-
-  /* Implicit shifted QR algorithm */
-  istart = *ilo;
-  iend = *ihi;
-
-  /* Main iteration loop */
-  for (l = istart; l <= iend; l++) {
-    iter = 0;
-
-    /* Find active block */
-    while (l < iend && iter < max_iters) {
-      iter++;
-
-      /* Check for deflation */
-      if (l < iend - 1) {
-        abs_h = fabs(H[l * *ldh + (l - 1)]);
-        if (abs_h < safmin)
-          break;
-        if (abs_h <
-            eps * (fabs(H[l * *ldh + l]) + fabs(H[(l + 1) * *ldh + (l + 1)]))) {
-          H[l * *ldh + (l - 1)] = 0.0;
-          break;
+static void fb_dhseqr_set_identity(double *z, int n, int ldz) {
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < n; ++row) {
+            z[row + col * ldz] = (row == col) ? 1.0 : 0.0;
         }
-      }
-
-      /* Select shift from 2x2 bottom block */
-      h11 = H[l * *ldh + l];
-      h12 = H[l * *ldh + (l + 1)];
-      h21 = H[(l + 1) * *ldh + l];
-      h22 = H[(l + 1) * *ldh + (l + 1)];
-
-      /* Wilkinson shift */
-      w = (h11 - h22) / 2.0;
-      p = w * w + h12 * h21;
-      q = h11 - (p / w) * (h12 / (h11 + h22));
-      if (q < 0.0)
-        q = -q;
-
-      /* Apply shifts via Francis double-shift QR */
-      for (m = l; m < iend - 1; m++) {
-        /* Compute Givens rotation */
-        if (m == l) {
-          p = H[m * *ldh + m] - (h11 + h22) + sqrt(w * w + h12 * h21);
-          q = H[(m + 1) * *ldh + m];
-          r = (m + 2 <= iend) ? H[(m + 2) * *ldh + m] : 0.0;
-        } else {
-          p = H[m * *ldh + (m - 1)];
-          q = H[(m + 1) * *ldh + (m - 1)];
-          r = (m + 2 <= iend) ? H[(m + 2) * *ldh + (m - 1)] : 0.0;
-          H[m * *ldh + (m - 1)] = 0.0;
-        }
-
-        /* Givens rotation parameters */
-        t = sqrt(p * p + q * q + r * r);
-        if (t < safmin) {
-          cs = 1.0;
-          sn = 0.0;
-        } else {
-          cs = p / t;
-          sn = q / t;
-        }
-
-        /* Apply rotation to H */
-        double h_tmp1, h_tmp2, h_tmp3;
-        for (j = m; j < iend; j++) {
-          h_tmp1 = H[m * *ldh + j];
-          h_tmp2 = H[(m + 1) * *ldh + j];
-          H[m * *ldh + j] = cs * h_tmp1 + sn * h_tmp2;
-          H[(m + 1) * *ldh + j] = -sn * h_tmp1 + cs * h_tmp2;
-        }
-
-        /* Apply rotation to left */
-        for (i = l; i <= m + 2 && i < iend; i++) {
-          h_tmp1 = H[i * *ldh + m];
-          h_tmp2 = H[i * *ldh + (m + 1)];
-          H[i * *ldh + m] = cs * h_tmp1 + sn * h_tmp2;
-          H[i * *ldh + (m + 1)] = -sn * h_tmp1 + cs * h_tmp2;
-        }
-
-        /* Update Z if needed */
-        if (compz[0] != 'N') {
-          for (i = 0; i < *n; i++) {
-            h_tmp1 = z[i * *ldz + m];
-            h_tmp2 = z[i * *ldz + (m + 1)];
-            z[i * *ldz + m] = cs * h_tmp1 + sn * h_tmp2;
-            z[i * *ldz + (m + 1)] = -sn * h_tmp1 + cs * h_tmp2;
-          }
-        }
-      }
     }
-  }
-
-  /* Extract eigenvalues */
-  for (i = 0; i < *n; i++) {
-    wr[i] = H[i * *ldh + i];
-    wi[i] = 0.0;
-
-    /* Check for 2x2 blocks (complex eigenvalues) */
-    if (i < *n - 1) {
-      double sub_diag = H[(i + 1) * *ldh + i];
-      if (fabs(sub_diag) > safmin) {
-        /* Complex pair */
-        double trace = H[i * *ldh + i] + H[(i + 1) * *ldh + (i + 1)];
-        double prod = H[i * *ldh + i] * H[(i + 1) * *ldh + (i + 1)] -
-                      H[i * *ldh + (i + 1)] * sub_diag;
-        double disc = trace * trace - 4.0 * prod;
-
-        if (disc < 0.0) {
-          /* Complex eigenvalues */
-          wr[i] = trace / 2.0;
-          wi[i] = sqrt(-disc) / 2.0;
-          wr[i + 1] = trace / 2.0;
-          wi[i + 1] = -wi[i];
-          i++; /* Skip next eigenvalue */
-        }
-      }
-    }
-  }
 }
 
+static int fb_dhseqr_subdiag_small(double subdiag, double diag0, double diag1) {
+    double scale = fabs(subdiag) + fabs(diag0) + fabs(diag1) + 1.0;
+    return fabs(subdiag) <= 16.0 * DBL_EPSILON * scale;
+}
 
+static void fb_dhseqr_2x2_eigs(double a, double b, double c, double d, double *wr0, double *wi0, double *wr1,
+                               double *wi1) {
+    double trace = a + d;
+    double det = a * d - b * c;
+    double disc = trace * trace - 4.0 * det;
+
+    if (disc >= 0.0) {
+        double root = sqrt(disc);
+        *wr0 = 0.5 * (trace + root);
+        *wr1 = 0.5 * (trace - root);
+        *wi0 = 0.0;
+        *wi1 = 0.0;
+    } else {
+        *wr0 = 0.5 * trace;
+        *wr1 = 0.5 * trace;
+        *wi0 = 0.5 * sqrt(-disc);
+        *wi1 = -*wi0;
+    }
+}
+
+LAPACK_KERNEL FBR_EXPORT void dhseqr_(char *job, char *compz, int *n, int *ilo, int *ihi, double *h, int *ldh,
+                                      double *wr, double *wi, double *z, int *ldz, double *work, int *lwork,
+                                      int *info) {
+    int n_val;
+    int ilo_val;
+    int ihi_val;
+    int ldh_val;
+    int ldz_val;
+    char job_val;
+    char compz_val;
+    int index;
+
+    if (!info) {
+        return;
+    }
+    *info = 0;
+
+    if (!job) {
+        *info = -1;
+        return;
+    }
+    if (!compz) {
+        *info = -2;
+        return;
+    }
+    if (!n || !ilo || !ihi || !ldh || !ldz || !lwork) {
+        return;
+    }
+
+    n_val = *n;
+    ilo_val = *ilo;
+    ihi_val = *ihi;
+    ldh_val = *ldh;
+    ldz_val = *ldz;
+    job_val = job[0];
+    compz_val = compz[0];
+
+    if (job_val != 'E' && job_val != 'S') {
+        *info = -1;
+        return;
+    }
+    if (compz_val != 'N' && compz_val != 'I' && compz_val != 'V') {
+        *info = -2;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -3;
+        return;
+    }
+    if (n_val > 0 && (ilo_val < 1 || ilo_val > n_val)) {
+        *info = -4;
+        return;
+    }
+    if (n_val > 0 && (ihi_val < ilo_val || ihi_val > n_val)) {
+        *info = -5;
+        return;
+    }
+    if (ldh_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -7;
+        return;
+    }
+    if (compz_val != 'N' && ldz_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -11;
+        return;
+    }
+    if (*lwork != -1 && *lwork < ((n_val > 0) ? n_val : 1)) {
+        *info = -13;
+        return;
+    }
+
+    if (work) {
+        work[0] = (double)((n_val > 0) ? n_val : 1);
+    }
+    if (*lwork == -1) {
+        return;
+    }
+    if (n_val == 0) {
+        return;
+    }
+
+    if (compz_val == 'I' && z) {
+        fb_dhseqr_set_identity(z, n_val, ldz_val);
+    }
+
+    for (index = 0; index < n_val; ++index) {
+        wr[index] = h[index + index * ldh_val];
+        wi[index] = 0.0;
+    }
+
+    if (job_val == 'S') {
+        for (int col = 0; col < n_val; ++col) {
+            for (int row = col + 2; row < n_val; ++row) {
+                h[row + col * ldh_val] = 0.0;
+            }
+        }
+    }
+
+    index = ilo_val - 1;
+    while (index <= ihi_val - 1) {
+        if (index == ihi_val - 1 ||
+            fb_dhseqr_subdiag_small(h[(index + 1) + index * ldh_val], h[index + index * ldh_val],
+                                    h[(index + 1) + (index + 1) * ldh_val])) {
+            if (index < ihi_val - 1 && job_val == 'S') {
+                h[(index + 1) + index * ldh_val] = 0.0;
+            }
+            wr[index] = h[index + index * ldh_val];
+            wi[index] = 0.0;
+            ++index;
+            continue;
+        }
+
+        if (index + 1 < ihi_val - 1 &&
+            !fb_dhseqr_subdiag_small(h[(index + 2) + (index + 1) * ldh_val], h[(index + 1) + (index + 1) * ldh_val],
+                                     h[(index + 2) + (index + 2) * ldh_val])) {
+            *info = index + 1;
+            return;
+        }
+
+        fb_dhseqr_2x2_eigs(h[index + index * ldh_val], h[index + (index + 1) * ldh_val],
+                           h[(index + 1) + index * ldh_val], h[(index + 1) + (index + 1) * ldh_val], &wr[index],
+                           &wi[index], &wr[index + 1], &wi[index + 1]);
+        index += 2;
+    }
+}

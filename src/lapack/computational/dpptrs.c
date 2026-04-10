@@ -33,12 +33,12 @@ LAPACK_KERNEL FBR_EXPORT void dpptrs_(const char *uplo, const int *n, const int 
             }
         }
     } else {
-        /* AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
+        /* AP[k*(2n-k+1)/2 + (i-k)] = L[i,k] for i>=k (column-major lower packed) */
         /* Solve L * Y = B */
         for (int j = 0; j < nrhs_val; j++) {
             double *bj = &b[j*ldb_val];
             for (int k = 0; k < n_val; k++) {
-                int kstart = k*(2*n_val-k-1)/2;
+                int kstart = k * (2 * n_val - k + 1) / 2;
                 bj[k] /= ap[kstart];
                 for (int i = k+1; i < n_val; i++) {
                     bj[i] -= ap[kstart + (i-k)] * bj[k];
@@ -49,7 +49,7 @@ LAPACK_KERNEL FBR_EXPORT void dpptrs_(const char *uplo, const int *n, const int 
         for (int j = 0; j < nrhs_val; j++) {
             double *bj = &b[j*ldb_val];
             for (int k = n_val-1; k >= 0; k--) {
-                int kstart = k*(2*n_val-k-1)/2;
+                int kstart = k * (2 * n_val - k + 1) / 2;
                 for (int i = k+1; i < n_val; i++) {
                     bj[k] -= ap[kstart + (i-k)] * bj[i];
                 }
@@ -57,9 +57,4 @@ LAPACK_KERNEL FBR_EXPORT void dpptrs_(const char *uplo, const int *n, const int 
             }
         }
     }
-}
-
-FBR_EXPORT void dpptrs(const char *uplo, const int *n, const int *nrhs,
-    const double *ap, double *b, const int *ldb, int *info) {
-    dpptrs_(uplo, n, nrhs, ap, b, ldb, info);
 }

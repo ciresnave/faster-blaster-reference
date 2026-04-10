@@ -1,216 +1,148 @@
-/* zlansy - Compute norm of complex symmetric matrix */
-#include "blas_complex.h"
+/* ZLANSY - Compute norm of a complex symmetric matrix (double precision) */
+#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT double zlansy_(char *norm, char *uplo, int *n, double *a, int *lda,
-               double *work) {
-  if (!norm || !uplo || !n || !a || !lda)
-    return 0.0;
+#include <ctype.h>
 
-  int nn = *n, ld = *lda;
-  char ntype = *norm;
-  char ul = *uplo;
-  int upper = (ul == 'U' || ul == 'u');
-  double value = 0.0;
+/**
+ * ZLANSY - Returns the value of the one norm, Frobenius norm, infinity norm,
+ * or the largest absolute value of any element of a complex symmetric matrix.
+ *
+ * Note: ZLANSY is for complex SYMMETRIC (not Hermitian) matrices.
+ * For Hermitian matrices, use ZLANHE instead.
+ */
+LAPACK_AUX FBR_EXPORT double zlansy_(const char *norm, const char *uplo, const int *n, const double_complex *a,
+                                     const int *lda, double *work) {
+    double result = 0.0;
+    char ntype = (char)toupper((unsigned char)norm[0]);
+    char ul = (char)toupper((unsigned char)uplo[0]);
 
-  if (ntype == 'M' || ntype == 'm') {
-    // Max absolute value
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        for (int i = 0; i <= j; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (mag > value)
-            value = mag;
-        }
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        for (int i = j; i < nn; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (mag > value)
-            value = mag;
-        }
-      }
-    }
-  } else if (ntype == 'I' || ntype == 'i' || ntype == 'O' || ntype == 'o' ||
-             ntype == '1') {
-    // 1-norm or inf-norm (same for symmetric)
-    if (work) {
-      for (int i = 0; i < nn; i++)
-        work[i] = 0.0;
-    }
+    if (*n == 0)
+        return 0.0;
 
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        double sum = 0.0;
-        for (int i = 0; i < j; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (work)
-            work[i] += mag;
-          sum += mag;
+    if (ntype == 'M') {
+        if (ul == 'U') {
+            for (int j = 0; j < *n; j++)
+                for (int i = 0; i <= j; i++) {
+                    double mag = __builtin_cabs(a[i + j * *lda]);
+                    if (mag > result)
+                        result = mag;
+                }
+        } else {
+            for (int j = 0; j < *n; j++)
+                for (int i = j; i < *n; i++) {
+                    double mag = __builtin_cabs(a[i + j * *lda]);
+                    if (mag > result)
+                        result = mag;
+                }
         }
-        int idx = 2 * (j + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        if (work)
-          work[j] = sum + sqrt(re * re + im * im);
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        int idx = 2 * (j + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        double sum = sqrt(re * re + im * im);
-        for (int i = j + 1; i < nn; i++) {
-          idx = 2 * (i + j * ld);
-          re = a[idx];
-          im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (work)
-            work[i] += mag;
-          sum += mag;
-        }
-        if (work)
-          work[j] += sum;
-      }
-    }
+    } else if (ntype == 'I' || ntype == '1' || ntype == 'O') {
+        for (int i = 0; i < *n; i++)
+            work[i] = 0.0;
 
-    if (work) {
-      for (int i = 0; i < nn; i++) {
-        if (work[i] > value)
-          value = work[i];
-      }
-    }
-  } else if (ntype == 'F' || ntype == 'f' || ntype == 'E' || ntype == 'e') {
-    // Frobenius norm
-    double scale = 0.0, ssq = 1.0;
+        if (ul == 'U') {
+            for (int j = 0; j < *n; j++) {
+                double sum = 0.0;
+                for (int i = 0; i < j; i++) {
+                    double mag = __builtin_cabs(a[i + j * *lda]);
+                    sum += mag;
+                    work[i] += mag;
+                }
+                work[j] = sum + __builtin_cabs(a[j + j * *lda]);
+            }
+        } else {
+            for (int j = 0; j < *n; j++) {
+                double sum = 0.0;
+                for (int i = j + 1; i < *n; i++) {
+                    double mag = __builtin_cabs(a[i + j * *lda]);
+                    sum += mag;
+                    work[i] += mag;
+                }
+                work[j] += sum + __builtin_cabs(a[j + j * *lda]);
+            }
+        }
+        for (int i = 0; i < *n; i++)
+            if (work[i] > result)
+                result = work[i];
+    } else if (ntype == 'F' || ntype == 'E') {
+        double scale = 0.0;
+        double sum = 1.0;
 
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        // Diagonal
-        int idx = 2 * (j + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        if (re != 0.0) {
-          double abs_val = fabs(re);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
+        if (ul == 'U') {
+            for (int j = 1; j < *n; j++) {
+                for (int i = 0; i < j; i++) {
+                    double re = __real__(a[i + j * *lda]);
+                    double im = __imag__(a[i + j * *lda]);
+                    if (re != 0.0) {
+                        double ar = fabs(re);
+                        if (ar > scale) {
+                            sum = 1.0 + sum * (scale / ar) * (scale / ar);
+                            scale = ar;
+                        } else {
+                            sum += (ar / scale) * (ar / scale);
+                        }
+                    }
+                    if (im != 0.0) {
+                        double ai = fabs(im);
+                        if (ai > scale) {
+                            sum = 1.0 + sum * (scale / ai) * (scale / ai);
+                            scale = ai;
+                        } else {
+                            sum += (ai / scale) * (ai / scale);
+                        }
+                    }
+                }
+            }
+        } else {
+            for (int j = 0; j < *n - 1; j++) {
+                for (int i = j + 1; i < *n; i++) {
+                    double re = __real__(a[i + j * *lda]);
+                    double im = __imag__(a[i + j * *lda]);
+                    if (re != 0.0) {
+                        double ar = fabs(re);
+                        if (ar > scale) {
+                            sum = 1.0 + sum * (scale / ar) * (scale / ar);
+                            scale = ar;
+                        } else {
+                            sum += (ar / scale) * (ar / scale);
+                        }
+                    }
+                    if (im != 0.0) {
+                        double ai = fabs(im);
+                        if (ai > scale) {
+                            sum = 1.0 + sum * (scale / ai) * (scale / ai);
+                            scale = ai;
+                        } else {
+                            sum += (ai / scale) * (ai / scale);
+                        }
+                    }
+                }
+            }
         }
-        if (im != 0.0) {
-          double abs_val = fabs(im);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
-        }
-        // Off-diagonal (count twice)
-        for (int i = 0; i < j; i++) {
-          idx = 2 * (i + j * ld);
-          re = a[idx];
-          im = a[idx + 1];
-          for (int k = 0; k < 2; k++) { // Count twice
+        sum *= 2.0;
+        for (int i = 0; i < *n; i++) {
+            double re = __real__(a[i + i * *lda]);
+            double im = __imag__(a[i + i * *lda]);
             if (re != 0.0) {
-              double abs_val = fabs(re);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
+                double ar = fabs(re);
+                if (ar > scale) {
+                    sum = 1.0 + sum * (scale / ar) * (scale / ar);
+                    scale = ar;
+                } else {
+                    sum += (ar / scale) * (ar / scale);
+                }
             }
             if (im != 0.0) {
-              double abs_val = fabs(im);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
+                double ai = fabs(im);
+                if (ai > scale) {
+                    sum = 1.0 + sum * (scale / ai) * (scale / ai);
+                    scale = ai;
+                } else {
+                    sum += (ai / scale) * (ai / scale);
+                }
             }
-            if (k == 0)
-              break;
-          }
         }
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        int idx = 2 * (j + j * ld);
-        double re = a[idx], im = a[idx + 1];
-        if (re != 0.0) {
-          double abs_val = fabs(re);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
-        }
-        if (im != 0.0) {
-          double abs_val = fabs(im);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
-        }
-        for (int i = j + 1; i < nn; i++) {
-          idx = 2 * (i + j * ld);
-          re = a[idx];
-          im = a[idx + 1];
-          for (int k = 0; k < 2; k++) {
-            if (re != 0.0) {
-              double abs_val = fabs(re);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
-            }
-            if (im != 0.0) {
-              double abs_val = fabs(im);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
-            }
-            if (k == 0)
-              break;
-          }
-        }
-      }
+        result = scale * sqrt(sum);
     }
-    value = scale * sqrt(ssq);
-  }
 
-  return value;
+    return result;
 }
-
-

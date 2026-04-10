@@ -22,5 +22,3 @@ LAPACK_KERNEL FBR_EXPORT void smatpow_(int *n, float *a, int *lda, float *p, flo
   }
   *info = 0;
 }
-
-

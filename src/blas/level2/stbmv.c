@@ -8,99 +8,68 @@
 
 #include <blas_reference.h>
 
-void stbmv_ref(char uplo, char trans, char diag, int n, int k,
-               const float *A, int lda, float *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_notrans = (trans == 'N' || trans == 'n');
-    int is_unit = (diag == 'U' || diag == 'u');
-    
-    if (is_notrans) {
-        if (is_lower) {
-            /* Forward sweep: x := L*x */
-            int ix = 0;
-            for (int i = 0; i < n; i++) {
-                float xi = x[ix];
-                
-                /* Off-diagonal */
-                int jmin = (i - k >= 0) ? i - k : 0;
-                for (int j = jmin; j < i; j++) {
-                    int idx = i - j + j * lda;
-                    xi += A[idx] * x[j * incx];
-                }
-                
-                /* Diagonal */
-                if (!is_unit) {
-                    xi /= A[k + i * lda];
-                }
-                x[ix] = xi;
-                
-                ix += incx;
-            }
-        } else {
-            /* Backward sweep: x := U*x */
-            int ix = (n - 1) * incx;
-            for (int i = n - 1; i >= 0; i--) {
-                float xi = x[ix];
-                
-                /* Off-diagonal */
-                int jmax = (i + k < n) ? i + k : n - 1;
-                for (int j = i + 1; j <= jmax; j++) {
-                    int idx = j - i + i * lda;
-                    xi += A[idx] * x[j * incx];
-                }
-                
-                /* Diagonal */
-                if (!is_unit) {
-                    xi /= A[i * lda];
-                }
-                x[ix] = xi;
-                
-                ix -= incx;
-            }
+static float stbmv_triangular_banded_entry(const float *a, int lda, int k, int is_upper, int is_unit, int row,
+                                           int col) {
+    int column_offset = col * lda;
+
+    if (row == col) {
+        if (is_unit) {
+            return 1.0F;
+        }
+
+        return is_upper ? a[k + column_offset] : a[column_offset];
+    }
+
+    if (is_upper) {
+        if (row < col && (col - row) <= k) {
+            return a[(k + row - col) + column_offset];
         }
     } else {
-        if (is_lower) {
-            /* Backward sweep: x := L^T*x */
-            int ix = (n - 1) * incx;
-            for (int i = n - 1; i >= 0; i--) {
-                float xi = x[ix];
-                
-                if (!is_unit) {
-                    xi /= A[k + i * lda];
-                }
-                
-                int jmin = (i - k >= 0) ? i - k : 0;
-                for (int j = jmin; j < i; j++) {
-                    int idx = i - j + j * lda;
-                    x[j * incx] += xi * A[idx];
-                }
-                
-                x[ix] = xi;
-                ix -= incx;
-            }
-        } else {
-            /* Forward sweep: x := U^T*x */
-            int ix = 0;
-            for (int i = 0; i < n; i++) {
-                float xi = x[ix];
-                
-                if (!is_unit) {
-                    xi /= A[i * lda];
-                }
-                
-                int jmax = (i + k < n) ? i + k : n - 1;
-                for (int j = i + 1; j <= jmax; j++) {
-                    int idx = j - i + i * lda;
-                    x[j * incx] += xi * A[idx];
-                }
-                
-                x[ix] = xi;
-                ix += incx;
-            }
+        if (row > col && (row - col) <= k) {
+            return a[(row - col) + column_offset];
         }
     }
+
+    return 0.0F;
 }
 
+BLAS_L2_KERNEL
+void stbmv_ref(char uplo, char trans, char diag, int n, int k, const float *a, int lda, float *x, int incx) {
+    int is_upper;
+    int is_unit;
+    int x_start;
+    float x_copy[n];
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0) {
+        return;
+    }
+
+    is_upper = (uplo == 'U' || uplo == 'u');
+    is_unit = (diag == 'U' || diag == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        x_copy[i] = x[x_start + (i * incx)];
+    }
+
+    for (int row = 0; row < n; ++row) {
+        float sum = 0.0F;
+
+        for (int col = 0; col < n; ++col) {
+            float a_val;
+
+            if (trans == 'N' || trans == 'n') {
+                a_val = stbmv_triangular_banded_entry(a, lda, k, is_upper, is_unit, row, col);
+            } else {
+                int source_row = col;
+                int source_col = row;
+
+                a_val = stbmv_triangular_banded_entry(a, lda, k, is_upper, is_unit, source_row, source_col);
+            }
+
+            sum += a_val * x_copy[col];
+        }
+
+        x[x_start + (row * incx)] = sum;
+    }
+}

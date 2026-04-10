@@ -61,5 +61,3 @@ LAPACK_KERNEL FBR_EXPORT void strtf2_(const char *transr, const char *uplo, cons
     }
   }
 }
-
-

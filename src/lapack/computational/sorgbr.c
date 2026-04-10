@@ -1,96 +1,89 @@
-/* Generate orthogonal matrix from bidiagonal reduction */
+/* Generate orthogonal matrix from bidiagonal reduction. */
 #include <blas_reference.h>
 
-#include <stdlib.h>
-#include <string.h>
+extern void sorgqr_(const int *m, const int *n, const int *k, float *a, const int *lda, const float *tau, float *work,
+                    const int *lwork, int *info);
+extern void sorglq_(const int *m, const int *n, const int *k, float *a, const int *lda, const float *tau, float *work,
+                    const int *lwork, int *info);
 
-/* SORGBR - Generate orthogonal matrix from bidiagonal reduction
-   VECT: 'Q' or 'P' - which orthogonal matrix to generate
-   M: Number of rows
-   N: Number of columns
-   K: Number of reflectors
-   A: Bidiagonal reduction matrix (m x n)
-   LDA: Leading dimension of A
-   TAU: Scalar factors
-   WORK: Workspace
-   LWORK: Workspace size
-   INFO: Error flag
-*/
-LAPACK_KERNEL FBR_EXPORT void sorgbr_(const char *vect, const int *m, const int *n, const int *k,
-             float *a, const int *lda, const float *tau, float *work,
-             const int *lwork, int *info) {
-  int m_val = *m;
-  int n_val = *n;
-  int k_val = *k;
-  int lda_val = *lda;
-  int lwork_val = *lwork;
+LAPACK_KERNEL FBR_EXPORT void sorgbr_(const char *vect, const int *m, const int *n, const int *k, float *a,
+                                      const int *lda, const float *tau, float *work, const int *lwork, int *info) {
+    int m_val = *m;
+    int n_val = *n;
+    int k_val = *k;
+    int lda_val = *lda;
+    int lwork_val = *lwork;
+    int want_q = (vect[0] == 'Q' || vect[0] == 'q');
+    int want_p = (vect[0] == 'P' || vect[0] == 'p');
+    int lwkopt;
 
-  *info = 0;
-
-  /* Parameter validation */
-  if (vect[0] != 'Q' && vect[0] != 'P') {
-    *info = -1;
-    return;
-  }
-  if (m_val < 0) {
-    *info = -2;
-    return;
-  }
-  if (n_val < 0) {
-    *info = -3;
-    return;
-  }
-  if (k_val < 0) {
-    *info = -4;
-    return;
-  }
-  if (lda_val < m_val) {
-    *info = -6;
-    return;
-  }
-  if (lwork_val < 1) {
-    *info = -9;
-    return;
-  }
-
-  /* Simplified: Generate identity matrix for orthogonal matrix
-     A real implementation would call SORGQR or SORGLQ */
-  if (vect[0] == 'Q') {
-    /* Generate Q from bidiagonal reduction */
-    /* Q is m x min(m,n) orthogonal matrix */
-    int minmn = (m_val < n_val) ? m_val : n_val;
-
-    /* Set diagonal to 1, rest to 0 for simplified version */
-    for (int j = 0; j < minmn; j++) {
-      for (int i = 0; i < m_val; i++) {
-        if (i == j) {
-          a[i + j * lda_val] = 1.0f;
-        } else {
-          a[i + j * lda_val] = 0.0f;
-        }
-      }
+    if (want_q) {
+        lwkopt = n_val > 1 ? n_val : 1;
+    } else {
+        lwkopt = m_val > 1 ? m_val : 1;
     }
-  } else {
-    /* Generate P from bidiagonal reduction */
-    /* P is min(m,n) x n orthogonal matrix */
-    int minmn = (m_val < n_val) ? m_val : n_val;
 
-    /* Set diagonal to 1, rest to 0 for simplified version */
-    for (int j = 0; j < n_val; j++) {
-      for (int i = 0; i < minmn; i++) {
-        if (i == j) {
-          a[i + j * lda_val] = 1.0f;
-        } else {
-          a[i + j * lda_val] = 0.0f;
-        }
-      }
+    *info = 0;
+
+    if (!want_q && !want_p) {
+        *info = -1;
+        return;
     }
-  }
-}
+    if (m_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -3;
+        return;
+    }
+    if (k_val < 0) {
+        *info = -4;
+        return;
+    }
+    if (want_q && m_val < n_val) {
+        *info = -2;
+        return;
+    }
+    if (want_p && n_val < m_val) {
+        *info = -3;
+        return;
+    }
+    if ((want_q && k_val > n_val) || (want_p && k_val > m_val)) {
+        *info = -4;
+        return;
+    }
+    if (lda_val < (m_val > 1 ? m_val : 1)) {
+        *info = -6;
+        return;
+    }
+    if (lwork_val == -1) {
+        work[0] = (float)lwkopt;
+        return;
+    }
+    if (lwork_val < lwkopt) {
+        *info = -9;
+        return;
+    }
 
-/* sorgbr: no-underscore C alias for Fortran-convention sorgbr_ */
-FBR_EXPORT void sorgbr(const char *vect, const int *m, const int *n, const int *k,
-             float *a, const int *lda, const float *tau, float *work,
-             const int *lwork, int *info) {
-    sorgbr_(vect, m, n, k, a, lda, tau, work, lwork, info);
+    work[0] = (float)lwkopt;
+
+    if (m_val == 0 || n_val == 0) {
+        return;
+    }
+
+    if (k_val == 0) {
+        for (int column = 0; column < n_val; ++column) {
+            for (int row = 0; row < m_val; ++row) {
+                a[row + (column * lda_val)] = (row == column) ? 1.0f : 0.0f;
+            }
+        }
+        return;
+    }
+
+    if (want_q) {
+        sorgqr_(m, n, k, a, lda, tau, work, lwork, info);
+    } else {
+        sorglq_(m, n, k, a, lda, tau, work, lwork, info);
+    }
 }

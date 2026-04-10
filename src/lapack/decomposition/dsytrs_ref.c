@@ -2,7 +2,7 @@
 /**
  * DSYTRS - Solve symmetric system A*X=B after factorisation (double precision)
  *
- * Row-major layout: a[i*lda+j] is element at row i, column j.
+ * Column-major layout: a[i + j*lda] is element at row i, column j.
  * ipiv is accepted for API compatibility but is not applied (unpivoted solve).
  */
 int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda,
@@ -19,23 +19,23 @@ int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda,
         for (int col = 0; col < nrhs; col++) {
             /* Step 1: forward substitution — solve U^T * y = b */
             for (int i = 1; i < n; i++) {
-                double sum = b[((long)i) * ldb + col];
+                double sum = b[i + (long)col * ldb];
                 for (int k = 0; k < i; k++)
-                    sum -= a[((long)k) * lda + i] * b[((long)k) * ldb + col];
-                b[((long)i) * ldb + col] = sum;
+                    sum -= a[k + (long)i * lda] * b[k + (long)col * ldb];
+                b[i + (long)col * ldb] = sum;
             }
             /* Step 2: diagonal — solve D * z = y */
             for (int i = 0; i < n; i++) {
-                double diag = a[((long)i) * lda + i];
+                double diag = a[i + (long)i * lda];
                 if (diag == 0.0) { *info = i + 1; return i + 1; }
-                b[((long)i) * ldb + col] /= diag;
+                b[i + (long)col * ldb] /= diag;
             }
             /* Step 3: backward substitution — solve U * x = z */
             for (int i = n - 2; i >= 0; i--) {
-                double sum = b[((long)i) * ldb + col];
+                double sum = b[i + (long)col * ldb];
                 for (int k = i + 1; k < n; k++)
-                    sum -= a[((long)i) * lda + k] * b[((long)k) * ldb + col];
-                b[((long)i) * ldb + col] = sum;
+                    sum -= a[i + (long)k * lda] * b[k + (long)col * ldb];
+                b[i + (long)col * ldb] = sum;
             }
         }
     } else {
@@ -43,27 +43,25 @@ int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda,
         for (int col = 0; col < nrhs; col++) {
             /* Step 1: forward substitution — solve L * y = b */
             for (int i = 1; i < n; i++) {
-                double sum = b[((long)i) * ldb + col];
+                double sum = b[i + (long)col * ldb];
                 for (int k = 0; k < i; k++)
-                    sum -= a[((long)i) * lda + k] * b[((long)k) * ldb + col];
-                b[((long)i) * ldb + col] = sum;
+                    sum -= a[i + (long)k * lda] * b[k + (long)col * ldb];
+                b[i + (long)col * ldb] = sum;
             }
             /* Step 2: diagonal — solve D * z = y */
             for (int i = 0; i < n; i++) {
-                double diag = a[((long)i) * lda + i];
+                double diag = a[i + (long)i * lda];
                 if (diag == 0.0) { *info = i + 1; return i + 1; }
-                b[((long)i) * ldb + col] /= diag;
+                b[i + (long)col * ldb] /= diag;
             }
             /* Step 3: backward substitution — solve L^T * x = z */
             for (int i = n - 2; i >= 0; i--) {
-                double sum = b[((long)i) * ldb + col];
+                double sum = b[i + (long)col * ldb];
                 for (int k = i + 1; k < n; k++)
-                    sum -= a[((long)k) * lda + i] * b[((long)k) * ldb + col];
-                b[((long)i) * ldb + col] = sum;
+                    sum -= a[k + (long)i * lda] * b[k + (long)col * ldb];
+                b[i + (long)col * ldb] = sum;
             }
         }
     }
     return 0;
 }
-
-

@@ -30,5 +30,3 @@ LAPACK_AUX FBR_EXPORT void dnstb_(int *n, int *kd, double *ab, int *ldab,
       *norm = sum;
   }
 }
-
-

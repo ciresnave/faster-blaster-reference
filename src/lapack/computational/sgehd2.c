@@ -6,10 +6,35 @@
 LAPACK_KERNEL FBR_EXPORT void sgehd2_(int *n, int *ilo, int *ihi, float *A, int *lda,
     float *tau, float *work, int *info) {
     if (!n || !ilo || !ihi || !lda || !info) return;
-    int n_val = *n, ilo_val = *ilo - 1, ihi_val = *ihi - 1;  /* convert to 0-based */
+
+    int n_val = *n;
+    int ilo_val = *ilo;
+    int ihi_val = *ihi;
     int lda_val = *lda;
+
     *info = 0;
+    if (n_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (ilo_val < 1 || ilo_val > ((n_val > 0) ? n_val : 1)) {
+        *info = -2;
+        return;
+    }
+    if (ihi_val < ((ilo_val < n_val) ? ilo_val : n_val) || ihi_val > n_val) {
+        *info = -3;
+        return;
+    }
+    if (lda_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -5;
+        return;
+    }
     if (n_val <= 0 || ilo_val >= ihi_val) return;
+    if (!A || !tau)
+        return;
+
+    ilo_val -= 1;
+    ihi_val -= 1;
 
     for (int k = ilo_val; k < ihi_val - 1; k++) {
         /* Compute Householder reflector for column k, rows k+1..ihi */
@@ -28,7 +53,6 @@ LAPACK_KERNEL FBR_EXPORT void sgehd2_(int *n, int *ilo, int *ihi, float *A, int 
 
         /* Set v[0]=1 for reflector, apply from left to A[k+1:ihi, k+1:n] */
         float v0 = 1.0f;
-        float *v = A + (k+1) + k*lda_val;
         /* Apply H = I - tau * v * v^T from left */
         for (int j = k + 1; j < n_val; j++) {
             float dot = v0 * A[k+1 + j*lda_val];
@@ -41,16 +65,13 @@ LAPACK_KERNEL FBR_EXPORT void sgehd2_(int *n, int *ilo, int *ihi, float *A, int 
         /* Apply H from right to A[0:ihi+1, k+1:ihi] */
         for (int i = 0; i <= ihi_val; i++) {
             float dot = v0 * A[i + (k+1)*lda_val];
-            for (int j = k + 2; j <= ihi_val; j++) dot += A[k + j*lda_val] * A[i + j*lda_val];
+            for (int j = k + 2; j <= ihi_val; j++)
+                dot += A[j + k * lda_val] * A[i + j * lda_val];
             dot *= tau[k - ilo_val];
             A[i + (k+1)*lda_val] -= v0 * dot;
-            for (int j = k + 2; j <= ihi_val; j++) A[i + j*lda_val] -= A[k + j*lda_val] * dot;
+            for (int j = k + 2; j <= ihi_val; j++)
+                A[i + j * lda_val] -= A[j + k * lda_val] * dot;
         }
     }
     (void)work;
-}
-
-FBR_EXPORT void sgehd2(int *n, int *ilo, int *ihi, float *A, int *lda,
-    float *tau, float *work, int *info) {
-    sgehd2_(n, ilo, ihi, A, lda, tau, work, info);
 }

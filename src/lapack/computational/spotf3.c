@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void spotf3_(const char *uplo, const int *n, float *A, 
   int lda_val = *lda;
   spotrf_(uplo, &n_val, A, &lda_val, info);
 }
-
-

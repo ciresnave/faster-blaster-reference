@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cgbtrs_new_(char *jobvl, char *jobvr, int *n, floa
   if (info)
     *info = 0;
 }
-
-

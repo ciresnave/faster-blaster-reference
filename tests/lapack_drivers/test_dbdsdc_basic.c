@@ -1,71 +1,87 @@
+/* Test for dbdsdc_ */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dbdsdc_(char *uplo, char *compq, int *n, double *d, double *e, double *u, int *ldu, double *vt, int *ldvt,
+                    double *q, int *iq, double *work, int *iwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_dbdsdc_basic(void) {
+    TEST_SUITE("dbdsdc_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Rejects unsupported COMPQ modes");
+    {
+        char uplo = 'U';
+        char compq = 'I';
+        int n = 2;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = 0;
+        double d[2] = {3.0, 1.0};
+        double e[1] = {0.0};
+        double u[1] = {0.0};
+        double vt[1] = {0.0};
+        double q[1] = {0.0};
+        double work[2] = {9.0, 9.0};
+        int iq[1] = {7};
+        int iwork[2] = {5, 5};
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        dbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
 
-typedef float _Complex float_complex;
+        ASSERT_EQ_INT(-2, info, "dbdsdc invalid COMPQ info");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Rejects negative sizes");
+    {
+        char uplo = 'U';
+        char compq = 'N';
+        int n = -1;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = 0;
+        double d[1] = {0.0};
+        double e[1] = {0.0};
+        double u[1] = {0.0};
+        double vt[1] = {0.0};
+        double q[1] = {0.0};
+        double work[1] = {0.0};
+        int iq[1] = {0};
+        int iwork[1] = {0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        dbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
 
-extern void dbdsdc_(char *uplo, char *compq, int *n, double *d, double *e,
-    double *u, int *ldu, double *vt, int *ldvt, double *q, int *iq, double *work,
-    int *iwork, int *info);
+        ASSERT_EQ_INT(-3, info, "dbdsdc negative n info");
+    }
 
-int main() {
-    static char uplo[2001] = {0};
-    static char compq[2001] = {0};
-    static int n[2001] = {0};
-    static double d[2001] = {0};
-    static double e[2001] = {0};
-    static double u[2001] = {0};
-    static int ldu[2001] = {0};
-    static double vt[2001] = {0};
-    static int ldvt[2001] = {0};
-    static double q[2001] = {0};
-    static int iq[2001] = {0};
-    static double work[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    dbdsdc_(uplo, compq, n, d, e, u, ldu, vt, ldvt, q, iq, work, iwork, info);
-    printf("dbdsdc passed\n");
-    return 0;
+    TEST_CASE("Computes sorted singular values with COMPQ='N'");
+    {
+        char uplo = 'U';
+        char compq = 'N';
+        int n = 2;
+        int ldu = 1;
+        int ldvt = 1;
+        int info = -1;
+        double d[2] = {3.0, 1.0};
+        double e[1] = {0.0};
+        double u[1] = {0.0};
+        double vt[1] = {0.0};
+        double q[1] = {0.0};
+        double work[4] = {11.0, 0.0, 0.0, 0.0};
+        int iq[1] = {9};
+        int iwork[2] = {8, 8};
+
+        dbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
+
+        ASSERT_EQ_INT(0, info, "dbdsdc success info");
+        ASSERT_EQ_DBL(1.0, d[0], 1.0e-12, "dbdsdc smallest singular value");
+        ASSERT_EQ_DBL(3.0, d[1], 1.0e-12, "dbdsdc largest singular value");
+        ASSERT_EQ_INT(0, iq[0], "dbdsdc iq cleared");
+        ASSERT_EQ_INT(0, iwork[0], "dbdsdc iwork cleared");
+        ASSERT_EQ_DBL(0.0, work[0], 0.0, "dbdsdc work flag cleared");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_dbdsdc_basic();
+    print_test_summary("dbdsdc_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

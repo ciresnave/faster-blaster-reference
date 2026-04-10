@@ -68,9 +68,3 @@ LAPACK_KERNEL FBR_EXPORT void dgesvd_(char *jobu, char *jobvt, int *m, int *n, d
         }
     }
 }
-
-/* dgesvd: no-underscore C alias for Fortran-convention dgesvd_ */
-FBR_EXPORT void dgesvd(char *jobu, char *jobvt, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu,
-                           double *vt, int *ldvt, double *work, int *lwork, int *info) {
-    dgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info);
-}

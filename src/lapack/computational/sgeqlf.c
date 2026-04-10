@@ -56,7 +56,3 @@ LAPACK_KERNEL FBR_EXPORT void sgeqlf_(int *m, int *n, float *A, int *lda, float 
     }
 }
 
-/* sgeqlf: no-underscore C alias for Fortran-convention sgeqlf_ */
-FBR_EXPORT void sgeqlf(int *m, int *n, float *A, int *lda, float *tau, float *work, int *lwork, int *info) {
-    sgeqlf_(m, n, A, lda, tau, work, lwork, info);
-}

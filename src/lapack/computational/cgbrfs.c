@@ -22,11 +22,3 @@ LAPACK_KERNEL FBR_EXPORT void cgbrfs_(char *trans, int *n, int *kl, int *ku, int
     for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0f; berr[j] = 0.0f; }
 }
 
-LAPACK_KERNEL FBR_EXPORT void cgbrfs(char *trans, int *n, int *kl, int *ku, int *nrhs,
-    float _Complex *ab, int *ldab, float _Complex *afb, int *ldafb, int *ipiv,
-    float _Complex *b, int *ldb, float _Complex *x, int *ldx,
-    float *ferr, float *berr, float _Complex *work, float *rwork, int *info) {
-    cgbrfs_(trans, n, kl, ku, nrhs, ab, ldab, afb, ldafb, ipiv,
-            b, ldb, x, ldx, ferr, berr, work, rwork, info);
-}
-

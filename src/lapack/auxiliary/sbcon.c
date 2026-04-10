@@ -19,5 +19,3 @@ LAPACK_AUX FBR_EXPORT void sbcon_(char *uplo, char *diag, int *n, int *kd, float
   *rcond = 1.0f;
   *info = 0;
 }
-
-

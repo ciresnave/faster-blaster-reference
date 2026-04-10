@@ -17,15 +17,13 @@
 #include <string.h>
 
 /* Forward declarations: orthogonal/unitary matrix generation (real) */
-extern void sorgrq_(const int *m, const int *n, const int *k, float *A, const int *lda,
-                    const float *tau, float *work, const int *lwork, int *info);
+extern void sorgrq_(int *m, int *n, int *k, float *A, int *lda, float *tau, float *work, int *lwork, int *info);
 extern void sorgql_(const int *m, const int *n, const int *k, float *A, const int *lda,
                     const float *tau, float *work, const int *lwork, int *info);
 extern void sorglq_(const int *m, const int *n, const int *k, float *A, const int *lda,
                     const float *tau, float *work, const int *lwork, int *info);
-extern void sormrq_(const char *side, const char *trans, const int *m, const int *n,
-                    const int *k, const float *A, const int *lda, const float *tau,
-                    float *C, const int *ldc, float *work, const int *lwork, int *info);
+extern void sormrq_(char *side, char *trans, int *m, int *n, int *k, float *A, int *lda, float *tau, float *C, int *ldc,
+                    float *work, int *lwork, int *info);
 extern void sormql_(const char *side, const char *trans, const int *m, const int *n,
                     const int *k, const float *A, const int *lda, const float *tau,
                     float *C, const int *ldc, float *work, const int *lwork, int *info);
@@ -33,15 +31,13 @@ extern void sormlq_(const char *side, const char *trans, const int *m, const int
                     const int *k, const float *A, const int *lda, const float *tau,
                     float *C, const int *ldc, float *work, const int *lwork, int *info);
 
-extern void dorgrq_(const int *m, const int *n, const int *k, double *A, const int *lda,
-                    const double *tau, double *work, const int *lwork, int *info);
+extern void dorgrq_(int *m, int *n, int *k, double *A, int *lda, double *tau, double *work, int *lwork, int *info);
 extern void dorgql_(const int *m, const int *n, const int *k, double *A, const int *lda,
                     const double *tau, double *work, const int *lwork, int *info);
 extern void dorglq_(const int *m, const int *n, const int *k, double *A, const int *lda,
                     const double *tau, double *work, const int *lwork, int *info);
-extern void dormrq_(const char *side, const char *trans, const int *m, const int *n,
-                    const int *k, const double *A, const int *lda, const double *tau,
-                    double *C, const int *ldc, double *work, const int *lwork, int *info);
+extern void dormrq_(char *side, char *trans, int *m, int *n, int *k, double *A, int *lda, double *tau, double *C,
+                    int *ldc, double *work, int *lwork, int *info);
 extern void dormql_(const char *side, const char *trans, const int *m, const int *n,
                     const int *k, const double *A, const int *lda, const double *tau,
                     double *C, const int *ldc, double *work, const int *lwork, int *info);
@@ -56,8 +52,7 @@ extern void cungql_(int *m, int *n, int *k, float _Complex *a, int *lda,
                     const float _Complex *tau, float _Complex *work, int *lwork, int *info);
 extern void cunglq_(int *m, int *n, int *k, float _Complex *a, int *lda,
                     const float _Complex *tau, float _Complex *work, int *lwork, int *info);
-extern void cunmrq_(char *side, char *trans, int *m, int *n, int *k,
-                    const float _Complex *a, int *lda, const float _Complex *tau,
+extern void cunmrq_(char *side, char *trans, int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau,
                     float _Complex *c, int *ldc, float _Complex *work, int *lwork, int *info);
 extern void cunmql_(char *side, char *trans, int *m, int *n, int *k,
                     const float _Complex *a, int *lda, const float _Complex *tau,
@@ -73,8 +68,7 @@ extern void zungql_(int *m, int *n, int *k, double _Complex *a, int *lda,
                     const double _Complex *tau, double _Complex *work, int *lwork, int *info);
 extern void zunglq_(int *m, int *n, int *k, double _Complex *a, int *lda,
                     const double _Complex *tau, double _Complex *work, int *lwork, int *info);
-extern void zunmrq_(char *side, char *trans, int *m, int *n, int *k,
-                    const double _Complex *a, int *lda, const double _Complex *tau,
+extern void zunmrq_(char *side, char *trans, int *m, int *n, int *k, double _Complex *a, int *lda, double _Complex *tau,
                     double _Complex *c, int *ldc, double _Complex *work, int *lwork, int *info);
 extern void zunmql_(char *side, char *trans, int *m, int *n, int *k,
                     const double _Complex *a, int *lda, const double _Complex *tau,

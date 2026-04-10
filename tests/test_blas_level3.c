@@ -39,6 +39,10 @@ extern void dsyrk_(char *uplo, char *trans, int *n, int *k,
 extern void ssyrk_(char *uplo, char *trans, int *n, int *k,
                     float *alpha, float *a, int *lda,
                     float *beta, float *c, int *ldc);
+extern void dsyr2k_(char *uplo, char *trans, int *n, int *k, double *alpha, double *a, int *lda, double *b, int *ldb,
+                    double *beta, double *c, int *ldc);
+extern void ssyr2k_(char *uplo, char *trans, int *n, int *k, float *alpha, float *a, int *lda, float *b, int *ldb,
+                    float *beta, float *c, int *ldc);
 
 extern void dtrmm_(char *side, char *uplo, char *transa, char *diag, int *m, int *n,
                     double *alpha, double *a, int *lda, double *b, int *ldb);
@@ -146,6 +150,21 @@ static void test_symm_operations(void) {
         dsymm_(&side, &uplo, &m, &n, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
         ASSERT_TRUE(compare_double_array(c, expected, 4, 1e-14), "DSYMM result");
     }
+
+    TEST_CASE("SSYMM: C = alpha*A*B + beta*C (A symmetric, left side)");
+    {
+        int m = 2, n = 2, lda = 2, ldb = 2, ldc = 2;
+        char side = 'L', uplo = 'U';
+        float alpha = 1.0f, beta = 0.0f;
+
+        float a[] = {1.0f, 2.0f, 2.0f, 3.0f};
+        float b[] = {1.0f, 3.0f, 2.0f, 4.0f};
+        float c[4];
+        float expected[] = {7.0f, 11.0f, 10.0f, 16.0f};
+
+        ssymm_(&side, &uplo, &m, &n, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
+        ASSERT_TRUE(compare_float_array(c, expected, 4, 1e-6f), "SSYMM result");
+    }
 }
 
 /* Test SYRK - Symmetric rank-k update */
@@ -170,6 +189,39 @@ static void test_syrk_operations(void) {
     }
 }
 
+/* Test SYR2K - Symmetric rank-2k update */
+static void test_syr2k_operations(void) {
+    TEST_SUITE("BLAS Level 3 - SYR2K (Symmetric Rank-2k Update)");
+
+    TEST_CASE("DSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C (upper triangular)");
+    {
+        int n = 2, k = 2, lda = 2, ldb = 2, ldc = 2;
+        char uplo = 'U', trans = 'N';
+        double alpha = 1.0, beta = 0.0;
+        double a[] = {1.0, 3.0, 2.0, 4.0};
+        double b[] = {5.0, 7.0, 6.0, 8.0};
+        double c[4] = {0.0, 0.0, 0.0, 0.0};
+        double expected[] = {34.0, 0.0, 62.0, 106.0};
+
+        dsyr2k_(&uplo, &trans, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
+        ASSERT_TRUE(compare_double_array(c, expected, 4, 1e-14), "DSYR2K result");
+    }
+
+    TEST_CASE("SSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C (upper triangular)");
+    {
+        int n = 2, k = 2, lda = 2, ldb = 2, ldc = 2;
+        char uplo = 'U', trans = 'N';
+        float alpha = 1.0f, beta = 0.0f;
+        float a[] = {1.0f, 3.0f, 2.0f, 4.0f};
+        float b[] = {5.0f, 7.0f, 6.0f, 8.0f};
+        float c[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        float expected[] = {34.0f, 0.0f, 62.0f, 106.0f};
+
+        ssyr2k_(&uplo, &trans, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
+        ASSERT_TRUE(compare_float_array(c, expected, 4, 1e-6f), "SSYR2K result");
+    }
+}
+
 /* Test TRMM - Triangular matrix-matrix multiplication */
 static void test_trmm_operations(void) {
     TEST_SUITE("BLAS Level 3 - TRMM (Triangular Matrix-Matrix)");
@@ -188,6 +240,19 @@ static void test_trmm_operations(void) {
 
         dtrmm_(&side, &uplo, &transa, &diag, &m, &n, &alpha, a, &lda, b, &ldb);
         ASSERT_TRUE(compare_double_array(b, expected, 4, 1e-14), "DTRMM result");
+    }
+
+    TEST_CASE("STRMM: B = alpha*A*B (upper triangular, left side)");
+    {
+        int m = 2, n = 2, lda = 2, ldb = 2;
+        char side = 'L', uplo = 'U', transa = 'N', diag = 'N';
+        float alpha = 1.0F;
+        float a[] = {1.0F, 0.0F, 2.0F, 3.0F};
+        float b[] = {1.0F, 2.0F, 3.0F, 4.0F};
+        float expected[] = {5.0F, 6.0F, 11.0F, 12.0F};
+
+        strmm_(&side, &uplo, &transa, &diag, &m, &n, &alpha, a, &lda, b, &ldb);
+        ASSERT_TRUE(compare_float_array(b, expected, 4, 1e-6F), "STRMM result");
     }
 }
 
@@ -210,6 +275,19 @@ static void test_trsm_operations(void) {
         dtrsm_(&side, &uplo, &transa, &diag, &m, &n, &alpha, a, &lda, b, &ldb);
         ASSERT_TRUE(compare_double_array(b, expected, 4, 1e-14), "DTRSM result");
     }
+
+    TEST_CASE("STRSM: Solve A*X = alpha*B (upper triangular, left side)");
+    {
+        int m = 2, n = 2, lda = 2, ldb = 2;
+        char side = 'L', uplo = 'U', transa = 'N', diag = 'N';
+        float alpha = 1.0F;
+        float a[] = {1.0F, 0.0F, 2.0F, 3.0F};
+        float b[] = {7.0F, 9.0F, 10.0F, 12.0F};
+        float expected[] = {1.0F, 3.0F, 2.0F, 4.0F};
+
+        strsm_(&side, &uplo, &transa, &diag, &m, &n, &alpha, a, &lda, b, &ldb);
+        ASSERT_TRUE(compare_float_array(b, expected, 4, 1e-6F), "STRSM result");
+    }
 }
 
 /* Main test function */
@@ -224,6 +302,7 @@ int main(int argc, char **argv) {
     test_gemm_operations();
     test_symm_operations();
     test_syrk_operations();
+    test_syr2k_operations();
     test_trmm_operations();
     test_trsm_operations();
     

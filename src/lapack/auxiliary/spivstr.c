@@ -27,5 +27,3 @@ LAPACK_AUX FBR_EXPORT void spivstr_(int *n, int *ipiv, int *perm, int *num_swaps
     }
   }
 }
-
-

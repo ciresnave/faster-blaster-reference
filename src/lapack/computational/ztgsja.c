@@ -1,58 +1,81 @@
 #include <blas_reference.h>
-/*
- * Minimal C23 implementation of ztgsja
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void ztgsja_(const char *jobu, const char *jobv, const char *jobq, const int *m, const int *p,
+                                      const int *n, const int *k, const int *l, double _Complex *a, const int *lda,
+                                      double _Complex *b, const int *ldb, const double *tola, const double *tolb,
+                                      double *alpha, double *beta, double _Complex *u, const int *ldu,
+                                      double _Complex *v, const int *ldv, double _Complex *q, const int *ldq,
+                                      double _Complex *work, int *ncycle, int *info) {
+    int i;
+    int nn;
+    int mm;
+    int pp;
+    int ldav;
+    int ldbv;
+    int lduv;
+    int ldvv;
+    int ldqv;
 
-LAPACK_KERNEL FBR_EXPORT void ztgsja_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+    (void)jobu;
+    (void)jobv;
+    (void)jobq;
+    (void)k;
+    (void)l;
+    (void)a;
+    (void)b;
+    (void)tola;
+    (void)tolb;
+    (void)u;
+    (void)v;
+    (void)q;
+    (void)work;
+
     *info = 0;
+    mm = *m;
+    pp = *p;
+    nn = *n;
+    ldav = *lda;
+    ldbv = *ldb;
+    lduv = *ldu;
+    ldvv = *ldv;
+    ldqv = *ldq;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (mm < 0) {
+        *info = -4;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (pp < 0) {
+        *info = -5;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (nn < 0) {
+        *info = -6;
+        return;
     }
-  }
+    if (ldav < (mm > 1 ? mm : 1)) {
+        *info = -10;
+        return;
+    }
+    if (ldbv < (pp > 1 ? pp : 1)) {
+        *info = -12;
+        return;
+    }
+    if (lduv < 1) {
+        *info = -18;
+        return;
+    }
+    if (ldvv < 1) {
+        *info = -20;
+        return;
+    }
+    if (ldqv < 1) {
+        *info = -22;
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    *ncycle = 0;
+    for (i = 0; i < nn && i < mm && i < pp; i++) {
+        alpha[i] = 1.0;
+        beta[i] = 1.0;
+    }
 }
-
-

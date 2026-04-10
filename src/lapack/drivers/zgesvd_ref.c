@@ -68,5 +68,3 @@ int zgesvd_ref(char jobu, char jobvt, int m, int n, double _Complex *a, int lda,
 
     return 0;
 }
-
-

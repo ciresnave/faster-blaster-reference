@@ -8,5 +8,3 @@ LAPACK_AUX FBR_EXPORT void dlantd_(char *norm, int *n, double *d) {
       nrmval = absval;
   }
 }
-
-

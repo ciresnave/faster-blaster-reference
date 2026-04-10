@@ -1,42 +1,30 @@
 /* Generate Givens */
 #include <blas_reference.h>
 
+extern void slartg_(float *f, float *g, float *cs, float *sn, float *r);
 
-/* SLARGV - Generate sequence of Givens rotations
-   N: Number of rotations
-   X: Array of x values
-   INCX: Increment for X
-   Y: Array of y values
-   INCY: Increment for Y
-   C: Output cosine values
-   INCC: Increment for C
-   S: Output sine values
-   INCS: Increment for S
-*/
-LAPACK_KERNEL FBR_EXPORT void slargv_(const int *n, float *x, const int *incx, float *y, const int *incy,
-             float *c, const int *incc, float *s, const int *incs) {
-  int n_val = *n;
-  int incx_val = *incx;
-  int incy_val = *incy;
-  int incc_val = *incc;
-  int incs_val = *incs;
+LAPACK_KERNEL FBR_EXPORT void slargv_(const int *n, float *x, const int *incx, float *y, const int *incy, float *c,
+                                      const int *incc, float *s, const int *incs) {
+    int ix = 0;
+    int iy = 0;
+    int ic = 0;
+    int is = 0;
 
-  for (int i = 0; i < n_val; i++) {
-    float xi = x[i * incx_val];
-    float yi = y[i * incy_val];
+    if (n == NULL || incx == NULL || incy == NULL || incc == NULL || incs == NULL) {
+        return;
+    }
 
-    float r = sqrtf(xi * xi + yi * yi);
-    float ci = xi / r;
-    float si = yi / r;
+    if (*n <= 0 || x == NULL || y == NULL || c == NULL || s == NULL) {
+        return;
+    }
 
-    c[i * incc_val] = ci;
-    s[i * incs_val] = si;
-
-    /* Update x[i] to r */
-    x[i * incx_val] = r;
-    /* y[i] becomes 0 */
-    y[i * incy_val] = 0.0f;
-  }
+    for (int i = 0; i < *n; ++i) {
+        float r = 0.0F;
+        slartg_(&x[ix], &y[iy], &c[ic], &s[is], &r);
+        x[ix] = r;
+        ix += *incx;
+        iy += *incy;
+        ic += *incc;
+        is += *incs;
+    }
 }
-
-

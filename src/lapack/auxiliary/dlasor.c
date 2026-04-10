@@ -23,5 +23,3 @@ LAPACK_AUX FBR_EXPORT void dlasor_(char *id, int *n, double *d, int *info) {
     }
   }
 }
-
-

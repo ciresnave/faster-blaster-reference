@@ -58,5 +58,3 @@ LAPACK_AUX FBR_EXPORT int ilaenv_(const int *ispec, const char *name, const char
     return 1;
   }
 }
-
-

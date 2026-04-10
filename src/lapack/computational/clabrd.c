@@ -1,13 +1,21 @@
 /* clabrd - Reduce first NB rows/columns of complex single matrix to bidiagonal form. */
+#include <stdint.h>
+
 #include <blas_reference.h>
 
-extern void clarfg_(int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *tau);
+extern void clarfg_(const int *n, float _Complex *alpha, float _Complex *x, const int *incx, float _Complex *tau);
 
 FBR_EXPORT void clabrd_(int *m, int *n, int *nb, float _Complex *a, int *lda, float *d, float *e, float _Complex *tauq,
                         float _Complex *taup, float _Complex *x, int *ldx, float _Complex *y, int *ldy) {
+    if (!m || !n || !nb || !a || !lda || !d || !e || !tauq || !taup || !x || !ldx || !y || !ldy)
+        return;
     int mm = *m, nn = *n, nb_ = *nb, la = *lda, lxx = *ldx, lyy = *ldy;
     if (mm <= 0 || nn <= 0 || nb_ <= 0)
         return;
+    if (la < ((mm > 0) ? mm : 1) || lxx < ((mm > 0) ? mm : 1) || lyy < ((nn > 0) ? nn : 1))
+        return;
+    if (nb_ > ((mm < nn) ? mm : nn))
+        nb_ = (mm < nn) ? mm : nn;
 
     for (int i = 0; i < nb_; i++) {
         for (int l = 0; l < i; l++) {
@@ -56,16 +64,11 @@ FBR_EXPORT void clabrd_(int *m, int *n, int *nb, float _Complex *a, int *lda, fl
                 float _Complex dot = 0.0f;
                 for (int j = i + 1; j < nn; j++)
                     dot += a[r + j * la] * conjf(a[i + j * la]);
-                x[r + i * lxx] = tauq[i] * dot;
+                x[r + i * lxx] = taup[i] * dot;
             }
             a[i + (i + 1) * la] = (float _Complex)e[i];
         } else {
             taup[i] = 0.0f;
         }
     }
-}
-
-FBR_EXPORT void clabrd(int *m, int *n, int *nb, float _Complex *a, int *lda, float *d, float *e, float _Complex *tauq,
-                       float _Complex *taup, float _Complex *x, int *ldx, float _Complex *y, int *ldy) {
-    clabrd_(m, n, nb, a, lda, d, e, tauq, taup, x, ldx, y, ldy);
 }

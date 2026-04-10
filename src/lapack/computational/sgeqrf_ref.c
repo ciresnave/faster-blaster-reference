@@ -71,5 +71,3 @@ int sgeqrf_ref(int m, int n, float *a, int lda, float *tau) {
     
     return 0;  /* Success */
 }
-
-

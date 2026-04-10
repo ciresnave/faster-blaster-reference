@@ -12,7 +12,11 @@
 void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int incv,
                float _Complex tau, float _Complex *c, int ldc) {
     (void)trans;  /* Not used in this implementation */
-    
+
+    if (m <= 0 || n <= 0 || v == NULL || c == NULL) {
+        return;
+    }
+
     float tau_abs = sqrtf(((__real__ tau) * (__real__ tau)) + ((__imag__ tau) * (__imag__ tau)));
     if (tau_abs < 1e-6F) {
         return;  /* H = I, nothing to do */
@@ -133,5 +137,17 @@ void clarf_ref(char side, char trans, int m, int n, const float _Complex *v, int
 FBR_EXPORT void clarf_(char *side, char *trans, int *m, int *n,
             float _Complex *v, int *incv,
             float _Complex *tau, float _Complex *c, int *ldc) {
+    if (!side || !trans || !m || !n || !incv || !tau || !ldc) {
+        return;
+    }
+
+    if (*m <= 0 || *n <= 0) {
+        return;
+    }
+
+    if (!v || !c) {
+        return;
+    }
+
     clarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);
 }

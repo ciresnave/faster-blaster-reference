@@ -1,74 +1,221 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <stddef.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void chegvd_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                    float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                    int *iwork, int *liwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float _Complex make_cf(float real_part, float imag_part) {
+    return csetf(real_part, imag_part);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void multiply_hermitian_vector(const float _Complex *a, int n, int lda, const float _Complex *vector,
+                                      float _Complex *result) {
+    int row;
 
-typedef float _Complex float_complex;
+    for (row = 0; row < n; row++) {
+        float _Complex accum = csetf(0.0F, 0.0F);
+        int col;
 
-typedef double _Complex double_complex;
+        for (col = 0; col < n; col++) {
+            accum += a[row + (col * lda)] * vector[col];
+        }
+        result[row] = accum;
+    }
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static void assert_b_column_normalized(const float _Complex *b, int n, int ldb, const float _Complex *vectors, int ldv,
+                                       int column, const char *label) {
+    float _Complex b_times_v[3] = {0};
+    float _Complex inner = csetf(0.0F, 0.0F);
+    char real_message[128];
+    char imag_message[128];
+    int row;
 
-extern void chegvd_(int *itype, const char *jobz, const char *uplo,
-    int *n, float _Complex *a, int *lda, float _Complex *b, int *ldb,
-    float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork,
-    int *iwork, int *liwork, int *info);
+    multiply_hermitian_vector(b, n, ldb, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conjf(vectors[row + (column * ldv)]) * b_times_v[row];
+    }
 
-int main() {
-    static int itype[2001] = {0};
-    static const char jobz[2001] = {0};
-    static const char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static float _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static float _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static float w[2001] = {0};
-    static float _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static float rwork[2001] = {0};
-    static int lrwork[2001] = {0};
-    static int iwork[2001] = {0};
-    static int liwork[2001] = {0};
-    static int info[2001] = {0};
-    chegvd_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, lrwork, iwork, liwork, info);
-    printf("chegvd passed\n");
-    return 0;
+    snprintf(real_message, sizeof(real_message), "%s column %d real", label, column);
+    snprintf(imag_message, sizeof(imag_message), "%s column %d imag", label, column);
+    ASSERT_EQ_FLT(__real__ inner, 1.0F, 4.0E-4F, real_message);
+    ASSERT_EQ_FLT(__imag__ inner, 0.0F, 4.0E-4F, imag_message);
+}
+
+static void assert_b_columns_orthogonal(const float _Complex *b, int n, int ldb, const float _Complex *vectors, int ldv,
+                                        int left_col, int right_col, const char *label) {
+    float _Complex b_times_v[3] = {0};
+    float _Complex inner = csetf(0.0F, 0.0F);
+    char real_message[128];
+    char imag_message[128];
+    int row;
+
+    multiply_hermitian_vector(b, n, ldb, vectors + ((ptrdiff_t)right_col * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conjf(vectors[row + (left_col * ldv)]) * b_times_v[row];
+    }
+
+    snprintf(real_message, sizeof(real_message), "%s columns %d and %d real", label, left_col, right_col);
+    snprintf(imag_message, sizeof(imag_message), "%s columns %d and %d imag", label, left_col, right_col);
+    ASSERT_EQ_FLT(__real__ inner, 0.0F, 4.0E-4F, real_message);
+    ASSERT_EQ_FLT(__imag__ inner, 0.0F, 4.0E-4F, imag_message);
+}
+
+static void assert_generalized_residual(const float _Complex *a, const float _Complex *b, int n, int lda,
+                                        const float _Complex *vectors, int ldv, int column, float eigenvalue,
+                                        const char *label) {
+    float _Complex a_times_v[3] = {0};
+    float _Complex b_times_v[3] = {0};
+    int row;
+
+    multiply_hermitian_vector(a, n, lda, vectors + ((ptrdiff_t)column * ldv), a_times_v);
+    multiply_hermitian_vector(b, n, lda, vectors + ((ptrdiff_t)column * ldv), b_times_v);
+    for (row = 0; row < n; row++) {
+        char real_message[128];
+        char imag_message[128];
+        float _Complex residual = a_times_v[row] - (eigenvalue * b_times_v[row]);
+
+        snprintf(real_message, sizeof(real_message), "%s residual row %d col %d real", label, row, column);
+        snprintf(imag_message, sizeof(imag_message), "%s residual row %d col %d imag", label, row, column);
+        ASSERT_EQ_FLT(__real__ residual, 0.0F, 5.0E-4F, real_message);
+        ASSERT_EQ_FLT(__imag__ residual, 0.0F, 5.0E-4F, imag_message);
+    }
+}
+
+static void test_chegvd_basic(void) {
+    TEST_SUITE("chegvd_ basic");
+
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        float _Complex a[4] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(4.0F, 0.0F)};
+        int lda = 2;
+        float _Complex b[4] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldb = 2;
+        float w[2] = {0.0F};
+        float _Complex work[32] = {0};
+        int lwork = 32;
+        float rwork[32] = {0.0F};
+        int lrwork = 32;
+        int iwork[32] = {0};
+        int liwork = 32;
+        int info = 0;
+
+        chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -1, "chegvd invalid itype");
+    }
+
+    TEST_CASE("Insufficient work returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        float _Complex a[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        int lda = 3;
+        float _Complex b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldb = 3;
+        float w[3] = {0.0F};
+        float _Complex work[5] = {0};
+        int lwork = 5;
+        float rwork[32] = {0.0F};
+        int lrwork = 32;
+        int iwork[32] = {0};
+        int liwork = 32;
+        int info = 0;
+
+        chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -9, "chegvd insufficient work");
+    }
+
+    TEST_CASE("All eigenvalues are returned in ascending order");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        float _Complex a[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        int lda = 3;
+        float _Complex b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldb = 3;
+        float w[3] = {0.0F};
+        float _Complex work[64] = {0};
+        int lwork = 64;
+        float rwork[32] = {0.0F};
+        int lrwork = 32;
+        int iwork[32] = {0};
+        int liwork = 32;
+        int info = 0;
+
+        chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegvd eigenvalue solve info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "chegvd eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chegvd eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chegvd eigenvalue 2");
+    }
+
+    TEST_CASE("Eigenvectors are B-orthonormal and satisfy the generalized residual");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'L';
+        int n = 3;
+        float _Complex original_a[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                        make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                        make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        float _Complex original_b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                        make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                        make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        float _Complex a[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        int lda = 3;
+        float _Complex b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldb = 3;
+        float w[3] = {0.0F};
+        float _Complex work[64] = {0};
+        int lwork = 64;
+        float rwork[32] = {0.0F};
+        int lrwork = 32;
+        int iwork[32] = {0};
+        int liwork = 32;
+        int info = 0;
+
+        chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegvd vector solve info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "chegvd vector eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chegvd vector eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chegvd vector eigenvalue 2");
+        assert_b_column_normalized(original_b, n, ldb, a, lda, 0, "chegvd vectors");
+        assert_b_column_normalized(original_b, n, ldb, a, lda, 1, "chegvd vectors");
+        assert_b_column_normalized(original_b, n, ldb, a, lda, 2, "chegvd vectors");
+        assert_b_columns_orthogonal(original_b, n, ldb, a, lda, 0, 1, "chegvd vectors");
+        assert_b_columns_orthogonal(original_b, n, ldb, a, lda, 0, 2, "chegvd vectors");
+        assert_b_columns_orthogonal(original_b, n, ldb, a, lda, 1, 2, "chegvd vectors");
+        assert_generalized_residual(original_a, original_b, n, lda, a, lda, 0, w[0], "chegvd vectors");
+        assert_generalized_residual(original_a, original_b, n, lda, a, lda, 1, w[1], "chegvd vectors");
+        assert_generalized_residual(original_a, original_b, n, lda, a, lda, 2, w[2], "chegvd vectors");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_chegvd_basic();
+    print_test_summary("chegvd_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

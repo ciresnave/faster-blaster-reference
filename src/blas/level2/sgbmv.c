@@ -1,83 +1,80 @@
-﻿/**
-#include "blas_complex.h"
- * @file sgbmv.c
- * @brief Reference implementation of SGBMV (General banded matrix-vector multiply)
- *
- * SGBMV: y := alpha*A*x + beta*y
- * where A is m-by-n banded matrix stored in compact form
- */
-#include <blas_reference.h>
-void sgbmv_ref(char trans, int m, int n, int kl, int ku, float alpha,
-               const float *A, int lda, const float *x, int incx,
+﻿#include <blas_reference.h>
+
+void sgbmv_ref(char trans, int m, int n, int kl, int ku, float alpha, const float *a, int lda, const float *x, int incx,
                float beta, float *y, int incy) {
-    
-    if (m <= 0 || n <= 0 || (alpha == 0.0f && beta == 1.0f)) return;
-    
-    int is_notrans = (trans == 'N' || trans == 'n');
-    
-    if (is_notrans) {
-        /* y := alpha*A*x + beta*y */
-        int nrow = m;
-        int ncol = n;
-        
-        /* Scale y */
-        if (beta != 1.0f) {
-            int iy = (beta == 0.0f) ? 0 : (incy > 0 ? 0 : (nrow - 1) * (-incy));
-            if (beta == 0.0f) {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] = 0.0f;
-                    iy += incy;
-                }
-            } else {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] *= beta;
-                    iy += incy;
-                }
-            }
+    int transpose;
+    int len_x;
+    int len_y;
+    int x_start;
+    int y_start;
+    int y_index;
+
+    if (m <= 0 || n <= 0 || incx == 0 || incy == 0) {
+        return;
+    }
+
+    transpose = (trans == 'T' || trans == 't');
+    len_x = transpose ? m : n;
+    len_y = transpose ? n : m;
+    x_start = (incx > 0) ? 0 : (1 - len_x) * incx;
+    y_start = (incy > 0) ? 0 : (1 - len_y) * incy;
+
+    y_index = y_start;
+    if (beta == 0.0F) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] = 0.0F;
+            y_index += incy;
         }
-        
-        /* Matrix-vector product */
-        for (int j = 0; j < ncol; j++) {
-            float xj = alpha * x[j * incx];
-            int k_start = (j - ku < 0) ? 0 : j - ku;
-            int k_end = (j + kl >= nrow) ? nrow : j + kl + 1;
-            
-            for (int i = k_start; i < k_end; i++) {
-                /* A[i,j] stored at A[ku + i - j + j*lda] */
-                int idx = ku + i - j + j * lda;
-                y[i * incy] += xj * A[idx];
+    } else if (beta != 1.0F) {
+        for (int i = 0; i < len_y; ++i) {
+            y[y_index] *= beta;
+            y_index += incy;
+        }
+    }
+
+    if (alpha == 0.0F) {
+        return;
+    }
+
+    if (!transpose) {
+        y_index = y_start;
+        for (int row = 0; row < m; ++row) {
+            float sum = 0.0F;
+            int col_begin = (row - kl > 0) ? (row - kl) : 0;
+            int col_end = (row + ku < n) ? (row + ku) : (n - 1);
+            int x_index = x_start + (col_begin * incx);
+
+            for (int col = col_begin; col <= col_end; ++col) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    sum += a[band_row + (col * lda)] * x[x_index];
+                }
+                x_index += incx;
             }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
         }
     } else {
-        /* y := alpha*A^T*x + beta*y (or A^H for complex) */
-        int nrow = n;
-        int ncol = m;
-        
-        if (beta != 1.0f) {
-            int iy = (incy > 0 ? 0 : (nrow - 1) * (-incy));
-            if (beta == 0.0f) {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] = 0.0f;
-                    iy += incy;
+        y_index = y_start;
+        for (int col = 0; col < n; ++col) {
+            float sum = 0.0F;
+            int row_begin = (col - ku > 0) ? (col - ku) : 0;
+            int row_end = (col + kl < m) ? (col + kl) : (m - 1);
+            int x_index = x_start + (row_begin * incx);
+
+            for (int row = row_begin; row <= row_end; ++row) {
+                int band_row = ku + row - col;
+
+                if (band_row >= 0 && band_row < lda) {
+                    sum += a[band_row + (col * lda)] * x[x_index];
                 }
-            } else {
-                for (int i = 0; i < nrow; i++) {
-                    y[iy] *= beta;
-                    iy += incy;
-                }
+                x_index += incx;
             }
-        }
-        
-        for (int i = 0; i < ncol; i++) {
-            float xi = alpha * x[i * incx];
-            int k_start = (i - kl < 0) ? 0 : i - kl;
-            int k_end = (i + ku >= nrow) ? nrow : i + ku + 1;
-            
-            for (int j = k_start; j < k_end; j++) {
-                int idx = ku + i - j + j * lda;
-                y[j * incy] += xi * A[idx];
-            }
+
+            y[y_index] += alpha * sum;
+            y_index += incy;
         }
     }
 }
-

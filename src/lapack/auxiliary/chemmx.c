@@ -116,5 +116,3 @@ LAPACK_AUX FBR_EXPORT void chemmx_(char *side, char *uplo, int *m, int *n, float
     }
   }
 }
-
-

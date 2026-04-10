@@ -103,5 +103,3 @@ int ssyevx_ref(char jobz, char range, char uplo, int n, float *a, int lda, float
 
     return 0;
 }
-
-

@@ -135,33 +135,6 @@ FBR_EXPORT void sgesv_(int *n, int *nrhs, float *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT int cblas_sgesv(int layout, int n, int nrhs, float *a, int lda, int *ipiv, float *b, int ldb) {
-    (void)layout;
-    float *ac = (float *)malloc((size_t)n * n * sizeof(float));
-    float *bc = (float *)malloc((size_t)n * nrhs * sizeof(float));
-    if (!ac || !bc) {
-        free(ac);
-        free(bc);
-        return -999;
-    }
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
-            ac[i + (size_t)j * n] = a[(size_t)i * lda + j];
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < nrhs; j++)
-            bc[i + (size_t)j * n] = b[(size_t)i * ldb + j];
-    int info = 0;
-    sgesv_(&n, &nrhs, ac, &n, ipiv, bc, &n, &info);
-    if (info == 0) {
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < nrhs; j++)
-                b[(size_t)i * ldb + j] = bc[i + (size_t)j * n];
-    }
-    free(ac);
-    free(bc);
-    return info;
-}
-
 /* ========================================================================= */
 /* DGESV - LAPACK: General Linear System Solve (Double Precision)           */
 /* ========================================================================= */
@@ -283,33 +256,6 @@ FBR_EXPORT void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT int cblas_dgesv(int layout, int n, int nrhs, double *a, int lda, int *ipiv, double *b, int ldb) {
-    (void)layout;
-    double *ac = (double *)malloc((size_t)n * n * sizeof(double));
-    double *bc = (double *)malloc((size_t)n * nrhs * sizeof(double));
-    if (!ac || !bc) {
-        free(ac);
-        free(bc);
-        return -999;
-    }
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
-            ac[i + (size_t)j * n] = a[(size_t)i * lda + j];
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < nrhs; j++)
-            bc[i + (size_t)j * n] = b[(size_t)i * ldb + j];
-    int info = 0;
-    dgesv_(&n, &nrhs, ac, &n, ipiv, bc, &n, &info);
-    if (info == 0) {
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < nrhs; j++)
-                b[(size_t)i * ldb + j] = bc[i + (size_t)j * n];
-    }
-    free(ac);
-    free(bc);
-    return info;
-}
-
 /* ========================================================================= */
 /* CGESV - LAPACK: General Linear System Solve (Complex Single)             */
 /* ========================================================================= */
@@ -332,11 +278,6 @@ FBR_EXPORT void cgesv_(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv
 
     const char trans = 'N';
     cgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
-}
-
-FBR_EXPORT void cgesv(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
-           float _Complex *b, int *ldb, int *info) {
-    cgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 /* ========================================================================= */
@@ -363,12 +304,6 @@ FBR_EXPORT void zgesv_(int *n, int *nrhs, double _Complex *a, int *lda, int *ipi
     zgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
-FBR_EXPORT void zgesv(int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv,
-           double _Complex *b, int *ldb, int *info) {
-    zgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-}
-
-
 /* ========================================================================= */
 /* SGESVX - LAPACK: General Expert Solve - Phase 5b                         */
 
@@ -383,18 +318,3 @@ FBR_EXPORT void zgesv(int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv
 
 /* ========================================================================= */
 /* Mixed-Precision Variants - Phase 5b                                      */
-
-
-/* dgesv: no-underscore C alias for Fortran-convention dgesv_ */
-void dgesv(int *n, int *nrhs, double *a, int *lda, int *ipiv,
-            double *b, int *ldb, int *info) {
-    dgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-}
-
-/* sgesv: no-underscore C alias for Fortran-convention sgesv_ */
-void sgesv(int *n, int *nrhs, float *a, int *lda, int *ipiv,
-            float *b, int *ldb, int *info) {
-    sgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-}
-
-

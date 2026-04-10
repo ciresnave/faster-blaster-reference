@@ -97,5 +97,3 @@ int dsytri_ref(const char *uplo, int n, double *a, int lda, const int *ipiv, dou
     
     return 0;
 }
-
-

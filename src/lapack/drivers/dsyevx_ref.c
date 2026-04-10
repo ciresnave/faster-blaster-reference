@@ -103,5 +103,3 @@ int dsyevx_ref(char jobz, char range, char uplo, int n, double *a, int lda, doub
 
     return 0;
 }
-
-

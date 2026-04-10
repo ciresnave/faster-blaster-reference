@@ -243,22 +243,3 @@ FBR_EXPORT void dgbsvx_(char *fact, char *trans, int *n, int *kl, int *ku, int *
 /* ============================================================================
  * SGTSVX/DGTSVX/CGTSVX/ZGTSVX - Expert tridiagonal solvers (STUBS)
  * ============================================================================ */
-
-
-/* cgbsvx: no-underscore C alias for Fortran-convention cgbsvx_ */
-
-
-/* cgtsv: no-underscore C alias for Fortran-convention cgtsv_ */
-
-
-/* cgtsvx: no-underscore C alias for Fortran-convention cgtsvx_ */
-
-
-/* zgbsvx: no-underscore C alias for Fortran-convention zgbsvx_ */
-
-
-/* zgtsv: no-underscore C alias for Fortran-convention zgtsv_ */
-
-
-/* zgtsvx: no-underscore C alias for Fortran-convention zgtsvx_ */
-

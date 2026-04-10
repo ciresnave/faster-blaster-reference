@@ -8,8 +8,3 @@ LAPACK_AUX FBR_EXPORT void sscal_(int *n, float *alpha, float *x, int *incx) {
     cblas_sscal(*n, *alpha, x, *incx);
 }
 
-FBR_EXPORT void sscal(int *n, float *alpha, float *x, int *incx) {
-    sscal_(n, alpha, x, incx);
-}
-
-

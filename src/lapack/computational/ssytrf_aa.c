@@ -143,8 +143,3 @@ LAPACK_KERNEL FBR_EXPORT void ssytrf_aa_(const char *uplo, const int *n, float *
   }
 }
 
-/* ssytrf_aa: no-underscore C alias for Fortran-convention ssytrf_aa_ */
-FBR_EXPORT void ssytrf_aa(const char *uplo, const int *n, float *a, const int *lda,
-                int *ipiv, float *work, const int *lwork, int *info) {
-    ssytrf_aa_(uplo, n, a, lda, ipiv, work, lwork, info);
-}

@@ -67,5 +67,3 @@ int dgerqf_ref(int m, int n, double *a, int lda, double *tau) {
     free(work);
     return 0;
 }
-
-

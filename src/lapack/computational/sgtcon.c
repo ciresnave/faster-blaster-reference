@@ -51,5 +51,3 @@ LAPACK_KERNEL FBR_EXPORT void sgtcon_(const char *norm, const int *n, const floa
     *rcond = 1e-10f;
   }
 }
-
-

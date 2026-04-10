@@ -44,5 +44,3 @@ LAPACK_KERNEL FBR_EXPORT void dstev3_(const int *n, double *d, double *e, double
     }
   }
 }
-
-

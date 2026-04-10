@@ -23,5 +23,3 @@ LAPACK_AUX FBR_EXPORT void spivot_(int *n, float *a, int *lda, int *ipiv) {
     }
   }
 }
-
-

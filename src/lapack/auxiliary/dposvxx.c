@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* > \brief <b> DPOSVXX computes the solution to system of linear equations A * X = B for PO matrices</b> */
 
 /*  =========== DOCUMENTATION =========== */

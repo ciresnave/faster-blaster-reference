@@ -69,5 +69,3 @@ LAPACK_AUX FBR_EXPORT void slarzt_(char *direct, char *storev, int *n, int *k, f
     }
   }
 }
-
-

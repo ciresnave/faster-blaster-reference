@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void slahq_(int *n, float *tau, float *cs, float *work,
   }
   *info = 0;
 }
-
-

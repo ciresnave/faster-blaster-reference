@@ -46,5 +46,3 @@ LAPACK_AUX FBR_EXPORT void slarrk_(int *n, int *kl, int *ku, float *gl, float *g
   *w = (left + right) * 0.5f;
   *werr = (right - left) * 0.5f;
 }
-
-

@@ -107,5 +107,3 @@ int zheevx_ref(char jobz, char range, char uplo, int n, double _Complex *a, int 
 
     return 0;
 }
-
-

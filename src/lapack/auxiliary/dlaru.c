@@ -6,5 +6,3 @@ LAPACK_AUX FBR_EXPORT void dlaru_(int *iseed, double *x) {
   iseed[0] = (iseed[0] * 16807) % 2147483647;
   *x = iseed[0] / 2147483647.0;
 }
-
-

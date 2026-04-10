@@ -35,5 +35,3 @@ LAPACK_AUX FBR_EXPORT void slaks2_(int *n, float *a, int *lda, float *b, float *
   // Choose eigenvalue closer to a22
   *shift = (fabsf(lambda1 - a22) < fabsf(lambda2 - a22)) ? lambda1 : lambda2;
 }
-
-

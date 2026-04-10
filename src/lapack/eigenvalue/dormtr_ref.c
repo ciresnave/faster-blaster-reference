@@ -125,5 +125,3 @@ int dormtr_ref(char side, char uplo, char trans, int m, int n, double *a, int ld
 
     return 0;
 }
-
-

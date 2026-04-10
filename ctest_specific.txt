@@ -1,0 +1,32 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+      Start 1033: test_ctgevc_basic
+ 1/12 Test #1033: test_ctgevc_basic ................   Passed    0.01 sec
+      Start 1034: test_ctgexc_basic
+ 2/12 Test #1034: test_ctgexc_basic ................   Passed    0.01 sec
+      Start 1036: test_ctgsy2_basic
+ 3/12 Test #1036: test_ctgsy2_basic ................   Passed    0.01 sec
+      Start 1303: test_dtgevc_basic
+ 4/12 Test #1303: test_dtgevc_basic ................   Passed    0.01 sec
+      Start 1304: test_dtgexc_basic
+ 5/12 Test #1304: test_dtgexc_basic ................   Passed    0.01 sec
+      Start 1306: test_dtgsy2_basic
+ 6/12 Test #1306: test_dtgsy2_basic ................   Passed    0.01 sec
+      Start 1558: test_stgevc_basic
+ 7/12 Test #1558: test_stgevc_basic ................   Passed    0.01 sec
+      Start 1559: test_stgexc_basic
+ 8/12 Test #1559: test_stgexc_basic ................   Passed    0.01 sec
+      Start 1561: test_stgsy2_basic
+ 9/12 Test #1561: test_stgsy2_basic ................   Passed    0.02 sec
+      Start 1700: test_ztgevc_basic
+10/12 Test #1700: test_ztgevc_basic ................   Passed    0.01 sec
+      Start 1701: test_ztgexc_basic
+11/12 Test #1701: test_ztgexc_basic ................   Passed    0.01 sec
+      Start 1703: test_ztgsy2_basic
+12/12 Test #1703: test_ztgsy2_basic ................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+lapack_computational    =   0.15 sec*proc (12 tests)
+
+Total Test time (real) =   0.24 sec

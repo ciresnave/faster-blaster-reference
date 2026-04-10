@@ -1,51 +1,69 @@
-/* Test for corgbr_ - smoke test */
+/* Test for cungbr_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void corgbr_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void cungbr_(char *vect, int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau,
+                    float _Complex *work, int *lwork, int *info);
 
 static void test_corgbr_basic(void) {
-    TEST_SUITE("corgbr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_SUITE("cungbr_ basic");
+    TEST_CASE("rejects invalid vect");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        corgbr_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "corgbr_ smoke test");
+        char vect = 'X';
+        int m = 2;
+        int n = 2;
+        int k = 0;
+        float _Complex a[4] = {0.0f};
+        int lda = 2;
+        float _Complex tau[1] = {0.0f};
+        float _Complex work[1] = {0.0f};
+        int lwork = 1;
+        int info = 0;
+        cungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -1, "cungbr_: invalid vect reports info=-1");
+    }
+
+    TEST_CASE("workspace query returns positive size");
+    {
+        char vect = 'Q';
+        int m = 2;
+        int n = 2;
+        int k = 0;
+        float _Complex a[4] = {0.0f};
+        int lda = 2;
+        float _Complex tau[1] = {0.0f};
+        float _Complex work[1] = {0.0f};
+        int lwork = -1;
+        int info = 0;
+        cungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "cungbr_: workspace query returns info=0");
+        ASSERT_TRUE(crealf(work[0]) >= 1.0f, "cungbr_: workspace query returns positive work size");
+    }
+
+    TEST_CASE("generates identity for zero-reflector Q case");
+    {
+        char vect = 'Q';
+        int m = 2;
+        int n = 2;
+        int k = 0;
+        float _Complex a[4] = {1.0f + 2.0f * _Complex_I, 3.0f + 4.0f * _Complex_I, 5.0f + 6.0f * _Complex_I,
+                               7.0f + 8.0f * _Complex_I};
+        int lda = 2;
+        float _Complex tau[1] = {0.0f};
+        float _Complex work[2] = {0.0f, 0.0f};
+        int lwork = 2;
+        int info = 0;
+        cungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "cungbr_: zero-reflector Q returns info=0");
+        ASSERT_EQ_FLT(crealf(a[0]), 1.0f, 1e-6f, "cungbr_: Q(1,1).real=1");
+        ASSERT_EQ_FLT(cimagf(a[0]), 0.0f, 1e-6f, "cungbr_: Q(1,1).imag=0");
+        ASSERT_EQ_FLT(crealf(a[3]), 1.0f, 1e-6f, "cungbr_: Q(2,2).real=1");
+        ASSERT_EQ_FLT(cimagf(a[3]), 0.0f, 1e-6f, "cungbr_: Q(2,2).imag=0");
     }
 }
 
 int main(void) {
     srand(42);
     test_corgbr_basic();
-    print_test_summary("corgbr_");
+    print_test_summary("cungbr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

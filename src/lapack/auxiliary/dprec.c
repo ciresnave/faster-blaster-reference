@@ -16,5 +16,3 @@ LAPACK_AUX FBR_EXPORT void dprec_(double *anorm, double *bnorm, double *xnorm,
     *prec = (*bnorm > 0.0) ? (num / *bnorm) : eps;
   }
 }
-
-

@@ -142,5 +142,3 @@ void ssytrd_ref(char uplo, int n, float *a, int lda, float *d, float *e, float *
 
     return;
 }
-
-

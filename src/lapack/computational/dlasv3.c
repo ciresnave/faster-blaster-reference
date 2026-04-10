@@ -65,5 +65,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasv3_(double *f, double *g, double *h, double *s
     *ssmin = 0.0;
   }
 }
-
-

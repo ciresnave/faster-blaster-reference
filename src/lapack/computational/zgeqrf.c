@@ -49,9 +49,3 @@ FBR_EXPORT void zgeqrf_(int *m, int *n, double _Complex *a, int *lda,
         }
     }
 }
-
-FBR_EXPORT void zgeqrf(int *m, int *n, double _Complex *a, int *lda,
-             double _Complex *tau, double _Complex *work, int *lwork, int *info) {
-    zgeqrf_(m, n, a, lda, tau, work, lwork, info);
-}
-

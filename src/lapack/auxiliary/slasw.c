@@ -20,5 +20,3 @@ LAPACK_AUX FBR_EXPORT void slasw_(int *n, float *a, int *lda, int *k1, int *k2) 
     a[i2 + j * (*lda)] = temp;
   }
 }
-
-

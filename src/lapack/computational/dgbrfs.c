@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dgbrfs_(const char *trans, int *n, int *kl, int *k
     berr[i] = 1.0e-16;
   }
 }
-
-

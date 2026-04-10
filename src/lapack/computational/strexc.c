@@ -102,5 +102,3 @@ LAPACK_KERNEL FBR_EXPORT void strexc_(const char *compq, const int *n, float *t,
   *ifst = ifst_val + 1; /* Convert back to 1-based */
   *ilst = ilst_val + 1;
 }
-
-

@@ -30,5 +30,3 @@ LAPACK_KERNEL FBR_EXPORT void sgesveq_(int *m, int *n, float *a, int *lda, float
     }
   }
 }
-
-

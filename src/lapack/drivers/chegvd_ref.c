@@ -83,5 +83,3 @@ int chegvd_ref(int itype, char jobz, char uplo, int n, float _Complex *a, int ld
 
     return 0;
 }
-
-

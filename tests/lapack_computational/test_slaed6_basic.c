@@ -1,33 +1,76 @@
-/* Test for slaed6_ - smoke test */
+/* Focused tests for slaed6_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slaed6_(int *kniter, int *orgati, float *rho, float *d, float *z, float *finit, float *tau, int *info);
 
 static void test_slaed6_basic(void) {
     TEST_SUITE("slaed6_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid KNITER");
     {
-    int _p_kniter = 0;
-    int _p_orgati = 0;
-    static float _buf_rho[4] = {0.0f};
-    static float _buf_d[4] = {0.0f};
-    static float _buf_z[4] = {0.0f};
-    static float _buf_finit[4] = {0.0f};
-    static float _buf_tau[4] = {0.0f};
-    int _p_info = 0;
-        slaed6_(
-        &_p_kniter,
-        &_p_orgati,
-        _buf_rho,
-        _buf_d,
-        _buf_z,
-        _buf_finit,
-        _buf_tau,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slaed6_ smoke test");
+        int kniter = -1;
+        int orgati = 0;
+        float rho = 1.0F;
+        float d[3] = {-1.0F, 1.0F, 3.0F};
+        float z[3] = {1.0F, 0.0F, 0.0F};
+        float finit = 0.0F;
+        float tau = 0.0F;
+        int info = 0;
+
+        slaed6_(&kniter, &orgati, &rho, d, z, &finit, &tau, &info);
+
+        ASSERT_EQ_INT(info, -1, "slaed6 invalid kniter");
+    }
+
+    TEST_CASE("Rejects negative RHO");
+    {
+        int kniter = 2;
+        int orgati = 0;
+        float rho = -1.0F;
+        float d[3] = {-1.0F, 1.0F, 3.0F};
+        float z[3] = {1.0F, 0.0F, 0.0F};
+        float finit = 0.0F;
+        float tau = 0.0F;
+        int info = 0;
+
+        slaed6_(&kniter, &orgati, &rho, d, z, &finit, &tau, &info);
+
+        ASSERT_EQ_INT(info, -3, "slaed6 negative rho");
+    }
+
+    TEST_CASE("Finds the root between d1 and d2 when ORGATI is false");
+    {
+        int kniter = 2;
+        int orgati = 0;
+        float rho = 1.0F;
+        float d[3] = {-1.0F, 1.0F, 3.0F};
+        float z[3] = {1.0F, 0.0F, 0.0F};
+        float finit = 0.5F;
+        float tau = 0.0F;
+        int info = 0;
+
+        slaed6_(&kniter, &orgati, &rho, d, z, &finit, &tau, &info);
+
+        ASSERT_EQ_INT(info, 0, "slaed6 lower interval info");
+        ASSERT_EQ_FLT(tau, 0.0F, 1.0e-4F, "slaed6 lower interval root");
+    }
+
+    TEST_CASE("Finds the root between d2 and d3 when ORGATI is true");
+    {
+        int kniter = 2;
+        int orgati = 1;
+        float rho = 1.0F;
+        float d[3] = {-1.0F, 1.0F, 3.0F};
+        float z[3] = {0.0F, 1.0F, 0.0F};
+        float finit = -0.5F;
+        float tau = 0.0F;
+        int info = 0;
+
+        slaed6_(&kniter, &orgati, &rho, d, z, &finit, &tau, &info);
+
+        ASSERT_EQ_INT(info, 0, "slaed6 upper interval info");
+        ASSERT_EQ_FLT(tau, 2.0F, 1.0e-4F, "slaed6 upper interval root");
     }
 }
 

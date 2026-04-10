@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void chqr_(char *jobvl, char *jobvr, int *n, float_comp
   if (info)
     *info = 0;
 }
-
-

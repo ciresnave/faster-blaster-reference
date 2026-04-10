@@ -17,13 +17,20 @@ static inline double_complex cmul_d(double_complex a, double_complex b) {
  * Complex double precision Symmetric rank-1 update
  */
 void zsyr_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *A, int lda) {
-    
-    if (n <= 0) return;
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) return;
-    
+    int x_start;
+
+    if (n <= 0)
+        return;
+    if (incx == 0)
+        return;
+    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)
+        return;
+
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
     if (uplo == 'U' || uplo == 'u') {
         /* Upper triangle: i <= j */
-        int ix = 0;
+        int ix = x_start;
         for (int i = 0; i < n; i++) {
             double_complex xi = x[ix];
             int jx = ix;
@@ -37,10 +44,10 @@ void zsyr_ref(char uplo, int n, double_complex alpha, const double_complex *x, i
         }
     } else {
         /* Lower triangle: i >= j */
-        int ix = 0;
+        int ix = x_start;
         for (int i = 0; i < n; i++) {
             double_complex xi = x[ix];
-            int jx = 0;
+            int jx = x_start;
             for (int j = 0; j <= i; j++) {
                 double_complex prod = cmul_d(alpha, cmul_d(xi, x[jx]));
                 __real__(A[i + j * lda]) += __real__(prod);

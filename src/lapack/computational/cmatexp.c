@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cmatexp_(char *jobvl, char *jobvr, int *n, float_c
   if (info)
     *info = 0;
 }
-
-

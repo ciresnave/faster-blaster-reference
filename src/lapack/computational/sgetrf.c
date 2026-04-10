@@ -39,10 +39,3 @@ LAPACK_KERNEL FBR_EXPORT void sgetrf_(int *m, int *n, float *A, int *lda,
         }
     }
 }
-
-/* sgetrf: C alias for Fortran-convention sgetrf_ */
-FBR_EXPORT void sgetrf(int *m, int *n, float *A, int *lda,
-    int *ipiv, int *info) {
-    sgetrf_(m, n, A, lda, ipiv, info);
-}
-

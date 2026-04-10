@@ -509,8 +509,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 */
 
 
-
-
 /* Table of constant values */
 
 static doublecomplex c_b1 = {1.,0.};
@@ -654,7 +652,6 @@ FBR_EXPORT void zlaesy_(doublecomplex *a, doublecomplex *b,
 
 
 /* ===================================================================== */
-
 
 
 /*     Special case:  The matrix is actually diagonal. */

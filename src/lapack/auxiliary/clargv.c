@@ -3,23 +3,26 @@
 
 extern void clartg_(float _Complex *, float _Complex *, float *, float _Complex *, float _Complex *);
 
-LAPACK_AUX FBR_EXPORT void clargv_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
-                        int *incc) {
-    int nn = *n, ix = 0, iy = 0, ic = 0;
-    int incxv = *incx, incyv = *incy, inccv = *incc;
+LAPACK_AUX FBR_EXPORT void clargv_(const int *n, float _Complex *x, const int *incx, float _Complex *y, const int *incy,
+                                   float *c, float _Complex *s, const int *incc) {
+    int ix = 0;
+    int iy = 0;
+    int ic = 0;
 
-    for (int i = 0; i < nn; i++) {
+    if (n == NULL || incx == NULL || incy == NULL || incc == NULL) {
+        return;
+    }
+
+    if (*n <= 0 || x == NULL || y == NULL || c == NULL || s == NULL) {
+        return;
+    }
+
+    for (int i = 0; i < *n; i++) {
         float _Complex r;
         clartg_(&x[ix], &y[iy], &c[ic], &s[ic], &r);
         x[ix] = r;
-        ix += incxv;
-        iy += incyv;
-        ic += inccv;
+        ix += *incx;
+        iy += *incy;
+        ic += *incc;
     }
-}
-
-/* clargv: no-underscore C alias for Fortran-convention clargv_ */
-FBR_EXPORT void clargv(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *c, float _Complex *s,
-                        int *incc) {
-    clargv_(n, x, incx, y, incy, c, s, incc);
 }

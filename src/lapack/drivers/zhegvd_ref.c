@@ -83,5 +83,3 @@ int zhegvd_ref(int itype, char jobz, char uplo, int n, double _Complex *a, int l
 
     return 0;
 }
-
-

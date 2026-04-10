@@ -1,40 +1,60 @@
 #include "../include/complex_math_builtins.h"
+#include <float.h>
+
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
-                        double *amax, char *equed) {
-    int mm = *m, nn = *n, ldav = *lda;
-    double thresh = 0.1;
+
+LAPACK_AUX FBR_EXPORT void dlaqge_(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd,
+                                   double *colcnd, double *amax, char *equed) {
+    const double thresh = 0.1;
+    const double small = DBL_MIN;
+    const double large = DBL_MAX;
+
+    if (equed == NULL) {
+        return;
+    }
 
     *equed = 'N';
-    if (*rowcnd >= thresh && *colcnd >= thresh)
-        return;
 
-    if (*rowcnd < thresh && *colcnd >= thresh) {
-        *equed = 'R';
-        for (int i = 0; i < mm; i++) {
-            for (int j = 0; j < nn; j++) {
-                a[i + j * ldav] *= r[i];
-            }
+    if (m == NULL || n == NULL || a == NULL || lda == NULL || r == NULL || c == NULL || rowcnd == NULL ||
+        colcnd == NULL || amax == NULL) {
+        return;
+    }
+
+    if (*m <= 0 || *n <= 0 || *lda < (*m > 1 ? *m : 1)) {
+        return;
+    }
+
+    if (*rowcnd >= thresh && *amax >= small && *amax <= large) {
+        if (*colcnd >= thresh) {
+            return;
         }
-    } else if (*rowcnd >= thresh && *colcnd < thresh) {
+
         *equed = 'C';
-        for (int j = 0; j < nn; j++) {
-            for (int i = 0; i < mm; i++) {
-                a[i + j * ldav] *= c[j];
+        for (int j = 0; j < *n; ++j) {
+            const double cj = c[j];
+            for (int i = 0; i < *m; ++i) {
+                a[i + (j * (*lda))] *= cj;
             }
         }
-    } else {
-        *equed = 'B';
-        for (int j = 0; j < nn; j++) {
-            for (int i = 0; i < mm; i++) {
-                a[i + j * ldav] *= r[i] * c[j];
+        return;
+    }
+
+    if (*colcnd >= thresh) {
+        *equed = 'R';
+        for (int i = 0; i < *m; ++i) {
+            const double ri = r[i];
+            for (int j = 0; j < *n; ++j) {
+                a[i + (j * (*lda))] *= ri;
             }
+        }
+        return;
+    }
+
+    *equed = 'B';
+    for (int j = 0; j < *n; ++j) {
+        const double cj = c[j];
+        for (int i = 0; i < *m; ++i) {
+            a[i + (j * (*lda))] *= r[i] * cj;
         }
     }
-}
-
-/* dlaqge: no-underscore C alias for Fortran-convention dlaqge_ */
-FBR_EXPORT void dlaqge(int *m, int *n, double *a, int *lda, double *r, double *c, double *rowcnd, double *colcnd,
-                        double *amax, char *equed) {
-    dlaqge_(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed);
 }

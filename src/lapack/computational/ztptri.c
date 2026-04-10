@@ -56,7 +56,7 @@ LAPACK_KERNEL FBR_EXPORT void ztptri_(const char *uplo, const char *diag,
     } else {
         /* Lower: left to right, bottom-up */
         for (int j = 0; j < n_val; j++) {
-            int jstart = j*(2*n_val-j-1)/2;
+            int jstart = j*(2*n_val-j+1)/2;
             double ljj_inv_r, ljj_inv_i;
             if (!is_unit) {
                 double re = __real__(ap[jstart]), im = __imag__(ap[jstart]);
@@ -70,13 +70,13 @@ LAPACK_KERNEL FBR_EXPORT void ztptri_(const char *uplo, const char *diag,
                 ljj_inv_r = (double)1;  ljj_inv_i = (double)0;
             }
             for (int i = n_val-1; i > j; i--) {
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 double tijr = __real__(ap[jstart+(i-j)]);
                 double tiji = __imag__(ap[jstart+(i-j)]);
                 double sr = tijr*ljj_inv_r - tiji*ljj_inv_i;  /* k=j term */
                 double si = tijr*ljj_inv_i + tiji*ljj_inv_r;
                 for (int k = j+1; k < i; k++) {
-                    int kstart = k*(2*n_val-k-1)/2;
+                    int kstart = k*(2*n_val-k+1)/2;
                     double tikr = __real__(ap[kstart+(i-k)]), tiki = __imag__(ap[kstart+(i-k)]);
                     double invkjr = __real__(ap[jstart+(k-j)]), invkji = __imag__(ap[jstart+(k-j)]);
                     sr += tikr*invkjr - tiki*invkji;
@@ -97,6 +97,3 @@ LAPACK_KERNEL FBR_EXPORT void ztptri_(const char *uplo, const char *diag,
     }
 }
 
-FBR_EXPORT void ztptri(const char *uplo, const char *diag, const int *n, double _Complex *ap, int *info) {
-    ztptri_(uplo, diag, n, ap, info);
-}

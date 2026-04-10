@@ -93,10 +93,3 @@ LAPACK_KERNEL FBR_EXPORT void stbtrs_(char *uplo, char *trans, char *diag,
     }
 }
 
-/* stbtrs: C alias for Fortran-convention stbtrs_ */
-FBR_EXPORT void stbtrs(char *uplo, char *trans, char *diag,
-    int *n, int *kd, int *nrhs,
-    float *ab, int *ldab, float *b, int *ldb, int *info) {
-    stbtrs_(uplo, trans, diag, n, kd, nrhs, ab, ldab, b, ldb, info);
-}
-

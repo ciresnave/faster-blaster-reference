@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dmlm_(int *m, int *n, int *k, double *a, int *lda, do
     }
   }
 }
-
-

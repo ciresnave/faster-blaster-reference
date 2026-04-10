@@ -5,6 +5,9 @@ LAPACK_KERNEL FBR_EXPORT void slasdt_(int *n, int *lvl, int *lnode, int *inode, 
   int n_val = *n;
   int i;
 
+  (void)inode;
+  (void)msub;
+
   *lvl = 0;
   if (n_val <= 1) {
     *lnode = 1;
@@ -27,10 +30,4 @@ LAPACK_KERNEL FBR_EXPORT void slasdt_(int *n, int *lvl, int *lnode, int *inode, 
     ndiml[i] = i / 2;         /* Left subtree size */
     ndimr[i] = n_val - i - 1; /* Right subtree size */
   }
-}
-
-/* slasdt: no-underscore C alias for Fortran-convention slasdt_ */
-FBR_EXPORT void slasdt(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr,
-             int *msub) {
-    slasdt_(n, lvl, lnode, inode, ndiml, ndimr, msub);
 }

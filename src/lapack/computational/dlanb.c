@@ -36,5 +36,3 @@ LAPACK_KERNEL FBR_EXPORT void dlanb_(const char *norm, int *n, int *k, double *a
     *result = max_val;
   }
 }
-
-

@@ -7,6 +7,29 @@
 
 #include <blas_reference.h>
 
+#include <stdlib.h>
+
+static float triangular_dense_entry_f(const float *a, int lda, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        return unit_diag ? 1.0F : a[row + (col * lda)];
+    }
+
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : 0.0F;
+    }
+
+    return (row > col) ? a[row + (col * lda)] : 0.0F;
+}
+
+static float op_triangular_dense_entry_f(const float *a, int lda, int upper, int unit_diag, char transa, int row,
+                                         int col) {
+    if (transa == 'N' || transa == 'n') {
+        return triangular_dense_entry_f(a, lda, upper, unit_diag, row, col);
+    }
+
+    return triangular_dense_entry_f(a, lda, upper, unit_diag, col, row);
+}
+
 /**
  * Single precision triangular matrix multiply
  *
@@ -25,78 +48,50 @@
 BLAS_L3_KERNEL
 void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float alpha,
                const float *A, int lda, float *B, int ldb) {
-    
-    if (m <= 0 || n <= 0) return;
-    if (alpha == 0.0f) {
-        /* Set B to zero */
-        for (int j = 0; j < n; j++) {
-            for (int i = 0; i < m; i++) {
-                B[i + j * ldb] = 0.0f;
-            }
-        }
+    int left;
+    int upper;
+    int unit_diag;
+    float *out;
+
+    if (!A || !B || m <= 0 || n <= 0) {
         return;
     }
-    
-    int is_left = (side == 'L' || side == 'l');
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_unit = (diag == 'U' || diag == 'u');
-    int is_notrans = (trans == 'N' || trans == 'n');
-    
-    if (is_left) {
-        /* B := alpha*A*B (A is m x m) */
-        if (is_notrans) {
-            /* Upper tri: process TOP to BOTTOM; Lower tri: process BOTTOM to TOP */
-            for (int j = 0; j < n; j++) {
-                if (!is_lower) {
-                    /* Upper triangular */
-                    for (int i = 0; i < m; i++) {
-                        float temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
-                        for (int k = i + 1; k < m; k++) {
-                            temp += A[i + k * lda] * B[k + j * ldb];
-                        }
-                        B[i + j * ldb] = alpha * temp;
-                    }
-                } else {
-                    /* Lower triangular */
-                    for (int i = m - 1; i >= 0; i--) {
-                        float temp = is_unit ? B[i + j * ldb] : A[i + i * lda] * B[i + j * ldb];
-                        for (int k = 0; k < i; k++) {
-                            temp += A[i + k * lda] * B[k + j * ldb];
-                        }
-                        B[i + j * ldb] = alpha * temp;
-                    }
-                }
-            }
-        }
-    } else {
-        /* B := alpha*B*A (A is n x n) */
-        for (int j = 0; j < n; j++) {
-            if (alpha != 1.0f) {
-                for (int i = 0; i < m; i++) {
-                    B[i + j * ldb] *= alpha;
-                }
-            }
-            
-            if (is_lower) {
-                for (int k = 0; k < j; k++) {
-                    float akj = A[k + j * lda];
-                    if (akj != 0.0f) {
-                        for (int i = 0; i < m; i++) {
-                            B[i + j * ldb] += akj * B[i + k * ldb];
-                        }
-                    }
+
+    left = (side == 'L' || side == 'l');
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    out = (float *)malloc((size_t)m * (size_t)n * sizeof(*out));
+
+    if (!out) {
+        return;
+    }
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            float sum = 0.0F;
+
+            if (left) {
+                for (int k = 0; k < m; ++k) {
+                    float a_val = op_triangular_dense_entry_f(A, lda, upper, unit_diag, trans, row, k);
+                    sum += a_val * B[k + (col * ldb)];
                 }
             } else {
-                for (int k = j + 1; k < n; k++) {
-                    float akj = A[k + j * lda];
-                    if (akj != 0.0f) {
-                        for (int i = 0; i < m; i++) {
-                            B[i + j * ldb] += akj * B[i + k * ldb];
-                        }
-                    }
+                for (int k = 0; k < n; ++k) {
+                    float a_val = op_triangular_dense_entry_f(A, lda, upper, unit_diag, trans, k, col);
+                    sum += B[row + (k * ldb)] * a_val;
                 }
             }
+
+            out[row + (col * m)] = alpha * sum;
         }
     }
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            B[row + (col * ldb)] = out[row + (col * m)];
+        }
+    }
+
+    free(out);
 }
 

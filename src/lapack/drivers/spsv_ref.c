@@ -177,32 +177,3 @@ FBR_EXPORT void dspsv_(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, dou
 /* ============================================================================
  * CHPSV/ZHPSV - Hermitian packed solvers (STUBS - Phase 5b)
  * ============================================================================ */
-
-
-/* chpsv: no-underscore C alias for Fortran-convention chpsv_ */
-
-
-/* cspsv: no-underscore C alias for Fortran-convention cspsv_ */
-
-
-/* dspsv: no-underscore C alias for Fortran-convention dspsv_ */
-FBR_EXPORT void dspsv(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double *b, int *ldb, int *info) {
-    dspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
-
-/* dspsvx: no-underscore C alias for Fortran-convention dspsvx_ */
-
-
-/* sspsv: no-underscore C alias for Fortran-convention sspsv_ */
-FBR_EXPORT void sspsv(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info) {
-    sspsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
-
-/* sspsvx: no-underscore C alias for Fortran-convention sspsvx_ */
-
-
-/* zhpsv: no-underscore C alias for Fortran-convention zhpsv_ */
-
-
-/* zspsv: no-underscore C alias for Fortran-convention zspsv_ */
-

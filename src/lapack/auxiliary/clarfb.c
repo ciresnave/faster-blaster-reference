@@ -162,9 +162,3 @@ LAPACK_AUX FBR_EXPORT void clarfb_(char *side, char *trans, char *direct, char *
             }
     }
 }
-
-FBR_EXPORT void clarfb(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, float _Complex *v,
-                       int *ldv, float _Complex *t, int *ldt, float _Complex *c, int *ldc, float _Complex *work,
-                       int *ldwork) {
-    clarfb_(side, trans, direct, storev, m, n, k, v, ldv, t, ldt, c, ldc, work, ldwork);
-}

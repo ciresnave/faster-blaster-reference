@@ -33,5 +33,3 @@ LAPACK_KERNEL FBR_EXPORT void dlans_(const char *norm, const char *uplo, int *n,
     *result = max_val;
   }
 }
-
-

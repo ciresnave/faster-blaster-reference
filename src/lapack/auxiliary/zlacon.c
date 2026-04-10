@@ -3,24 +3,34 @@
 #include <blas_reference.h>
 LAPACK_AUX FBR_EXPORT void zlacon_(int *n, double *v, double *x, double *est,
                            int *kase) {
-  if (!n || !v || !x || !est || !kase)
-    return;
+    if (!n || !est || !kase)
+        return;
 
-  static int iter = 0;
-  static double est_old = 0.0;
-
-  int nn = *n;
-
-  if (*kase == 0) {
-    // Initialize
-    for (int i = 0; i < nn; i++) {
-      x[2 * i] = 1.0 / (double)nn;
-      x[2 * i + 1] = 0.0;
+    if (*n <= 0) {
+        *est = 0.0;
+        *kase = 0;
+        return;
     }
-    *kase = 1;
-    iter = 0;
-    return;
-  }
+
+    if (!v || !x)
+        return;
+
+    static int iter = 0;
+    static double est_old = 0.0;
+
+    int nn = *n;
+
+    if (*kase == 0) {
+        // Initialize
+        *est = 0.0;
+        for (int i = 0; i < nn; i++) {
+            x[2 * i] = 1.0 / (double)nn;
+            x[2 * i + 1] = 0.0;
+        }
+        *kase = 1;
+        iter = 0;
+        return;
+    }
 
   if (*kase == 1) {
     // Compute 1-norm
@@ -57,5 +67,3 @@ LAPACK_AUX FBR_EXPORT void zlacon_(int *n, double *v, double *x, double *est,
 
   *kase = 0;
 }
-
-

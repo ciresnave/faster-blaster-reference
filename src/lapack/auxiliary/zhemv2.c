@@ -50,5 +50,3 @@ LAPACK_AUX FBR_EXPORT void zhemv2_(char *uplo, int *n, double *alpha, double *a,
     y[idx_y + 1] = temp_im + beta_re * y_im + beta_im * y_re;
   }
 }
-
-

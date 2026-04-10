@@ -44,8 +44,3 @@ LAPACK_KERNEL FBR_EXPORT void cbdsqr_(char *uplo, int *n, int *ncvt, int *nru, i
     (void)uplo; (void)VT; (void)ldvt; (void)U; (void)ldu; (void)C; (void)ldc; (void)rwork;
 }
 
-FBR_EXPORT void cbdsqr(char *uplo, int *n, int *ncvt, int *nru, int *ncc,
-    float *d, float *e, float _Complex *VT, int *ldvt, float _Complex *U, int *ldu,
-    float _Complex *C, int *ldc, float *rwork, int *info) {
-    cbdsqr_(uplo, n, ncvt, nru, ncc, d, e, VT, ldvt, U, ldu, C, ldc, rwork, info);
-}

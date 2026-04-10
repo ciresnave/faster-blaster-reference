@@ -26,9 +26,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasd4_(int *n, double *d, double *z, double *delt
     delta[i] = d[i] - *sigma;
   }
 }
-
-/* dlasd4: no-underscore C alias for Fortran-convention dlasd4_ */
-FBR_EXPORT void dlasd4(int *n, double *d, double *z, double *delta, double *rho,
-             double *sigma, double *work, int *info) {
-    dlasd4_(n, d, z, delta, rho, sigma, work, info);
-}

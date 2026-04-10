@@ -61,5 +61,3 @@ LAPACK_KERNEL FBR_EXPORT void dgerfs_(const char *trans, const int *n, const int
     }
   }
 }
-
-

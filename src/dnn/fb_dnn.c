@@ -28,7 +28,9 @@ static float _tanh_f(float x)    { return tanhf(x); }
 static float _gelu(float x)      { return 0.5f * x * (1.0f + erff(x * 0.70710678f)); }
 static float _swish(float x)     { return x * _sigmoid(x); }
 static float _mish(float x)      { return x * tanhf(log1pf(expf(x))); }
-static float _softplus(float x)  { return log1pf(expf(x)); }
+static float _softplus(float x) {
+    return x > 20.0f ? x : log1pf(expf(x));
+}
 static float _leaky_relu(float x, float alpha) { return x >= 0.0f ? x : alpha * x; }
 static float _elu(float x, float alpha) { return x >= 0.0f ? x : alpha * (expf(x) - 1.0f); }
 

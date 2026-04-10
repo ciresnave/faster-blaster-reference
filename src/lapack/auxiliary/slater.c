@@ -9,5 +9,3 @@ LAPACK_AUX FBR_EXPORT void slater_(int *n, float *a, int *lda) {
     }
   }
 }
-
-

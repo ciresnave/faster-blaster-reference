@@ -9,18 +9,28 @@
 BLAS_L2_KERNEL
 void csymv_ref(char uplo, int n, float_complex alpha, const float_complex *A, int lda, const float_complex *x,
                int incx, float_complex beta, float_complex *y, int incy) {
+    int is_lower;
+    int x_start;
+    int y_start;
+
     if (n <= 0)
         return;
-    
+    if (incx == 0 || incy == 0)
+        return;
+
+    is_lower = (uplo == 'L' || uplo == 'l');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
     /* Scale y by beta */
     if (beta == 0.0F) {
-        int iy = 0;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             y[iy] = 0.0F;
             iy += incy;
         }
     } else if (beta != 1.0F) {
-        int iy = 0;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             y[iy] *= beta;
             iy += incy;
@@ -29,30 +39,28 @@ void csymv_ref(char uplo, int n, float_complex alpha, const float_complex *A, in
     
     if (alpha == 0.0F)
         return;
-    
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    
+
     if (is_lower) {
         for (int i = 0; i < n; i++) {
             float_complex yi = 0.0F;
             for (int j = 0; j <= i; j++) {
-                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[x_start + (j * incx)];
             }
             for (int j = i + 1; j < n; j++) {
-                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[x_start + (j * incx)];
             }
-            y[(size_t)i * (size_t)incy] += alpha * yi;
+            y[y_start + (i * incy)] += alpha * yi;
         }
     } else {
         for (int i = 0; i < n; i++) {
             float_complex yi = 0.0F;
             for (int j = 0; j < i; j++) {
-                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                yi += A[(size_t)j + (size_t)i * (size_t)lda] * x[x_start + (j * incx)];
             }
             for (int j = i; j < n; j++) {
-                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[(size_t)j * (size_t)incx];
+                yi += A[(size_t)i + (size_t)j * (size_t)lda] * x[x_start + (j * incx)];
             }
-            y[(size_t)i * (size_t)incy] += alpha * yi;
+            y[y_start + (i * incy)] += alpha * yi;
         }
     }
 }

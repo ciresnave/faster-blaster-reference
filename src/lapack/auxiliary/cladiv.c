@@ -3,18 +3,29 @@
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT void cladiv_(float_complex *a, float_complex *b, float_complex *c) {
-    // c = a / b using complex division
-    float re = __real__(*a), im = __imag__(*a);
-    float dre = __real__(*b), dim = __imag__(*b);
+    float re = __real__(*a);
+    float im = __imag__(*a);
+    float dre = __real__(*b);
+    float dim = __imag__(*b);
+    float abs_re = fabsf(dre);
+    float abs_im = fabsf(dim);
 
-    float denom = dre * dre + dim * dim;
-    if (denom == 0.0f) {
-        __real__(*c) = 0.0f;
-        __imag__(*c) = 0.0f;
+    if (abs_re == 0.0F && abs_im == 0.0F) {
+        __real__(*c) = 0.0F;
+        __imag__(*c) = 0.0F;
         return;
     }
 
-    __real__(*c) = (re * dre + im * dim) / denom;
-    __imag__(*c) = (im * dre - re * dim) / denom;
+    if (abs_re >= abs_im) {
+        float ratio = dim / dre;
+        float denom = dre + (dim * ratio);
+        __real__(*c) = (re + (im * ratio)) / denom;
+        __imag__(*c) = (im - (re * ratio)) / denom;
+    } else {
+        float ratio = dre / dim;
+        float denom = dim + (dre * ratio);
+        __real__(*c) = ((re * ratio) + im) / denom;
+        __imag__(*c) = ((im * ratio) - re) / denom;
+    }
 }
 

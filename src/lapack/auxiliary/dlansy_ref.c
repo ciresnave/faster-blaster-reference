@@ -171,5 +171,3 @@ double dlansy_ref(const char *norm, const char *uplo, int n, const double *a, in
     
     return result;
 }
-
-

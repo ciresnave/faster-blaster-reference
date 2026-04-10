@@ -5,133 +5,57 @@
  * @file cher2k.c
  * @brief CHER2K - Complex Hermitian Rank-2K Update
  * C := alpha*A*B**H + conj(alpha)*B*A**H +
- * beta*C  * or C := alpha*A**H*B + conj(alpha)*B**H*A + beta*C  */
-BLAS_L3_KERNEL
-void cher2k_ref(char trans, char uplo, int n, int k, const float_complex alpha,
-             const float_complex *A, int lda, const float_complex *B, int ldb, float beta,
-             float_complex *C, int ldc) {
-    int i, j, l;
-    float_complex temp1, temp2;
-    if (n <= 0)
-        return;
-    if ((beta == 1.0f && (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f)) || k == 0)
-        return;
-    // Scale C by beta
-    if (beta == 0.0f) {
-        for (j = 0; j < n; j++) {
-            if (uplo == 'U' || uplo == 'u') {
-                for (i = 0; i <= j; i++) {
-                    C[i + j * (ldc)] = (0.0f + 1.0fi * 0.0f);
-                }
-            } else {
-                for (i = j; i < n; i++) {
-                    C[i + j * (ldc)] = (0.0f + 1.0fi * 0.0f);
-                }
-            }
-        }
-    } else if (beta != 1.0f) {
-        for (j = 0; j < n; j++) {
-            if (uplo == 'U' || uplo == 'u') {
-                for (i = 0; i <= j; i++) {
-                    C[i + j * (ldc)] *= beta;
-                }
-            } else {
-                for (i = j; i < n; i++) {
-                    C[i + j * (ldc)] *= beta;
-                }
-            }
-        }
+ * beta*C  or C := alpha*A**H*B + conj(alpha)*B**H*A + beta*C
+ */
+
+static float_complex her2k_term1_f(const float_complex *a, int lda, const float_complex *b, int ldb, char trans,
+                                   int row, int col, int index) {
+    if (trans == 'N' || trans == 'n') {
+        return a[row + (index * lda)] * __builtin_conjf(b[col + (index * ldb)]);
     }
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f)
+
+    return __builtin_conjf(a[index + (row * lda)]) * b[index + (col * ldb)];
+}
+
+static float_complex her2k_term2_f(const float_complex *a, int lda, const float_complex *b, int ldb, char trans,
+                                   int row, int col, int index) {
+    if (trans == 'N' || trans == 'n') {
+        return b[row + (index * ldb)] * __builtin_conjf(a[col + (index * lda)]);
+    }
+
+    return __builtin_conjf(b[index + (row * ldb)]) * a[index + (col * lda)];
+}
+
+BLAS_L3_KERNEL void cher2k_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *A,
+                               int lda, const float_complex *B, int ldb, float beta, float_complex *C, int ldc) {
+    int upper;
+    float_complex alpha_conj;
+
+    if (!A || !B || !C || n <= 0) {
         return;
-    if (trans == 'N' || trans == 'n') { // C := alpha*A*B**H + conj(alpha)*B*A**H + beta*C
-        if (uplo == 'U' || uplo == 'u') {
-            for (j = 0; j < n; j++) {
-                for (i = 0; i <= j; i++) {
-                    temp1 = (0.0f + 1.0fi * 0.0f);
-                    temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (l = 0; l < k; l++) {
-                        temp1 +=
-                            A[i + l * (lda)] * (__real__(B[j + l * (ldb)]) - __imag__(B[j + l * (ldb)]) * 1.0fi);
-                        temp2 +=
-                            B[i + l * (ldb)] * (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0fi);
-                    }
-                    if (i == j) {
-                        C[i + j * (ldc)] =
-                            beta * __real__(C[i + j * (ldc)]) +
-                            __real__(alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2);
-                    } else {
-                        C[i + j * (ldc)] =
-                            C[i + j * (ldc)] + alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2;
-                    }
-                }
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    alpha_conj = __builtin_conjf(alpha);
+
+    for (int col = 0; col < n; ++col) {
+        int row_start = upper ? 0 : col;
+        int row_end = upper ? col : (n - 1);
+
+        for (int row = row_start; row <= row_end; ++row) {
+            float_complex sum = (float_complex)0.0F;
+
+            for (int index = 0; index < k; ++index) {
+                sum += (alpha * her2k_term1_f(A, lda, B, ldb, trans, row, col, index));
+                sum += (alpha_conj * her2k_term2_f(A, lda, B, ldb, trans, row, col, index));
             }
-        } else {
-            for (j = 0; j < n; j++) {
-                for (i = j; i < n; i++) {
-                    temp1 = (0.0f + 1.0fi * 0.0f);
-                    temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (l = 0; l < k; l++) {
-                        temp1 +=
-                            A[i + l * (lda)] * (__real__(B[j + l * (ldb)]) - __imag__(B[j + l * (ldb)]) * 1.0fi);
-                        temp2 +=
-                            B[i + l * (ldb)] * (__real__(A[j + l * (lda)]) - __imag__(A[j + l * (lda)]) * 1.0fi);
-                    }
-                    if (i == j) {
-                        C[i + j * (ldc)] =
-                            beta * __real__(C[i + j * (ldc)]) +
-                            __real__(alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2);
-                    } else {
-                        C[i + j * (ldc)] =
-                            C[i + j * (ldc)] + alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2;
-                    }
-                }
-            }
-        }
-    } else { // C := alpha*A**H*B + conj(alpha)*B**H*A + beta*C
-        if (uplo == 'U' || uplo == 'u') {
-            for (j = 0; j < n; j++) {
-                for (i = 0; i <= j; i++) {
-                    temp1 = (0.0f + 1.0fi * 0.0f);
-                    temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (l = 0; l < k; l++) {
-                        temp1 +=
-                            (__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0fi) * B[l + j * (ldb)];
-                        temp2 +=
-                            (__real__(B[l + i * (ldb)]) - __imag__(B[l + i * (ldb)]) * 1.0fi) * A[l + j * (lda)];
-                    }
-                    if (i == j) {
-                        C[i + j * (ldc)] =
-                            beta * __real__(C[i + j * (ldc)]) +
-                            __real__(alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2);
-                    } else {
-                        C[i + j * (ldc)] =
-                            C[i + j * (ldc)] + alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2;
-                    }
-                }
-            }
-        } else {
-            for (j = 0; j < n; j++) {
-                for (i = j; i < n; i++) {
-                    temp1 = (0.0f + 1.0fi * 0.0f);
-                    temp2 = (0.0f + 1.0fi * 0.0f);
-                    for (l = 0; l < k; l++) {
-                        temp1 +=
-                            (__real__(A[l + i * (lda)]) - __imag__(A[l + i * (lda)]) * 1.0fi) * B[l + j * (ldb)];
-                        temp2 +=
-                            (__real__(B[l + i * (ldb)]) - __imag__(B[l + i * (ldb)]) * 1.0fi) * A[l + j * (lda)];
-                    }
-                    if (i == j) {
-                        C[i + j * (ldc)] =
-                            beta * __real__(C[i + j * (ldc)]) +
-                            __real__(alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2);
-                    } else {
-                        C[i + j * (ldc)] =
-                            C[i + j * (ldc)] + alpha * temp1 + (__real__(alpha) - __imag__(alpha) * 1.0fi) * temp2;
-                    }
-                }
+
+            if (row == col) {
+                float diagonal = crealf(sum) + (beta * crealf(C[row + (col * ldc)]));
+                C[row + (col * ldc)] = (float_complex)diagonal;
+            } else {
+                C[row + (col * ldc)] = sum + (beta * C[row + (col * ldc)]);
             }
         }
     }
 }
-

@@ -1,4 +1,3 @@
-#include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 LAPACK_AUX FBR_EXPORT void slaev2_(float *a, float *b, float *c, float *rt1, float *rt2, float *cs1, float *sn1) {
     float sm = *a + *c;
@@ -6,29 +5,34 @@ LAPACK_AUX FBR_EXPORT void slaev2_(float *a, float *b, float *c, float *rt1, flo
     float adf = fabsf(df);
     float tb = *b + *b;
     float ab = fabsf(tb);
-    float rt = sqrtf(df * df + tb * tb);
+    float rt;
+    float v1;
+    float v2;
+    float norm;
 
-    if (sm < 0.0f) {
-        *rt1 = 0.5f * (sm - rt);
-        *rt2 = (*a / *rt1) * (*c) - (*b / *rt1) * (*b);
-    } else if (sm > 0.0f) {
-        *rt1 = 0.5f * (sm + rt);
-        *rt2 = (*a / *rt1) * (*c) - (*b / *rt1) * (*b);
+    if (adf > ab) {
+        float ratio = ab / adf;
+        rt = adf * sqrtf(1.0F + (ratio * ratio));
+    } else if (adf < ab) {
+        float ratio = adf / ab;
+        rt = ab * sqrtf(1.0F + (ratio * ratio));
     } else {
-        *rt1 = 0.5f * rt;
-        *rt2 = -0.5f * rt;
+        rt = ab * sqrtf(2.0F);
     }
 
-    if (df >= 0.0f) {
-        *cs1 = df + rt;
-        *sn1 = tb;
-    } else {
-        *cs1 = tb;
-        *sn1 = -df + rt;
-    }
-}
+    *rt1 = 0.5F * (sm + rt);
+    *rt2 = 0.5F * (sm - rt);
 
-/* slaev2: no-underscore C alias for Fortran-convention slaev2_ */
-FBR_EXPORT void slaev2(float *a, float *b, float *c, float *rt1, float *rt2, float *cs1, float *sn1) {
-    slaev2_(a, b, c, rt1, rt2, cs1, sn1);
+    v1 = *b;
+    v2 = *rt1 - *a;
+
+    if (v1 == 0.0F && v2 == 0.0F) {
+        *cs1 = 1.0F;
+        *sn1 = 0.0F;
+        return;
+    }
+
+    norm = sqrtf((v1 * v1) + (v2 * v2));
+    *cs1 = v1 / norm;
+    *sn1 = v2 / norm;
 }

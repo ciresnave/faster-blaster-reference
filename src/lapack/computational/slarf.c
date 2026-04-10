@@ -16,65 +16,67 @@
 LAPACK_KERNEL FBR_EXPORT void slarf_(const char *side, const int *m, const int *n, const float *v,
             const int *incv, const float *tau, float *c, const int *ldc,
             float *work) {
-  int m_val = *m;
-  int n_val = *n;
-  int ldc_val = *ldc;
-  int incv_val = *incv;
-  float tau_val = *tau;
+    if (!side || !m || !n || !incv || !tau || !ldc)
+        return;
 
-  if (tau_val == 0.0f)
-    return;
+    int m_val = *m;
+    int n_val = *n;
+    int ldc_val = *ldc;
+    int incv_val = *incv;
+    float tau_val = *tau;
 
-  if (side[0] == 'L') {
-    /* Apply H from the left: C := H * C */
-    /* w := C^T * v */
-    for (int j = 0; j < n_val; j++) {
-      work[j] = 0.0f;
+    if (m_val <= 0 || n_val <= 0)
+        return;
+
+    if (!v || !c || !work)
+        return;
+
+    if (tau_val == 0.0f)
+        return;
+
+    if (side[0] == 'L' || side[0] == 'l') {
+        /* Apply H from the left: C := H * C */
+        /* w := C^T * v */
+        for (int j = 0; j < n_val; j++) {
+            work[j] = 0.0f;
+        }
+
+        /* Compute w = C^T * v */
+        for (int i = 0; i < m_val; i++) {
+            float vi = v[i * incv_val];
+            for (int j = 0; j < n_val; j++) {
+                work[j] += vi * c[i + j * ldc_val];
+            }
+        }
+
+        /* C := C - tau * v * w^T */
+        for (int i = 0; i < m_val; i++) {
+            float vi = tau_val * v[i * incv_val];
+            for (int j = 0; j < n_val; j++) {
+                c[i + j * ldc_val] -= vi * work[j];
+            }
+        }
+    } else if (side[0] == 'R' || side[0] == 'r') {
+        /* Apply H from the right: C := C * H */
+        /* w := C * v */
+        for (int i = 0; i < m_val; i++) {
+            work[i] = 0.0f;
+        }
+
+        /* Compute w = C * v */
+        for (int j = 0; j < n_val; j++) {
+            float vj = v[j * incv_val];
+            for (int i = 0; i < m_val; i++) {
+                work[i] += c[i + j * ldc_val] * vj;
+            }
+        }
+
+        /* C := C - w * tau * v^T */
+        for (int j = 0; j < n_val; j++) {
+            float vj = tau_val * v[j * incv_val];
+            for (int i = 0; i < m_val; i++) {
+                c[i + j * ldc_val] -= work[i] * vj;
+            }
+        }
     }
-
-    /* Compute w = C^T * v */
-    for (int i = 0; i < m_val; i++) {
-      float vi = v[i * incv_val];
-      for (int j = 0; j < n_val; j++) {
-        work[j] += vi * c[i + j * ldc_val];
-      }
-    }
-
-    /* C := C - tau * v * w^T */
-    for (int i = 0; i < m_val; i++) {
-      float vi = tau_val * v[i * incv_val];
-      for (int j = 0; j < n_val; j++) {
-        c[i + j * ldc_val] -= vi * work[j];
-      }
-    }
-  } else {
-    /* Apply H from the right: C := C * H */
-    /* w := C * v */
-    for (int i = 0; i < m_val; i++) {
-      work[i] = 0.0f;
-    }
-
-    /* Compute w = C * v */
-    for (int j = 0; j < n_val; j++) {
-      float vj = v[j * incv_val];
-      for (int i = 0; i < m_val; i++) {
-        work[i] += c[i + j * ldc_val] * vj;
-      }
-    }
-
-    /* C := C - w * tau * v^T */
-    for (int j = 0; j < n_val; j++) {
-      float vj = tau_val * v[j * incv_val];
-      for (int i = 0; i < m_val; i++) {
-        c[i + j * ldc_val] -= work[i] * vj;
-      }
-    }
-  }
-}
-
-/* slarf: no-underscore C alias for Fortran-convention slarf_ */
-FBR_EXPORT void slarf(const char *side, const int *m, const int *n, const float *v,
-            const int *incv, const float *tau, float *c, const int *ldc,
-            float *work) {
-    slarf_(side, m, n, v, incv, tau, c, ldc, work);
 }

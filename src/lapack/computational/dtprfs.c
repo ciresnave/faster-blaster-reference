@@ -1,77 +1,128 @@
 /**
- * DTPRFS - Provide error bounds for triangular packed system solution
- *
- * PURPOSE:
- * Provides error bounds and backward error estimates for the solution to a
- * system of linear equations with a triangular packed coefficient matrix.
+ * DTPRFS - Provide error bounds for triangular packed system solution.
+ * Computes forward error (ferr) and backward error (berr) for op(A)*X = B.
  */
 #include <blas_reference.h>
+#include <math.h>
 
+extern void dtptrs_(char *, char *, char *, int *, int *, double *, double *, int *, int *);
 
-LAPACK_KERNEL FBR_EXPORT void dtprfs_(const char *uplo, const char *trans, const char *diag, int *n,
-             int *nrhs, double *ap, double *b, int *ldb, double *x, int *ldx,
-             double *ferr, double *berr, double *work, int *lwork, int *iwork,
-             int *info) {
-  int n_val = *n;
-  int nrhs_val = *nrhs;
-  int ldb_val = *ldb;
-  int ldx_val = *ldx;
-  int i, j;
-  double eps = 2.220446049250313e-16;
-  double safe_min = 2.225073858507201e-308;
-
-  *info = 0;
-  if (n_val < 0) {
-    *info = -4;
-    return;
-  }
-  if (nrhs_val < 0) {
-    *info = -5;
-    return;
-  }
-  if (ldb_val < (n_val > 1 ? n_val : 1)) {
-    *info = -8;
-    return;
-  }
-  if (ldx_val < (n_val > 1 ? n_val : 1)) {
-    *info = -10;
-    return;
-  }
-
-  if (n_val == 0 || nrhs_val == 0) {
-    for (i = 0; i < nrhs_val; i++) {
-      ferr[i] = 0.0;
-      berr[i] = 0.0;
+LAPACK_KERNEL FBR_EXPORT void dtprfs_(const char *uplo, const char *trans, const char *diag, int *n, int *nrhs,
+                                      double *ap, double *b, int *ldb, double *x, int *ldx, double *ferr, double *berr,
+                                      double *work, int *iwork, int *info) {
+    int nn = *n, nrhs_val = *nrhs, ldb_val = *ldb, ldx_val = *ldx;
+    *info = 0;
+    if (nn < 0) {
+        *info = -4;
+        return;
     }
-    return;
-  }
-
-  /* Compute error bounds */
-  for (j = 0; j < nrhs_val; j++) {
-    double xnorm = 0.0, bnorm = 0.0;
-
-    for (i = 0; i < n_val; i++) {
-      double temp_x = fabs(x[i + j * ldx_val]);
-      double temp_b = fabs(b[i + j * ldb_val]);
-      if (temp_x > xnorm)
-        xnorm = temp_x;
-      if (temp_b > bnorm)
-        bnorm = temp_b;
+    if (nrhs_val < 0) {
+        *info = -5;
+        return;
+    }
+    if (ldb_val < (nn > 1 ? nn : 1)) {
+        *info = -8;
+        return;
+    }
+    if (ldx_val < (nn > 1 ? nn : 1)) {
+        *info = -10;
+        return;
     }
 
-    if (xnorm > safe_min) {
-      ferr[j] = eps * (double)n_val;
-    } else {
-      ferr[j] = 1.0;
+    if (nn == 0 || nrhs_val == 0) {
+        for (int j = 0; j < nrhs_val; j++) {
+            ferr[j] = 0.0;
+            berr[j] = 0.0;
+        }
+        return;
     }
-    berr[j] = eps;
-  }
-}
 
-/* dtprfs: no-underscore C alias for Fortran-convention dtprfs_ */
-FBR_EXPORT void dtprfs(const char *uplo, const char *trans, const char *diag, int *n,
-             int *nrhs, double *ap, double *b, int *ldb, double *x, int *ldx,
-             double *ferr, double *berr, double *work, int *lwork, int *iwork,
-             int *info) {
-    dtprfs_(uplo, trans, diag, n, nrhs, ap, b, ldb, x, ldx, ferr, berr, work, lwork, iwork, info);
+    int is_upper = (*uplo == 'U' || *uplo == 'u');
+    int is_notrans = (*trans == 'N' || *trans == 'n');
+    (void)iwork;
+
+    for (int j = 0; j < nrhs_val; j++) {
+        for (int i = 0; i < nn; i++)
+            work[i] = b[i + j * ldb_val];
+
+        if (is_upper) {
+            if (is_notrans) {
+                for (int col = 0; col < nn; col++) {
+                    double xval = x[col + j * ldx_val];
+                    for (int row = 0; row <= col; row++)
+                        work[row] -= ap[col * (col + 1) / 2 + row] * xval;
+                }
+            } else {
+                for (int row = 0; row < nn; row++) {
+                    double s = 0.0;
+                    for (int col = row; col < nn; col++)
+                        s += ap[col * (col + 1) / 2 + row] * x[col + j * ldx_val];
+                    work[row] -= s;
+                }
+            }
+        } else {
+            if (is_notrans) {
+                for (int col = 0; col < nn; col++) {
+                    double xval = x[col + j * ldx_val];
+                    int jc = col * (2 * nn - col + 1) / 2;
+                    for (int row = col; row < nn; row++)
+                        work[row] -= ap[jc + (row - col)] * xval;
+                }
+            } else {
+                for (int row = 0; row < nn; row++) {
+                    double s = 0.0;
+                    for (int col = 0; col <= row; col++) {
+                        int jc = col * (2 * nn - col + 1) / 2;
+                        s += ap[jc + (row - col)] * x[col + j * ldx_val];
+                    }
+                    work[row] -= s;
+                }
+            }
+        }
+
+        double max_berr = 0.0;
+        for (int i = 0; i < nn; i++) {
+            double denom = fabs(b[i + j * ldb_val]);
+            if (is_upper) {
+                if (is_notrans) {
+                    for (int col = i; col < nn; col++)
+                        denom += fabs(ap[col * (col + 1) / 2 + i]) * fabs(x[col + j * ldx_val]);
+                } else {
+                    for (int col = 0; col <= i; col++)
+                        denom += fabs(ap[i * (i + 1) / 2 + col]) * fabs(x[col + j * ldx_val]);
+                }
+            } else {
+                if (is_notrans) {
+                    for (int col = 0; col <= i; col++) {
+                        int jc = col * (2 * nn - col + 1) / 2;
+                        denom += fabs(ap[jc + (i - col)]) * fabs(x[col + j * ldx_val]);
+                    }
+                } else {
+                    for (int col = i; col < nn; col++) {
+                        int jc = i * (2 * nn - i + 1) / 2;
+                        denom += fabs(ap[jc + (col - i)]) * fabs(x[col + j * ldx_val]);
+                    }
+                }
+            }
+            double ratio = (denom > 0.0) ? fabs(work[i]) / denom : fabs(work[i]);
+            if (ratio > max_berr)
+                max_berr = ratio;
+        }
+        berr[j] = max_berr;
+
+        char uplo_c = *uplo, trans_c = *trans, diag_c = *diag;
+        int one = 1, linfo = 0;
+        dtptrs_(&uplo_c, &trans_c, &diag_c, &nn, &one, ap, work, &nn, &linfo);
+
+        double dnorm = 0.0, xnorm = 0.0;
+        for (int i = 0; i < nn; i++) {
+            double ad = fabs(work[i]);
+            double ax = fabs(x[i + j * ldx_val]);
+            if (ad > dnorm)
+                dnorm = ad;
+            if (ax > xnorm)
+                xnorm = ax;
+        }
+        ferr[j] = (xnorm > 0.0) ? dnorm / xnorm : dnorm;
+    }
 }

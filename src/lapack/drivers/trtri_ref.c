@@ -117,11 +117,6 @@ FBR_EXPORT void strtri_(char *uplo, char *diag, int *n, float *a, int *lda, int 
     *info = 0;
 }
 
-FBR_EXPORT void cblas_strtri(char uplo, char diag, int n, float *a, int lda, int *info)
-{
-    strtri_(&uplo, &diag, &n, a, &lda, info);
-}
-
 /* ========================================================================= */
 /* DTRTRI - LAPACK: Triangular Matrix Inversion (Double Precision)          */
 /* ========================================================================= */
@@ -227,11 +222,6 @@ FBR_EXPORT void dtrtri_(char *uplo, char *diag, int *n, double *a, int *lda, int
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dtrtri(char uplo, char diag, int n, double *a, int lda, int *info)
-{
-    dtrtri_(&uplo, &diag, &n, a, &lda, info);
-}
-
 /* ========================================================================= */
 /* CTRTRI - LAPACK: Triangular Matrix Inversion (Complex Single) - Phase 5b */
 /* ========================================================================= */
@@ -244,11 +234,6 @@ FBR_EXPORT void ctrtri_(char *uplo, char *diag, int *n, _Complex float *a, int *
      */
 }
 
-FBR_EXPORT void cblas_ctrtri(char uplo, char diag, int n, _Complex float *a, int lda, int *info)
-{
-    /* Phase 5b stub */
-}
-
 /* ========================================================================= */
 /* ZTRTRI - LAPACK: Triangular Matrix Inversion (Complex Double) - Phase 5b */
 /* ========================================================================= */
@@ -259,11 +244,6 @@ FBR_EXPORT void ztrtri_(char *uplo, char *diag, int *n, _Complex double *a, int 
      * Requires: Complex arithmetic, unit/non-unit diagonal handling
      * Deferred to Phase 5b
      */
-}
-
-FBR_EXPORT void cblas_ztrtri(char uplo, char diag, int n, _Complex double *a, int lda, int *info)
-{
-    /* Phase 5b stub */
 }
 
 /* ========================================================================= */

@@ -97,5 +97,3 @@ int zgelqf_ref(int m, int n, double _Complex *a, int lda, double _Complex *tau, 
     
     return 0;
 }
-
-

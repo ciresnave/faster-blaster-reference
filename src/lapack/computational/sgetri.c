@@ -110,5 +110,3 @@ LAPACK_KERNEL FBR_EXPORT void sgetri_(const int *n, float *A, const int *lda, co
     }
   }
 }
-
-

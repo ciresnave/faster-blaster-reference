@@ -27,5 +27,3 @@ LAPACK_KERNEL FBR_EXPORT void sgemqrt_(char *side, char *trans, int *m, int *n, 
   }
   *info = 0;
 }
-
-

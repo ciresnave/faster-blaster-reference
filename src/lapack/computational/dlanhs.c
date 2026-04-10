@@ -2,14 +2,13 @@
 #include <blas_reference.h>
 #include <math.h>
 
-FBR_EXPORT void dlanhs_(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
+FBR_EXPORT double dlanhs_(const char *norm, int *n, double *a, int *lda, double *work) {
     int nn = *n;
     int ldav = *lda;
     double value = 0.0;
 
     if (nn == 0) {
-        *result = 0.0;
-        return;
+        return 0.0;
     }
 
     char c = (*norm == 'M' || *norm == 'm')                   ? 'M'
@@ -72,9 +71,5 @@ FBR_EXPORT void dlanhs_(const char *norm, int *n, double *a, int *lda, double *w
         }
         value = scale * sqrt(sumsq);
     }
-    *result = value;
-}
-
-FBR_EXPORT void dlanhs(const char *norm, int *n, double *a, int *lda, double *work, double *result) {
-    dlanhs_(norm, n, a, lda, work, result);
+    return value;
 }

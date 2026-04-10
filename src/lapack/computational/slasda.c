@@ -6,10 +6,21 @@ LAPACK_KERNEL FBR_EXPORT void slasda_(int *icompq, int *smlsiz, int *n, int *sqr
              int *info) {
   int n_val = *n;
   int sqre_val = *sqre;
-  int ldu_val = *ldu;
-  int ldvt_val = *ldvt;
   int icompq_val = *icompq;
   int smlsiz_val = *smlsiz;
+
+  (void)d;
+  (void)e;
+  (void)u;
+  (void)ldu;
+  (void)vt;
+  (void)ldvt;
+  (void)difl;
+  (void)difr;
+  (void)z;
+  (void)zw;
+  (void)work;
+  (void)iwork;
 
   *info = 0;
   if (icompq_val < 0 || icompq_val > 3) {
@@ -33,12 +44,4 @@ LAPACK_KERNEL FBR_EXPORT void slasda_(int *icompq, int *smlsiz, int *n, int *sqr
   if (mid > 0) {
     *k = mid;
   }
-}
-
-/* slasda: no-underscore C alias for Fortran-convention slasda_ */
-FBR_EXPORT void slasda(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e,
-             float *u, int *ldu, float *vt, int *ldvt, int *k, float *difl,
-             float *difr, float *z, float *zw, float *work, int *iwork,
-             int *info) {
-    slasda_(icompq, smlsiz, n, sqre, d, e, u, ldu, vt, ldvt, k, difl, difr, z, zw, work, iwork, info);
 }

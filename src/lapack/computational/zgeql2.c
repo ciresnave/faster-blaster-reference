@@ -50,7 +50,3 @@ LAPACK_KERNEL FBR_EXPORT void zgeql2_(int *m, int *n, double _Complex *A, int *l
     (void)work;
 }
 
-FBR_EXPORT void zgeql2(int *m, int *n, double _Complex *A, int *lda,
-    double _Complex *tau, double _Complex *work, int *info) {
-    zgeql2_(m, n, A, lda, tau, work, info);
-}

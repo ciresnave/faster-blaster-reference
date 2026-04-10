@@ -14,7 +14,3 @@ LAPACK_AUX FBR_EXPORT void clacrm_(int *m, int *n, float _Complex *a, int *lda, 
     }
 }
 
-/* clacrm: no-underscore C alias for Fortran-convention clacrm_ */
-FBR_EXPORT void clacrm(int *m, int *n, float _Complex *a, int *lda, float *b, int *ldb, float _Complex *c, int *ldc) {
-    clacrm_(m, n, a, lda, b, ldb, c, ldc);
-}

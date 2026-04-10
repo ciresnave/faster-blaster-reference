@@ -77,8 +77,3 @@ LAPACK_AUX FBR_EXPORT double zlanhs_(char *norm, int *n, double _Complex *a, int
     }
     return value;
 }
-
-/* zlanhs: no-underscore C alias for Fortran-convention zlanhs_ */
-double zlanhs(char *norm, int *n, double _Complex *a, int *lda, double *work) {
-    return zlanhs_(norm, n, a, lda, work);
-}

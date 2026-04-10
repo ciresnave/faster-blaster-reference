@@ -73,10 +73,3 @@ LAPACK_KERNEL FBR_EXPORT void sgetrs_(const char *trans, const int *n, const int
     }
   }
 }
-
-/* sgetrs: no-underscore C alias for Fortran-convention sgetrs_ */
-FBR_EXPORT void sgetrs(const char *trans, const int *n, const int *nrhs, const float *A,
-             const int *lda, const int *ipiv, float *B, const int *ldb,
-             int *info) {
-    sgetrs_(trans, n, nrhs, A, lda, ipiv, B, ldb, info);
-}

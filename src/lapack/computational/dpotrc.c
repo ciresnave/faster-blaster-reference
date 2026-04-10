@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotrc_(const char *uplo, const int *n, double *A,
     *rcond = dmin / dmax;
   }
 }
-
-

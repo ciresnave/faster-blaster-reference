@@ -11,5 +11,3 @@ LAPACK_AUX FBR_EXPORT void slacsf_(int *n, float *d, float *s, int *info) {
   }
   *info = 0;
 }
-
-

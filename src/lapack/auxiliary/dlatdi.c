@@ -42,5 +42,3 @@ LAPACK_AUX FBR_EXPORT void dlatdi_(char *uplo, char *trans, char *diag, int *n,
     y[i] = (di == 'U') ? 1.0 : (1.0 / a[i + i * ldaa]);
   }
 }
-
-

@@ -7,7 +7,3 @@ FBR_EXPORT void dhetd2_()
 {
 }
 
-/* C-alias entry point */
-FBR_EXPORT void dhetd2() {
-    dhetd2_();
-}

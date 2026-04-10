@@ -48,5 +48,3 @@ LAPACK_AUX FBR_EXPORT void slarfx2_(char *side, int *m, int *n, float *v, float 
     }
   }
 }
-
-

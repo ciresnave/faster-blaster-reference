@@ -10,6 +10,29 @@
 
 #include <blas_reference.h>
 
+static float strsv_triangular_entry(const float *a, int lda, int is_lower, int is_unit, int row, int col) {
+    if (row == col) {
+        return is_unit ? 1.0F : a[row + (col * lda)];
+    }
+
+    if (is_lower) {
+        return (row > col) ? a[row + (col * lda)] : 0.0F;
+    }
+
+    return (row < col) ? a[row + (col * lda)] : 0.0F;
+}
+
+static float strsv_operator_entry(const float *a, int lda, int is_lower, int is_unit, int transpose, int row, int col) {
+    if (transpose) {
+        int source_row = col;
+        int source_col = row;
+
+        return strsv_triangular_entry(a, lda, is_lower, is_unit, source_row, source_col);
+    }
+
+    return strsv_triangular_entry(a, lda, is_lower, is_unit, row, col);
+}
+
 /**
  * Single precision triangular solve
  *
@@ -23,95 +46,70 @@
  * @param incx Stride for x
  */
 BLAS_L2_KERNEL
-void strsv_ref(char uplo, char trans, char diag, int n, const float *A, int lda,
-               float *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    int is_unit = (diag == 'U' || diag == 'u');
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_notrans = (trans == 'N' || trans == 'n');
-    
-    if (is_lower && is_notrans) {
-        /* Lower triangular, no transpose: forward substitution
-         * A*x = b => solve L*x = b
-         */
-        int ix = 0;
-        for (int i = 0; i < n; i++) {
-            float sum = x[ix];
-            int jx = 0;
-            for (int j = 0; j < i; j++) {
-                sum -= A[i + j * lda] * x[jx];
-                jx += incx;
-            }
-            
-            if (!is_unit) {
-                float aii = A[i + i * lda];
-                if (aii == 0.0f) aii = 1.0f;  /* Avoid division by zero */
-                sum /= aii;
-            }
-            x[ix] = sum;
-            ix += incx;
-        }
-    } else if (!is_lower && is_notrans) {
-        /* Upper triangular, no transpose: backward substitution
-         * U*x = b
-         */
-        int ix = (n - 1) * incx;
-        for (int i = n - 1; i >= 0; i--) {
-            float sum = x[ix];
-            int jx = n * incx;
-            for (int j = n - 1; j > i; j--) {
-                jx -= incx;
-                sum -= A[i + j * lda] * x[jx];
-            }
-            
-            if (!is_unit) {
-                float aii = A[i + i * lda];
-                if (aii == 0.0f) aii = 1.0f;
-                sum /= aii;
-            }
-            x[ix] = sum;
-            ix -= incx;
-        }
-    } else if (is_lower && !is_notrans) {
-        /* Lower triangular, transposed */
-        int ix = (n - 1) * incx;
-        for (int j = n - 1; j >= 0; j--) {
-            float sum = x[ix];
-            int ix_temp = 0;
-            for (int i = 0; i < j; i++) {
-                sum -= A[j + i * lda] * x[ix_temp];
-                ix_temp += incx;
-            }
-            
-            if (!is_unit) {
-                float ajj = A[j + j * lda];
-                if (ajj == 0.0f) ajj = 1.0f;
-                sum /= ajj;
-            }
-            x[ix] = sum;
-            ix -= incx;
-        }
-    } else {
-        /* Upper triangular, transposed */
-        int ix = 0;
-        for (int j = 0; j < n; j++) {
-            float sum = x[ix];
-            /* Forward substitution: U^T[j,i] = U[i,j] = A[i + j*lda] for i < j */
-            int ix_temp = 0;
-            for (int i = 0; i < j; i++) {
-                sum -= A[i + j * lda] * x[ix_temp];
-                ix_temp += incx;
+void strsv_ref(char uplo, char trans, char diag, int n, const float *a, int lda, float *x, int incx) {
+    int is_unit;
+    int is_lower;
+    int transpose;
+    int op_is_lower;
+    int x_start;
+    float rhs[n];
+    float solution[n];
+
+    if (n <= 0 || incx == 0) {
+        return;
+    }
+
+    is_unit = (diag == 'U' || diag == 'u');
+    is_lower = (uplo == 'L' || uplo == 'l');
+    transpose = !(trans == 'N' || trans == 'n');
+    op_is_lower = transpose ? !is_lower : is_lower;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
+    }
+
+    if (op_is_lower) {
+        for (int row = 0; row < n; ++row) {
+            float sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                sum -= strsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, col) * solution[col];
             }
 
             if (!is_unit) {
-                float ajj = A[j + j * lda];
-                if (ajj == 0.0f) ajj = 1.0f;
-                sum /= ajj;
+                float diagonal = strsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, row);
+
+                if (diagonal == 0.0F) {
+                    diagonal = 1.0F;
+                }
+                sum /= diagonal;
             }
-            x[ix] = sum;
-            ix += incx;
+
+            solution[row] = sum;
         }
+    } else {
+        for (int row = n - 1; row >= 0; --row) {
+            float sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                sum -= strsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, col) * solution[col];
+            }
+
+            if (!is_unit) {
+                float diagonal = strsv_operator_entry(a, lda, is_lower, is_unit, transpose, row, row);
+
+                if (diagonal == 0.0F) {
+                    diagonal = 1.0F;
+                }
+                sum /= diagonal;
+            }
+
+            solution[row] = sum;
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = solution[i];
     }
 }

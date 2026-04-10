@@ -38,7 +38,3 @@ LAPACK_KERNEL FBR_EXPORT void dppequ_(const char *uplo, const int *n, const doub
     *scond = (smax > (double)0) ? sqrt(smin / smax) : (double)0;
 }
 
-FBR_EXPORT void dppequ(const char *uplo, const int *n, const double *ap,
-        double *s, double *scond, double *amax, int *info) {
-    dppequ_(uplo, n, ap, s, scond, amax, info);
-}

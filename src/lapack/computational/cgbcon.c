@@ -26,8 +26,3 @@ LAPACK_KERNEL FBR_EXPORT void cgbcon_(const char *norm, const int *n, const int 
     if (*rcond > 1.0f) *rcond = 1.0f;
 }
 
-FBR_EXPORT void cgbcon(const char *norm, const int *n, const int *kl,
-        const int *ku, const float _Complex *ab, const int *ldab, const int *ipiv,
-        const float *anorm, float *rcond, float _Complex *work, int *iwork, int *info) {
-    cgbcon_(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, iwork, info);
-}

@@ -9,5 +9,3 @@ LAPACK_AUX FBR_EXPORT void slakz_(int *n, float *d, float *e, int *k, float *z,
   float sigma = d[*k - 1];
   *lam = sigma + *lambd;
 }
-
-

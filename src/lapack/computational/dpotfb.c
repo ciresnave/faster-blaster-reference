@@ -23,5 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotfb_(const char *uplo, const int *n, const int 
       return;
   }
 }
-
-

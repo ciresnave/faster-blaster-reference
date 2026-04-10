@@ -23,5 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void dhqr_(int *m, int *n, double *h, int *ldh, double 
   }
   *info = 0;
 }
-
-

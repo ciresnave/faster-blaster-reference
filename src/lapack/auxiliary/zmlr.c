@@ -45,5 +45,3 @@ LAPACK_AUX FBR_EXPORT void zmlr_(int *m, int *n, double *tau_re, double *tau_im,
     }
   }
 }
-
-

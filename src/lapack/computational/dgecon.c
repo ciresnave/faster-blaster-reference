@@ -39,9 +39,3 @@ LAPACK_KERNEL FBR_EXPORT void dgecon_(char *norm_ch, int *n, double *a, int *lda
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : (double)0;
 }
 
-/* dgecon: C alias for Fortran-convention dgecon_ */
-FBR_EXPORT void dgecon(char *norm_ch, int *n, double *a, int *lda,
-    double *anorm, double *rcond, double *work, int *iwork, int *info) {
-    dgecon_(norm_ch, n, a, lda, anorm, rcond, work, iwork, info);
-}
-

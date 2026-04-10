@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dscal2_(int *n, double *alpha, double *x, int *incx) 
     x[i * inc] *= *alpha;
   }
 }
-
-

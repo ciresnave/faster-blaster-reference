@@ -1,191 +1,125 @@
 /* zlanhe - Compute norm of complex Hermitian matrix */
-#include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT double zlanhe_(char *norm, char *uplo, int *n, double *a, int *lda,
-               double *work) {
-  if (!norm || !uplo || !n || !a || !lda)
-    return 0.0;
+#include <ctype.h>
 
-  int nn = *n, ld = *lda;
-  char ntype = *norm;
-  char ul = *uplo;
-  int upper = (ul == 'U' || ul == 'u');
-  double value = 0.0;
+LAPACK_AUX FBR_EXPORT double zlanhe_(char *norm, char *uplo, int *n, double _Complex *a, int *lda, double *work) {
+    int nn = *n;
+    int leading_dim = *lda;
+    char norm_type = (char)toupper((unsigned char)norm[0]);
+    char triangle = (char)toupper((unsigned char)uplo[0]);
+    double result = 0.0;
+    double value;
 
-  if (ntype == 'M' || ntype == 'm') {
-    // Max absolute value
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        for (int i = 0; i <= j; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (mag > value)
-            value = mag;
-        }
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        for (int i = j; i < nn; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (mag > value)
-            value = mag;
-        }
-      }
-    }
-  } else if (ntype == 'I' || ntype == 'i' || ntype == 'O' || ntype == 'o' ||
-             ntype == '1') {
-    // 1-norm or inf-norm (same for Hermitian)
-    if (work) {
-      for (int i = 0; i < nn; i++)
-        work[i] = 0.0;
+    if (nn == 0) {
+        return 0.0;
     }
 
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        double sum = 0.0;
-        for (int i = 0; i < j; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (work)
-            work[i] += mag;
-          sum += mag;
-        }
-        // Diagonal is real
-        int idx = 2 * (j + j * ld);
-        if (work)
-          work[j] = sum + fabs(a[idx]);
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        double sum = 0.0;
-        int idx = 2 * (j + j * ld);
-        sum = fabs(a[idx]);
-        for (int i = j + 1; i < nn; i++) {
-          idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          double mag = sqrt(re * re + im * im);
-          if (work)
-            work[i] += mag;
-          sum += mag;
-        }
-        if (work)
-          work[j] += sum;
-      }
-    }
-
-    if (work) {
-      for (int i = 0; i < nn; i++) {
-        if (work[i] > value)
-          value = work[i];
-      }
-    }
-  } else if (ntype == 'F' || ntype == 'f' || ntype == 'E' || ntype == 'e') {
-    // Frobenius norm
-    double scale = 0.0, ssq = 1.0;
-
-    if (upper) {
-      for (int j = 0; j < nn; j++) {
-        // Diagonal (real)
-        int idx_diag = 2 * (j + j * ld);
-        double diag_val = a[idx_diag];
-        if (diag_val != 0.0) {
-          double abs_val = fabs(diag_val);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
-        }
-        // Off-diagonal (count twice for symmetry)
-        for (int i = 0; i < j; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          for (int k = 0; k < 2; k++) { // Count twice
-            if (re != 0.0) {
-              double abs_val = fabs(re);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
+    if (norm_type == 'M') {
+        if (triangle == 'U') {
+            for (int column = 0; column < nn; column++) {
+                for (int row = 0; row <= column; row++) {
+                    value = (row == column) ? fabs(creal(a[row + (column * leading_dim)]))
+                                            : cabs(a[row + (column * leading_dim)]);
+                    if (value > result) {
+                        result = value;
+                    }
+                }
             }
-            if (im != 0.0) {
-              double abs_val = fabs(im);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
+        } else {
+            for (int column = 0; column < nn; column++) {
+                for (int row = column; row < nn; row++) {
+                    value = (row == column) ? fabs(creal(a[row + (column * leading_dim)]))
+                                            : cabs(a[row + (column * leading_dim)]);
+                    if (value > result) {
+                        result = value;
+                    }
+                }
             }
-            if (k == 0)
-              break; // Only process once but count twice in ssq
-          }
         }
-      }
-    } else {
-      for (int j = 0; j < nn; j++) {
-        int idx_diag = 2 * (j + j * ld);
-        double diag_val = a[idx_diag];
-        if (diag_val != 0.0) {
-          double abs_val = fabs(diag_val);
-          if (scale < abs_val) {
-            double ratio = scale / abs_val;
-            ssq = 1.0 + ssq * ratio * ratio;
-            scale = abs_val;
-          } else {
-            double ratio = abs_val / scale;
-            ssq += ratio * ratio;
-          }
+    } else if (norm_type == 'I' || norm_type == '1' || norm_type == 'O') {
+        for (int index = 0; index < nn; index++) {
+            work[index] = 0.0;
         }
-        for (int i = j + 1; i < nn; i++) {
-          int idx = 2 * (i + j * ld);
-          double re = a[idx], im = a[idx + 1];
-          for (int k = 0; k < 2; k++) {
-            if (re != 0.0) {
-              double abs_val = fabs(re);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
-            }
-            if (im != 0.0) {
-              double abs_val = fabs(im);
-              if (scale < abs_val) {
-                double ratio = scale / abs_val;
-                ssq = 1.0 + ssq * ratio * ratio;
-                scale = abs_val;
-              } else {
-                double ratio = abs_val / scale;
-                ssq += ratio * ratio;
-              }
-            }
-            if (k == 0)
-              break;
-          }
-        }
-      }
-    }
-    value = scale * sqrt(ssq);
-  }
 
-  return value;
+        if (triangle == 'U') {
+            for (int column = 0; column < nn; column++) {
+                double sum = 0.0;
+
+                for (int row = 0; row < column; row++) {
+                    value = cabs(a[row + (column * leading_dim)]);
+                    sum += value;
+                    work[row] += value;
+                }
+
+                work[column] = sum + fabs(creal(a[column + (column * leading_dim)]));
+            }
+        } else {
+            for (int column = 0; column < nn; column++) {
+                double sum = 0.0;
+
+                for (int row = column + 1; row < nn; row++) {
+                    value = cabs(a[row + (column * leading_dim)]);
+                    sum += value;
+                    work[row] += value;
+                }
+
+                work[column] += sum + fabs(creal(a[column + (column * leading_dim)]));
+            }
+        }
+
+        for (int index = 0; index < nn; index++) {
+            if (work[index] > result) {
+                result = work[index];
+            }
+        }
+    } else if (norm_type == 'F' || norm_type == 'E') {
+        double scale = 0.0;
+        double sumsq = 1.0;
+
+        if (triangle == 'U') {
+            for (int column = 1; column < nn; column++) {
+                for (int row = 0; row < column; row++) {
+                    value = cabs(a[row + (column * leading_dim)]);
+                    if (value != 0.0) {
+                        if (value > scale) {
+                            sumsq = 2.0 + (sumsq * (scale / value) * (scale / value));
+                            scale = value;
+                        } else {
+                            sumsq += 2.0 * (value / scale) * (value / scale);
+                        }
+                    }
+                }
+            }
+        } else {
+            for (int column = 0; column < nn - 1; column++) {
+                for (int row = column + 1; row < nn; row++) {
+                    value = cabs(a[row + (column * leading_dim)]);
+                    if (value != 0.0) {
+                        if (value > scale) {
+                            sumsq = 2.0 + (sumsq * (scale / value) * (scale / value));
+                            scale = value;
+                        } else {
+                            sumsq += 2.0 * (value / scale) * (value / scale);
+                        }
+                    }
+                }
+            }
+        }
+
+        for (int index = 0; index < nn; index++) {
+            value = fabs(creal(a[index + (index * leading_dim)]));
+            if (value != 0.0) {
+                if (value > scale) {
+                    sumsq = 1.0 + (sumsq * (scale / value) * (scale / value));
+                    scale = value;
+                } else {
+                    sumsq += (value / scale) * (value / scale);
+                }
+            }
+        }
+
+        result = scale * sqrt(sumsq);
+    }
+
+    return result;
 }
-
-

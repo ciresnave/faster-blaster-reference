@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dtiequ_(int *n, double *d, double *e, double *s, d
   *scond = 1.0;
   *info = 0;
 }
-
-

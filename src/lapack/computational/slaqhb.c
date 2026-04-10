@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void slaqhb_(const char *uplo, int *n, int *kd, float *
   *scond = 1.0f;
   equed[0] = 'N'; /* No equilibration needed */
 }
-
-

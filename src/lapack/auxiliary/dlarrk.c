@@ -46,5 +46,3 @@ LAPACK_AUX FBR_EXPORT void dlarrk_(int *n, int *kl, int *ku, double *gl, double 
   *w = (left + right) * 0.5;
   *werr = (right - left) * 0.5;
 }
-
-

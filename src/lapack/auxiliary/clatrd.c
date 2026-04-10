@@ -15,8 +15,3 @@ LAPACK_AUX FBR_EXPORT void clatrd_(char *uplo, int *n, int *nb, float _Complex *
     }
 }
 
-/* clatrd: no-underscore C alias for Fortran-convention clatrd_ */
-FBR_EXPORT void clatrd(char *uplo, int *n, int *nb, float _Complex *a, int *lda, float _Complex *e,
-                        float _Complex *tau, float _Complex *w, int *ldw) {
-    clatrd_(uplo, n, nb, a, lda, e, tau, w, ldw);
-}

@@ -1,34 +1,280 @@
 #include <blas_reference.h>
-#include <math.h>
 
-/*
- * ZHPGST - Reduce a complex Hermitian-definite generalized eigenproblem
- * to standard form using packed Cholesky factor BP.
- * Scales the packed Hermitian matrix AP by 1/|bjj|^2 on diagonal.
- */
-LAPACK_KERNEL FBR_EXPORT void zhpgst_(int *itype, char *uplo, int *n,
-                                       double _Complex *ap, double _Complex *bp,
-                                       int *info) {
-    const int nv    = *n;
-    const int upper = (uplo[0] == 'U' || uplo[0] == 'u');
-    *info = 0;
+#include <stdlib.h>
 
-    if (upper) {
-        /* BP upper packed: diagonal at bp[j*(j+1)/2 + j] */
-        for (int j = 0; j < nv; j++) {
-            double bjj = cabs(bp[(size_t)j * (size_t)(j + 1) / 2 + (size_t)j]);
-            double scale = (bjj > 0.0 ? 1.0 / (bjj * bjj) : 1.0);
-            ap[(size_t)j * (size_t)(j + 1) / 2 + (size_t)j] *= scale;
-        }
-    } else {
-        /* BP lower packed: diagonal at consecutive base offsets */
-        size_t base = 0;
-        for (int j = 0; j < nv; j++) {
-            double bjj = cabs(bp[base]);
-            double scale = (bjj > 0.0 ? 1.0 / (bjj * bjj) : 1.0);
-            ap[base] *= scale;
-            base += (size_t)(nv - j);
+static int fb_zhpgst_valid_itype(int itype) {
+    return itype >= 1 && itype <= 3;
+}
+
+static int fb_zhpgst_valid_uplo(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static void fb_zhpgst_zero_matrix(double _Complex *matrix, int lda, int n) {
+    int col;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row < n; row++) {
+            matrix[row + (col * lda)] = 0.0 + (0.0 * _Complex_I);
         }
     }
-    (void)itype;
+}
+
+static void fb_zhpgst_unpack_hermitian_upper(double _Complex *dst, int lda, const double _Complex *ap, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row <= col; row++) {
+            const double _Complex value = ap[index++];
+
+            dst[row + (col * lda)] = value;
+            dst[col + (row * lda)] = (row == col) ? (creal(value) + (0.0 * _Complex_I)) : conj(value);
+        }
+    }
+}
+
+static void fb_zhpgst_unpack_hermitian_lower(double _Complex *dst, int lda, const double _Complex *ap, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = col; row < n; row++) {
+            const double _Complex value = ap[index++];
+
+            dst[row + (col * lda)] = value;
+            dst[col + (row * lda)] = (row == col) ? (creal(value) + (0.0 * _Complex_I)) : conj(value);
+        }
+    }
+}
+
+static void fb_zhpgst_unpack_factor_upper(double _Complex *dst, int lda, const double _Complex *bp, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row <= col; row++) {
+            dst[row + (col * lda)] = bp[index++];
+        }
+    }
+}
+
+static void fb_zhpgst_unpack_factor_lower(double _Complex *dst, int lda, const double _Complex *bp, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = col; row < n; row++) {
+            dst[row + (col * lda)] = bp[index++];
+        }
+    }
+}
+
+static int fb_zhpgst_invert_upper(const double _Complex *factor, int lda, int n, double _Complex *inverse) {
+    int col;
+
+    fb_zhpgst_zero_matrix(inverse, lda, n);
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = n - 1; row >= 0; row--) {
+            double _Complex rhs = (row == col) ? (1.0 + (0.0 * _Complex_I)) : (0.0 + (0.0 * _Complex_I));
+            int k;
+
+            for (k = row + 1; k < n; k++) {
+                rhs -= factor[row + (k * lda)] * inverse[k + (col * lda)];
+            }
+
+            if (cabs(factor[row + (row * lda)]) == 0.0) {
+                return row + 1;
+            }
+
+            inverse[row + (col * lda)] = rhs / factor[row + (row * lda)];
+        }
+    }
+
+    return 0;
+}
+
+static int fb_zhpgst_invert_lower(const double _Complex *factor, int lda, int n, double _Complex *inverse) {
+    int col;
+
+    fb_zhpgst_zero_matrix(inverse, lda, n);
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row < n; row++) {
+            double _Complex rhs = (row == col) ? (1.0 + (0.0 * _Complex_I)) : (0.0 + (0.0 * _Complex_I));
+            int k;
+
+            for (k = 0; k < row; k++) {
+                rhs -= factor[row + (k * lda)] * inverse[k + (col * lda)];
+            }
+
+            if (cabs(factor[row + (row * lda)]) == 0.0) {
+                return row + 1;
+            }
+
+            inverse[row + (col * lda)] = rhs / factor[row + (row * lda)];
+        }
+    }
+
+    return 0;
+}
+
+static void fb_zhpgst_matmul(int n, const double _Complex *left, int lda_left, int left_conj_transpose,
+                             const double _Complex *right, int lda_right, int right_conj_transpose,
+                             double _Complex *out, int lda_out) {
+    int col;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row < n; row++) {
+            double _Complex accum = 0.0 + (0.0 * _Complex_I);
+            int k;
+
+            for (k = 0; k < n; k++) {
+                const double _Complex left_value =
+                    left_conj_transpose ? conj(left[k + (row * lda_left)]) : left[row + (k * lda_left)];
+                const double _Complex right_value =
+                    right_conj_transpose ? conj(right[col + (k * lda_right)]) : right[k + (col * lda_right)];
+
+                accum += left_value * right_value;
+            }
+
+            out[row + (col * lda_out)] = accum;
+        }
+    }
+}
+
+static void fb_zhpgst_pack_hermitian_upper(double _Complex *ap, const double _Complex *src, int lda, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = 0; row <= col; row++) {
+            const double _Complex value = src[row + (col * lda)];
+
+            ap[index++] = (row == col) ? (creal(value) + (0.0 * _Complex_I)) : value;
+        }
+    }
+}
+
+static void fb_zhpgst_pack_hermitian_lower(double _Complex *ap, const double _Complex *src, int lda, int n) {
+    int col;
+    int index = 0;
+
+    for (col = 0; col < n; col++) {
+        int row;
+
+        for (row = col; row < n; row++) {
+            const double _Complex value = src[row + (col * lda)];
+
+            ap[index++] = (row == col) ? (creal(value) + (0.0 * _Complex_I)) : value;
+        }
+    }
+}
+
+LAPACK_KERNEL FBR_EXPORT void zhpgst_(int *itype, char *uplo, int *n, double _Complex *ap, double _Complex *bp,
+                                      int *info) {
+    const int nn = *n;
+    const int upper = (*uplo == 'U' || *uplo == 'u');
+    const int full_lda = (nn > 1) ? nn : 1;
+    double _Complex *full_a = NULL;
+    double _Complex *full_factor = NULL;
+    double _Complex *operand = NULL;
+    double _Complex *temp = NULL;
+    double _Complex *full_c = NULL;
+
+    *info = 0;
+
+    if (!fb_zhpgst_valid_itype(*itype)) {
+        *info = -1;
+        return;
+    }
+    if (!fb_zhpgst_valid_uplo(*uplo)) {
+        *info = -2;
+        return;
+    }
+    if (nn < 0) {
+        *info = -3;
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+
+    full_a = (double _Complex *)calloc((size_t)full_lda * (size_t)nn, sizeof(double _Complex));
+    full_factor = (double _Complex *)calloc((size_t)full_lda * (size_t)nn, sizeof(double _Complex));
+    operand = (double _Complex *)calloc((size_t)full_lda * (size_t)nn, sizeof(double _Complex));
+    temp = (double _Complex *)calloc((size_t)full_lda * (size_t)nn, sizeof(double _Complex));
+    full_c = (double _Complex *)calloc((size_t)full_lda * (size_t)nn, sizeof(double _Complex));
+    if (full_a == NULL || full_factor == NULL || operand == NULL || temp == NULL || full_c == NULL) {
+        free(full_a);
+        free(full_factor);
+        free(operand);
+        free(temp);
+        free(full_c);
+        *info = -100;
+        return;
+    }
+
+    if (upper) {
+        fb_zhpgst_unpack_hermitian_upper(full_a, full_lda, ap, nn);
+        fb_zhpgst_unpack_factor_upper(full_factor, full_lda, bp, nn);
+    } else {
+        fb_zhpgst_unpack_hermitian_lower(full_a, full_lda, ap, nn);
+        fb_zhpgst_unpack_factor_lower(full_factor, full_lda, bp, nn);
+    }
+
+    if (*itype == 1) {
+        *info = upper ? fb_zhpgst_invert_upper(full_factor, full_lda, nn, operand)
+                      : fb_zhpgst_invert_lower(full_factor, full_lda, nn, operand);
+        if (*info == 0) {
+            if (upper) {
+                fb_zhpgst_matmul(nn, full_a, full_lda, 0, operand, full_lda, 0, temp, full_lda);
+                fb_zhpgst_matmul(nn, operand, full_lda, 1, temp, full_lda, 0, full_c, full_lda);
+            } else {
+                fb_zhpgst_matmul(nn, full_a, full_lda, 0, operand, full_lda, 1, temp, full_lda);
+                fb_zhpgst_matmul(nn, operand, full_lda, 0, temp, full_lda, 0, full_c, full_lda);
+            }
+        }
+    } else {
+        if (upper) {
+            fb_zhpgst_matmul(nn, full_a, full_lda, 0, full_factor, full_lda, 1, temp, full_lda);
+            fb_zhpgst_matmul(nn, full_factor, full_lda, 0, temp, full_lda, 0, full_c, full_lda);
+        } else {
+            fb_zhpgst_matmul(nn, full_a, full_lda, 0, full_factor, full_lda, 0, temp, full_lda);
+            fb_zhpgst_matmul(nn, full_factor, full_lda, 1, temp, full_lda, 0, full_c, full_lda);
+        }
+    }
+
+    if (*info == 0) {
+        if (upper) {
+            fb_zhpgst_pack_hermitian_upper(ap, full_c, full_lda, nn);
+        } else {
+            fb_zhpgst_pack_hermitian_lower(ap, full_c, full_lda, nn);
+        }
+    }
+
+    free(full_a);
+    free(full_factor);
+    free(operand);
+    free(temp);
+    free(full_c);
 }

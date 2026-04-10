@@ -31,7 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void cpoequ_(const int *n, const float _Complex *a, con
     *scond = (smax > 0.0f) ? sqrtf(smin / smax) : 0.0f;
 }
 
-FBR_EXPORT void cpoequ(const int *n, const float _Complex *a, const int *lda,
-        float *s, float *scond, float *amax, int *info) {
-    cpoequ_(n, a, lda, s, scond, amax, info);
-}

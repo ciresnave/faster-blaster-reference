@@ -1,60 +1,138 @@
-/* slantb - single precision triangular matrix norm (simplified: treated as dense triangular) */
+/* slantb - single precision triangular band matrix norm */
 #include <blas_reference.h>
+#include <math.h>
 
-LAPACK_AUX FBR_EXPORT float slantb_(char *norm, char *uplo, int *n, float *a, int *lda) {
-    int nn = *n, ld = *lda;
-    float value = 0.0F;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-
-    if (nn == 0) {
-        return 0.0F;
-    }
-
-    if (*norm == 'M' || *norm == 'm') {
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            for (int i = imin; i <= imax; i++) {
-                float mag = fabsf(a[i + j * ld]);
-                if (mag > value) { value = mag; }
-            }
-        }
-    } else if (*norm == 'O' || *norm == 'o' || *norm == '1') {
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            float colsum = 0.0F;
-            for (int i = imin; i <= imax; i++) { colsum += fabsf(a[i + j * ld]); }
-            if (colsum > value) { value = colsum; }
-        }
-    } else if (*norm == 'I' || *norm == 'i') {
-        for (int i = 0; i < nn; i++) {
-            int jmin = upper ? i : 0;
-            int jmax = upper ? nn - 1 : i;
-            float rowsum = 0.0F;
-            for (int j = jmin; j <= jmax; j++) { rowsum += fabsf(a[i + j * ld]); }
-            if (rowsum > value) { value = rowsum; }
-        }
-    } else if (*norm == 'F' || *norm == 'f' || *norm == 'E' || *norm == 'e') {
-        float scale = 0.0F, sumsq = 1.0F;
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            for (int i = imin; i <= imax; i++) {
-                float av = fabsf(a[i + j * ld]);
-                if (av != 0.0F) {
-                    if (scale < av) { sumsq = 1.0F + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
-                }
-            }
-        }
-        value = scale * sqrtf(sumsq);
+static char fb_ascii_upper(char value) {
+    if (value >= 'a' && value <= 'z') {
+        return (char)(value - ('a' - 'A'));
     }
 
     return value;
 }
 
-/* slantb: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT float slantb(char *norm, char *uplo, int *n, float *a, int *lda) {
-    return slantb_(norm, uplo, n, a, lda);
+static int fb_min_int(int left, int right) {
+    return (left < right) ? left : right;
+}
+
+static int fb_max_int(int left, int right) {
+    return (left > right) ? left : right;
+}
+
+static int fb_band_index(int upper, int k, int row, int col) {
+    return upper ? (k + row - col) : (row - col);
+}
+
+LAPACK_AUX FBR_EXPORT float slantb_(char *norm, char *uplo, char *diag, int *n, int *k, float *ab, int *ldab,
+                                    float *work) {
+    int i;
+    int j;
+    int nn;
+    int kd;
+    int ldabv;
+    int upper;
+    int unit;
+    char norm_type;
+    float value;
+    float sum;
+
+    (void)work;
+
+    nn = *n;
+    kd = *k;
+    ldabv = *ldab;
+
+    if (nn == 0) {
+        return 0.0F;
+    }
+
+    upper = (fb_ascii_upper(uplo[0]) == 'U');
+    unit = (fb_ascii_upper(diag[0]) == 'U');
+    norm_type = fb_ascii_upper(norm[0]);
+    value = unit ? 1.0F : 0.0F;
+
+    if (norm_type == 'M') {
+        for (j = 0; j < nn; ++j) {
+            int row_start = upper ? fb_max_int(0, j - kd) : j;
+            int row_end = upper ? j : fb_min_int(nn - 1, j + kd);
+
+            for (i = row_start; i <= row_end; ++i) {
+                float mag;
+
+                if (unit && i == j) {
+                    continue;
+                }
+
+                mag = fabsf(ab[fb_band_index(upper, kd, i, j) + (j * ldabv)]);
+                if (mag > value) {
+                    value = mag;
+                }
+            }
+        }
+
+        return value;
+    }
+
+    if (norm_type == '1' || norm_type == 'O') {
+        for (j = 0; j < nn; ++j) {
+            int row_start = upper ? fb_max_int(0, j - kd) : j;
+            int row_end = upper ? j : fb_min_int(nn - 1, j + kd);
+
+            sum = 0.0F;
+            for (i = row_start; i <= row_end; ++i) {
+                if (unit && i == j) {
+                    sum += 1.0F;
+                } else {
+                    sum += fabsf(ab[fb_band_index(upper, kd, i, j) + (j * ldabv)]);
+                }
+            }
+
+            if (sum > value) {
+                value = sum;
+            }
+        }
+
+        return value;
+    }
+
+    if (norm_type == 'I') {
+        value = 0.0F;
+        for (i = 0; i < nn; ++i) {
+            int col_start = upper ? i : fb_max_int(0, i - kd);
+            int col_end = upper ? fb_min_int(nn - 1, i + kd) : i;
+
+            sum = 0.0F;
+            for (j = col_start; j <= col_end; ++j) {
+                if (unit && i == j) {
+                    sum += 1.0F;
+                } else {
+                    sum += fabsf(ab[fb_band_index(upper, kd, i, j) + (j * ldabv)]);
+                }
+            }
+
+            if (sum > value) {
+                value = sum;
+            }
+        }
+
+        return value;
+    }
+
+    sum = unit ? (float)nn : 0.0F;
+    for (j = 0; j < nn; ++j) {
+        int row_start = upper ? fb_max_int(0, j - kd) : j;
+        int row_end = upper ? j : fb_min_int(nn - 1, j + kd);
+
+        for (i = row_start; i <= row_end; ++i) {
+            float mag;
+
+            if (unit && i == j) {
+                continue;
+            }
+
+            mag = fabsf(ab[fb_band_index(upper, kd, i, j) + (j * ldabv)]);
+            sum += mag * mag;
+        }
+    }
+
+    return sqrtf(sum);
 }

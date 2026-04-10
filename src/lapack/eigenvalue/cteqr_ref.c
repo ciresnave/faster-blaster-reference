@@ -180,5 +180,3 @@ void cteqr_ref(char compz, int n, float *d, float *e, float _Complex *z, int ldz
         }
     }
 }
-
-

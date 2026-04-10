@@ -17,6 +17,10 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
                double _Complex tau, double _Complex *c, int ldc) {
     (void)trans;
 
+    if (m <= 0 || n <= 0 || v == NULL || c == NULL) {
+        return;
+    }
+
     double tau_re = __real__(tau), tau_im = __imag__(tau);
     if (tau_re == 0.0 && tau_im == 0.0) return;
 
@@ -92,5 +96,17 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
 FBR_EXPORT void zlarf_(char *side, char *trans, int *m, int *n,
             double _Complex *v, int *incv,
             double _Complex *tau, double _Complex *c, int *ldc) {
+    if (!side || !trans || !m || !n || !incv || !tau || !ldc) {
+        return;
+    }
+
+    if (*m <= 0 || *n <= 0) {
+        return;
+    }
+
+    if (!v || !c) {
+        return;
+    }
+
     zlarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);
 }

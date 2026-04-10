@@ -180,5 +180,3 @@ void zteqr_ref(char compz, int n, double *d, double *e, double _Complex *z, int 
         }
     }
 }
-
-

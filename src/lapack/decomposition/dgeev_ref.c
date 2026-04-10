@@ -91,5 +91,3 @@ int dgeev_ref(const char *jobvl, const char *jobvr, int n, double *a, int lda,
     
     return 0;
 }
-
-

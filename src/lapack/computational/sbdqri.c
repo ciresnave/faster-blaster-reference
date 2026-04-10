@@ -23,5 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void sbdqri_(int *n, float *d, float *e, float *u, int 
   }
   *info = 0;
 }
-
-

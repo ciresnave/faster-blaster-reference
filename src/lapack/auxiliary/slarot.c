@@ -40,5 +40,3 @@ LAPACK_AUX FBR_EXPORT void slarot_(int *lplr, int *lpmtr, int *nrot, int *lda, f
     a[n - 1] = temp;
   }
 }
-
-

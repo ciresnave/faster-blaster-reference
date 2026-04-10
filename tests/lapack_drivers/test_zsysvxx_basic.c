@@ -1,7 +1,9 @@
 
+#include <complex.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <complex.h>
+
 #ifdef complex
 #undef complex
 #endif
@@ -56,33 +58,41 @@ extern void zsysvxx_(char *fact, char *uplo, integer *n, integer *
 	integer *info);
 
 int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex af[2001] = {0};
-    static integer ldaf[2001] = {0};
-    static integer ipiv[2001] = {0};
-    static char equed[2001] = {0};
-    static doublereal s[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublecomplex x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static doublereal rpvgrw[2001] = {0};
-    static doublereal berr[2001] = {0};
-    static integer n_err_bnds__[2001] = {0};
-    static doublereal err_bnds_norm__[2001] = {0};
-    static doublereal err_bnds_comp__[2001] = {0};
-    static integer nparams[2001] = {0};
-    static doublereal params[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer info[2001] = {0};
-    zsysvxx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, equed, s, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, rwork, info);
+    char fact = 'N';
+    char uplo = 'U';
+    integer n = 1;
+    integer nrhs = 1;
+    integer lda = 1;
+    integer ldaf = 1;
+    integer ldb = 1;
+    integer ldx = 1;
+    integer ipiv[1] = {0};
+    char equed = 'N';
+    doublereal s[1] = {1.0};
+    doublecomplex a[1] = {{2.0, 0.0}};
+    doublecomplex af[1] = {{0.0, 0.0}};
+    doublecomplex b[1] = {{10.0, 0.0}};
+    doublecomplex x[1] = {{0.0, 0.0}};
+    doublereal rcond = -1.0;
+    doublereal rpvgrw = -1.0;
+    doublereal berr[1] = {-1.0};
+    integer n_err_bnds = 1;
+    doublereal err_bnds_norm[1] = {0.0};
+    doublereal err_bnds_comp[1] = {0.0};
+    integer nparams = 0;
+    doublereal params[1] = {0.0};
+    doublecomplex work[32] = {0};
+    doublereal rwork[32] = {0.0};
+    integer info = -1;
+
+    zsysvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+             &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+    if (info != 0 || fabs(x[0].r - 5.0) > 1.0e-12 || fabs(x[0].i) > 1.0e-12) {
+        fprintf(stderr, "zsysvxx failed: info=%d x=(%lf,%lf)\n", (int)info, x[0].r, x[0].i);
+        return 1;
+    }
+
     printf("zsysvxx passed\n");
     return 0;
 }

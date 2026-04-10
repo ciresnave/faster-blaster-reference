@@ -76,19 +76,6 @@ extern void dggevx_(const char *balanc, const char *jobvl, const char *jobvr,
                     double *work, const int *lwork,
                     int *iwork, int *bwork, int *info);
 /* Hessenberg Schur factorization (real variants: actual implementations) */
-extern void shseqr_(const char *job, const char *compz, const int *n,
-                    const int *ilo, const int *ihi,
-                    float  *H, const int *ldh,
-                    float  *wr, float  *wi,
-                    float  *z, const int *ldz,
-                    float  *work, const int *lwork, int *info);
-extern void dhseqr_(const char *job, const char *compz, const int *n,
-                    const int *ilo, const int *ihi,
-                    double *H, const int *ldh,
-                    double *wr, double *wi,
-                    double *z, const int *ldz,
-                    double *work, const int *lwork, int *info);
-
 /* Hermitian banded matrix norm — clanhb_ used internally (pclanhb_/pzlanhb_ both
  * already exported in scalapack_additions2.c; no new lanhb wrappers needed here) */
 

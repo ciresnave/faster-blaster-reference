@@ -203,5 +203,3 @@ int cunmqr_ref(const char *side, const char *trans, int m, int n, int k,
     
     return 0;
 }
-
-

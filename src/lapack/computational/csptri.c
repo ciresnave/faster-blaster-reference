@@ -49,8 +49,3 @@ LAPACK_KERNEL FBR_EXPORT void csptri_(char *uplo, int *n, float _Complex *ap,
     free(ap_save);
 }
 
-LAPACK_KERNEL FBR_EXPORT void csptri(char *uplo, int *n, float _Complex *ap,
-                           int *ipiv, float _Complex *work, int *info) {
-    csptri_(uplo, n, ap, ipiv, work, info);
-}
-

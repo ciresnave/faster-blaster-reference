@@ -42,5 +42,3 @@ LAPACK_AUX FBR_EXPORT void dlaser_(int *m, int *n, int *nb, int *j1, double *alp
     }
   }
 }
-
-

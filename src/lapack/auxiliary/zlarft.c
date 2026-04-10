@@ -194,8 +194,7 @@ void zlarft_ref(char direct, char storev, int n, int k, const double _Complex *v
 
 
 /* Fortran-compatible wrapper for ZLARFT */
-FBR_EXPORT void zlarft_(char *direct, char *storev, int *n, int *k,
-             double _Complex *v, int *ldv,
-             double _Complex *tau, double _Complex *t, int *ldt) {
+FBR_EXPORT void zlarft_(const char *direct, const char *storev, const int *n, const int *k, const double _Complex *v,
+                        const int *ldv, const double _Complex *tau, double _Complex *t, const int *ldt) {
     zlarft_ref(*direct, *storev, *n, *k, v, *ldv, tau, t, *ldt);
 }

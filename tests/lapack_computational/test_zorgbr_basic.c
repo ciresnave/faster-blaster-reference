@@ -1,51 +1,71 @@
-/* Test for zorgbr_ - smoke test */
+/* Test for zungbr_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void zorgbr_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void zungbr_(char *vect, int *m, int *n, int *k, double _Complex *a, int *lda, double _Complex *tau,
+                    double _Complex *work, int *lwork, int *info);
 
 static void test_zorgbr_basic(void) {
-    TEST_SUITE("zorgbr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_SUITE("zungbr_ basic");
+    TEST_CASE("rejects invalid vect");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_w[4] = {0};
-    static double _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static double _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static double _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static double _buf_rwork[4] = {0.0};
-    int _p_info = 0;
-        zorgbr_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zorgbr_ smoke test");
+        char vect = 'X';
+        int m = 2;
+        int n = 2;
+        int k = 0;
+        double _Complex a[4] = {0.0};
+        int lda = 2;
+        double _Complex tau[1] = {0.0};
+        double _Complex work[1] = {0.0};
+        int lwork = 1;
+        int info = 0;
+        zungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -1, "zungbr_: invalid vect reports info=-1");
+    }
+
+    TEST_CASE("workspace query returns positive size");
+    {
+        char vect = 'P';
+        int m = 2;
+        int n = 3;
+        int k = 0;
+        double _Complex a[6] = {0.0};
+        int lda = 2;
+        double _Complex tau[1] = {0.0};
+        double _Complex work[1] = {0.0};
+        int lwork = -1;
+        int info = 0;
+        zungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "zungbr_: workspace query returns info=0");
+        ASSERT_TRUE(creal(work[0]) >= 1.0, "zungbr_: workspace query returns positive work size");
+    }
+
+    TEST_CASE("generates identity rows for zero-reflector P case");
+    {
+        char vect = 'P';
+        int m = 2;
+        int n = 3;
+        int k = 0;
+        double _Complex a[6] = {1.0 + 1.0 * _Complex_I, 2.0 + 2.0 * _Complex_I, 3.0 + 3.0 * _Complex_I,
+                                4.0 + 4.0 * _Complex_I, 5.0 + 5.0 * _Complex_I, 6.0 + 6.0 * _Complex_I};
+        int lda = 2;
+        double _Complex tau[1] = {0.0};
+        double _Complex work[2] = {0.0, 0.0};
+        int lwork = 2;
+        int info = 0;
+        zungbr_(&vect, &m, &n, &k, a, &lda, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "zungbr_: zero-reflector P returns info=0");
+        ASSERT_EQ_DBL(creal(a[0]), 1.0, 1e-12, "zungbr_: P(1,1).real=1");
+        ASSERT_EQ_DBL(cimag(a[0]), 0.0, 1e-12, "zungbr_: P(1,1).imag=0");
+        ASSERT_EQ_DBL(creal(a[3]), 1.0, 1e-12, "zungbr_: P(2,2).real=1");
+        ASSERT_EQ_DBL(cimag(a[3]), 0.0, 1e-12, "zungbr_: P(2,2).imag=0");
+        ASSERT_EQ_DBL(creal(a[4]), 0.0, 1e-12, "zungbr_: P(1,3).real=0");
+        ASSERT_EQ_DBL(cimag(a[4]), 0.0, 1e-12, "zungbr_: P(1,3).imag=0");
     }
 }
 
 int main(void) {
     srand(42);
     test_zorgbr_basic();
-    print_test_summary("zorgbr_");
+    print_test_summary("zungbr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

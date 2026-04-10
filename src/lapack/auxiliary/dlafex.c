@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT void dlafex_(int *n, double *a, int *lda, int *idx) {
   }
   *idx = max_idx + 1;
 }
-
-

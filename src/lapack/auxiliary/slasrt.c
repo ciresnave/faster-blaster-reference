@@ -8,8 +8,17 @@
 
 LAPACK_AUX FBR_EXPORT void slasrt_(const char *id, const int *n, float *d, int *info) {
   *info = 0;
-  if (*n <= 1)
-    return;
+  if (*id != 'I' && *id != 'i' && *id != 'D' && *id != 'd') {
+      *info = -1;
+      return;
+  }
+  if (*n < 0) {
+      *info = -2;
+      return;
+  }
+  if (*n <= 1) {
+      return;
+  }
 
   int inc = (*id == 'I' || *id == 'i');
 
@@ -25,5 +34,3 @@ LAPACK_AUX FBR_EXPORT void slasrt_(const char *id, const int *n, float *d, int *
     }
   }
 }
-
-

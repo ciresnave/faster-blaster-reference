@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slahr_(float *a, float *b, float *r, float *s) {
   *s = prod - floorf(prod);
   *r = floorf(prod);
 }
-
-

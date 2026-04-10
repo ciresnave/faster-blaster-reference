@@ -222,5 +222,3 @@ FBR_EXPORT void dpotrf_(char *uplo, int *n, double *a, int *lda, int *info)
 /* ============================================================================
  * PBTRF/SPBTRF/DPBTRF - Banded Cholesky (STUBS)
  * ============================================================================ */
-
-

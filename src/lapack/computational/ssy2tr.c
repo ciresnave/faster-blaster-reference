@@ -34,5 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void ssy2tr_(char *uplo, int *n, float *a, int *lda, fl
   }
   *info = 0;
 }
-
-

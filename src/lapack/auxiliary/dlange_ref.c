@@ -89,5 +89,3 @@ double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
     
     return result;
 }
-
-

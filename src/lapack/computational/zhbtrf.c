@@ -29,6 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void zhbtrf_(char *uplo, int *n, int *kd, double _Compl
     (void)uplo;
 }
 
-FBR_EXPORT void zhbtrf(char *uplo, int *n, int *kd, double _Complex *AB, int *ldab, int *info) {
-    zhbtrf_(uplo, n, kd, AB, ldab, info);
-}

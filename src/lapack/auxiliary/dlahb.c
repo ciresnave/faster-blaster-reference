@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void dlahb_(int *n, int *nb, double *a, int *lda, double *
   }
   *info = 0;
 }
-
-

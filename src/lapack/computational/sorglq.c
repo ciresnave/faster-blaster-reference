@@ -1,4 +1,5 @@
 #include <blas_reference.h>
+#include <stdlib.h>
 #include <string.h>
 
 /**
@@ -20,8 +21,10 @@
 LAPACK_KERNEL FBR_EXPORT void sorglq_(const int *m, const int *n, const int *k, float *A, const int *lda,
              const float *tau, float *work, const int *lwork, int *info) {
   int i, j, l;
-  float aii;
+  float *reflectors;
 
+  if (!m || !n || !k || !A || !lda || !tau || !info)
+      return;
   *info = 0;
 
   /* Validate inputs */
@@ -41,9 +44,27 @@ LAPACK_KERNEL FBR_EXPORT void sorglq_(const int *m, const int *n, const int *k, 
     *info = -5;
     return;
   }
+  if (work && lwork && *lwork == -1) {
+      work[0] = (float)(*m > 0 ? *m : 1);
+      return;
+  }
 
   if (*m == 0 || *n == 0) {
     return;
+  }
+
+  reflectors = (float *)malloc((size_t)(*k > 0 ? *k : 1) * (size_t)(*n > 0 ? *n : 1) * sizeof(float));
+  if (!reflectors) {
+      *info = -7;
+      return;
+  }
+
+  memset(reflectors, 0, (size_t)(*k > 0 ? *k : 1) * (size_t)(*n > 0 ? *n : 1) * sizeof(float));
+  for (l = 0; l < *k; l++) {
+      reflectors[l * *n + l] = 1.0f;
+      for (j = l + 1; j < *n; j++) {
+          reflectors[l * *n + j] = A[l + j * *lda];
+      }
   }
 
   /* Initialize Q to identity */
@@ -53,30 +74,22 @@ LAPACK_KERNEL FBR_EXPORT void sorglq_(const int *m, const int *n, const int *k, 
     }
   }
 
-  /* Generate Q from elementary reflectors (row-wise) */
-  /* Apply reflectors in reverse order */
   for (l = *k - 1; l >= 0; l--) {
     if (tau[l] == 0.0f)
       continue;
 
-    /* Set A[l,l] = 1 */
-    aii = A[l + l * *lda];
-    A[l + l * *lda] = 1.0f;
-
-    /* Apply H_l to rows l:m-1 and columns l:n-1 */
-    for (i = l + 1; i < *m; i++) {
-      float vnorm = 0.0f;
-      for (j = l; j < *n; j++) {
-        vnorm += A[l + j * *lda] * A[i + j * *lda];
-      }
-      vnorm *= tau[l];
-      for (j = l; j < *n; j++) {
-        A[i + j * *lda] -= vnorm * A[l + j * *lda];
-      }
+    for (i = 0; i < *m; i++) {
+        float dot = A[i + l * *lda];
+        for (j = l + 1; j < *n; j++) {
+            dot += A[i + j * *lda] * reflectors[l * *n + j];
+        }
+        dot *= tau[l];
+        A[i + l * *lda] -= dot;
+        for (j = l + 1; j < *n; j++) {
+            A[i + j * *lda] -= dot * reflectors[l * *n + j];
+        }
     }
-
-    A[l + l * *lda] = aii;
   }
+
+  free(reflectors);
 }
-
-

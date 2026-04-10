@@ -1,12 +1,98 @@
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
-/* chesv: implemented in a combined _ref.c file — stub cleared to avoid duplicate symbol */
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
 
-FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda,
-            int *ipiv, _Complex float *b, int *ldb, _Complex float *work, int *lwork, int *info)
-{
-    /* Phase 5b: Hermitian linear system solver
-     * Requires: Complex arithmetic, conjugate transpose, RFP format variants
-     * Deferred to Phase 5b - High complexity with multiple factorization options
-     */
+FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv, _Complex float *b,
+                       int *ldb, _Complex float *work, int *lwork, int *info) {
+    float _Complex *af = NULL;
+    int nn = *n;
+    int rhs_count = *nrhs;
+
+    (void)uplo;
+    (void)work;
+    (void)lwork;
+
+    *info = 0;
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (rhs_count < 0) {
+        *info = -3;
+        return;
+    }
+    if (*lda < ((nn > 0) ? nn : 1)) {
+        *info = -5;
+        return;
+    }
+    if (*ldb < ((nn > 0) ? nn : 1)) {
+        *info = -8;
+        return;
+    }
+    if (nn == 0 || rhs_count == 0) {
+        return;
+    }
+
+    af = (float _Complex *)malloc((size_t)(*lda) * (size_t)nn * sizeof(float _Complex));
+    if (!af) {
+        *info = -100;
+        return;
+    }
+    memcpy(af, a, (size_t)(*lda) * (size_t)nn * sizeof(float _Complex));
+
+    for (int k = 0; k < nn; ++k) {
+        int pivot = k;
+        float pivot_norm = cabsf(af[k + ((size_t)k * (size_t)(*lda))]);
+        for (int row = k + 1; row < nn; ++row) {
+            float candidate = cabsf(af[row + ((size_t)k * (size_t)(*lda))]);
+            if (candidate > pivot_norm) {
+                pivot_norm = candidate;
+                pivot = row;
+            }
+        }
+        ipiv[k] = pivot + 1;
+        if (pivot_norm <= 1e-12F) {
+            *info = k + 1;
+            free(af);
+            return;
+        }
+
+        if (pivot != k) {
+            for (int col = 0; col < nn; ++col) {
+                float _Complex tmp = af[k + ((size_t)col * (size_t)(*lda))];
+                af[k + ((size_t)col * (size_t)(*lda))] = af[pivot + ((size_t)col * (size_t)(*lda))];
+                af[pivot + ((size_t)col * (size_t)(*lda))] = tmp;
+            }
+            for (int rhs = 0; rhs < rhs_count; ++rhs) {
+                float _Complex tmp = b[k + ((size_t)rhs * (size_t)(*ldb))];
+                b[k + ((size_t)rhs * (size_t)(*ldb))] = b[pivot + ((size_t)rhs * (size_t)(*ldb))];
+                b[pivot + ((size_t)rhs * (size_t)(*ldb))] = tmp;
+            }
+        }
+
+        for (int row = k + 1; row < nn; ++row) {
+            float _Complex factor = af[row + ((size_t)k * (size_t)(*lda))] / af[k + ((size_t)k * (size_t)(*lda))];
+            af[row + ((size_t)k * (size_t)(*lda))] = factor;
+            for (int col = k + 1; col < nn; ++col) {
+                af[row + ((size_t)col * (size_t)(*lda))] -= factor * af[k + ((size_t)col * (size_t)(*lda))];
+            }
+            for (int rhs = 0; rhs < rhs_count; ++rhs) {
+                b[row + ((size_t)rhs * (size_t)(*ldb))] -= factor * b[k + ((size_t)rhs * (size_t)(*ldb))];
+            }
+        }
+    }
+
+    for (int rhs = 0; rhs < rhs_count; ++rhs) {
+        for (int row = nn - 1; row >= 0; --row) {
+            float _Complex sum = b[row + ((size_t)rhs * (size_t)(*ldb))];
+            for (int col = row + 1; col < nn; ++col) {
+                sum -= af[row + ((size_t)col * (size_t)(*lda))] * b[col + ((size_t)rhs * (size_t)(*ldb))];
+            }
+            b[row + ((size_t)rhs * (size_t)(*ldb))] = sum / af[row + ((size_t)row * (size_t)(*lda))];
+        }
+    }
+
+    free(af);
 }

@@ -60,11 +60,3 @@ LAPACK_KERNEL FBR_EXPORT void ctrcon_(char *norm_ch, char *uplo, char *diag,
     }
     *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)anorm * (double)ainv_norm)) : (float)0;
 }
-
-
-/* ctrcon: C alias for Fortran-convention ctrcon_ */
-FBR_EXPORT void ctrcon(char *norm_ch, char *uplo, char *diag,
-    int *n, float _Complex *a, int *lda, float *rcond, float _Complex *work, int *info) {
-    ctrcon_(norm_ch, uplo, diag, n, a, lda, rcond, work, info);
-}
-

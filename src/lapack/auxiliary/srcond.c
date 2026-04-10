@@ -35,5 +35,3 @@ LAPACK_AUX FBR_EXPORT void srcond_(int *n, float *a, int *lda, float *anorm,
   // rcond = 1 / (||A|| * ||inv(A)||)
   *rcond = 1.0f / (anormm * ainvnorm);
 }
-
-

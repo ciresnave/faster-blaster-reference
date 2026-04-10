@@ -46,7 +46,3 @@ LAPACK_KERNEL FBR_EXPORT void zhptrf_(char *uplo, int *n, double _Complex *ap, i
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void zhptrf(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info) {
-    zhptrf_(uplo, n, ap, ipiv, info);
-}
-

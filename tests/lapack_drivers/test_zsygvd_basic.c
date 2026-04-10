@@ -1,56 +1,40 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void zsygvd_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda,
+                    double _Complex *b, int *ldb, double *w, double _Complex *work, int *lwork, double *rwork,
+                    int *lrwork, int *iwork, int *liwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_zsygvd_basic(void) {
+    TEST_SUITE("zsygvd_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Type 1 upper 1x1 returns expected eigenvalue");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        double _Complex a[1] = {12.0 + (0.0 * _Complex_I)};
+        int lda = 1;
+        double _Complex b[1] = {4.0 + (0.0 * _Complex_I)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[8] = {0};
+        int lwork = 8;
+        double rwork[4] = {0.0};
+        int lrwork = 4;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int info = -1;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        zsygvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "zsygvd info");
+        ASSERT_EQ_DBL(w[0], 3.0, 1.0E-12, "zsygvd eigenvalue");
+    }
+}
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void zsygvd_();
-
-int main() {
-
-    zsygvd_();
-    printf("zsygvd passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_zsygvd_basic();
+    print_test_summary("zsygvd_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -38,5 +38,3 @@ LAPACK_AUX FBR_EXPORT void slarrx_(float *d0, float *d1, float *d2, float *e0,
   *iter = max_iter;
   *werr = (upper - lower) * 0.5f;
 }
-
-

@@ -126,5 +126,3 @@ LAPACK_KERNEL FBR_EXPORT void dsytrd_(char *uplo, int *n, double *a, int *lda, d
         d[nn - 1] = a[(nn - 1) + (nn - 1) * ld];
     }
 }
-
-

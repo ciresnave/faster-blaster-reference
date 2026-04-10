@@ -1,37 +1,107 @@
-/* Test for slarft_ - smoke test */
+/* Tests for slarft_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slarft_(const char *direct, const char *storev, int *n, int *k, float *v, int *ldv, float *tau, float *t, int *ldt, int *info);
 
 static void test_slarft_basic(void) {
     TEST_SUITE("slarft_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Negative n reports info");
     {
-    char _p_direct = 'N';
-    char _p_storev = 'N';
-    int _p_n = 0;
-    int _p_k = 0;
-    static float _buf_v[4] = {0.0f};
-    int _p_ldv = 0;
-    static float _buf_tau[4] = {0.0f};
-    static float _buf_t[4] = {0.0f};
-    int _p_ldt = 0;
-    int _p_info = 0;
-        slarft_(
-        &_p_direct,
-        &_p_storev,
-        &_p_n,
-        &_p_k,
-        _buf_v,
-        &_p_ldv,
-        _buf_tau,
-        _buf_t,
-        &_p_ldt,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slarft_ smoke test");
+        char direct = 'F';
+        char storev = 'C';
+        int n = -1;
+        int k = 1;
+        int ldv = 1;
+        int ldt = 1;
+        float v[1] = {1.0F};
+        float tau[1] = {2.0F};
+        float t[1] = {0.0F};
+        int info = 0;
+
+        slarft_(&direct, &storev, &n, &k, v, &ldv, tau, t, &ldt, &info);
+
+        ASSERT_EQ_INT(-3, info, "slarft negative n info");
+    }
+
+    TEST_CASE("k=1 copies tau to T");
+    {
+        char direct = 'F';
+        char storev = 'C';
+        int n = 3;
+        int k = 1;
+        int ldv = 3;
+        int ldt = 1;
+        float v[3] = {1.0F, 2.0F, 3.0F};
+        float tau[1] = {1.25F};
+        float t[1] = {0.0F};
+        int info = -1;
+
+        slarft_(&direct, &storev, &n, &k, v, &ldv, tau, t, &ldt, &info);
+
+        ASSERT_EQ_INT(0, info, "slarft basic info");
+        ASSERT_EQ_FLT(t[0], 1.25F, 1.0e-6F, "slarft basic diagonal");
+    }
+
+    TEST_CASE("Zero tau yields zero T");
+    {
+        char direct = 'F';
+        char storev = 'C';
+        int n = 3;
+        int k = 1;
+        int ldv = 3;
+        int ldt = 1;
+        float v[3] = {1.0F, 2.0F, 3.0F};
+        float tau[1] = {0.0F};
+        float t[1] = {9.0F};
+        int info = -1;
+
+        slarft_(&direct, &storev, &n, &k, v, &ldv, tau, t, &ldt, &info);
+
+        ASSERT_EQ_INT(0, info, "slarft zero tau info");
+        ASSERT_EQ_FLT(t[0], 0.0F, 1.0e-6F, "slarft zero tau diagonal");
+    }
+
+    TEST_CASE("Orthogonal reflectors stay diagonal");
+    {
+        char direct = 'F';
+        char storev = 'C';
+        int n = 3;
+        int k = 2;
+        int ldv = 3;
+        int ldt = 2;
+        float v[6] = {1.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F};
+        float tau[2] = {2.0F, 3.0F};
+        float t[4] = {-1.0F, -1.0F, -1.0F, -1.0F};
+        int info = -1;
+
+        slarft_(&direct, &storev, &n, &k, v, &ldv, tau, t, &ldt, &info);
+
+        ASSERT_EQ_INT(0, info, "slarft orthogonal info");
+        ASSERT_EQ_FLT(t[0], 2.0F, 1.0e-6F, "slarft orthogonal t00");
+        ASSERT_EQ_FLT(t[1], 0.0F, 1.0e-6F, "slarft orthogonal t10");
+        ASSERT_EQ_FLT(t[2], 0.0F, 1.0e-6F, "slarft orthogonal t01");
+        ASSERT_EQ_FLT(t[3], 3.0F, 1.0e-6F, "slarft orthogonal t11");
+    }
+
+    TEST_CASE("Backward rowwise k=1 copies tau");
+    {
+        char direct = 'B';
+        char storev = 'R';
+        int n = 3;
+        int k = 1;
+        int ldv = 1;
+        int ldt = 1;
+        float v[3] = {1.0F, -2.0F, 3.0F};
+        float tau[1] = {0.75F};
+        float t[1] = {0.0F};
+        int info = -1;
+
+        slarft_(&direct, &storev, &n, &k, v, &ldv, tau, t, &ldt, &info);
+
+        ASSERT_EQ_INT(0, info, "slarft backward rowwise info");
+        ASSERT_EQ_FLT(t[0], 0.75F, 1.0e-6F, "slarft backward rowwise diagonal");
     }
 }
 

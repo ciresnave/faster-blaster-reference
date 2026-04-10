@@ -58,5 +58,3 @@ LAPACK_KERNEL FBR_EXPORT void dtrtf2_(const char *transr, const char *uplo, cons
     }
   }
 }
-
-

@@ -236,5 +236,3 @@ int zunmtr_ref(char side, char uplo, char trans, int m, int n, double _Complex *
 
     return 0;
 }
-
-

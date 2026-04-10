@@ -135,5 +135,3 @@ int sormtr_ref(char side, char uplo, char trans, int m, int n, float *a, int lda
 
     return 0;
 }
-
-

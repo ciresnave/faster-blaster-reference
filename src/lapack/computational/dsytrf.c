@@ -12,7 +12,3 @@ LAPACK_KERNEL FBR_EXPORT void dsytrf_(const char *uplo, const int *n, double *a,
     *info = dsytrf_ref(*uplo, *n, a, *lda, ipiv);
 }
 
-FBR_EXPORT void dsytrf(const char *uplo, const int *n, double *a, const int *lda,
-            int *ipiv, double *work, const int *lwork, int *info) {
-    dsytrf_(uplo, n, a, lda, ipiv, work, lwork, info);
-}

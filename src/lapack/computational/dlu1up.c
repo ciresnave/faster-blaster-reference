@@ -24,5 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void dlu1up_(int *m, int *n, double *lu, int *ldu, doub
   // Full implementation would use dgeru or dger BLAS operation
   // Here we just validate and mark as processed
 }
-
-

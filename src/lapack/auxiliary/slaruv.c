@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slaruv_(int *iseed, int *n, float *x) {
     x[i] = iseed[0] / 2147483647.0f;
   }
 }
-
-

@@ -1,41 +1,91 @@
-/* Test for dggrqf_ - smoke test */
+/* Deterministic tests for dggrqf_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void dggrqf_(const int *m, const int *p, const int *n, double *a, const int *lda, double *taua, double *b, const int *ldb, double *taub, double *work, const int *lwork, int *info);
+#include <math.h>
+
+extern void dggrqf_(int *m, int *p, int *n, double *a, int *lda, double *taua, double *b, int *ldb, double *taub,
+                    double *work, int *lwork, int *info);
 
 static void test_dggrqf_basic(void) {
     TEST_SUITE("dggrqf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects negative m");
     {
-    int _p_m = 0;
-    int _p_p = 0;
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_taua[4] = {0.0};
-    static double _buf_b[4] = {0.0};
-    int _p_ldb = 0;
-    static double _buf_taub[4] = {0.0};
-    static double _buf_work[4] = {0.0};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        dggrqf_(
-        &_p_m,
-        &_p_p,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_taua,
-        _buf_b,
-        &_p_ldb,
-        _buf_taub,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dggrqf_ smoke test");
+        int m = -1;
+        int p = 1;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 1;
+        int info = 0;
+        double a[1] = {0.0};
+        double taua[1] = {0.0};
+        double b[1] = {0.0};
+        double taub[1] = {0.0};
+        double work[1] = {0.0};
+
+        dggrqf_(&m, &p, &n, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -1, "dggrqf_ rejects negative m");
+    }
+
+    TEST_CASE("Rejects ldb smaller than p");
+    {
+        int m = 1;
+        int p = 2;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 4;
+        int info = 0;
+        double a[1] = {0.0};
+        double taua[1] = {0.0};
+        double b[2] = {0.0, 0.0};
+        double taub[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+
+        dggrqf_(&m, &p, &n, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -8, "dggrqf_ rejects ldb < p");
+    }
+
+    TEST_CASE("Workspace query returns positive size");
+    {
+        int m = 1;
+        int p = 1;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = -1;
+        int info = -1;
+        double a[1] = {0.0};
+        double taua[1] = {0.0};
+        double b[1] = {0.0};
+        double taub[1] = {0.0};
+        double work[1] = {0.0};
+
+        dggrqf_(&m, &p, &n, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "dggrqf_ workspace query succeeds");
+        ASSERT_TRUE(work[0] >= 1.0, "dggrqf_ workspace query returns positive size");
+    }
+
+    TEST_CASE("Scalar coupled factorization preserves magnitudes");
+    {
+        int m = 1;
+        int p = 1;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 8;
+        int info = -1;
+        double a[1] = {2.0};
+        double taua[1] = {0.0};
+        double b[1] = {3.0};
+        double taub[1] = {0.0};
+        double work[8] = {0.0};
+
+        dggrqf_(&m, &p, &n, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "dggrqf_ factors 1x1 pair");
+        ASSERT_EQ_DBL(fabs(a[0]), 2.0, 1.0e-12, "dggrqf_ preserves |A(1,1)|");
+        ASSERT_EQ_DBL(fabs(b[0]), 3.0, 1.0e-12, "dggrqf_ preserves |B(1,1)|");
     }
 }
 

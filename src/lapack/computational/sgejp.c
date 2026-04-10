@@ -82,5 +82,3 @@ LAPACK_KERNEL FBR_EXPORT void sgejp_(int *m, int *n, float *a, int *lda, int *pi
 
   free(norms);
 }
-
-

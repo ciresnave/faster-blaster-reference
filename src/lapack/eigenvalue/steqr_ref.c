@@ -170,5 +170,3 @@ void steqr_ref(char compz, int n, float *d, float *e, float *z, int ldz, float *
         }
     }
 }
-
-

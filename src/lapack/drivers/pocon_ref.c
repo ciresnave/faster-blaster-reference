@@ -354,5 +354,3 @@ FBR_EXPORT void dppcon_(char *uplo, int *n, double *ap, double *anorm, double *r
 /* ============================================================================
  * SYCON/HECON - Symmetric/Hermitian full matrix condition (STUBS)
  * ============================================================================ */
-
-

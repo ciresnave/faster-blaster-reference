@@ -27,11 +27,3 @@ LAPACK_KERNEL FBR_EXPORT void cgebal_(char *job, int *n, float _Complex *a, int 
         }
     }
 }
-
-
-/* cgebal: C alias for Fortran-convention cgebal_ */
-FBR_EXPORT void cgebal(char *job, int *n, float _Complex *a, int *lda,
-    int *ilo, int *ihi, float *scale, int *info) {
-    cgebal_(job, n, a, lda, ilo, ihi, scale, info);
-}
-

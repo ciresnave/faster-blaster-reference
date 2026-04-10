@@ -25,5 +25,3 @@ LAPACK_KERNEL FBR_EXPORT void dkry_(int *n, double *a, int *lda, double *x, int 
   *rcond = 1.0;
   *info = 0;
 }
-
-

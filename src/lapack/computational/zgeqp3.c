@@ -87,7 +87,4 @@ LAPACK_KERNEL FBR_EXPORT void zgeqp3_(int *m, int *n, double _Complex *A, int *l
     (void)work; (void)lwork; (void)rwork;
 }
 
-FBR_EXPORT void zgeqp3(int *m, int *n, double _Complex *A, int *lda,
-    int *jpvt, double _Complex *tau, double _Complex *work, int *lwork, double *rwork, int *info) {
-    zgeqp3_(m, n, A, lda, jpvt, tau, work, lwork, rwork, info);
-}
+/* zgeqp3: alias removed - faster-blaster generates zgeqp3 at load time */

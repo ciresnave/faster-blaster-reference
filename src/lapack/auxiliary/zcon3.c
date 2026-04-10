@@ -28,5 +28,3 @@ LAPACK_AUX FBR_EXPORT void zcon3_(int *n, double *a, int *lda, double *anorm,
   ainvnm = 1.0 / (*anorm);
   *rcond = (ainvnm > safmin) ? (1.0 / ((*anorm) * ainvnm)) : 0.0;
 }
-
-

@@ -84,5 +84,3 @@ int chegvx_ref(int itype, char jobz, char range, char uplo, int n, float _Comple
 
     return 0;
 }
-
-

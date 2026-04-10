@@ -64,5 +64,3 @@ int dsyev_ref(char jobz, char uplo, int n, double *a, int lda, double *w, double
 
     return 0;
 }
-
-

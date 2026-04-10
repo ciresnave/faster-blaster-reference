@@ -30,7 +30,3 @@ LAPACK_KERNEL FBR_EXPORT void zpoequ_(const int *n, const double _Complex *a, co
     *scond = (smax > 0.0) ? sqrt(smin / smax) : 0.0;
 }
 
-FBR_EXPORT void zpoequ(const int *n, const double _Complex *a, const int *lda,
-        double *s, double *scond, double *amax, int *info) {
-    zpoequ_(n, a, lda, s, scond, amax, info);
-}

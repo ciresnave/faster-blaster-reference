@@ -50,5 +50,3 @@ LAPACK_AUX FBR_EXPORT void slatdl_(int *n, float *a, float *b, float *c, float *
     }
   }
 }
-
-

@@ -23,5 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqrt3_(const int *m, const int *n, double *A, co
 
   free(work);
 }
-
-

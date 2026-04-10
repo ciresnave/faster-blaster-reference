@@ -45,13 +45,3 @@ LAPACK_KERNEL FBR_EXPORT void sgesvx_(const char *fact, const char *trans, int *
     if (berr) for (int j = 0; j < *nrhs; j++) berr[j] = 0.0f;
 }
 
-FBR_EXPORT void sgesvx(const char *fact, const char *trans, int *n, int *nrhs,
-            float *a, int *lda, float *af, int *ldaf, int *ipiv,
-            char *equed, float *r, float *c, float *b, int *ldb,
-            float *x, int *ldx, float *rcond, float *ferr, float *berr,
-            float *work, int *iwork, int *info) {
-    sgesvx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb,
-            x, ldx, rcond, ferr, berr, work, iwork, info);
-}
-
-

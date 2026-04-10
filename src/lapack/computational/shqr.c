@@ -22,5 +22,3 @@ LAPACK_KERNEL FBR_EXPORT void shqr_(int *m, int *n, float *h, int *ldh, float *t
   }
   *info = 0;
 }
-
-

@@ -21,7 +21,3 @@ LAPACK_KERNEL FBR_EXPORT void zpocon_(char *uplo, int *n, double _Complex *A, in
     (void)uplo; (void)A; (void)lda; (void)work; (void)rwork;
 }
 
-FBR_EXPORT void zpocon(char *uplo, int *n, double _Complex *A, int *lda,
-    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info) {
-    zpocon_(uplo, n, A, lda, anorm, rcond, work, rwork, info);
-}

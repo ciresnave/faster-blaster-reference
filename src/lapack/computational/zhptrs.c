@@ -23,17 +23,20 @@ LAPACK_KERNEL FBR_EXPORT void zhptrs_(char *uplo, int *n, int *nrhs,
     for (int rhs = 0; rhs < nrhss; rhs++) {
         double _Complex *x = b + (long)rhs * ldbb;
         if (upper) {
+            /* Backward solve U * y = b */
+            for (int k = nn - 1; k >= 0; k--) {
+                for (int j = k + 1; j < nn; j++)
+                    x[k] -= ap[zhptrs_pu(k, j)] * x[j];
+            }
+            /* Diagonal solve D * z = y */
+            for (int k = 0; k < nn; k++)
+                x[k] /= creal(ap[zhptrs_pu(k, k)]);
+            /* Forward solve U^H * x = z */
             for (int k = 0; k < nn; k++) {
                 double _Complex sum = x[k];
                 for (int j = 0; j < k; j++)
                     sum -= conj(ap[zhptrs_pu(j, k)]) * x[j];
                 x[k] = sum;
-            }
-            for (int k = 0; k < nn; k++)
-                x[k] /= creal(ap[zhptrs_pu(k, k)]);
-            for (int k = nn - 1; k >= 0; k--) {
-                for (int j = k + 1; j < nn; j++)
-                    x[k] -= ap[zhptrs_pu(k, j)] * x[j];
             }
         } else {
             for (int k = 0; k < nn; k++) {
@@ -51,10 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zhptrs_(char *uplo, int *n, int *nrhs,
         }
     }
 }
-
-LAPACK_KERNEL FBR_EXPORT void zhptrs(char *uplo, int *n, int *nrhs,
-    double _Complex *ap, int *ipiv,
-    double _Complex *b, int *ldb, int *info) {
-    zhptrs_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
-

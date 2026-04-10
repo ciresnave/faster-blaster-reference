@@ -1,179 +1,70 @@
-﻿/**
-#include "blas_complex.h"
+﻿#include "../../../include/blas_attributes.h"
+#include "../../../include/blas_complex.h"
+
+/**
  * @file zgemm.c
- * @brief Reference implementation of ZGEMM (Complex double precision GEneral
-Matrix-Matrix multiply)
- *
- * ZGEMM: C := alpha*A*B + beta*C
- *
- * Complex matrices are stored as interleaved real/imaginary pairs:
- * A[i][j] = A_real[i*lda+j] + i*A_imag[i*lda+j] (stored in structure)
- *
- * This is a reference implementation with highest precision:
- * 1. CORRECTNESS - Exact specification compliance with complex arithmetic
- * 2. NUMERICAL STABILITY - Kahan summation with double precision
- * 3. SIMPLICITY - Clear, understandable code
- * 4. NOT PERFORMANCE - intentionally simple (no SIMD, no blocking)
- *
- * Double precision provides ~15-17 decimal digits of accuracy for each
-component.
- */
-#include <blas_reference.h>
-#include <string.h>
-/**
- * Complex double precision number: real + i*imag
+ * @brief ZGEMM - Complex General Matrix-Matrix Multiply
+ * C := alpha*op(A)*op(B) + beta*C
  */
 
-/**
- * Multiply two complex numbers
- * (a + ib) * (c + id) = (ac - bd) + i(ad + bc)
- */
-static inline double_complex cmul(double_complex a, double_complex b) {
-  double_complex result;
-  __real__(result) = __real__(a) * __real__(b) - __imag__(a) * __imag__(b);
-  __imag__(result) = __real__(a) * __imag__(b) + __imag__(a) * __real__(b);
-  return result;
+static int gemm_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
 }
-/**
- * Conjugate of a complex number
- * dc_conj(a + ib) = a - ib
- */
-static inline double_complex dc_conj(double_complex a) {
-  double _Complex result;
-  __real__(result) = __real__(a);
-  __imag__(result) = -__imag__(a);
-  return result;
-}
-/**
- * Add two complex numbers with Kahan summation
- */
-static inline double_complex kahan_add(double_complex sum, double_complex val,
-                                       double_complex *corr) {
-  // Real part
-  double y_r = __real__(val) - __real__(*corr);
-  double t_r = __real__(sum) + y_r;
-  __real__(*corr) = (t_r - __real__(sum)) - y_r;
-  __real__(sum) = t_r;
 
-  // Imaginary part
-  double y_i = __imag__(val) - __imag__(*corr);
-  double t_i = __imag__(sum) + y_i;
-  __imag__(*corr) = (t_i - __imag__(sum)) - y_i;
-  __imag__(sum) = t_i;
-
-  return sum;
-}
-/**
- * BLAS ZGEMM - Complex double precision General Matrix-Matrix Multiply
- *
- * Computes: C := alpha*A*B + beta*C
- *
- * Matrices are stored in column-major order (Fortran convention)
- * with complex numbers stored as structures containing real and imaginary
- * parts.
- *
- * @param trans_a 'N' (no transpose), 'T' (transpose), 'C' (conjugate transpose)
- * @param trans_b 'N' (no transpose), 'T' (transpose), 'C' (conjugate transpose)
- * @param m Number of rows of matrices A and C
- * @param n Number of columns of matrices B and C
- * @param k Number of columns of A and rows of B
- * @param alpha Scaling factor for A*B (complex)
- * @param A Matrix A (lda  k if trans_a='N', else lda  m)
- * @param lda Leading dimension of A
- * @param B Matrix B (ldb  n if trans_b='N', else ldb  k)
- * @param ldb Leading dimension of B
- * @param beta Scaling factor for C (complex)
- * @param C Matrix C (ldc  n), UPDATED IN PLACE
- * @param ldc Leading dimension of C
- */
-BLAS_L3_KERNEL void zgemm_ref(char trans_a, char trans_b, int m, int n, int k,
-                              double_complex alpha, const double_complex *A,
-                              int lda, const double_complex *B, int ldb,
-                              double_complex beta, double_complex *C, int ldc) {
-  // Input validation
-  if (m <= 0 || n <= 0 || k <= 0) {
-    return; // No-op for empty matrices
-  }
-
-  if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0 &&
-      __real__(beta) == 1.0 && __imag__(beta) == 0.0) {
-    return; // No-op: C := 0 + C = C
-  }
-
-  if (!A || !B || !C) {
-    return; // Invalid pointers
-  }
-
-  // Step 1: Scale C by beta
-  if (__real__(beta) == 0.0 && __imag__(beta) == 0.0) {
-    // C := 0
-    for (int i = 0; i < m; i++) {
-      for (int j = 0; j < n; j++) {
-        __real__(C[i * ldc + j]) = 0.0;
-        __imag__(C[i * ldc + j]) = 0.0;
-      }
+static double_complex gemm_entry_d(const double_complex *matrix, int ld, char trans, int row, int col) {
+    if (trans == 'N' || trans == 'n') {
+        return matrix[row + (col * ld)];
     }
-  } else if (!(__real__(beta) == 1.0 && __imag__(beta) == 0.0)) {
-    // C := beta * C
-    for (int i = 0; i < m; i++) {
-      for (int j = 0; j < n; j++) {
-        C[i * ldc + j] = cmul(beta, C[i * ldc + j]);
-      }
+
+    if (trans == 'T' || trans == 't') {
+        return matrix[col + (row * ld)];
     }
-  }
-  // else: beta == 1, C unchanged
 
-  if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) {
-    return; // Only scaling needed
-  }
+    return __builtin_conj(matrix[col + (row * ld)]);
+}
 
-  // Step 2: Compute A*B contribution with maximum precision
-  for (int i = 0; i < m; i++) {
-    for (int j = 0; j < n; j++) {
-      // Compute dot product: A[i,:]  B[:,j]
-      double _Complex sum;
-      __real__(sum) = 0.0;
-      __imag__(sum) = 0.0;
-      double _Complex correction;
-      __real__(correction) = 0.0;
-      __imag__(correction) = 0.0;
-
-      for (int l = 0; l < k; l++) {
-        double_complex a_il, b_lj;
-
-        // Get A[i,l] (with transpose handling)
-        if (trans_a == 'N' || trans_a == 'n') {
-          a_il = A[i * lda + l];
-        } else if (trans_a == 'T' || trans_a == 't') {
-          a_il = A[l * lda + i];
-        } else if (trans_a == 'C' || trans_a == 'c') {
-          a_il = dc_conj(A[l * lda + i]);
-        } else {
-          return; // Invalid trans_a
+static void gemm_scale_c_d(int m, int n, double_complex beta, double_complex *c, int ldc) {
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            c[row + (col * ldc)] *= beta;
         }
-
-        // Get B[l,j] (with transpose handling)
-        if (trans_b == 'N' || trans_b == 'n') {
-          b_lj = B[l * ldb + j];
-        } else if (trans_b == 'T' || trans_b == 't') {
-          b_lj = B[j * ldb + l];
-        } else if (trans_b == 'C' || trans_b == 'c') {
-          b_lj = dc_conj(B[j * ldb + l]);
-        } else {
-          return; // Invalid trans_b
-        }
-
-        // Multiply and accumulate with Kahan summation
-        double_complex product = cmul(a_il, b_lj);
-        sum = kahan_add(sum, product, &correction);
-      }
-
-      // Add contribution: C[i,j] += alpha * sum
-      double_complex contribution = cmul(alpha, sum);
-      __real__(C[i * ldc + j]) += __real__(contribution);
-      __imag__(C[i * ldc + j]) += __imag__(contribution);
     }
-  }
 }
 
+BLAS_L3_KERNEL void zgemm_ref(char trans_a, char trans_b, int m, int n, int k, double_complex alpha,
+                              const double_complex *a, int lda, const double_complex *b, int ldb, double_complex beta,
+                              double_complex *c, int ldc) {
+    if (m <= 0 || n <= 0 || !c) {
+        return;
+    }
 
+    if (!gemm_trans_valid(trans_a) || !gemm_trans_valid(trans_b)) {
+        return;
+    }
+
+    if (alpha == cset(0.0, 0.0) && beta == cset(1.0, 0.0)) {
+        return;
+    }
+
+    gemm_scale_c_d(m, n, beta, c, ldc);
+
+    if (k <= 0 || alpha == cset(0.0, 0.0)) {
+        return;
+    }
+
+    if (!a || !b) {
+        return;
+    }
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            double_complex sum = cset(0.0, 0.0);
+
+            for (int index = 0; index < k; ++index) {
+                sum += gemm_entry_d(a, lda, trans_a, row, index) * gemm_entry_d(b, ldb, trans_b, index, col);
+            }
+
+            c[row + (col * ldc)] += alpha * sum;
+        }
+    }
+}

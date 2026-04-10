@@ -11,6 +11,8 @@ LAPACK_KERNEL FBR_EXPORT void dgttrf_(const int *n, double *dl, double *d, doubl
     return;
 
   /* Gaussian elimination with partial pivoting */
+  for (int i = 0; i < n_val - 2; i++)
+      du2[i] = 0.0;
   for (int i = 0; i < n_val; i++) {
     ipiv[i] = i + 1; /* 1-based indexing */
 
@@ -39,10 +41,4 @@ LAPACK_KERNEL FBR_EXPORT void dgttrf_(const int *n, double *dl, double *d, doubl
       d[i + 1] -= dl[i] * du[i];
     }
   }
-}
-
-/* dgttrf: no-underscore C alias for Fortran-convention dgttrf_ */
-FBR_EXPORT void dgttrf(const int *n, double *dl, double *d, double *du, double *du2,
-             int *ipiv, int *info) {
-    dgttrf_(n, dl, d, du, du2, ipiv, info);
 }

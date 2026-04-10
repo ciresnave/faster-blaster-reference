@@ -86,10 +86,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasd0_(const int *n, const int *sqre, double *d, 
   dlasd1_(&nl, &nr, &sqreval, d, &alpha, &beta, u, ldu, vt, ldvt, iwork,
           &iwork[nval], work, info);
 }
-
-/* dlasd0: no-underscore C alias for Fortran-convention dlasd0_ */
-FBR_EXPORT void dlasd0(const int *n, const int *sqre, double *d, const double *e,
-             double *u, const int *ldu, double *vt, const int *ldvt,
-             const int *smlsiz, int *iwork, double *work, int *info) {
-    dlasd0_(n, sqre, d, e, u, ldu, vt, ldvt, smlsiz, iwork, work, info);
-}

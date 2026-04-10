@@ -30,5 +30,3 @@ LAPACK_AUX FBR_EXPORT void dlarlj_(int *n, double *a, int *lda, int *firstc, int
     }
   }
 }
-
-

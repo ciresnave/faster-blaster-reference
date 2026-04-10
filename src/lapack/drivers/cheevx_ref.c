@@ -107,5 +107,3 @@ int cheevx_ref(char jobz, char range, char uplo, int n, float _Complex *a, int l
 
     return 0;
 }
-
-

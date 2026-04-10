@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slarog_(float *x, float *y, float *c, float *s) {
     *s = (*y) / r;
   }
 }
-
-

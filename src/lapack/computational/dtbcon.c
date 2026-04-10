@@ -65,9 +65,3 @@ LAPACK_KERNEL FBR_EXPORT void dtbcon_(char *norm_ch, char *uplo, char *diag,
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)anorm * (double)ainv_norm)) : (double)0;
 }
 
-/* dtbcon: C alias for Fortran-convention dtbcon_ */
-FBR_EXPORT void dtbcon(char *norm_ch, char *uplo, char *diag,
-    int *n, int *kd, double *ab, int *ldab, double *rcond, double *work, int *iwork, int *info) {
-    dtbcon_(norm_ch, uplo, diag, n, kd, ab, ldab, rcond, work, iwork, info);
-}
-

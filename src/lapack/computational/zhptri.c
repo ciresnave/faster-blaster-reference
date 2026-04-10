@@ -50,7 +50,3 @@ LAPACK_KERNEL FBR_EXPORT void zhptri_(char *uplo, int *n, double _Complex *ap, i
     if (info2 != 0) *info = info2;
 }
 
-LAPACK_KERNEL FBR_EXPORT void zhptri(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info) {
-    zhptri_(uplo, n, ap, ipiv, work, info);
-}
-

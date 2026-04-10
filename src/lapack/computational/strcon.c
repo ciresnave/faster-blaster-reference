@@ -67,9 +67,3 @@ LAPACK_KERNEL FBR_EXPORT void strcon_(char *norm_ch, char *uplo, char *diag,
     *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)anorm * (double)ainv_norm)) : (float)0;
 }
 
-/* strcon: C alias for Fortran-convention strcon_ */
-FBR_EXPORT void strcon(char *norm_ch, char *uplo, char *diag,
-    int *n, float *a, int *lda, float *rcond, float *work, int *iwork, int *info) {
-    strcon_(norm_ch, uplo, diag, n, a, lda, rcond, work, iwork, info);
-}
-

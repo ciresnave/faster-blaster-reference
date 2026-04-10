@@ -51,7 +51,7 @@ LAPACK_KERNEL FBR_EXPORT void dpptri_(const char *uplo, const int *n, double *ap
 
         /* Step 1: Invert L in-place (left-to-right columns, bottom-up rows) */
         for (int j = 0; j < n_val; j++) {
-            int jstart = j*(2*n_val-j-1)/2;
+            int jstart = j*(2*n_val-j+1)/2;
             double ljj = ap[jstart];
             if (ljj == (double)0) { *info = j+1; return; }
             ap[jstart] = (double)1 / ljj;
@@ -59,22 +59,22 @@ LAPACK_KERNEL FBR_EXPORT void dpptri_(const char *uplo, const int *n, double *ap
                 /* L^-1[i,j] = -(1/L[i,i]) * (L[i,j]*L^-1[j,j] + sum_{k=j+1}^{i-1} L[i,k]*L^-1[k,j]) */
                 double s = ap[jstart] * ap[jstart + (i-j)];  /* k=j term: L^-1[j,j]*L[i,j] */
                 for (int k = j+1; k < i; k++) {
-                    int kstart = k*(2*n_val-k-1)/2;
+                    int kstart = k*(2*n_val-k+1)/2;
                     /* L[i,k] = AP[kstart+(i-k)] (original, col k>j not yet inverted) */
                     /* L^-1[k,j] = AP[jstart+(k-j)] (computed, row k<i, bottom-up) */
                     s += ap[kstart + (i-k)] * ap[jstart + (k-j)];
                 }
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 ap[jstart + (i-j)] = -s / ap[istart];  /* divide by L[i,i] (original, col i>j) */
             }
         }
 
-        /* Step 2: Form A^-1 = L^-T * L^-1 (right-to-left columns, top-down rows) */
-        for (int j = n_val-1; j >= 0; j--) {
-            int jstart = j*(2*n_val-j-1)/2;
+        /* Step 2: Form A^-1 = L^-T * L^-1 (left-to-right columns) */
+        for (int j = 0; j < n_val; j++) {
+            int jstart = j*(2*n_val-j+1)/2;
             for (int i = j; i < n_val; i++) {
                 /* A^-1[i,j] = sum_{k=i}^{n-1} L^-1[k,i] * L^-1[k,j] */
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 double s = 0;
                 for (int k = i; k < n_val; k++) {
                     /* L^-1[k,i] = AP[istart+(k-i)] (col i>j: not yet overwritten) */
@@ -87,6 +87,3 @@ LAPACK_KERNEL FBR_EXPORT void dpptri_(const char *uplo, const int *n, double *ap
     }
 }
 
-FBR_EXPORT void dpptri(const char *uplo, const int *n, double *ap, int *info) {
-    dpptri_(uplo, n, ap, info);
-}

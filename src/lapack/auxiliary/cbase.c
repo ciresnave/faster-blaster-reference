@@ -6,5 +6,3 @@ LAPACK_AUX FBR_EXPORT float cbase_(void) {
   // For IEEE 754 binary floating point, this is 2
   return (float)FLT_RADIX;
 }
-
-

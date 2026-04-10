@@ -7,10 +7,21 @@ LAPACK_KERNEL FBR_EXPORT void dlasda_(int *icompq, int *smlsiz, int *n, int *sqr
              int *info) {
   int n_val = *n;
   int sqre_val = *sqre;
-  int ldu_val = *ldu;
-  int ldvt_val = *ldvt;
   int icompq_val = *icompq;
   int smlsiz_val = *smlsiz;
+
+  (void)d;
+  (void)e;
+  (void)u;
+  (void)ldu;
+  (void)vt;
+  (void)ldvt;
+  (void)difl;
+  (void)difr;
+  (void)z;
+  (void)zw;
+  (void)work;
+  (void)iwork;
 
   *info = 0;
   if (icompq_val < 0 || icompq_val > 3) {
@@ -34,12 +45,4 @@ LAPACK_KERNEL FBR_EXPORT void dlasda_(int *icompq, int *smlsiz, int *n, int *sqr
   if (mid > 0) {
     *k = mid;
   }
-}
-
-/* dlasda: no-underscore C alias for Fortran-convention dlasda_ */
-FBR_EXPORT void dlasda(int *icompq, int *smlsiz, int *n, int *sqre, double *d, double *e,
-             double *u, int *ldu, double *vt, int *ldvt, int *k, double *difl,
-             double *difr, double *z, double *zw, double *work, int *iwork,
-             int *info) {
-    dlasda_(icompq, smlsiz, n, sqre, d, e, u, ldu, vt, ldvt, k, difl, difr, z, zw, work, iwork, info);
 }

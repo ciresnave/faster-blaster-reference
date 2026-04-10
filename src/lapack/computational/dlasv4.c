@@ -82,5 +82,3 @@ LAPACK_KERNEL FBR_EXPORT void dlasv4_(double *d1, double *d2, double *d3, double
   if (rtol2)
     *rtol2 = eps * sigma2;
 }
-
-

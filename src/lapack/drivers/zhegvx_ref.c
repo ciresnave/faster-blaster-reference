@@ -84,5 +84,3 @@ int zhegvx_ref(int itype, char jobz, char range, char uplo, int n, double _Compl
 
     return 0;
 }
-
-

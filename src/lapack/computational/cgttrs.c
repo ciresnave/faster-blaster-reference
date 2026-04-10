@@ -68,8 +68,3 @@ LAPACK_KERNEL FBR_EXPORT void cgttrs_(const char *trans, const int *n, const int
     }
 }
 
-FBR_EXPORT void cgttrs(const char *trans, const int *n, const int *nrhs,
-    float _Complex *dl, float _Complex *d, float _Complex *du, float _Complex *du2,
-    const int *ipiv, float _Complex *B, const int *ldb, int *info) {
-    cgttrs_(trans, n, nrhs, dl, d, du, du2, ipiv, B, ldb, info);
-}

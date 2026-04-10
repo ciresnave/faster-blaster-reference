@@ -86,5 +86,3 @@ int ssygvd_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float 
 
     return 0;
 }
-
-

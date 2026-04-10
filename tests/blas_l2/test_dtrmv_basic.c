@@ -1,33 +1,147 @@
 
-/* Auto-generated test for dtrmv */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
+#include <string.h>
 
-extern void dgemv_(char *trans, int *m, int *n, double *alpha, double *a, int *lda, double *x, int *incx, double *beta, double *y, int *incy);
+enum {
+    CBLAS_ROW_MAJOR = 101,
+    CBLAS_COL_MAJOR = 102,
+    CBLAS_NO_TRANS = 111,
+    CBLAS_TRANS = 112,
+    CBLAS_CONJ_TRANS = 113,
+    CBLAS_UPPER = 121,
+    CBLAS_LOWER = 122,
+    CBLAS_NON_UNIT = 131,
+    CBLAS_UNIT = 132
+};
 
-static void test_dtrmv_basic(void) {
-    TEST_SUITE("dtrmv basic");
+static double triangular_dense_entry_d(const double *a, int lda, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        return unit_diag ? 1.0 : a[row + (col * lda)];
+    }
 
-    TEST_CASE("no-transpose small matrix");
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : 0.0;
+    }
+
+    return (row > col) ? a[row + (col * lda)] : 0.0;
+}
+
+static void gather_vector_d(const double *x, int n, int incx, double *dense) {
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        dense[i] = x[x_start + (i * incx)];
+    }
+}
+
+static void assert_dense_vector_close_d(const double *actual, const double *expected, int n, double tol,
+                                        const char *prefix) {
+    for (int i = 0; i < n; ++i) {
+        char label[96];
+
+        snprintf(label, sizeof(label), "%s[%d]", prefix, i);
+        ASSERT_EQ_DBL(actual[i], expected[i], tol, label);
+    }
+}
+
+static void apply_trmv_operator_d(char uplo, char trans, char diag, int n, const double *a, int lda, const double *x,
+                                  int incx, double *out_dense) {
+    int upper = (uplo == 'U' || uplo == 'u');
+    int unit_diag = (diag == 'U' || diag == 'u');
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int row = 0; row < n; ++row) {
+        double sum = 0.0;
+
+        for (int col = 0; col < n; ++col) {
+            double a_val;
+
+            if (trans == 'N' || trans == 'n') {
+                a_val = triangular_dense_entry_d(a, lda, upper, unit_diag, row, col);
+            } else {
+                int trans_row = col;
+                int trans_col = row;
+                a_val = triangular_dense_entry_d(a, lda, upper, unit_diag, trans_row, trans_col);
+            }
+
+            sum += a_val * x[x_start + (col * incx)];
+        }
+
+        out_dense[row] = sum;
+    }
+}
+
+static void test_dtrmv_upper_unit_diagonal_ignores_stored_diagonal(void) {
+    TEST_SUITE("DTRMV basic");
+    TEST_CASE("cblas_dtrmv: upper unit diagonal ignores stored diagonal values");
     {
-        int m = 2, n = 3, lda = 2, incx = 1, incy = 1;
-        char trans = 'N';
-        double alpha = (double)1.0, beta = (double)0.0;
+        double a[9] = {9.0, 0.0, 0.0, 1.0, 7.0, 0.0, -0.5, 5.0, 3.0};
+        double x[3] = {1.0, 2.0, -0.25};
+        double original[3];
+        double result[3];
 
-        double a[] = {1, 4, 2, 5, 3, 6}; /* col-major 2x3 */
-        double x[] = {1, 1, 1};
-        double y[2] = {0, 0};
-        double expected[] = {6, 15};
+        memcpy(original, x, sizeof(x));
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_UNIT, 3, a, 3, x, 1);
+        apply_trmv_operator_d('U', 'N', 'U', 3, a, 3, original, 1, result);
+        assert_dense_vector_close_d(x, result, 3, 1.0e-12, "unit diag result");
+    }
+}
 
-        dgemv_(&trans, &m, &n, &alpha, a, &lda, x, &incx, &beta, y, &incy);
-        ASSERT_TRUE(compare_double_array(y, expected, m, (double)1e-6), "dtrmv result");
+static void test_dtrmv_transpose_matches_expected(void) {
+    TEST_CASE("cblas_dtrmv: transpose uses mirrored triangular entries");
+    {
+        double a[9] = {2.0, 0.0, 0.0, 1.0, 4.0, 0.0, -0.75, 5.0, 3.0};
+        double x[3] = {1.0, -1.0, 0.5};
+        double original[3];
+        double expected[3];
+
+        memcpy(original, x, sizeof(x));
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a, 3, x, 1);
+        apply_trmv_operator_d('U', 'T', 'N', 3, a, 3, original, 1, expected);
+        assert_dense_vector_close_d(x, expected, 3, 1.0e-12, "transpose result");
+    }
+}
+
+static void test_dtrmv_lower_negative_stride(void) {
+    TEST_CASE("cblas_dtrmv: lower triangular no-transpose supports negative stride");
+    {
+        double a[9] = {2.0, 1.0, -1.5, 0.0, 3.0, 6.0, 0.0, 0.0, 4.0};
+        double x[3] = {3.0, -2.0, 1.0};
+        double original[3];
+        double gathered[3];
+        double expected[3];
+
+        memcpy(original, x, sizeof(x));
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, a, 3, x, -1);
+        apply_trmv_operator_d('L', 'N', 'N', 3, a, 3, original, -1, expected);
+        gather_vector_d(x, 3, -1, gathered);
+        assert_dense_vector_close_d(gathered, expected, 3, 1.0e-12, "lower neg stride result");
+    }
+}
+
+static void test_dtrmv_row_major_flips_uplo_and_transpose(void) {
+    TEST_CASE("cblas_dtrmv: row-major upper/no-trans matches lower/transpose col-major");
+    {
+        double a_lower[9] = {2.0, -1.0, 0.75, 0.0, 3.0, 4.0, 0.0, 0.0, 5.0};
+        double x_col[3] = {1.0, -2.0, 0.75};
+        double x_row[3];
+
+        memcpy(x_row, x_col, sizeof(x_col));
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a_lower, 3, x_col, 1);
+        cblas_dtrmv(CBLAS_ROW_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, a_lower, 3, x_row, 1);
+        assert_dense_vector_close_d(x_row, x_col, 3, 1.0e-12, "row-major flip");
     }
 }
 
 int main(void) {
     srand(42);
-    test_dtrmv_basic();
-    print_test_summary("dtrmv");
+    test_dtrmv_upper_unit_diagonal_ignores_stored_diagonal();
+    test_dtrmv_transpose_matches_expected();
+    test_dtrmv_lower_negative_stride();
+    test_dtrmv_row_major_flips_uplo_and_transpose();
+    print_test_summary("dtrmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

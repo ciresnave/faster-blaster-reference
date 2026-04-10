@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void cgtcon_(const char *norm, const int *n, const floa
     if (*rcond > (float)1) *rcond = (float)1;
 }
 
-FBR_EXPORT void cgtcon(const char *norm, const int *n, const float _Complex *dl,
-        const float _Complex *d, const float _Complex *du, const float _Complex *du2, const int *ipiv,
-        const float *anorm, float *rcond, float _Complex *work, int *info) {
-    cgtcon_(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, info);
-}

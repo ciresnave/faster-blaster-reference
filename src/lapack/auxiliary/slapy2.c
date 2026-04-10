@@ -7,11 +7,21 @@
  */
 
 #include <blas_reference.h>
+#include <float.h>
+#include <math.h>
 
 LAPACK_AUX FBR_EXPORT float slapy2_(float *x, float *y) {
+    if (isnan(*x)) {
+        return *x;
+    }
+    if (isnan(*y)) {
+        return *y;
+    }
+
   float xabs = fabsf(*x);
   float yabs = fabsf(*y);
-  float w, z;
+  float w;
+  float z;
 
   if (xabs > yabs) {
     w = xabs;
@@ -21,15 +31,10 @@ LAPACK_AUX FBR_EXPORT float slapy2_(float *x, float *y) {
     z = xabs;
   }
 
-  if (z == 0.0f) {
-    return w;
+  if (z == 0.0F || w > FLT_MAX) {
+      return w;
   }
 
   float ratio = z / w;
-  return w * sqrtf(1.0f + ratio * ratio);
-}
-
-/* slapy2: no-underscore C alias for Fortran-convention slapy2_ */
-float slapy2(float *x, float *y) {
-    return slapy2_(x, y);
+  return w * sqrtf(1.0F + (ratio * ratio));
 }

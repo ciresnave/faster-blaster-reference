@@ -93,5 +93,3 @@ int sorgqr_ref(int m, int n, int k, float *a, int lda, const float *tau) {
     free(vecs);
     return 0;
 }
-
-

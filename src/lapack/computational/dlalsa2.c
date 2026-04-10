@@ -12,5 +12,3 @@ LAPACK_KERNEL FBR_EXPORT void dlalsa2_(int *icompq, int *smlsiz, int *n, int *nr
   }
   *info = 0;
 }
-
-

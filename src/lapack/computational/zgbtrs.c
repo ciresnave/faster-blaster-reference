@@ -104,9 +104,3 @@ LAPACK_KERNEL FBR_EXPORT void zgbtrs_(const char *trans, const int *n, const int
     }
 }
 
-/* zgbtrs: no-underscore C alias for Fortran-convention zgbtrs_ */
-FBR_EXPORT void zgbtrs(const char *trans, const int *n, const int *kl, const int *ku,
-            const int *nrhs, const double _Complex *AB, const int *ldab,
-            const int *ipiv, double _Complex *B, const int *ldb, int *info) {
-    zgbtrs_(trans, n, kl, ku, nrhs, AB, ldab, ipiv, B, ldb, info);
-}

@@ -73,5 +73,3 @@ LAPACK_KERNEL FBR_EXPORT void stgsja_(const int *jobu, const int *jobv, const in
     beta[i] = 1.0f;
   }
 }
-
-

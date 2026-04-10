@@ -443,5 +443,3 @@ void clartg_ref(float _Complex f, float _Complex g, float *cs, float _Complex *s
 void zlartg_ref(double _Complex f, double _Complex g, double *cs, double _Complex *sn, double _Complex *r) {
     /* Phase 5b: Complex Givens rotation - Deferred */
 }
-
-

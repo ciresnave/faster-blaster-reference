@@ -249,6 +249,8 @@ FBR_EXPORT void fb_vzlgamma(int n, const double _Complex *x, double _Complex *y)
 /* Real-domain Bessel J0: polynomial approx */
 static double fb_j0_f(double x) {
     double ax = fabs(x);
+    if (ax == 0.0)
+        return 1.0;
     if (ax < 8.0) {
         double y2 = x * x;
         double p1 =

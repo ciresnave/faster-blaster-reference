@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void slanth_(char *norm, int *n, float *a, int *lda,
     }
   }
 }
-
-

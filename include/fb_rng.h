@@ -132,6 +132,94 @@ FBR_EXPORT fb_status_t fb_rng_cbernoulli(fb_rng_state_t *s, int n, float _Comple
 FBR_EXPORT fb_status_t fb_rng_zbernoulli(fb_rng_state_t *s, int n, double _Complex *x, double p);
 
 /* -------------------------------------------------------------------------
+ * Low-level generator primitives
+ * ------------------------------------------------------------------------- */
+FBR_EXPORT double fb_rng_next_double(fb_rng_state_t *state);
+FBR_EXPORT float fb_rng_next_float(fb_rng_state_t *state);
+
+/** Generate 4 raw uint32 values from a Philox state (output-at-end convention). */
+FBR_EXPORT void fb_rng_philox_next4(fb_rng_state_t *state, uint32_t out[4]);
+
+/* -------------------------------------------------------------------------
+ * Internal-convention distributions (output buffer at end, typed parameters)
+ * These mirror the public fb_rng_{s|d|c|z}{name} API but use the reverse
+ * parameter ordering and typed complex parameters.
+ * ------------------------------------------------------------------------- */
+
+/* Uniform: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_uniform(fb_rng_state_t *s, int n, float a, float b, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_uniform(fb_rng_state_t *s, int n, double a, double b, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_uniform(fb_rng_state_t *s, int n, float _Complex a, float _Complex b,
+                                        float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_uniform(fb_rng_state_t *s, int n, double _Complex a, double _Complex b,
+                                        double _Complex *out);
+
+/* Gaussian: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_gaussian(fb_rng_state_t *s, int n, float mu, float sigma, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_gaussian(fb_rng_state_t *s, int n, double mu, double sigma, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_gaussian(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma,
+                                         float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_gaussian(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
+                                         double _Complex *out);
+
+/* LogNormal: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_lognormal(fb_rng_state_t *s, int n, float mu, float sigma, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_lognormal(fb_rng_state_t *s, int n, double mu, double sigma, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_lognormal(fb_rng_state_t *s, int n, float _Complex mu, float _Complex sigma,
+                                          float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_lognormal(fb_rng_state_t *s, int n, double _Complex mu, double _Complex sigma,
+                                          double _Complex *out);
+
+/* Exponential: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_exponential(fb_rng_state_t *s, int n, float lambda, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_exponential(fb_rng_state_t *s, int n, double lambda, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_exponential(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_exponential(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out);
+
+/* Cauchy: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_cauchy(fb_rng_state_t *s, int n, float x0, float gamma, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_cauchy(fb_rng_state_t *s, int n, double x0, double gamma, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_cauchy(fb_rng_state_t *s, int n, float _Complex x0, float _Complex gamma,
+                                       float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_cauchy(fb_rng_state_t *s, int n, double _Complex x0, double _Complex gamma,
+                                       double _Complex *out);
+
+/* Beta: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_beta(fb_rng_state_t *s, int n, float alpha, float beta, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_beta(fb_rng_state_t *s, int n, double alpha, double beta_p, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_beta(fb_rng_state_t *s, int n, float _Complex alpha, float _Complex beta,
+                                     float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_beta(fb_rng_state_t *s, int n, double _Complex alpha, double _Complex beta,
+                                     double _Complex *out);
+
+/* Gamma: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_gamma_dist(fb_rng_state_t *s, int n, float shape, float scale, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_gamma_dist(fb_rng_state_t *s, int n, double shape, double scale, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_gamma_dist(fb_rng_state_t *s, int n, float _Complex shape, float _Complex scale,
+                                           float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_gamma_dist(fb_rng_state_t *s, int n, double _Complex shape, double _Complex scale,
+                                           double _Complex *out);
+
+/* Poisson: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_poisson(fb_rng_state_t *s, int n, float lambda, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_poisson(fb_rng_state_t *s, int n, double lambda, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_poisson(fb_rng_state_t *s, int n, float _Complex lambda, float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_poisson(fb_rng_state_t *s, int n, double _Complex lambda, double _Complex *out);
+
+/* Binomial: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_binomial(fb_rng_state_t *s, int n, int n_trials, float p, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_binomial(fb_rng_state_t *s, int n, int n_trials, double p, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_binomial(fb_rng_state_t *s, int n, int n_trials, float _Complex p, float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_binomial(fb_rng_state_t *s, int n, int n_trials, double _Complex p,
+                                         double _Complex *out);
+
+/* Bernoulli: output-last */
+FBR_EXPORT fb_status_t fb_rng_s_bernoulli(fb_rng_state_t *s, int n, float p, float *out);
+FBR_EXPORT fb_status_t fb_rng_d_bernoulli(fb_rng_state_t *s, int n, double p, double *out);
+FBR_EXPORT fb_status_t fb_rng_c_bernoulli(fb_rng_state_t *s, int n, float _Complex p, float _Complex *out);
+FBR_EXPORT fb_status_t fb_rng_z_bernoulli(fb_rng_state_t *s, int n, double _Complex p, double _Complex *out);
+
+/* -------------------------------------------------------------------------
  * Generic convenience aliases (appendix symbols)
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_rng_uniform(fb_rng_state_t *s, int n, float *x, float a, float b);

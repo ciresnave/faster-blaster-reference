@@ -161,10 +161,6 @@ FBR_EXPORT void ssytri_(char *uplo, int *n, float *a, int *lda, const int *ipiv,
     *info = 0;
 }
 
-FBR_EXPORT void cblas_ssytri(char uplo, int n, float *a, int lda, const int *ipiv, float *work, int *info) {
-    ssytri_(&uplo, &n, a, &lda, ipiv, work, info);
-}
-
 /* ========================================================================= */
 /* DSYTRI - LAPACK: Symmetric Matrix Inversion (Double Precision)           */
 /* ========================================================================= */
@@ -297,10 +293,6 @@ FBR_EXPORT void dsytri_(char *uplo, int *n, double *a, int *lda, const int *ipiv
     *info = 0;
 }
 
-FBR_EXPORT void cblas_dsytri(char uplo, int n, double *a, int lda, const int *ipiv, double *work, int *info) {
-    dsytri_(&uplo, &n, a, &lda, ipiv, work, info);
-}
-
 /* ========================================================================= */
 /* CHETRI - LAPACK: Hermitian Matrix Inversion (Complex Single) - Phase 5b  */
 /* ========================================================================= */
@@ -314,11 +306,6 @@ FBR_EXPORT void chetri_(char *uplo, int *n, _Complex float *a, int *lda, const i
      */
 }
 
-FBR_EXPORT void cblas_chetri(char uplo, int n, _Complex float *a, int lda, const int *ipiv, _Complex float *work,
-                             int *info) {
-    /* Phase 5b stub */
-}
-
 /* ========================================================================= */
 /* ZHETRI - LAPACK: Hermitian Matrix Inversion (Complex Double) - Phase 5b  */
 /* ========================================================================= */
@@ -330,11 +317,6 @@ FBR_EXPORT void zhetri_(char *uplo, int *n, _Complex double *a, int *lda, const 
      * Requires: Complex arithmetic, conjugate transpose
      * Deferred to Phase 5b
      */
-}
-
-FBR_EXPORT void cblas_zhetri(char uplo, int n, _Complex double *a, int lda, const int *ipiv, _Complex double *work,
-                             int *info) {
-    /* Phase 5b stub */
 }
 
 /* ========================================================================= */
@@ -446,11 +428,6 @@ FBR_EXPORT void csytri_(char *uplo, int *n, float _Complex *a, int *lda, const i
     free(ainv);
 }
 
-FBR_EXPORT void cblas_csytri(char uplo, int n, float _Complex *a, int lda, const int *ipiv,
-                              float _Complex *work, int *info) {
-    csytri_(&uplo, &n, a, &lda, ipiv, work, info);
-}
-
 /* ========================================================================= */
 /* ZSYTRI - Complex Symmetric Matrix Inversion (Complex Double Precision)   */
 /* ========================================================================= */
@@ -550,11 +527,6 @@ FBR_EXPORT void zsytri_(char *uplo, int *n, double _Complex *a, int *lda, const 
 
     memcpy(a, ainv, (size_t)N * (size_t)N * sizeof(double _Complex));
     free(ainv);
-}
-
-FBR_EXPORT void cblas_zsytri(char uplo, int n, double _Complex *a, int lda, const int *ipiv,
-                              double _Complex *work, int *info) {
-    zsytri_(&uplo, &n, a, &lda, ipiv, work, info);
 }
 
 /* ========================================================================= */

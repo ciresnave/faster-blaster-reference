@@ -41,8 +41,3 @@ LAPACK_KERNEL FBR_EXPORT void chpcon_(char *uplo, int *n, float _Complex *ap, in
     if (*rcond > 1.0f) *rcond = 1.0f;
 }
 
-LAPACK_KERNEL FBR_EXPORT void chpcon(char *uplo, int *n, float _Complex *ap, int *ipiv,
-    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info) {
-    chpcon_(uplo, n, ap, ipiv, anorm, rcond, work, rwork, info);
-}
-

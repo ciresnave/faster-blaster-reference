@@ -1,7 +1,9 @@
 
+#include <complex.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <complex.h>
+
 #ifdef complex
 #undef complex
 #endif
@@ -54,33 +56,41 @@ extern void csysvxx_(char *fact, char *uplo, integer *n, integer *
 	nparams, real *params, complex *work, real *rwork, integer *info);
 
 int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static complex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static complex af[2001] = {0};
-    static integer ldaf[2001] = {0};
-    static integer ipiv[2001] = {0};
-    static char equed[2001] = {0};
-    static real s[2001] = {0};
-    static complex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static complex x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static real rcond[2001] = {0};
-    static real rpvgrw[2001] = {0};
-    static real berr[2001] = {0};
-    static integer n_err_bnds__[2001] = {0};
-    static real err_bnds_norm__[2001] = {0};
-    static real err_bnds_comp__[2001] = {0};
-    static integer nparams[2001] = {0};
-    static real params[2001] = {0};
-    static complex work[2001] = {0};
-    static real rwork[2001] = {0};
-    static integer info[2001] = {0};
-    csysvxx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, equed, s, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, rwork, info);
+    char fact = 'N';
+    char uplo = 'U';
+    integer n = 1;
+    integer nrhs = 1;
+    integer lda = 1;
+    integer ldaf = 1;
+    integer ldb = 1;
+    integer ldx = 1;
+    integer ipiv[1] = {0};
+    char equed = 'N';
+    real s[1] = {1.0F};
+    complex a[1] = {{2.0F, 0.0F}};
+    complex af[1] = {{0.0F, 0.0F}};
+    complex b[1] = {{10.0F, 0.0F}};
+    complex x[1] = {{0.0F, 0.0F}};
+    real rcond = -1.0F;
+    real rpvgrw = -1.0F;
+    real berr[1] = {-1.0F};
+    integer n_err_bnds = 1;
+    real err_bnds_norm[1] = {0.0F};
+    real err_bnds_comp[1] = {0.0F};
+    integer nparams = 0;
+    real params[1] = {0.0F};
+    complex work[32] = {0};
+    real rwork[32] = {0.0F};
+    integer info = -1;
+
+    csysvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+             &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+    if (info != 0 || fabsf(x[0].r - 5.0F) > 1.0e-5F || fabsf(x[0].i) > 1.0e-5F) {
+        fprintf(stderr, "csysvxx failed: info=%d x=(%f,%f)\n", (int)info, x[0].r, x[0].i);
+        return 1;
+    }
+
     printf("csysvxx passed\n");
     return 0;
 }

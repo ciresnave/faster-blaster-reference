@@ -89,5 +89,3 @@ float slange_ref(const char *norm, int m, int n, const float *a, int lda) {
     
     return result;
 }
-
-

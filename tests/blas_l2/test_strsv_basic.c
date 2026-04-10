@@ -1,53 +1,169 @@
-﻿
-/* Auto-generated test for strsv */
-#include "../test_common.h"
+﻿#include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
+#include <string.h>
 
-extern void strsv_(char *uplo, char *trans, char *diag, int *n, float *a, int *lda, float *x, int *incx);
+enum {
+    CBLAS_ROW_MAJOR = 101,
+    CBLAS_COL_MAJOR = 102,
+    CBLAS_NO_TRANS = 111,
+    CBLAS_TRANS = 112,
+    CBLAS_UPPER = 121,
+    CBLAS_LOWER = 122,
+    CBLAS_NON_UNIT = 131,
+    CBLAS_UNIT = 132
+};
 
-static void test_strsv_basic(void) {
-    TEST_SUITE("strsv basic");
-
-    TEST_CASE("solve lower-triangular system");
-    {
-        int n = 2, lda = 2, incx = 1;
-        char uplo = 'L';
-        char trans = 'N';
-        char diag = 'N';
-
-        /* L = [1 0; 2 3] stored column-major */
-        float a[] = {1.0f, 2.0f, 0.0f, 3.0f};
-        /* b = L * x_true where x_true = [1,1] -> b = [1,5] */
-        float x[] = {1.0f, 5.0f}; /* input b, will be overwritten with solution */
-        float expected[] = {1.0f, 1.0f};
-
-        strsv_(&uplo, &trans, &diag, &n, a, &lda, x, &incx);
-        ASSERT_TRUE(compare_float_array(x, expected, n, 1e-6f), "strsv solve lower result");
+static float triangular_dense_entry_f(const float *a, int lda, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        return unit_diag ? 1.0F : a[row + (col * lda)];
     }
 
-    TEST_CASE("solve upper-triangular transpose");
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : 0.0F;
+    }
+
+    return (row > col) ? a[row + (col * lda)] : 0.0F;
+}
+
+static void gather_vector_f(const float *x, int n, int incx, float *dense) {
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        dense[i] = x[x_start + (i * incx)];
+    }
+}
+
+static void scatter_vector_f(const float *dense, int n, int incx, float *x) {
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = dense[i];
+    }
+}
+
+static void assert_dense_vector_close_f(const float *actual, const float *expected, int n, float tol,
+                                        const char *prefix) {
+    for (int i = 0; i < n; ++i) {
+        char label[96];
+
+        snprintf(label, sizeof(label), "%s[%d]", prefix, i);
+        ASSERT_EQ_FLT(actual[i], expected[i], tol, label);
+    }
+}
+
+static void apply_trsv_operator_f(char uplo, char trans, char diag, int n, const float *a, int lda, const float *x,
+                                  int incx, float *out_dense) {
+    int upper = (uplo == 'U' || uplo == 'u');
+    int unit_diag = (diag == 'U' || diag == 'u');
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int row = 0; row < n; ++row) {
+        float sum = 0.0F;
+
+        for (int col = 0; col < n; ++col) {
+            float a_val;
+
+            if (trans == 'N' || trans == 'n') {
+                a_val = triangular_dense_entry_f(a, lda, upper, unit_diag, row, col);
+            } else {
+                int source_row = col;
+                int source_col = row;
+
+                a_val = triangular_dense_entry_f(a, lda, upper, unit_diag, source_row, source_col);
+            }
+
+            sum += a_val * x[x_start + (col * incx)];
+        }
+
+        out_dense[row] = sum;
+    }
+}
+
+static void test_strsv_upper_unit_diagonal_ignores_stored_diagonal(void) {
+    TEST_SUITE("STRSV basic");
+    TEST_CASE("cblas_strsv: upper unit diagonal ignores stored diagonal values");
     {
-        int n = 2, lda = 2, incx = 1;
-        char uplo = 'U';
-        char trans = 'T';
-        char diag = 'N';
+        float a[9] = {9.0F, 0.0F, 0.0F, 1.0F, 7.0F, 0.0F, -0.5F, 5.0F, 3.0F};
+        float rhs[3] = {1.0F, 2.0F, -0.25F};
+        float reconstructed[3];
 
-        /* U = [1 2; 0 3] stored column-major */
-        float a[] = {1.0f, 0.0f, 2.0f, 3.0f};
-        /* Solve U^T * x = b. Let x_true = [1,1], b = U^T * x_true
-         * U^T = [[1,0],[2,3]], b = U^T*[1,1] = [1*1+0*1, 2*1+3*1] = [1,5] */
-        float b[] = {1.0f, 5.0f}; /* [1,5] */
-        float x[2] = {b[0], b[1]};
-        float expected[] = {1.0f, 1.0f};
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_UNIT, 3, a, 3, rhs, 1);
+        apply_trsv_operator_f('U', 'N', 'U', 3, a, 3, rhs, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float[]){1.0F, 2.0F, -0.25F}, 3, 1.0e-5F, "unit diag reconstruct");
+    }
+}
 
-        strsv_(&uplo, &trans, &diag, &n, a, &lda, x, &incx);
-        ASSERT_TRUE(compare_float_array(x, expected, n, 1e-6f), "strsv upper transpose result");
+static void test_strsv_lower_transpose_matches_expected(void) {
+    TEST_CASE("cblas_strsv: lower transpose solve reconstructs original rhs");
+    {
+        float a[9] = {2.0F, -1.0F, 0.75F, 0.0F, 3.0F, 1.5F, 0.0F, 0.0F, 4.0F};
+        float rhs[3] = {2.0F, -1.5F, 3.25F};
+        float reconstructed[3];
+
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a, 3, rhs, 1);
+        apply_trsv_operator_f('L', 'T', 'N', 3, a, 3, rhs, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float[]){2.0F, -1.5F, 3.25F}, 3, 1.0e-5F,
+                                    "lower transpose reconstruct");
+    }
+}
+
+static void test_strsv_upper_transpose_matches_expected(void) {
+    TEST_CASE("cblas_strsv: upper transpose solve reconstructs original rhs");
+    {
+        float a[9] = {2.5F, 0.0F, 0.0F, -1.0F, 3.0F, 0.0F, 0.5F, 1.25F, 4.0F};
+        float rhs[3] = {1.0F, 2.5F, -0.75F};
+        float reconstructed[3];
+
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a, 3, rhs, 1);
+        apply_trsv_operator_f('U', 'T', 'N', 3, a, 3, rhs, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float[]){1.0F, 2.5F, -0.75F}, 3, 1.0e-5F,
+                                    "upper transpose reconstruct");
+    }
+}
+
+static void test_strsv_lower_negative_stride(void) {
+    TEST_CASE("cblas_strsv: lower triangular no-transpose supports negative stride");
+    {
+        float a[9] = {2.0F, 1.0F, -0.5F, 0.0F, 3.0F, 2.0F, 0.0F, 0.0F, 4.0F};
+        float dense_rhs[3] = {1.0F, -2.0F, 3.5F};
+        float x_storage[3] = {0.0F, 0.0F, 0.0F};
+        float solved[3];
+        float reconstructed[3];
+
+        scatter_vector_f(dense_rhs, 3, -1, x_storage);
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, a, 3, x_storage, -1);
+        gather_vector_f(x_storage, 3, -1, solved);
+        apply_trsv_operator_f('L', 'N', 'N', 3, a, 3, solved, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, dense_rhs, 3, 1.0e-5F, "lower neg stride reconstruct");
+    }
+}
+
+static void test_strsv_row_major_flips_uplo_and_transpose(void) {
+    TEST_CASE("cblas_strsv: row-major upper/no-trans matches lower/transpose col-major");
+    {
+        float a_lower[9] = {2.0F, -1.0F, 0.75F, 0.0F, 3.0F, 1.25F, 0.0F, 0.0F, 5.0F};
+        float rhs_col[3] = {1.0F, -2.0F, 0.5F};
+        float rhs_row[3];
+        float col_dense[3];
+        float row_dense[3];
+
+        memcpy(rhs_row, rhs_col, sizeof(rhs_col));
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a_lower, 3, rhs_col, 1);
+        cblas_strsv(CBLAS_ROW_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, a_lower, 3, rhs_row, 1);
+        gather_vector_f(rhs_col, 3, 1, col_dense);
+        gather_vector_f(rhs_row, 3, 1, row_dense);
+        assert_dense_vector_close_f(row_dense, col_dense, 3, 1.0e-5F, "row-major flip");
     }
 }
 
 int main(void) {
     srand(42);
-    test_strsv_basic();
-    print_test_summary("strsv");
+    test_strsv_upper_unit_diagonal_ignores_stored_diagonal();
+    test_strsv_lower_transpose_matches_expected();
+    test_strsv_upper_transpose_matches_expected();
+    test_strsv_lower_negative_stride();
+    test_strsv_row_major_flips_uplo_and_transpose();
+    print_test_summary("strsv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

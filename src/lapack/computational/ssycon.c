@@ -14,7 +14,3 @@ LAPACK_KERNEL FBR_EXPORT void ssycon_(char *uplo, int *n, float *A, int *lda,
     (void)uplo; (void)A; (void)lda; (void)ipiv; (void)work; (void)iwork;
 }
 
-FBR_EXPORT void ssycon(char *uplo, int *n, float *A, int *lda,
-    int *ipiv, float *anorm, float *rcond, float *work, int *iwork, int *info) {
-    ssycon_(uplo, n, A, lda, ipiv, anorm, rcond, work, iwork, info);
-}

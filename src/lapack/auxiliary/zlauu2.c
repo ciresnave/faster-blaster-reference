@@ -9,34 +9,44 @@ LAPACK_AUX FBR_EXPORT void zlauu2_(char *uplo, int *n, double _Complex *a, int *
         return;
 
     if (*uplo == 'U' || *uplo == 'u') {
+        /* Compute U * U^H, store result in upper triangle */
         for (int i = 0; i < nn; i++) {
             double _Complex aii = a[i + i * ldav];
-            double _Complex sum = aii * aii;
+            /* Diagonal: real, = sum |U(i,k)|^2 */
+            double diag = __real__ aii * __real__ aii + __imag__ aii * __imag__ aii;
             for (int k = i + 1; k < nn; k++) {
-                sum += a[i + k * ldav] * a[i + k * ldav];
+                diag += __real__ a[i + k * ldav] * __real__ a[i + k * ldav] +
+                        __imag__ a[i + k * ldav] * __imag__ a[i + k * ldav];
             }
-            a[i + i * ldav] = sum;
-            for (int j = i + 1; j < nn; j++) {
-                sum = aii * a[j + i * ldav];
-                for (int k = j; k < nn; k++) {
-                    sum += a[i + k * ldav] * a[j + k * ldav];
+            a[i + i * ldav] = diag;
+            /* Off-diagonal: (U*U^H)(j,i) = sum U(j,k)*conj(U(i,k)) for j < i */
+            for (int j = 0; j < i; j++) {
+                double _Complex s = a[j + i * ldav] * conj(aii);
+                for (int k = i + 1; k < nn; k++) {
+                    s += a[j + k * ldav] * conj(a[i + k * ldav]);
                 }
-                a[j + i * ldav] = sum;
+                a[j + i * ldav] = s;
             }
         }
     } else {
+        /* Compute L^H * L, store result in lower triangle */
         for (int i = 0; i < nn; i++) {
             double _Complex aii = a[i + i * ldav];
-            double _Complex sum = aii * aii;
-            for (int k = 0; k < i; k++) {
-                sum += a[i + k * ldav] * a[i + k * ldav];
+            /* Diagonal: real, = sum |L(k,i)|^2 */
+            double diag = __real__ aii * __real__ aii + __imag__ aii * __imag__ aii;
+            for (int k = i + 1; k < nn; k++) {
+                diag += __real__ a[k + i * ldav] * __real__ a[k + i * ldav] +
+                        __imag__ a[k + i * ldav] * __imag__ a[k + i * ldav];
             }
-            a[i + i * ldav] = sum;
+            a[i + i * ldav] = diag;
+            /* Off-diagonal: (L^H*L)(i,j) = sum conj(L(k,i))*L(k,j) for j < i */
+            for (int j = 0; j < i; j++) {
+                double _Complex s = conj(aii) * a[i + j * ldav];
+                for (int k = i + 1; k < nn; k++) {
+                    s += conj(a[k + i * ldav]) * a[k + j * ldav];
+                }
+                a[i + j * ldav] = s;
+            }
         }
     }
-}
-
-/* zlauu2: no-underscore C alias for Fortran-convention zlauu2_ */
-FBR_EXPORT void zlauu2(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
-    zlauu2_(uplo, n, a, lda, info);
 }

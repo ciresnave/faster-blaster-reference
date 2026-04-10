@@ -1,28 +1,54 @@
 #include <blas_reference.h>
 
-/**
- * @brief DLAQSB - Scale a symmetric banded double matrix A by row/column scaling.
- */
-LAPACK_AUX FBR_EXPORT void dlaqsb_(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
-    double thresh = 0.1;
-    int nn = *n;
-    int lda_v = *lda;
-    *equed = 'N';
-    if (*amax == 0.0 || *scond >= thresh)
-        return;
-    *equed = 'Y';
-    if (*uplo == 'U' || *uplo == 'u') {
-        for (int j = 0; j < nn; j++)
-            for (int i = 0; i <= j; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    } else {
-        for (int j = 0; j < nn; j++)
-            for (int i = j; i < nn; i++)
-                a[i + j * lda_v] *= s[i] * s[j];
-    }
-}
+LAPACK_AUX FBR_EXPORT void dlaqsb_(char *uplo, int *n, int *kd, double *ab, int *ldab, double *s, double *scond,
+                                   double *amax, char *equed) {
+    const double thresh = 0.1;
+    const double small = 2.2250738585072014e-308;
+    const double large = 1.7976931348623157e+308;
 
-/* dlaqsb: no-underscore C alias for Fortran-convention dlaqsb_ */
-FBR_EXPORT void dlaqsb(char *uplo, int *n, double *a, int *lda, double *s, double *scond, double *amax, char *equed) {
-    dlaqsb_(uplo, n, a, lda, s, scond, amax, equed);
+    if (equed == NULL) {
+        return;
+    }
+
+    *equed = 'N';
+
+    if (uplo == NULL || n == NULL || kd == NULL || ab == NULL || ldab == NULL || s == NULL || scond == NULL ||
+        amax == NULL) {
+        return;
+    }
+
+    if (*n <= 0 || *kd < 0 || *ldab < (*kd + 1)) {
+        return;
+    }
+
+    if (*scond >= thresh && *amax >= small && *amax <= large) {
+        return;
+    }
+
+    *equed = 'Y';
+
+    if (*uplo == 'U' || *uplo == 'u') {
+        for (int j = 0; j < *n; ++j) {
+            int i_start = j - *kd;
+            if (i_start < 0) {
+                i_start = 0;
+            }
+            for (int i = i_start; i <= j; ++i) {
+                int row = *kd + i - j;
+                ab[row + (j * (*ldab))] *= s[i] * s[j];
+            }
+        }
+        return;
+    }
+
+    for (int j = 0; j < *n; ++j) {
+        int i_end = j + *kd;
+        if (i_end >= *n) {
+            i_end = *n - 1;
+        }
+        for (int i = j; i <= i_end; ++i) {
+            int row = i - j;
+            ab[row + (j * (*ldab))] *= s[i] * s[j];
+        }
+    }
 }

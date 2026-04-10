@@ -1,72 +1,71 @@
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slaswp_(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
-                        const int *incx) {
-    {
-        if (*n <= 0)
-            return;
+static void slaswp_swap_rows(int column_count, float *matrix, int lda, int left_row, int right_row) {
+    for (int column = 0; column < column_count; ++column) {
+        float temp = matrix[left_row + (column * lda)];
+        matrix[left_row + (column * lda)] = matrix[right_row + (column * lda)];
+        matrix[right_row + (column * lda)] = temp;
+    }
+}
 
-        int ix = (*incx > 0) ? *k1 - 1 : *k2 - 1;
-        int inc_p = (*incx > 0) ? 1 : -1;
+static void dlaswp_swap_rows(int column_count, double *matrix, int lda, int left_row, int right_row) {
+    for (int column = 0; column < column_count; ++column) {
+        double temp = matrix[left_row + (column * lda)];
+        matrix[left_row + (column * lda)] = matrix[right_row + (column * lda)];
+        matrix[right_row + (column * lda)] = temp;
+    }
+}
 
-        for (int i = 0; i < (*k2 - *k1 + 1); i++) {
-            {
-                int ip = ipiv[ix] - 1;
-                if (ip != i + *k1 - 1) {
-                    {
-                        // Swap rows i+k1-1 and ip
-                        for (int j = 0; j < *n; j++) {
-                            {
-                                float temp = A[(i + *k1 - 1) + j * *lda];
-                                A[(i + *k1 - 1) + j * *lda] = A[ip + j * *lda];
-                                A[ip + j * *lda] = temp;
-                            }
-                        }
-                    }
-                }
-                ix += inc_p;
+LAPACK_AUX FBR_EXPORT void slaswp_(const int *n, float *A, const int *lda, const int *k1, const int *k2,
+                                   const int *ipiv, const int *incx) {
+    if (*n <= 0 || *k2 < *k1 || *incx == 0) {
+        return;
+    }
+
+    if (*incx > 0) {
+        int pivot_index = *k1 - 1;
+        for (int row = *k1 - 1; row <= *k2 - 1; ++row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                slaswp_swap_rows(*n, A, *lda, row, pivot_row);
             }
+            pivot_index += *incx;
+        }
+    } else {
+        int pivot_index = (*k1 - 1) + ((*k1 - *k2) * *incx);
+        for (int row = *k2 - 1; row >= *k1 - 1; --row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                slaswp_swap_rows(*n, A, *lda, row, pivot_row);
+            }
+            pivot_index += *incx;
         }
     }
 }
 
-LAPACK_AUX FBR_EXPORT void dlaswp_(const int *n, double *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
-                        const int *incx) {
-    {
-        if (*n <= 0)
-            return;
+LAPACK_AUX FBR_EXPORT void dlaswp_(const int *n, double *A, const int *lda, const int *k1, const int *k2,
+                                   const int *ipiv, const int *incx) {
+    if (*n <= 0 || *k2 < *k1 || *incx == 0) {
+        return;
+    }
 
-        int ix = (*incx > 0) ? *k1 - 1 : *k2 - 1;
-        int inc_p = (*incx > 0) ? 1 : -1;
-
-        for (int i = 0; i < (*k2 - *k1 + 1); i++) {
-            {
-                int ip = ipiv[ix] - 1;
-                if (ip != i + *k1 - 1) {
-                    {
-                        for (int j = 0; j < *n; j++) {
-                            {
-                                double temp = A[(i + *k1 - 1) + j * *lda];
-                                A[(i + *k1 - 1) + j * *lda] = A[ip + j * *lda];
-                                A[ip + j * *lda] = temp;
-                            }
-                        }
-                    }
-                }
-                ix += inc_p;
+    if (*incx > 0) {
+        int pivot_index = *k1 - 1;
+        for (int row = *k1 - 1; row <= *k2 - 1; ++row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                dlaswp_swap_rows(*n, A, *lda, row, pivot_row);
             }
+            pivot_index += *incx;
+        }
+    } else {
+        int pivot_index = (*k1 - 1) + ((*k1 - *k2) * *incx);
+        for (int row = *k2 - 1; row >= *k1 - 1; --row) {
+            int pivot_row = ipiv[pivot_index] - 1;
+            if (pivot_row != row) {
+                dlaswp_swap_rows(*n, A, *lda, row, pivot_row);
+            }
+            pivot_index += *incx;
         }
     }
-}
-
-/* dlaswp: no-underscore C alias for Fortran-convention dlaswp_ */
-FBR_EXPORT void dlaswp(const int *n, double *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
-                        const int *incx) {
-    dlaswp_(n, A, lda, k1, k2, ipiv, incx);
-}
-
-/* slaswp: no-underscore C alias for Fortran-convention slaswp_ */
-FBR_EXPORT void slaswp(const int *n, float *A, const int *lda, const int *k1, const int *k2, const int *ipiv,
-                        const int *incx) {
-    slaswp_(n, A, lda, k1, k2, ipiv, incx);
 }

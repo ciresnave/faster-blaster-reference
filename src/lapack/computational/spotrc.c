@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void spotrc_(const char *uplo, const int *n, float *A, 
     *rcond = dmin / dmax;
   }
 }
-
-

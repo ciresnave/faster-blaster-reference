@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlatem_(char *uplo, int *n, double *a, int *lda, int 
     }
   }
 }
-
-

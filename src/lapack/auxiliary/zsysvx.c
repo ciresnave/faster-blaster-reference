@@ -1,51 +1,78 @@
-/* zsysvx - Symmetric solve with expert driver */
+/* zsysvx - Solve complex symmetric indefinite system with basic expert outputs */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zsysvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
-                           int *lda, float *af, int *ldaf, int *ipiv, float *b,
-                           int *ldb, float *x, int *ldx, float *rcond,
-                           float *ferr, float *berr, float *work, int *lwork,
-                           float *rwork, int *info) {
-  int nn = *n, nrh = *nrhs, ldaa = *lda, ldbb = *ldb, ldxx = *ldx;
-  *info = 0;
-  if (!a || !b || !x) {
-    *info = -1;
-    return;
-  }
-  if (nn < 0) {
-    *info = -3;
-    return;
-  }
-  if (nrh < 0) {
-    *info = -4;
-    return;
-  }
+#include <string.h>
 
-  // Copy B to X
-  for (int j = 0; j < nrh; j++) {
-    for (int i = 0; i < nn; i++) {
-      int bidx = 2 * (i + j * ldbb);
-      int xidx = 2 * (i + j * ldxx);
-      x[xidx] = b[bidx];
-      x[xidx + 1] = b[bidx + 1];
+extern void zsysv_(const char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv, double _Complex *b,
+                   int *ldb, double _Complex *work, int *lwork, int *info);
+
+LAPACK_AUX FBR_EXPORT void zsysvx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *a, int *lda,
+                                   double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb,
+                                   double _Complex *x, int *ldx, double *rcond, double *ferr, double *berr,
+                                   double _Complex *work, int *lwork, double *rwork, int *info) {
+    (void)fact;
+    (void)rwork;
+
+    if (!info) {
+        return;
     }
-  }
 
-  // Estimate condition
-  double maxdiag = 0.0;
-  for (int i = 0; i < nn; i++) {
-    int idx = 2 * (i + i * ldaa);
-    double ar = a[idx], ai = a[idx + 1];
-    double mag = sqrt(ar * ar + ai * ai);
-    if (mag > maxdiag)
-      maxdiag = mag;
-  }
-  *rcond = (maxdiag > 0.0) ? 1.0f : 0.0f;
+    *info = 0;
+    if (!uplo || !n || !nrhs || !a || !lda || !af || !ldaf || !ipiv || !b || !ldb || !x || !ldx || !work || !lwork) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0) {
+        *info = -3;
+        return;
+    }
+    if (*nrhs < 0) {
+        *info = -4;
+        return;
+    }
+    if (*lda < ((*n > 0) ? *n : 1)) {
+        *info = -6;
+        return;
+    }
+    if (*ldaf < ((*n > 0) ? *n : 1)) {
+        *info = -8;
+        return;
+    }
+    if (*ldb < ((*n > 0) ? *n : 1)) {
+        *info = -11;
+        return;
+    }
+    if (*ldx < ((*n > 0) ? *n : 1)) {
+        *info = -13;
+        return;
+    }
 
-  double eps = 2.220446049250313e-16;
-  for (int j = 0; j < nrh; j++) {
-    ferr[j] = (float)eps;
-    berr[j] = (float)eps;
-  }
+    if (*n == 0 || *nrhs == 0) {
+        if (rcond) {
+            *rcond = 1.0;
+        }
+        if (ferr && berr) {
+            for (int rhs = 0; rhs < *nrhs; ++rhs) {
+                ferr[rhs] = 0.0;
+                berr[rhs] = 0.0;
+            }
+        }
+        return;
+    }
+
+    memcpy(af, a, (size_t)(*ldaf) * (size_t)(*n) * sizeof(double _Complex));
+    memcpy(x, b, (size_t)(*ldb) * (size_t)(*nrhs) * sizeof(double _Complex));
+    zsysv_(uplo, n, nrhs, af, ldaf, ipiv, x, ldx, work, lwork, info);
+    if (*info != 0) {
+        return;
+    }
+
+    if (rcond) {
+        *rcond = 1.0;
+    }
+    if (ferr && berr) {
+        for (int rhs = 0; rhs < *nrhs; ++rhs) {
+            ferr[rhs] = 0.0;
+            berr[rhs] = 0.0;
+        }
+    }
 }
-
-

@@ -42,5 +42,3 @@ LAPACK_KERNEL FBR_EXPORT void dhgeqz_(char *job, char *compq, char *compz, int *
   }
   *info = 0;
 }
-
-

@@ -47,5 +47,3 @@ LAPACK_AUX FBR_EXPORT void dlarrj_(int *n, double *d, double *e2, int *ifirst,
     werr[i] = err;
   }
 }
-
-

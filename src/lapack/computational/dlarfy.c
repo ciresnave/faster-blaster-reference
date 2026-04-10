@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void dlarfy_(const char *uplo, int *n, double *v, int *
     }
   }
 }
-
-

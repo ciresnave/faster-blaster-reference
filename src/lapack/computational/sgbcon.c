@@ -47,5 +47,3 @@ LAPACK_KERNEL FBR_EXPORT void sgbcon_(const char *norm, const int *n, const int 
 
   *rcond = rcondest;
 }
-
-

@@ -17,16 +17,27 @@ static inline float_complex cmul_f(float_complex a, float_complex b) {
  * Complex single precision Symmetric rank-1 update (packed storage)
  */
 void cspr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *AP) {
-    if (n <= 0) return;
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
-    
+    int x_start;
+
+    if (n <= 0) {
+        return;
+    }
+    if (incx == 0) {
+        return;
+    }
+    if (__real__(alpha) == 0.0F && __imag__(alpha) == 0.0F) {
+        return;
+    }
+
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
     if (uplo == 'U' || uplo == 'u') {
         /* Upper triangle packed */
         int kk = 0;
-        int ix = 0;
+        int ix = x_start;
         for (int i = 0; i < n; i++) {
             float_complex xi = x[ix];
-            int jx = 0;
+            int jx = x_start;
             for (int j = 0; j <= i; j++) {
                 float_complex prod = cmul_f(alpha, cmul_f(xi, x[jx]));
                 __real__(AP[kk]) += __real__(prod);
@@ -39,7 +50,7 @@ void cspr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int
     } else {
         /* Lower triangle packed */
         int kk = 0;
-        int ix = 0;
+        int ix = x_start;
         for (int i = 0; i < n; i++) {
             float_complex xi = x[ix];
             int jx = ix;

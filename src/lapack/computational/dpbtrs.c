@@ -60,7 +60,3 @@ LAPACK_KERNEL FBR_EXPORT void dpbtrs_(const char *uplo, const int *n, const int 
     }
 }
 
-FBR_EXPORT void dpbtrs(const char *uplo, const int *n, const int *kd, const int *nrhs,
-    const double *ab, const int *ldab, double *b, const int *ldb, int *info) {
-    dpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
-}

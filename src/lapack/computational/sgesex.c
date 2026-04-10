@@ -39,5 +39,3 @@ LAPACK_KERNEL FBR_EXPORT void sgesex_(char *trans, int *n, int *nrhs, float *a, 
     berr[i] = 1.0f;
   *info = 0;
 }
-
-

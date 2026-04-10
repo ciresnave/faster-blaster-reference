@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlaccl_(int *m, int *n, double *a, int *lda, double *
     }
   }
 }
-
-

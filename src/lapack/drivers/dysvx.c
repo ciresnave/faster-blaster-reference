@@ -7,7 +7,3 @@ FBR_EXPORT void dysvx_()
 {
 }
 
-/* C-alias entry point */
-FBR_EXPORT void dysvx() {
-    dysvx_();
-}

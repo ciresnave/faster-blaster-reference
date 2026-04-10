@@ -57,5 +57,3 @@ int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, 
 
     return 0;
 }
-
-

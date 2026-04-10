@@ -13,8 +13,3 @@ LAPACK_KERNEL FBR_EXPORT void dsytrs_(const char *uplo, const int *n, const int 
     dsytrs_ref(uplo, *n, *nrhs, a, *lda, ipiv, b, *ldb, info);
 }
 
-FBR_EXPORT void dsytrs(const char *uplo, const int *n, const int *nrhs,
-            const double *a, const int *lda, const int *ipiv,
-            double *b, const int *ldb, int *info) {
-    dsytrs_(uplo, n, nrhs, a, lda, ipiv, b, ldb, info);
-}

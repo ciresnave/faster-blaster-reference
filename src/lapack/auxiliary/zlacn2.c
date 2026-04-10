@@ -89,5 +89,3 @@ LAPACK_AUX FBR_EXPORT void zlacn2_(int *n, double *v, double *x, double *est, in
 
   *kase = 0;
 }
-
-

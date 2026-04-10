@@ -30,5 +30,3 @@ LAPACK_AUX FBR_EXPORT void ddot_batch_(int *n, double *x, int *incx, int *stride
     dot[b] = sum;
   }
 }
-
-

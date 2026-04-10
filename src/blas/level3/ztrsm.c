@@ -1,220 +1,167 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
-/* * * @file ztrsm.c * @brief ZTRSM - double_complex Triangular Solve with
- * Multiple Right-Hand * Sides * Solves op(A)*X = alpha*B or X*op(A) = alpha*B *
- * where op(A) = A, A**T, or A**H */
-BLAS_L3_KERNEL
-void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double_complex alpha, double_complex *a,
-            int lda, double_complex *b, int ldb) {
-    if (!a || !b || m <= 0 || n <= 0)
-        return;
-    int lside = (side == 'L' || side == 'l');
-    int upper = (uplo == 'U' || uplo == 'u');
-    int nounit = (diag == 'N' || diag == 'n');
-    int noconj = (transa == 'T' || transa == 't');
-    int notrans = (transa == 'N' || transa == 'n');
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) {
-        for (int j = 0; j < n; j++) {
-            for (int i = 0; i < m; i++) {
-                b[i + j * (ldb)] = (0.0 + 1.0i * 0.0);
-            }
-        }
-        return;
+
+#include <stdlib.h>
+
+/*
+ * @file ztrsm.c
+ * @brief ZTRSM - Complex double triangular solve with multiple right-hand sides
+ *
+ * Solves op(A) * X = alpha * B or X * op(A) = alpha * B,
+ * where op(A) is A, A^T, or A^H.
+ */
+
+static double_complex triangular_dense_entry_d(const double_complex *a, int lda, int upper, int unit_diag, int row,
+                                               int col) {
+    if (row == col) {
+        return unit_diag ? (double_complex)1.0 : a[row + (col * lda)];
     }
-    if (lside) { // Solve op(A)*X = alpha*B
-        if (notrans) {
-            if (upper) {
-                for (int j = 0; j < n; j++) {
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; i++) {
-                            b[i + j * (ldb)] *= alpha;
-                        }
-                    }
-                    for (int k = m - 1; k >= 0; k--) {
-                        if (b[k + j * (ldb)] != 0.0) {
-                            if (nounit)
-                                b[k + j * (ldb)] /= a[k + k * (lda)];
-                            for (int i = 0; i < k; i++) {
-                                b[i + j * //
-                                          (ldb)] -= b[k + j * (ldb)] * a[i + k * (lda)];
-                            }
-                        }
-                    }
-                }
-            } else {
-                for (int j = 0; j < n; j++) {
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; i++) {
-                            b[i + j * (ldb)] *= alpha;
-                        }
-                    }
-                    for (int k = 0; k < m; k++) {
-                        if (b[k + j * (ldb)] != 0.0) {
-                            if (nounit)
-                                b[k + j * (ldb)] /= a[k + k * (lda)];
-                            for (int i = k + 1; i < m; i++) {
-                                b[i + j * (ldb)] -= b[k + j * (ldb)] * a[i + k * (lda)];
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            if (upper) {
-                for (int j = 0; j < n; j++) {
-                    for (int i = 0; i < m; i++) {
-                        double_complex temp = alpha * b[i + j * (ldb)];
-                        if (noconj) {
-                            for (int k = 0; k < i; k++) {
-                                temp -= a[k + i * (lda)] * b[k + j * (ldb)];
-                            }
-                            if (nounit)
-                                temp /= a[i + i * (lda)];
-                        } else {
-                            for (int k = 0; k < i; k++) {
-                                temp -= (__real__(a[k + i * (lda)]) - __imag__(a[k + i * (lda)]) * 1.0i) *
-                                        b[k + j * (ldb)];
-                            }
-                            if (nounit)
-                                temp /= (__real__(a[i + i * (lda)]) - __imag__(a[i + i * (lda)]) * 1.0i);
-                        }
-                        b[i + j * (ldb)] = temp;
-                    }
-                }
-            } else {
-                for (int j = 0; j < n; j++) {
-                    for (int i = m - 1; i >= 0; i--) {
-                        double_complex temp = alpha * b[i + j * (ldb)];
-                        if //
-                            (noconj) {
-                            for (int k = i + 1; k < m; k++) {
-                                temp -= a[k + i * (lda)] * b[k + j * (ldb)];
-                            }
-                            if (nounit)
-                                temp /= a[i + i * (lda)];
-                        } else {
-                            for (int k = i + 1; k < m; k++) {
-                                temp -= (__real__(a[k + i * (lda)]) - __imag__(a[k + i * (lda)]) * 1.0i) *
-                                        b[k + j * (ldb)];
-                            }
-                            if (nounit)
-                                temp /= (__real__(a[i + i * (lda)]) - __imag__(a[i + i * (lda)]) * 1.0i);
-                        }
-                        b[i + j * (ldb)] = temp;
-                    }
-                }
-            }
-        }
-    } else { // Solve X*op(A) = alpha*B
-        if (notrans) {
-            if (upper) {
-                for (int j = 0; j < n; j++) {
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; //
-                             i++) {
-                            b[i + j * (ldb)] *= alpha;
-                        }
-                    }
-                    for (int k = 0; k < j; k++) {
-                        if (a[k + j * (lda)] != 0.0) {
-                            for (int i = 0; i < m; i++) {
-                                b[i + j * (ldb)] -= a[k + j * (lda)] * b[i + k * (ldb)];
-                            }
-                        }
-                    }
-                    if (nounit) {
-                        double_complex temp = 1.0 / a[j + j * (lda)];
-                        for (int i = 0; i < m; i++) {
-                            b[i + j * (ldb)] *= temp;
-                        }
-                    }
-                }
-            } else {
-                for (int j = n - 1; j >= 0; j--) {
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; i++) {
-                            b[i + j * (ldb)] *= alpha;
-                        }
-                    }
-                    for (int k = j + 1; k < n; k++) {
-                        if (a[k + j * (lda)] != 0.0) {
-                            for (int i = 0; i < m; i++) {
-                                b[i + j * (ldb)] -= a[k + j * (lda)] * b[i + k * (ldb)];
-                            }
-                        }
-                    }
-                    if (nounit) {
-                        double_complex temp = 1.0 / a[j + j * (lda)];
-                        for (int i = 0; i < m; i++) {
-                            b[i + j * (ldb)] *= temp;
-                        }
-                    }
-                }
-            }
-        } else {
-            if (upper) {
-                for (int k = n - 1; k >= 0; k--) {
-                    if (nounit) {
-                        double_complex temp =
-                            noconj ? (1.0 / a[k + k * (lda)])
-                                   : (1.0 / (__real__(a[k + k * (lda)]) - __imag__(a[k + k * (lda)]) * 1.0i));
-                        for (int i = 0; i < m; i++) {
-                            b[i + k * (ldb)] *= temp;
-                        }
-                    }
-                    for (int j = 0; j < k; j++) {
-                        double_complex temp = noconj
-                                                  ? a[j + k * (lda)]
-                                                  : (__real__(a[j + k * (lda)]) - __imag__(a[j + k * (lda)]) * 1.0i);
-                        if (temp != 0.0) {
-                            for (int i = 0; i < m; i++) {
-                                b[i + j * (ldb)] -= temp * b[i + k * (ldb)];
-                            }
-                        }
-                    }
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; i++) {
-                            b[i + k * (ldb)] *= alpha;
-                        }
-                    }
-                }
-            } else {
-                for (int k = 0; k < n; k++) {
-                    if (nounit) {
-                        double_complex temp =
-                            noconj ? (1.0 / a[k + k * (lda)])
-                                   : (1.0 / (__real__(a[k + k * (lda)]) - __imag__(a[k + k * (lda)]) * 1.0i));
-                        for (int i = 0; i < m; i++) {
-                            b[i + k * (ldb)] *= temp;
-                        }
-                    }
-                    for (int j = k + 1; j < n; j++) {
-                        double_complex temp = noconj
-                                                  ? a[j + k * (lda)]
-                                                  : (__real__(a[j + k * (lda)]) - __imag__(a[j + k * (lda)]) * 1.0i);
-                        if (temp != 0.0) {
-                            for (int i = 0; i < m; i++) {
-                                b[i + j * (ldb)] -= temp * b[i + k * (ldb)];
-                            }
-                        }
-                    }
-                    if (alpha != ((1.0 + 1.0i * 0.0))) {
-                        for (int i = 0; i < m; i++) {
-                            b[i + k * (ldb)] *= alpha;
-                        }
-                    }
-                }
-            }
-        }
+
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : (double_complex)0.0;
     }
+
+    return (row > col) ? a[row + (col * lda)] : (double_complex)0.0;
 }
 
+static double_complex op_triangular_dense_entry_d(const double_complex *a, int lda, int upper, int unit_diag,
+                                                  char transa, int row, int col) {
+    double_complex value;
+
+    if (transa == 'N' || transa == 'n') {
+        return triangular_dense_entry_d(a, lda, upper, unit_diag, row, col);
+    }
+
+    value = triangular_dense_entry_d(a, lda, upper, unit_diag, col, row);
+    if (transa == 'C' || transa == 'c') {
+        value = __builtin_conj(value);
+    }
+
+    return value;
+}
+
+BLAS_L3_KERNEL void ztrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double_complex alpha,
+                              const double_complex *a, int lda, double_complex *b, int ldb) {
+    int left;
+    int upper;
+    int unit_diag;
+    int op_upper;
+    double_complex *rhs;
+
+    if (!a || !b || m <= 0 || n <= 0) {
+        return;
+    }
+
+    left = (side == 'L' || side == 'l');
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    op_upper = (transa == 'N' || transa == 'n') ? upper : !upper;
+    rhs = (double_complex *)malloc((size_t)m * (size_t)n * sizeof(*rhs));
+
+    if (!rhs) {
+        return;
+    }
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            rhs[row + (col * m)] = alpha * b[row + (col * ldb)];
+        }
+    }
+
+    if (left) {
+        if (op_upper) {
+            for (int col = 0; col < n; ++col) {
+                for (int row = m - 1; row >= 0; --row) {
+                    double_complex sum = rhs[row + (col * m)];
+
+                    for (int k = row + 1; k < m; ++k) {
+                        double_complex a_val = op_triangular_dense_entry_d(a, lda, upper, unit_diag, transa, row, k);
+                        sum -= a_val * rhs[k + (col * m)];
+                    }
+
+                    if (!unit_diag) {
+                        double_complex diag_val = op_triangular_dense_entry_d(a, lda, upper, 0, transa, row, row);
+                        sum /= diag_val;
+                    }
+
+                    rhs[row + (col * m)] = sum;
+                }
+            }
+        } else {
+            for (int col = 0; col < n; ++col) {
+                for (int row = 0; row < m; ++row) {
+                    double_complex sum = rhs[row + (col * m)];
+
+                    for (int k = 0; k < row; ++k) {
+                        double_complex a_val = op_triangular_dense_entry_d(a, lda, upper, unit_diag, transa, row, k);
+                        sum -= a_val * rhs[k + (col * m)];
+                    }
+
+                    if (!unit_diag) {
+                        double_complex diag_val = op_triangular_dense_entry_d(a, lda, upper, 0, transa, row, row);
+                        sum /= diag_val;
+                    }
+
+                    rhs[row + (col * m)] = sum;
+                }
+            }
+        }
+    } else {
+        if (op_upper) {
+            for (int row = 0; row < m; ++row) {
+                for (int col = 0; col < n; ++col) {
+                    double_complex sum = rhs[row + (col * m)];
+
+                    for (int k = 0; k < col; ++k) {
+                        double_complex a_val = op_triangular_dense_entry_d(a, lda, upper, unit_diag, transa, k, col);
+                        sum -= rhs[row + (k * m)] * a_val;
+                    }
+
+                    if (!unit_diag) {
+                        double_complex diag_val = op_triangular_dense_entry_d(a, lda, upper, 0, transa, col, col);
+                        sum /= diag_val;
+                    }
+
+                    rhs[row + (col * m)] = sum;
+                }
+            }
+        } else {
+            for (int row = 0; row < m; ++row) {
+                for (int col = n - 1; col >= 0; --col) {
+                    double_complex sum = rhs[row + (col * m)];
+
+                    for (int k = col + 1; k < n; ++k) {
+                        double_complex a_val = op_triangular_dense_entry_d(a, lda, upper, unit_diag, transa, k, col);
+                        sum -= rhs[row + (k * m)] * a_val;
+                    }
+
+                    if (!unit_diag) {
+                        double_complex diag_val = op_triangular_dense_entry_d(a, lda, upper, 0, transa, col, col);
+                        sum /= diag_val;
+                    }
+
+                    rhs[row + (col * m)] = sum;
+                }
+            }
+        }
+    }
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            b[row + (col * ldb)] = rhs[row + (col * m)];
+        }
+    }
+
+    free(rhs);
+}
 
 /* Fortran-compatible wrapper for ZTRSM */
 FBR_EXPORT void ztrsm_(char *side, char *uplo, char *transa, char *diag,
             int *m, int *n,
             double _Complex *alpha, const double _Complex *a, int *lda,
             double _Complex *b, int *ldb) {
-    if (*m <= 0 || *n <= 0) return;
+    if (*m <= 0 || *n <= 0) {
+        return;
+    }
     ztrsm_ref(*side, *uplo, *transa, *diag, *m, *n, *alpha, a, *lda, b, *ldb);
 }

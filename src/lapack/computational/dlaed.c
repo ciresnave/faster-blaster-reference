@@ -22,5 +22,3 @@ LAPACK_KERNEL FBR_EXPORT void dlaed_(int *icompq, int *qsiz, int *n, double *d, 
   *rho = 0.0;
   *info = 0;
 }
-
-

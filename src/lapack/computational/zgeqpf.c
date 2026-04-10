@@ -12,7 +12,3 @@ LAPACK_KERNEL FBR_EXPORT void zgeqpf_(int *m, int *n, double _Complex *A, int *l
     zgeqp3_(m, n, A, lda, jpvt, tau, work, &lwork_val, rwork, info);
 }
 
-FBR_EXPORT void zgeqpf(int *m, int *n, double _Complex *A, int *lda,
-    int *jpvt, double _Complex *tau, double _Complex *work, double *rwork, int *info) {
-    zgeqpf_(m, n, A, lda, jpvt, tau, work, rwork, info);
-}

@@ -54,5 +54,3 @@ int dtrtri_ref(const char *uplo, const char *diag, int n, double *a, int lda) {
     
     return 0;
 }
-
-

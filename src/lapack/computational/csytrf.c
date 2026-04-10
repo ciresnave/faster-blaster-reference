@@ -11,7 +11,3 @@ LAPACK_KERNEL FBR_EXPORT void csytrf_(char *uplo, int *n, float _Complex *a, int
     }
     (void)uplo; (void)work; (void)lwork;
 }
-FBR_EXPORT void csytrf(char *uplo, int *n, float _Complex *a, int *lda,
-    int *ipiv, float _Complex *work, int *lwork, int *info) {
-    csytrf_(uplo, n, a, lda, ipiv, work, lwork, info);
-}

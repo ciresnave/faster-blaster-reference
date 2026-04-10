@@ -21,21 +21,35 @@ static inline float_complex cadd_f(float_complex a, float_complex b) {
  */
 void csyr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx,
                const float_complex *y, int incy, float_complex *A, int lda) {
-    
-    if (n <= 0) return;
-    if (__real__(alpha) == 0.0f && __imag__(alpha) == 0.0f) return;
-    
+    int x_start;
+    int y_start;
+
+    if (n <= 0) {
+        return;
+    }
+    if (incx == 0 || incy == 0) {
+        return;
+    }
+    if (__real__(alpha) == 0.0F && __imag__(alpha) == 0.0F) {
+        return;
+    }
+
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
     if (uplo == 'U' || uplo == 'u') {
         /* Upper triangle: A[i + j*lda] for i <= j (row <= col) */
-        int jx = 0, jy = 0;
+        int jx = x_start;
+        int jy = y_start;
         for (int j = 0; j < n; j++) {
             float_complex xj = x[jx];
             float_complex yj = y[jy];
-            int ix = 0, iy = 0;
+            int ix = x_start;
+            int iy = y_start;
             for (int i = 0; i <= j; i++) {
                 float_complex term1 = cmul_f(alpha, cmul_f(x[ix], yj));
                 float_complex term2 = cmul_f(alpha, cmul_f(y[iy], xj));
-                A[i + j * lda] = cadd_f(A[i + j * lda], cadd_f(term1, term2));
+                A[i + (j * lda)] = cadd_f(A[i + (j * lda)], cadd_f(term1, term2));
                 ix += incx;
                 iy += incy;
             }
@@ -43,16 +57,18 @@ void csyr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, in
             jy += incy;
         }
     } else {
-        int ix = 0, iy = 0;
+        int ix = x_start;
+        int iy = y_start;
         for (int i = 0; i < n; i++) {
             float_complex xi = x[ix];
             float_complex yi = y[iy];
-            
-            int jx = 0, jy = 0;
+
+            int jx = x_start;
+            int jy = y_start;
             for (int j = 0; j <= i; j++) {
                 float_complex term1 = cmul_f(alpha, cmul_f(xi, y[jy]));
                 float_complex term2 = cmul_f(alpha, cmul_f(yi, x[jx]));
-                A[i + j * lda] = cadd_f(A[i + j * lda], cadd_f(term1, term2));
+                A[i + (j * lda)] = cadd_f(A[i + (j * lda)], cadd_f(term1, term2));
                 jx += incx;
                 jy += incy;
             }

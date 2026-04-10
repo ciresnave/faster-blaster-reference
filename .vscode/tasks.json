@@ -1,4 +1,4 @@
-﻿{
+{
 	"version": "2.0.0",
 	"tasks": [
 		{
@@ -144,6 +144,171 @@
 			"label": "Check LAPACK Aux Files",
 			"type": "shell",
 			"command": "Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\' -Filter 'dlas2*' | Select-Object Name"
+		},
+		{
+			"label": "Validate LACPY Standalone",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack_auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { & $clang -std=c23 -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o (Join-Path $outDir ($t.Name + '.exe')); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & (Join-Path $outDir ($t.Name + '.exe')) }"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LACPY Standalone Direct",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe }",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LACPY Standalone Direct",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_EXPORT= -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe }",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LACPY Standalone v2",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_EXPORT= -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate' }",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LACPY Standalone v3",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate' }",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate ZLACPY Standalone",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $exe = Join-Path $outDir 'test_zlacpy_basic.exe'; & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests tests\\lapack_auxiliary\\test_zlacpy_basic.c src\\lapack\\auxiliary\\zlacpy.c tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate'",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Syntax Check LACPY Aggregates",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; & $clang -std=c23 -DFBR_STATIC_LIB -fsyntax-only -Iinclude -Itests tests\\test_lapack_computational.c tests\\test_missing_extensions.c",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LAGTF Family",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack\\auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LAGTF Family Shell",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack_auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LAGTF Family Shell 2",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack_auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c src\\blas_wrappers.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LAGTM Family Shell",
+			"type": "shell",
+			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtm-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtm_basic'; Src='tests\\lapack_auxiliary\\test_slagtm_basic.c'; Impl='src\\lapack\\auxiliary\\slagtm.c'}, @{Name='test_dlagtm_basic'; Src='tests\\lapack_auxiliary\\test_dlagtm_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtm.c'}, @{Name='test_clagtm_basic'; Src='tests\\lapack_auxiliary\\test_clagtm_basic.c'; Impl='src\\lapack\\auxiliary\\clagtm.c'}, @{Name='test_zlagtm_basic'; Src='tests\\lapack_auxiliary\\test_zlagtm_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtm.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c src\\blas_wrappers.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LAR1V Standalone",
+			"type": "shell",
+			"command": "clang",
+			"args": [
+				"-std=c23",
+				"-DFBR_STATIC_LIB",
+				"-Iinclude",
+				"-Isrc",
+				"tests/lapack_auxiliary/test_slar1v_basic.c",
+				"src/lapack/auxiliary/slar1v.c",
+				"-o",
+				"build-extended/lar1v-standalone/test_slar1v_basic.exe",
+				"&&",
+				".\\build-extended\\lar1v-standalone\\test_slar1v_basic.exe",
+				"&&",
+				"clang",
+				"-std=c23",
+				"-DFBR_STATIC_LIB",
+				"-Iinclude",
+				"-Isrc",
+				"tests/lapack_auxiliary/test_dlar1v_basic.c",
+				"src/lapack/auxiliary/dlar1v.c",
+				"-o",
+				"build-extended/lar1v-standalone/test_dlar1v_basic.exe",
+				"&&",
+				".\\build-extended\\lar1v-standalone\\test_dlar1v_basic.exe"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Validate SLANEG Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slaneg_basic.c tests/test_common.c src/lapack/auxiliary/slaneg.c -o build-extended/laneg-standalone/test_slaneg_basic.exe && .\\build-extended\\laneg-standalone\\test_slaneg_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Validate DLANEG Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlaneg_basic.c tests/test_common.c src/lapack/auxiliary/dlaneg.c -o build-extended/laneg-standalone/test_dlaneg_basic.exe && .\\build-extended\\laneg-standalone\\test_dlaneg_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Validate SLARRB Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Validate DLARRB Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Revalidate SLARRB Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Revalidate DLARRB Standalone",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Revalidate SLARRB Standalone Fresh",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic_r2.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic_r2.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Revalidate DLARRB Standalone Fresh",
+			"type": "shell",
+			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic_r2.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic_r2.exe",
+			"isBackground": false
 		}
 	]
 }

@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT void slartj_(float *c, float *s, float *c_inv, float *s_in
   *c_inv = cc;
   *s_inv = -ss;
 }
-
-

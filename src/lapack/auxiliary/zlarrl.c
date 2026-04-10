@@ -29,5 +29,3 @@ LAPACK_AUX FBR_EXPORT void zlarrl_(int *n, float *d, float *l, float *ld, float 
     }
   }
 }
-
-

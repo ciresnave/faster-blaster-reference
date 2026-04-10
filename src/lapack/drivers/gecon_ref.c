@@ -183,5 +183,3 @@ FBR_EXPORT void dgecon_(char *norm, int *n, double *a, int *lda, double *anorm, 
 /* ============================================================================
  * PPCON/PBCON - Packed condition estimation (STUBS)
  * ============================================================================ */
-
-

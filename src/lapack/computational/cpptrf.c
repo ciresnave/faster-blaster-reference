@@ -39,11 +39,11 @@ LAPACK_KERNEL FBR_EXPORT void cpptrf_(const char *uplo, const int *n, float _Com
     } else {
         /* Lower: A = L * L^H, AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
         for (int j = 0; j < n_val; j++) {
-            int jj = j*(2*n_val-j-1)/2;
+            int jj = j*(2*n_val-j+1)/2;
             float ajj = __real__(ap[jj]);
             for (int k = 0; k < j; k++) {
-                float lr = __real__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
-                float li = __imag__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
+                float lr = __real__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
+                float li = __imag__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
                 ajj -= lr*lr + li*li;
             }
             if (ajj <= (float)0) { *info = j+1; return; }
@@ -54,10 +54,10 @@ LAPACK_KERNEL FBR_EXPORT void cpptrf_(const char *uplo, const int *n, float _Com
                 float xijr = __real__(ap[jj + (i-j)]);
                 float xiji = __imag__(ap[jj + (i-j)]);
                 for (int k = 0; k < j; k++) {
-                    float likr = __real__(ap[k*(2*n_val-k-1)/2 + (i-k)]);
-                    float liki = __imag__(ap[k*(2*n_val-k-1)/2 + (i-k)]);
-                    float ljkr = __real__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
-                    float ljki = __imag__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
+                    float likr = __real__(ap[k*(2*n_val-k+1)/2 + (i-k)]);
+                    float liki = __imag__(ap[k*(2*n_val-k+1)/2 + (i-k)]);
+                    float ljkr = __real__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
+                    float ljki = __imag__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
                     /* L[i,j] -= L[i,k] * conj(L[j,k]) */
                     xijr -= likr*ljkr + liki*ljki;
                     xiji -= liki*ljkr - likr*ljki;
@@ -69,6 +69,3 @@ LAPACK_KERNEL FBR_EXPORT void cpptrf_(const char *uplo, const int *n, float _Com
     }
 }
 
-FBR_EXPORT void cpptrf(const char *uplo, const int *n, float _Complex *ap, int *info) {
-    cpptrf_(uplo, n, ap, info);
-}

@@ -47,5 +47,3 @@ LAPACK_KERNEL FBR_EXPORT void spotrf_(char *uplo, int *n, float *a, int *lda, in
         }
     }
 }
-
-

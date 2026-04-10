@@ -20,7 +20,8 @@ LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Com
         if (upper) {
             for (int j = 0; j < nn; j++) {
                 for (int i = 0; i <= j; i++) {
-                    double mag = cabs(ap[i + j*(j+1)/2]);
+                    int index = i + (j * (j + 1) / 2);
+                    double mag = (i == j) ? fabs(creal(ap[index])) : cabs(ap[index]);
                     if (mag > value) {
                         value = mag;
                     }
@@ -30,7 +31,8 @@ LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Com
             int k = 0;
             for (int j = 0; j < nn; j++) {
                 for (int i = j; i < nn; i++) {
-                    double mag = cabs(ap[k++]);
+                    double mag = (i == j) ? fabs(creal(ap[k])) : cabs(ap[k]);
+                    k++;
                     if (mag > value) {
                         value = mag;
                     }
@@ -45,17 +47,17 @@ LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Com
         }
         if (upper) {
             for (int j = 0; j < nn; j++) {
-                work[j] += cabs(ap[j + j*(j+1)/2]);
+                work[j] += fabs(creal(ap[j + (j * (j + 1) / 2)]));
                 for (int i = 0; i < j; i++) {
-                    double mag = cabs(ap[i + j*(j+1)/2]);
+                    double mag = cabs(ap[i + (j * (j + 1) / 2)]);
                     work[i] += mag;
                     work[j] += mag;
                 }
             }
         } else {
             for (int j = 0; j < nn; j++) {
-                int base = j*(2*nn - j + 1)/2;
-                work[j] += cabs(ap[base]);
+                int base = (j * (2 * nn - j + 1)) / 2;
+                work[j] += fabs(creal(ap[base]));
                 for (int i = j + 1; i < nn; i++) {
                     double mag = cabs(ap[base + (i - j)]);
                     work[i] += mag;
@@ -69,55 +71,56 @@ LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Com
             }
         }
     } else if (*norm == 'F' || *norm == 'f' || *norm == 'E' || *norm == 'e') {
-        double scale = 0.0, sumsq = 1.0;
+        double scale = 0.0;
+        double sumsq = 1.0;
         if (upper) {
             for (int j = 0; j < nn; j++) {
                 /* diagonal */
-                double re = creal(ap[j + j*(j+1)/2]);
-                double im = cimag(ap[j + j*(j+1)/2]);
+                double re = creal(ap[j + (j * (j + 1) / 2)]);
                 if (re != 0.0) {
                     double av = fabs(re);
-                    if (scale < av) { sumsq = 1.0 + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
-                }
-                if (im != 0.0) {
-                    double av = fabs(im);
-                    if (scale < av) { sumsq = 1.0 + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
+                    if (scale < av) {
+                        sumsq = 1.0 + (sumsq * (scale / av) * (scale / av));
+                        scale = av;
+                    } else {
+                        sumsq += (av / scale) * (av / scale);
+                    }
                 }
                 /* off-diagonal: count twice */
                 for (int i = 0; i < j; i++) {
-                    re = creal(ap[i + j*(j+1)/2]);
-                    im = cimag(ap[i + j*(j+1)/2]);
-                    double mag = sqrt(re*re + im*im);
+                    double mag = cabs(ap[i + (j * (j + 1) / 2)]);
                     if (mag != 0.0) {
-                        if (scale < mag) { sumsq = 2.0 + 2.0*sumsq*(scale/mag)*(scale/mag); scale = mag; }
-                        else             { sumsq += 2.0*(mag/scale)*(mag/scale); }
+                        if (scale < mag) {
+                            sumsq = 2.0 + (sumsq * (scale / mag) * (scale / mag));
+                            scale = mag;
+                        } else {
+                            sumsq += 2.0 * (mag / scale) * (mag / scale);
+                        }
                     }
                 }
             }
         } else {
             for (int j = 0; j < nn; j++) {
-                int base = j*(2*nn - j + 1)/2;
+                int base = (j * (2 * nn - j + 1)) / 2;
                 double re = creal(ap[base]);
-                double im = cimag(ap[base]);
                 if (re != 0.0) {
                     double av = fabs(re);
-                    if (scale < av) { sumsq = 1.0 + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
-                }
-                if (im != 0.0) {
-                    double av = fabs(im);
-                    if (scale < av) { sumsq = 1.0 + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
+                    if (scale < av) {
+                        sumsq = 1.0 + (sumsq * (scale / av) * (scale / av));
+                        scale = av;
+                    } else {
+                        sumsq += (av / scale) * (av / scale);
+                    }
                 }
                 for (int i = j + 1; i < nn; i++) {
-                    re = creal(ap[base + (i - j)]);
-                    im = cimag(ap[base + (i - j)]);
-                    double mag = sqrt(re*re + im*im);
+                    double mag = cabs(ap[base + (i - j)]);
                     if (mag != 0.0) {
-                        if (scale < mag) { sumsq = 2.0 + 2.0*sumsq*(scale/mag)*(scale/mag); scale = mag; }
-                        else             { sumsq += 2.0*(mag/scale)*(mag/scale); }
+                        if (scale < mag) {
+                            sumsq = 2.0 + (sumsq * (scale / mag) * (scale / mag));
+                            scale = mag;
+                        } else {
+                            sumsq += 2.0 * (mag / scale) * (mag / scale);
+                        }
                     }
                 }
             }
@@ -126,9 +129,4 @@ LAPACK_AUX FBR_EXPORT double zlanhp_(char *norm, char *uplo, int *n, double _Com
     }
 
     return value;
-}
-
-/* zlanhp: no-underscore C alias */
-double zlanhp(char *norm, char *uplo, int *n, double _Complex *ap, double *work) {
-    return zlanhp_(norm, uplo, n, ap, work);
 }

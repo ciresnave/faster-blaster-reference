@@ -65,5 +65,3 @@ int sgelqf_ref(int m, int n, float *a, int lda, float *tau, float *work, int lwo
     
     return 0;
 }
-
-

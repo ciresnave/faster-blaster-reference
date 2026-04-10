@@ -15,5 +15,3 @@ LAPACK_AUX FBR_EXPORT void ztoleq_(double *a_re, double *a_im, double *b_re,
 
   *result = (diff_mag < *eps) ? 1 : 0;
 }
-
-

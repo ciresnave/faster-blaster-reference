@@ -7,7 +7,3 @@ FBR_EXPORT void zggsvd_()
 {
 }
 
-/* C-alias entry point */
-FBR_EXPORT void zggsvd() {
-    zggsvd_();
-}

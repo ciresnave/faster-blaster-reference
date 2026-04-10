@@ -79,5 +79,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqfb_(int *m, int *n, double *a, int *lda, doubl
     }
   }
 }
-
-

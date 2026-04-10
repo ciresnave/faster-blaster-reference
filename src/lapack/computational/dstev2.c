@@ -56,5 +56,3 @@ LAPACK_KERNEL FBR_EXPORT void dstev2_(const double *a, const double *b, const do
     *sn1 = 0.0;
   }
 }
-
-

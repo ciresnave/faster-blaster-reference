@@ -65,5 +65,3 @@ int dgetri_ref(int n, double *a, int lda, const int *ipiv) {
     
     return info;
 }
-
-

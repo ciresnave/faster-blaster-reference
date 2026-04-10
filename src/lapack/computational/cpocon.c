@@ -24,7 +24,3 @@ LAPACK_KERNEL FBR_EXPORT void cpocon_(char *uplo, int *n, float _Complex *A, int
     (void)uplo; (void)A; (void)lda; (void)work; (void)rwork;
 }
 
-FBR_EXPORT void cpocon(char *uplo, int *n, float _Complex *A, int *lda,
-    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info) {
-    cpocon_(uplo, n, A, lda, anorm, rcond, work, rwork, info);
-}

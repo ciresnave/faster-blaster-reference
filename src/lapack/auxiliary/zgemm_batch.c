@@ -60,5 +60,3 @@ LAPACK_AUX FBR_EXPORT void zgemm_batch_(char *transa, char *transb, int *m, int 
     }
   }
 }
-
-

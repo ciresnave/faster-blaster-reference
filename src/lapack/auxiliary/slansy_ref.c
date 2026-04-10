@@ -171,5 +171,3 @@ float slansy_ref(const char *norm, const char *uplo, int n, const float *a, int 
     
     return result;
 }
-
-

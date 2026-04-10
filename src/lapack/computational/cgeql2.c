@@ -54,7 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cgeql2_(int *m, int *n, float _Complex *A, int *ld
     (void)work;
 }
 
-FBR_EXPORT void cgeql2(int *m, int *n, float _Complex *A, int *lda,
-    float _Complex *tau, float _Complex *work, int *info) {
-    cgeql2_(m, n, A, lda, tau, work, info);
-}

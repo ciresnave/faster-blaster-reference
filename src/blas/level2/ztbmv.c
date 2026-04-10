@@ -1,65 +1,92 @@
 ﻿/**
-#include "blas_complex.h"
  * @file ztbmv.c
- * @brief Reference implementation of ZTBMV (Complex double precision Triangular banded matrix-vector)
+ * @brief Reference implementation of ZTBMV (Complex double precision triangular banded matrix-vector)
  *
- * ZTBMV: x := A*x where A is triangular banded
+ * ZTBMV: x := op(A) * x where A is triangular banded and op(A) is A, A^T, or A^H.
  */
-#include <blas_reference.h>
 
-static inline double_complex cmul_d(double_complex a, double_complex b) {
-    return (double_complex){
-        __real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-        __real__(a) * __imag__(b) + __imag__(a) * __real__(b)
-    };
-}
-static inline double_complex cadd_d(double_complex a, double_complex b) {
-    return (double_complex){__real__(a) + __real__(b), __imag__(a) + __imag__(b)};
-}
-/**
- * Complex double precision Triangular banded matrix-vector multiply
- */
-void ztbmv_ref(char uplo, char trans, char diag, int n, int k, const double_complex *A, int lda,
-               double_complex *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    if (uplo == 'U' || uplo == 'u') {
-        /* Upper triangular banded */
-        int ix = 0;
-        for (int i = 0; i < n; i++) {
-            double_complex sum = (diag == 'U' || diag == 'u') ? x[ix] : cmul_d(A[k + i * lda], x[ix]);
-            int jx = 0;
-            int jmax = (i < k) ? i : k;
-            for (int j = 0; j < jmax; j++) {
-                sum = cadd_d(sum, cmul_d(A[k - i + j + i * lda], x[jx]));
-                jx += incx;
-            }
-            x[ix] = sum;
-            ix += incx;
+#include <blas_reference.h>
+#include <stdlib.h>
+
+static double_complex triangular_banded_entry_d(const double_complex *a, int lda, int k, int upper, int unit_diag,
+                                                int row, int col) {
+    if (row == col) {
+        if (unit_diag) {
+            return cset(1.0, 0.0);
+        }
+
+        return upper ? a[k + (col * lda)] : a[col * lda];
+    }
+
+    if (upper) {
+        if (row < col && (col - row) <= k) {
+            return a[(k + row - col) + (col * lda)];
         }
     } else {
-        /* Lower triangular banded */
-        int ix = (n - 1) * incx;
-        for (int i = n - 1; i >= 0; i--) {
-            double_complex sum = (diag == 'U' || diag == 'u') ? x[ix] : cmul_d(A[i * lda], x[ix]);
-            int jx = (n - 1) * incx;
-            int jmin = (i + k >= n) ? (n - 1 - i) : k;
-            for (int j = 0; j < jmin; j++) {
-                sum = cadd_d(sum, cmul_d(A[j + 1 + i * lda], x[jx]));
-                jx -= incx;
-            }
-            x[ix] = sum;
-            ix -= incx;
+        if (row > col && (row - col) <= k) {
+            return a[(row - col) + (col * lda)];
         }
     }
+
+    return cset(0.0, 0.0);
+}
+
+BLAS_L2_KERNEL void ztbmv_ref(char uplo, char trans, char diag, int n, int k, const double_complex *a, int lda,
+                              double_complex *x, int incx) {
+    int upper;
+    int unit_diag;
+    int x_start;
+    int conjugate_transpose;
+    double_complex *x_copy;
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    conjugate_transpose = (trans == 'C' || trans == 'c');
+    x_copy = (double_complex *)malloc((size_t)n * sizeof(*x_copy));
+
+    if (!x_copy) {
+        return;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x_copy[i] = x[x_start + (i * incx)];
+    }
+
+    for (int row = 0; row < n; ++row) {
+        double_complex sum = cset(0.0, 0.0);
+
+        for (int col = 0; col < n; ++col) {
+            double_complex a_val;
+
+            if (trans == 'N' || trans == 'n') {
+                a_val = triangular_banded_entry_d(a, lda, k, upper, unit_diag, row, col);
+            } else {
+                a_val = triangular_banded_entry_d(a, lda, k, upper, unit_diag, col, row);
+                if (conjugate_transpose) {
+                    a_val = conj(a_val);
+                }
+            }
+
+            sum += a_val * x_copy[col];
+        }
+
+        x[x_start + (row * incx)] = sum;
+    }
+
+    free(x_copy);
 }
 
 /* Fortran wrapper */
 BLAS_L2_KERNEL void ztbmv_(char *uplo, char *trans, char *diag, int *n, int *k, double_complex *a, int *lda,
                            double_complex *x, int *incx) {
-    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx)
+    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx) {
         return;
+    }
     ztbmv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
 }
 

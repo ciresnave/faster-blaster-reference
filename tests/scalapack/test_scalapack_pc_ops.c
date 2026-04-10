@@ -308,6 +308,92 @@ static void test_pc_ops(void) {
     pcsygv_(&_sc_zero_i, &_sc_char_N, &_sc_char_N, &_sc_zero_i, _sc_buf_c, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_c, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_s, _sc_buf_c, &_sc_zero_i, _sc_buf_s, &_sc_zero_i);
     SMOKE("pcsygv");
 
+    /* pcsygvd */
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        int ia = 1;
+        int ja = 1;
+        int ib = 1;
+        int jb = 1;
+        int iz = 1;
+        int jz = 1;
+        int desca[9] = {0};
+        int descb[9] = {0};
+        int descz[9] = {0};
+        float _Complex a[1] = {12.0F};
+        float _Complex b[1] = {4.0F};
+        float _Complex z[1] = {0};
+        float w[1] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[4] = {0.0F};
+        int lrwork = 4;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int info = -1;
+
+        pcsygvd_(&itype, &jobz, &uplo, &n, a, &ia, &ja, desca, b, &ib, &jb, descb, w, z, &iz, &jz, descz, work, &lwork,
+                 rwork, &lrwork, iwork, &liwork, &info);
+        if (info == 0) {
+            SMOKE("pcsygvd");
+        } else {
+            _failed++;
+            printf("  FAIL: pcsygvd (info=%d)\n", info);
+        }
+    }
+
+    /* pcsygvx */
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char range = 'I';
+        char uplo = 'U';
+        int n = 1;
+        int ia = 1;
+        int ja = 1;
+        int ib = 1;
+        int jb = 1;
+        int iz = 1;
+        int jz = 1;
+        int il = 1;
+        int iu = 1;
+        int m = 0;
+        int desca[9] = {0};
+        int descb[9] = {0};
+        int descz[9] = {0};
+        float vl = 0.0F;
+        float vu = 0.0F;
+        float abstol = 0.0F;
+        float orfac = 0.0F;
+        float gap[1] = {0.0F};
+        float _Complex a[1] = {12.0F};
+        float _Complex b[1] = {4.0F};
+        float _Complex z[1] = {0};
+        float w[1] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[4] = {0.0F};
+        int lrwork = 4;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int ifail[1] = {0};
+        int iclustr[2] = {0};
+        int info = -1;
+
+        pcsygvx_(&itype, &jobz, &range, &uplo, &n, a, &ia, &ja, desca, b, &ib, &jb, descb, &vl, &vu, &il, &iu, &abstol,
+                 &m, w, z, &iz, &jz, descz, &orfac, work, &lwork, rwork, &lrwork, iwork, &liwork, ifail, iclustr, gap,
+                 &info);
+        if (info == 0) {
+            SMOKE("pcsygvx");
+        } else {
+            _failed++;
+            printf("  FAIL: pcsygvx (info=%d)\n", info);
+        }
+    }
+
     /* pcsymm */
     pcsymm_(&_sc_char_N, &_sc_char_N, &_sc_zero_i, &_sc_zero_i, _sc_buf_c, _sc_buf_c, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_c, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_c, _sc_buf_c, &_sc_zero_i, &_sc_zero_i, _sc_desc);
     SMOKE("pcsymm");

@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void sggbal_(const char *job, const int *n, float *a, c
     rscale[i] = 1.0f;
   }
 }
-
-

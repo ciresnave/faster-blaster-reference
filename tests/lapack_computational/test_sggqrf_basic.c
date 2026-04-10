@@ -1,41 +1,91 @@
-/* Test for sggqrf_ - smoke test */
+/* Deterministic tests for sggqrf_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void sggqrf_(const int *m, const int *p, const int *n, float *a, const int *lda, float *taua, float *b, const int *ldb, float *taub, float *work, const int *lwork, int *info);
+#include <math.h>
+
+extern void sggqrf_(int *n, int *m, int *p, float *a, int *lda, float *taua, float *b, int *ldb, float *taub,
+                    float *work, int *lwork, int *info);
 
 static void test_sggqrf_basic(void) {
     TEST_SUITE("sggqrf_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects negative n");
     {
-    int _p_m = 0;
-    int _p_p = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_taua[4] = {0.0f};
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_taub[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sggqrf_(
-        &_p_m,
-        &_p_p,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_taua,
-        _buf_b,
-        &_p_ldb,
-        _buf_taub,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sggqrf_ smoke test");
+        int n = -1;
+        int m = 1;
+        int p = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 1;
+        int info = 0;
+        float a[1] = {0.0F};
+        float taua[1] = {0.0F};
+        float b[1] = {0.0F};
+        float taub[1] = {0.0F};
+        float work[1] = {0.0F};
+
+        sggqrf_(&n, &m, &p, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -1, "sggqrf_ rejects negative n");
+    }
+
+    TEST_CASE("Rejects lda smaller than n");
+    {
+        int n = 2;
+        int m = 1;
+        int p = 1;
+        int lda = 1;
+        int ldb = 2;
+        int lwork = 4;
+        int info = 0;
+        float a[2] = {0.0F, 0.0F};
+        float taua[1] = {0.0F};
+        float b[2] = {0.0F, 0.0F};
+        float taub[1] = {0.0F};
+        float work[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        sggqrf_(&n, &m, &p, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, -5, "sggqrf_ rejects lda < n");
+    }
+
+    TEST_CASE("Workspace query returns positive size");
+    {
+        int n = 1;
+        int m = 1;
+        int p = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = -1;
+        int info = -1;
+        float a[1] = {0.0F};
+        float taua[1] = {0.0F};
+        float b[1] = {0.0F};
+        float taub[1] = {0.0F};
+        float work[1] = {0.0F};
+
+        sggqrf_(&n, &m, &p, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sggqrf_ workspace query succeeds");
+        ASSERT_TRUE(work[0] >= 1.0F, "sggqrf_ workspace query returns positive size");
+    }
+
+    TEST_CASE("Scalar coupled factorization preserves magnitudes");
+    {
+        int n = 1;
+        int m = 1;
+        int p = 1;
+        int lda = 1;
+        int ldb = 1;
+        int lwork = 8;
+        int info = -1;
+        float a[1] = {2.0F};
+        float taua[1] = {0.0F};
+        float b[1] = {3.0F};
+        float taub[1] = {0.0F};
+        float work[8] = {0.0F};
+
+        sggqrf_(&n, &m, &p, a, &lda, taua, b, &ldb, taub, work, &lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sggqrf_ factors 1x1 pair");
+        ASSERT_EQ_FLT(fabsf(a[0]), 2.0F, 1.0e-6F, "sggqrf_ preserves |A(1,1)|");
+        ASSERT_EQ_FLT(fabsf(b[0]), 3.0F, 1.0e-6F, "sggqrf_ preserves |B(1,1)|");
     }
 }
 

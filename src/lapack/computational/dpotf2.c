@@ -40,5 +40,3 @@ LAPACK_KERNEL FBR_EXPORT void dpotf2_(const int *m, const int *n, double *A, con
     }
   }
 }
-
-

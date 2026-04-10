@@ -39,11 +39,11 @@ LAPACK_KERNEL FBR_EXPORT void zpptrf_(const char *uplo, const int *n, double _Co
     } else {
         /* Lower: A = L * L^H, AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
         for (int j = 0; j < n_val; j++) {
-            int jj = j*(2*n_val-j-1)/2;
+            int jj = j*(2*n_val-j+1)/2;
             double ajj = __real__(ap[jj]);
             for (int k = 0; k < j; k++) {
-                double lr = __real__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
-                double li = __imag__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
+                double lr = __real__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
+                double li = __imag__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
                 ajj -= lr*lr + li*li;
             }
             if (ajj <= (double)0) { *info = j+1; return; }
@@ -54,10 +54,10 @@ LAPACK_KERNEL FBR_EXPORT void zpptrf_(const char *uplo, const int *n, double _Co
                 double xijr = __real__(ap[jj + (i-j)]);
                 double xiji = __imag__(ap[jj + (i-j)]);
                 for (int k = 0; k < j; k++) {
-                    double likr = __real__(ap[k*(2*n_val-k-1)/2 + (i-k)]);
-                    double liki = __imag__(ap[k*(2*n_val-k-1)/2 + (i-k)]);
-                    double ljkr = __real__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
-                    double ljki = __imag__(ap[k*(2*n_val-k-1)/2 + (j-k)]);
+                    double likr = __real__(ap[k*(2*n_val-k+1)/2 + (i-k)]);
+                    double liki = __imag__(ap[k*(2*n_val-k+1)/2 + (i-k)]);
+                    double ljkr = __real__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
+                    double ljki = __imag__(ap[k*(2*n_val-k+1)/2 + (j-k)]);
                     /* L[i,j] -= L[i,k] * conj(L[j,k]) */
                     xijr -= likr*ljkr + liki*ljki;
                     xiji -= liki*ljkr - likr*ljki;
@@ -69,6 +69,3 @@ LAPACK_KERNEL FBR_EXPORT void zpptrf_(const char *uplo, const int *n, double _Co
     }
 }
 
-FBR_EXPORT void zpptrf(const char *uplo, const int *n, double _Complex *ap, int *info) {
-    zpptrf_(uplo, n, ap, info);
-}

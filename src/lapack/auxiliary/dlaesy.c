@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT void dlaesy_(double *a, double *b, double *c, double *rt1,
     *cs1 = 1.0;
     *sn1 = 0.0;
 }
-
-

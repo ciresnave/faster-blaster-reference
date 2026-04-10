@@ -75,5 +75,3 @@ int cheevd_ref(char jobz, char uplo, int n, float _Complex *a, int lda, float *w
 
     return 0;
 }
-
-

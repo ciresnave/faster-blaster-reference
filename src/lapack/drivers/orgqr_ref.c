@@ -124,21 +124,6 @@ FBR_EXPORT void sorgqr_(int *m, int *n, int *k, float *a, int *lda, const float 
     }
 }
 
-FBR_EXPORT void cblas_sorgqr(int m, int n, int k, float *a, int lda, const float *tau,
-                  int *info)
-{
-    int lwork = n;  /* Minimal workspace */
-    float *work = (float *)malloc(lwork * sizeof(float));
-    
-    if (work == NULL) {
-        *info = -7;
-        return;
-    }
-    
-    sorgqr_(&m, &n, &k, a, &lda, tau, work, &lwork, info);
-    free(work);
-}
-
 /* ========================================================================= */
 /* DORGQR - LAPACK: Generate Q from QR (Double Precision)                   */
 /* ========================================================================= */
@@ -247,21 +232,6 @@ FBR_EXPORT void dorgqr_(int *m, int *n, int *k, double *a, int *lda, const doubl
     }
 }
 
-FBR_EXPORT void cblas_dorgqr(int m, int n, int k, double *a, int lda, const double *tau,
-                  int *info)
-{
-    int lwork = n;  /* Minimal workspace */
-    double *work = (double *)malloc(lwork * sizeof(double));
-    
-    if (work == NULL) {
-        *info = -7;
-        return;
-    }
-    
-    dorgqr_(&m, &n, &k, a, &lda, tau, work, &lwork, info);
-    free(work);
-}
-
 /* ========================================================================= */
 /* CUNGQR - LAPACK: Generate Q from QR (Complex Single) - Phase 5b          */
 /* ========================================================================= */
@@ -275,12 +245,6 @@ FBR_EXPORT void cungqr_(int *m, int *n, int *k, _Complex float *a, int *lda, con
      */
 }
 
-FBR_EXPORT void cblas_cungqr(int m, int n, int k, _Complex float *a, int lda, const _Complex float *tau,
-                  int *info)
-{
-    /* Phase 5b stub */
-}
-
 /* ========================================================================= */
 /* ZUNGQR - LAPACK: Generate Q from QR (Complex Double) - Phase 5b          */
 /* ========================================================================= */
@@ -292,12 +256,6 @@ FBR_EXPORT void zungqr_(int *m, int *n, int *k, _Complex double *a, int *lda, co
      * Requires: Complex arithmetic, conjugate transpose handling
      * Deferred to Phase 5b
      */
-}
-
-FBR_EXPORT void cblas_zungqr(int m, int n, int k, _Complex double *a, int lda, const _Complex double *tau,
-                  int *info)
-{
-    /* Phase 5b stub */
 }
 
 /* ========================================================================= */

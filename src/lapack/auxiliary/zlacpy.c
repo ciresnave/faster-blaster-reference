@@ -38,11 +38,3 @@ LAPACK_AUX FBR_EXPORT void zlacpy_(char *uplo, int *m, int *n, double _Complex *
         }
     }
 }
-
-/* zlacpy: no-underscore C alias for Fortran-convention zlacpy_ */
-FBR_EXPORT void zlacpy(char *uplo, int *m, int *n, double _Complex *a, int *lda,
-            double _Complex *b, int *ldb) {
-    zlacpy_(uplo, m, n, a, lda, b, ldb);
-}
-
-

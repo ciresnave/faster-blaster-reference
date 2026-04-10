@@ -1,9 +1,127 @@
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
+#include <string.h>
 
-/* Auto-generated placeholder test for chpr */
+enum { CBLAS_ROW_MAJOR = 101, CBLAS_COL_MAJOR = 102, CBLAS_UPPER = 121, CBLAS_LOWER = 122 };
+
+static float_complex fc(float real, float imag) {
+    return csetf(real, imag);
+}
+
+static int packed_index(int upper, int n, int row, int col) {
+    if (upper) {
+        return (col * (col + 1)) / 2 + row;
+    }
+    return col * n - (col * (col - 1)) / 2 + (row - col);
+}
+
+static void assert_complex_close_f(float_complex actual, float_complex expected, float tol, const char *label) {
+    char real_label[96];
+    char imag_label[96];
+
+    snprintf(real_label, sizeof(real_label), "%s real", label);
+    snprintf(imag_label, sizeof(imag_label), "%s imag", label);
+    ASSERT_EQ_FLT(crealf(actual), crealf(expected), tol, real_label);
+    ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), tol, imag_label);
+}
+
+static void assert_packed_close_f(const float_complex *actual, const float_complex *expected, int count, float tol,
+                                  const char *prefix) {
+    for (int i = 0; i < count; ++i) {
+        char label[96];
+        snprintf(label, sizeof(label), "%s ap[%d]", prefix, i);
+        assert_complex_close_f(actual[i], expected[i], tol, label);
+    }
+}
+
+static void apply_hpr_expected_f(char uplo, int n, float alpha, const float_complex *x, int incx, float_complex *ap) {
+    int upper = (uplo == 'U' || uplo == 'u');
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int col = 0; col < n; ++col) {
+        int x_col_index = x_start + col * incx;
+        float_complex x_col = x[x_col_index];
+        float_complex scale = alpha * conjf(x_col);
+        int row_begin = upper ? 0 : col;
+        int row_end = upper ? col : (n - 1);
+        int x_row_index = x_start + row_begin * incx;
+
+        for (int row = row_begin; row <= row_end; ++row) {
+            int index = packed_index(upper, n, row, col);
+            float_complex update = x[x_row_index] * scale;
+
+            if (row == col) {
+                ap[index] = fc(crealf(ap[index]) + crealf(update), 0.0f);
+            } else {
+                ap[index] += update;
+            }
+            x_row_index += incx;
+        }
+    }
+}
+
+static void test_chpr_upper_real_diagonal(void) {
+    TEST_SUITE("CHPR basic");
+    TEST_CASE("cblas_chpr: upper packed update keeps diagonal real");
+    {
+        float_complex x[3] = {fc(1.0f, 2.0f), fc(-0.5f, 1.5f), fc(2.0f, -1.0f)};
+        float_complex ap[6] = {fc(3.0f, 7.0f),  fc(1.0f, -2.0f), fc(4.0f, -1.0f),
+                               fc(2.0f, 0.25f), fc(-3.0f, 2.0f), fc(5.0f, -4.0f)};
+        float_complex expected[6];
+
+        memcpy(expected, ap, sizeof(ap));
+        apply_hpr_expected_f('U', 3, 1.5f, x, 1, expected);
+
+        cblas_chpr(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, 1.5f, x, 1, ap);
+
+        assert_packed_close_f(ap, expected, 6, 1.0e-5f, "upper");
+        ASSERT_EQ_FLT(cimagf(ap[0]), 0.0f, 1.0e-6f, "diag 0 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap[2]), 0.0f, 1.0e-6f, "diag 1 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap[5]), 0.0f, 1.0e-6f, "diag 2 imag cleared");
+    }
+}
+
+static void test_chpr_lower_negative_stride(void) {
+    TEST_CASE("cblas_chpr: lower packed update supports negative stride");
+    {
+        float_complex x[3] = {fc(2.0f, -1.0f), fc(-1.0f, 0.5f), fc(0.25f, 3.0f)};
+        float_complex ap[6] = {fc(1.0f, 3.0f),  fc(2.0f, -1.0f), fc(4.0f, 5.0f),
+                               fc(-0.5f, 2.0f), fc(1.5f, -2.5f), fc(6.0f, -7.0f)};
+        float_complex expected[6];
+
+        memcpy(expected, ap, sizeof(ap));
+        apply_hpr_expected_f('L', 3, 0.75f, x, -1, expected);
+
+        cblas_chpr(CBLAS_COL_MAJOR, CBLAS_LOWER, 3, 0.75f, x, -1, ap);
+
+        assert_packed_close_f(ap, expected, 6, 1.0e-5f, "lower neg stride");
+        ASSERT_EQ_FLT(cimagf(ap[packed_index(0, 3, 0, 0)]), 0.0f, 1.0e-6f, "lower diag 0 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap[packed_index(0, 3, 1, 1)]), 0.0f, 1.0e-6f, "lower diag 1 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap[packed_index(0, 3, 2, 2)]), 0.0f, 1.0e-6f, "lower diag 2 imag cleared");
+    }
+}
+
+static void test_chpr_row_major_flip(void) {
+    TEST_CASE("cblas_chpr: row-major matches flipped packed triangle");
+    {
+        float_complex x[2] = {fc(1.0f, -1.0f), fc(2.0f, 0.5f)};
+        float_complex col_major_lower[3] = {fc(2.0f, 4.0f), fc(3.0f, 1.0f), fc(5.0f, -3.0f)};
+        float_complex row_major_upper[3];
+
+        memcpy(row_major_upper, col_major_lower, sizeof(col_major_lower));
+        cblas_chpr(CBLAS_COL_MAJOR, CBLAS_LOWER, 2, 2.0f, x, 1, col_major_lower);
+        cblas_chpr(CBLAS_ROW_MAJOR, CBLAS_UPPER, 2, 2.0f, x, 1, row_major_upper);
+
+        assert_packed_close_f(row_major_upper, col_major_lower, 3, 1.0e-5f, "row-major flip");
+    }
+}
+
 int main(void) {
-    printf("Placeholder test for chpr - please implement specific checks.\n");
-    print_test_summary("chpr");
-    return 0;
+    srand(42);
+    test_chpr_upper_real_diagonal();
+    test_chpr_lower_negative_stride();
+    test_chpr_row_major_flip();
+    print_test_summary("chpr basic");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

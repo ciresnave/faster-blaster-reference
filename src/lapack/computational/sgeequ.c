@@ -48,9 +48,3 @@ LAPACK_KERNEL FBR_EXPORT void sgeequ_(int *m, int *n, float *a, int *lda,
     *colcnd = cmin / cmax;
 }
 
-/* sgeequ: C alias for Fortran-convention sgeequ_ */
-FBR_EXPORT void sgeequ(int *m, int *n, float *a, int *lda,
-    float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
-    sgeequ_(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
-}
-

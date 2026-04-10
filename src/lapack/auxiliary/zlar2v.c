@@ -21,8 +21,3 @@ LAPACK_AUX FBR_EXPORT void zlar2v_(int *n, double _Complex *x, double _Complex *
     }
 }
 
-/* zlar2v: no-underscore C alias for Fortran-convention zlar2v_ */
-FBR_EXPORT void zlar2v(int *n, double _Complex *x, double _Complex *y, double _Complex *z,
-            int *incx, double *c, double _Complex *s, int *incc) {
-    zlar2v_(n, x, y, z, incx, c, s, incc);
-}

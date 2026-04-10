@@ -76,10 +76,3 @@ LAPACK_KERNEL FBR_EXPORT void ztgexc_(int *wantq, int *wantz, int *n,
     while (here < dest) { ztgex2_(here, n_, a, lds, b, ldp, q, ldq_, z, ldz_, wq, wz); here++; }
     while (here > dest) { ztgex2_(here-1, n_, a, lds, b, ldp, q, ldq_, z, ldz_, wq, wz); here--; }
 }
-
-FBR_EXPORT void ztgexc(int *wantq, int *wantz, int *n,
-    double _Complex *a, int *lda, double _Complex *b, int *ldb,
-    double _Complex *q, int *ldq, double _Complex *z, int *ldz,
-    int *ifst, int *ilst, int *info) {
-    ztgexc_(wantq, wantz, n, a, lda, b, ldb, q, ldq, z, ldz, ifst, ilst, info);
-}

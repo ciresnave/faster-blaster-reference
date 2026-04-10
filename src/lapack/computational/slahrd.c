@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void slahrd_(int *n, int *k, int *nb, float *a, int *ld
     }
   }
 }
-
-

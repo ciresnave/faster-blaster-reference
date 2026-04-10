@@ -31,11 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void cgecon_(char *norm_ch, int *n, float _Complex *a, 
     }
     *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : (float)0;
 }
-
-
-/* cgecon: C alias for Fortran-convention cgecon_ */
-FBR_EXPORT void cgecon(char *norm_ch, int *n, float _Complex *a, int *lda,
-    float *anorm, float *rcond, float _Complex *work, float *rwork, int *info) {
-    cgecon_(norm_ch, n, a, lda, anorm, rcond, work, rwork, info);
-}
-

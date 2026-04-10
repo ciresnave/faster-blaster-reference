@@ -72,5 +72,3 @@ LAPACK_AUX FBR_EXPORT void cgycon_(char *uplo, int *n, float *a, int *lda, int *
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
-
-

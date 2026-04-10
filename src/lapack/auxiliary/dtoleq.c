@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT void dtoleq_(double *a, double *b, double *eps, int *resul
 
   *result = (diff <= tol) ? 1 : 0;
 }
-
-

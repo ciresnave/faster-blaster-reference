@@ -108,5 +108,3 @@ int dpotri_ref(char uplo, int n, double *a, int lda) {
     
     return 0;
 }
-
-

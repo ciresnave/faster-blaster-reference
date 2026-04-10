@@ -23,8 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void zgtcon_(const char *norm, const int *n, const doub
     if (*rcond > (double)1) *rcond = (double)1;
 }
 
-FBR_EXPORT void zgtcon(const char *norm, const int *n, const double _Complex *dl,
-        const double _Complex *d, const double _Complex *du, const double _Complex *du2, const int *ipiv,
-        const double *anorm, double *rcond, double _Complex *work, int *info) {
-    zgtcon_(norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, info);
-}

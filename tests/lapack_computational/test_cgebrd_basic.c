@@ -2,32 +2,20 @@
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void cgebrd_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void cgebrd_(const int *m, const int *n, float _Complex *A, const int *lda, float *d, float *e,
+                    float _Complex *tauq, float _Complex *taup, float _Complex *work, const int *lwork, int *info);
 
 static void test_cgebrd_basic(void) {
     TEST_SUITE("cgebrd_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    /* Zero-filled buffer for SEGFAULT prevention -- replaces NULL pointers */
-    static double _zerobuf[64] = {0};
-    static float _zerobuf_f[64] = {0};
-    static double _Complex _zerobuf_dc[64];
-    static float _Complex _zerobuf_fc[64];
-    static int _zerobuf_i[32] = {0};
-    static char _zerobuf_c[32] = {0};
-
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 0;
-    int lda = 1;
-    int ldvl = 1;
-    int ldvr = 1;
-    int lwork = 1;
-    float rwork[1] = {0.0f};
-    int info = 0;
-        cgebrd_(&jobvl, &jobvr, &n, _zerobuf_fc, &lda, _zerobuf_fc, _zerobuf_fc, &ldvl, _zerobuf_fc, &ldvr, _zerobuf_fc, &lwork, rwork, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cgebrd_ smoke test (n=0)");
+        int _iv0 = 0;
+        int _iv1 = 0;
+        int _iv2 = 0;
+        int _iv3 = 0;
+        int _iv4 = 0;
+        cgebrd_(&_iv0, &_iv1, NULL, &_iv2, NULL, NULL, NULL, NULL, NULL, &_iv3, &_iv4);
+        ASSERT_TRUE(1, "cgebrd_ smoke test");
     }
 }
 

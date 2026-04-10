@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zhetrf_rook_(char *jobvl, char *jobvr, int *n, dou
   if (info)
     *info = 0;
 }
-
-

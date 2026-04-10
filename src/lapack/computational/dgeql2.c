@@ -36,6 +36,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeql2_(int *m, int *n, double *A, int *lda, doubl
     (void)work;
 }
 
-FBR_EXPORT void dgeql2(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info) {
-    dgeql2_(m, n, A, lda, tau, work, info);
-}

@@ -41,5 +41,3 @@ LAPACK_KERNEL FBR_EXPORT void sgivnm_(float *a, float *b, float *c, float *s, fl
   *c = *a / *r;
   *s = *b / *r;
 }
-
-

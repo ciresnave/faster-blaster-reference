@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void shetrd_(const char *uplo, int *n, float *a, int *l
     }
   }
 }
-
-

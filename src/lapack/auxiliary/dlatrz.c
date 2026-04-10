@@ -10,7 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlatrz_(int *m, int *n, int *l, double *a, int *lda, 
     }
 }
 
-/* dlatrz: no-underscore C alias for Fortran-convention dlatrz_ */
-FBR_EXPORT void dlatrz(int *m, int *n, int *l, double *a, int *lda, double *tau, double *work) {
-    dlatrz_(m, n, l, a, lda, tau, work);
-}

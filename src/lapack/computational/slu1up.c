@@ -86,5 +86,3 @@ LAPACK_KERNEL FBR_EXPORT void slu1up_(int *m, int *n, float *lu, int *ldu, float
     }
   }
 }
-
-

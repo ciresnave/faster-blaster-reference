@@ -76,7 +76,3 @@ LAPACK_KERNEL FBR_EXPORT void cpbtrf_(const char *uplo, const int *n, const int 
     }
 }
 
-FBR_EXPORT void cpbtrf(const char *uplo, const int *n, const int *kd,
-    float _Complex *ab, const int *ldab, int *info) {
-    cpbtrf_(uplo, n, kd, ab, ldab, info);
-}

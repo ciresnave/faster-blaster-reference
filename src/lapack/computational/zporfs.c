@@ -19,11 +19,3 @@ LAPACK_KERNEL FBR_EXPORT void zporfs_(char *uplo, int *n, int *nrhs,
     for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0; berr[j] = 0.0; }
 }
 
-LAPACK_KERNEL FBR_EXPORT void zporfs(char *uplo, int *n, int *nrhs,
-    double _Complex *a, int *lda, double _Complex *af, int *ldaf,
-    double _Complex *b, int *ldb, double _Complex *x, int *ldx,
-    double *ferr, double *berr, double _Complex *work, double *rwork, int *info) {
-    zporfs_(uplo, n, nrhs, a, lda, af, ldaf, b, ldb, x, ldx,
-            ferr, berr, work, rwork, info);
-}
-

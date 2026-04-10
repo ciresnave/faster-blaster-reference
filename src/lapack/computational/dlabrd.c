@@ -1,13 +1,21 @@
 /* dlabrd - Reduce first NB rows/columns of double matrix to bidiagonal form. */
+#include <stdint.h>
+
 #include <blas_reference.h>
 
-extern void dlarfg_(int *n, double *alpha, double *x, int *incx, double *tau);
+extern void dlarfg_(const int *n, double *alpha, double *x, const int *incx, double *tau);
 
 FBR_EXPORT void dlabrd_(int *m, int *n, int *nb, double *a, int *lda, double *d, double *e, double *tauq, double *taup,
                         double *x, int *ldx, double *y, int *ldy) {
+    if (!m || !n || !nb || !a || !lda || !d || !e || !tauq || !taup || !x || !ldx || !y || !ldy)
+        return;
     int mm = *m, nn = *n, nb_ = *nb, la = *lda, lxx = *ldx, lyy = *ldy;
     if (mm <= 0 || nn <= 0 || nb_ <= 0)
         return;
+    if (la < ((mm > 0) ? mm : 1) || lxx < ((mm > 0) ? mm : 1) || lyy < ((nn > 0) ? nn : 1))
+        return;
+    if (nb_ > ((mm < nn) ? mm : nn))
+        nb_ = (mm < nn) ? mm : nn;
 
     for (int i = 0; i < nb_; i++) {
         for (int l = 0; l < i; l++) {
@@ -63,9 +71,4 @@ FBR_EXPORT void dlabrd_(int *m, int *n, int *nb, double *a, int *lda, double *d,
             taup[i] = 0.0;
         }
     }
-}
-
-FBR_EXPORT void dlabrd(int *m, int *n, int *nb, double *a, int *lda, double *d, double *e, double *tauq, double *taup,
-                       double *x, int *ldx, double *y, int *ldy) {
-    dlabrd_(m, n, nb, a, lda, d, e, tauq, taup, x, ldx, y, ldy);
 }

@@ -370,5 +370,3 @@ int zlaqhe_ref(char uplo, int n, double _Complex *a, int lda, double *s, double 
     for (int i = 0; i < n; i++) s[i] = 1.0;
     return 0;
 }
-
-

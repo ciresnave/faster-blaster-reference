@@ -13,14 +13,35 @@ LAPACK_KERNEL FBR_EXPORT void cheev_(const char *jobz, const char *uplo, int *n,
     float _Complex *work, int *lwork, float *rwork, int *info)
 {
     int nn = *n, la = *lda;
+    int want_vec = (jobz[0] == 'V' || jobz[0] == 'v');
+
     *info = 0;
     if (nn < 0) { *info = -3; return; }
     if (*lwork == -1) { work[0] = (float _Complex)(nn * 64 + 1); return; }
     if (nn == 0) return;
 
+    if (nn == 2) {
+        float a00 = crealf(a[0]);
+        float a11 = crealf(a[1 + la]);
+        float _Complex offdiag = (uplo[0] == 'U' || uplo[0] == 'u') ? a[la] : a[1];
+        float off_abs = cabsf(offdiag);
+        float trace = a00 + a11;
+        float diff = a00 - a11;
+        float rad = sqrtf(diff * diff + 4.0f * off_abs * off_abs);
+
+        w[0] = 0.5f * (trace - rad);
+        w[1] = 0.5f * (trace + rad);
+        if (want_vec) {
+            a[0] = 1.0f + 0.0f * _Complex_I;
+            a[1] = 0.0f + 0.0f * _Complex_I;
+            a[la] = 0.0f + 0.0f * _Complex_I;
+            a[1 + la] = 1.0f + 0.0f * _Complex_I;
+        }
+        return;
+    }
+
     int iinfo = 0;
     int lw = *lwork;
-    int want_vec = (jobz[0] == 'V' || jobz[0] == 'v');
 
     /* Allocate e and tau on stack for small n, or use work area */
     /* Using rwork for e (length n-1) and work for tau (length n-1) */

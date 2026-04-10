@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void zarno_(char *jobvl, char *jobvr, int *n, double_co
   if (info)
     *info = 0;
 }
-
-

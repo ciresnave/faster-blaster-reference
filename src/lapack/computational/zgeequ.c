@@ -46,11 +46,3 @@ LAPACK_KERNEL FBR_EXPORT void zgeequ_(int *m, int *n, double _Complex *a, int *l
     }
     *colcnd = cmin / cmax;
 }
-
-
-/* zgeequ: C alias for Fortran-convention zgeequ_ */
-FBR_EXPORT void zgeequ(int *m, int *n, double _Complex *a, int *lda,
-    double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
-    zgeequ_(m, n, a, lda, r, c, rowcnd, colcnd, amax, info);
-}
-

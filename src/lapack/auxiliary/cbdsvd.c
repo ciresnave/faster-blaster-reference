@@ -83,5 +83,3 @@ LAPACK_AUX FBR_EXPORT void cbdsvd_(char *uplo, char *compq, int *n, float *d, fl
     }
   }
 }
-
-

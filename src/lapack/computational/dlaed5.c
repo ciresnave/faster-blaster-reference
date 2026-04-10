@@ -1,63 +1,50 @@
-/**
- * DLAED5 - Solve 2x2 secular equation for eigenvalue update (double precision)
- * Same algorithm as SLAED5 but with double precision.
- */
+/* dlaed5 - Solve the 2x2 secular equation */
 #include <blas_reference.h>
 
-#include "../../../include/blas_attributes.h"
+#include <math.h>
 
-LAPACK_KERNEL FBR_EXPORT void dlaed5_(int *i, double *d, double *z, double *delta, double *rho,
-             double *dlam) {
-  int ival = *i;
+LAPACK_KERNEL FBR_EXPORT void dlaed5_(int *i, double *d, double *z, double *delta, double *rho, double *dlam) {
+    const int index = *i;
+    const double del = d[1] - d[0];
+    const double z1_sq = z[0] * z[0];
+    const double z2_sq = z[1] * z[1];
 
-  if (ival < 1 || ival > 2) {
-    *dlam = 0.0;
-    return;
-  }
-
-  double rho_val = *rho;
-  double d1 = d[0];
-  double d2 = d[1];
-  double z1 = z[0];
-  double z2 = z[1];
-  double eps = DBL_EPSILON;
-
-  if (ival == 1) {
-    double temp = z1 * z1 + z2 * z2;
-    double del = d2 - d1;
-
-    if (fabs(del) < eps * fmax(fabs(d1), fabs(d2))) {
-      *dlam = d1 - rho_val * temp;
-    } else {
-      double w = rho_val * temp / del;
-      if (w > 1.0) {
-        *dlam = d1 - w * del / (1.0 + sqrt(1.0 + w));
-      } else {
-        *dlam = d1 - del * w / (1.0 + w);
-      }
+    if (index < 1 || index > 2) {
+        *dlam = 0.0;
+        delta[0] = 0.0;
+        delta[1] = 0.0;
+        return;
     }
-  } else {
-    double temp = z1 * z1 + z2 * z2;
-    double del = d2 - d1;
 
-    if (fabs(del) < eps * fmax(fabs(d1), fabs(d2))) {
-      *dlam = d2 + rho_val * temp;
+    if (index == 1) {
+        double w = 1.0 + ((2.0 * (*rho) * (z2_sq - z1_sq)) / del);
+        if (w > 0.0) {
+            double b = del + ((*rho) * (z1_sq + z2_sq));
+            double c = (*rho) * z1_sq * del;
+            double tau = (2.0 * c) / (b + sqrt(fabs((b * b) - (4.0 * c))));
+            *dlam = d[0] + tau;
+            delta[0] = -z[0] / tau;
+            delta[1] = z[1] / (del - tau);
+        } else {
+            double b = -del + ((*rho) * (z1_sq + z2_sq));
+            double c = (*rho) * z2_sq * del;
+            double tau =
+                (b > 0.0) ? ((-2.0 * c) / (b + sqrt((b * b) + (4.0 * c)))) : ((b - sqrt((b * b) + (4.0 * c))) / 2.0);
+            *dlam = d[1] + tau;
+            delta[0] = -z[0] / (del + tau);
+            delta[1] = -z[1] / tau;
+        }
     } else {
-      double w = rho_val * temp / del;
-      if (w > 1.0) {
-        *dlam = d2 + w * del / (1.0 + sqrt(1.0 + w));
-      } else {
-        *dlam = d2 + del * w / (1.0 + w);
-      }
+        double b = -del + ((*rho) * (z1_sq + z2_sq));
+        double c = (*rho) * z2_sq * del;
+        double tau =
+            (b > 0.0) ? ((b + sqrt((b * b) + (4.0 * c))) / 2.0) : ((2.0 * c) / (-b + sqrt((b * b) + (4.0 * c))));
+        *dlam = d[1] + tau;
+        delta[0] = -z[0] / (del + tau);
+        delta[1] = -z[1] / tau;
     }
-  }
 
-  if (delta)
-    *delta = *dlam - (ival == 1 ? d1 : d2);
-}
-
-/* dlaed5: no-underscore C alias for Fortran-convention dlaed5_ */
-FBR_EXPORT void dlaed5(int *i, double *d, double *z, double *delta, double *rho,
-             double *dlam) {
-    dlaed5_(i, d, z, delta, rho, dlam);
+    double norm = sqrt((delta[0] * delta[0]) + (delta[1] * delta[1]));
+    delta[0] /= norm;
+    delta[1] /= norm;
 }

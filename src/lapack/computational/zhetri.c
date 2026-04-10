@@ -15,7 +15,3 @@ LAPACK_KERNEL FBR_EXPORT void zhetri_(char *uplo, int *n, double _Complex *A, in
     (void)uplo; (void)ipiv; (void)work;
 }
 
-FBR_EXPORT void zhetri(char *uplo, int *n, double _Complex *A, int *lda,
-    const int *ipiv, double _Complex *work, int *info) {
-    zhetri_(uplo, n, A, lda, ipiv, work, info);
-}

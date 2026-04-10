@@ -5,10 +5,35 @@
 LAPACK_KERNEL FBR_EXPORT void zgehd2_(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
     double _Complex *tau, double _Complex *work, int *info) {
     if (!n || !ilo || !ihi || !lda || !info) return;
-    int n_val = *n, ilo_val = *ilo - 1, ihi_val = *ihi - 1;
+
+    int n_val = *n;
+    int ilo_val = *ilo;
+    int ihi_val = *ihi;
     int lda_val = *lda;
+
     *info = 0;
+    if (n_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (ilo_val < 1 || ilo_val > ((n_val > 0) ? n_val : 1)) {
+        *info = -2;
+        return;
+    }
+    if (ihi_val < ((ilo_val < n_val) ? ilo_val : n_val) || ihi_val > n_val) {
+        *info = -3;
+        return;
+    }
+    if (lda_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -5;
+        return;
+    }
     if (n_val <= 0 || ilo_val >= ihi_val) return;
+    if (!A || !tau)
+        return;
+
+    ilo_val -= 1;
+    ihi_val -= 1;
 
     for (int k = ilo_val; k < ihi_val - 1; k++) {
         double norm2 = 0.0;
@@ -43,17 +68,12 @@ LAPACK_KERNEL FBR_EXPORT void zgehd2_(int *n, int *ilo, int *ihi, double _Comple
         for (int i = 0; i <= ihi_val; i++) {
             double _Complex dot = A[i + (k+1)*lda_val];
             for (int j = k + 2; j <= ihi_val; j++)
-                dot += A[i + j*lda_val] * conj(A[k + j*lda_val]);
+                dot += A[i + j * lda_val] * A[j + k * lda_val];
             double _Complex t = conj(tau[k - ilo_val]) * dot;
             A[i + (k+1)*lda_val] -= t;
             for (int j = k + 2; j <= ihi_val; j++)
-                A[i + j*lda_val] -= t * conj(A[k + j*lda_val]);
+                A[i + j * lda_val] -= t * conj(A[j + k * lda_val]);
         }
     }
     (void)work;
-}
-
-FBR_EXPORT void zgehd2(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
-    double _Complex *tau, double _Complex *work, int *info) {
-    zgehd2_(n, ilo, ihi, A, lda, tau, work, info);
 }

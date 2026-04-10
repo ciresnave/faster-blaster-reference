@@ -62,5 +62,3 @@ int zgeev_ref(char jobvl, char jobvr, int n, double _Complex *a, int lda, double
 
     return 0;
 }
-
-

@@ -1,0 +1,32 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+      Start 258: test_cgesdd_basic
+ 1/12 Test #258: test_cgesdd_basic ................   Passed    0.04 sec
+      Start 262: test_cheevd_basic
+ 2/12 Test #262: test_cheevd_basic ................   Passed    0.04 sec
+      Start 263: test_cheevx_basic
+ 3/12 Test #263: test_cheevx_basic ................   Passed    0.03 sec
+      Start 264: test_chegv_basic
+ 4/12 Test #264: test_chegv_basic .................   Passed    0.03 sec
+      Start 265: test_chegvd_basic
+ 5/12 Test #265: test_chegvd_basic ................   Passed    0.03 sec
+      Start 266: test_chegvx_basic
+ 6/12 Test #266: test_chegvx_basic ................   Passed    0.03 sec
+      Start 802: test_zgesdd_basic
+ 7/12 Test #802: test_zgesdd_basic ................   Passed    0.05 sec
+      Start 806: test_zheevd_basic
+ 8/12 Test #806: test_zheevd_basic ................   Passed    0.04 sec
+      Start 807: test_zheevx_basic
+ 9/12 Test #807: test_zheevx_basic ................   Passed    0.04 sec
+      Start 808: test_zhegv_basic
+10/12 Test #808: test_zhegv_basic .................   Passed    0.04 sec
+      Start 809: test_zhegvd_basic
+11/12 Test #809: test_zhegvd_basic ................   Passed    0.04 sec
+      Start 810: test_zhegvx_basic
+12/12 Test #810: test_zhegvx_basic ................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+lapack_auxiliary    =   0.44 sec*proc (12 tests)
+
+Total Test time (real) =   0.63 sec

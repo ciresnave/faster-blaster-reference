@@ -19,5 +19,3 @@ LAPACK_AUX FBR_EXPORT float slasum_(const int *n, const float *x, const int *inc
 
   return sum;
 }
-
-

@@ -51,5 +51,3 @@ LAPACK_AUX FBR_EXPORT void crcond_(char *norm, int *n, float *a, int *lda, float
   if (*rcond > 1.0f)
     *rcond = 1.0f;
 }
-
-

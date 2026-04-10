@@ -70,5 +70,3 @@ int ssyevd_ref(char jobz, char uplo, int n, float *a, int lda, float *w, float *
 
     return 0;
 }
-
-

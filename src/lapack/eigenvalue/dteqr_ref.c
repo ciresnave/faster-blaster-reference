@@ -168,5 +168,3 @@ void dteqr_ref(char compz, int n, double *d, double *e, double *z, int ldz, doub
         }
     }
 }
-
-

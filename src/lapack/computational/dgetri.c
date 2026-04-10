@@ -99,5 +99,3 @@ LAPACK_KERNEL FBR_EXPORT void dgetri_(const int *n, double *A, const int *lda, c
     }
   }
 }
-
-

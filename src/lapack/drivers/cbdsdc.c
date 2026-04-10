@@ -7,7 +7,3 @@ FBR_EXPORT void cbdsdc_()
 {
 }
 
-/* C-alias entry point */
-FBR_EXPORT void cbdsdc() {
-    cbdsdc_();
-}

@@ -1,59 +1,20 @@
 #include <blas_reference.h>
 
+extern void dtrtri_(const char *uplo, const char *diag, const int *n, double *A, const int *lda, int *info);
+extern void dlauum_(char *uplo, int *n, double *a, int *lda, int *info);
+
 LAPACK_KERNEL FBR_EXPORT void dpotri_(const char *uplo, const int *n, double *A, const int *lda,
              int *info) {
   *info = 0;
   if (*n <= 0)
     return;
 
-  // A now contains L or U from POTRF
-  // Compute inv(L)*inv(L)^T or inv(U)^T*inv(U)
+  char diag = 'N';
+  dtrtri_(uplo, &diag, n, A, lda, info);
+  if (*info != 0)
+      return;
 
-  if (*uplo == 'U' || *uplo == 'u') {
-    // Upper: process from bottom-right
-    for (int j = *n - 1; j >= 0; j--) {
-      if (A[j + j * *lda] == 0.0) {
-        *info = j + 1;
-        return;
-      }
-
-      A[j + j * *lda] = 1.0 / A[j + j * *lda];
-      double ajj = -A[j + j * *lda];
-
-      // Scale by diagonal
-      for (int i = 0; i < j; i++)
-        A[i + j * *lda] *= ajj;
-
-      // Update upper triangle
-      for (int k = 0; k < j; k++) {
-        A[k + j * *lda] = A[k + j * *lda] / A[k + k * *lda];
-        double akj = -A[k + j * *lda];
-        for (int i = 0; i < k; i++)
-          A[i + j * *lda] += akj * A[i + k * *lda];
-      }
-    }
-  } else {
-    // Lower: process from top-left
-    for (int j = 0; j < *n; j++) {
-      if (A[j + j * *lda] == 0.0) {
-        *info = j + 1;
-        return;
-      }
-
-      A[j + j * *lda] = 1.0 / A[j + j * *lda];
-      double ajj = -A[j + j * *lda];
-
-      for (int i = j + 1; i < *n; i++)
-        A[i + j * *lda] *= ajj;
-
-      for (int k = j + 1; k < *n; k++) {
-        A[k + j * *lda] = A[k + j * *lda] / A[k + k * *lda];
-        double akj = -A[k + j * *lda];
-        for (int i = k + 1; i < *n; i++)
-          A[i + j * *lda] += akj * A[i + k * *lda];
-      }
-    }
-  }
+  char uplo_mut = *uplo;
+  int n_mut = *n, lda_mut = *lda;
+  dlauum_(&uplo_mut, &n_mut, A, &lda_mut, info);
 }
-
-

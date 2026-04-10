@@ -135,9 +135,3 @@ LAPACK_KERNEL FBR_EXPORT void sstedc_(const char *compz, const int *n, float *d,
   }
 }
 
-/* sstedc: no-underscore C alias for Fortran-convention sstedc_ */
-FBR_EXPORT void sstedc(const char *compz, const int *n, float *d, float *e, float *z,
-             const int *ldz, float *work, const int *lwork, int *iwork,
-             const int *liwork, int *info) {
-    sstedc_(compz, n, d, e, z, ldz, work, lwork, iwork, liwork, info);
-}

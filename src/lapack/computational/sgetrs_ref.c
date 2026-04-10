@@ -126,5 +126,3 @@ int sgetrs_ref(char trans, int n, int nrhs, const float *a, int lda,
     
     return 0;
 }
-
-

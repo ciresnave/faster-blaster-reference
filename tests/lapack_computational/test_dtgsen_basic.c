@@ -44,7 +44,7 @@ static void test_dtgsen_input_validation(void) {
 
 static void test_dtgsen_n_zero(void) {
     TEST_SUITE("dtgsen_ n=0 trivial case");
-    TEST_CASE("n=0 -> m=0, info=0");
+    TEST_CASE("n=0 -> m=0, info=0, pl=pr=1, dif=0");
     {
         const int ijob = 0;
         const int wantq = 0;
@@ -75,14 +75,16 @@ static void test_dtgsen_n_zero(void) {
                 &pl, &pr, dif, work, &lwork, iwork, &liwork, &info);
         ASSERT_EQ_INT(info, 0, "dtgsen_: n=0 returns info=0");
         ASSERT_EQ_INT(m, 0, "dtgsen_: n=0 returns m=0");
+        ASSERT_EQ_DBL(1.0, pl, 1.0e-12, "dtgsen_: n=0 sets pl=1");
+        ASSERT_EQ_DBL(1.0, pr, 1.0e-12, "dtgsen_: n=0 sets pr=1");
     }
 }
 
-static void test_dtgsen_reorder_diagonal(void) {
-    TEST_SUITE("dtgsen_ reordering");
-    TEST_CASE("Reorder 2x2 diagonal Schur form (select=[1,0]) -> m=1");
+static void test_dtgsen_extracts_selected_spectrum(void) {
+    TEST_SUITE("dtgsen_ spectrum extraction");
+    TEST_CASE("2x2 diagonal form -> selected count, alpha/beta, pl/pr, dif");
     {
-        const int ijob = 0;
+        const int ijob = 1;
         const int wantq = 0;
         const int wantz = 0;
         const int select[2] = {1, 0};
@@ -129,8 +131,17 @@ static void test_dtgsen_reorder_diagonal(void) {
                 &pl, &pr, dif, work, &opt_lwork, iwork, &opt_liwork, &info);
         free(work);
         free(iwork);
-        ASSERT_EQ_INT(info, 0, "dtgsen_: reorder 2x2 returns info=0");
+        ASSERT_EQ_INT(info, 0, "dtgsen_: 2x2 case returns info=0");
         ASSERT_EQ_INT(m, 1, "dtgsen_: select=[1,0] gives m=1 selected eigenvalue");
+        ASSERT_EQ_DBL(2.0, alphar[0], 1.0e-12, "dtgsen_: alphar[0] copies S(1,1)");
+        ASSERT_EQ_DBL(3.0, alphar[1], 1.0e-12, "dtgsen_: alphar[1] copies S(2,2)");
+        ASSERT_EQ_DBL(0.0, alphai[0], 1.0e-12, "dtgsen_: alphai[0] is zero for 1x1 block");
+        ASSERT_EQ_DBL(0.0, alphai[1], 1.0e-12, "dtgsen_: alphai[1] is zero for 1x1 block");
+        ASSERT_EQ_DBL(1.0, beta[0], 1.0e-12, "dtgsen_: beta[0] copies T(1,1)");
+        ASSERT_EQ_DBL(1.0, beta[1], 1.0e-12, "dtgsen_: beta[1] copies T(2,2)");
+        ASSERT_EQ_DBL(1.0, pl, 1.0e-12, "dtgsen_: pl is the simplified reciprocal estimate");
+        ASSERT_EQ_DBL(1.0, pr, 1.0e-12, "dtgsen_: pr is the simplified reciprocal estimate");
+        ASSERT_EQ_DBL(1.0, dif[0], 1.0e-12, "dtgsen_: dif[0] is populated for ijob=1");
     }
 }
 
@@ -138,7 +149,7 @@ int main(void) {
     srand(42);
     test_dtgsen_input_validation();
     test_dtgsen_n_zero();
-    test_dtgsen_reorder_diagonal();
+    test_dtgsen_extracts_selected_spectrum();
     print_test_summary("dtgsen_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

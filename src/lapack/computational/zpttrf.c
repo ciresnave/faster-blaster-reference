@@ -23,6 +23,3 @@ LAPACK_KERNEL FBR_EXPORT void zpttrf_(int *n, double *d, double _Complex *e, int
     }
 }
 
-FBR_EXPORT void zpttrf(int *n, double *d, double _Complex *e, int *info) {
-    zpttrf_(n, d, e, info);
-}

@@ -19,8 +19,3 @@ LAPACK_AUX FBR_EXPORT void dlarge_(int *n, double *a, int *lda, int *iseed,
   *info = 0;
 }
 
-/* dlarge: no-underscore C alias for Fortran-convention dlarge_ */
-FBR_EXPORT void dlarge(int *n, double *a, int *lda, int *iseed,
-                           double *work, int *info) {
-    dlarge_(n, a, lda, iseed, work, info);
-}

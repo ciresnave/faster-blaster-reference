@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void zberb_(double *berr) {
     return;
   *berr = eps;
 }
-
-

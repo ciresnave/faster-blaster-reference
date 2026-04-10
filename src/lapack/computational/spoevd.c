@@ -34,5 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void spoevd_(const char *jobz, const char *uplo, int *n
     }
   }
 }
-
-

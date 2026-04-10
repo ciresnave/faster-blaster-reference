@@ -31,6 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void chbtrf_(char *uplo, int *n, int *kd, float _Comple
     (void)uplo;
 }
 
-FBR_EXPORT void chbtrf(char *uplo, int *n, int *kd, float _Complex *AB, int *ldab, int *info) {
-    chbtrf_(uplo, n, kd, AB, ldab, info);
-}

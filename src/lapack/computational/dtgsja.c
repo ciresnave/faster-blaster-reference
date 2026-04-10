@@ -74,5 +74,3 @@ LAPACK_KERNEL FBR_EXPORT void dtgsja_(const int *jobu, const int *jobv, const in
     beta[i] = 1.0;
   }
 }
-
-

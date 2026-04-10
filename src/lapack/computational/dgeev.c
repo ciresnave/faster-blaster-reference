@@ -103,5 +103,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeev_(const char *jobvl, const char *jobvr, const
 
     *info = 0;
 }
-
-

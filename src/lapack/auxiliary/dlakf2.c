@@ -19,5 +19,3 @@ LAPACK_AUX FBR_EXPORT void dlakf2_(int *m, int *n, double *a, int *lda, double *
     }
   }
 }
-
-

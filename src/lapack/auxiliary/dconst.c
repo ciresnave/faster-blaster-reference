@@ -13,5 +13,3 @@ LAPACK_AUX FBR_EXPORT void dconst_(int *n, double *val, double *a, int *lda) {
     }
   }
 }
-
-

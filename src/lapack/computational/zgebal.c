@@ -27,11 +27,3 @@ LAPACK_KERNEL FBR_EXPORT void zgebal_(char *job, int *n, double _Complex *a, int
         }
     }
 }
-
-
-/* zgebal: C alias for Fortran-convention zgebal_ */
-FBR_EXPORT void zgebal(char *job, int *n, double _Complex *a, int *lda,
-    int *ilo, int *ihi, double *scale, int *info) {
-    zgebal_(job, n, a, lda, ilo, ihi, scale, info);
-}
-

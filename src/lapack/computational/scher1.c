@@ -29,5 +29,3 @@ LAPACK_KERNEL FBR_EXPORT void scher1_(char *uplo, int *n, float *alpha, float *x
     }
   }
 }
-
-

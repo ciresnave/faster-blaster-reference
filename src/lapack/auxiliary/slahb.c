@@ -21,5 +21,3 @@ LAPACK_AUX FBR_EXPORT void slahb_(int *n, int *nb, float *a, int *lda, float *ta
   }
   *info = 0;
 }
-
-

@@ -1,79 +1,46 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dsysvx_(char *fact, char *uplo, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf, int *ipiv,
+                    double *b, int *ldb, double *x, int *ldx, double *rcond, double *ferr, double *berr, double *work,
+                    int *lwork, int *iwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_dsysvx_basic(void) {
+    TEST_SUITE("dsysvx_ basic");
+    TEST_CASE("Solve 1x1 diagonal symmetric system with expert driver");
+    {
+        char fact = 'N';
+        char uplo = 'U';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int lwork = 8;
+        int ipiv[1] = {0};
+        int iwork[8] = {0};
+        int info = -1;
+        double a[1] = {2.0};
+        double af[1] = {0.0};
+        double b[1] = {10.0};
+        double x[1] = {0.0};
+        double rcond = -1.0;
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double work[8] = {0.0};
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+        dsysvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr, work, &lwork,
+                iwork, &info);
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        ASSERT_EQ_INT(info, 0, "dsysvx_ info");
+        ASSERT_EQ_DBL(x[0], 5.0, 1.0e-12, "dsysvx_ solution");
+        ASSERT_EQ_DBL(rcond, 1.0, 1.0e-12, "dsysvx_ rcond");
+    }
+}
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dsysvx_(char *fact, char *uplo, int *n, int *nrhs,
-             double *a, int *lda, double *af, int *ldaf, int *ipiv,
-             double *b, int *ldb, double *x, int *ldx,
-             double *rcond, double *ferr, double *berr,
-             double *work, int *lwork, int *iwork, int *info);
-
-int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double a[2001] = {0};
-    static int lda[2001] = {0};
-    static double af[2001] = {0};
-    static int ldaf[2001] = {0};
-    static int ipiv[2001] = {0};
-    static double b[2001] = {0};
-    static int ldb[2001] = {0};
-    static double x[2001] = {0};
-    static int ldx[2001] = {0};
-    static double rcond[2001] = {0};
-    static double ferr[2001] = {0};
-    static double berr[2001] = {0};
-    static double work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    dsysvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, lwork, iwork, info);
-    printf("dsysvx passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_dsysvx_basic();
+    print_test_summary("dsysvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

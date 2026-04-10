@@ -77,9 +77,3 @@ LAPACK_KERNEL FBR_EXPORT void slasd1_(int *nl, int *nr, int *sqre, float *d, flo
     int one = 1;
     slamrg_(&k, &nrval, d, &one, &one, idxq);
 }
-
-/* slasd1: no-underscore C alias for Fortran-convention slasd1_ */
-FBR_EXPORT void slasd1(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu,
-                           float *vt, int *ldvt, int *idxq, int *iwork, float *work, int *info) {
-    slasd1_(nl, nr, sqre, d, alpha, beta, u, ldu, vt, ldvt, idxq, iwork, work, info);
-}

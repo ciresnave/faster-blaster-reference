@@ -1,30 +1,37 @@
 /* dlarfx */
-#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-LAPACK_KERNEL FBR_EXPORT void dlarfx_(const char *side, int *m, int *n, double *v, double *tau,
-             double *c, int *ldc, double *work, int *info) {
-  int m_val = *m;
-  int n_val = *n;
-  int ldc_val = *ldc;
-  double tau_val = *tau;
-  int i, j;
+#include <blas_reference.h>
 
-  *info = 0;
-  if (ldc_val < m_val) {
-    *info = -6;
-  }
 
-  if (*info != 0)
-    return;
+extern void dlarf_(const char *side, const int *m, const int *n, const double *v, const int *incv, const double *tau,
+                   double *c, const int *ldc, double *work);
 
-  /* Apply Householder reflection: C := (I - tau*v*v^T)*C for side='L' */
-  if (tau_val != 0.0) {
-    for (j = 0; j < n_val; j++) {
-      for (i = 0; i < m_val; i++) {
-        c[i + j * ldc_val] = c[i + j * ldc_val] * (1.0 - tau_val * v[i] * v[i]);
-      }
+LAPACK_KERNEL FBR_EXPORT void dlarfx_(const char *side, int *m, int *n, double *v, double *tau, double *c, int *ldc,
+                                      double *work, int *info) {
+    int incv = 1;
+
+    if (info == NULL) {
+        return;
     }
-  }
+
+    *info = 0;
+    if (side == NULL || m == NULL || n == NULL || ldc == NULL) {
+        return;
+    }
+
+    if (side[0] != 'L' && side[0] != 'l' && side[0] != 'R' && side[0] != 'r') {
+        *info = -1;
+    } else if (*m < 0) {
+        *info = -2;
+    } else if (*n < 0) {
+        *info = -3;
+    } else if (*ldc < ((*m > 0) ? *m : 1)) {
+        *info = -7;
+    }
+
+    if (*info != 0 || *m == 0 || *n == 0 || v == NULL || tau == NULL || c == NULL || work == NULL) {
+        return;
+    }
+
+    dlarf_(side, m, n, v, &incv, tau, c, ldc, work);
 }
-
-

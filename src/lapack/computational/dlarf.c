@@ -4,16 +4,25 @@
 LAPACK_KERNEL FBR_EXPORT void dlarf_(const char *side, const int *m, const int *n, const double *v,
             const int *incv, const double *tau, double *C, const int *ldc,
             double *work) {
-  int mm = *m;
-  int nn = *n;
-  int incv_val = *incv;
-  int ldc_val = *ldc;
-  char side_val = *side;
-  double tau_val = *tau;
+    if (!side || !m || !n || !incv || !tau || !ldc)
+        return;
 
-  if (tau_val == 0.0) {
-    return; // No reflection needed
-  }
+    int mm = *m;
+    int nn = *n;
+    int incv_val = *incv;
+    int ldc_val = *ldc;
+    char side_val = *side;
+    double tau_val = *tau;
+
+    if (mm <= 0 || nn <= 0)
+        return;
+
+    if (!v || !C || !work)
+        return;
+
+    if (tau_val == 0.0) {
+        return; // No reflection needed
+    }
 
   if (side_val == 'L' || side_val == 'l') {
     // H = I - tau*v*v^T, apply from left: H*C
@@ -69,5 +78,3 @@ LAPACK_KERNEL FBR_EXPORT void dlarf_(const char *side, const int *m, const int *
     }
   }
 }
-
-

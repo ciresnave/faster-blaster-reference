@@ -14,5 +14,3 @@ LAPACK_AUX FBR_EXPORT int iladiag_(const char *diag) {
   }
   return -1; // Invalid
 }
-
-

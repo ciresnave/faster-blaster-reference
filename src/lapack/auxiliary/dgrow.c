@@ -17,5 +17,3 @@ LAPACK_AUX FBR_EXPORT void dgrow_(int *n, double *a, int *lda, double *afb, int 
   }
   *grow = (max_fact > 0.0) ? max_orig / max_fact : 1.0;
 }
-
-

@@ -35,5 +35,3 @@ LAPACK_KERNEL FBR_EXPORT void dlage_(int *m, int *n, double *l, int *ldl, double
   }
   *info = 0;
 }
-
-

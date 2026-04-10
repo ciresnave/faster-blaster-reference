@@ -1,14 +1,22 @@
 /* zlabrd - Reduce first NB rows/columns of complex double matrix to bidiagonal form. */
+#include <stdint.h>
+
 #include <blas_reference.h>
 
-extern void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau);
+extern void zlarfg_(const int *n, double _Complex *alpha, double _Complex *x, const int *incx, double _Complex *tau);
 
 FBR_EXPORT void zlabrd_(int *m, int *n, int *nb, double _Complex *a, int *lda, double *d, double *e,
                         double _Complex *tauq, double _Complex *taup, double _Complex *x, int *ldx, double _Complex *y,
                         int *ldy) {
+    if (!m || !n || !nb || !a || !lda || !d || !e || !tauq || !taup || !x || !ldx || !y || !ldy)
+        return;
     int mm = *m, nn = *n, nb_ = *nb, la = *lda, lxx = *ldx, lyy = *ldy;
     if (mm <= 0 || nn <= 0 || nb_ <= 0)
         return;
+    if (la < ((mm > 0) ? mm : 1) || lxx < ((mm > 0) ? mm : 1) || lyy < ((nn > 0) ? nn : 1))
+        return;
+    if (nb_ > ((mm < nn) ? mm : nn))
+        nb_ = (mm < nn) ? mm : nn;
 
     for (int i = 0; i < nb_; i++) {
         for (int l = 0; l < i; l++) {
@@ -57,17 +65,11 @@ FBR_EXPORT void zlabrd_(int *m, int *n, int *nb, double _Complex *a, int *lda, d
                 double _Complex dot = 0.0;
                 for (int j = i + 1; j < nn; j++)
                     dot += a[r + j * la] * conj(a[i + j * la]);
-                x[r + i * lxx] = tauq[i] * dot;
+                x[r + i * lxx] = taup[i] * dot;
             }
             a[i + (i + 1) * la] = (double _Complex)e[i];
         } else {
             taup[i] = 0.0;
         }
     }
-}
-
-FBR_EXPORT void zlabrd(int *m, int *n, int *nb, double _Complex *a, int *lda, double *d, double *e,
-                       double _Complex *tauq, double _Complex *taup, double _Complex *x, int *ldx, double _Complex *y,
-                       int *ldy) {
-    zlabrd_(m, n, nb, a, lda, d, e, tauq, taup, x, ldx, y, ldy);
 }

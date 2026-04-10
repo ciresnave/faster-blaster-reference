@@ -76,5 +76,3 @@ LAPACK_KERNEL FBR_EXPORT void scycl_(int *m, int *n, float *a, int *lda, int *sh
     stride *= 2;
   }
 }
-
-

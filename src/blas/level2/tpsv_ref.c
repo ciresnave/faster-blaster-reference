@@ -6,127 +6,153 @@
  */
 
 #include "../../../include/blas_l2_reference.h"
-#include <string.h>
 
-#define SAFE_MIN 1e-15f
-#define SAFE_MIN_DOUBLE 1e-308
+static float stpsv_triangular_packed_entry(const float *ap, int n, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        if (unit_diag) {
+            return 1.0F;
+        }
+
+        if (upper) {
+            return ap[((col * (col + 1)) / 2) + row];
+        }
+
+        return ap[(col * n) - ((col * (col - 1)) / 2) + (row - col)];
+    }
+
+    if (upper) {
+        if (row < col) {
+            return ap[((col * (col + 1)) / 2) + row];
+        }
+    } else {
+        if (row > col) {
+            return ap[(col * n) - ((col * (col - 1)) / 2) + (row - col)];
+        }
+    }
+
+    return 0.0F;
+}
+
+static float stpsv_operator_entry(const float *ap, int n, int upper, int unit_diag, char trans, int row, int col) {
+    if (trans == 'N' || trans == 'n') {
+        return stpsv_triangular_packed_entry(ap, n, upper, unit_diag, row, col);
+    }
+
+    {
+        int source_row = col;
+        int source_col = row;
+
+        return stpsv_triangular_packed_entry(ap, n, upper, unit_diag, source_row, source_col);
+    }
+}
+
+static double dtpsv_triangular_packed_entry(const double *ap, int n, int upper, int unit_diag, int row, int col) {
+    if (row == col) {
+        if (unit_diag) {
+            return 1.0;
+        }
+
+        if (upper) {
+            return ap[((col * (col + 1)) / 2) + row];
+        }
+
+        return ap[(col * n) - ((col * (col - 1)) / 2) + (row - col)];
+    }
+
+    if (upper) {
+        if (row < col) {
+            return ap[((col * (col + 1)) / 2) + row];
+        }
+    } else {
+        if (row > col) {
+            return ap[(col * n) - ((col * (col - 1)) / 2) + (row - col)];
+        }
+    }
+
+    return 0.0;
+}
+
+static double dtpsv_operator_entry(const double *ap, int n, int upper, int unit_diag, char trans, int row, int col) {
+    if (trans == 'N' || trans == 'n') {
+        return dtpsv_triangular_packed_entry(ap, n, upper, unit_diag, row, col);
+    }
+
+    {
+        int source_row = col;
+        int source_col = row;
+
+        return dtpsv_triangular_packed_entry(ap, n, upper, unit_diag, source_row, source_col);
+    }
+}
 
 /* ========================================================================= */
 /* STPSV - BLAS Level 2: Packed Triangular Solve (Single Precision)         */
 /* ========================================================================= */
 
-void stpsv_ref(char uplo, char trans, char diag, int n,
-               const float *ap, float *x, int incx)
-{
-    int i, j, k, kx, ix;
-    float xi, sum;
-    int nounit = (diag == 'N' || diag == 'n');
-    
+void stpsv_ref(char uplo, char trans, char diag, int n, const float *ap, float *x, int incx) {
+    int upper;
+    int unit_diag;
+    int solve_upper;
+    int x_start;
+    float rhs[n];
+
     if (n <= 0 || incx == 0) {
         return;
     }
-    
-    if (incx <= 0) {
-        kx = 1 - (n - 1) * incx;
-    } else {
-        kx = 1;
+
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    solve_upper = (trans == 'N' || trans == 'n') ? upper : !upper;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
     }
-    
-    if ((uplo == 'U' || uplo == 'u') && (trans == 'N' || trans == 'n')) {
-        /* Upper, no transpose: solve U*x = b */
-        ix = kx + (n - 1) * incx;
-        for (i = n - 1; i >= 0; i--) {
-            xi = x[ix - 1];
-            
-            int k_base = i * (i + 1) / 2;
-            
-            for (j = 0; j < i; j++) {
-                xi -= ap[k_base + j] * x[kx + j * incx - 1];
+
+    if (solve_upper) {
+        for (int row = n - 1; row >= 0; --row) {
+            float sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                sum -= stpsv_operator_entry(ap, n, upper, unit_diag, trans, row, col) * rhs[col];
             }
-            
-            if (nounit) {
-                float aii = ap[k_base + i];
-                if (fabsf(aii) <= SAFE_MIN) {
+
+            if (!unit_diag) {
+                float diagonal = stpsv_operator_entry(ap, n, upper, 0, trans, row, row);
+
+                if (diagonal == 0.0F) {
                     return;
                 }
-                xi /= aii;
+                sum /= diagonal;
             }
-            
-            x[ix - 1] = xi;
-            ix -= incx;
-        }
-    } else if ((uplo == 'L' || uplo == 'l') && (trans == 'N' || trans == 'n')) {
-        /* Lower, no transpose: solve L*x = b */
-        ix = kx;
-        for (i = 0; i < n; i++) {
-            xi = x[ix - 1];
-            
-            int k_base = i + (2*n - i - 1) * i / 2;
-            
-            for (j = 0; j < i; j++) {
-                xi -= ap[k_base - i + j] * x[kx + j * incx - 1];
-            }
-            
-            if (nounit) {
-                float aii = ap[k_base];
-                if (fabsf(aii) <= SAFE_MIN) {
-                    return;
-                }
-                xi /= aii;
-            }
-            
-            x[ix - 1] = xi;
-            ix += incx;
-        }
-    } else if ((uplo == 'U' || uplo == 'u') && (trans == 'T' || trans == 't')) {
-        /* Upper, transpose: solve U^T*x = b */
-        ix = kx;
-        for (i = 0; i < n; i++) {
-            xi = x[ix - 1];
-            
-            int k_base = i * (i + 1) / 2;
-            
-            if (nounit) {
-                float aii = ap[k_base + i];
-                if (fabsf(aii) <= SAFE_MIN) {
-                    return;
-                }
-                xi /= aii;
-            }
-            
-            for (j = i + 1; j < n; j++) {
-                x[kx + j * incx - 1] -= ap[(j * (j + 1) / 2) + i] * xi;
-            }
-            
-            x[ix - 1] = xi;
-            ix += incx;
+
+            rhs[row] = sum;
         }
     } else {
-        /* Lower, transpose: solve L^T*x = b */
-        ix = kx + (n - 1) * incx;
-        for (i = n - 1; i >= 0; i--) {
-            xi = x[ix - 1];
-            
-            int k_base = i + (2*n - i - 1) * i / 2;
-            
-            if (nounit) {
-                float aii = ap[k_base];
-                if (fabsf(aii) <= SAFE_MIN) {
+        for (int row = 0; row < n; ++row) {
+            float sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                sum -= stpsv_operator_entry(ap, n, upper, unit_diag, trans, row, col) * rhs[col];
+            }
+
+            if (!unit_diag) {
+                float diagonal = stpsv_operator_entry(ap, n, upper, 0, trans, row, row);
+
+                if (diagonal == 0.0F) {
                     return;
                 }
-                xi /= aii;
+                sum /= diagonal;
             }
-            
-            for (j = 0; j < i; j++) {
-                x[kx + j * incx - 1] -= ap[k_base - i + j] * xi;
-            }
-            
-            x[ix - 1] = xi;
-            ix -= incx;
+
+            rhs[row] = sum;
         }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = rhs[i];
     }
 }
-
 
 /* ========================================================================= */
 /* DTPSV - BLAS Level 2: Packed Triangular Solve (Double Precision)         */
@@ -135,108 +161,67 @@ void stpsv_ref(char uplo, char trans, char diag, int n,
 void dtpsv_ref(char uplo, char trans, char diag, int n,
                const double *ap, double *x, int incx)
 {
-    int i, j, k, kx, ix;
-    double xi, sum;
-    int nounit = (diag == 'N' || diag == 'n');
-    
+    int upper;
+    int unit_diag;
+    int solve_upper;
+    int x_start;
+    double rhs[n];
+
     if (n <= 0 || incx == 0) {
         return;
     }
-    
-    if (incx <= 0) {
-        kx = 1 - (n - 1) * incx;
-    } else {
-        kx = 1;
+
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    solve_upper = (trans == 'N' || trans == 'n') ? upper : !upper;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
     }
-    
-    if ((uplo == 'U' || uplo == 'u') && (trans == 'N' || trans == 'n')) {
-        ix = kx + (n - 1) * incx;
-        for (i = n - 1; i >= 0; i--) {
-            xi = x[ix - 1];
-            
-            int k_base = i * (i + 1) / 2;
-            
-            for (j = 0; j < i; j++) {
-                xi -= ap[k_base + j] * x[kx + j * incx - 1];
+
+    if (solve_upper) {
+        for (int row = n - 1; row >= 0; --row) {
+            double sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                sum -= dtpsv_operator_entry(ap, n, upper, unit_diag, trans, row, col) * rhs[col];
             }
-            
-            if (nounit) {
-                double aii = ap[k_base + i];
-                if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+
+            if (!unit_diag) {
+                double diagonal = dtpsv_operator_entry(ap, n, upper, 0, trans, row, row);
+
+                if (diagonal == 0.0) {
                     return;
                 }
-                xi /= aii;
+                sum /= diagonal;
             }
-            
-            x[ix - 1] = xi;
-            ix -= incx;
-        }
-    } else if ((uplo == 'L' || uplo == 'l') && (trans == 'N' || trans == 'n')) {
-        ix = kx;
-        for (i = 0; i < n; i++) {
-            xi = x[ix - 1];
-            
-            int k_base = i + (2*n - i - 1) * i / 2;
-            
-            for (j = 0; j < i; j++) {
-                xi -= ap[k_base - i + j] * x[kx + j * incx - 1];
-            }
-            
-            if (nounit) {
-                double aii = ap[k_base];
-                if (fabs(aii) <= SAFE_MIN_DOUBLE) {
-                    return;
-                }
-                xi /= aii;
-            }
-            
-            x[ix - 1] = xi;
-            ix += incx;
-        }
-    } else if ((uplo == 'U' || uplo == 'u') && (trans == 'T' || trans == 't')) {
-        ix = kx;
-        for (i = 0; i < n; i++) {
-            xi = x[ix - 1];
-            
-            int k_base = i * (i + 1) / 2;
-            
-            if (nounit) {
-                double aii = ap[k_base + i];
-                if (fabs(aii) <= SAFE_MIN_DOUBLE) {
-                    return;
-                }
-                xi /= aii;
-            }
-            
-            for (j = i + 1; j < n; j++) {
-                x[kx + j * incx - 1] -= ap[(j * (j + 1) / 2) + i] * xi;
-            }
-            
-            x[ix - 1] = xi;
-            ix += incx;
+
+            rhs[row] = sum;
         }
     } else {
-        ix = kx + (n - 1) * incx;
-        for (i = n - 1; i >= 0; i--) {
-            xi = x[ix - 1];
-            
-            int k_base = i + (2*n - i - 1) * i / 2;
-            
-            if (nounit) {
-                double aii = ap[k_base];
-                if (fabs(aii) <= SAFE_MIN_DOUBLE) {
+        for (int row = 0; row < n; ++row) {
+            double sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                sum -= dtpsv_operator_entry(ap, n, upper, unit_diag, trans, row, col) * rhs[col];
+            }
+
+            if (!unit_diag) {
+                double diagonal = dtpsv_operator_entry(ap, n, upper, 0, trans, row, row);
+
+                if (diagonal == 0.0) {
                     return;
                 }
-                xi /= aii;
+                sum /= diagonal;
             }
-            
-            for (j = 0; j < i; j++) {
-                x[kx + j * incx - 1] -= ap[k_base - i + j] * xi;
-            }
-            
-            x[ix - 1] = xi;
-            ix -= incx;
+
+            rhs[row] = sum;
         }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = rhs[i];
     }
 }
 

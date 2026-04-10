@@ -145,5 +145,3 @@ int zhetri_ref(const char *uplo, int n, double _Complex *a, int lda, const int *
     
     return 0;
 }
-
-

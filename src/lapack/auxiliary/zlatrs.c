@@ -14,8 +14,3 @@ LAPACK_AUX FBR_EXPORT void zlatrs_(char *uplo, char *trans, char *diag, char *no
     }
 }
 
-/* zlatrs: no-underscore C alias for Fortran-convention zlatrs_ */
-FBR_EXPORT void zlatrs(char *uplo, char *trans, char *diag, char *normin, int *n, double _Complex *a, int *lda,
-                        double _Complex *x, double _Complex *scale, double _Complex *cnorm, int *info) {
-    zlatrs_(uplo, trans, diag, normin, n, a, lda, x, scale, cnorm, info);
-}

@@ -7,6 +7,18 @@
 
 #include <blas_reference.h>
 
+static double symmetric_entry_d(const double *a, int lda, int upper, int row, int col) {
+    if (row == col) {
+        return a[row + (col * lda)];
+    }
+
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : a[col + (row * lda)];
+    }
+
+    return (row > col) ? a[row + (col * lda)] : a[col + (row * lda)];
+}
+
 /**
  * Double precision symmetric matrix multiply
  */
@@ -14,12 +26,15 @@ BLAS_L3_KERNEL
 void dsymm_ref(char side, char uplo, int m, int n, double alpha,
                const double *A, int lda, const double *B, int ldb,
                double beta, double *C, int ldc) {
-    
+    int is_left;
+    int upper;
+
     if (m <= 0 || n <= 0) return;
     if (alpha == 0.0 && beta == 1.0) return;
-    
-    int is_left = (side == 'L' || side == 'l');
-    
+
+    is_left = (side == 'L' || side == 'l');
+    upper = (uplo == 'U' || uplo == 'u');
+
     for (int j = 0; j < n; j++) {
         if (beta == 0.0) {
             for (int i = 0; i < m; i++) {
@@ -39,7 +54,7 @@ void dsymm_ref(char side, char uplo, int m, int n, double alpha,
             for (int i = 0; i < m; i++) {
                 double sum = 0.0;
                 for (int k = 0; k < m; k++) {
-                    sum += A[i + k * lda] * B[k + j * ldb];
+                    sum += symmetric_entry_d(A, lda, upper, i, k) * B[k + j * ldb];
                 }
                 C[i + j * ldc] += alpha * sum;
             }
@@ -49,7 +64,7 @@ void dsymm_ref(char side, char uplo, int m, int n, double alpha,
             for (int i = 0; i < m; i++) {
                 double sum = 0.0;
                 for (int k = 0; k < n; k++) {
-                    sum += B[i + k * ldb] * A[k + j * lda];
+                    sum += B[i + k * ldb] * symmetric_entry_d(A, lda, upper, k, j);
                 }
                 C[i + j * ldc] += alpha * sum;
             }

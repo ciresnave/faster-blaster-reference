@@ -46,5 +46,3 @@ LAPACK_KERNEL FBR_EXPORT void dpoequ_(const int *n, const double *A, const int *
 
   *scond = sqrt(smin / smax);
 }
-
-

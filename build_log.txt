@@ -1,0 +1,202 @@
+[1/2037] Patching build.ninja and generator rules (rules.ninja)...
+-- Γ£à Patched build.ninja to remove Windows import library flags
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/2037] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[3/2037] Linking C executable test_blas_level1.exe
+[4/2037] Linking C executable test_blas_level1_extended.exe
+[5/2037] Linking C executable test_blas_level2.exe
+[6/2037] Linking C executable test_blas_level2_extended.exe
+[7/2037] Linking C executable tests\test_blas_level3.exe
+[8/2037] Linking C executable tests\test_lapack_drivers.exe
+[9/2037] Linking C executable tests\test_lapack_auxiliary.exe
+[10/2037] Linking C executable tests\test_axpby_batch_ext_basic.exe
+[11/2037] Linking C executable tests\test_caxpy_basic.exe
+[12/2037] Linking C executable tests\test_cbatch_basic.exe
+[13/2037] Linking C executable tests\test_ccopy_basic.exe
+[14/2037] Linking C executable tests\test_cdotc_basic.exe
+[15/2037] Linking C executable tests\test_cdotu_basic.exe
+[16/2037] Linking C executable tests\test_cmask_basic.exe
+[17/2037] Linking C executable tests\test_cmax_basic.exe
+[18/2037] Linking C executable tests\test_cmin_basic.exe
+[19/2037] Linking C executable tests\test_cnrm2_basic.exe
+[20/2037] Linking C executable tests\test_cprod_basic.exe
+[21/2037] Linking C executable tests\test_crange_basic.exe
+[22/2037] Linking C executable tests\test_cranges_basic.exe
+[23/2037] Linking C executable tests\test_crot_basic.exe
+[24/2037] Linking C executable tests\test_crotg_basic.exe
+[25/2037] Linking C executable tests\test_cscal_basic.exe
+[26/2037] Linking C executable tests\test_csrot_basic.exe
+[27/2037] Linking C executable tests\test_csscal_basic.exe
+[28/2037] Linking C executable tests\test_cstride_basic.exe
+[29/2037] Linking C executable tests\test_csum_basic.exe
+[30/2037] Linking C executable tests\test_cswap_basic.exe
+[31/2037] Linking C executable tests\test_cvec_op_basic.exe
+[32/2037] Linking C executable tests\test_dasum_basic.exe
+[33/2037] Linking C executable tests\test_daxpy_basic.exe
+[34/2037] Linking C executable tests\test_dbatch_basic.exe
+[35/2037] Linking C executable tests\test_dcopy_basic.exe
+[36/2037] Linking C executable tests\test_ddot_basic.exe
+[37/2037] Linking C executable tests\test_dmask_basic.exe
+[38/2037] Linking C executable tests\test_dmax_basic.exe
+[39/2037] Linking C executable test_blas_level3_extended.exe
+lld-link: warning: ignoring unknown argument '-fno-ident'
+[40/2037] Linking C executable tests\test_dmin_basic.exe
+[41/2037] Linking C executable tests\test_dnrm2_basic.exe
+[42/2037] Linking C executable tests\test_dprod_basic.exe
+[43/2037] Linking C executable tests\test_drange_basic.exe
+[44/2037] Linking C executable tests\test_dranges_basic.exe
+[45/2037] Linking C executable tests\test_drot_basic.exe
+[46/2037] Linking C executable tests\test_drotg_basic.exe
+[47/2037] Linking C executable tests\test_drotm_basic.exe
+[48/2037] Linking C executable tests\test_drotmg_basic.exe
+[49/2037] Linking C executable tests\test_dscal_basic.exe
+[50/2037] Linking C executable tests\test_dsdot_basic.exe
+[51/2037] Linking C executable tests\test_dstride_basic.exe
+[52/2037] Linking C executable tests\test_dsum_basic.exe
+[53/2037] Linking C executable tests\test_dswap_basic.exe
+[54/2037] Linking C executable tests\test_dvec_op_basic.exe
+[55/2037] Linking C executable tests\test_dzasum_basic.exe
+[56/2037] Linking C executable tests\test_dznrm2_basic.exe
+[57/2037] Linking C executable tests\test_icamax_basic.exe
+[58/2037] Linking C executable tests\test_idamax_basic.exe
+[59/2037] Linking C executable tests\test_isamax_basic.exe
+[60/2037] Linking C executable tests\test_izamax_basic.exe
+[61/2037] Linking C executable tests\test_sasum_basic.exe
+[62/2037] Linking C executable tests\test_saxpy_basic.exe
+[63/2037] Linking C executable tests\test_sbatch_basic.exe
+[64/2037] Linking C executable tests\test_scasum_basic.exe
+[65/2037] Linking C executable tests\test_scnrm2_basic.exe
+[66/2037] Linking C executable tests\test_scopy_basic.exe
+[67/2037] Linking C executable tests\test_smask_basic.exe
+[68/2037] Linking C executable tests\test_srange_basic.exe
+[69/2037] Linking C executable tests\test_sranges_basic.exe
+[70/2037] Linking C executable tests\test_sdsdot_basic.exe
+[71/2037] Linking C executable tests\test_smin_basic.exe
+[72/2037] Linking C executable tests\test_sdot_basic.exe
+[73/2037] Linking C executable tests\test_snrm2_basic.exe
+[74/2037] Linking C executable tests\test_srot_basic.exe
+[75/2037] Linking C executable tests\test_smax_basic.exe
+[76/2037] Linking C executable tests\test_sprod_basic.exe
+[77/2037] Linking C executable tests\test_lapack_computational.exe
+FAILED: [code=1] tests/test_lapack_computational.exe 
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe -O3 -DNDEBUG -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld -fuse-ld=lld tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj -o tests\test_lapack_computational.exe  tests/libtest_common.a libfaster_blaster_reference.dll.a C:/Users/cires/AppData/Local/Programs/Swift/Toolchains/6.2.3+Asserts/usr/lib/clang/19/lib/x86_64-unknown-windows-msvc/clang_rt.builtins.lib -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+lld-link: error: undefined symbol: cblas_dgetrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_sgetrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_cgetrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_zgetrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_dgeqrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_sgeqrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_cgeqrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_zgeqrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_dgetri
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_sgetri
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_cgetri
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_zgetri
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_dpotrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_spotrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_cpotrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_zpotrf
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_dtrtrs
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_strtrs
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_ctrtrs
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: undefined symbol: cblas_ztrtrs
+>>> referenced by tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj:(main)
+
+lld-link: error: too many errors emitted, stopping now (use /errorlimit:0 to see all errors)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+[78/2037] Linking C executable tests\test_srotm_basic.exe
+[79/2037] Linking C executable tests\test_sstride_basic.exe
+[80/2037] Linking C executable tests\test_srotg_basic.exe
+[81/2037] Linking C executable tests\test_ssum_basic.exe
+[82/2037] Linking C executable tests\test_zmask_basic.exe
+[83/2037] Linking C executable tests\test_zbatch_basic.exe
+[84/2037] Linking C executable tests\test_zmax_basic.exe
+[85/2037] Linking C executable tests\test_zdrot_basic.exe
+[86/2037] Linking C executable tests\test_srotmg_basic.exe
+[87/2037] Linking C executable tests\test_zranges_basic.exe
+[88/2037] Linking C executable tests\test_sswap_basic.exe
+[89/2037] Linking C executable tests\test_zaxpy_basic.exe
+[90/2037] Linking C executable tests\test_zrotg_basic.exe
+[91/2037] Linking C executable tests\test_svec_op_basic.exe
+[92/2037] Linking C executable tests\test_sscal_basic.exe
+[93/2037] Linking C executable tests\test_zdscal_basic.exe
+[94/2037] Linking C executable tests\test_znrm2_basic.exe
+[95/2037] Linking C executable tests\test_zdotu_basic.exe
+[96/2037] Linking C executable tests\test_zvec_op_basic.exe
+[97/2037] Linking C executable tests\test_zmin_basic.exe
+[98/2037] Linking C executable tests\test_zprod_basic.exe
+[99/2037] Linking C executable tests\test_zcopy_basic.exe
+[100/2037] Linking C executable tests\test_zdotc_basic.exe
+[101/2037] Linking C executable tests\test_zscal_basic.exe
+[102/2037] Linking C executable tests\test_zsum_basic.exe
+[103/2037] Linking C executable tests\test_zrot_basic.exe
+[104/2037] Linking C executable tests\test_zrange_basic.exe
+[105/2037] Linking C executable tests\test_zstride_basic.exe
+[106/2037] Linking C executable tests\test_cgbmv_basic.exe
+[107/2037] Linking C executable tests\test_cgeru_basic.exe
+[108/2037] Linking C executable tests\test_cgerc_basic.exe
+[109/2037] Linking C executable tests\test_zswap_basic.exe
+[110/2037] Linking C executable tests\test_cgemv_basic.exe
+ninja: build stopped: subcommand failed.

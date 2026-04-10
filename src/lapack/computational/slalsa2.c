@@ -50,5 +50,3 @@ LAPACK_KERNEL FBR_EXPORT void slalsa2_(int *icompq, int *smlsiz, int *n, int *nr
           z, poles, givptr, givcol, ldgcol, perm, givnum, c, s, work, iwork,
           info);
 }
-
-

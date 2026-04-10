@@ -86,8 +86,3 @@ LAPACK_AUX FBR_EXPORT void sgels_(char *trans, int *m, int *n, int *nrhs, float 
     }
 }
 
-/* sgels: no-underscore C alias for Fortran-convention sgels_ */
-FBR_EXPORT void sgels(char *trans, int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *work,
-                       int *lwork, int *info) {
-    sgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
-}

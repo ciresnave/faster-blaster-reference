@@ -14,7 +14,3 @@ LAPACK_KERNEL FBR_EXPORT void zsycon_(char *uplo, int *n, double _Complex *A, in
     (void)uplo; (void)A; (void)lda; (void)ipiv; (void)work;
 }
 
-FBR_EXPORT void zsycon(char *uplo, int *n, double _Complex *A, int *lda,
-    int *ipiv, double *anorm, double *rcond, double _Complex *work, int *info) {
-    zsycon_(uplo, n, A, lda, ipiv, anorm, rcond, work, info);
-}

@@ -57,5 +57,3 @@ LAPACK_AUX FBR_EXPORT void slasyf_(char *uplo, int *n, int *nb, int *kb, float *
     *kb += kstep;
   }
 }
-
-

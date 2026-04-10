@@ -30,5 +30,3 @@ LAPACK_AUX FBR_EXPORT void snrm2_batch_(int *n, float *x, int *incx, int *batch_
     norms[b] = scale * sqrtf(ssq);
   }
 }
-
-

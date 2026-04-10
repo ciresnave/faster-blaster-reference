@@ -1,73 +1,253 @@
+/* Tests for chbgv_ */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <math.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void chbgv_(char *jobz, char *uplo, int *n, int *ka, int *kb, float _Complex *ab, int *ldab, float _Complex *bb,
+                   int *ldbb, float *w, float _Complex *z, int *ldz, float _Complex *work, float *rwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float _Complex make_cf(float real_part, float imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void multiply_hermitian_vector(const float _Complex *a, int n, int lda, const float _Complex *vector,
+                                      float _Complex *result) {
+    int row;
 
-typedef float _Complex float_complex;
+    for (row = 0; row < n; row++) {
+        float _Complex accum = 0.0F + (0.0F * _Complex_I);
+        int col;
 
-typedef double _Complex double_complex;
+        for (col = 0; col < n; col++) {
+            accum += a[row + (col * lda)] * vector[col];
+        }
+        result[row] = accum;
+    }
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static void assert_b_column_normalized(const float _Complex *b, int n, int ldb, const float _Complex *vectors, int ldv,
+                                       int column, const char *label) {
+    float _Complex b_times_v[3] = {0};
+    float _Complex inner = 0.0F + (0.0F * _Complex_I);
+    char real_message[128];
+    char imag_message[128];
+    int row;
 
-extern void chbgv_(char *jobz, char *uplo, integer *n, integer *ka, 
-	integer *kb, complex *ab, integer *ldab, complex *bb, integer *ldbb, 
-	real *w, complex *z__, integer *ldz, complex *work, real *rwork, 
-	integer *info);
+    multiply_hermitian_vector(b, n, ldb, &vectors[column * ldv], b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conjf(vectors[row + (column * ldv)]) * b_times_v[row];
+    }
 
-int main() {
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer ka[2001] = {0};
-    static integer kb[2001] = {0};
-    static complex ab[2001] = {0};
-    static integer ldab[2001] = {0};
-    static complex bb[2001] = {0};
-    static integer ldbb[2001] = {0};
-    static real w[2001] = {0};
-    static complex z__[2001] = {0};
-    static integer ldz[2001] = {0};
-    static complex work[2001] = {0};
-    static real rwork[2001] = {0};
-    static integer info[2001] = {0};
-    chbgv_(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z__, ldz, work, rwork, info);
-    printf("chbgv passed\n");
-    return 0;
+    snprintf(real_message, sizeof(real_message), "%s column %d B-normalized real", label, column);
+    snprintf(imag_message, sizeof(imag_message), "%s column %d B-normalized imag", label, column);
+    ASSERT_EQ_FLT(__real__ inner, 1.0F, 4.0E-4F, real_message);
+    ASSERT_EQ_FLT(__imag__ inner, 0.0F, 4.0E-4F, imag_message);
+}
+
+static void assert_b_columns_orthogonal(const float _Complex *b, int n, int ldb, const float _Complex *vectors, int ldv,
+                                        int left_col, int right_col, const char *label) {
+    float _Complex b_times_v[3] = {0};
+    float _Complex inner = 0.0F + (0.0F * _Complex_I);
+    char real_message[128];
+    char imag_message[128];
+    int row;
+
+    multiply_hermitian_vector(b, n, ldb, &vectors[right_col * ldv], b_times_v);
+    for (row = 0; row < n; row++) {
+        inner += conjf(vectors[row + (left_col * ldv)]) * b_times_v[row];
+    }
+
+    snprintf(real_message, sizeof(real_message), "%s columns %d and %d B-orthogonal real", label, left_col, right_col);
+    snprintf(imag_message, sizeof(imag_message), "%s columns %d and %d B-orthogonal imag", label, left_col, right_col);
+    ASSERT_EQ_FLT(__real__ inner, 0.0F, 4.0E-4F, real_message);
+    ASSERT_EQ_FLT(__imag__ inner, 0.0F, 4.0E-4F, imag_message);
+}
+
+static void assert_generalized_residual(const float _Complex *a, const float _Complex *b, int n, int lda,
+                                        const float _Complex *vectors, int ldv, int column, float eigenvalue,
+                                        const char *label) {
+    float _Complex a_times_v[3] = {0};
+    float _Complex b_times_v[3] = {0};
+    int row;
+
+    multiply_hermitian_vector(a, n, lda, &vectors[column * ldv], a_times_v);
+    multiply_hermitian_vector(b, n, lda, &vectors[column * ldv], b_times_v);
+    for (row = 0; row < n; row++) {
+        char real_message[128];
+        char imag_message[128];
+        const float _Complex residual = a_times_v[row] - (eigenvalue * b_times_v[row]);
+
+        snprintf(real_message, sizeof(real_message), "%s residual row %d col %d real", label, row, column);
+        snprintf(imag_message, sizeof(imag_message), "%s residual row %d col %d imag", label, row, column);
+        ASSERT_EQ_FLT(__real__ residual, 0.0F, 5.0E-4F, real_message);
+        ASSERT_EQ_FLT(__imag__ residual, 0.0F, 5.0E-4F, imag_message);
+    }
+}
+
+static void test_chbgv_basic(void) {
+    TEST_SUITE("chbgv_ basic");
+
+    TEST_CASE("Invalid jobz returns argument error");
+    {
+        char jobz = 'X';
+        char uplo = 'U';
+        int n = 2;
+        int ka = 1;
+        int kb = 0;
+        float _Complex ab[4] = {0};
+        int ldab = 2;
+        float _Complex bb[2] = {0};
+        int ldbb = 1;
+        float w[2] = {0.0F};
+        float _Complex z[4] = {0};
+        int ldz = 2;
+        float _Complex work[2] = {0};
+        float rwork[6] = {0.0F};
+        int info = 0;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "chbgv rejects invalid jobz");
+    }
+
+    TEST_CASE("Invalid ldbb returns argument error");
+    {
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        int ka = 1;
+        int kb = 0;
+        float _Complex ab[6] = {0};
+        int ldab = 2;
+        float _Complex bb[1] = {0};
+        int ldbb = 0;
+        float w[3] = {0.0F};
+        float _Complex z[9] = {0};
+        int ldz = 3;
+        float _Complex work[3] = {0};
+        float rwork[9] = {0.0F};
+        int info = 0;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, -9, "chbgv validates ldbb");
+    }
+
+    TEST_CASE("Invalid ldz returns argument error");
+    {
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        int ka = 1;
+        int kb = 0;
+        float _Complex ab[6] = {0};
+        int ldab = 2;
+        float _Complex bb[3] = {0};
+        int ldbb = 1;
+        float w[3] = {0.0F};
+        float _Complex z[6] = {0};
+        int ldz = 2;
+        float _Complex work[3] = {0};
+        float rwork[9] = {0.0F};
+        int info = 0;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, -12, "chbgv validates ldz");
+    }
+
+    TEST_CASE("n=0 quick return succeeds");
+    {
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 0;
+        int ka = 1;
+        int kb = 0;
+        float _Complex ab[1] = {make_cf(9.0F, -2.0F)};
+        int ldab = 2;
+        float _Complex bb[1] = {make_cf(3.0F, 0.0F)};
+        int ldbb = 1;
+        float w[1] = {0.0F};
+        float _Complex z[1] = {0};
+        int ldz = 1;
+        float _Complex work[1] = {0};
+        float rwork[1] = {0.0F};
+        int info = -1;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chbgv n=0 info");
+    }
+
+    TEST_CASE("Jobz N returns sorted generalized eigenvalues from upper band input");
+    {
+        const float sqrt_two = sqrtf(2.0F);
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 3;
+        int ka = 1;
+        int kb = 0;
+        float _Complex ab[6] = {make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, sqrt_two),
+                                make_cf(4.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        int ldab = 2;
+        float _Complex bb[3] = {make_cf(1.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldbb = 1;
+        float w[3] = {0.0F};
+        float _Complex z[9] = {0};
+        int ldz = 3;
+        float _Complex work[3] = {0};
+        float rwork[9] = {0.0F};
+        int info = 0;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chbgv eigenvalues info");
+        ASSERT_EQ_FLT(w[0], 1.0F, 4.0E-4F, "chbgv eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chbgv eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chbgv eigenvalue 2");
+    }
+
+    TEST_CASE("Jobz V returns B-orthonormal generalized eigenvectors from lower band input");
+    {
+        const float sqrt_two = sqrtf(2.0F);
+        char jobz = 'V';
+        char uplo = 'L';
+        int n = 3;
+        int ka = 1;
+        int kb = 0;
+        const float _Complex original_a[9] = {make_cf(2.0F, 0.0F),     make_cf(0.0F, -sqrt_two), make_cf(0.0F, 0.0F),
+                                              make_cf(0.0F, sqrt_two), make_cf(4.0F, 0.0F),      make_cf(0.0F, 0.0F),
+                                              make_cf(0.0F, 0.0F),     make_cf(0.0F, 0.0F),      make_cf(5.0F, 0.0F)};
+        const float _Complex original_b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                              make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                              make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        float _Complex ab[6] = {make_cf(2.0F, 0.0F), make_cf(0.0F, -sqrt_two), make_cf(4.0F, 0.0F),
+                                make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F),      make_cf(0.0F, 0.0F)};
+        int ldab = 2;
+        float _Complex bb[3] = {make_cf(1.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldbb = 1;
+        float w[3] = {0.0F};
+        float _Complex z[9] = {0};
+        int ldz = 3;
+        float _Complex work[3] = {0};
+        float rwork[9] = {0.0F};
+        int info = 0;
+
+        chbgv_(&jobz, &uplo, &n, &ka, &kb, ab, &ldab, bb, &ldbb, w, z, &ldz, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chbgv vectors info");
+        ASSERT_EQ_FLT(w[0], 1.0F, 4.0E-4F, "chbgv vectors eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chbgv vectors eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chbgv vectors eigenvalue 2");
+        assert_b_column_normalized(original_b, n, ldz, z, ldz, 0, "chbgv vectors");
+        assert_b_column_normalized(original_b, n, ldz, z, ldz, 1, "chbgv vectors");
+        assert_b_column_normalized(original_b, n, ldz, z, ldz, 2, "chbgv vectors");
+        assert_b_columns_orthogonal(original_b, n, ldz, z, ldz, 0, 1, "chbgv vectors");
+        assert_b_columns_orthogonal(original_b, n, ldz, z, ldz, 0, 2, "chbgv vectors");
+        assert_b_columns_orthogonal(original_b, n, ldz, z, ldz, 1, 2, "chbgv vectors");
+        assert_generalized_residual(original_a, original_b, n, ldz, z, ldz, 0, w[0], "chbgv vectors");
+        assert_generalized_residual(original_a, original_b, n, ldz, z, ldz, 1, w[1], "chbgv vectors");
+        assert_generalized_residual(original_a, original_b, n, ldz, z, ldz, 2, w[2], "chbgv vectors");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_chbgv_basic();
+    print_test_summary("chbgv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

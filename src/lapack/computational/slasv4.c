@@ -102,5 +102,3 @@ LAPACK_KERNEL FBR_EXPORT void slasv4_(float *d1, float *d2, float *d3, float *d4
   if (rtol2)
     *rtol2 = eps * sigma2;
 }
-
-

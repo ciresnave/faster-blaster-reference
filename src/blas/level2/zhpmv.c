@@ -1,5 +1,4 @@
 ﻿/**
-#include "blas_complex.h"
  * @file zhpmv.c
  * @brief Reference implementation of ZHPMV (Complex double Hermitian packed MV)
  *
@@ -7,47 +6,77 @@
  */
 #include <blas_reference.h>
 
-static inline double_complex conj_d(double_complex a) { return (double_complex){__real__(a), -__imag__(a)}; }
-static inline double_complex cmul_d(double_complex a, double_complex b) {
-    return (double_complex){__real__(a)*__real__(b) - __imag__(a)*__imag__(b), __real__(a)*__imag__(b) + __imag__(a)*__real__(b)};
-}
-static inline double_complex cadd_d(double_complex a, double_complex b) { return (double_complex){__real__(a)+__real__(b), __imag__(a)+__imag__(b)}; }
-void zhpmv_ref(char uplo, int n, double_complex alpha, const double_complex *AP, const double_complex *x, int incx,
+void zhpmv_ref(char uplo, int n, double_complex alpha, const double_complex *ap, const double_complex *x, int incx,
                double_complex beta, double_complex *y, int incy) {
-    if (n <= 0) return;
-    int iy = 0;
-    if (__real__(beta) == 0.0 && __imag__(beta) == 0.0) {
-        for (int i = 0; i < n; i++) { __real__(y[iy]) = __imag__(y[iy]) = 0.0; iy += incy; }
-    } else if (__real__(beta) != 1.0 || __imag__(beta) != 0.0) {
-        iy = 0;
-        for (int i = 0; i < n; i++) { y[iy] = cmul_d(beta, y[iy]); iy += incy; }
+    int upper;
+    int x_start;
+    int y_start;
+    int kk;
+
+    if (n <= 0 || incx == 0 || incy == 0) {
+        return;
     }
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0) return;
-    
-    if (uplo == 'U' || uplo == 'u') {
-        int kk = 0, ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            double _Complex sum; __real__(sum) = 0.0; __imag__(sum) = 0.0;
-            int jx = 0;
-            for (int j = 0; j < i; j++) { sum = cadd_d(sum, cmul_d(AP[kk + j], x[jx])); jx += incx; }
-            sum = cadd_d(sum, cmul_d((double_complex){__real__(AP[kk + i]), 0.0}, x[jx]));
-            jx += incx;
-            for (int j = i + 1; j < n; j++) { sum = cadd_d(sum, cmul_d(conj_d(AP[kk + j]), x[jx])); jx += incx; }
-            y[iy] = cadd_d(y[iy], cmul_d(alpha, sum));
-            kk += i + 1;
-            iy += incy;
+
+    upper = (uplo == 'U' || uplo == 'u');
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    y_start = (incy > 0) ? 0 : (1 - n) * incy;
+
+    for (int row = 0; row < n; ++row) {
+        int y_index = y_start + (row * incy);
+
+        if (creal(beta) == 0.0 && cimag(beta) == 0.0) {
+            y[y_index] = cset(0.0, 0.0);
+        } else if (creal(beta) != 1.0 || cimag(beta) != 0.0) {
+            y[y_index] *= beta;
+        }
+    }
+
+    if (creal(alpha) == 0.0 && cimag(alpha) == 0.0) {
+        return;
+    }
+
+    kk = 0;
+    if (upper) {
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            double_complex temp1 = alpha * x[x_col_index];
+            double_complex temp2 = cset(0.0, 0.0);
+            int x_row_index = x_start;
+            int y_row_index = y_start;
+
+            for (int row = 0; row < col; ++row) {
+                double_complex a = ap[kk + row];
+                y[y_row_index] += temp1 * a;
+                temp2 += conj(a) * x[x_row_index];
+                x_row_index += incx;
+                y_row_index += incy;
+            }
+
+            y[y_col_index] += (temp1 * cset(creal(ap[kk + col]), 0.0)) + (alpha * temp2);
+            kk += col + 1;
         }
     } else {
-        int kk = 0, ix = 0, iy = 0;
-        for (int i = 0; i < n; i++) {
-            double _Complex sum; __real__(sum) = 0.0; __imag__(sum) = 0.0;
-            int jx = 0;
-            for (int j = 0; j <= i; j++) { sum = cadd_d(sum, cmul_d(AP[kk], x[jx])); kk++; jx += incx; }
-            for (int j = i + 1; j < n; j++) { sum = cadd_d(sum, cmul_d(conj_d(AP[kk]), x[jx])); kk++; jx += incx; }
-            y[iy] = cadd_d(y[iy], cmul_d(alpha, sum));
-            iy += incy;
+        for (int col = 0; col < n; ++col) {
+            int x_col_index = x_start + (col * incx);
+            int y_col_index = y_start + (col * incy);
+            double_complex temp1 = alpha * x[x_col_index];
+            double_complex temp2 = cset(0.0, 0.0);
+            int x_row_index = x_col_index + incx;
+            int y_row_index = y_col_index + incy;
+
+            y[y_col_index] += temp1 * cset(creal(ap[kk]), 0.0);
+
+            for (int row = col + 1; row < n; ++row) {
+                double_complex a = ap[kk + (row - col)];
+                y[y_row_index] += temp1 * a;
+                temp2 += conj(a) * x[x_row_index];
+                x_row_index += incx;
+                y_row_index += incy;
+            }
+
+            y[y_col_index] += alpha * temp2;
+            kk += n - col;
         }
     }
 }
-
-

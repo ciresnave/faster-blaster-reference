@@ -22,5 +22,3 @@ LAPACK_AUX FBR_EXPORT void slagge_(int *m, int *n, int *kl, int *ku, float *d, f
   }
   *info = 0;
 }
-
-

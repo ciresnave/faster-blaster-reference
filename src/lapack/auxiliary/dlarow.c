@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlarow_(int *m, double *a, int *lda, int *j1, double 
     a[i + (*j1 - 1) * (*lda)] = tmp;
   }
 }
-
-

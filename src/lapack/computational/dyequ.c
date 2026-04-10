@@ -58,5 +58,3 @@ LAPACK_KERNEL FBR_EXPORT void dyequ_(const char *uplo, const int *n, const doubl
     *scond = (smin == 0.0 || smax == 0.0) ? 1.0 : smin / smax;
   }
 }
-
-

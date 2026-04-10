@@ -27,24 +27,22 @@ LAPACK_KERNEL FBR_EXPORT void chptrs_(char *uplo, int *n, int *nrhs,
     for (int rhs = 0; rhs < nrhss; rhs++) {
         float _Complex *x = b + (long)rhs * ldbb;
         if (upper) {
-            /* A = U*D*U^H, solve: U^H*y=b, D*z=y, U*x=z */
-            /* Apply P^T (permutation) - ipiv[k]=k+1, so identity */
-            /* Forward solve U^H * y = b */
+            /* A = U*D*U^H, solve: U*y=b, D*z=y, U^H*x=z */
+            /* Backward solve U * y = b */
+            for (int k = nn - 1; k >= 0; k--) {
+                for (int j = k + 1; j < nn; j++)
+                    x[k] -= ap[chptrs_pu(k, j)] * x[j];
+            }
+            /* Diagonal solve D * z = y */
+            for (int k = 0; k < nn; k++)
+                x[k] /= crealf(ap[chptrs_pu(k, k)]);
+            /* Forward solve U^H * x = z */
             for (int k = 0; k < nn; k++) {
                 float _Complex sum = x[k];
                 for (int j = 0; j < k; j++)
                     sum -= conjf(ap[chptrs_pu(j, k)]) * x[j];
                 x[k] = sum;
             }
-            /* Diagonal solve D * z = y */
-            for (int k = 0; k < nn; k++)
-                x[k] /= crealf(ap[chptrs_pu(k, k)]);
-            /* Backward solve U * x = z */
-            for (int k = nn - 1; k >= 0; k--) {
-                for (int j = k + 1; j < nn; j++)
-                    x[k] -= ap[chptrs_pu(k, j)] * x[j];
-            }
-            /* Apply P - identity */
         } else {
             /* A = L*D*L^H, solve: L*y=b, D*z=y, L^H*x=z */
             /* Apply P (permutation) - identity */
@@ -67,10 +65,3 @@ LAPACK_KERNEL FBR_EXPORT void chptrs_(char *uplo, int *n, int *nrhs,
         }
     }
 }
-
-LAPACK_KERNEL FBR_EXPORT void chptrs(char *uplo, int *n, int *nrhs,
-    float _Complex *ap, int *ipiv,
-    float _Complex *b, int *ldb, int *info) {
-    chptrs_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-}
-

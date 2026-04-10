@@ -1,34 +1,157 @@
-
-/* Auto-generated test for ssymm */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
+#include <string.h>
 
-extern void sgemm_(char *transa, char *transb, int *m, int *n, int *k, float *alpha, float *a, int *lda, float *b, int *ldb, float *beta, float *c, int *ldc);
+enum {
+    CBLAS_ROW_MAJOR = 101,
+    CBLAS_COL_MAJOR = 102,
+    CBLAS_LEFT = 141,
+    CBLAS_RIGHT = 142,
+    CBLAS_UPPER = 121,
+    CBLAS_LOWER = 122
+};
 
-static void test_ssymm_basic(void) {
-    TEST_SUITE("ssymm basic");
+static float symmetric_entry_f(const float *a, int lda, int upper, int row, int col) {
+    if (row == col) {
+        return a[row + (col * lda)];
+    }
 
-    TEST_CASE("small 2x2 multiply");
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : a[col + (row * lda)];
+    }
+
+    return (row > col) ? a[row + (col * lda)] : a[col + (row * lda)];
+}
+
+static void assert_matrix_close_f(const float *actual, const float *expected, int m, int n, int lda, float tol,
+                                  const char *prefix) {
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            char label[96];
+            snprintf(label, sizeof(label), "%s(%d,%d)", prefix, row, col);
+            ASSERT_EQ_FLT(actual[row + (col * lda)], expected[row + (col * m)], tol, label);
+        }
+    }
+}
+
+static void expected_symm_f(char side, char uplo, int m, int n, float alpha, const float *a, int lda, const float *b,
+                            int ldb, float beta, const float *c_in, int ldc, float *expected) {
+    int left = (side == 'L' || side == 'l');
+    int upper = (uplo == 'U' || uplo == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            float sum = 0.0F;
+
+            if (left) {
+                for (int k = 0; k < m; ++k) {
+                    sum += symmetric_entry_f(a, lda, upper, row, k) * b[k + (col * ldb)];
+                }
+            } else {
+                for (int k = 0; k < n; ++k) {
+                    sum += b[row + (k * ldb)] * symmetric_entry_f(a, lda, upper, k, col);
+                }
+            }
+
+            expected[row + (col * m)] = (alpha * sum) + (beta * c_in[row + (col * ldc)]);
+        }
+    }
+}
+
+static void test_ssymm_alpha_zero_scales_c_by_beta(void) {
+    TEST_SUITE("SSYMM basic");
+    TEST_CASE("cblas_ssymm: alpha zero reduces to beta scaling of C");
     {
-        int m = 2, n = 2, k = 2;
-        int lda = 2, ldb = 2, ldc = 2;
-        char ta = 'N', tb = 'N';
-        float alpha = (float)1.0, beta = (float)0.0;
+        float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
+        float b[4] = {1.0F, -2.0F, 0.5F, 3.0F};
+        float c[4] = {1.0F, 0.5F, -1.5F, 2.0F};
+        float expected[4];
 
-        float a[] = {1, 3, 2, 4}; /* 2x2 col-major */
-        float b[] = {5, 6, 7, 8};
-        float c[4] = {0, 0, 0, 0};
-        float expected[] = {17, 39, 23, 53}; /* A*B */
+        (void)a;
+        (void)b;
+        for (int idx = 0; idx < 4; ++idx) {
+            expected[idx] = -0.5F * c[idx];
+        }
 
-        sgemm_(&ta, &tb, &m, &n, &k, &alpha, a, &lda, b, &ldb, &beta, c, &ldc);
-        ASSERT_TRUE(compare_float_array(c, expected, 4, (float)1e-6), "ssymm result");
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, 0.0F, a, 2, b, 2, -0.5F, c, 2);
+        assert_matrix_close_f(c, expected, 2, 2, 2, 1.0e-6F, "alpha zero beta scale");
+    }
+}
+
+static void test_ssymm_left_upper_ignores_lower_garbage(void) {
+    TEST_CASE("cblas_ssymm: left upper storage ignores lower triangle garbage");
+    {
+        float a[9] = {6.0F, 50.0F, -30.0F, 1.0F, 5.0F, 11.0F, -0.5F, 2.0F, 4.0F};
+        float b[6] = {1.0F, -2.0F, 0.75F, 3.0F, -1.0F, 2.5F};
+        float c[6] = {0.5F, -1.0F, 3.0F, 2.0F, -0.5F, 1.5F};
+        float c_in[6];
+        float expected[6];
+
+        memcpy(c_in, c, sizeof(c));
+        expected_symm_f('L', 'U', 3, 2, 1.25F, a, 3, b, 3, -0.75F, c_in, 3, expected);
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 3, 2, 1.25F, a, 3, b, 3, -0.75F, c, 3);
+        assert_matrix_close_f(c, expected, 3, 2, 3, 1.0e-5F, "left upper explicit");
+    }
+}
+
+static void test_ssymm_right_lower_matches_explicit_product(void) {
+    TEST_CASE("cblas_ssymm: right lower storage matches explicit symmetric product");
+    {
+        float a[9] = {2.0F, 1.0F, -0.5F, 40.0F, 3.0F, 2.5F, -12.0F, 15.0F, 5.0F};
+        float b[6] = {1.0F, 0.25F, -2.5F, 3.0F, -1.0F, 0.75F};
+        float c[6] = {0.25F, -1.5F, 2.0F, -0.5F, 1.25F, 0.0F};
+        float c_in[6];
+        float expected[6];
+
+        memcpy(c_in, c, sizeof(c));
+        expected_symm_f('R', 'L', 2, 3, -0.5F, a, 3, b, 2, 0.75F, c_in, 2, expected);
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_RIGHT, CBLAS_LOWER, 2, 3, -0.5F, a, 3, b, 2, 0.75F, c, 2);
+        assert_matrix_close_f(c, expected, 2, 3, 2, 1.0e-5F, "right lower explicit");
+    }
+}
+
+static void test_ssymm_upper_and_lower_storage_agree(void) {
+    TEST_CASE("cblas_ssymm: upper and lower storage produce the same result for the same symmetric matrix");
+    {
+        float upper[9] = {3.0F, 99.0F, -50.0F, 1.5F, 4.0F, 25.0F, -2.0F, 0.75F, 6.0F};
+        float lower[9] = {3.0F, 1.5F, -2.0F, -33.0F, 4.0F, 0.75F, 14.0F, 18.0F, 6.0F};
+        float b[6] = {1.0F, -1.5F, 0.25F, 2.5F, -0.5F, 1.25F};
+        float c_upper[6] = {0.5F, 1.0F, -2.0F, 0.75F, -1.0F, 2.0F};
+        float c_lower[6];
+
+        memcpy(c_lower, c_upper, sizeof(c_upper));
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 3, 2, 1.0F, upper, 3, b, 3, 0.5F, c_upper, 3);
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_LOWER, 3, 2, 1.0F, lower, 3, b, 3, 0.5F, c_lower, 3);
+        assert_matrix_close_f(c_upper, c_lower, 3, 2, 3, 1.0e-5F, "upper lower equivalence");
+    }
+}
+
+static void test_ssymm_row_major_flip_matches_col_major(void) {
+    TEST_CASE("cblas_ssymm: row-major left upper matches col-major right lower for square matrices");
+    {
+        float a[4] = {2.0F, 1.0F, 0.0F, 5.0F};
+        float b_col[4] = {1.0F, 2.0F, -1.0F, 0.5F};
+        float c_col[4] = {0.25F, -0.75F, 2.0F, -1.5F};
+        float b_row[4];
+        float c_row[4];
+
+        memcpy(b_row, b_col, sizeof(b_col));
+        memcpy(c_row, c_col, sizeof(c_col));
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_RIGHT, CBLAS_LOWER, 2, 2, 1.0F, a, 2, b_col, 2, 0.5F, c_col, 2);
+        cblas_ssymm(CBLAS_ROW_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, 1.0F, a, 2, b_row, 2, 0.5F, c_row, 2);
+        assert_matrix_close_f(c_row, c_col, 2, 2, 2, 1.0e-5F, "row-major flip");
     }
 }
 
 int main(void) {
     srand(42);
-    test_ssymm_basic();
-    print_test_summary("ssymm");
+    test_ssymm_alpha_zero_scales_c_by_beta();
+    test_ssymm_left_upper_ignores_lower_garbage();
+    test_ssymm_right_lower_matches_explicit_product();
+    test_ssymm_upper_and_lower_storage_agree();
+    test_ssymm_row_major_flip_matches_col_major();
+    print_test_summary("ssymm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }
 

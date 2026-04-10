@@ -54,5 +54,3 @@ LAPACK_KERNEL FBR_EXPORT void cgees_(char *jobvl, char *jobvr, int *n, float_com
   if (info)
     *info = 0;
 }
-
-

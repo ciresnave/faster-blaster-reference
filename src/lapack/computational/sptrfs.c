@@ -20,5 +20,3 @@ LAPACK_KERNEL FBR_EXPORT void sptrfs_(const char *uplo, const char *trans, const
     berr[j] = 1e-15f;
   }
 }
-
-

@@ -15,12 +15,8 @@ LAPACK_KERNEL FBR_EXPORT void spbtrf_(const char *uplo, const int *n, const int 
         /* Lower triangular: AB[k + j*ldab] = A[j+k, j] for k=0,...,kd */
         for (int j = 0; j < n_val; j++) {
             int km = (kd_val < n_val-1-j) ? kd_val : n_val-1-j;
-            /* Diagonal update: ajj -= sum_{k<j, j-k<=kd} L[j,k]^2 */
-            float ajj = ab[0 + j*ldab_val];
-            for (int kk = (j-kd_val > 0) ? j-kd_val : 0; kk < j; kk++) {
-                float ljk = ab[(j-kk) + kk*ldab_val];
-                ajj -= ljk * ljk;
-            }
+            /* Diagonal already contains A[j,j] minus trailing updates from prior columns */
+            float ajj = ab[0 + j * ldab_val];
             if (ajj <= (float)0) { *info = j+1; return; }
             ab[0 + j*ldab_val] = (float)sqrtf(ajj);
             /* Scale subcolumn */
@@ -37,13 +33,8 @@ LAPACK_KERNEL FBR_EXPORT void spbtrf_(const char *uplo, const int *n, const int 
     } else {
         /* Upper triangular: AB[kd-k + j*ldab] = A[j-k, j] for k=0,...,kd */
         for (int j = 0; j < n_val; j++) {
-            int km = (kd_val < j) ? kd_val : j;
-            /* Diagonal update: ajj -= sum_{k>0, k<=kd} U[j-k,j]^2 */
-            float ajj = ab[kd_val + j*ldab_val];
-            for (int k = 1; k <= km; k++) {
-                float ukj = ab[(kd_val-k) + j*ldab_val];
-                ajj -= ukj * ukj;
-            }
+            /* Diagonal already contains A[j,j] minus trailing updates from prior columns */
+            float ajj = ab[kd_val + j * ldab_val];
             if (ajj <= (float)0) { *info = j+1; return; }
             ab[kd_val + j*ldab_val] = (float)sqrtf(ajj);
             /* Scale superrow */
@@ -62,9 +53,4 @@ LAPACK_KERNEL FBR_EXPORT void spbtrf_(const char *uplo, const int *n, const int 
             }
         }
     }
-}
-
-FBR_EXPORT void spbtrf(const char *uplo, const int *n, const int *kd,
-    float *ab, const int *ldab, int *info) {
-    spbtrf_(uplo, n, kd, ab, ldab, info);
 }

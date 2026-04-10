@@ -13,8 +13,3 @@ LAPACK_KERNEL FBR_EXPORT void zgehrd_(int *n, int *ilo, int *ihi, double _Comple
     zgehd2_(n, ilo, ihi, A, lda, tau, work, info);
     (void)lwork;
 }
-
-FBR_EXPORT void zgehrd(int *n, int *ilo, int *ihi, double _Complex *A, int *lda,
-    double _Complex *tau, double _Complex *work, int *lwork, int *info) {
-    zgehrd_(n, ilo, ihi, A, lda, tau, work, lwork, info);
-}

@@ -1,5 +1,6 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
+
 /*
  *
  * @file zhemm.c
@@ -9,75 +10,47 @@
  * alpha*A*B + beta*C or C := alpha*B*A + beta*C
  * where A is
  * hermitian */
-BLAS_L3_KERNEL
-void zhemm_ref(char side, char uplo, int m, int n, double_complex alpha, const double_complex *A, int lda,
-               const double_complex *B, int ldb, double_complex beta, double_complex *C, int ldc) {
-    int i, j, k;
-    double_complex temp1, temp2;
-    int nrow = (side == 'L' || side == 'l') ? m : n;
-    if (m <= 0 || n <= 0)
-        return;
-    // Scale C by beta
-    if (__real__(beta) == 0.0 && __imag__(beta) == 0.0) {
-        for (j = 0; j < n; j++) {
-            for (i = 0; i < m; i++) {
-                C[i + j * ldc] = (0.0 + 1.0i * 0.0);
-            }
-        }
-    } else if (beta != ((1.0 + 1.0i * 0.0))) {
-        for (j = 0; j < n; j++) {
-            for (i = 0; i < m; i++) {
-                C[i + j * ldc] *= beta;
-            }
-        }
+
+static double_complex hermitian_entry_d(const double_complex *a, int lda, int upper, int row, int col) {
+    if (row == col) {
+        return (double_complex) __real__(a[row + (col * lda)]);
     }
-    if (__real__(alpha) == 0.0 && __imag__(alpha) == 0.0)
+
+    if (upper) {
+        return (row < col) ? a[row + (col * lda)] : __builtin_conj(a[col + (row * lda)]);
+    }
+
+    return (row > col) ? a[row + (col * lda)] : __builtin_conj(a[col + (row * lda)]);
+}
+
+BLAS_L3_KERNEL void zhemm_ref(char side, char uplo, int m, int n, double_complex alpha, const double_complex *A,
+                              int lda, const double_complex *B, int ldb, double_complex beta, double_complex *C,
+                              int ldc) {
+    int left;
+    int upper;
+
+    if (!A || !B || !C || m <= 0 || n <= 0) {
         return;
-    // A on the left: C:= alpha * A * B + C
-    if (side == 'L' || side == 'l') {
-        for (j = 0; j < n; j++) {
-            for (i = 0; i < m; i++) {
-                temp1 = alpha * B[i + j * ldb];
-                temp2 = (0.0 + 1.0i * 0.0);
-                if (uplo == 'U' || uplo == 'u') {
-                    for (k = 0; k < i; k++) {
-                        C[k + j * ldc] += temp1 * A[k + i * lda];
-                        temp2 += (__real__(A[k + i * lda]) - __imag__(A[k + i * lda]) * 1.0i) * B[k + j * ldb];
-                    }
-                    temp2 += __real__(A[i + i * lda]) * B[i + j * ldb];
-                } else {
-                    temp2 = __real__(A[i + i * lda]) * B[i + j * ldb];
-                    for (k = i + 1; k < m; k++) {
-                        C[k + j * ldc] += temp1 * A[k + i * lda];
-                        temp2 += (__real__(A[k + i * lda]) - __imag__(A[k + i * lda]) * 1.0i) * B[k + j * ldb];
-                    }
+    }
+
+    left = (side == 'L' || side == 'l');
+    upper = (uplo == 'U' || uplo == 'u');
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            double_complex sum = (double_complex)0.0;
+
+            if (left) {
+                for (int k = 0; k < m; ++k) {
+                    sum += hermitian_entry_d(A, lda, upper, row, k) * B[k + (col * ldb)];
                 }
-                C[i + j * ldc] += alpha * temp2;
-            }
-        }
-    } else { // A on the right:
-        // C:= alpha * B * A + C
-        for (j = 0; j < n; j++) {
-            for (i = 0; i < m; i++) {
-                temp1 = (0.0 + 1.0i * 0.0);
-                if (uplo == 'U' || uplo == 'u') {
-                    for (k = 0; k <= j; k++) {
-                        temp1 += B[i + k * ldb] * A[k + j * lda];
-                    }
-                    for (k = j + 1; k < n; k++) {
-                        temp1 += B[i + k * ldb] * (__real__(A[j + k * lda]) - __imag__(A[j + k * lda]) * 1.0i);
-                    }
-                } else {
-                    for (k = 0; k < j; k++) {
-                        temp1 += B[i + k * ldb] * (__real__(A[j + k * lda]) - __imag__(A[j + k * lda]) * 1.0i);
-                    }
-                    for (k = j; k < n; k++) {
-                        temp1 += B[i + k * ldb] * A[k + j * lda];
-                    }
+            } else {
+                for (int k = 0; k < n; ++k) {
+                    sum += B[row + (k * ldb)] * hermitian_entry_d(A, lda, upper, k, col);
                 }
-                C[i + j * ldc] += alpha * temp1;
             }
+
+            C[row + (col * ldc)] = (alpha * sum) + (beta * C[row + (col * ldc)]);
         }
     }
 }
-

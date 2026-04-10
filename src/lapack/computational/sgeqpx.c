@@ -32,5 +32,3 @@ LAPACK_KERNEL FBR_EXPORT void sgeqpx_(int *m, int *n, float *a, int *lda, int *j
     tau[i] = 0.0f;
   }
 }
-
-

@@ -97,5 +97,3 @@ int ssytri_ref(const char *uplo, int n, float *a, int lda, const int *ipiv, floa
     
     return 0;
 }
-
-

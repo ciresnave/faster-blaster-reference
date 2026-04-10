@@ -1,6 +1,6 @@
-/* Test for dlasq3_ - smoke test */
+/* Focused tests for dlasq3_ */
 #include "../test_common.h"
-#include <stdio.h>
+
 #include <stdlib.h>
 
 extern void dlasq3_(int *i0, int *n0, double *z, int *pp,
@@ -11,16 +11,69 @@ extern void dlasq3_(int *i0, int *n0, double *z, int *pp,
 
 static void test_dlasq3_basic(void) {
     TEST_SUITE("dlasq3_ basic");
-    TEST_CASE("QR iteration increments iter (fails if stub)");
+
+    TEST_CASE("Counts a failure when N0 is before I0");
     {
-        int i0 = 1, n0 = 2, pp = 0, nfail = 0, iter = 0, ndiv = 0, ieee = 1, ttype = 0;
-        double z[8] = {4.0, 0.0, 4.0, 0.0, 4.0, 0.0, 4.0, 0.0};
-        double dmin = 0.0, sigma = 0.0, desig = 0.0, qmax = 4.0;
-        double dmin1 = 0.0, dmin2 = 0.0, dn = 4.0, dn1 = 4.0, dn2 = 4.0, g = 0.0, tau = 0.0;
-        dlasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax,
-                &nfail, &iter, &ndiv, &ieee, &ttype,
-                &dmin1, &dmin2, &dn, &dn1, &dn2, &g, &tau);
-        ASSERT_TRUE(iter > 0, "dlasq3_ performs QR iteration (fails if stub)");
+        int i0 = 4;
+        int n0 = 2;
+        int pp = 0;
+        int nfail = 0;
+        int iter = 0;
+        int ndiv = 0;
+        int ieee = 1;
+        int ttype = 0;
+        double z[2] = {1.0, 0.0};
+        double dmin = 0.0;
+        double sigma = 0.0;
+        double desig = 0.0;
+        double qmax = 0.0;
+        double dmin1 = 0.0;
+        double dmin2 = 0.0;
+        double dn = 0.0;
+        double dn1 = 0.0;
+        double dn2 = 0.0;
+        double g = 0.0;
+        double tau = 0.25;
+
+        dlasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax, &nfail, &iter, &ndiv, &ieee, &ttype, &dmin1, &dmin2,
+                &dn, &dn1, &dn2, &g, &tau);
+
+        ASSERT_EQ_INT(nfail, 1, "dlasq3 nfail");
+        ASSERT_EQ_INT(iter, 0, "dlasq3 iter unchanged on failure");
+    }
+
+    TEST_CASE("Advances the iteration state for active input");
+    {
+        int i0 = 1;
+        int n0 = 3;
+        int pp = 0;
+        int nfail = 0;
+        int iter = 0;
+        int ndiv = 0;
+        int ieee = 1;
+        int ttype = 0;
+        double z[4] = {5.0, 0.0, 4.0, 0.0};
+        double dmin = 0.0;
+        double sigma = 1.0;
+        double desig = 0.0;
+        double qmax = 4.0;
+        double dmin1 = 0.0;
+        double dmin2 = 0.0;
+        double dn = 2.5;
+        double dn1 = 3.5;
+        double dn2 = 4.5;
+        double g = 0.0;
+        double tau = 0.25;
+
+        dlasq3_(&i0, &n0, z, &pp, &dmin, &sigma, &desig, &qmax, &nfail, &iter, &ndiv, &ieee, &ttype, &dmin1, &dmin2,
+                &dn, &dn1, &dn2, &g, &tau);
+
+        ASSERT_EQ_INT(iter, 1, "dlasq3 iter");
+        ASSERT_EQ_INT(ndiv, 3, "dlasq3 ndiv");
+        ASSERT_EQ_DBL(sigma, 1.25, 0.0, "dlasq3 sigma");
+        ASSERT_EQ_DBL(desig, 1.25, 0.0, "dlasq3 desig");
+        ASSERT_EQ_DBL(dmin, 2.5, 0.0, "dlasq3 dmin");
+        ASSERT_EQ_DBL(qmax, 5.0, 0.0, "dlasq3 qmax");
     }
 }
 

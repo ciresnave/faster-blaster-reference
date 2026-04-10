@@ -73,8 +73,3 @@ LAPACK_AUX FBR_EXPORT void clasr_(char *side, char *pivot, char *direct, int *m,
     }
 }
 
-/* clasr: no-underscore C alias for Fortran-convention clasr_ */
-FBR_EXPORT void clasr(char *side, char *pivot, char *direct, int *m, int *n,
-           float *c, float *s, float _Complex *a, int *lda) {
-    clasr_(side, pivot, direct, m, n, c, s, a, lda);
-}

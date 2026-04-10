@@ -44,8 +44,3 @@ LAPACK_AUX FBR_EXPORT void slas2_(float *a, float *b, float *c, float *rt1, floa
         }
     }
 }
-
-/* slas2: no-underscore C alias for Fortran-convention slas2_ */
-FBR_EXPORT void slas2(float *a, float *b, float *c, float *rt1, float *rt2) {
-    slas2_(a, b, c, rt1, rt2);
-}

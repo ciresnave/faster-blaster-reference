@@ -31,5 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void dgesveq_(int *m, int *n, double *a, int *lda, doub
     }
   }
 }
-
-

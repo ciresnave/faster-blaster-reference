@@ -58,8 +58,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqlf_(int *m, int *n, double *A, int *lda, doubl
   }
 }
 
-/* dgeqlf: no-underscore C alias for Fortran-convention dgeqlf_ */
-FBR_EXPORT void dgeqlf(int *m, int *n, double *A, int *lda, double *tau,
-             double *work, int *lwork, int *info) {
-    dgeqlf_(m, n, A, lda, tau, work, lwork, info);
-}

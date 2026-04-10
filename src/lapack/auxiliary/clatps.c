@@ -14,8 +14,3 @@ LAPACK_AUX FBR_EXPORT void clatps_(char *uplo, char *trans, char *diag, char *no
     }
 }
 
-/* clatps: no-underscore C alias for Fortran-convention clatps_ */
-FBR_EXPORT void clatps(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *ap,
-                        float _Complex *x, float _Complex *scale, float _Complex *cnorm, int *info) {
-    clatps_(uplo, trans, diag, normin, n, ap, x, scale, cnorm, info);
-}

@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void slart_(int *m, int *n, float *c, float *s, float *a,
     a[i + *n * (*lda)] = -(*s) * tmp + *c * a[i + *n * (*lda)];
   }
 }
-
-

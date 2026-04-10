@@ -84,9 +84,3 @@ LAPACK_AUX FBR_EXPORT void chegv_(int *itype, const char *jobz, const char *uplo
         else       ctrsm_(&sL, &uU, &tN, &dN, n, n, &one, b, ldb, a, lda);
     }
 }
-
-FBR_EXPORT void chegv(int *itype, const char *jobz, const char *uplo,
-    int *n, float _Complex *a, int *lda, float _Complex *b, int *ldb,
-    float *w, float _Complex *work, int *lwork, float *rwork, int *info) {
-    chegv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, info);
-}

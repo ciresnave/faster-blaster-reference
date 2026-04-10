@@ -21,5 +21,3 @@ LAPACK_KERNEL FBR_EXPORT void dgeqrt_(const int *m, const int *n, const int *nb,
 
   dgeqrf_(&m_val, &n_val, A, lda, tau, &work[n_val], NULL, info);
 }
-
-

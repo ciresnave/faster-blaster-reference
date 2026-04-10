@@ -75,5 +75,3 @@ int zheevd_ref(char jobz, char uplo, int n, double _Complex *a, int lda, double 
 
     return 0;
 }
-
-

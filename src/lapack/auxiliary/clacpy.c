@@ -1,23 +1,35 @@
 /* Copy a general matrix */
 #include "blas_complex.h"
 #include <blas_reference.h>
-#include <string.h>
 
 LAPACK_AUX FBR_EXPORT void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
-    if (*uplo == 'U' || *uplo == 'u') {
-        for (int j = 0; j < *n; j++)
-            for (int i = 0; i < (j + 1 < *m ? j + 1 : *m); i++)
-                b[i + j * (*ldb)] = a[i + j * (*lda)];
-    } else if (*uplo == 'L' || *uplo == 'l') {
-        for (int j = 0; j < *n; j++)
-            for (int i = j; i < *m; i++)
-                b[i + j * (*ldb)] = a[i + j * (*lda)];
-    } else {
-        memcpy(b, a, (*m) * (*n) * sizeof(float_complex));
-    }
-}
+    int mm = *m;
+    int nn = *n;
+    int ldav = *lda;
+    int ldbv = *ldb;
+    char up = *uplo;
 
-/* clacpy: no-underscore C alias for Fortran-convention clacpy_ */
-FBR_EXPORT void clacpy(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
-    clacpy_(uplo, m, n, a, lda, b, ldb);
+    if (mm <= 0 || nn <= 0) {
+        return;
+    }
+
+    if (up == 'U' || up == 'u') {
+        for (int j = 0; j < nn; j++) {
+            for (int i = 0; i < mm && i <= j; i++) {
+                b[i + (j * ldbv)] = a[i + (j * ldav)];
+            }
+        }
+    } else if (up == 'L' || up == 'l') {
+        for (int j = 0; j < nn; j++) {
+            for (int i = j; i < mm; i++) {
+                b[i + (j * ldbv)] = a[i + (j * ldav)];
+            }
+        }
+    } else {
+        for (int j = 0; j < nn; j++) {
+            for (int i = 0; i < mm; i++) {
+                b[i + (j * ldbv)] = a[i + (j * ldav)];
+            }
+        }
+    }
 }

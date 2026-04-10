@@ -104,5 +104,3 @@ int ztrtri_ref(const char *uplo, const char *diag, int n, double _Complex *a, in
     
     return 0;
 }
-
-

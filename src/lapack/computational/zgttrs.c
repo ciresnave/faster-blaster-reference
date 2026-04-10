@@ -63,8 +63,3 @@ LAPACK_KERNEL FBR_EXPORT void zgttrs_(const char *trans, const int *n, const int
     }
 }
 
-FBR_EXPORT void zgttrs(const char *trans, const int *n, const int *nrhs,
-    double _Complex *dl, double _Complex *d, double _Complex *du, double _Complex *du2,
-    const int *ipiv, double _Complex *B, const int *ldb, int *info) {
-    zgttrs_(trans, n, nrhs, dl, d, du, du2, ipiv, B, ldb, info);
-}

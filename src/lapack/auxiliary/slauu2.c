@@ -9,6 +9,7 @@ LAPACK_AUX FBR_EXPORT void slauu2_(char *uplo, int *n, float *a, int *lda, int *
         return;
 
     if (*uplo == 'U' || *uplo == 'u') {
+        /* Compute U * U^T, store result in upper triangle */
         for (int i = 0; i < nn; i++) {
             float aii = a[i + i * ldav];
             float sum = aii * aii;
@@ -16,27 +17,30 @@ LAPACK_AUX FBR_EXPORT void slauu2_(char *uplo, int *n, float *a, int *lda, int *
                 sum += a[i + k * ldav] * a[i + k * ldav];
             }
             a[i + i * ldav] = sum;
-            for (int j = i + 1; j < nn; j++) {
+            for (int j = 0; j < i; j++) {
                 sum = aii * a[j + i * ldav];
-                for (int k = j; k < nn; k++) {
-                    sum += a[i + k * ldav] * a[j + k * ldav];
+                for (int k = i + 1; k < nn; k++) {
+                    sum += a[j + k * ldav] * a[i + k * ldav];
                 }
                 a[j + i * ldav] = sum;
             }
         }
     } else {
+        /* Compute L^T * L, store result in lower triangle */
         for (int i = 0; i < nn; i++) {
             float aii = a[i + i * ldav];
             float sum = aii * aii;
-            for (int k = 0; k < i; k++) {
-                sum += a[i + k * ldav] * a[i + k * ldav];
+            for (int k = i + 1; k < nn; k++) {
+                sum += a[k + i * ldav] * a[k + i * ldav];
             }
             a[i + i * ldav] = sum;
+            for (int j = 0; j < i; j++) {
+                sum = aii * a[i + j * ldav];
+                for (int k = i + 1; k < nn; k++) {
+                    sum += a[k + j * ldav] * a[k + i * ldav];
+                }
+                a[i + j * ldav] = sum;
+            }
         }
     }
-}
-
-/* slauu2: no-underscore C alias for Fortran-convention slauu2_ */
-FBR_EXPORT void slauu2(char *uplo, int *n, float *a, int *lda, int *info) {
-    slauu2_(uplo, n, a, lda, info);
 }

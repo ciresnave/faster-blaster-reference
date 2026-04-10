@@ -57,5 +57,3 @@ int cgesdd_ref(char jobz, int m, int n, float _Complex *a, int lda, float *s, fl
 
     return 0;
 }
-
-

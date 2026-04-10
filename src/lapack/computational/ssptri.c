@@ -1,33 +1,61 @@
-/* ssptri - Symmetric inversion from packed factorization (single precision)
- * Computes A^{-1} from packed symmetric factorization */
+/**
+ * @file ssptri.c
+ * @brief Reference implementation of SSPTRI (Float symmetric packed matrix inversion)
+ */
 #include <blas_reference.h>
+#include <stdlib.h>
 #include <string.h>
+
+static inline int ssptri_pu(int i, int j) {
+    return j * (j + 1) / 2 + i;
+}
+static inline int ssptri_pl(int i, int j, int n) {
+    return i * (2 * n - i + 1) / 2 + j;
+}
+
+extern void ssptrs_(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *b, int *ldb, int *info);
 
 LAPACK_KERNEL FBR_EXPORT void ssptri_(const char *uplo, const int *n, float *ap, const int *ipiv,
              float *work, int *info) {
-  int n_val = *n;
-  *info = 0;
-
-  if (n_val <= 0)
-    return;
-
-  int is_upper = (*uplo == 'U' || *uplo == 'u');
-
-  // Invert the diagonal blocks
-  for (int i = 0; i < n_val; i++) {
-    int idx;
-    if (is_upper) {
-      idx = i + 1.0if * (i + 1) / 2;
-    } else {
-      idx = i + (2 * n_val - i - 1) * i / 2;
+    char uplo_c = *uplo;
+    if (uplo_c != 'U' && uplo_c != 'u' && uplo_c != 'L' && uplo_c != 'l')
+        return;
+    int nn = *n;
+    *info = 0;
+    if (nn <= 0)
+        return;
+    int is_upper = (uplo_c == 'U' || uplo_c == 'u');
+    int packed_size = nn * (nn + 1) / 2;
+    /* Check for zero diagonal (singular) */
+    for (int i = 0; i < nn; i++) {
+        int diag = is_upper ? ssptri_pu(i, i) : ssptri_pl(i, i, nn);
+        if (ap[diag] == 0.0F) {
+            *info = i + 1;
+            return;
+        }
     }
-
-    if (fabsf(ap[idx]) < 1e-7f) {
-      *info = i + 1;
-      return;
+    /* Save factored form before overwriting */
+    float *ap_save = (float *)malloc((size_t)packed_size * sizeof(float));
+    if (!ap_save) {
+        *info = -7;
+        return;
     }
-    ap[idx] = 1.0f / ap[idx];
-  }
+    memcpy(ap_save, ap, (size_t)packed_size * sizeof(float));
+    /* Compute A^-1 column-by-column: solve A*x = e_j */
+    memset(ap, 0, (size_t)packed_size * sizeof(float));
+    int one = 1;
+    for (int j = 0; j < nn; j++) {
+        memset(work, 0, (size_t)nn * sizeof(float));
+        work[j] = 1.0F;
+        int info_local = 0;
+        ssptrs_(&uplo_c, &nn, &one, ap_save, (int *)ipiv, work, &nn, &info_local);
+        if (is_upper) {
+            for (int i = 0; i <= j; i++)
+                ap[ssptri_pu(i, j)] = work[i];
+        } else {
+            for (int i = j; i < nn; i++)
+                ap[ssptri_pl(i, j, nn)] = work[i];
+        }
+    }
+    free(ap_save);
 }
-
-

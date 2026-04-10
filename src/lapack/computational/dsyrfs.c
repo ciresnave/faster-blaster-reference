@@ -146,5 +146,3 @@ LAPACK_KERNEL FBR_EXPORT void dsyrfs_(const char *uplo, const int *n, const int 
     berr[j] = rnorm;
   }
 }
-
-

@@ -16,5 +16,3 @@ LAPACK_AUX FBR_EXPORT void slaru_(int *iseed, float *x) {
 
   *x = (float)seed / 2147483647.0f;
 }
-
-

@@ -141,5 +141,3 @@ LAPACK_KERNEL FBR_EXPORT void dsptrf_(const char *uplo, const int *n, double *ap
     }
   }
 }
-
-

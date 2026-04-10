@@ -1,83 +1,235 @@
+/* Tests for zhbevx_ */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <math.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zhbevx_(char *jobz, char *range, char *uplo, int *n, int *kd, double _Complex *ab, int *ldab,
+                    double _Complex *q, int *ldq, double *vl, double *vu, int *il, int *iu, double *abstol, int *m,
+                    double *w, double _Complex *z, int *ldz, double _Complex *work, double *rwork, int *iwork,
+                    int *ifail, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double _Complex make_cd(double real_part, double imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static double complex_abs_sq_d(double _Complex value) {
+    return ((__real__ value) * (__real__ value)) + ((__imag__ value) * (__imag__ value));
+}
 
-typedef float _Complex float_complex;
+static void assert_column_normalized(const double _Complex *a, int n, int lda, int column, const char *label) {
+    double norm_sq = 0.0;
+    char message[128];
+    int row;
 
-typedef double _Complex double_complex;
+    for (row = 0; row < n; row++) {
+        norm_sq += complex_abs_sq_d(a[row + (column * lda)]);
+    }
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    snprintf(message, sizeof(message), "%s column %d normalized", label, column);
+    ASSERT_EQ_DBL(norm_sq, 1.0, 3.0E-10, message);
+}
 
-extern void zhbevx_(char *jobz, char *range, char *uplo, integer *n, 
-	integer *kd, doublecomplex *ab, integer *ldab, doublecomplex *q, 
-	integer *ldq, doublereal *vl, doublereal *vu, integer *il, integer *
-	iu, doublereal *abstol, integer *m, doublereal *w, doublecomplex *z__,
-	 integer *ldz, doublecomplex *work, doublereal *rwork, integer *iwork,
-	 integer *ifail, integer *info);
+static void assert_hermitian_residual(const double _Complex *original_a, int n, int lda, const double _Complex *vectors,
+                                      int column, double eigenvalue, const char *label) {
+    int row;
 
-int main() {
-    static char jobz[2001] = {0};
-    static char range[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer kd[2001] = {0};
-    static doublecomplex ab[2001] = {0};
-    static integer ldab[2001] = {0};
-    static doublecomplex q[2001] = {0};
-    static integer ldq[2001] = {0};
-    static doublereal vl[2001] = {0};
-    static doublereal vu[2001] = {0};
-    static integer il[2001] = {0};
-    static integer iu[2001] = {0};
-    static doublereal abstol[2001] = {0};
-    static integer m[2001] = {0};
-    static doublereal w[2001] = {0};
-    static doublecomplex z__[2001] = {0};
-    static integer ldz[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer iwork[2001] = {0};
-    static integer ifail[2001] = {0};
-    static integer info[2001] = {0};
-    zhbevx_(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, il, iu, abstol, m, w, z__, ldz, work, rwork, iwork, ifail, info);
-    printf("zhbevx passed\n");
-    return 0;
+    for (row = 0; row < n; row++) {
+        double accum_real = 0.0;
+        double accum_imag = 0.0;
+        char real_message[128];
+        char imag_message[128];
+        int col;
+
+        for (col = 0; col < n; col++) {
+            const double _Complex matrix_value = original_a[row + (col * lda)];
+            const double _Complex vector_value = vectors[col + (column * lda)];
+            accum_real += ((__real__ matrix_value) * (__real__ vector_value)) -
+                          ((__imag__ matrix_value) * (__imag__ vector_value));
+            accum_imag += ((__real__ matrix_value) * (__imag__ vector_value)) +
+                          ((__imag__ matrix_value) * (__real__ vector_value));
+        }
+
+        snprintf(real_message, sizeof(real_message), "%s residual row %d real", label, row);
+        snprintf(imag_message, sizeof(imag_message), "%s residual row %d imag", label, row);
+        ASSERT_EQ_DBL(accum_real, eigenvalue * (__real__ vectors[row + (column * lda)]), 4.0E-10, real_message);
+        ASSERT_EQ_DBL(accum_imag, eigenvalue * (__imag__ vectors[row + (column * lda)]), 4.0E-10, imag_message);
+    }
+}
+
+static void test_zhbevx_basic(void) {
+    TEST_SUITE("zhbevx_ basic");
+
+    TEST_CASE("Invalid range returns argument error");
+    {
+        char jobz = 'N';
+        char range = 'X';
+        char uplo = 'U';
+        int n = 3;
+        int kd = 1;
+        double _Complex ab[6] = {0};
+        int ldab = 2;
+        double _Complex q[9] = {0};
+        int ldq = 3;
+        double vl = 0.0;
+        double vu = 0.0;
+        int il = 1;
+        int iu = 1;
+        double abstol = 0.0;
+        int m = 0;
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work[16] = {0};
+        double rwork[32] = {0.0};
+        int iwork[16] = {0};
+        int ifail[3] = {0};
+        int info = 0;
+
+        zhbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, -2, "zhbevx rejects invalid range");
+    }
+
+    TEST_CASE("Invalid ldq returns argument error when vectors requested");
+    {
+        char jobz = 'V';
+        char range = 'A';
+        char uplo = 'U';
+        int n = 3;
+        int kd = 1;
+        double _Complex ab[6] = {0};
+        int ldab = 2;
+        double _Complex q[3] = {0};
+        int ldq = 1;
+        double vl = 0.0;
+        double vu = 0.0;
+        int il = 1;
+        int iu = 3;
+        double abstol = 0.0;
+        int m = 0;
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work[16] = {0};
+        double rwork[32] = {0.0};
+        int iwork[16] = {0};
+        int ifail[3] = {0};
+        int info = 0;
+
+        zhbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, -9, "zhbevx validates ldq");
+    }
+
+    TEST_CASE("Invalid ldz returns argument error when vectors requested");
+    {
+        char jobz = 'V';
+        char range = 'A';
+        char uplo = 'U';
+        int n = 3;
+        int kd = 1;
+        double _Complex ab[6] = {0};
+        int ldab = 2;
+        double _Complex q[9] = {0};
+        int ldq = 3;
+        double vl = 0.0;
+        double vu = 0.0;
+        int il = 1;
+        int iu = 3;
+        double abstol = 0.0;
+        int m = 0;
+        double w[3] = {0.0};
+        double _Complex z[3] = {0};
+        int ldz = 1;
+        double _Complex work[16] = {0};
+        double rwork[32] = {0.0};
+        int iwork[16] = {0};
+        int ifail[3] = {0};
+        int info = 0;
+
+        zhbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, -18, "zhbevx validates ldz");
+    }
+
+    TEST_CASE("Range I selects requested eigenvalues");
+    {
+        char jobz = 'N';
+        char range = 'I';
+        char uplo = 'U';
+        int n = 3;
+        int kd = 1;
+        double _Complex ab[6] = {make_cd(0.0, 0.0), make_cd(2.0, 0.0), make_cd(0.0, -1.0),
+                                 make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        int ldab = 2;
+        double _Complex q[9] = {0};
+        int ldq = 3;
+        double vl = 0.0;
+        double vu = 0.0;
+        int il = 2;
+        int iu = 3;
+        double abstol = 0.0;
+        int m = 0;
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work[16] = {0};
+        double rwork[32] = {0.0};
+        int iwork[16] = {0};
+        int ifail[3] = {-1, -1, -1};
+        int info = 0;
+
+        zhbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, 0, "zhbevx range I info");
+        ASSERT_EQ_INT(m, 2, "zhbevx range I count");
+        ASSERT_EQ_DBL(w[0], 3.0, 3.0E-10, "zhbevx range I eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 5.0, 3.0E-10, "zhbevx range I eigenvalue 1");
+    }
+
+    TEST_CASE("Range V with vectors returns selected normalized eigenvector");
+    {
+        char jobz = 'V';
+        char range = 'V';
+        char uplo = 'L';
+        int n = 3;
+        int kd = 1;
+        const double _Complex original_a[9] = {make_cd(2.0, 0.0),  make_cd(0.0, 1.0), make_cd(0.0, 0.0),
+                                               make_cd(0.0, -1.0), make_cd(2.0, 0.0), make_cd(0.0, 0.0),
+                                               make_cd(0.0, 0.0),  make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex ab[6] = {make_cd(2.0, 0.0), make_cd(0.0, 1.0), make_cd(2.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(5.0, 0.0), make_cd(0.0, 0.0)};
+        int ldab = 2;
+        double _Complex q[9] = {0};
+        int ldq = 3;
+        double vl = 2.5;
+        double vu = 3.5;
+        int il = 1;
+        int iu = 3;
+        double abstol = 0.0;
+        int m = 0;
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work[16] = {0};
+        double rwork[32] = {0.0};
+        int iwork[16] = {0};
+        int ifail[3] = {-1, -1, -1};
+        int info = 0;
+
+        zhbevx_(&jobz, &range, &uplo, &n, &kd, ab, &ldab, q, &ldq, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, 0, "zhbevx range V info");
+        ASSERT_EQ_INT(m, 1, "zhbevx range V count");
+        ASSERT_EQ_DBL(w[0], 3.0, 3.0E-10, "zhbevx range V eigenvalue");
+        assert_column_normalized(z, n, ldz, 0, "zhbevx range V");
+        assert_hermitian_residual(original_a, n, ldz, z, 0, w[0], "zhbevx range V");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zhbevx_basic();
+    print_test_summary("zhbevx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

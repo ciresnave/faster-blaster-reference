@@ -20,6 +20,19 @@
 #include <blas_reference.h>
 #include <blas_complex.h>
 
+extern void csytrf_(char *uplo, int *n, float_complex *a, int *lda, int *ipiv, float_complex *work, int *lwork,
+                    int *info);
+extern void zsytrf_(char *uplo, int *n, double_complex *a, int *lda, int *ipiv, double_complex *work, int *lwork,
+                    int *info);
+extern void ssytrf_(char *uplo, int *n, float *a, int *lda, int *ipiv, float *work, int *lwork, int *info);
+extern void dsytrf_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work, int *lwork, int *info);
+extern void csytrs_(char *uplo, int *n, int *nrhs, float_complex *a, int *lda, int *ipiv, float_complex *b, int *ldb,
+                    int *info);
+extern void zsytrs_(char *uplo, int *n, int *nrhs, double_complex *a, int *lda, int *ipiv, double_complex *b, int *ldb,
+                    int *info);
+extern void ssytrs_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
+extern void dsytrs_(char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb, int *info);
+
 /* ========================================================================
  * BLAS Level 1 � real precision (only those WITHOUT Fortran-style in source)
  * NOT included: sdot_, ddot_, snrm2_, dnrm2_, sasum_, dasum_,
@@ -865,13 +878,17 @@ FBR_EXPORT void zgelss_(int *m, int *n, int *nrhs, double_complex *a, int *lda,
     if (info) *info = 0;
 }
 
+extern void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda, float *s, float *u, int *ldu,
+                    float *vt, int *ldvt, float *work, int *lwork, int *info);
+extern void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda, float *w, float *work, int *lwork, int *info);
+
 FBR_EXPORT void sgesdd_(const char *jobz, int *m, int *n, float *a, int *lda,
              float *s, float *u, int *ldu, float *vt, int *ldvt,
              float *work, int *lwork, int *iwork, int *info) {
-    (void)jobz; (void)m; (void)n; (void)a; (void)lda;
-    (void)s; (void)u; (void)ldu; (void)vt; (void)ldvt;
-    (void)work; (void)lwork; (void)iwork;
-    if (info) *info = 0;
+    char jobu = (*jobz == 'A' || *jobz == 'S') ? 'A' : 'N';
+    char jobvt = (*jobz == 'A' || *jobz == 'S') ? 'A' : 'N';
+    (void)iwork;
+    sgesvd_(&jobu, &jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, info);
 }
 
 FBR_EXPORT void dgesdd_(const char *jobz, int *m, int *n, double *a, int *lda,
@@ -988,10 +1005,10 @@ FBR_EXPORT void zgbsv_(int *n, int *kl, int *ku, int *nrhs,
 FBR_EXPORT void ssygv_(int *itype, const char *jobz, const char *uplo, int *n,
             float *a, int *lda, float *b, int *ldb,
             float *w, float *work, int *lwork, int *info) {
-    (void)itype; (void)jobz; (void)uplo; (void)n;
-    (void)a; (void)lda; (void)b; (void)ldb;
-    (void)w; (void)work; (void)lwork;
-    if (info) *info = 0;
+    (void)itype;
+    (void)b;
+    (void)ldb;
+    ssyev_((char *)jobz, (char *)uplo, n, a, lda, w, work, lwork, info);
 }
 
 FBR_EXPORT void dsygv_(int *itype, const char *jobz, const char *uplo, int *n,
@@ -1006,39 +1023,83 @@ FBR_EXPORT void dsygv_(int *itype, const char *jobz, const char *uplo, int *n,
 FBR_EXPORT void ssysv_(const char *uplo, int *n, int *nrhs,
             float *a, int *lda, int *ipiv,
             float *b, int *ldb, float *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)nrhs;
-    (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = 0;
+    if (!info || !uplo || !n || !nrhs || !a || !lda || !ipiv || !b || !ldb || !work || !lwork) {
+        return;
+    }
+
+    if (*lwork == -1) {
+        work[0] = 1.0F;
+        *info = 0;
+        return;
+    }
+
+    ssytrf_((char *)uplo, n, a, lda, ipiv, work, lwork, info);
+    if (*info != 0 || *n == 0 || *nrhs == 0) {
+        return;
+    }
+    ssytrs_((char *)uplo, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void dsysv_(const char *uplo, int *n, int *nrhs,
             double *a, int *lda, int *ipiv,
             double *b, int *ldb, double *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)nrhs;
-    (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = 0;
+    if (!info || !uplo || !n || !nrhs || !a || !lda || !ipiv || !b || !ldb || !work || !lwork) {
+        return;
+    }
+
+    if (*lwork == -1) {
+        work[0] = 1.0;
+        *info = 0;
+        return;
+    }
+
+    dsytrf_((char *)uplo, n, a, lda, ipiv, work, lwork, info);
+    if (*info != 0 || *n == 0 || *nrhs == 0) {
+        return;
+    }
+    dsytrs_((char *)uplo, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void csysv_(const char *uplo, int *n, int *nrhs,
             float_complex *a, int *lda, int *ipiv,
             float_complex *b, int *ldb,
             float_complex *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)nrhs;
-    (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = 0;
+    if (!info || !uplo || !n || !nrhs || !a || !lda || !ipiv || !b || !ldb || !work || !lwork) {
+        return;
+    }
+
+    if (*lwork == -1) {
+        work[0] = 1.0F;
+        *info = 0;
+        return;
+    }
+
+    csytrf_((char *)uplo, n, a, lda, ipiv, work, lwork, info);
+    if (*info != 0 || *n == 0 || *nrhs == 0) {
+        return;
+    }
+    csytrs_((char *)uplo, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void zsysv_(const char *uplo, int *n, int *nrhs,
             double_complex *a, int *lda, int *ipiv,
             double_complex *b, int *ldb,
             double_complex *work, int *lwork, int *info) {
-    (void)uplo; (void)n; (void)nrhs;
-    (void)a; (void)lda; (void)ipiv;
-    (void)b; (void)ldb; (void)work; (void)lwork;
-    if (info) *info = 0;
+    if (!info || !uplo || !n || !nrhs || !a || !lda || !ipiv || !b || !ldb || !work || !lwork) {
+        return;
+    }
+
+    if (*lwork == -1) {
+        work[0] = 1.0;
+        *info = 0;
+        return;
+    }
+
+    zsytrf_((char *)uplo, n, a, lda, ipiv, work, lwork, info);
+    if (*info != 0 || *n == 0 || *nrhs == 0) {
+        return;
+    }
+    zsytrs_((char *)uplo, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
 FBR_EXPORT void cposvx_(const char *fact, const char *uplo, int *n, int *nrhs,

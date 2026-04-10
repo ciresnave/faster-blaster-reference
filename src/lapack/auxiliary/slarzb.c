@@ -82,5 +82,3 @@ LAPACK_AUX FBR_EXPORT void slarzb_(char *side, char *trans, char *direct, char *
     free(temp);
   }
 }
-
-

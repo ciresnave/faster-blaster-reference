@@ -2,7 +2,7 @@
 
 /* DTPTRI_ - In-place inversion of double-precision triangular packed matrix */
 /* Upper packed: AP[j*(j+1)/2+i] = T[i,j] for i<=j */
-/* Lower packed: AP[j*(2n-j-1)/2+(i-j)] = T[i,j] for i>=j */
+/* Lower packed: AP[j*(2n-j+1)/2+(i-j)] = T[i,j] for i>=j */
 LAPACK_KERNEL FBR_EXPORT void dtptri_(const char *uplo, const char *diag,
     const int *n, double *ap, int *info) {
     int n_val = *n;
@@ -44,7 +44,7 @@ LAPACK_KERNEL FBR_EXPORT void dtptri_(const char *uplo, const char *diag,
     } else {
         /* Lower: process columns left to right, rows bottom-up within each column */
         for (int j = 0; j < n_val; j++) {
-            int jstart = j*(2*n_val-j-1)/2;  /* start of column j */
+            int jstart = j*(2*n_val-j+1)/2;  /* start of column j */
             double ljj_inv;
             if (!is_unit) {
                 if (ap[jstart] == (double)0) { *info = j+1; return; }
@@ -54,11 +54,11 @@ LAPACK_KERNEL FBR_EXPORT void dtptri_(const char *uplo, const char *diag,
                 ljj_inv = (double)1;
             }
             for (int i = n_val-1; i > j; i--) {
-                int istart = i*(2*n_val-i-1)/2;
+                int istart = i*(2*n_val-i+1)/2;
                 /* T^-1[i,j] = -(1/T[i,i]) * (T[i,j]*T^-1[j,j] + sum_k T[i,k]*T^-1[k,j]) */
                 double s = ap[jstart+(i-j)] * ljj_inv;  /* k=j term */
                 for (int k = j+1; k < i; k++) {
-                    int kstart = k*(2*n_val-k-1)/2;
+                    int kstart = k*(2*n_val-k+1)/2;
                     /* AP[kstart+(i-k)] = T[i,k] (col k>j, not yet processed) */
                     /* AP[jstart+(k-j)] = T^-1[k,j] (computed, row k<i, bottom-up in col j) */
                     s += ap[kstart+(i-k)] * ap[jstart+(k-j)];
@@ -74,6 +74,3 @@ LAPACK_KERNEL FBR_EXPORT void dtptri_(const char *uplo, const char *diag,
     }
 }
 
-FBR_EXPORT void dtptri(const char *uplo, const char *diag, const int *n, double *ap, int *info) {
-    dtptri_(uplo, diag, n, ap, info);
-}

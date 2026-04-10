@@ -44,5 +44,3 @@ LAPACK_KERNEL FBR_EXPORT void sgesve_(char *fact, char *trans, int *n, int *nrhs
     berr[i] = 1.0f;
   *info = 0;
 }
-
-

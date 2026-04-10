@@ -18,6 +18,122 @@
 #include <blas_reference.h>
 #include <blas_complex.h>
 
+static void cgemv_row_major_conj_trans(int m, int n, float_complex alpha, const float_complex *a, int lda,
+                                       const float_complex *x, int incx, float_complex beta, float_complex *y,
+                                       int incy) {
+    if (m == 0 || n == 0) {
+        return;
+    }
+
+    int x_index = (incx > 0) ? 0 : (1 - m) * incx;
+    int y_index = (incy > 0) ? 0 : (1 - n) * incy;
+
+    for (int col = 0; col < n; ++col) {
+        y[y_index] *= beta;
+        y_index += incy;
+    }
+
+    if (crealf(alpha) == 0.0F && cimagf(alpha) == 0.0F) {
+        return;
+    }
+
+    y_index = (incy > 0) ? 0 : (1 - n) * incy;
+    for (int col = 0; col < n; ++col) {
+        float_complex sum = (float_complex)0.0f;
+        int current_x_index = x_index;
+
+        for (int row = 0; row < m; ++row) {
+            sum += conjf(a[row * lda + col]) * x[current_x_index];
+            current_x_index += incx;
+        }
+
+        y[y_index] += alpha * sum;
+        y_index += incy;
+    }
+}
+
+static void zgemv_row_major_conj_trans(int m, int n, double_complex alpha, const double_complex *a, int lda,
+                                       const double_complex *x, int incx, double_complex beta, double_complex *y,
+                                       int incy) {
+    if (m == 0 || n == 0) {
+        return;
+    }
+
+    int x_index = (incx > 0) ? 0 : (1 - m) * incx;
+    int y_index = (incy > 0) ? 0 : (1 - n) * incy;
+
+    for (int col = 0; col < n; ++col) {
+        y[y_index] *= beta;
+        y_index += incy;
+    }
+
+    if (creal(alpha) == 0.0 && cimag(alpha) == 0.0) {
+        return;
+    }
+
+    y_index = (incy > 0) ? 0 : (1 - n) * incy;
+    for (int col = 0; col < n; ++col) {
+        double_complex sum = (double_complex)0.0;
+        int current_x_index = x_index;
+
+        for (int row = 0; row < m; ++row) {
+            sum += conj(a[row * lda + col]) * x[current_x_index];
+            current_x_index += incx;
+        }
+
+        y[y_index] += alpha * sum;
+        y_index += incy;
+    }
+}
+
+static void cgerc_row_major(int m, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
+                            int incy, float_complex *a, int lda) {
+    if (m == 0 || n == 0) {
+        return;
+    }
+
+    if (crealf(alpha) == 0.0f && cimagf(alpha) == 0.0f) {
+        return;
+    }
+
+    int x_index = (incx > 0) ? 0 : (1 - m) * incx;
+    for (int row = 0; row < m; ++row) {
+        int y_index = (incy > 0) ? 0 : (1 - n) * incy;
+        float_complex scaled_x = alpha * x[x_index];
+
+        for (int col = 0; col < n; ++col) {
+            a[(row * lda) + col] += scaled_x * conjf(y[y_index]);
+            y_index += incy;
+        }
+
+        x_index += incx;
+    }
+}
+
+static void zgerc_row_major(int m, int n, double_complex alpha, const double_complex *x, int incx,
+                            const double_complex *y, int incy, double_complex *a, int lda) {
+    if (m == 0 || n == 0) {
+        return;
+    }
+
+    if (creal(alpha) == 0.0 && cimag(alpha) == 0.0) {
+        return;
+    }
+
+    int x_index = (incx > 0) ? 0 : (1 - m) * incx;
+    for (int row = 0; row < m; ++row) {
+        int y_index = (incy > 0) ? 0 : (1 - n) * incy;
+        double_complex scaled_x = alpha * x[x_index];
+
+        for (int col = 0; col < n; ++col) {
+            a[(row * lda) + col] += scaled_x * conj(y[y_index]);
+            y_index += incy;
+        }
+
+        x_index += incx;
+    }
+}
+
 /* -------------------------------------------------------------------------
    Layout conversion helpers
    ------------------------------------------------------------------------- */
@@ -223,7 +339,9 @@ FBR_EXPORT void cblas_dtrsv(int Order, int Uplo, int TransA, int Diag, int N, co
 FBR_EXPORT void cblas_cgemv(int Order, int Trans, int M, int N, float_complex alpha, const float_complex *A, int lda,
                             const float_complex *x, int incX, float_complex beta, float_complex *y, int incY) {
     char t = cv_trans(Trans);
-    if (Order == ROW_MAJOR)
+    if (Order == ROW_MAJOR && t == 'C')
+        cgemv_row_major_conj_trans(M, N, alpha, A, lda, x, incX, beta, y, incY);
+    else if (Order == ROW_MAJOR)
         cgemv_ref(fl_trans(t), N, M, alpha, A, lda, x, incX, beta, y, incY);
     else
         cgemv_ref(t, M, N, alpha, A, lda, x, incX, beta, y, incY);
@@ -232,7 +350,9 @@ FBR_EXPORT void cblas_cgemv(int Order, int Trans, int M, int N, float_complex al
 FBR_EXPORT void cblas_zgemv(int Order, int Trans, int M, int N, double_complex alpha, const double_complex *A, int lda,
                             const double_complex *x, int incX, double_complex beta, double_complex *y, int incY) {
     char t = cv_trans(Trans);
-    if (Order == ROW_MAJOR)
+    if (Order == ROW_MAJOR && t == 'C')
+        zgemv_row_major_conj_trans(M, N, alpha, A, lda, x, incX, beta, y, incY);
+    else if (Order == ROW_MAJOR)
         zgemv_ref(fl_trans(t), N, M, alpha, A, lda, x, incX, beta, y, incY);
     else
         zgemv_ref(t, M, N, alpha, A, lda, x, incX, beta, y, incY);
@@ -300,7 +420,7 @@ FBR_EXPORT void cblas_cgeru(int Order, int M, int N, float_complex alpha, const 
 FBR_EXPORT void cblas_cgerc(int Order, int M, int N, float_complex alpha, const float_complex *x, int incX,
                             const float_complex *y, int incY, float_complex *A, int lda) {
     if (Order == ROW_MAJOR)
-        cgerc_ref(N, M, alpha, y, incY, x, incX, A, lda);
+        cgerc_row_major(M, N, alpha, x, incX, y, incY, A, lda);
     else
         cgerc_ref(M, N, alpha, x, incX, y, incY, A, lda);
 }
@@ -316,7 +436,7 @@ FBR_EXPORT void cblas_zgeru(int Order, int M, int N, double_complex alpha, const
 FBR_EXPORT void cblas_zgerc(int Order, int M, int N, double_complex alpha, const double_complex *x, int incX,
                             const double_complex *y, int incY, double_complex *A, int lda) {
     if (Order == ROW_MAJOR)
-        zgerc_ref(N, M, alpha, y, incY, x, incX, A, lda);
+        zgerc_row_major(M, N, alpha, x, incX, y, incY, A, lda);
     else
         zgerc_ref(M, N, alpha, x, incX, y, incY, A, lda);
 }
@@ -941,40 +1061,59 @@ static inline char fb_diag_c(int d)  { return (d == 132) ? 'U' : 'N'; }
 
 #endif
 void cspr_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *AP);
-void cspr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y, int incy, float_complex *AP);
-void dbmv_ref(char uplo, int n, int k, double alpha, const double *A, int lda, const double *x, int incx, double beta, double *y, int incy);
-void sbmv_ref(char uplo, int n, int k, float alpha, const float *A, int lda, const float *x, int incx, float beta, float *y, int incy);
+void cspr2_ref(char uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y,
+               int incy, float_complex *AP);
 void zspr_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *AP);
 void zspr2_ref(char uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y, int incy, double_complex *AP);
 
 FBR_EXPORT void cblas_cspr(int layout, int uplo, int n, float_complex alpha, const float_complex *x, int incx, float_complex *AP) {
-    (void)layout;
-    cspr_ref(fb_uplo_c(uplo), n, (float _Complex)alpha, (const float _Complex *)x, incx, (float _Complex *)AP);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    cspr_ref(u, n, (float _Complex)alpha, (const float _Complex *)x, incx, (float _Complex *)AP);
 }
 
 FBR_EXPORT void cblas_cspr2(int layout, int uplo, int n, float_complex alpha, const float_complex *x, int incx, const float_complex *y, int incy, float_complex *AP) {
-    (void)layout;
-    cspr2_ref(fb_uplo_c(uplo), n, (float _Complex)alpha, (const float _Complex *)x, incx, (const float _Complex *)y, incy, (float _Complex *)AP);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    cspr2_ref(u, n, (float _Complex)alpha, (const float _Complex *)x, incx, (const float _Complex *)y, incy,
+              (float _Complex *)AP);
 }
 
 FBR_EXPORT void cblas_dbmv(int layout, int uplo, int n, int k, double alpha, const double *A, int lda, const double *x, int incx, double beta, double *y, int incy) {
-    (void)layout;
-    dbmv_ref(fb_uplo_c(uplo), n, k, alpha, A, lda, x, incx, beta, y, incy);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    dsbmv_ref(u, n, k, alpha, A, lda, x, incx, beta, y, incy);
 }
 
 FBR_EXPORT void cblas_sbmv(int layout, int uplo, int n, int k, float alpha, const float *A, int lda, const float *x, int incx, float beta, float *y, int incy) {
-    (void)layout;
-    sbmv_ref(fb_uplo_c(uplo), n, k, alpha, A, lda, x, incx, beta, y, incy);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    ssbmv_ref(u, n, k, alpha, A, lda, x, incx, beta, y, incy);
 }
 
 FBR_EXPORT void cblas_zspr(int layout, int uplo, int n, double_complex alpha, const double_complex *x, int incx, double_complex *AP) {
-    (void)layout;
-    zspr_ref(fb_uplo_c(uplo), n, (double _Complex)alpha, (const double _Complex *)x, incx, (double _Complex *)AP);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    zspr_ref(u, n, (double _Complex)alpha, (const double _Complex *)x, incx, (double _Complex *)AP);
 }
 
 FBR_EXPORT void cblas_zspr2(int layout, int uplo, int n, double_complex alpha, const double_complex *x, int incx, const double_complex *y, int incy, double_complex *AP) {
-    (void)layout;
-    zspr2_ref(fb_uplo_c(uplo), n, (double _Complex)alpha, (const double _Complex *)x, incx, (const double _Complex *)y, incy, (double _Complex *)AP);
+    char u = fb_uplo_c(uplo);
+    if (layout == 101) {
+        u = (u == 'U') ? 'L' : 'U';
+    }
+    zspr2_ref(u, n, (double _Complex)alpha, (const double _Complex *)x, incx, (const double _Complex *)y, incy,
+              (double _Complex *)AP);
 }
 
 

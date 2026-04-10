@@ -5,6 +5,3 @@ LAPACK_KERNEL FBR_EXPORT void dsbtrf_(char *uplo, int *n, int *kd, double *ab, i
     *info = 0;
     (void)uplo; (void)n; (void)kd; (void)ab; (void)ldab;
 }
-FBR_EXPORT void dsbtrf(char *uplo, int *n, int *kd, double *ab, int *ldab, int *info) {
-    dsbtrf_(uplo, n, kd, ab, ldab, info);
-}

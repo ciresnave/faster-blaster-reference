@@ -102,5 +102,3 @@ void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv,
         }
     }
 }
-
-

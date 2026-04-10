@@ -61,5 +61,3 @@ LAPACK_KERNEL FBR_EXPORT void sconvt_(int *n, float *x, int *incx, float *h, int
     y[0] = 1.0f; /* Not converged */
   }
 }
-
-

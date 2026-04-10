@@ -19,5 +19,3 @@ LAPACK_KERNEL FBR_EXPORT void dtrfs_(const char *uplo, const char *trans, const 
     berr[j] = 1e-16;
   }
 }
-
-

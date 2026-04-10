@@ -13,8 +13,3 @@ LAPACK_AUX FBR_EXPORT void slatrs_(char *uplo, char *trans, char *diag, char *no
     }
 }
 
-/* slatrs: no-underscore C alias for Fortran-convention slatrs_ */
-FBR_EXPORT void slatrs(char *uplo, char *trans, char *diag, char *normin, int *n, float *a, int *lda, float *x,
-                        float *scale, float *cnorm, int *info) {
-    slatrs_(uplo, trans, diag, normin, n, a, lda, x, scale, cnorm, info);
-}

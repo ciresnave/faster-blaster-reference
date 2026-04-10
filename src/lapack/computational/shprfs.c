@@ -27,5 +27,3 @@ LAPACK_KERNEL FBR_EXPORT void shprfs_(const char *uplo, int *n, int *nrhs, float
     berr[i] = 1.0e-7f;
   }
 }
-
-

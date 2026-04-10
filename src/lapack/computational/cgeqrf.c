@@ -50,9 +50,3 @@ FBR_EXPORT void cgeqrf_(int *m, int *n, float _Complex *a, int *lda,
         }
     }
 }
-
-FBR_EXPORT void cgeqrf(int *m, int *n, float _Complex *a, int *lda,
-             float _Complex *tau, float _Complex *work, int *lwork, int *info) {
-    cgeqrf_(m, n, a, lda, tau, work, lwork, info);
-}
-

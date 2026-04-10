@@ -99,8 +99,3 @@ LAPACK_AUX FBR_EXPORT void dgels_(char *trans, int *m, int *n, int *nrhs, double
     }
 }
 
-/* dgels: no-underscore C alias for Fortran-convention dgels_ */
-FBR_EXPORT void dgels(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
-                       int *lwork, int *info) {
-    dgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
-}

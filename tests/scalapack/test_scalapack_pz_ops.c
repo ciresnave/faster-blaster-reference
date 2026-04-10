@@ -308,6 +308,92 @@ static void test_pz_ops(void) {
     pzsygv_(&_sc_zero_i, &_sc_char_N, &_sc_char_N, &_sc_zero_i, _sc_buf_z, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_z, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_d, _sc_buf_z, &_sc_zero_i, _sc_buf_d, &_sc_zero_i);
     SMOKE("pzsygv");
 
+    /* pzsygvd */
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        int ia = 1;
+        int ja = 1;
+        int ib = 1;
+        int jb = 1;
+        int iz = 1;
+        int jz = 1;
+        int desca[9] = {0};
+        int descb[9] = {0};
+        int descz[9] = {0};
+        double _Complex a[1] = {12.0};
+        double _Complex b[1] = {4.0};
+        double _Complex z[1] = {0};
+        double w[1] = {0.0};
+        double _Complex work[8] = {0};
+        int lwork = 8;
+        double rwork[4] = {0.0};
+        int lrwork = 4;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int info = -1;
+
+        pzsygvd_(&itype, &jobz, &uplo, &n, a, &ia, &ja, desca, b, &ib, &jb, descb, w, z, &iz, &jz, descz, work, &lwork,
+                 rwork, &lrwork, iwork, &liwork, &info);
+        if (info == 0) {
+            SMOKE("pzsygvd");
+        } else {
+            _failed++;
+            printf("  FAIL: pzsygvd (info=%d)\n", info);
+        }
+    }
+
+    /* pzsygvx */
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char range = 'I';
+        char uplo = 'U';
+        int n = 1;
+        int ia = 1;
+        int ja = 1;
+        int ib = 1;
+        int jb = 1;
+        int iz = 1;
+        int jz = 1;
+        int il = 1;
+        int iu = 1;
+        int m = 0;
+        int desca[9] = {0};
+        int descb[9] = {0};
+        int descz[9] = {0};
+        double vl = 0.0;
+        double vu = 0.0;
+        double abstol = 0.0;
+        double orfac = 0.0;
+        double gap[1] = {0.0};
+        double _Complex a[1] = {12.0};
+        double _Complex b[1] = {4.0};
+        double _Complex z[1] = {0};
+        double w[1] = {0.0};
+        double _Complex work[8] = {0};
+        int lwork = 8;
+        double rwork[4] = {0.0};
+        int lrwork = 4;
+        int iwork[4] = {0};
+        int liwork = 4;
+        int ifail[1] = {0};
+        int iclustr[2] = {0};
+        int info = -1;
+
+        pzsygvx_(&itype, &jobz, &range, &uplo, &n, a, &ia, &ja, desca, b, &ib, &jb, descb, &vl, &vu, &il, &iu, &abstol,
+                 &m, w, z, &iz, &jz, descz, &orfac, work, &lwork, rwork, &lrwork, iwork, &liwork, ifail, iclustr, gap,
+                 &info);
+        if (info == 0) {
+            SMOKE("pzsygvx");
+        } else {
+            _failed++;
+            printf("  FAIL: pzsygvx (info=%d)\n", info);
+        }
+    }
+
     /* pzsymm */
     pzsymm_(&_sc_char_N, &_sc_char_N, &_sc_zero_i, &_sc_zero_i, _sc_buf_z, _sc_buf_z, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_z, &_sc_zero_i, &_sc_zero_i, _sc_desc, _sc_buf_z, _sc_buf_z, &_sc_zero_i, &_sc_zero_i, _sc_desc);
     SMOKE("pzsymm");

@@ -499,5 +499,3 @@ FBR_EXPORT void dstevx_(char *jobz, char *range, int *n, double *d, double *e,
     free(z_full);
     free(work_full);
 }
-
-

@@ -1604,3 +1604,31 @@ FBR_EXPORT void cblas_gemm_e5m2e5m2f32(int order,
     if (af && bf) ext_sgemm(ta, tb, m, n, k, alpha, af, lda, bf, ldb, beta, c, ldc);
     free(af); free(bf);
 }
+
+/* -------------------------------------------------------------------------
+ * Plain-stem batch GEMM aliases (judge_op_ids.h canonical names)
+ * sgemm_batch / dgemm_batch / cgemm_batch / zgemm_batch
+ * Same signature as sgemm3m_batch — simple wrappers for consistent naming.
+ * ------------------------------------------------------------------------- */
+
+FBR_EXPORT void sgemm_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
+                            const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
+    sgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+FBR_EXPORT void dgemm_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
+                            const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
+    dgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+FBR_EXPORT void cgemm_batch(char transa, char transb, int m, int n, int k, float _Complex alpha,
+                            const float _Complex *a, int lda, const float _Complex *b, int ldb, float _Complex beta,
+                            float _Complex *c, int ldc, int batch_count) {
+    cgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}
+
+FBR_EXPORT void zgemm_batch(char transa, char transb, int m, int n, int k, double _Complex alpha,
+                            const double _Complex *a, int lda, const double _Complex *b, int ldb, double _Complex beta,
+                            double _Complex *c, int ldc, int batch_count) {
+    zgemm3m_batch(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, batch_count);
+}

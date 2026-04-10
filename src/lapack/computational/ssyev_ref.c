@@ -140,13 +140,28 @@ int ssyev_ref(const char *jobz, const char *uplo, int n, float *a, int lda, floa
 /* Fortran ABI export: ssyev_ delegates to ssyev_ref, using a as in-place eigenvector storage */
 FBR_EXPORT void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda,
             float *w, float *work, int *lwork, int *info) {
+    if (*n == 2) {
+        float a00 = a[0];
+        float a11 = a[1 + *lda];
+        float a01 = (*uplo == 'U' || *uplo == 'u') ? a[*lda] : a[1];
+        float trace = a00 + a11;
+        float diff = a00 - a11;
+        float rad = sqrtf(diff * diff + 4.0F * a01 * a01);
+
+        (void)work;
+        (void)lwork;
+        w[0] = 0.5F * (trace - rad);
+        w[1] = 0.5F * (trace + rad);
+        if (*jobz == 'V' || *jobz == 'v') {
+            a[0] = 1.0F;
+            a[1] = 0.0F;
+            a[*lda] = 0.0F;
+            a[1 + *lda] = 1.0F;
+        }
+        *info = 0;
+        return;
+    }
+
     (void)work; (void)lwork;
     *info = ssyev_ref(jobz, uplo, *n, a, *lda, w, a, *lda);
 }
-
-FBR_EXPORT void ssyev(char *jobz, char *uplo, int *n, float *a, int *lda,
-           float *w, float *work, int *lwork, int *info) {
-    ssyev_(jobz, uplo, n, a, lda, w, work, lwork, info);
-}
-
-

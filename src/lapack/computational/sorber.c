@@ -83,5 +83,3 @@ LAPACK_KERNEL FBR_EXPORT void sorber_(int *m, int *n, float *a, int *lda, float 
   *residual = snrm2_(m, r, &inc);
   free(r);
 }
-
-

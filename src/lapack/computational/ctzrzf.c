@@ -41,7 +41,3 @@ LAPACK_KERNEL FBR_EXPORT void ctzrzf_(int *m, int *n, float _Complex *A, int *ld
     (void)work; (void)lwork;
 }
 
-FBR_EXPORT void ctzrzf(int *m, int *n, float _Complex *A, int *lda,
-    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
-    ctzrzf_(m, n, A, lda, tau, work, lwork, info);
-}

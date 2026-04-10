@@ -22,5 +22,3 @@ int dggsvd_ref(char jobu, char jobv, char jobq, int m, int n, int p, int *k, int
     
     return *info;
 }
-
-

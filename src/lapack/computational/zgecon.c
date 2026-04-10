@@ -31,11 +31,3 @@ LAPACK_KERNEL FBR_EXPORT void zgecon_(char *norm_ch, int *n, double _Complex *a,
     }
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : (double)0;
 }
-
-
-/* zgecon: C alias for Fortran-convention zgecon_ */
-FBR_EXPORT void zgecon(char *norm_ch, int *n, double _Complex *a, int *lda,
-    double *anorm, double *rcond, double _Complex *work, double *rwork, int *info) {
-    zgecon_(norm_ch, n, a, lda, anorm, rcond, work, rwork, info);
-}
-

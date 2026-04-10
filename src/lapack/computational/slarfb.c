@@ -167,8 +167,3 @@ LAPACK_KERNEL FBR_EXPORT void slarfb_(char *side, char *trans, char *direct, cha
             }
     }
 }
-
-FBR_EXPORT void slarfb(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, float *v, int *ldv,
-                       float *t, int *ldt, float *c, int *ldc, float *work, int *ldwork) {
-    slarfb_(side, trans, direct, storev, m, n, k, v, ldv, t, ldt, c, ldc, work, ldwork);
-}

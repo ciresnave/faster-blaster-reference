@@ -14,6 +14,14 @@ LAPACK_KERNEL FBR_EXPORT void dlasdq_(const char *uplo, int *sqre, int *n, int *
   int ldc_val = *ldc;
   int i;
 
+  (void)uplo;
+  (void)e;
+  (void)vt;
+  (void)u;
+  (void)c;
+  (void)ldc_val;
+  (void)work;
+
   *info = 0;
   if (n_val < 0) {
     *info = -3;
@@ -39,11 +47,4 @@ LAPACK_KERNEL FBR_EXPORT void dlasdq_(const char *uplo, int *sqre, int *n, int *
     if (d[i] < 0.0)
       d[i] = -d[i]; /* Ensure non-negative */
   }
-}
-
-/* dlasdq: no-underscore C alias for Fortran-convention dlasdq_ */
-FBR_EXPORT void dlasdq(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc,
-             double *d, double *e, double *vt, int *ldvt, double *u, int *ldu,
-             double *c, int *ldc, double *work, int *info) {
-    dlasdq_(uplo, sqre, n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info);
 }

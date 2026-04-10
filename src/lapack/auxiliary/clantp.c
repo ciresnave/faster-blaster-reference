@@ -1,62 +1,133 @@
-/* clantp - complex single triangular matrix norm (simplified: treated as dense triangular) */
+/* clantp - complex single triangular packed matrix norm */
 #include <blas_reference.h>
+#include <math.h>
 
-LAPACK_AUX FBR_EXPORT double clantp_(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
-    int nn = *n, ld = *lda;
-    double value = 0.0;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-
-    if (nn == 0) {
-        return 0.0;
-    }
-
-    if (*norm == 'M' || *norm == 'm') {
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            for (int i = imin; i <= imax; i++) {
-                double mag = cabsf(a[i + j * ld]);
-                if (mag > value) { value = mag; }
-            }
-        }
-    } else if (*norm == 'O' || *norm == 'o' || *norm == '1') {
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            double colsum = 0.0;
-            for (int i = imin; i <= imax; i++) { colsum += cabsf(a[i + j * ld]); }
-            if (colsum > value) { value = colsum; }
-        }
-    } else if (*norm == 'I' || *norm == 'i') {
-        for (int i = 0; i < nn; i++) {
-            int jmin = upper ? i : 0;
-            int jmax = upper ? nn - 1 : i;
-            double rowsum = 0.0;
-            for (int j = jmin; j <= jmax; j++) { rowsum += cabsf(a[i + j * ld]); }
-            if (rowsum > value) { value = rowsum; }
-        }
-    } else if (*norm == 'F' || *norm == 'f' || *norm == 'E' || *norm == 'e') {
-        double scale = 0.0, sumsq = 1.0;
-        for (int j = 0; j < nn; j++) {
-            int imin = upper ? 0 : j;
-            int imax = upper ? j : nn - 1;
-            for (int i = imin; i <= imax; i++) {
-                float re = crealf(a[i + j * ld]);
-                float im = cimagf(a[i + j * ld]);
-                double av = sqrt((double)re*re + (double)im*im);
-                if (av != 0.0) {
-                    if (scale < av) { sumsq = 1.0 + sumsq*(scale/av)*(scale/av); scale = av; }
-                    else            { sumsq += (av/scale)*(av/scale); }
-                }
-            }
-        }
-        value = scale * sqrt(sumsq);
+static char fb_ascii_upper(char value) {
+    if (value >= 'a' && value <= 'z') {
+        return (char)(value - ('a' - 'A'));
     }
 
     return value;
 }
 
-/* clantp: no-underscore C alias */
-LAPACK_AUX FBR_EXPORT double clantp(char *norm, char *uplo, int *n, float _Complex *a, int *lda) {
-    return clantp_(norm, uplo, n, a, lda);
+static int fb_packed_col_start(int n, int col, int upper) {
+    if (upper) {
+        return (col * (col + 1)) / 2;
+    }
+
+    return (col * ((2 * n) - col + 1)) / 2;
+}
+
+static int fb_packed_index(int n, int upper, int row, int col) {
+    int offset = fb_packed_col_start(n, col, upper);
+    return upper ? (offset + row) : (offset + row - col);
+}
+
+LAPACK_AUX FBR_EXPORT float clantp_(char *norm, char *uplo, char *diag, int *n, float _Complex *ap, float *rwork) {
+    int i;
+    int j;
+    int nn;
+    int upper;
+    int unit;
+    char norm_type;
+    float value;
+    float sum;
+
+    (void)rwork;
+
+    nn = *n;
+    if (nn == 0) {
+        return 0.0F;
+    }
+
+    upper = (fb_ascii_upper(uplo[0]) == 'U');
+    unit = (fb_ascii_upper(diag[0]) == 'U');
+    norm_type = fb_ascii_upper(norm[0]);
+    value = unit ? 1.0F : 0.0F;
+
+    if (norm_type == 'M') {
+        for (j = 0; j < nn; ++j) {
+            int row_start = upper ? 0 : j;
+            int row_end = upper ? j : nn - 1;
+
+            for (i = row_start; i <= row_end; ++i) {
+                float mag;
+
+                if (unit && i == j) {
+                    continue;
+                }
+
+                mag = cabsf(ap[fb_packed_index(nn, upper, i, j)]);
+                if (mag > value) {
+                    value = mag;
+                }
+            }
+        }
+
+        return value;
+    }
+
+    if (norm_type == '1' || norm_type == 'O') {
+        for (j = 0; j < nn; ++j) {
+            int row_start = upper ? 0 : j;
+            int row_end = upper ? j : nn - 1;
+
+            sum = 0.0F;
+            for (i = row_start; i <= row_end; ++i) {
+                if (unit && i == j) {
+                    sum += 1.0F;
+                } else {
+                    sum += cabsf(ap[fb_packed_index(nn, upper, i, j)]);
+                }
+            }
+
+            if (sum > value) {
+                value = sum;
+            }
+        }
+
+        return value;
+    }
+
+    if (norm_type == 'I') {
+        value = 0.0F;
+        for (i = 0; i < nn; ++i) {
+            int col_start = upper ? i : 0;
+            int col_end = upper ? nn - 1 : i;
+
+            sum = 0.0F;
+            for (j = col_start; j <= col_end; ++j) {
+                if (unit && i == j) {
+                    sum += 1.0F;
+                } else {
+                    sum += cabsf(ap[fb_packed_index(nn, upper, i, j)]);
+                }
+            }
+
+            if (sum > value) {
+                value = sum;
+            }
+        }
+
+        return value;
+    }
+
+    sum = unit ? (float)nn : 0.0F;
+    for (j = 0; j < nn; ++j) {
+        int row_start = upper ? 0 : j;
+        int row_end = upper ? j : nn - 1;
+
+        for (i = row_start; i <= row_end; ++i) {
+            float mag;
+
+            if (unit && i == j) {
+                continue;
+            }
+
+            mag = cabsf(ap[fb_packed_index(nn, upper, i, j)]);
+            sum += mag * mag;
+        }
+    }
+
+    return sqrtf(sum);
 }

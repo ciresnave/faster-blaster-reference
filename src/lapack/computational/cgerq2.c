@@ -9,8 +9,23 @@ LAPACK_KERNEL FBR_EXPORT void cgerq2_(int *m, int *n, float _Complex *A, int *ld
     if (!m || !n || !lda || !info) return;
     int m_val = *m, n_val = *n, lda_val = *lda;
     *info = 0;
+    if (m_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < ((m_val > 0) ? m_val : 1)) {
+        *info = -4;
+        return;
+    }
     if (m_val <= 0 || n_val <= 0) return;
     int minmn = (m_val < n_val) ? m_val : n_val;
+    if (!A || (minmn > 0 && !tau)) {
+        return;
+    }
 
     for (int k = minmn - 1; k >= 0; k--) {
         int i_k = m_val - minmn + k;
@@ -52,9 +67,4 @@ LAPACK_KERNEL FBR_EXPORT void cgerq2_(int *m, int *n, float _Complex *A, int *ld
         }
     }
     (void)work;
-}
-
-FBR_EXPORT void cgerq2(int *m, int *n, float _Complex *A, int *lda,
-    float _Complex *tau, float _Complex *work, int *info) {
-    cgerq2_(m, n, A, lda, tau, work, info);
 }

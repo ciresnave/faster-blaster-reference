@@ -41,5 +41,3 @@ LAPACK_AUX FBR_EXPORT void cgdmm_(char *side, int *m, int *n, float *d, float *a
     }
   }
 }
-
-

@@ -30,10 +30,3 @@ LAPACK_KERNEL FBR_EXPORT void dgebal_(char *job, int *n, double *a, int *lda,
         }
     }
 }
-
-/* dgebal: C alias for Fortran-convention dgebal_ */
-FBR_EXPORT void dgebal(char *job, int *n, double *a, int *lda,
-    int *ilo, int *ihi, double *scale, int *info) {
-    dgebal_(job, n, a, lda, ilo, ihi, scale, info);
-}
-

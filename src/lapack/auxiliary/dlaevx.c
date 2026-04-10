@@ -17,5 +17,3 @@ LAPACK_AUX FBR_EXPORT void dlaevx_(int *n, double *d, double *e, double *e2, int
   }
   *info = 0;
 }
-
-

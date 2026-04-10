@@ -62,5 +62,3 @@ int cgeev_ref(char jobvl, char jobvr, int n, float _Complex *a, int lda, float _
 
     return 0;
 }
-
-

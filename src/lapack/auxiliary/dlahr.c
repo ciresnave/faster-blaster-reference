@@ -10,5 +10,3 @@ LAPACK_AUX FBR_EXPORT void dlahr_(double *a, double *b, double *r, double *s) {
   *s = prod - floor(prod);
   *r = floor(prod);
 }
-
-

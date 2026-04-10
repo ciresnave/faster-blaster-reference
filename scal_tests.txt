@@ -1,0 +1,21 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start  26: test_csscal_basic
+1/6 Test  #26: test_csscal_basic ................   Passed    0.03 sec
+    Start  47: test_dscal_basic
+2/6 Test  #47: test_dscal_basic .................   Passed    0.03 sec
+    Start  78: test_sscal_basic
+3/6 Test  #78: test_sscal_basic .................   Passed    0.03 sec
+    Start  89: test_zdscal_basic
+4/6 Test  #89: test_zdscal_basic ................   Passed    0.02 sec
+    Start 565: test_dscal2_basic
+5/6 Test #565: test_dscal2_basic ................   Passed    0.03 sec
+    Start 778: test_sscal2_basic
+6/6 Test #778: test_sscal2_basic ................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+blas_level1         =   0.10 sec*proc (4 tests)
+lapack_auxiliary    =   0.05 sec*proc (2 tests)
+
+Total Test time (real) =   0.28 sec

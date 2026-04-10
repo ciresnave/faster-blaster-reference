@@ -1,37 +1,31 @@
 /* Triangular H */
 #include <blas_reference.h>
-LAPACK_KERNEL FBR_EXPORT void slarft_(const char *direct, const char *storev, int *n, int *k, float *v,
-             int *ldv, float *tau, float *t, int *ldt, int *info) {
-  int n_val = *n;
-  int k_val = *k;
-  int ldv_val = *ldv;
-  int ldt_val = *ldt;
-  int i, j;
 
-  *info = 0;
-  if (n_val < 0) {
-    *info = -3;
-  } else if (k_val < 0) {
-    *info = -4;
-  } else if (ldt_val < k_val) {
-    *info = -8;
-  } else if (ldv_val < n_val && storev[0] == 'C') {
-    *info = -6;
-  }
+extern void slarft_ref(char direct, char storev, int n, int k, const float *v, int ldv, const float *tau, float *t,
+                       int ldt);
 
-  if (*info != 0)
-    return;
+LAPACK_KERNEL FBR_EXPORT void slarft_(const char *direct, const char *storev, const int *n, const int *k,
+                                      const float *v, const int *ldv, const float *tau, float *t, const int *ldt,
+                                      int *info) {
+    int n_val = *n;
+    int k_val = *k;
+    int ldv_val = *ldv;
+    int ldt_val = *ldt;
 
-  /* Initialize T matrix to upper triangular form */
-  for (j = 0; j < k_val; j++) {
-    for (i = 0; i < k_val; i++) {
-      t[i + j * ldt_val] = (i <= j) ? tau[j] : 0.0f;
+    *info = 0;
+    if (n_val < 0) {
+        *info = -3;
+    } else if (k_val < 0) {
+        *info = -4;
+    } else if (ldt_val < k_val) {
+        *info = -8;
+    } else if (ldv_val < n_val && storev[0] == 'C') {
+        *info = -6;
     }
-  }
-}
 
-/* slarft: no-underscore C alias for Fortran-convention slarft_ */
-FBR_EXPORT void slarft(const char *direct, const char *storev, int *n, int *k, float *v,
-             int *ldv, float *tau, float *t, int *ldt, int *info) {
-    slarft_(direct, storev, n, k, v, ldv, tau, t, ldt, info);
+    if (*info != 0) {
+        return;
+    }
+
+    slarft_ref(*direct, *storev, n_val, k_val, v, ldv_val, tau, t, ldt_val);
 }

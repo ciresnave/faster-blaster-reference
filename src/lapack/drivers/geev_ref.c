@@ -431,10 +431,3 @@ FBR_EXPORT void dgeev_diag_approx_(char *jobvl, char *jobvr, int *n, double *a, 
 /* ============================================================================
  * SGEEVX/DGEEVX - Expert general eigenvalue solvers (STUBS)
  * ============================================================================ */
-
-
-/* cgeevx: no-underscore C alias for Fortran-convention cgeevx_ */
-
-
-/* zgeevx: no-underscore C alias for Fortran-convention zgeevx_ */
-

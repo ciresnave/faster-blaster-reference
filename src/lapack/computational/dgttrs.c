@@ -50,9 +50,3 @@ LAPACK_KERNEL FBR_EXPORT void dgttrs_(const char *trans, const int *n, const int
   }
 }
 
-/* dgttrs: no-underscore C alias for Fortran-convention dgttrs_ */
-FBR_EXPORT void dgttrs(const char *trans, const int *n, const int *nrhs, double *dl,
-             double *d, double *du, double *du2, const int *ipiv, double *B,
-             const int *ldb, int *info) {
-    dgttrs_(trans, n, nrhs, dl, d, du, du2, ipiv, B, ldb, info);
-}

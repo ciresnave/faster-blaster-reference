@@ -34,5 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void dlangs_(const char *norm, int *m, int *n, double *
     *result = max_val;
   }
 }
-
-

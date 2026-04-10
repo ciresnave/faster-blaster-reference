@@ -28,5 +28,3 @@ LAPACK_KERNEL FBR_EXPORT void dorgbd_(const int *m, const int *n, double *A, con
 
   // Full implementation would apply stored Householder reflections
 }
-
-

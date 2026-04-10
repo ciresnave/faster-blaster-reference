@@ -9,5 +9,3 @@ LAPACK_AUX FBR_EXPORT void slarp_(int *j, float *v, int *incv, float *x, int *in
   x[0] = *c * x0 + *s * v0;
   v[0] = -(*s) * x0 + *c * v0;
 }
-
-

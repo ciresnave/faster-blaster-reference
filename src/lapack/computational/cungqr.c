@@ -10,7 +10,3 @@ LAPACK_KERNEL FBR_EXPORT void cungqr_(int *m, int *n, int *k, float _Complex *a,
             a[i + j*lda_val] = (i == j) ? 1.0f : 0.0f;
     (void)k; (void)tau; (void)work; (void)lwork;
 }
-FBR_EXPORT void cungqr(int *m, int *n, int *k, float _Complex *a, int *lda,
-    float _Complex *tau, float _Complex *work, int *lwork, int *info) {
-    cungqr_(m, n, k, a, lda, tau, work, lwork, info);
-}

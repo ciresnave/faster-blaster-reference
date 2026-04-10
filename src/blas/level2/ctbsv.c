@@ -1,82 +1,125 @@
 ﻿/**
-#include "blas_complex.h"
  * @file ctbsv.c
- * @brief Reference implementation of CTBSV (Complex single precision Triangular banded solve)
+ * @brief Reference implementation of CTBSV (Complex single precision triangular banded solve)
  *
- * CTBSV: x := A^(-1)*x where A is triangular banded
+ * CTBSV: x := op(A)^(-1) * x where A is triangular banded and op(A) is A, A^T, or A^H.
  */
-#include <blas_reference.h>
 
-static inline float_complex cmul_f(float_complex a, float_complex b) {
-    return (float_complex){
-        __real__(a) * __real__(b) - __imag__(a) * __imag__(b),
-        __real__(a) * __imag__(b) + __imag__(a) * __real__(b)
-    };
-}
-static inline float_complex cdiv_f(float_complex a, float_complex b) {
-    float denom = __real__(b) * __real__(b) + __imag__(b) * __imag__(b);
-    return (float_complex){
-        (__real__(a) * __real__(b) + __imag__(a) * __imag__(b)) / denom,
-        (__imag__(a) * __real__(b) - __real__(a) * __imag__(b)) / denom
-    };
-}
-static inline float_complex csub_f(float_complex a, float_complex b) {
-    return (float_complex){__real__(a) - __real__(b), __imag__(a) - __imag__(b)};
-}
-/**
- * Complex single precision Triangular banded solve
- */
-void ctbsv_ref(char uplo, char trans, char diag, int n, int k, const float_complex *A, int lda,
-               float_complex *x, int incx) {
-    
-    if (n <= 0) return;
-    
-    if (uplo == 'U' || uplo == 'u') {
-        int ix = (n - 1) * incx;
-        for (int i = n - 1; i >= 0; i--) {
-            float_complex sum = x[ix];
-            int jx = (n - 1) * incx;
-            int jmax = (i + k >= n) ? (n - 1 - i) : k;
-            for (int j = 1; j <= jmax; j++) {
-                if (i + j < n) {
-                    sum = csub_f(sum, cmul_f(A[k - j + i * lda], x[jx]));
-                    jx -= incx;
-                }
-            }
-            if (diag == 'N' || diag == 'n') {
-                x[ix] = cdiv_f(sum, A[k + i * lda]);
-            } else {
-                x[ix] = sum;
-            }
-            ix -= incx;
+#include <blas_reference.h>
+#include <stdlib.h>
+
+static float_complex triangular_banded_entry_f(const float_complex *a, int lda, int k, int upper, int unit_diag,
+                                               int row, int col) {
+    if (row == col) {
+        if (unit_diag) {
+            return csetf(1.0F, 0.0F);
+        }
+
+        return upper ? a[k + (col * lda)] : a[col * lda];
+    }
+
+    if (upper) {
+        if (row < col && (col - row) <= k) {
+            return a[(k + row - col) + (col * lda)];
         }
     } else {
-        int ix = 0;
-        for (int i = 0; i < n; i++) {
-            float_complex sum = x[ix];
-            int jx = 0;
-            int jmax = (i < k) ? i : k;
-            for (int j = 1; j <= jmax; j++) {
-                if (i - j >= 0) {
-                    sum = csub_f(sum, cmul_f(A[j + i * lda], x[jx]));
-                    jx += incx;
-                }
-            }
-            if (diag == 'N' || diag == 'n') {
-                x[ix] = cdiv_f(sum, A[i * lda]);
-            } else {
-                x[ix] = sum;
-            }
-            ix += incx;
+        if (row > col && (row - col) <= k) {
+            return a[(row - col) + (col * lda)];
         }
     }
+
+    return csetf(0.0F, 0.0F);
+}
+
+static float_complex op_triangular_banded_entry_f(const float_complex *a, int lda, int k, int upper, int unit_diag,
+                                                  char trans, int row, int col) {
+    float_complex value;
+
+    if (trans == 'N' || trans == 'n') {
+        return triangular_banded_entry_f(a, lda, k, upper, unit_diag, row, col);
+    }
+
+    value = triangular_banded_entry_f(a, lda, k, upper, unit_diag, col, row);
+    if (trans == 'C' || trans == 'c') {
+        value = conjf(value);
+    }
+
+    return value;
+}
+
+BLAS_L2_KERNEL void ctbsv_ref(char uplo, char trans, char diag, int n, int k, const float_complex *a, int lda,
+                              float_complex *x, int incx) {
+    int upper;
+    int unit_diag;
+    int solve_upper;
+    int x_start;
+    float_complex *rhs;
+
+    if (n <= 0 || k < 0 || lda < (k + 1) || incx == 0) {
+        return;
+    }
+
+    upper = (uplo == 'U' || uplo == 'u');
+    unit_diag = (diag == 'U' || diag == 'u');
+    solve_upper = (trans == 'N' || trans == 'n') ? upper : !upper;
+    x_start = (incx > 0) ? 0 : (1 - n) * incx;
+    rhs = (float_complex *)malloc((size_t)n * sizeof(*rhs));
+
+    if (!rhs) {
+        return;
+    }
+
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = x[x_start + (i * incx)];
+    }
+
+    if (solve_upper) {
+        for (int row = n - 1; row >= 0; --row) {
+            float_complex sum = rhs[row];
+
+            for (int col = row + 1; col < n; ++col) {
+                float_complex a_val = op_triangular_banded_entry_f(a, lda, k, upper, unit_diag, trans, row, col);
+                sum -= a_val * rhs[col];
+            }
+
+            if (!unit_diag) {
+                float_complex diag_val = op_triangular_banded_entry_f(a, lda, k, upper, 0, trans, row, row);
+                sum /= diag_val;
+            }
+
+            rhs[row] = sum;
+        }
+    } else {
+        for (int row = 0; row < n; ++row) {
+            float_complex sum = rhs[row];
+
+            for (int col = 0; col < row; ++col) {
+                float_complex a_val = op_triangular_banded_entry_f(a, lda, k, upper, unit_diag, trans, row, col);
+                sum -= a_val * rhs[col];
+            }
+
+            if (!unit_diag) {
+                float_complex diag_val = op_triangular_banded_entry_f(a, lda, k, upper, 0, trans, row, row);
+                sum /= diag_val;
+            }
+
+            rhs[row] = sum;
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = rhs[i];
+    }
+
+    free(rhs);
 }
 
 /* Fortran wrapper */
 BLAS_L2_KERNEL void ctbsv_(char *uplo, char *trans, char *diag, int *n, int *k, float_complex *a, int *lda,
                            float_complex *x, int *incx) {
-    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx)
+    if (!uplo || !trans || !diag || !n || !k || !a || !lda || !x || !incx) {
         return;
+    }
     ctbsv_ref(*uplo, *trans, *diag, *n, *k, a, *lda, x, *incx);
 }
 

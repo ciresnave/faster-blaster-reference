@@ -12,5 +12,3 @@ LAPACK_AUX FBR_EXPORT void stol_(float *a, float *eps, float *tol) {
   if (*tol < *eps)
     *tol = *eps;
 }
-
-

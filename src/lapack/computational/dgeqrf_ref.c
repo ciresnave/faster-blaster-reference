@@ -62,5 +62,3 @@ int dgeqrf_ref(int m, int n, double *a, int lda, double *tau) {
     
     return 0;  /* Success */
 }
-
-

@@ -1,0 +1,58 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+      Start  255: test_cgelss2_basic
+ 1/20 Test  #255: test_cgelss2_basic ...............   Passed    0.05 sec
+      Start  256: test_cgelsy_basic
+ 2/20 Test  #256: test_cgelsy_basic ................   Passed    0.04 sec
+      Start  355: test_crcond_basic
+ 3/20 Test  #355: test_crcond_basic ................   Passed    0.04 sec
+      Start  383: test_dgelss2_basic
+ 4/20 Test  #383: test_dgelss2_basic ...............   Passed    0.04 sec
+      Start  384: test_dgelsy_basic
+ 5/20 Test  #384: test_dgelsy_basic ................Exit code 0xc0000409***Exception:   2.64 sec
+      Start  562: test_drcond_basic
+ 6/20 Test  #562: test_drcond_basic ................   Passed    0.02 sec
+      Start  596: test_sgelss2_basic
+ 7/20 Test  #596: test_sgelss2_basic ...............   Passed    0.02 sec
+      Start  597: test_sgelsy_basic
+ 8/20 Test  #597: test_sgelsy_basic ................Exit code 0xc0000409***Exception:   3.49 sec
+      Start  775: test_srcond_basic
+ 9/20 Test  #775: test_srcond_basic ................   Passed    0.02 sec
+      Start  799: test_zgelss2_basic
+10/20 Test  #799: test_zgelss2_basic ...............   Passed    0.02 sec
+      Start  800: test_zgelsy_basic
+11/20 Test  #800: test_zgelsy_basic ................***Exception: SegFault  2.77 sec
+      Start  900: test_zrcond_basic
+12/20 Test  #900: test_zrcond_basic ................   Passed    0.01 sec
+      Start  951: test_cgghrd_basic
+13/20 Test  #951: test_cgghrd_basic ................   Passed    0.01 sec
+      Start 1135: test_dgghrd_basic
+14/20 Test #1135: test_dgghrd_basic ................   Passed    0.01 sec
+      Start 1390: test_sgghrd_basic
+15/20 Test #1390: test_sgghrd_basic ................   Passed    0.01 sec
+      Start 1620: test_zgghrd_basic
+16/20 Test #1620: test_zgghrd_basic ................   Passed    0.01 sec
+      Start 1749: test_cgelss_basic
+17/20 Test #1749: test_cgelss_basic ................   Passed    0.01 sec
+      Start 1797: test_dgelss_basic
+18/20 Test #1797: test_dgelss_basic ................   Passed    0.01 sec
+      Start 1853: test_sgelss_basic
+19/20 Test #1853: test_sgelss_basic ................   Passed    0.01 sec
+      Start 1899: test_zgelss_basic
+20/20 Test #1899: test_zgelss_basic ................   Passed    0.01 sec
+
+85% tests passed, 3 tests failed out of 20
+
+Label Time Summary:
+lapack_auxiliary        =   9.18 sec*proc (12 tests)
+lapack_computational    =   0.04 sec*proc (4 tests)
+lapack_drivers          =   0.04 sec*proc (4 tests)
+
+Total Test time (real) =   9.46 sec
+
+The following tests FAILED:
+	384 - test_dgelsy_basic (Exit code 0xc0000409)          lapack_auxiliary
+	597 - test_sgelsy_basic (Exit code 0xc0000409)          lapack_auxiliary
+	800 - test_zgelsy_basic (SEGFAULT)                      lapack_auxiliary
+Errors while running CTest
+Output from these tests are in: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

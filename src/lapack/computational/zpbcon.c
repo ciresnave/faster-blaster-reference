@@ -34,8 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void zpbcon_(const char *uplo, const int *n, const int 
     if (*rcond > (double)1) *rcond = (double)1;
 }
 
-FBR_EXPORT void zpbcon(const char *uplo, const int *n, const int *kd,
-        const double _Complex *ab, const int *ldab, const double *anorm, double *rcond,
-        double _Complex *work, int *iwork, int *info) {
-    zpbcon_(uplo, n, kd, ab, ldab, anorm, rcond, work, iwork, info);
-}

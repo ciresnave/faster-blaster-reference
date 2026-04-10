@@ -17,5 +17,3 @@ LAPACK_AUX FBR_EXPORT void sscal2_(int *n, float *alpha, float *x, int *incx) {
     x[i * (*incx)] *= a;
   }
 }
-
-

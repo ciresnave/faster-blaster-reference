@@ -46,13 +46,4 @@ LAPACK_KERNEL FBR_EXPORT void dgesvx_(const char *fact, const char *trans, int *
     if (berr) for (int j = 0; j < *nrhs; j++) berr[j] = 0.0;
 }
 
-FBR_EXPORT void dgesvx(const char *fact, const char *trans, int *n, int *nrhs,
-            double *a, int *lda, double *af, int *ldaf, int *ipiv,
-            char *equed, double *r, double *c, double *b, int *ldb,
-            double *x, int *ldx, double *rcond, double *ferr, double *berr,
-            double *work, int *iwork, int *info) {
-    dgesvx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb,
-            x, ldx, rcond, ferr, berr, work, iwork, info);
-}
-
 /* ========== Real implementation above replaces old stub ========== */

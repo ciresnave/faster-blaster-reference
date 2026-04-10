@@ -9,8 +9,3 @@ LAPACK_AUX FBR_EXPORT void dlatbs_(char *uplo, char *trans, char *diag, char *no
         return;
 }
 
-/* dlatbs: no-underscore C alias for Fortran-convention dlatbs_ */
-FBR_EXPORT void dlatbs(char *uplo, char *trans, char *diag, char *normin, int *n, int *kd, double *ab, int *ldab,
-                        double *x, double *scale, double *cnorm, int *info) {
-    dlatbs_(uplo, trans, diag, normin, n, kd, ab, ldab, x, scale, cnorm, info);
-}

@@ -1,56 +1,51 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void csygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float _Complex *a,
+                    int *lda, float _Complex *b, int *ldb, float *vl, float *vu, int *il, int *iu, float *abstol,
+                    int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork, float *rwork,
+                    int *iwork, int *ifail, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_csygvx_basic(void) {
+    TEST_SUITE("csygvx_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Index range 1x1 returns selected eigenvalue");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char range = 'I';
+        char uplo = 'U';
+        int n = 1;
+        float _Complex a[1] = {12.0F + (0.0F * _Complex_I)};
+        int lda = 1;
+        float _Complex b[1] = {4.0F + (0.0F * _Complex_I)};
+        int ldb = 1;
+        float vl = 0.0F;
+        float vu = 0.0F;
+        int il = 1;
+        int iu = 1;
+        float abstol = 0.0F;
+        int m = 0;
+        float w[1] = {0.0F};
+        float _Complex z[1] = {0};
+        int ldz = 1;
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[4] = {0.0F};
+        int iwork[4] = {0};
+        int ifail[1] = {0};
+        int info = -1;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        csygvx_(&itype, &jobz, &range, &uplo, &n, a, &lda, b, &ldb, &vl, &vu, &il, &iu, &abstol, &m, w, z, &ldz, work,
+                &lwork, rwork, iwork, ifail, &info);
+        ASSERT_EQ_INT(info, 0, "csygvx info");
+        ASSERT_EQ_INT(m, 1, "csygvx selected count");
+        ASSERT_EQ_FLT(w[0], 3.0F, 1.0E-5F, "csygvx eigenvalue");
+    }
+}
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void csygvx_();
-
-int main() {
-
-    csygvx_();
-    printf("csygvx passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_csygvx_basic();
+    print_test_summary("csygvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

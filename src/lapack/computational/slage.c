@@ -34,5 +34,3 @@ LAPACK_KERNEL FBR_EXPORT void slage_(int *m, int *n, float *l, int *ldl, float *
   }
   *info = 0;
 }
-
-
