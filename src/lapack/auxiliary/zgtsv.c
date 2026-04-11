@@ -636,199 +636,55 @@ FBR_EXPORT void zgtsv_(integer *n, integer *nrhs, doublecomplex *dl,
 	doublecomplex *d__, doublecomplex *du, doublecomplex *b, integer *ldb,
 	 integer *info)
 {
-    /* System generated locals */
-    integer b_dim1, b_offset, i__1, i__2, i__3, i__4, i__5, i__6, i__7;
-    doublereal d__1, d__2, d__3, d__4;
-    doublecomplex z__1, z__2, z__3, z__4, z__5;
-
-    /* Local variables */
-    doublecomplex temp, mult;
-    integer j, k;
-    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
-
-
-/*  -- LAPACK driver routine (version 3.7.0) -- */
-/*  -- LAPACK is a software package provided by Univ. of Tennessee,    -- */
-/*  -- Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..-- */
-/*     December 2016 */
-
-
-/*  ===================================================================== */
-
-
-    /* Parameter adjustments */
-    --dl;
-    --d__;
-    --du;
-    b_dim1 = *ldb;
-    b_offset = 1 + b_dim1 * 1;
-    b -= b_offset;
-
-    /* Function Body */
+    int nn = (int)*n;
+    int nrhsv = (int)*nrhs;
+    int ldav = (int)*ldb;
     *info = 0;
-    if (*n < 0) {
-	*info = -1;
-    } else if (*nrhs < 0) {
-	*info = -2;
-    } else if (*ldb < f2cmax(1,*n)) {
-	*info = -7;
+
+    if (nn < 0) { *info = -1; return; }
+    if (nrhsv < 0) { *info = -2; return; }
+    if (ldav < (nn > 1 ? nn : 1)) { *info = -7; return; }
+    if (nn == 0) return;
+
+    for (int k = 0; k < nn - 1; k++) {
+        double dr = d__[k].r, di = d__[k].i;
+        double mag2 = dr * dr + di * di;
+        if (mag2 == 0.0) { *info = k + 1; return; }
+        double mr = (dl[k].r * dr + dl[k].i * di) / mag2;
+        double mi = (dl[k].i * dr - dl[k].r * di) / mag2;
+        d__[k+1].r -= mr * du[k].r - mi * du[k].i;
+        d__[k+1].i -= mr * du[k].i + mi * du[k].r;
+        for (int j = 0; j < nrhsv; j++) {
+            double bkr = b[k + (long)j * ldav].r;
+            double bki = b[k + (long)j * ldav].i;
+            b[k+1 + (long)j * ldav].r -= mr * bkr - mi * bki;
+            b[k+1 + (long)j * ldav].i -= mr * bki + mi * bkr;
+        }
     }
-    if (*info != 0) {
-	i__1 = -(*info);
-	xerbla_("ZGTSV ", &i__1, (ftnlen)6);
-	return;
+    {
+        double dr = d__[nn-1].r, di = d__[nn-1].i;
+        if (dr * dr + di * di == 0.0) { *info = nn; return; }
     }
-
-    if (*n == 0) {
-	return;
+    for (int j = 0; j < nrhsv; j++) {
+        double dr = d__[nn-1].r, di = d__[nn-1].i;
+        double mag2 = dr * dr + di * di;
+        double br = b[nn-1 + (long)j * ldav].r;
+        double bi = b[nn-1 + (long)j * ldav].i;
+        b[nn-1 + (long)j * ldav].r = (br * dr + bi * di) / mag2;
+        b[nn-1 + (long)j * ldav].i = (bi * dr - br * di) / mag2;
+        for (int k = nn - 2; k >= 0; k--) {
+            dr = d__[k].r; di = d__[k].i;
+            mag2 = dr * dr + di * di;
+            double xnr = b[k+1 + (long)j * ldav].r;
+            double xni = b[k+1 + (long)j * ldav].i;
+            br = b[k + (long)j * ldav].r - (du[k].r * xnr - du[k].i * xni);
+            bi = b[k + (long)j * ldav].i - (du[k].r * xni + du[k].i * xnr);
+            b[k + (long)j * ldav].r = (br * dr + bi * di) / mag2;
+            b[k + (long)j * ldav].i = (bi * dr - br * di) / mag2;
+        }
     }
-
-    i__1 = *n - 1;
-    for (k = 1; k <= i__1; ++k) {
-	i__2 = k;
-	if (dl[i__2].r == 0. && dl[i__2].i == 0.) {
-
-/*           Subdiagonal is zero, no elimination is required. */
-
-	    i__2 = k;
-	    if (d__[i__2].r == 0. && d__[i__2].i == 0.) {
-
-/*              Diagonal is zero: set INFO = K and return; a unique */
-/*              solution can not be found. */
-
-		*info = k;
-		return;
-	    }
-	} else /* if(complicated condition) */ {
-	    i__2 = k;
-	    i__3 = k;
-	    if ((d__1 = d__[i__2].r, abs(d__1)) + (d__2 = d_imag(&d__[k]), 
-		    abs(d__2)) >= (d__3 = dl[i__3].r, abs(d__3)) + (d__4 = 
-		    d_imag(&dl[k]), abs(d__4))) {
-
-/*           No row interchange required */
-
-		z_div(&z__1, &dl[k], &d__[k]);
-		mult.r = z__1.r, mult.i = z__1.i;
-		i__2 = k + 1;
-		i__3 = k + 1;
-		i__4 = k;
-		z__2.r = mult.r * du[i__4].r - mult.i * du[i__4].i, z__2.i = 
-			mult.r * du[i__4].i + mult.i * du[i__4].r;
-		z__1.r = d__[i__3].r - z__2.r, z__1.i = d__[i__3].i - z__2.i;
-		d__[i__2].r = z__1.r, d__[i__2].i = z__1.i;
-		i__2 = *nrhs;
-		for (j = 1; j <= i__2; ++j) {
-		    i__3 = k + 1 + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    i__5 = k + j * b_dim1;
-		    z__2.r = mult.r * b[i__5].r - mult.i * b[i__5].i, z__2.i =
-			     mult.r * b[i__5].i + mult.i * b[i__5].r;
-		    z__1.r = b[i__4].r - z__2.r, z__1.i = b[i__4].i - z__2.i;
-		    b[i__3].r = z__1.r, b[i__3].i = z__1.i;
-/* L10: */
-		}
-		if (k < *n - 1) {
-		    i__2 = k;
-		    dl[i__2].r = 0., dl[i__2].i = 0.;
-		}
-	    } else {
-
-/*           Interchange rows K and K+1 */
-
-		z_div(&z__1, &d__[k], &dl[k]);
-		mult.r = z__1.r, mult.i = z__1.i;
-		i__2 = k;
-		i__3 = k;
-		d__[i__2].r = dl[i__3].r, d__[i__2].i = dl[i__3].i;
-		i__2 = k + 1;
-		temp.r = d__[i__2].r, temp.i = d__[i__2].i;
-		i__2 = k + 1;
-		i__3 = k;
-		z__2.r = mult.r * temp.r - mult.i * temp.i, z__2.i = mult.r * 
-			temp.i + mult.i * temp.r;
-		z__1.r = du[i__3].r - z__2.r, z__1.i = du[i__3].i - z__2.i;
-		d__[i__2].r = z__1.r, d__[i__2].i = z__1.i;
-		if (k < *n - 1) {
-		    i__2 = k;
-		    i__3 = k + 1;
-		    dl[i__2].r = du[i__3].r, dl[i__2].i = du[i__3].i;
-		    i__2 = k + 1;
-		    z__2.r = -mult.r, z__2.i = -mult.i;
-		    i__3 = k;
-		    z__1.r = z__2.r * dl[i__3].r - z__2.i * dl[i__3].i, 
-			    z__1.i = z__2.r * dl[i__3].i + z__2.i * dl[i__3]
-			    .r;
-		    du[i__2].r = z__1.r, du[i__2].i = z__1.i;
-		}
-		i__2 = k;
-		du[i__2].r = temp.r, du[i__2].i = temp.i;
-		i__2 = *nrhs;
-		for (j = 1; j <= i__2; ++j) {
-		    i__3 = k + j * b_dim1;
-		    temp.r = b[i__3].r, temp.i = b[i__3].i;
-		    i__3 = k + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    b[i__3].r = b[i__4].r, b[i__3].i = b[i__4].i;
-		    i__3 = k + 1 + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    z__2.r = mult.r * b[i__4].r - mult.i * b[i__4].i, z__2.i =
-			     mult.r * b[i__4].i + mult.i * b[i__4].r;
-		    z__1.r = temp.r - z__2.r, z__1.i = temp.i - z__2.i;
-		    b[i__3].r = z__1.r, b[i__3].i = z__1.i;
-/* L20: */
-		}
-	    }
-	}
-/* L30: */
-    }
-    i__1 = *n;
-    if (d__[i__1].r == 0. && d__[i__1].i == 0.) {
-	*info = *n;
-	return;
-    }
-
-/*     Back solve with the matrix U from the factorization. */
-
-    i__1 = *nrhs;
-    for (j = 1; j <= i__1; ++j) {
-	i__2 = *n + j * b_dim1;
-	z_div(&z__1, &b[*n + j * b_dim1], &d__[*n]);
-	b[i__2].r = z__1.r, b[i__2].i = z__1.i;
-	if (*n > 1) {
-	    i__2 = *n - 1 + j * b_dim1;
-	    i__3 = *n - 1 + j * b_dim1;
-	    i__4 = *n - 1;
-	    i__5 = *n + j * b_dim1;
-	    z__3.r = du[i__4].r * b[i__5].r - du[i__4].i * b[i__5].i, z__3.i =
-		     du[i__4].r * b[i__5].i + du[i__4].i * b[i__5].r;
-	    z__2.r = b[i__3].r - z__3.r, z__2.i = b[i__3].i - z__3.i;
-	    z_div(&z__1, &z__2, &d__[*n - 1]);
-	    b[i__2].r = z__1.r, b[i__2].i = z__1.i;
-	}
-	for (k = *n - 2; k >= 1; --k) {
-	    i__2 = k + j * b_dim1;
-	    i__3 = k + j * b_dim1;
-	    i__4 = k;
-	    i__5 = k + 1 + j * b_dim1;
-	    z__4.r = du[i__4].r * b[i__5].r - du[i__4].i * b[i__5].i, z__4.i =
-		     du[i__4].r * b[i__5].i + du[i__4].i * b[i__5].r;
-	    z__3.r = b[i__3].r - z__4.r, z__3.i = b[i__3].i - z__4.i;
-	    i__6 = k;
-	    i__7 = k + 2 + j * b_dim1;
-	    z__5.r = dl[i__6].r * b[i__7].r - dl[i__6].i * b[i__7].i, z__5.i =
-		     dl[i__6].r * b[i__7].i + dl[i__6].i * b[i__7].r;
-	    z__2.r = z__3.r - z__5.r, z__2.i = z__3.i - z__5.i;
-	    z_div(&z__1, &z__2, &d__[k]);
-	    b[i__2].r = z__1.r, b[i__2].i = z__1.i;
-/* L40: */
-	}
-/* L50: */
-    }
-
     return;
-
-/*     End of ZGTSV */
-
 } /* zgtsv_ */
+
+
 

@@ -15,7 +15,10 @@ LAPACK_KERNEL FBR_EXPORT void dsytrd_(char *uplo, int *n, double *a, int *lda, d
     (void)work; (void)lwork;
     *info = 0;
 
-    if (nn <= 1) return;
+    if (nn <= 1) {
+        if (nn == 1) d[0] = a[0];
+        return;
+    }
 
     if (is_upper) {
         /* Reduce using upper triangle: process columns right-to-left */

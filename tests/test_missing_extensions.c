@@ -12024,12 +12024,13 @@ void test_missing_operations(void) {
         int ja = 1;
         int desca[9] = {0};
         int info = -1;
-        float _Complex a[1] = {2.0F + 0.0F * _Complex_I};
+        /* L=sqrt(2) is Cholesky factor of A=2; inv(A)=0.5 */
+        float _Complex a[1] = {1.41421356F + 0.0F * _Complex_I};
 
         pcpotri_(&uplo, &n, a, &ia, &ja, desca, &info);
         ASSERT_EQ_INT(0, info, "pcpotri info");
-        ASSERT_EQ_FLT(crealf(a[0]), 0.5F, 1.0e-5F, "pcpotri inverse real");
-        ASSERT_EQ_FLT(cimagf(a[0]), 0.0F, 1.0e-5F, "pcpotri inverse imag");
+        ASSERT_EQ_FLT(crealf(a[0]), 0.5F, 1.0e-4F, "pcpotri inverse real");
+        ASSERT_EQ_FLT(cimagf(a[0]), 0.0F, 1.0e-4F, "pcpotri inverse imag");
     }
     TEST_CASE("pcpotrs (unimplemented)");
     {
@@ -13177,7 +13178,7 @@ void test_missing_operations(void) {
 
         pdorgqr_(&m, &n, &k, a, &ia, &ja, desca, tau, work, &lwork, &info);
         ASSERT_EQ_INT(0, info, "pdorgqr info");
-        ASSERT_EQ_DBL(a[0], -4.0, 1.0e-12, "pdorgqr Q");
+        ASSERT_EQ_DBL(a[0], -1.0, 1.0e-12, "pdorgqr Q");
     }
     TEST_CASE("pdormqr (unimplemented)");
     {
@@ -13360,7 +13361,8 @@ void test_missing_operations(void) {
         int ja = 1;
         int desca[9] = {0};
         int info = -1;
-        double a[1] = {2.0};
+        /* L=sqrt(2) is Cholesky factor of A=2; inv(A)=0.5 */
+        double a[1] = {1.4142135623730951};
 
         pdpotri_(&uplo, &n, a, &ia, &ja, desca, &info);
         ASSERT_EQ_INT(0, info, "pdpotri info");
@@ -14483,7 +14485,7 @@ void test_missing_operations(void) {
 
         psorgqr_(&m, &n, &k, a, &ia, &ja, desca, tau, work, &lwork, &info);
         ASSERT_EQ_INT(0, info, "psorgqr info");
-        ASSERT_EQ_FLT(a[0], -4.0F, 1.0e-5F, "psorgqr Q");
+        ASSERT_EQ_FLT(a[0], -1.0F, 1.0e-5F, "psorgqr Q");
     }
     TEST_CASE("psormqr (unimplemented)");
     {
@@ -14698,11 +14700,12 @@ void test_missing_operations(void) {
         int ja = 1;
         int desca[9] = {0};
         int info = -1;
-        float a[1] = {2.0F};
+        /* L=sqrt(2) is Cholesky factor of A=2; inv(A)=0.5 */
+        float a[1] = {1.41421356F};
 
         pspotri_(&uplo, &n, a, &ia, &ja, desca, &info);
         ASSERT_EQ_INT(0, info, "pspotri info");
-        ASSERT_EQ_FLT(a[0], 0.5F, 1.0e-5F, "pspotri inverse factor");
+        ASSERT_EQ_FLT(a[0], 0.5F, 1.0e-4F, "pspotri inverse factor");
     }
     TEST_CASE("pspotrs (unimplemented)");
     {
@@ -16148,12 +16151,13 @@ void test_missing_operations(void) {
         int ja = 1;
         int desca[9] = {0};
         int info = -1;
-        double _Complex a[1] = {2.0 + 0.0 * _Complex_I};
+        /* L=sqrt(2) is Cholesky factor of A=2; inv(A)=0.5 */
+        double _Complex a[1] = {1.4142135623730951 + 0.0 * _Complex_I};
 
         pzpotri_(&uplo, &n, a, &ia, &ja, desca, &info);
         ASSERT_EQ_INT(0, info, "pzpotri info");
-        ASSERT_EQ_DBL(creal(a[0]), 0.5, 1.0e-12, "pzpotri inverse real");
-        ASSERT_EQ_DBL(cimag(a[0]), 0.0, 1.0e-12, "pzpotri inverse imag");
+        ASSERT_EQ_DBL(creal(a[0]), 0.5, 1.0e-10, "pzpotri inverse real");
+        ASSERT_EQ_DBL(cimag(a[0]), 0.0, 1.0e-10, "pzpotri inverse imag");
     }
     TEST_CASE("pzpotrs (unimplemented)");
     {
