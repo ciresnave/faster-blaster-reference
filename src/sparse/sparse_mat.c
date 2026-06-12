@@ -608,24 +608,26 @@ FBR_EXPORT fb_status_t fb_sparse_add_d(fb_sparse_mat_t **C_out, double alpha, fb
  * Destroy
  * ========================================================================= */
 FBR_EXPORT void fb_sparse_destroy(fb_sparse_mat_t *mat) {
-    if (!mat)
-        if (mat->owns_data) {
-            free(mat->row_ptr);
-            free(mat->col_ind);
-            switch (mat->dtype) {
-            case FB_DTYPE_S:
-                free(mat->val.vs);
-                break;
-            case FB_DTYPE_D:
-                free(mat->val.vd);
-                break;
-            case FB_DTYPE_C:
-                free(mat->val.vc);
-                break;
-            case FB_DTYPE_Z:
-                free(mat->val.vz);
-                break;
-            }
+    if (!mat) {
+        return;
+    }
+    if (mat->owns_data) {
+        free(mat->row_ptr);
+        free(mat->col_ind);
+        switch (mat->dtype) {
+        case FB_DTYPE_S:
+            free(mat->val.vs);
+            break;
+        case FB_DTYPE_D:
+            free(mat->val.vd);
+            break;
+        case FB_DTYPE_C:
+            free(mat->val.vc);
+            break;
+        case FB_DTYPE_Z:
+            free(mat->val.vz);
+            break;
         }
+    }
     free(mat);
 }

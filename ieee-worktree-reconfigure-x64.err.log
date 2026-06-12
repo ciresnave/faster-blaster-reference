@@ -1,0 +1,16 @@
+CMake Warning:
+  Ignoring extra path from command line:
+
+   "Files/LLVM/bin/lld-link.exe"
+
+
+CMake Warning at CMakeLists.txt:210 (message):
+  Note: build.ninja may need patching if import lib errors occur
+
+
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+
+

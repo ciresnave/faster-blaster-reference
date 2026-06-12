@@ -1,0 +1,4 @@
+CMake Warning at CMakeLists.txt:243 (message):
+  Note: build.ninja may need patching if import lib errors occur
+
+

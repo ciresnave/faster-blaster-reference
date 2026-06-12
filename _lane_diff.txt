@@ -1,0 +1,133 @@
+diff --git a/include/blas_ieee754.h b/include/blas_ieee754.h
+index b30e747a2..93faab579 100644
+--- a/include/blas_ieee754.h
++++ b/include/blas_ieee754.h
+@@ -31,14 +31,31 @@
+ #ifndef BLAS_IEEE754_H
+ #define BLAS_IEEE754_H
+ 
++#include "fbr_export.h"
++#include "complex_math_builtins.h"
++
++#include <float.h>
+ #include <stdint.h>
+ #include <string.h>
+ 
++#ifndef signbit
++#define signbit(x) __builtin_signbit(x)
++#endif
++
+ 
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+ 
++/* Exported IEEE 754 utility entry points implemented in src/utils/ieee754.c */
++FBR_EXPORT int fb_isnan(double x);
++FBR_EXPORT int fb_isinf(double x);
++FBR_EXPORT int fb_isdenormal(double x);
++FBR_EXPORT double fb_nextafter(double x, int direction);
++FBR_EXPORT int fb_isfinite(double x);
++FBR_EXPORT int fb_isnormal(double x);
++FBR_EXPORT double fb_copysign(double x, double y);
++
+ /* ====================================================================
+    NaN (Not a Number) Handling
+    ==================================================================== */
+diff --git a/src/utils/ieee754.c b/src/utils/ieee754.c
+index 75860d96b..d7bf3e117 100644
+--- a/src/utils/ieee754.c
++++ b/src/utils/ieee754.c
+@@ -5,8 +5,7 @@
+  * Used for handling special values and ensuring strict compliance.
+  */
+ 
+-#include "fbr_export.h"
+-#include <math.h>
++#include "blas_ieee754.h"
+ 
+ /**
+  * Check if a double is NaN
+diff --git a/tests/test_judge_missing.c b/tests/test_judge_missing.c
+index 9f3df33ec..23fd96626 100644
+--- a/tests/test_judge_missing.c
++++ b/tests/test_judge_missing.c
+@@ -6,6 +6,7 @@
+ 
+ #define MAKE_CFLOAT(r, i) (__builtin_complex((float)(r), (float)(i)))
+ #define MAKE_CDOUBLE(r, i) (__builtin_complex((double)(r), (double)(i)))
++#include <blas_ieee754.h>
+ #include <blas_reference.h>
+ #include <fb_dnn.h>
+ #include <fb_fft.h>
+@@ -139,9 +140,6 @@ extern fb_status_t fb_rocwmma_mma_sync_bf16(fb_wmma_frag_f32_t *d, const fb_wmma
+ extern fb_status_t fb_rocwmma_mma_sync_f64(fb_wmma_frag_f64_t *d, const fb_wmma_frag_f64_t *a,
+                                            const fb_wmma_frag_f64_t *b, const fb_wmma_frag_f64_t *c);
+ 
+-/* fb_nextafter is in src/utils/ieee754.c — no public header */
+-extern double fb_nextafter(double x, int direction);
+-
+ /* fb_normalize_l2 is not in any header; declare here */
+ extern fb_status_t fb_normalize_l2(const float *X, float *X_out, int n, int p);
+ 
+@@ -161,14 +159,6 @@ extern fb_status_t fb_stats_moments(const float *x, int n, float *moments, int o
+ extern fb_status_t fb_stats_iqr(const float *x, int n, float *iqr_val);
+ extern fb_mpfr_config_t fb_mpfr_config_high(void);
+ 
+-/* IEEE-754 utility externs (defined in src/utils/ieee754.c) */
+-extern int fb_isnan(double x);
+-extern int fb_isinf(double x);
+-extern int fb_isfinite(double x);
+-extern int fb_isnormal(double x);
+-extern int fb_isdenormal(double x);
+-extern double fb_copysign(double x, double y);
+-
+ /* ===================================================================
+  * DNN API shims: the generated stubs use short names and sometimes
+  * a different parameter order from the real fb_dnn_* API.  These
+@@ -1698,31 +1688,7 @@ void test_judge_missing_operations(void) {
+         fb_status_t st = fb_dnn_instancenorm_forward(1, 4, 2, 1, input, gamma, beta_v, 1e-5f, output);
+         ASSERT_EQ_INT(0, st, "fb_instance_norm_forward should succeed");
+     }
+-    TEST_CASE("fb_isdenormal");
+-    {
+-        ASSERT_TRUE(fb_isdenormal(5e-324) != 0, "fb_isdenormal: smallest denormal != 0");
+-        ASSERT_TRUE(fb_isdenormal(1.0) == 0, "fb_isdenormal: 1.0 is not denormal");
+-    }
+-    TEST_CASE("fb_isfinite");
+-    {
+-        ASSERT_TRUE(fb_isfinite(1.0) != 0, "fb_isfinite: 1.0 is finite");
+-        ASSERT_TRUE(fb_isfinite(1.0 / 0.0) == 0, "fb_isfinite: inf not finite");
+-    }
+-    TEST_CASE("fb_isinf");
+-    {
+-        ASSERT_TRUE(fb_isinf(1.0 / 0.0) != 0, "fb_isinf: inf");
+-        ASSERT_TRUE(fb_isinf(1.0) == 0, "fb_isinf: 1.0 not inf");
+-    }
+-    TEST_CASE("fb_isnan");
+-    {
+-        ASSERT_TRUE(fb_isnan(0.0 / 0.0) != 0, "fb_isnan: 0/0 is NaN");
+-        ASSERT_TRUE(fb_isnan(1.0) == 0, "fb_isnan: 1.0 not NaN");
+-    }
+-    TEST_CASE("fb_isnormal");
+-    {
+-        ASSERT_TRUE(fb_isnormal(1.0) != 0, "fb_isnormal: 1.0 is normal");
+-        ASSERT_TRUE(fb_isnormal(0.0) == 0, "fb_isnormal: 0.0 not normal");
+-    }    TEST_CASE("fb_kmeans");
++    TEST_CASE("fb_kmeans");
+     {
+         float X[10] = {0,0, 0.1f,0, 0,0.1f, 10,10, 10.1f,10};
+         float centroids[4] = {0};
+@@ -1902,12 +1868,6 @@ void test_judge_missing_operations(void) {
+         /* peer=0 → loopback in reference impl */
+         fb_status_t st = fb_nccl_sendrecv(send, 4, 0, recv, 4, 0);
+         ASSERT_EQ_INT(0, st, "fb_nccl_sendrecv should succeed");
+-    }    TEST_CASE("fb_nextafter");
+-    {
+-        double v = fb_nextafter(1.0, 1);   /* toward +inf */
+-        ASSERT_TRUE(v > 1.0, "nextafter(1.0, +1) should be > 1.0");
+-        double v2 = fb_nextafter(1.0, -1); /* toward -inf */
+-        ASSERT_TRUE(v2 < 1.0, "nextafter(1.0, -1) should be < 1.0");
+     }
+     TEST_CASE("fb_norm_unified");
+     {

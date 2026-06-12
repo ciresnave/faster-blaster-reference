@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+# Install script for directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "Debug")
+    set(CMAKE_INSTALL_CONFIG_NAME "")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -38,11 +38,11 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY OPTIONAL FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/libfaster_blaster_reference.dll.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY OPTIONAL FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/libfaster_blaster_reference.dll.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE SHARED_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/libfaster_blaster_reference.dll")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE SHARED_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/libfaster_blaster_reference.dll")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/libfaster_blaster_reference.dll" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/libfaster_blaster_reference.dll")
     if(CMAKE_INSTALL_DO_STRIP)
@@ -52,22 +52,22 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include/")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/include/")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/libfbr_lapack.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/libfbr_lapack.a")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/cmake_install.cmake")
+  include("C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/tests/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/install_local_manifest.txt"
+  file(WRITE "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -83,6 +83,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference-wt-ieee754/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

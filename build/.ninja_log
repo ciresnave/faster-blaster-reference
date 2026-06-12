@@ -2361,7 +2361,6 @@
 1352	5616	7974554017984944	tests/CMakeFiles/test_srotmg_basic.dir/blas_l1/test_srotmg_basic.c.obj	3a5db5a76d7ee08d
 1377	4593	7974554018241310	tests/CMakeFiles/test_sscal_basic.dir/blas_l1/test_sscal_basic.c.obj	d526cdd7948a104c
 444	1151	7974567598022051	CMakeFiles/patch_ninja	9fa849243f7347b2
-444	1151	7974567598022051	C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/CMakeFiles/patch_ninja	9fa849243f7347b2
 1402	5693	7974554018483585	tests/CMakeFiles/test_sstride_basic.dir/blas_l1/test_sstride_basic.c.obj	a4e022b07cb4035
 1426	5876	7974554018721508	tests/CMakeFiles/test_ssum_basic.dir/blas_l1/test_ssum_basic.c.obj	2daaf40cd1348bcf
 1450	5034	7974554018967895	tests/CMakeFiles/test_sswap_basic.dir/blas_l1/test_sswap_basic.c.obj	65eb515639c49844
@@ -7266,7 +7265,6 @@
 58855	62384	7974543270095040	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dgesex.c.obj	248c266348ec1cb3
 61592	66768	7974543297459211	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dhgeqz.c.obj	fb46e2e37aaca204
 64327	69187	7974543324877884	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dlagy.c.obj	2a5e12b13d01012b
-7183	7436	7956656595425322	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dlartv.c.obj	5a84e216185f2ae4
 68961	73353	7974543371204399	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dlasd1.c.obj	927c887dee66163b
 68640	72031	7974543367945541	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dlargv.c.obj	3ff9185971533f01
 68728	72128	7974543368811696	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dlascl2.c.obj	28f3b95805ce0f0f
@@ -7563,7 +7561,6 @@
 119972	135143	7974543881251996	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slargv.c.obj	7b04f576403e4828
 117711	123547	7974543858644284	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slaqhb.c.obj	1258291720e1ecda
 117414	135097	7974543855705201	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slanp.c.obj	4fc0abb0bf3303ea
-11770	11929	7956656641303006	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slartv.c.obj	e4ee08934f29cfc3
 120206	135340	7974543883609855	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slascl2.c.obj	4d630e223b0d4b83
 118489	135161	7974543866669984	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slarfb.c.obj	84101325cf375d15
 115756	120278	7974543839105527	CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/slahqr.c.obj	4a2e0de72715a4ac
@@ -8049,7 +8046,6 @@
 196755	200222	7974544649092400	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clasr.c.obj	607068adfef46287
 187961	192722	7974544561164724	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/chpgvx.c.obj	a99de1700392abe0
 197148	201140	7974544653025017	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/claswp.c.obj	5c6322216a871332
-19241	19630	7956656716009836	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clas2.c.obj	1956c4f62a58e0a2
 197190	200150	7974544653465910	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clasy2.c.obj	20104a2ad6ef85db
 197921	201895	7974544660748750	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/clauu2.c.obj	829ca521ed27b7a9
 198470	202744	7974544666241212	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/cmlm.c.obj	a82030d9515367a
@@ -8691,7 +8687,6 @@
 323640	331512	7974545917935757	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlassq.c.obj	ee30ba6aa098fd1f
 323888	330300	7974545920428206	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaswp.c.obj	4032204815d378f5
 323084	330161	7974545912389405	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlasr.c.obj	2f9ac3e5b725f28c
-27318	27636	7956656796766289	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlas2.c.obj	81e45022e40aa818
 321461	328869	7974545896155883	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlartg.c.obj	e54beebbcf6381ed
 323008	330961	7974545911628896	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaset.c.obj	645a103238817884
 312060	321159	7974545802139192	CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlahrd.c.obj	8246302faffc6eac

@@ -18,6 +18,10 @@
 #include <string.h>
 #include <time.h>
 
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+
 
 /* Test statistics */
 typedef struct {
@@ -79,8 +83,43 @@ extern test_stats_t global_stats;
         global_stats.total_tests++; \
     } while(0)
 
+#if defined(_WIN32)
+static inline int fb_test_heap_validation_enabled(void) {
+    static int initialized = 0;
+    static int enabled = 0;
+
+    if (!initialized) {
+        const char *value = getenv("FB_VALIDATE_HEAP_EACH_CASE");
+        enabled = (value != NULL && value[0] != '\0' && strcmp(value, "0") != 0);
+        initialized = 1;
+    }
+
+    return enabled;
+}
+
+static inline void fb_test_validate_heap_before_case(const char *name) {
+    static int case_index = 0;
+
+    case_index++;
+    if (!fb_test_heap_validation_enabled()) {
+        return;
+    }
+
+    if (!HeapValidate(GetProcessHeap(), 0, NULL)) {
+        fprintf(stderr, "HEAP VALIDATION FAILED before test case %d: %s\n", case_index, name);
+        fflush(stderr);
+        abort();
+    }
+}
+#else
+static inline void fb_test_validate_heap_before_case(const char *name) {
+    (void)name;
+}
+#endif
+
 #define TEST_CASE(name)                                                                                                \
     do {                                                                                                               \
+        fb_test_validate_heap_before_case(name);                                                                       \
         printf("  %s\n", name);                                                                                        \
         fflush(stdout);                                                                                                \
     } while (0)

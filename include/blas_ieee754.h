@@ -31,13 +31,30 @@
 #ifndef BLAS_IEEE754_H
 #define BLAS_IEEE754_H
 
+#include "fbr_export.h"
+#include "complex_math_builtins.h"
+
+#include <float.h>
 #include <stdint.h>
 #include <string.h>
+
+#ifndef signbit
+#define signbit(x) __builtin_signbit(x)
+#endif
 
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* Exported IEEE 754 utility entry points implemented in src/utils/ieee754.c */
+FBR_EXPORT int fb_isnan(double x);
+FBR_EXPORT int fb_isinf(double x);
+FBR_EXPORT int fb_isdenormal(double x);
+FBR_EXPORT double fb_nextafter(double x, int direction);
+FBR_EXPORT int fb_isfinite(double x);
+FBR_EXPORT int fb_isnormal(double x);
+FBR_EXPORT double fb_copysign(double x, double y);
 
 /* ====================================================================
    NaN (Not a Number) Handling

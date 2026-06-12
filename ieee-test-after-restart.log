@@ -1,0 +1,13 @@
+=== fb_ieee754 canonical tests ===
+  fb_isdenormal
+  fb_isfinite
+  fb_isinf
+  fb_isnan
+  fb_isnormal
+  fb_nextafter
+
+test_fb_ieee754_basic Results:
+  Total:  13
+  Passed: 13
+  Failed: 0
+  Success Rate: 100.0%
